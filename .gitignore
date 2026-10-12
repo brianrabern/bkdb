@@ -1,0 +1,3 @@
+bk.sqlite
+*.log
+__pycache__/
