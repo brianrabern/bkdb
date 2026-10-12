@@ -78,3 +78,15 @@ CREATE TABLE IF NOT EXISTS claims (
   source    TEXT,
   notes     TEXT
 );
+
+-- Attempts that did not settle a question (budget exhausted), so jobs can resume and escalate.
+CREATE TABLE IF NOT EXISTS attempts (
+  graph_id  INTEGER NOT NULL REFERENCES graphs(id),
+  rule      TEXT NOT NULL,
+  method    TEXT NOT NULL,
+  budget    INTEGER NOT NULL,
+  outcome   TEXT NOT NULL,               -- 'choosable' | 'not' | 'budget'
+  seconds   REAL,
+  at        TEXT,
+  PRIMARY KEY (graph_id, rule, method, budget)
+);

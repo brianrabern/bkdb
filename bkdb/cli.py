@@ -25,6 +25,8 @@ def main(argv=None):
     elif a.cmd == 'verify':
         ok, bad, fails = verify.verify_at(con, a.limit, lambda i, n: print(f'  {i}/{n}', flush=True))
         print('AT certificates verified:', ok, ' FAILED:', bad)
+        ok2, bad2 = verify.verify_bad_assignments(con); bad += bad2
+        print('bad-assignment certificates verified:', ok2, ' FAILED:', bad2)
         for f in fails[:20]: print('   FAIL', f)
         sys.exit(1 if bad else 0)
     elif a.cmd == 'lookup':

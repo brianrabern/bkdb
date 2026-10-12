@@ -4,9 +4,10 @@ from . import graphs as gr
 import networkx as nx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT = os.path.join(ROOT, 'bk.sqlite')
+DEFAULT = os.environ.get('BKDB_PATH', os.path.join(ROOT, 'bk.sqlite'))
 
-def connect(path=DEFAULT):
+def connect(path=None):
+    path = path or DEFAULT
     con = sqlite3.connect(path); con.row_factory = sqlite3.Row
     con.execute('PRAGMA foreign_keys = ON')
     con.executescript(open(os.path.join(ROOT, 'schema.sql')).read())
@@ -59,7 +60,7 @@ def library(con, rule='d-1', methods=None, sources=None):
     lib.fingerprint = hashlib.sha256(','.join(str(i) for i, _ in items).encode()).hexdigest()[:16]
     return lib
 
-def record_run(slug, script, result, summary='', args='', library=None, seconds=None, artifact=None, path=DEFAULT):
+def record_run(slug, script, result, summary='', args='', library=None, seconds=None, artifact=None, path=None):
     """Call this at the end of any computation:  from bkdb.db import record_run; record_run('gr2-c3-r8', __file__, 'UNSAT', ...)"""
     import socket
     con = connect(path)
