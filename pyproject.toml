@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bkdb"
+version = "0.2.0"
+description = "Verifiable research database for the Borodin-Kostochka conjecture at Delta = 9"
+requires-python = ">=3.10"
+dependencies = ["networkx>=3.1", "python-sat>=1.8.dev0"]
+
+[project.scripts]
+bkdb = "bkdb.cli:main"
+
+[tool.setuptools]
+packages = ["bkdb", "bkdb.jobs"]

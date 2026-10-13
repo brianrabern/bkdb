@@ -1,3 +1,8 @@
 bk.sqlite
+.venv/
+logs/
+data/library_d1.g6
+*.egg-info/
+gr2state_*.jsonl
 *.log
 __pycache__/

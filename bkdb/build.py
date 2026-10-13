@@ -14,4 +14,5 @@ def main():
     print('census deg9 v1:', ingest.import_census(con, 'deg9-nbhd-omega5-v1', 'Closed nbhds N[v] of degree-9 v, omega<=5: all 9-vertex X with omega(X)=4 (nauty), surviving AT + ours-at-minimal library', P('census', 'deg9_nbhd_omega5_v1.g6'), 9))
     print('gr2 runs:', ingest.import_gr2_logs(con, P('logs'), P('logs', 'gr2orbit.py'), 'brian-mac'))
     print('claims:', ingest.import_claims(con, os.path.join(db.ROOT, 'claims.json')))
+    from . import results; print('job results (data/results):', results.load(con))
 if __name__ == '__main__': main()

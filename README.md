@@ -14,14 +14,25 @@ Goal: every number we would put in a paper can be regenerated and re-checked fro
     bkdb/                 python package (networkx, stdlib sqlite3)
     bk.sqlite             DERIVED — rebuild any time; not the source of truth
 
-## Commands  (from repo root; `export PYTHONPATH=.`)
-    python3 -m bkdb.build                      # rebuild bk.sqlite from data/ + claims.json   (~30 s)
-    python3 -m bkdb.cli verify                 # find + independently check an AT witness for every AT config
-    python3 -m bkdb.cli stats
-    python3 -m bkdb.cli census-rerun deg9-nbhd-omega5-v1 deg9-nbhd-omega5-v2
-    python3 -m bkdb.cli kills '<graph6>'       # does G contain a reducible configuration? (which one, where)
-    python3 -m bkdb.cli lookup '<graph6>'
-    python3 -m bkdb.cli claims [--status proved]
+## New machine
+    git clone https://github.com/brianrabern/bkdb.git && cd bkdb && bash scripts/setup.sh    # ~5 min
+    . .venv/bin/activate
+    bash scripts/run.sh exact          # background job, kept awake, log in logs/
+    bash scripts/run.sh gr2 3 8        # (copy gr2state_c3_r8_89.jsonl into the repo root first to resume)
+
+## Sharing results between machines
+Jobs write bk.sqlite and, on completion, `data/results/*.jsonl` (sorted text).  Commit + push those; another machine
+pulls and runs `bkdb build`.  Certificates are re-mapped to the local labelling and re-verified by `bkdb verify`.
+Run `bkdb export` by hand after an interrupted job.  Split one job across machines with `--shard i/n`.
+
+## Commands  (inside the venv; or `export PYTHONPATH=.` and `bkdb ...`)
+    bkdb build                                 # rebuild bk.sqlite from data/ + claims.json   (~30 s)
+    bkdb verify                 # find + independently check an AT witness for every AT config
+    bkdb stats
+    bkdb census-rerun deg9-nbhd-omega5-v1 deg9-nbhd-omega5-v2
+    bkdb kills '<graph6>'       # does G contain a reducible configuration? (which one, where)
+    bkdb lookup '<graph6>'
+    bkdb claims [--status proved]
     python3 tests/test_at.py
 
 From a script:  `from bkdb.db import library, record_run`  — use `library(con)` as THE reducibility library

@@ -42,9 +42,15 @@ def candidates(con, census, subgraphs):
 def main():
     p = argparse.ArgumentParser(); p.add_argument('--census', required=True); p.add_argument('--budgets', type=int, nargs='+', default=[20000, 200000])
     p.add_argument('--workers', type=int, default=max(1, os.cpu_count() - 2)); p.add_argument('--subgraphs', action='store_true')
+    p.add_argument('--shard', default='0/1', help='i/n: this machine takes graphs whose stable key hashes to i mod n')
     a = p.parse_args(); con = db.connect(); t0 = time.time()
-    sid = db.source(con, SRC, 'computation', 'bkdb/jobs/exact_d1.py (2QBF CEGAR, palette n-1)', 'exact d1-choosability; bad assignments stored as certificates')
-    cands = candidates(con, a.census, a.subgraphs); print(len(cands), 'candidate graphs', flush=True)
+    sid = db.source(con, SRC, 'computation-job', 'bkdb/jobs/exact_d1.py (2QBF CEGAR, palette n-1)', 'exact d1-choosability; bad assignments stored as certificates')
+    cands = candidates(con, a.census, a.subgraphs)
+    si, sn = map(int, a.shard.split('/'))
+    if sn > 1:
+        import hashlib
+        cands = [(gid, g6) for gid, g6 in cands if int(hashlib.sha1(gr.ckey(gr.from_g6(g6)).encode()).hexdigest(), 16) % sn == si]
+    print(len(cands), 'candidate graphs (shard %s)' % a.shard, flush=True)
     tally = {'choosable': 0, 'not': 0, 'budget': 0}
     for budget in a.budgets:
         todo = [(gid, g6, budget) for gid, g6 in cands if not settled(con, gid) and
@@ -61,6 +67,7 @@ def main():
         con.commit()
     summ = f'{len(cands)} candidates from {a.census}{" +subgraphs" if a.subgraphs else ""}: choosable {tally["choosable"]}, not {tally["not"]}, unresolved {tally["budget"]}'
     print(summ, flush=True)
-    db.record_run(f'exact-d1-{a.census}{"-sub" if a.subgraphs else ""}', __file__, 'done', summ, ' '.join(map(str, a.budgets)), seconds=time.time() - t0)
+    db.record_run(f'exact-d1-{a.census}{"-sub" if a.subgraphs else ""}-shard{si}of{sn}', __file__, 'done', summ, ' '.join(map(str, a.budgets)), seconds=time.time() - t0)
+    from .. import results; print('exported to data/results:', results.export(con), flush=True)
 
 if __name__ == '__main__': main()
