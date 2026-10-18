@@ -6,3 +6,4 @@ data/library_d1.g6
 gr2state_*.jsonl
 *.log
 __pycache__/
+!data/logs/*.log
