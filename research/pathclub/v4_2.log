@@ -1,0 +1,4 @@
+2 ('H3', False, None, 'after', ('T0', 'KK', 'T2'), 1, 1) SAT 112s
+6 ('H3', False, None, 'after', ('T1', 'KK', 'T2'), 1, 1) SAT 21s
+10 ('H3', False, None, 'after', ('T2', 'KK', 'T2'), 1, 1) SAT 77s
+14 ('H3', False, None, 'after', ('KK', 'T1', 'KK'), 1, 1) UNSAT 4s

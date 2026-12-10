@@ -1,0 +1,37 @@
+1 ('H2', False, '3o', None, ('T1', 'K', 'K'), 2, 1) UNSAT 4s
+5 ('H2', False, '3o', None, ('T1', 'T1', 'K'), 2, 1) UNSAT 4s
+9 ('H3', False, None, 'after', ('T0', 'K', 'T1'), 1, 1) SAT 6s
+13 ('H3', False, None, 'after', ('T2', 'K', 'T1'), 1, 1) SAT 49s
+17 ('H3', False, None, 'after', ('T1', 'K', 'T1'), 2, 1) UNSAT 4s
+21 ('H3', False, None, 'after', ('K', 'T1', 'K'), 1, 1) TIMEOUT 61s
+25 ('H3', False, None, 'after', ('T0', 'T1', 'K'), 1, 1) TIMEOUT 74s
+29 ('H3', False, None, 'after', ('T2', 'T1', 'K'), 1, 1) TIMEOUT 79s
+33 ('H3', False, None, 'after', ('T1', 'T1', 'K'), 2, 1) UNSAT 3s
+37 ('H3', False, None, 'after', ('K', 'T1', 'T1'), 1, 1) UNSAT 3s
+41 ('H3', False, None, 'after', ('K', 'T1', 'T1'), 2, 1) UNSAT 3s
+45 ('H3', False, None, 'after', ('T0', 'T1', 'T1'), 1, 1) SAT 50s
+57 ('H3', False, None, 'after', ('T0', 'T1', 'T1'), 2, 1) UNSAT 3s
+69 ('H3', True, None, 'after', ('K', 'T1'), 1, 2) UNSAT 2s
+73 ('H3', True, None, 'after', ('T1', 'T1'), 1, 2) UNSAT 3s
+77 ('H3', True, None, 'after', ('T1', 'T1'), 2, 2) UNSAT 3s
+81 ('H2', False, '3o', None, ('T0', 'K', 'K'), 1, 2) UNSAT 1s
+85 ('H2', False, '3o', None, ('T1', 'K', 'K'), 2, 2) TIMEOUT 86s
+89 ('H2', False, '3o', None, ('T1', 'T1', 'K'), 1, 2) UNSAT 2s
+93 ('H2', False, '3o', None, ('T0', 'T1', 'K'), 2, 2) TIMEOUT 73s
+97 ('H2', False, '3o', None, ('T2', 'T1', 'K'), 2, 2) SAT 34s
+101 ('H2', False, '3o', None, ('T2', 'K', 'prev'), 2, 1) SAT 15s
+111 ('H3', False, None, 'after', ('T0', 'K', 'T2'), 1, 2) UNSAT 2s
+115 ('H3', False, None, 'after', ('T2', 'K', 'T2'), 1, 2) UNSAT 3s
+119 ('H3', False, None, 'after', ('T1', 'K', 'T2'), 2, 2) UNSAT 3s
+123 ('H3', False, None, 'after', ('K', 'T2', 'K'), 1, 2) UNSAT 3s
+127 ('H3', False, None, 'after', ('T0', 'T2', 'K'), 1, 2) UNSAT 2s
+131 ('H3', False, None, 'after', ('T2', 'T2', 'K'), 1, 2) UNSAT 3s
+135 ('H3', False, None, 'after', ('T1', 'T2', 'K'), 2, 2) UNSAT 3s
+139 ('H3', False, None, 'after', ('K', 'T1', 'T2'), 1, 2) UNSAT 3s
+143 ('H3', False, None, 'after', ('K', 'T1', 'T2'), 2, 2) UNSAT 3s
+147 ('H3', False, None, 'after', ('T0', 'T1', 'T2'), 1, 2) UNSAT 2s
+159 ('H3', False, None, 'after', ('T0', 'T1', 'T2'), 2, 2) UNSAT 3s
+171 ('H3', True, None, 'after', ('K', 'T2'), 1, 1) UNSAT 2s
+175 ('H3', True, None, 'after', ('T1', 'T2'), 1, 1) UNSAT 3s
+179 ('H3', True, None, 'after', ('T1', 'T2'), 2, 1) UNSAT 3s
+# shard 1/4 done

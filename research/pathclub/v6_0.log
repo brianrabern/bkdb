@@ -1,0 +1,3 @@
+0 ('H3', False, None, 'after', ('T0', 'KK', 'T1'), 1, 1) SAT 39s
+4 ('H3', False, None, 'after', ('T1', 'KK', 'T1'), 1, 1) TIMEOUT 45s
+8 ('H3', False, None, 'after', ('T2', 'KK', 'T1'), 1, 1) SAT 53s

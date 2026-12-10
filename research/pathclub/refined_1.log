@@ -1,0 +1,47 @@
+1 ('H2', False, '3o', None, ('T1', 'K', 'K'), 2, 1) SAT 279s
+5 ('H2', False, '3o', None, ('T1', 'T1', 'K'), 2, 1) SAT 42s
+9 ('H3', False, None, 'after', ('T0', 'K', 'T1'), 1, 1) SAT 87s
+13 ('H3', False, None, 'after', ('T2', 'K', 'T1'), 1, 1) SAT 46s
+17 ('H3', False, None, 'after', ('T1', 'K', 'T1'), 2, 1) SAT 197s
+21 ('H3', False, None, 'after', ('K', 'T1', 'K'), 1, 1) SAT 334s
+25 ('H3', False, None, 'after', ('T0', 'T1', 'K'), 1, 1) SAT 48s
+29 ('H3', False, None, 'after', ('T2', 'T1', 'K'), 1, 1) SAT 227s
+33 ('H3', False, None, 'after', ('T1', 'T1', 'K'), 2, 1) SAT 130s
+37 ('H3', False, None, 'after', ('K', 'T1', 'T1'), 1, 1) SAT 77s
+41 ('H3', False, None, 'after', ('K', 'T1', 'T1'), 2, 1) SAT 19s
+45 ('H3', False, None, 'after', ('T0', 'T1', 'T1'), 1, 1) SAT 12s
+49 ('H3', False, None, 'after', ('T1', 'T1', 'T1'), 1, 1) UNSAT 1s
+53 ('H3', False, None, 'after', ('T2', 'T1', 'T1'), 1, 1) UNSAT 1s
+57 ('H3', False, None, 'after', ('T0', 'T1', 'T1'), 2, 1) SAT 23s
+61 ('H3', False, None, 'after', ('T1', 'T1', 'T1'), 2, 1) UNSAT 1s
+65 ('H3', False, None, 'after', ('T2', 'T1', 'T1'), 2, 1) UNSAT 1s
+69 ('H3', True, None, 'after', ('K', 'T1'), 1, 2) SAT 73s
+73 ('H3', True, None, 'after', ('T1', 'T1'), 1, 2) SAT 57s
+77 ('H3', True, None, 'after', ('T1', 'T1'), 2, 2) SAT 15s
+81 ('H2', False, '3o', None, ('T0', 'K', 'K'), 1, 2) SAT 5s
+85 ('H2', False, '3o', None, ('T1', 'K', 'K'), 2, 2) SAT 51s
+89 ('H2', False, '3o', None, ('T1', 'T1', 'K'), 1, 2) SAT 29s
+93 ('H2', False, '3o', None, ('T0', 'T1', 'K'), 2, 2) SAT 49s
+97 ('H2', False, '3o', None, ('T2', 'T1', 'K'), 2, 2) SAT 8s
+101 ('H2', False, '3o', None, ('T2', 'K', 'prev'), 2, 1) SAT 6s
+105 ('H2', False, '3o', None, ('T0', 'T2', 'prev'), 2, 1) SAT 35s
+109 ('H2', False, '3o', None, ('T2', 'T2', 'prev'), 2, 1) UNSAT 0s
+113 ('H3', False, None, 'after', ('T1', 'K', 'T2'), 1, 2) SAT 91s
+117 ('H3', False, None, 'after', ('T0', 'K', 'T2'), 2, 2) SAT 35s
+121 ('H3', False, None, 'after', ('T2', 'K', 'T2'), 2, 2) SAT 15s
+125 ('H3', False, None, 'after', ('K', 'T2', 'K'), 2, 2) SAT 54s
+129 ('H3', False, None, 'after', ('T1', 'T2', 'K'), 1, 2) SAT 181s
+133 ('H3', False, None, 'after', ('T0', 'T2', 'K'), 2, 2) SAT 11s
+137 ('H3', False, None, 'after', ('T2', 'T2', 'K'), 2, 2) SAT 37s
+141 ('H3', False, None, 'after', ('K', 'T2', 'T2'), 1, 2) SAT 26s
+145 ('H3', False, None, 'after', ('K', 'T2', 'T2'), 2, 2) SAT 19s
+149 ('H3', False, None, 'after', ('T0', 'T2', 'T2'), 1, 2) SAT 15s
+153 ('H3', False, None, 'after', ('T1', 'T2', 'T2'), 1, 2) UNSAT 1s
+157 ('H3', False, None, 'after', ('T2', 'T2', 'T2'), 1, 2) UNSAT 1s
+161 ('H3', False, None, 'after', ('T0', 'T2', 'T2'), 2, 2) SAT 9s
+165 ('H3', False, None, 'after', ('T1', 'T2', 'T2'), 2, 2) UNSAT 1s
+169 ('H3', False, None, 'after', ('T2', 'T2', 'T2'), 2, 2) UNSAT 1s
+173 ('H3', True, None, 'after', ('K', 'T2'), 2, 1) SAT 15s
+177 ('H3', True, None, 'after', ('T2', 'T2'), 1, 1) SAT 74s
+181 ('H3', True, None, 'after', ('T2', 'T2'), 2, 1) SAT 55s
+# shard 1/4 done

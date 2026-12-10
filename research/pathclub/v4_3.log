@@ -1,0 +1,8 @@
+3 ('H3', False, None, 'after', ('T0', 'KT', 'T2'), 1, 1) SAT 8s
+7 ('H3', False, None, 'after', ('T1', 'KT', 'T2'), 1, 1) SAT 103s
+11 ('H3', False, None, 'after', ('T2', 'KT', 'T2'), 1, 1) SAT 49s
+15 ('H3', False, None, 'after', ('KK', 'T1', 'KT'), 1, 1) UNSAT 4s
+19 ('H3', False, None, 'after', ('K0', 'T2', 'KT'), 1, 1) SAT 50s
+23 ('H3', False, None, 'after', ('KT', 'T2', 'KT'), 1, 1) UNSAT 3s
+27 ('H3', False, None, 'after', ('T0', 'T2', 'KT'), 1, 1) SAT 23s
+31 ('H3', False, None, 'after', ('T1', 'T2', 'KT'), 1, 1) SAT 28s

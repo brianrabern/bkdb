@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS claims (
   id        INTEGER PRIMARY KEY,
   slug      TEXT UNIQUE NOT NULL,
   statement TEXT NOT NULL,
-  status    TEXT NOT NULL,             -- 'proved' | 'computer-verified' | 'evidence' | 'conjecture' | 'unsourced' | 'retracted' | 'known'
+  status    TEXT NOT NULL,             -- 'proved' | 'argued' | 'computed' | 'argued+computed' | 'computer-verified' | 'partial' | 'open' | 'dead-end' | 'evidence' | 'conjecture' | 'unsourced' | 'retracted' | 'known'
   depends   TEXT,                      -- JSON list of claim slugs / run slugs / census slugs
   proof     TEXT,                      -- short proof or pointer
   source    TEXT,

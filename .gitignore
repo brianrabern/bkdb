@@ -7,3 +7,4 @@ gr2state_*.jsonl
 *.log
 __pycache__/
 !data/logs/*.log
+!research/**/*.log

@@ -1,0 +1,19 @@
+2 ('H3', False, None, 'after', ('T0', 'KK', 'T2'), 1, 1) SAT 34s
+6 ('H3', False, None, 'after', ('T1', 'KK', 'T2'), 1, 1) SAT 79s
+10 ('H3', False, None, 'after', ('T2', 'KK', 'T2'), 1, 1) SAT 444s
+18 ('H3', False, None, 'after', ('K0', 'T2', 'KK'), 1, 1) SAT 768s
+22 ('H3', False, None, 'after', ('KT', 'T2', 'KK'), 1, 1) UNSAT 9s
+26 ('H3', False, None, 'after', ('T0', 'T2', 'KK'), 1, 1) SAT 408s
+30 ('H3', False, None, 'after', ('T1', 'T2', 'KK'), 1, 1) SAT 88s
+34 ('H3', False, None, 'after', ('T2', 'T2', 'KK'), 1, 1) SAT 78s
+38 ('H3', False, None, 'after', ('T0', 'T2', 'T1'), 1, 1) SAT 136s
+42 ('H2', False, '3o', None, ('T0', 'KT', 'KK'), 2, 2) UNSAT 6s
+46 ('H2', False, '3o', None, ('T1', 'KT', 'KK'), 2, 2) UNSAT 20s
+50 ('H2', False, '3o', None, ('T2', 'KT', 'KK'), 2, 2) UNSAT 15s
+54 ('H2', False, '3o', None, ('T0', 'T2', 'KK'), 2, 2) TIMEOUT 900s
+58 ('H2', False, '3o', None, ('T1', 'T2', 'KK'), 2, 2) SAT 305s
+62 ('H2', False, '3o', None, ('T2', 'T2', 'KK'), 2, 2) SAT 59s
+66 ('H2', False, '3o', None, ('T1', 'KK', 'prev'), 2, 1) SAT 61s
+70 ('H2', False, '3o', None, ('K0', 'T1', 'prev'), 2, 1) SAT 8s
+74 ('H2', False, '3o', None, ('KK', 'T2', 'prev'), 2, 1) UNSAT 5s
+# shard 2/4 done; total 76, skipped as already UNSAT 7

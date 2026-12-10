@@ -2,9 +2,14 @@
 
 Goal: every number we would put in a paper can be regenerated and re-checked from this repo with one command.
 
+**Start here:** `docs/STATUS.md` (findings, milestone ladder M0–M6, rules of evidence, known traps, plan) and
+`claims.json` (the ledger). Current headline (Dec 2026): χ = Δ = 9 ⇒ K6 is *argued*, with one open gap
+(Lemma 9′ for path clubs); the 7-mules-with-α ≤ 3 result is *computed*; full BK has no viable route.
+Research scripts and runs from Oct–Nov are in `research/` (see `research/README.md`, which also lists assets not yet here).
+
 ## Layout
     schema.sql            tables: sources, graphs, configs, censuses, census_members, runs, claims
-    claims.json           the claims ledger (edit by hand; status: proved / computer-verified / evidence /
+    claims.json           the claims ledger (edit by hand; status: proved / argued / computed / open / dead-end / computer-verified / evidence /
                           conjecture / known / unsourced / retracted)
     data/                 raw inputs (append-only):
       catalogue/          our d1-AT minimal graphs (6–9 v), orbit14 killers
@@ -13,6 +18,8 @@ Goal: every number we would put in a paper can be regenerated and re-checked fro
       logs/               run logs + the script version that produced them
     bkdb/                 python package (networkx, stdlib sqlite3)
     bk.sqlite             DERIVED — rebuild any time; not the source of truth
+    docs/STATUS.md        status + handoff (snapshot of the Claude Doc)
+    research/             Oct–Nov research scripts, runs, SAT witnesses
 
 ## New machine
     git clone https://github.com/brianrabern/bkdb.git && cd bkdb && bash scripts/setup.sh    # ~5 min

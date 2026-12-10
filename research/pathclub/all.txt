@@ -1,0 +1,285 @@
+0 ('H1', False, None, None, ('K', 'K'), 1, 1) UNSAT 0s
+2 ('H1', False, None, None, ('K', 'K'), 2, 1) UNSAT 1s
+4 ('H1', False, None, None, ('T', 'K'), 1, 1) UNSAT 0s
+6 ('H1', False, None, None, ('T', 'K'), 2, 1) UNSAT 1s
+8 ('H1', False, None, None, ('K', 'T'), 1, 1) UNSAT 0s
+10 ('H1', False, None, None, ('K', 'T'), 2, 1) UNSAT 0s
+12 ('H1', False, None, None, ('T', 'T'), 1, 1) UNSAT 0s
+14 ('H1', False, None, None, ('T', 'T'), 2, 1) UNSAT 0s
+16 ('H1', False, None, None, ('K', 'prev'), 1, 1) UNSAT 0s
+18 ('H1', False, None, None, ('T', 'prev'), 1, 1) UNSAT 0s
+20 ('H2', False, '3o', None, ('K', 'K', 'K'), 1, 1) UNSAT 1s
+22 ('H2', False, '3o', None, ('K', 'K', 'K'), 2, 1) UNSAT 1s
+24 ('H2', False, '3o', None, ('T', 'K', 'K'), 1, 1) UNSAT 1s
+26 ('H2', False, '3o', None, ('T', 'K', 'K'), 2, 1) SAT 11s
+28 ('H2', False, '3o', None, ('K', 'T', 'K'), 1, 1) UNSAT 1s
+30 ('H2', False, '3o', None, ('K', 'T', 'K'), 2, 1) UNSAT 2s
+32 ('H2', False, '3o', None, ('T', 'T', 'K'), 1, 1) UNSAT 0s
+34 ('H2', False, '3o', None, ('T', 'T', 'K'), 2, 1) SAT 140s
+36 ('H2', False, '3o', None, ('K', 'K', 'T'), 1, 1) UNSAT 0s
+38 ('H2', False, '3o', None, ('K', 'K', 'T'), 2, 1) UNSAT 1s
+40 ('H2', False, '3o', None, ('T', 'K', 'T'), 1, 1) UNSAT 0s
+42 ('H2', False, '3o', None, ('T', 'K', 'T'), 2, 1) UNSAT 0s
+44 ('H2', False, '3o', None, ('K', 'T', 'T'), 1, 1) UNSAT 0s
+46 ('H2', False, '3o', None, ('K', 'T', 'T'), 2, 1) UNSAT 0s
+48 ('H2', False, '3o', None, ('T', 'T', 'T'), 1, 1) UNSAT 0s
+50 ('H2', False, '3o', None, ('T', 'T', 'T'), 2, 1) UNSAT 0s
+52 ('H2', False, '3o', None, ('K', 'K', 'prev'), 1, 1) UNSAT 1s
+54 ('H2', False, '3o', None, ('T', 'K', 'prev'), 1, 1) UNSAT 1s
+56 ('H2', False, '3o', None, ('K', 'T', 'prev'), 1, 1) UNSAT 0s
+58 ('H2', False, '3o', None, ('T', 'T', 'prev'), 1, 1) UNSAT 0s
+60 ('H2', False, 'P3o', None, ('K', 'K', 'K'), 1, 1) UNSAT 0s
+62 ('H2', False, 'P3o', None, ('K', 'K', 'K'), 2, 1) UNSAT 0s
+64 ('H2', False, 'P3o', None, ('T', 'K', 'K'), 1, 1) UNSAT 0s
+66 ('H2', False, 'P3o', None, ('T', 'K', 'K'), 2, 1) UNSAT 0s
+68 ('H2', False, 'P3o', None, ('K', 'T', 'K'), 1, 1) UNSAT 0s
+70 ('H2', False, 'P3o', None, ('K', 'T', 'K'), 2, 1) UNSAT 0s
+72 ('H2', False, 'P3o', None, ('T', 'T', 'K'), 1, 1) UNSAT 0s
+74 ('H2', False, 'P3o', None, ('T', 'T', 'K'), 2, 1) UNSAT 0s
+76 ('H2', False, 'P3o', None, ('K', 'K', 'T'), 1, 1) UNSAT 0s
+78 ('H2', False, 'P3o', None, ('K', 'K', 'T'), 2, 1) UNSAT 0s
+80 ('H2', False, 'P3o', None, ('T', 'K', 'T'), 1, 1) UNSAT 0s
+82 ('H2', False, 'P3o', None, ('T', 'K', 'T'), 2, 1) UNSAT 0s
+84 ('H2', False, 'P3o', None, ('K', 'T', 'T'), 1, 1) UNSAT 0s
+86 ('H2', False, 'P3o', None, ('K', 'T', 'T'), 2, 1) UNSAT 0s
+88 ('H2', False, 'P3o', None, ('T', 'T', 'T'), 1, 1) UNSAT 0s
+90 ('H2', False, 'P3o', None, ('T', 'T', 'T'), 2, 1) UNSAT 0s
+92 ('H2', False, 'P3o', None, ('K', 'K', 'prev'), 1, 1) UNSAT 0s
+94 ('H2', False, 'P3o', None, ('T', 'K', 'prev'), 1, 1) UNSAT 0s
+96 ('H2', False, 'P3o', None, ('K', 'T', 'prev'), 1, 1) UNSAT 0s
+98 ('H2', False, 'P3o', None, ('T', 'T', 'prev'), 1, 1) UNSAT 0s
+100 ('H3', False, None, 'before', ('K', 'K', 'K'), 1, 1) UNSAT 1s
+102 ('H3', False, None, 'before', ('K', 'K', 'K'), 2, 1) UNSAT 2s
+104 ('H3', False, None, 'before', ('T', 'K', 'K'), 1, 1) UNSAT 1s
+106 ('H3', False, None, 'before', ('T', 'K', 'K'), 2, 1) UNSAT 2s
+108 ('H3', False, None, 'before', ('K', 'K', 'T'), 1, 1) UNSAT 1s
+110 ('H3', False, None, 'before', ('K', 'K', 'T'), 2, 1) UNSAT 1s
+112 ('H3', False, None, 'before', ('T', 'K', 'T'), 1, 1) UNSAT 0s
+114 ('H3', False, None, 'before', ('T', 'K', 'T'), 2, 1) UNSAT 2s
+116 ('H3', False, None, 'before', ('K', 'K', 'prev'), 1, 1) UNSAT 1s
+118 ('H3', False, None, 'before', ('T', 'K', 'prev'), 1, 1) UNSAT 1s
+120 ('H3', False, None, 'before', ('K', 'T', 'K'), 1, 1) UNSAT 1s
+122 ('H3', False, None, 'before', ('K', 'T', 'K'), 2, 1) UNSAT 2s
+124 ('H3', False, None, 'before', ('T', 'T', 'K'), 1, 1) UNSAT 0s
+126 ('H3', False, None, 'before', ('T', 'T', 'K'), 2, 1) UNSAT 2s
+128 ('H3', False, None, 'before', ('K', 'T', 'T'), 1, 1) UNSAT 0s
+130 ('H3', False, None, 'before', ('K', 'T', 'T'), 2, 1) UNSAT 1s
+132 ('H3', False, None, 'before', ('T', 'T', 'T'), 1, 1) UNSAT 0s
+134 ('H3', False, None, 'before', ('T', 'T', 'T'), 2, 1) UNSAT 1s
+136 ('H3', False, None, 'before', ('K', 'T', 'prev'), 1, 1) UNSAT 0s
+138 ('H3', False, None, 'before', ('T', 'T', 'prev'), 1, 1) UNSAT 0s
+140 ('H3', False, None, 'before', ('K', 'prev', 'K'), 1, 1) UNSAT 1s
+142 ('H3', False, None, 'before', ('T', 'prev', 'K'), 1, 1) UNSAT 1s
+144 ('H3', False, None, 'before', ('K', 'prev', 'T'), 1, 1) UNSAT 1s
+146 ('H3', False, None, 'before', ('T', 'prev', 'T'), 1, 1) UNSAT 0s
+148 ('H3', False, None, 'before', ('K', 'prev', 'prev'), 1, 1) UNSAT 0s
+150 ('H3', False, None, 'after', ('K', 'K', 'K'), 1, 1) UNSAT 2s
+152 ('H3', False, None, 'after', ('K', 'K', 'K'), 2, 1) UNSAT 3s
+154 ('H3', False, None, 'after', ('T', 'K', 'K'), 1, 1) UNSAT 1s
+156 ('H3', False, None, 'after', ('T', 'K', 'K'), 2, 1) UNSAT 3s
+158 ('H3', False, None, 'after', ('K', 'K', 'T'), 1, 1) UNSAT 1s
+160 ('H3', False, None, 'after', ('K', 'K', 'T'), 2, 1) UNSAT 2s
+162 ('H3', False, None, 'after', ('T', 'K', 'T'), 1, 1) SAT 139s
+164 ('H3', False, None, 'after', ('T', 'K', 'T'), 2, 1) SAT 25s
+166 ('H3', False, None, 'after', ('K', 'T', 'K'), 1, 1) SAT 33s
+168 ('H3', False, None, 'after', ('K', 'T', 'K'), 2, 1) SAT 87s
+170 ('H3', False, None, 'after', ('T', 'T', 'K'), 1, 1) SAT 8s
+172 ('H3', False, None, 'after', ('T', 'T', 'K'), 2, 1) SAT 55s
+174 ('H3', False, None, 'after', ('K', 'T', 'T'), 1, 1) SAT 11s
+176 ('H3', False, None, 'after', ('K', 'T', 'T'), 2, 1) SAT 32s
+178 ('H3', False, None, 'after', ('T', 'T', 'T'), 1, 1) SAT 27s
+180 ('H3', False, None, 'after', ('T', 'T', 'T'), 2, 1) SAT 7s
+182 ('H3', False, None, 'after', ('K', 'prev', 'K'), 1, 1) UNSAT 1s
+184 ('H3', False, None, 'after', ('T', 'prev', 'K'), 1, 1) UNSAT 1s
+186 ('H3', False, None, 'after', ('K', 'prev', 'T'), 1, 1) UNSAT 0s
+188 ('H3', False, None, 'after', ('T', 'prev', 'T'), 1, 1) UNSAT 0s
+190 ('H1', True, None, None, ('K',), 1, 1) UNSAT 0s
+192 ('H1', True, None, None, ('K',), 2, 1) UNSAT 1s
+194 ('H1', True, None, None, ('T',), 1, 1) UNSAT 0s
+196 ('H1', True, None, None, ('T',), 2, 1) UNSAT 0s
+198 ('H1', True, None, None, ('prev',), 1, 1) UNSAT 0s
+200 ('H2', True, '3o', None, ('K', 'K'), 1, 1) UNSAT 1s
+202 ('H2', True, '3o', None, ('K', 'K'), 2, 1) UNSAT 2s
+204 ('H2', True, '3o', None, ('T', 'K'), 1, 1) UNSAT 0s
+206 ('H2', True, '3o', None, ('T', 'K'), 2, 1) UNSAT 3s
+208 ('H2', True, '3o', None, ('K', 'T'), 1, 1) UNSAT 0s
+210 ('H2', True, '3o', None, ('K', 'T'), 2, 1) UNSAT 0s
+212 ('H2', True, '3o', None, ('T', 'T'), 1, 1) UNSAT 0s
+214 ('H2', True, '3o', None, ('T', 'T'), 2, 1) UNSAT 0s
+216 ('H2', True, '3o', None, ('K', 'prev'), 1, 1) UNSAT 1s
+218 ('H2', True, '3o', None, ('T', 'prev'), 1, 1) UNSAT 0s
+220 ('H2', True, 'P3o', None, ('K', 'K'), 1, 1) UNSAT 0s
+222 ('H2', True, 'P3o', None, ('K', 'K'), 2, 1) UNSAT 0s
+224 ('H2', True, 'P3o', None, ('T', 'K'), 1, 1) UNSAT 0s
+226 ('H2', True, 'P3o', None, ('T', 'K'), 2, 1) UNSAT 0s
+228 ('H2', True, 'P3o', None, ('K', 'T'), 1, 1) UNSAT 0s
+230 ('H2', True, 'P3o', None, ('K', 'T'), 2, 1) UNSAT 0s
+232 ('H2', True, 'P3o', None, ('T', 'T'), 1, 1) UNSAT 0s
+234 ('H2', True, 'P3o', None, ('T', 'T'), 2, 1) UNSAT 0s
+236 ('H2', True, 'P3o', None, ('K', 'prev'), 1, 1) UNSAT 0s
+238 ('H2', True, 'P3o', None, ('T', 'prev'), 1, 1) UNSAT 0s
+240 ('H3', True, None, 'before', ('K', 'K'), 1, 1) UNSAT 1s
+242 ('H3', True, None, 'before', ('K', 'K'), 2, 1) UNSAT 2s
+244 ('H3', True, None, 'before', ('K', 'T'), 1, 1) UNSAT 0s
+246 ('H3', True, None, 'before', ('K', 'T'), 2, 1) UNSAT 1s
+248 ('H3', True, None, 'before', ('K', 'prev'), 1, 1) UNSAT 1s
+250 ('H3', True, None, 'before', ('T', 'K'), 1, 1) UNSAT 0s
+252 ('H3', True, None, 'before', ('T', 'K'), 2, 1) UNSAT 1s
+254 ('H3', True, None, 'before', ('T', 'T'), 1, 1) UNSAT 0s
+256 ('H3', True, None, 'before', ('T', 'T'), 2, 1) UNSAT 1s
+258 ('H3', True, None, 'before', ('T', 'prev'), 1, 1) UNSAT 0s
+260 ('H3', True, None, 'before', ('prev', 'K'), 1, 1) UNSAT 1s
+262 ('H3', True, None, 'before', ('prev', 'T'), 1, 1) UNSAT 0s
+264 ('H3', True, None, 'before', ('prev', 'prev'), 1, 1) UNSAT 0s
+266 ('H3', True, None, 'after', ('K', 'K'), 1, 2) UNSAT 2s
+268 ('H3', True, None, 'after', ('K', 'K'), 2, 2) UNSAT 5s
+270 ('H3', True, None, 'after', ('K', 'T'), 1, 2) SAT 14s
+272 ('H3', True, None, 'after', ('K', 'T'), 2, 2) SAT 19s
+274 ('H3', True, None, 'after', ('T', 'K'), 1, 2) UNSAT 9s
+276 ('H3', True, None, 'after', ('T', 'K'), 2, 2) UNSAT 16s
+278 ('H3', True, None, 'after', ('T', 'T'), 1, 2) SAT 7s
+280 ('H3', True, None, 'after', ('T', 'T'), 2, 2) SAT 6s
+282 ('H3', True, None, 'after', ('prev', 'K'), 2, 1) UNSAT 1s
+284 ('H3', True, None, 'after', ('prev', 'T'), 2, 1) UNSAT 0s
+1 ('H1', False, None, None, ('K', 'K'), 1, 2) UNSAT 1s
+3 ('H1', False, None, None, ('K', 'K'), 2, 2) UNSAT 1s
+5 ('H1', False, None, None, ('T', 'K'), 1, 2) UNSAT 1s
+7 ('H1', False, None, None, ('T', 'K'), 2, 2) UNSAT 4s
+9 ('H1', False, None, None, ('K', 'T'), 1, 2) UNSAT 0s
+11 ('H1', False, None, None, ('K', 'T'), 2, 2) UNSAT 0s
+13 ('H1', False, None, None, ('T', 'T'), 1, 2) UNSAT 0s
+15 ('H1', False, None, None, ('T', 'T'), 2, 2) UNSAT 0s
+17 ('H1', False, None, None, ('K', 'prev'), 2, 1) UNSAT 0s
+19 ('H1', False, None, None, ('T', 'prev'), 2, 1) UNSAT 1s
+21 ('H2', False, '3o', None, ('K', 'K', 'K'), 1, 2) UNSAT 3s
+23 ('H2', False, '3o', None, ('K', 'K', 'K'), 2, 2) UNSAT 9s
+25 ('H2', False, '3o', None, ('T', 'K', 'K'), 1, 2) SAT 14s
+27 ('H2', False, '3o', None, ('T', 'K', 'K'), 2, 2) SAT 78s
+29 ('H2', False, '3o', None, ('K', 'T', 'K'), 1, 2) UNSAT 2s
+31 ('H2', False, '3o', None, ('K', 'T', 'K'), 2, 2) UNSAT 2s
+33 ('H2', False, '3o', None, ('T', 'T', 'K'), 1, 2) SAT 5s
+35 ('H2', False, '3o', None, ('T', 'T', 'K'), 2, 2) SAT 16s
+37 ('H2', False, '3o', None, ('K', 'K', 'T'), 1, 2) UNSAT 1s
+39 ('H2', False, '3o', None, ('K', 'K', 'T'), 2, 2) UNSAT 1s
+41 ('H2', False, '3o', None, ('T', 'K', 'T'), 1, 2) UNSAT 1s
+43 ('H2', False, '3o', None, ('T', 'K', 'T'), 2, 2) UNSAT 1s
+45 ('H2', False, '3o', None, ('K', 'T', 'T'), 1, 2) UNSAT 0s
+47 ('H2', False, '3o', None, ('K', 'T', 'T'), 2, 2) UNSAT 0s
+49 ('H2', False, '3o', None, ('T', 'T', 'T'), 1, 2) UNSAT 0s
+51 ('H2', False, '3o', None, ('T', 'T', 'T'), 2, 2) UNSAT 0s
+53 ('H2', False, '3o', None, ('K', 'K', 'prev'), 2, 1) UNSAT 14s
+55 ('H2', False, '3o', None, ('T', 'K', 'prev'), 2, 1) SAT 42s
+57 ('H2', False, '3o', None, ('K', 'T', 'prev'), 2, 1) SAT 45s
+59 ('H2', False, '3o', None, ('T', 'T', 'prev'), 2, 1) SAT 8s
+61 ('H2', False, 'P3o', None, ('K', 'K', 'K'), 1, 2) UNSAT 0s
+63 ('H2', False, 'P3o', None, ('K', 'K', 'K'), 2, 2) UNSAT 0s
+65 ('H2', False, 'P3o', None, ('T', 'K', 'K'), 1, 2) UNSAT 0s
+67 ('H2', False, 'P3o', None, ('T', 'K', 'K'), 2, 2) UNSAT 0s
+69 ('H2', False, 'P3o', None, ('K', 'T', 'K'), 1, 2) UNSAT 0s
+71 ('H2', False, 'P3o', None, ('K', 'T', 'K'), 2, 2) UNSAT 0s
+73 ('H2', False, 'P3o', None, ('T', 'T', 'K'), 1, 2) UNSAT 0s
+75 ('H2', False, 'P3o', None, ('T', 'T', 'K'), 2, 2) UNSAT 0s
+77 ('H2', False, 'P3o', None, ('K', 'K', 'T'), 1, 2) UNSAT 0s
+79 ('H2', False, 'P3o', None, ('K', 'K', 'T'), 2, 2) UNSAT 0s
+81 ('H2', False, 'P3o', None, ('T', 'K', 'T'), 1, 2) UNSAT 0s
+83 ('H2', False, 'P3o', None, ('T', 'K', 'T'), 2, 2) UNSAT 0s
+85 ('H2', False, 'P3o', None, ('K', 'T', 'T'), 1, 2) UNSAT 0s
+87 ('H2', False, 'P3o', None, ('K', 'T', 'T'), 2, 2) UNSAT 0s
+89 ('H2', False, 'P3o', None, ('T', 'T', 'T'), 1, 2) UNSAT 0s
+91 ('H2', False, 'P3o', None, ('T', 'T', 'T'), 2, 2) UNSAT 0s
+93 ('H2', False, 'P3o', None, ('K', 'K', 'prev'), 2, 1) UNSAT 0s
+95 ('H2', False, 'P3o', None, ('T', 'K', 'prev'), 2, 1) UNSAT 0s
+97 ('H2', False, 'P3o', None, ('K', 'T', 'prev'), 2, 1) UNSAT 0s
+99 ('H2', False, 'P3o', None, ('T', 'T', 'prev'), 2, 1) UNSAT 0s
+101 ('H3', False, None, 'before', ('K', 'K', 'K'), 1, 2) UNSAT 2s
+103 ('H3', False, None, 'before', ('K', 'K', 'K'), 2, 2) UNSAT 2s
+105 ('H3', False, None, 'before', ('T', 'K', 'K'), 1, 2) UNSAT 2s
+107 ('H3', False, None, 'before', ('T', 'K', 'K'), 2, 2) UNSAT 7s
+109 ('H3', False, None, 'before', ('K', 'K', 'T'), 1, 2) UNSAT 1s
+111 ('H3', False, None, 'before', ('K', 'K', 'T'), 2, 2) UNSAT 1s
+113 ('H3', False, None, 'before', ('T', 'K', 'T'), 1, 2) UNSAT 1s
+115 ('H3', False, None, 'before', ('T', 'K', 'T'), 2, 2) UNSAT 2s
+117 ('H3', False, None, 'before', ('K', 'K', 'prev'), 2, 1) UNSAT 1s
+119 ('H3', False, None, 'before', ('T', 'K', 'prev'), 2, 1) UNSAT 4s
+121 ('H3', False, None, 'before', ('K', 'T', 'K'), 1, 2) UNSAT 1s
+123 ('H3', False, None, 'before', ('K', 'T', 'K'), 2, 2) UNSAT 1s
+125 ('H3', False, None, 'before', ('T', 'T', 'K'), 1, 2) UNSAT 1s
+127 ('H3', False, None, 'before', ('T', 'T', 'K'), 2, 2) UNSAT 0s
+129 ('H3', False, None, 'before', ('K', 'T', 'T'), 1, 2) UNSAT 0s
+131 ('H3', False, None, 'before', ('K', 'T', 'T'), 2, 2) UNSAT 0s
+133 ('H3', False, None, 'before', ('T', 'T', 'T'), 1, 2) UNSAT 0s
+135 ('H3', False, None, 'before', ('T', 'T', 'T'), 2, 2) UNSAT 0s
+137 ('H3', False, None, 'before', ('K', 'T', 'prev'), 2, 1) UNSAT 0s
+139 ('H3', False, None, 'before', ('T', 'T', 'prev'), 2, 1) UNSAT 0s
+141 ('H3', False, None, 'before', ('K', 'prev', 'K'), 1, 2) UNSAT 1s
+143 ('H3', False, None, 'before', ('T', 'prev', 'K'), 1, 2) UNSAT 1s
+145 ('H3', False, None, 'before', ('K', 'prev', 'T'), 1, 2) UNSAT 0s
+147 ('H3', False, None, 'before', ('T', 'prev', 'T'), 1, 2) UNSAT 0s
+149 ('H3', False, None, 'before', ('T', 'prev', 'prev'), 1, 1) UNSAT 0s
+151 ('H3', False, None, 'after', ('K', 'K', 'K'), 1, 2) UNSAT 2s
+153 ('H3', False, None, 'after', ('K', 'K', 'K'), 2, 2) UNSAT 2s
+155 ('H3', False, None, 'after', ('T', 'K', 'K'), 1, 2) UNSAT 2s
+157 ('H3', False, None, 'after', ('T', 'K', 'K'), 2, 2) UNSAT 7s
+159 ('H3', False, None, 'after', ('K', 'K', 'T'), 1, 2) UNSAT 2s
+161 ('H3', False, None, 'after', ('K', 'K', 'T'), 2, 2) UNSAT 2s
+163 ('H3', False, None, 'after', ('T', 'K', 'T'), 1, 2) SAT 14s
+165 ('H3', False, None, 'after', ('T', 'K', 'T'), 2, 2) SAT 60s
+167 ('H3', False, None, 'after', ('K', 'T', 'K'), 1, 2) SAT 138s
+169 ('H3', False, None, 'after', ('K', 'T', 'K'), 2, 2) SAT 84s
+171 ('H3', False, None, 'after', ('T', 'T', 'K'), 1, 2) SAT 8s
+173 ('H3', False, None, 'after', ('T', 'T', 'K'), 2, 2) SAT 5s
+175 ('H3', False, None, 'after', ('K', 'T', 'T'), 1, 2) SAT 66s
+177 ('H3', False, None, 'after', ('K', 'T', 'T'), 2, 2) SAT 15s
+179 ('H3', False, None, 'after', ('T', 'T', 'T'), 1, 2) SAT 4s
+181 ('H3', False, None, 'after', ('T', 'T', 'T'), 2, 2) SAT 13s
+183 ('H3', False, None, 'after', ('K', 'prev', 'K'), 2, 1) UNSAT 2s
+185 ('H3', False, None, 'after', ('T', 'prev', 'K'), 2, 1) UNSAT 1s
+187 ('H3', False, None, 'after', ('K', 'prev', 'T'), 2, 1) UNSAT 0s
+189 ('H3', False, None, 'after', ('T', 'prev', 'T'), 2, 1) UNSAT 0s
+191 ('H1', True, None, None, ('K',), 1, 2) UNSAT 1s
+193 ('H1', True, None, None, ('K',), 2, 2) UNSAT 2s
+195 ('H1', True, None, None, ('T',), 1, 2) UNSAT 0s
+197 ('H1', True, None, None, ('T',), 2, 2) UNSAT 0s
+199 ('H1', True, None, None, ('prev',), 2, 1) UNSAT 0s
+201 ('H2', True, '3o', None, ('K', 'K'), 1, 2) UNSAT 3s
+203 ('H2', True, '3o', None, ('K', 'K'), 2, 2) UNSAT 3s
+205 ('H2', True, '3o', None, ('T', 'K'), 1, 2) UNSAT 2s
+207 ('H2', True, '3o', None, ('T', 'K'), 2, 2) UNSAT 9s
+209 ('H2', True, '3o', None, ('K', 'T'), 1, 2) UNSAT 1s
+211 ('H2', True, '3o', None, ('K', 'T'), 2, 2) UNSAT 1s
+213 ('H2', True, '3o', None, ('T', 'T'), 1, 2) UNSAT 0s
+215 ('H2', True, '3o', None, ('T', 'T'), 2, 2) UNSAT 0s
+217 ('H2', True, '3o', None, ('K', 'prev'), 2, 1) UNSAT 2s
+219 ('H2', True, '3o', None, ('T', 'prev'), 2, 1) UNSAT 2s
+221 ('H2', True, 'P3o', None, ('K', 'K'), 1, 2) UNSAT 0s
+223 ('H2', True, 'P3o', None, ('K', 'K'), 2, 2) UNSAT 0s
+225 ('H2', True, 'P3o', None, ('T', 'K'), 1, 2) UNSAT 0s
+227 ('H2', True, 'P3o', None, ('T', 'K'), 2, 2) UNSAT 0s
+229 ('H2', True, 'P3o', None, ('K', 'T'), 1, 2) UNSAT 0s
+231 ('H2', True, 'P3o', None, ('K', 'T'), 2, 2) UNSAT 0s
+233 ('H2', True, 'P3o', None, ('T', 'T'), 1, 2) UNSAT 0s
+235 ('H2', True, 'P3o', None, ('T', 'T'), 2, 2) UNSAT 0s
+237 ('H2', True, 'P3o', None, ('K', 'prev'), 2, 1) UNSAT 0s
+239 ('H2', True, 'P3o', None, ('T', 'prev'), 2, 1) UNSAT 0s
+241 ('H3', True, None, 'before', ('K', 'K'), 1, 2) UNSAT 2s
+243 ('H3', True, None, 'before', ('K', 'K'), 2, 2) UNSAT 3s
+245 ('H3', True, None, 'before', ('K', 'T'), 1, 2) UNSAT 0s
+247 ('H3', True, None, 'before', ('K', 'T'), 2, 2) UNSAT 2s
+249 ('H3', True, None, 'before', ('K', 'prev'), 2, 1) UNSAT 1s
+251 ('H3', True, None, 'before', ('T', 'K'), 1, 2) UNSAT 0s
+253 ('H3', True, None, 'before', ('T', 'K'), 2, 2) UNSAT 0s
+255 ('H3', True, None, 'before', ('T', 'T'), 1, 2) UNSAT 0s
+257 ('H3', True, None, 'before', ('T', 'T'), 2, 2) UNSAT 0s
+259 ('H3', True, None, 'before', ('T', 'prev'), 2, 1) UNSAT 0s
+261 ('H3', True, None, 'before', ('prev', 'K'), 1, 2) UNSAT 1s
+263 ('H3', True, None, 'before', ('prev', 'T'), 1, 2) UNSAT 0s
+265 ('H3', True, None, 'after', ('K', 'K'), 1, 1) UNSAT 1s
+267 ('H3', True, None, 'after', ('K', 'K'), 2, 1) UNSAT 3s
+269 ('H3', True, None, 'after', ('K', 'T'), 1, 1) SAT 130s
+271 ('H3', True, None, 'after', ('K', 'T'), 2, 1) SAT 14s
+273 ('H3', True, None, 'after', ('T', 'K'), 1, 1) UNSAT 11s
+275 ('H3', True, None, 'after', ('T', 'K'), 2, 1) UNSAT 14s
+277 ('H3', True, None, 'after', ('T', 'T'), 1, 1) SAT 7s
+279 ('H3', True, None, 'after', ('T', 'T'), 2, 1) SAT 24s
+281 ('H3', True, None, 'after', ('prev', 'K'), 1, 1) UNSAT 1s
+283 ('H3', True, None, 'after', ('prev', 'T'), 1, 1) UNSAT 0s
