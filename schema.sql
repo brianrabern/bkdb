@@ -75,6 +75,7 @@ CREATE TABLE IF NOT EXISTS claims (
   status    TEXT NOT NULL,             -- 'proved' | 'argued' | 'computed' | 'argued+computed' | 'computer-verified' | 'partial' | 'open' | 'dead-end' | 'evidence' | 'conjecture' | 'unsourced' | 'retracted' | 'known'
   depends   TEXT,                      -- JSON list of claim slugs / run slugs / census slugs
   proof     TEXT,                      -- short proof or pointer
+  files     TEXT,                      -- JSON list of repo paths (docs, code, logs) that support the claim
   source    TEXT,
   notes     TEXT
 );

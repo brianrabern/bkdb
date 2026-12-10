@@ -11,6 +11,8 @@ def connect(path=None):
     con = sqlite3.connect(path); con.row_factory = sqlite3.Row
     con.execute('PRAGMA foreign_keys = ON')
     con.executescript(open(os.path.join(ROOT, 'schema.sql')).read())
+    if 'files' not in [r[1] for r in con.execute('PRAGMA table_info(claims)')]:   # migrate pre-Dec-2026 databases
+        con.execute('ALTER TABLE claims ADD COLUMN files TEXT')
     return con
 
 def now(): return datetime.datetime.now().isoformat(timespec='seconds')

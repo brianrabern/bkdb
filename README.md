@@ -5,7 +5,31 @@ Goal: every number we would put in a paper can be regenerated and re-checked fro
 **Start here:** `docs/STATUS.md` (findings, milestone ladder M0–M6, rules of evidence, known traps, plan) and
 `claims.json` (the ledger). Current headline (Dec 2026): χ = Δ = 9 ⇒ K6 is *argued*, with one open gap
 (Lemma 9′ for path clubs); the 7-mules-with-α ≤ 3 result is *computed*; full BK has no viable route.
-Research scripts and runs from Oct–Nov are in `research/` (see `research/README.md`, which also lists assets not yet here).
+
+    bash scripts/verify.sh            # ledger integrity + rebuild + AT certificate sample + tests (~20 s)
+
+| Doc | What |
+| --- | --- |
+| `docs/STATUS.md` | status, handoff and plan (start here) |
+| `docs/K6_REDUCTION.md` | the K6 reduction: Steps 1–3 and the statement of Lemma 9′ |
+| `docs/K2_CLUB_LEMMA9P.md` | Lemma 9′ for K2 clubs: hand reduction + the 17,376-instance computation |
+| `docs/BK_K6_handoff_2026-11-08.md` | the Nov 8 step-by-step log of the K6 programme |
+| `research/README.md` | Oct–Nov research code and runs, and what is still missing from the repo |
+
+## bkdb and Konigsberg
+
+[Konigsberg](https://github.com/brianrabern/konigsberg) is the research harness (agent loop, Lean library,
+empirical tools). bkdb is the BK-specific data and evidence store: reducible-configuration catalogues with
+certificates, censuses, run logs, SAT witnesses, and the claims ledger. Konigsberg should read bkdb, not
+duplicate it: its ledger entries for BK cite bkdb claim slugs and files, and new BK computations land here
+as data with certificates. The Lean statements of the milestones (M0–M6) belong in Konigsberg.
+
+## Ledger rules (checked by `tests/test_claims.py`)
+* Status words: *proved* = written proof with an independent second reading; *argued* = hand argument not yet
+  checked; *computed* = machine result (say how many independent implementations in `notes`); *open*;
+  *dead-end* = a route shown not to work. Older words (computer-verified, known, conjecture, ...) remain.
+* Claims from this project list the repo `files` that support them (paths are checked). Nothing *proved* may depend on a weaker claim.
+* A write-up may cite only ledger entries.
 
 ## Layout
     schema.sql            tables: sources, graphs, configs, censuses, census_members, runs, claims

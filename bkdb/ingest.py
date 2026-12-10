@@ -74,8 +74,9 @@ def import_gr2_logs(con, log_dir, code_path, host):
 def import_claims(con, path):
     n = 0
     for c in json.load(open(path)):
-        con.execute('''INSERT INTO claims(slug,statement,status,depends,proof,source,notes) VALUES(?,?,?,?,?,?,?)
+        con.execute('''INSERT INTO claims(slug,statement,status,depends,proof,files,source,notes) VALUES(?,?,?,?,?,?,?,?)
                        ON CONFLICT(slug) DO UPDATE SET statement=excluded.statement,status=excluded.status,depends=excluded.depends,
-                       proof=excluded.proof,source=excluded.source,notes=excluded.notes''',
-                    (c['slug'], c['statement'], c['status'], json.dumps(c.get('depends', [])), c.get('proof'), c.get('source'), c.get('notes'))); n += 1
+                       proof=excluded.proof,files=excluded.files,source=excluded.source,notes=excluded.notes''',
+                    (c['slug'], c['statement'], c['status'], json.dumps(c.get('depends', [])), c.get('proof'),
+                     json.dumps(c.get('files', [])), c.get('source'), c.get('notes'))); n += 1
     con.commit(); return n
