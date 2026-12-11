@@ -498,3 +498,7 @@ Rabern's code, data and unpublished BK notes are listed in §0.
 - Cranston, Rabern, Conjectures equivalent to the Borodin–Kostochka conjecture that appear weaker, [arXiv 1203.5380](https://arxiv.org/abs/1203.5380)
 - Galindo, McDonald, [arXiv 2408.12693](https://arxiv.org/abs/2408.12693)
 - Chen, The Borodin–Kostochka inequality from degree 750, [arXiv 2611.05423](https://arxiv.org/abs/2611.05423)
+
+### Status log
+
+- **2026-12-11.** Path clubs, attack 2 (Cycle Pairing Lemma) is a dead end: in all 393 stored witnesses X's other three members at the exhausting send share at most 2 club neighbours, and from v3 on all three are arrivals (`trap-cycle-pairing`). Every survivor is the extremal case of CR Lemma 9, and CR's closing step (joinedness to the partner club) cannot apply to a path club, because a vertex of the active K4 has at most 3 P3-neighbours (`pathclub-survivors-L9-extremal`). Remaining attacks: rotation (attack 1) and K2 chains. Details: `research/pathclub/analysis/README.md`.
