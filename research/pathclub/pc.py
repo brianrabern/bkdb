@@ -207,6 +207,7 @@ def expand(inst):
 def run(full, tl=300, flags=None, workers=2):
     kw = build(*full)
     if os.environ.get('DEADEX'): flags = dict(flags or {}, relaxed=True)
+    if os.environ.get('ROT'): flags = dict(flags or {}, rot=True)
     return Model(flags=flags, **kw).solve(tl, workers)
 
 if __name__ == '__main__':

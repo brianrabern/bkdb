@@ -252,6 +252,19 @@ class Model:
                         M.Add(d3 == 2).OnlyEnforceIf(b2); M.Add(d3 != 2).OnlyEnforceIf(b2.Not())
                         if a is not None: M.Add(E[w, I[a]] == E[w, I[b]]).OnlyEnforceIf(b2)
                         for x in interior: M.AddImplication(b2, E[w, I[x]].Not())
+                        if F.get('rot') and a is not None:
+                            # Rotation Lemma (research/pathclub/analysis/ROTATION.md): w unmoved in the active K4 (so
+                            # w != v when the K4 has a moved member), w's P3-neighbours exactly the ends a, b of a path
+                            # component C of P3. Then every y in C has d_other(y) >= 3 and d_own(y) - [y ~ w] >= 3.
+                            K4r = [I[q] for q in rs]
+                            hasmv = M.NewBoolVar('')
+                            M.AddBoolOr([unm[k, s].Not() for k in K4r]).OnlyEnforceIf(hasmv)
+                            cond = [b2, E[w, I[a]], E[w, I[b]], EQ[I[a], I[b]].Not(), unm[w, s], hasmv]
+                            pw = act[w]; po = 3 - pw
+                            for c in [a, b] + list(interior):
+                                y = I[c]
+                                M.Add(dg(y, s, po) >= 3).OnlyEnforceIf(cond)
+                                M.Add(dg(y, s, pw) - E[y, w] >= 3).OnlyEnforceIf(cond)
             K4 = [I[r] for (r, p, own) in st['active'] if own[0] == 'K']
             if K4:
                 p = act[K4[0]]
