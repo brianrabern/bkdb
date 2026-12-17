@@ -151,6 +151,7 @@ def build(hist, init, pre_dest, mid_pos, feeds, pi1, pi2, integrity=True):
     assert 'x' in Af and len(Af) == 4
     kB = [(Bf, 2)] if Bf else []
     s_f = K4state(Af, 1, known=kB, s3f=list(Af), endf=[END_LATE + (list(Af),)])
+    states[s_f]['slot'] = [('x', 'vL')]          # x refills the slot vL left (vL's cycle neighbours were z and p1)
     trans.append(('move', 'x', 1, 3, ['p1', 'z']))
     states.append(dict(active=[('x', 3, ('C', ['p1', 'z'])), ('p1', 3, ('C', ['x', 'p2'])), ('z', 3, ('C', ['q', 'x'])),
                                ('p2', 3, ('C', None)), ('q', 3, ('C', None))],
@@ -208,6 +209,9 @@ def run(full, tl=300, flags=None, workers=2):
     kw = build(*full)
     if os.environ.get('DEADEX'): flags = dict(flags or {}, relaxed=True)
     if os.environ.get('ROT'): flags = dict(flags or {}, rot=True)
+    if os.environ.get('SWAP'): flags = dict(flags or {}, swap=True)
+    if os.environ.get('F6'): flags = dict(flags or {}, f6=True)
+    if os.environ.get('SLOT'): flags = dict(flags or {}, slot=True)
     return Model(flags=flags, **kw).solve(tl, workers)
 
 if __name__ == '__main__':

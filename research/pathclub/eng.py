@@ -240,6 +240,26 @@ class Model:
                     if need_unm: M.AddBoolOr([P[t, s, 3].Not(), E[a, t].Not(), unm[t, s]])
                 if maxc is not None: M.Add(sum(lits) <= maxc)
             act = {I[r]: p for (r, p, own) in st['active']}
+            if F.get('slot'):
+                # Slot Lemma (research/swap/README.md): x about to re-enter the slot that y left (first re-entry of the
+                # leftover path), partition also c-minimal. Then x ~ y or y has >= 2 new P3-neighbours (d_P3(y) >= 4).
+                for (xr, yr) in st.get('slot', []):
+                    g = M.NewBoolVar(''); M.Add(dg(I[yr], s, 3) >= 4).OnlyEnforceIf(g)
+                    M.AddBoolOr([E[I[xr], I[yr]], g])
+            if F.get('f6'):
+                # single-vertex minimality (research/static/README.md, F6), v any vertex of the active component
+                RR = {1: 3, 2: 3, 3: 2}
+                for v, pv in act.items():
+                    for y in range(n):
+                        if y == v: continue
+                        for pa in PARTS:
+                            own = dg(y, s, pa) - (E[y, v] if pa == pv else 0)
+                            for pb in PARTS:
+                                if pb == pa: continue
+                                db = dg(y, s, pb) - (E[y, v] if pb == pv else 0)
+                                g1 = M.NewBoolVar(''); g2 = M.NewBoolVar('')
+                                M.Add(db >= RR[pb]).OnlyEnforceIf(g1); M.Add(db >= own).OnlyEnforceIf(g2)
+                                M.AddBoolOr([P[y, s, pa].Not(), EQ[y, v], g1, g2])
             if F['s3f'] and st.get('s3f'):
                 for r in st['s3f']:
                     w = I[r]; o = 3 - act[w]
@@ -265,6 +285,20 @@ class Model:
                                 y = I[c]
                                 M.Add(dg(y, s, po) >= 3).OnlyEnforceIf(cond)
                                 M.Add(dg(y, s, pw) - E[y, w] >= 3).OnlyEnforceIf(cond)
+                        if F.get('swap') and a is not None:
+                            # Two-for-one swap (research/swap/README.md, after Rabern's destroy lemma): w in the active K4
+                            # with exactly two P3-neighbours, z one of them, y any vertex outside P3. If
+                            # q = d_{P3-z}(y) + [w~y] <= 1 then (y, w -> P3; z active) is a valid partition, so
+                            # d_own-w(y) + d_P3(z) <= 1 + q.
+                            for zr in (a, b):
+                                z = I[zr]; d3z = dg(z, s, 3)
+                                for y in range(n):
+                                    if y in (w, z): continue
+                                    q = dg(y, s, 3) - E[y, z] + E[w, y]
+                                    g = M.NewBoolVar(''); M.Add(q >= 2).OnlyEnforceIf(g)
+                                    for pa in (1, 2):
+                                        own = dg(y, s, pa) - (E[y, w] if pa == act[w] else 0)
+                                        M.Add(own + d3z <= 1 + q).OnlyEnforceIf([g.Not(), b2, E[w, z], P[z, s, 3], P[y, s, pa], EQ[y, w].Not()])
             K4 = [I[r] for (r, p, own) in st['active'] if own[0] == 'K']
             if K4:
                 p = act[K4[0]]

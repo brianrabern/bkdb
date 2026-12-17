@@ -13,6 +13,7 @@ rebuilt by the scripts.
 | `mule7/` | Independent re-implementation of the 7-mule search (`ga.py`, Glucose4, works in G directly) and a checker (`chk.py`); logs for α = 3, n = 13–16 and α = 4, n = 29. From `bk_code.tgz` (Nov 8). | `mules7-alpha-le-3`, `mules7-alpha4` |
 | `reentry/` | Static re-entry test (`reentry.py`) and move-sequence simulations on known critical graphs (`sim.py`, `sim2.py`, `trace*.py`). `reentry.py` expects nauty `labelg` at `/root/bk/local/labelg`. | `trap-K7-partition` |
 | `static/` | History-free static closure around an active long odd cycle (CP-SAT engine, lazy closure, independent simulator). See its README. | `static-closure-active-C5`, `minimality-single-vertex` |
+| `swap/` | Swap lemmas ported from Rabern's destroy lemma (component-type invariance, two-for-one swap, Slot Lemma) with checks. | `slot-lemma`, `two-for-one-swap`, `component-types-invariant` |
 | `symmetric/` | Circulant counterexample hunt at degrees 9 and 8, with logs. | `circulants-bk-deg9` |
 | `alpha2-obs/` | α = 2 configurations and the core symmetry-breaking search. | — |
 | `radius2/` | Radius-2 barrier / orbit CEGAR (`orbit14*.py`, `orbit_ppG.py`, `qbf_pp.py`, `killer_small.c`, `mulefilter.c`), with its own README and `LOCAL_LEMMAS.md` (Two-Block and Pair-Plus-One lemmas). Multi-GB state files were not imported. | `GR2`, `GR2-symmetric-classes` |
