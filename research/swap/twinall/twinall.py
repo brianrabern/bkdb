@@ -19,7 +19,7 @@ Facts (all hold for size-first partitions; see README.md here for sources):
   S     Lemma S (two-swap) for every named outside vertex and every pair v, q on D
   T2    (option t2) fork A's Lemma T2 for twins with no P3-neighbour off D
   cat   no K6, no induced d1-AT catalogue graph among named vertices (lazy)
-usage: python3 twinall.py [L=5] [M=30] [OPTS=pure,t2,ent] [TL=600] [ROUNDS=60] [OUT=wit.json] [TW=1,2,3,4]
+usage: python3 twinall.py [L=5] [M=30] [OPTS=pure,t2,ent,named,nb,no23,nocat] [TL=600] [ROUNDS=60] [OUT=wit.json] [TW=1,2,3,4]
 """
 import sys, os, json, time, itertools, networkx as nx
 from ortools.sat.python import cp_model
@@ -219,6 +219,7 @@ def build(L=5, M=30, opts=(), tw=None):
                         m.AddBoolAnd([inp(x, p), N[x, k, p]] + [(E[k, c] if both else E[k, c].Not()) if c in (z, z2) else E[k, c].Not() for c in C if c != i]).OnlyEnforceIf(t)
                         alts.append(t)
             m.AddBoolOr(alts)
+    if 'no23' in opts and 2 in X and 3 in X: m.Add(E[X[2], X[3]] == 0)      # hypothesis: x_2, x_3 are not club-mates
     if 'ent' in opts:                                # c_0 entered under S3F from part index 0
         m.Add(d(0, 0) == 3); m.Add(d(0, 1) == 4)
     else:
