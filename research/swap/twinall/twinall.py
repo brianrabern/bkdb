@@ -48,8 +48,10 @@ def good_patterns(L):
         if ok: good.add(mask)
     return good
 
-def build(L=5, M=30, opts=(), tw=None):
-    m = cp_model.CpModel(); V = range(M); C = list(range(L)); O = [i for i in V if i >= L]
+def build(L=5, M=30, opts=(), tw=None, sx=()):
+    # sx: extra closed components of P3 off the cycle, each (n, edges); their slots come after the 3-part pool
+    nsx = sum(n for n, _ in sx); SX = list(range(M, M + nsx))
+    m = cp_model.CpModel(); V = range(M + nsx); C = list(range(L)); O = [i for i in range(M) if i >= L]
     tw = list(range(1, L)) if tw is None else tw
     X = {i: L + i - 1 for i in tw}; NF = 2 * L - 1
     E = {}
@@ -59,7 +61,7 @@ def build(L=5, M=30, opts=(), tw=None):
     B = {i: m.NewBoolVar(f'b{i}') for i in O}                         # B[i] = 1: part index 1; else part index 0
     def inp(i, p): return B[i] if p else B[i].Not()
     U = {(i, p): m.NewIntVar(0, 9, f'u{i}_{p}') for i in V for p in range(3)}
-    used = {i: (True if i < NF else m.NewBoolVar(f'used{i}')) for i in V}
+    used = {i: (True if (i < NF or i >= M) else m.NewBoolVar(f'used{i}')) for i in V}
     for i in X.values(): used[i] = True
     for i in range(L, NF):
         if i not in X.values(): used[i] = m.NewBoolVar(f'used{i}')
@@ -80,7 +82,7 @@ def build(L=5, M=30, opts=(), tw=None):
                 n = m.NewBoolVar(''); m.AddBoolAnd([E[i, k], inp(k, p)]).OnlyEnforceIf(n)
                 m.AddBoolOr([E[i, k].Not(), inp(k, p).Not(), n]); N[i, k, p] = n
     def d(i, p):
-        if p == 2: return sum(E[i, c] for c in C if c != i) + U[i, 2]
+        if p == 2: return sum(E[i, c] for c in C + SX if c != i) + U[i, 2]
         return sum(N[i, k, p] for k in O if k != i) + U[i, p]
     def imp(conds, concl):
         lits = [c.Not() for c in conds if c is not True] + [c for c in concl if c is not False]
@@ -106,7 +108,7 @@ def build(L=5, M=30, opts=(), tw=None):
         for x in X.values():
             t = m.NewBoolVar(''); m.AddBoolAnd([E[i, x], B[i]]).OnlyEnforceIf([t, B[x]]); m.AddBoolAnd([E[i, x], B[i].Not()]).OnlyEnforceIf([t, B[x].Not()])
             same.append(t)
-        m.AddBoolOr([used[i].Not()] + [E[i, c] for c in C] + same)
+        m.AddBoolOr([used[i].Not()] + [E[i, c] for c in C + SX] + same)
     # symmetry: free slots sorted by (part, cycle neighbourhood), decreasing
     key = {i: (1 << L) * B[i] + sum((1 << c) * E[i, c] for c in C) for i in free}
     for a_, b_ in zip(free, free[1:]): m.Add(key[a_] >= key[b_]).OnlyEnforceIf(used[b_])
@@ -115,6 +117,18 @@ def build(L=5, M=30, opts=(), tw=None):
     for i in V:
         tot = sum(d(i, p) for p in range(3))
         on(m.Add(tot <= 9), [used[i]]); on(m.Add(tot >= 8), [used[i]])
+    # extra closed P3 components
+    off = M
+    for n, edges in sx:
+        es = {(min(a, b), max(a, b)) for a, b in edges}
+        for a in range(n):
+            m.Add(U[off + a, 2] == 0)
+            for c in C: m.Add(E[off + a, c] == 0)
+            for k in SX:
+                if k > off + a:
+                    m.Add(E[off + a, k] == (1 if (k < off + n and (a, k - off) in es) else 0))
+        off += n
+    def extras(y): return U[y, 2] + sum(E[y, k] for k in SX)      # P3-neighbours of y off the cycle
     # unnamed 3-part neighbours only when the pool is full
     for i in C:                                    # every neighbour of a cycle vertex is named, unless the pool is full
         for p in (0, 1):
@@ -169,12 +183,31 @@ def build(L=5, M=30, opts=(), tw=None):
             b = 1 - a; g1 = ge(d(y, b), 3); g2 = m.NewBoolVar('')
             m.Add(d(y, b) >= d(y, a)).OnlyEnforceIf(g2)
             imp([used[y], inp(y, a)], [g1, g2])
-    # C1
-    good = good_patterns(L); e2 = {y: ge(U[y, 2], 2) for y in O}
-    for y in O:
-        for mask in range(1 << L):
-            if mask in good: continue
-            imp([used[y], e2[y].Not()] + [E[y, c] if mask >> c & 1 else E[y, c].Not() for c in C], [])
+    # C1 (exact on the named part of P3): a 3-part vertex with at most one unnamed P3-neighbour must, for every choice
+    # of the uncoloured cycle vertex, have two named P3-neighbours at odd distance in one component
+    S3N = C + SX; nb3 = {i: set() for i in S3N}
+    for i in C: nb3[i] |= {C[(i - 1) % L], C[(i + 1) % L]}
+    off = M
+    for n, edges in sx:
+        for a_, b_ in edges: nb3[off + a_].add(off + b_); nb3[off + b_].add(off + a_)
+        off += n
+    def has_odd_pair(J, v):
+        col = {}
+        for s0 in S3N:
+            if s0 == v or s0 in col: continue
+            col[s0] = (s0, 0); st = [s0]
+            while st:
+                a_ = st.pop()
+                for b_ in nb3[a_]:
+                    if b_ != v and b_ not in col: col[b_] = (s0, 1 - col[a_][1]); st.append(b_)
+        Jv = [j for j in J if j != v]
+        return any(col[a_][0] == col[b_][0] and col[a_][1] != col[b_][1] for a_, b_ in itertools.combinations(Jv, 2))
+    e2 = {y: ge(U[y, 2], 2) for y in O}
+    for mask in range(1 << len(S3N)):
+        J = [S3N[t] for t in range(len(S3N)) if mask >> t & 1]
+        if all(has_odd_pair(J, v) for v in C): continue
+        for y in O:
+            imp([used[y], e2[y].Not()] + [E[y, c] if c in J else E[y, c].Not() for c in S3N], [])
     # Lemma S
     for x in O:
         for p in (0, 1):
@@ -189,9 +222,10 @@ def build(L=5, M=30, opts=(), tw=None):
     for i, x in X.items():
         for j in C: m.Add(E[x, j] == (1 if j in ((i - 1) % L, i, (i + 1) % L) else 0))
         m.Add(club[x] == 1)
-        if 'pure' in opts: m.Add(U[x, 2] == 0)
+        if 'pure' in opts: m.Add(extras(x) == 0)
+        if 'xnamed' in opts: m.Add(U[x, 2] == 0)            # every further P3-neighbour of a twin lies in a named component
         if 't2' in opts:
-            pure = lit(U[x, 2], 0); z, z2 = C[(i - 1) % L], C[(i + 1) % L]
+            pure = lit(extras(x), 0); z, z2 = C[(i - 1) % L], C[(i + 1) % L]
             for p in (0, 1):
                 for k in O:
                     if k == x: continue
@@ -224,7 +258,7 @@ def build(L=5, M=30, opts=(), tw=None):
         # have at least two P3-neighbours off D (which could lie in one component at odd distance)
         for i in X:
             if i + 1 in X:
-                far = ge(U[X[i], 2] + U[X[i + 1], 2], 2)
+                far = ge(extras(X[i]) + extras(X[i + 1]), 2)
                 m.AddBoolOr([E[X[i], X[i + 1]], far])
     if 'no23' in opts and 2 in X and 3 in X: m.Add(E[X[2], X[3]] == 0)      # hypothesis: x_2, x_3 are not club-mates
     if 'ent' in opts:                                # c_0 entered under S3F from part index 0
@@ -233,7 +267,7 @@ def build(L=5, M=30, opts=(), tw=None):
         if 0 not in X.values(): pass
     # symmetry: twin of c_1 in part index 0 unless ent fixes the parts
     if 'ent' not in opts and 1 in X: m.Add(B[X[1]] == 0)
-    return m, dict(E=E, B=B, U=U, M=M, L=L, used=used, club=club, X=X)
+    return m, dict(E=E, B=B, U=U, M=M + nsx, M3=M, SX=SX, L=L, used=used, club=club, X=X, d=d, ge=ge, inp=inp)
 
 def solve(m, Xv, tl=600, workers=2):
     s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = tl; s.parameters.num_workers = workers
@@ -241,11 +275,11 @@ def solve(m, Xv, tl=600, workers=2):
     if name not in ('OPTIMAL', 'FEASIBLE'): return name, None
     M, L = Xv['M'], Xv['L']
     usedv = [True if Xv['used'][i] is True else bool(s.Value(Xv['used'][i])) for i in range(M)]
-    part = [2 if i < L else int(s.Value(Xv['B'][i])) for i in range(M)]
+    part = [2 if (i < L or i in Xv['SX']) else int(s.Value(Xv['B'][i])) for i in range(M)]
     edges = [(i, k) for i in range(M) for k in range(i + 1, M) if s.Value(Xv['E'][i, k])]
     U = [[s.Value(Xv['U'][i, p]) for p in range(3)] for i in range(M)]
-    club = [None if i < L else bool(s.Value(Xv['club'][i])) for i in range(M)]
-    return 'SAT', dict(L=L, M=M, used=usedv, part=part, edges=edges, U=U, club=club, twins={str(k): v for k, v in Xv['X'].items()})
+    club = [None if (i < L or i in Xv['SX']) else bool(s.Value(Xv['club'][i])) for i in range(M)]
+    return 'SAT', dict(L=L, M=M, SX=list(Xv['SX']), used=usedv, part=part, edges=edges, U=U, club=club, twins={str(k): v for k, v in Xv['X'].items()})
 
 def bad_sets(w, limit=150):
     G = nx.Graph(); G.add_nodes_from(i for i in range(w['M']) if w['used'][i]); G.add_edges_from(w['edges'])
