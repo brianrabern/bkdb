@@ -1,0 +1,14 @@
+L=5  Part A: 2 consistent part assignments; all twins in one part: True; every c_k has a four-part equal to it: True
+      Part B: 14 club structures, 1 feasible, 1 of them with consecutive twins as mates, counterexamples: 0
+      feasible structures for L = 5: [[[1], [2, 3], [4]]] | x2,x3 mates in all: True
+      feasible: [[[1], [2, 3], [4]]]
+L=7  Part A: 2 consistent part assignments; all twins in one part: True; every c_k has a four-part equal to it: True
+      Part B: 166 club structures, 1 feasible, 1 of them with consecutive twins as mates, counterexamples: 0
+      L = 7: positions j with x_j, x_{j+1} mates occurring: [2, 4] | structures with no mate pair among j in {2,3,5} (the pairs the hand chain produces): 0
+      feasible: [[[1], [2, 3], [4, 5], [6]]]
+L=9  Part A: 2 consistent part assignments; all twins in one part: True; every c_k has a four-part equal to it: True
+      Part B: 2780 club structures, 1 feasible, 1 of them with consecutive twins as mates, counterexamples: 0
+      feasible: [[[1], [2, 3], [4, 5], [6, 7], [8]]]
+L=11  Part A: 2 consistent part assignments; all twins in one part: True; every c_k has a four-part equal to it: True
+      Part B: 61136 club structures, 1 feasible, 1 of them with consecutive twins as mates, counterexamples: 0
+      feasible: [[[1], [2, 3], [4, 5], [6, 7], [8, 9], [10]]]

@@ -1,0 +1,4 @@
+L=5 feasible without Lemma A: [[[1], [2, 3], [4]]] | consecutive pairs (j, j+1) that are NOT mates there: [[1, 3]] | surviving Lemma A: 0
+L=7 feasible without Lemma A: [[[1], [2, 3], [4, 5], [6]]] | consecutive pairs (j, j+1) that are NOT mates there: [[1, 3, 5]] | surviving Lemma A: 0
+L=9 feasible without Lemma A: [[[1], [2, 3], [4, 5], [6, 7], [8]]] | consecutive pairs (j, j+1) that are NOT mates there: [[1, 3, 5, 7]] | surviving Lemma A: 0
+L=11 feasible without Lemma A: [[[1], [2, 3], [4, 5], [6, 7], [8, 9], [10]]] | consecutive pairs (j, j+1) that are NOT mates there: [[1, 3, 5, 7, 9]] | surviving Lemma A: 0

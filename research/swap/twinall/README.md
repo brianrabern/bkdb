@@ -27,8 +27,9 @@ all twins lie in one 3-part P_b, every cycle vertex has profile (4 in P_b, 3 in 
 Let y leave the active cycle D (|D| ≥ 5), Z = D − y with ends z, z′, and let the first refill of Z be made by x from
 the active K4 A at time t (so Z is unchanged until t). Let m ≠ x be an unmoved member of A.
 
-**Lemma.** If N_Z(m) is neither empty nor {z, z′}, then m has exactly three neighbours in the other 3-part, so S3F
-moves m there. Hence under rule R1 (S3F first) x does not enter Z while such an m is an unmoved member of its K4.
+**Lemma.** If N_Z(m) is neither empty nor {z, z′}, then m has exactly three neighbours in the other 3-part (and
+degree 9). So S3F sends some unmoved member across to the other 3-part (m qualifies; not necessarily m itself), and
+x does not enter Z while such an m is an unmoved member of its K4.
 
 *Proof.* Any member of the active K4 can be the uncoloured vertex, so d_{P3}(m) ≥ 2, and if d_{P3}(m) = 2 the two
 neighbours are the ends of a path component of P3 (CR Lemma 4, valid under Π). Z is a component of P3, so a vertex
@@ -82,7 +83,7 @@ then otherwise the part plus the vertex is 3-colourable).
 **Mate-twin Lemma.** Let y leave the active odd cycle D, |D| ≥ 5, at time s; z, z′ its cycle neighbours, Z = D − y.
 Let x be an unmoved pure twin of y, in the K3 component X = {x, w, m} of the 3-part P_b. Suppose
 (a) w is unmoved and w ~ y, (b) N_Z(w) is neither empty nor {z, z′} (w is a blocker), (c) y has at least four
-neighbours in P_b, so y moves to the other 3-part P_a. Then x is never the first vertex to enter Z.
+neighbours in P_b, so y moves to the other 3-part P_a (all that is used: y leaves to the part not containing x). Then x is never the first vertex to enter Z.
 
 *Proof.* y has two neighbours x, w in X, so y is joined to X (6(a) at time s).
 Suppose x is the first to enter Z, at time t. X is a full component at s and is not activated at s (y goes to P_a),
@@ -132,7 +133,9 @@ and without catalogue nogoods (`logs/pure_named_no23_M48.log`).
 than the entrant are unmoved has an unmoved vertex y such that, if y leaves, no vertex that was a pure twin of y is
 the first to enter D − y.
 
-*Proof.* Call the slot c_i *guarded* if c_i has at least four neighbours in some 3-part P_b and every unmoved pure
+*Proof.* If some slot has no unmoved pure twin we are done. Otherwise the first paragraph of the Structure Lemma's
+proof applies to any choice of twins, so there is one 3-part P_b holding every pure twin, with every c_i having
+exactly four neighbours in it; fix it. Call the slot c_i *guarded* if c_i has at least four neighbours in some 3-part P_b and every unmoved pure
 twin x of c_i lies in P_b and has an unmoved club-mate w ~ c_i that is a blocker for c_i. A slot with no unmoved
 pure twin is trivially fine; a guarded slot is fine by the Mate-twin Lemma. If no slot were of either kind, choose for
 each i an unmoved pure twin x_i witnessing that slot i is not guarded. By the Structure Lemma x_j, x_{j+1} are
@@ -151,6 +154,17 @@ guarded one.
    component, i.e. an earlier refill, possibly of a K2 club (triangle), where twin moves are real (K9).
 3. Second reading of everything in this file. The proofs are short; none has been read by anyone else, and there is
    no Δ = 9 example to test them on.
+
+## Second reading of §2 and §4 (referee agent, 2026-12-17)
+
+`../agents/referee/REPORT3.md`: Blocker Lemma, fact 6(a) in both uses, Mate-twin Lemma (all five steps, all 15
+edges), Structure Lemma (indices, parity chase, 5a step, every L = 5 case, L = 7) and the Theorem read as correct;
+wording points applied above. The Mate-twin Lemma needs only "no vertex entered Z before t", and uses moves-once,
+Δ = 9, ω ≤ 5 and S3F at τ1. `no23` encodes "x2 not adjacent to x3"; the referee's extra run with x2, x3 in different
+parts is also INFEASIBLE, and its independent brute force from the hand facts (L = 5, 7, 9, 11) finds exactly one
+club structure, {x1}, {x2, x3}, {x4, x5}, …, {x_{L−1}}. M = 40 suffices for `named`.
+Untested: no small graph has the Mate-twin hypotheses in (3,3,2) shape, so §4 rests on reading only.
+Status stays "argued" until a person reads it. See also `ADJACENT.md`, which excludes that club structure outright.
 
 ## Files
 

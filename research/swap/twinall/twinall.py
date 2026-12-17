@@ -219,6 +219,13 @@ def build(L=5, M=30, opts=(), tw=None):
                         m.AddBoolAnd([inp(x, p), N[x, k, p]] + [(E[k, c] if both else E[k, c].Not()) if c in (z, z2) else E[k, c].Not() for c in C if c != i]).OnlyEnforceIf(t)
                         alts.append(t)
             m.AddBoolOr(alts)
+    if 'tt' in opts:
+        # Adjacent-twins Lemma (ADJACENT.md): twins of consecutive cycle vertices are adjacent, unless together they
+        # have at least two P3-neighbours off D (which could lie in one component at odd distance)
+        for i in X:
+            if i + 1 in X:
+                far = ge(U[X[i], 2] + U[X[i + 1], 2], 2)
+                m.AddBoolOr([E[X[i], X[i + 1]], far])
     if 'no23' in opts and 2 in X and 3 in X: m.Add(E[X[2], X[3]] == 0)      # hypothesis: x_2, x_3 are not club-mates
     if 'ent' in opts:                                # c_0 entered under S3F from part index 0
         m.Add(d(0, 0) == 3); m.Add(d(0, 1) == 4)

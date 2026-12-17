@@ -1,0 +1,15 @@
+/usr/local/lib/python3.13/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+instances with a 2-part and a part >= 3: 576
+Pi-minimum partitions:
+   active cycles of length >= 5 (y, partition)                                 9298
+   pure twins (x in a K3 component, N_t(x) = {z,y,z'})                         4
+   ... with a mate adjacent to y                                               4
+   ... with a blocker mate adjacent to y                                       4
+   ... and y has >= 4 neighbours in x's part (all Mate-twin hypotheses)        4
+sigma-minimum partitions:
+   active cycles of length >= 5 (y, partition)                                 6274
+   pure twins (x in a K3 component, N_t(x) = {z,y,z'})                         4
+   ... with a mate adjacent to y                                               4
+   ... with a blocker mate adjacent to y                                       4
+   ... and y has >= 4 neighbours in x's part (all Mate-twin hypotheses)        4
