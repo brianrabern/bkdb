@@ -1,7 +1,9 @@
 # Size first: the first refill is always a twin move (2026-12-16)
 
 From fork C (`agents/strategy/REPORT.md`), re-derived and checked by the main session. Status of every statement:
-**argued**. Not yet read by the referee agent. Setting as in README.md; partitions are written (v; S1, S2, S3) with v
+**argued**. Read by the referee agent the same night (`agents/referee/REPORT2.md`): C1–C4 correct, 0 violations in
+133,883 Π-minimum partitions and 216,085 simulated refills; corrections from that reading are marked *[R2]* below.
+No refill on a cycle of length ≥ 5 occurred in any simulation, so the dynamic checks cover triangles only. Setting as in README.md; partitions are written (v; S1, S2, S3) with v
 uncoloured, S3 the bipartite part.
 
 ## The potential
@@ -15,6 +17,13 @@ What survives: every proof that compares the partition only with partitions of t
 Lemmas 2–5 of this folder (those that enlarge S3 become outright contradictions).
 What is lost: F6 in the direction "a P3 vertex moves to a 3-part" (that shrinks S3).
 **To audit (open):** that CR's printed proofs of Lemmas 5(b),(c), 6, 7, 9 compare only equal-size partitions.
+
+*[R2]* A Π-minimum partition need not be σ-minimum (σ_Π > σ_min in 186 of 811 small instances, e.g. Grötzsch ∨ K5:
+15 against 12). "Minimum" below always means σ-minimum among partitions with |S3| maximum, and nothing derived for
+globally σ-minimum partitions with F6 in the lost direction may be imported. In particular `research/static/static.py`
+encodes F6 in all directions; its results cannot be combined with C1–C4 until that direction is switched off.
+C1 and C4 really need size-first: on plain σ-minimum partitions C1 fails 81,692 times and 188 first refills have
+x ≁ y (Moser ∨ K2).
 
 ## Lemma C1 (maximality)
 
@@ -52,9 +61,10 @@ Type A refills cannot come first.
 
 ## Corollary C5 (what K6 reduces to)
 
-If no twin move ever occurs, no component of P3 is entered twice. Then no K2 club and no path club is exhausted,
-and no 3-part club sends twice into the same P3 club, so Lemma 9 for 3-part clubs is Cranston–Rabern's own.
-Lemma 9′ would hold for every club, with no triangle-only hypothesis and without the 17,376-instance computation.
+If no twin move ever occurs, no component of P3 is entered twice, so no K2 club and no path club is exhausted
+(no triangle-only hypothesis, no 17,376-instance computation).
+*[R2]* The further step, that Lemma 9 for 3-part clubs is then Cranston–Rabern's own, is **not established**: it
+assumes their proof meets a P3 club only as a twice-entered partner, which depends on the audit above.
 
 > **Twin Lemma (open).** There is a rule for choosing moves under which the first refill never happens; equivalently,
 > under which no vertex is ever forced to enter the leftover of a neighbour.
@@ -64,7 +74,11 @@ K6 at χ = Δ = 9 ⇐ Twin Lemma + the audit above + second readings of reductio
 ## What is known about the twin move
 
 * It is a symmetry when y has three neighbours in x's part: y goes into x's club and x into y's slot, between two
-  isomorphic minimum partitions (fork A, T3). No static argument can exclude it; a rule must avoid it.
+  minimum partitions with the same component types (fork A, T3). So no potential invariant under that exchange
+  separates them. *[R2]* This does not rule out non-potential arguments (ω ≤ 5, a d1-reducible subgraph on the named
+  vertices, degree counts), and T3 does not show the configuration exists.
+* *[R2]* Fork A's T4(c) has a gap: an adjacent same-origin pair of arrivals can also arise when x_e's other original
+  cycle-neighbour exits into x_e's origin part, with no vertex moving between the 3-parts. T4(a),(b) stand.
 * Rule R (fork C): in an active K4, use S3F; otherwise send a member whose P3 target has never been active, if there
   is one; from an active long cycle, let leave a vertex without a twin, if there is one.
 * Under R the first refill is forced: every unmoved member of the active K4 is bound to a leftover and is a twin of

@@ -1,0 +1,13 @@
+C2 hybrid: 3-parts stay colourable                                     instances 36258   mismatches 0
+C2 hybrid: bipartite iff no opposite pair                              instances 36258   mismatches 0
+S admissible                                                           instances 650613  mismatches 0
+S sigma                                                                instances 650613  mismatches 0
+T2 (P_b - x) + z' is 3-colourable                                      instances 27601   mismatches 0
+T2 P3 - z - z' + x is bipartite                                        instances 27601   mismatches 0
+T2 sigma tie (d_Pb(z') = 4)                                            instances 27601   mismatches 0
+T2 z has d_Pb(z) - 1 nbrs in P_b' and exactly {y, z2, x} in P3'        instances 27601   mismatches 0
+T3 exchange admissible                                                 instances 29795   mismatches 0
+T3 same component types and c                                          instances 29795   mismatches 0
+T3 sigma tie                                                           instances 29795   mismatches 0
+T3 y is a pure twin of x afterwards                                    instances 29795   mismatches 0
+T4a full colouring exists                                              instances 39363   mismatches 0

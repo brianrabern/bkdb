@@ -1,0 +1,157 @@
+K6             r=32    Pi    {'entries into t': 6000, 'exits from t': 5007, 'moves': 11007, 'refill x~y': 5007, 'refills': 5007, 'sequences with a first refill': 2000, 'states': 11007, 'walks': 2000}
+K6             r=32    sigma {'entries into t': 6000, 'exits from t': 5007, 'moves': 11007, 'refill x~y': 5007, 'refills': 5007, 'sequences with a first refill': 2000, 'states': 11007, 'walks': 2000}
+K9             r=332   Pi    {'entries into t': 5158, 'exits from t': 4441, 'moves': 14642, 'refill x~y': 3815, 'refills': 3815, 'sequences with a first refill': 1887, 'states': 14642, 'walks': 2000}
+K9             r=332   sigma {'entries into t': 5158, 'exits from t': 4441, 'moves': 14642, 'refill x~y': 3815, 'refills': 3815, 'sequences with a first refill': 1887, 'states': 14642, 'walks': 2000}
+C5vK3          r=32    Pi    {'entries into t': 1610, 'exits from t': 2000, 'moves': 3610, 'states': 3610, 'walks': 2000}
+C5vK3          r=32    sigma {'entries into t': 1423, 'exits from t': 1783, 'moves': 3206, 'states': 3206, 'walks': 2000}
+C5vK3          r=221   Pi    {'entries into t': 800, 'exits from t': 1037, 'moves': 7771, 'states': 7771, 'walks': 2000}
+C5vK3          r=221   sigma {'walks': 2000}
+C5vC5          r=32    Pi    {'walks': 2000}
+C5vC5          r=32    sigma {'walks': 2000}
+C5vC5          r=221   Pi    {'walks': 2000}
+C5vC5          r=221   sigma {'walks': 2000}
+C7vK3          r=32    Pi    {'entries into t': 1576, 'exits from t': 2000, 'moves': 3576, 'states': 3576, 'walks': 2000}
+C7vK3          r=32    sigma {'entries into t': 1452, 'exits from t': 1837, 'moves': 3289, 'states': 3289, 'walks': 2000}
+C7vK3          r=221   Pi    {'entries into t': 860, 'exits from t': 1085, 'moves': 7839, 'states': 7839, 'walks': 2000}
+C7vK3          r=221   sigma {'walks': 2000}
+C7vC5          r=32    Pi    {'walks': 2000}
+C7vC5          r=32    sigma {'walks': 2000}
+C7vC5          r=221   Pi    {'walks': 2000}
+C7vC5          r=221   sigma {'walks': 2000}
+C7vC7          r=32    Pi    {'walks': 2000}
+C7vC7          r=32    sigma {'walks': 2000}
+C7vC7          r=221   Pi    {'walks': 2000}
+C7vC7          r=221   sigma {'walks': 2000}
+C9vC5          r=32    Pi    {'walks': 2000}
+C9vC5          r=32    sigma {'walks': 2000}
+C9vC5          r=221   Pi    {'walks': 2000}
+C9vC5          r=221   sigma {'walks': 2000}
+MoservK2       r=32    Pi    {}
+MoservK2       r=32    sigma {}
+MoservK2       r=221   Pi    {'entries into t': 750, 'exits from t': 964, 'moves': 3482, 'states': 3482, 'walks': 2000}
+MoservK2       r=221   sigma {'C2 viol': 113, 'C4 viol (first refill x!~y)': 113, 'entries into t': 1190, 'exits from t': 1048, 'moves': 3650, 'refill x!~y': 113, 'refill x!~y, C2 alternative FAILS': 113, 'refill x~y': 362, 'refills': 475, 'sequences with a first refill': 475, 'states': 3650, 'walks': 2000}
+Grotzsch       r=21    Pi    {'walks': 2000}
+Grotzsch       r=21    sigma {'walks': 2000}
+Chvatal        r=21    Pi    {'walks': 2000}
+Chvatal        r=21    sigma {'walks': 2000}
+Myc(C7)        r=21    Pi    {'walks': 2000}
+Myc(C7)        r=21    sigma {}
+GrotzschvK2    r=32    Pi    {}
+GrotzschvK2    r=32    sigma {}
+GrotzschvK2    r=221   Pi    {'moves': 2825, 'states': 2825, 'walks': 2000}
+GrotzschvK2    r=221   sigma {}
+GrotzschvK3    r=321   Pi    {'moves': 3596, 'states': 3596, 'walks': 2000}
+GrotzschvK3    r=321   sigma {'entries into t': 837, 'exits from t': 1024, 'moves': 1861, 'states': 1861, 'walks': 2000}
+GrotzschvK3    r=222   Pi    {'walks': 2000}
+GrotzschvK3    r=222   sigma {'walks': 2000}
+GrotzschvK3    r=42    Pi    {}
+GrotzschvK3    r=42    sigma {}
+C5vC5vK1       r=321   Pi    {'walks': 2000}
+C5vC5vK1       r=321   sigma {}
+C5vC5vK1       r=222   Pi    {'walks': 2000}
+C5vC5vK1       r=222   sigma {'walks': 2000}
+C5vC5vK1       r=42    Pi    {'walks': 2000}
+C5vC5vK1       r=42    sigma {'walks': 2000}
+C7vC5vK1       r=321   Pi    {'walks': 2000}
+C7vC5vK1       r=321   sigma {}
+C7vC5vK1       r=222   Pi    {'walks': 2000}
+C7vC5vK1       r=222   sigma {'walks': 2000}
+C7vC5vK1       r=42    Pi    {'walks': 2000}
+C7vC5vK1       r=42    sigma {'walks': 2000}
+C5vK4          r=321   Pi    {'entries into t': 708, 'exits from t': 885, 'moves': 7791, 'states': 7791, 'walks': 2000}
+C5vK4          r=321   sigma {'walks': 2000}
+C5vK4          r=222   Pi    {'entries into t': 914, 'exits from t': 1091, 'moves': 10718, 'states': 10718, 'walks': 2000}
+C5vK4          r=222   sigma {'walks': 2000}
+C5vK4          r=42    Pi    {'entries into t': 1677, 'exits from t': 2000, 'moves': 3677, 'states': 3677, 'walks': 2000}
+C5vK4          r=42    sigma {'entries into t': 1677, 'exits from t': 2000, 'moves': 3677, 'states': 3677, 'walks': 2000}
+C5vC5vK2       r=322   Pi    {'entries into t': 1275, 'exits from t': 1541, 'moves': 5309, 'states': 5309, 'walks': 2000}
+C5vC5vK2       r=322   sigma {}
+C5vC5vK2       r=421   Pi    {'walks': 2000}
+C5vC5vK2       r=421   sigma {'walks': 2000}
+C5vC5vK2       r=52    Pi    {'walks': 2000}
+C5vC5vK2       r=52    sigma {'walks': 2000}
+C5[K3]         r=322   Pi    {'entries into t': 5641, 'exits from t': 5326, 'moves': 15950, 'refill x~y': 2858, 'refills': 2858, 'sequences with a first refill': 1630, 'states': 15950, 'walks': 2000}
+C5[K3]         r=322   sigma {'entries into t': 5641, 'exits from t': 5326, 'moves': 15950, 'refill x~y': 2858, 'refills': 2858, 'sequences with a first refill': 1630, 'states': 15950, 'walks': 2000}
+C5[K3]         r=421   Pi    {'entries into t': 2999, 'exits from t': 4000, 'moves': 6999, 'refill x~y': 2000, 'refills': 2000, 'sequences with a first refill': 2000, 'states': 6999, 'walks': 2000}
+C5[K3]         r=421   sigma {'entries into t': 2999, 'exits from t': 4000, 'moves': 6999, 'refill x~y': 2000, 'refills': 2000, 'sequences with a first refill': 2000, 'states': 6999, 'walks': 2000}
+C5[K3]         r=52    Pi    {'walks': 2000}
+C5[K3]         r=52    sigma {'walks': 2000}
+C5vC5vK3       r=332   Pi    {'entries into t': 1623, 'exits from t': 2000, 'moves': 3623, 'states': 3623, 'walks': 2000}
+C5vC5vK3       r=332   sigma {'entries into t': 1508, 'exits from t': 1890, 'moves': 3398, 'states': 3398, 'walks': 2000}
+C7vC5vK3       r=332   Pi    {'entries into t': 1593, 'exits from t': 2000, 'moves': 3593, 'states': 3593, 'walks': 2000}
+C7vC5vK3       r=332   sigma {'entries into t': 1507, 'exits from t': 1902, 'moves': 3409, 'states': 3409, 'walks': 2000}
+C5vK6          r=332   Pi    {'entries into t': 955, 'exits from t': 1083, 'moves': 14758, 'states': 14758, 'walks': 2000}
+C5vK6          r=332   sigma {'entries into t': 996, 'exits from t': 965, 'moves': 8426, 'refill x~y': 435, 'refills': 435, 'sequences with a first refill': 175, 'states': 8426, 'walks': 2000}
+MoservK5       r=332   Pi    {'walks': 2000}
+MoservK5       r=332   sigma {'walks': 2000}
+GrotzschvK5    r=332   Pi    {'walks': 2000}
+GrotzschvK5    r=332   sigma {'walks': 2000}
+C5vC5vC5       r=332   Pi    {'walks': 2000}
+C5vC5vC5       r=332   sigma {'walks': 2000}
+C5[22221]      r=22    Pi    {'entries into t': 2104, 'exits from t': 2109, 'moves': 4213, 'refill x~y': 328, 'refills': 328, 'sequences with a first refill': 328, 'states': 4213, 'walks': 2000}
+C5[22221]      r=22    sigma {'entries into t': 2104, 'exits from t': 2109, 'moves': 4213, 'refill x~y': 328, 'refills': 328, 'sequences with a first refill': 328, 'states': 4213, 'walks': 2000}
+C5[22221]      r=211   Pi    {'entries into t': 1794, 'exits from t': 2254, 'moves': 8696, 'refill x~y': 175, 'refills': 175, 'sequences with a first refill': 175, 'states': 8696, 'walks': 2000}
+C5[22221]      r=211   sigma {'entries into t': 1794, 'exits from t': 2254, 'moves': 8696, 'refill x~y': 175, 'refills': 175, 'sequences with a first refill': 175, 'states': 8696, 'walks': 2000}
+C5[22221]vK2   r=321   Pi    {'walks': 2000}
+C5[22221]vK2   r=321   sigma {'walks': 2000}
+C5[22221]vK2   r=222   Pi    {'entries into t': 1157, 'exits from t': 1486, 'moves': 4336, 'refill x~y': 41, 'refills': 41, 'sequences with a first refill': 41, 'states': 4336, 'walks': 2000}
+C5[22221]vK2   r=222   sigma {'C2 viol': 75, 'C4 viol (first refill x!~y)': 75, 'entries into t': 1407, 'exits from t': 1402, 'moves': 4296, 'refill x!~y': 75, 'refill x!~y, C2 alternative FAILS': 75, 'refill x~y': 432, 'refills': 507, 'sequences with a first refill': 507, 'states': 4296, 'walks': 2000}
+C5[22221]vK2   r=42    Pi    {}
+C5[22221]vK2   r=42    sigma {}
+C5[22221]vC5   r=322   Pi    {'entries into t': 812, 'exits from t': 788, 'moves': 1600, 'refill x~y': 123, 'refills': 123, 'sequences with a first refill': 123, 'states': 1600, 'walks': 2000}
+C5[22221]vC5   r=322   sigma {'entries into t': 812, 'exits from t': 788, 'moves': 1600, 'refill x~y': 123, 'refills': 123, 'sequences with a first refill': 123, 'states': 1600, 'walks': 2000}
+C5[22221]vC5   r=421   Pi    {'walks': 2000}
+C5[22221]vC5   r=421   sigma {'walks': 2000}
+C5[22221]vC5   r=52    Pi    {'walks': 2000}
+C5[22221]vC5   r=52    sigma {'walks': 2000}
+C5[22221]vK4   r=332   Pi    {'walks': 2000}
+C5[22221]vK4   r=332   sigma {'walks': 2000}
+C5[22221]vC5vK1 r=332   Pi    {}
+C5[22221]vC5vK1 r=332   sigma {}
+C5[22223]      r=32    Pi    {'entries into t': 2000, 'exits from t': 1519, 'moves': 3519, 'refill x~y': 507, 'refills': 507, 'sequences with a first refill': 507, 'states': 3519, 'walks': 2000}
+C5[22223]      r=32    sigma {'entries into t': 2000, 'exits from t': 1519, 'moves': 3519, 'refill x~y': 507, 'refills': 507, 'sequences with a first refill': 507, 'states': 3519, 'walks': 2000}
+C5[22223]      r=221   Pi    {'entries into t': 3152, 'exits from t': 3553, 'moves': 10658, 'refill x!~y': 8, 'refill x!~y, C2 alternative holds': 8, 'refill x~y': 1228, 'refills': 1236, 'sequences with a first refill': 879, 'states': 10658, 'walks': 2000}
+C5[22223]      r=221   sigma {'entries into t': 3152, 'exits from t': 3553, 'moves': 10658, 'refill x!~y': 8, 'refill x!~y, C2 alternative holds': 8, 'refill x~y': 1228, 'refills': 1236, 'sequences with a first refill': 879, 'states': 10658, 'walks': 2000}
+C5[32323]      r=321   Pi    {'entries into t': 3606, 'exits from t': 4044, 'moves': 10458, 'refill x~y': 1824, 'refills': 1824, 'sequences with a first refill': 1338, 'states': 10458, 'walks': 2000}
+C5[32323]      r=321   sigma {'entries into t': 3606, 'exits from t': 4044, 'moves': 10458, 'refill x~y': 1824, 'refills': 1824, 'sequences with a first refill': 1338, 'states': 10458, 'walks': 2000}
+C5[32323]      r=222   Pi    {'entries into t': 4979, 'exits from t': 4942, 'moves': 14879, 'refill x~y': 2628, 'refills': 2628, 'sequences with a first refill': 1690, 'states': 14879, 'walks': 2000}
+C5[32323]      r=222   sigma {'entries into t': 4979, 'exits from t': 4942, 'moves': 14879, 'refill x~y': 2628, 'refills': 2628, 'sequences with a first refill': 1690, 'states': 14879, 'walks': 2000}
+C5[32323]      r=42    Pi    {'walks': 2000}
+C5[32323]      r=42    sigma {'walks': 2000}
+C5[22223]vK1   r=321   Pi    {}
+C5[22223]vK1   r=321   sigma {}
+C5[22223]vK1   r=222   Pi    {}
+C5[22223]vK1   r=222   sigma {}
+C5[22223]vK1   r=42    Pi    {}
+C5[22223]vK1   r=42    sigma {}
+C5[32323]vK1   r=322   Pi    {}
+C5[32323]vK1   r=322   sigma {}
+C5[32323]vK1   r=421   Pi    {}
+C5[32323]vK1   r=421   sigma {}
+C5[32323]vK1   r=52    Pi    {}
+C5[32323]vK1   r=52    sigma {}
+C5[22223]vK3   r=332   Pi    {'entries into t': 1652, 'exits from t': 2040, 'moves': 4359, 'refill x~y': 85, 'refills': 85, 'sequences with a first refill': 85, 'states': 4359, 'walks': 2000}
+C5[22223]vK3   r=332   sigma {'entries into t': 1398, 'exits from t': 1711, 'moves': 3688, 'refill x~y': 64, 'refills': 64, 'sequences with a first refill': 64, 'states': 3688, 'walks': 2000}
+C5[32323]vK2   r=332   Pi    {}
+C5[32323]vK2   r=332   sigma {}
+C5[22223]vC5   r=332   Pi    {'entries into t': 844, 'exits from t': 654, 'moves': 1498, 'refill x~y': 230, 'refills': 230, 'sequences with a first refill': 230, 'states': 1498, 'walks': 2000}
+C5[22223]vC5   r=332   sigma {'entries into t': 844, 'exits from t': 654, 'moves': 1498, 'refill x~y': 230, 'refills': 230, 'sequences with a first refill': 230, 'states': 1498, 'walks': 2000}
+C5[43433]      r=332   Pi    {'entries into t': 6386, 'exits from t': 6089, 'moves': 17835, 'refill x~y': 3781, 'refills': 3781, 'sequences with a first refill': 1939, 'states': 17835, 'walks': 2000}
+C5[43433]      r=332   sigma {'entries into t': 6386, 'exits from t': 6089, 'moves': 17835, 'refill x~y': 3781, 'refills': 3781, 'sequences with a first refill': 1939, 'states': 17835, 'walks': 2000}
+C5[K3]vK1      r=332   Pi    {}
+C5[K3]vK1      r=332   sigma {}
+TOTAL from Pi-minimum starts: {'entries into t': 62625, 'exits from t': 65938, 'moves': 212817, 'refill x!~y': 8, 'refill x!~y, C2 alternative holds': 8, 'refill x~y': 24630, 'refills': 24638, 'sequences with a first refill': 14852, 'states': 212817, 'walks': 116000}
+TOTAL from sigma-minimum starts: {'C2 viol': 188, 'C4 viol (first refill x!~y)': 188, 'entries into t': 58870, 'exits from t': 60288, 'moves': 160854, 'refill x!~y': 196, 'refill x!~y, C2 alternative FAILS': 188, 'refill x!~y, C2 alternative holds': 8, 'refill x~y': 25797, 'refills': 25993, 'sequences with a first refill': 15947, 'states': 160854, 'walks': 106000}
+violations: 376
+   ('C2', 'sigma', 'MoservK2', (2, 2, 1), {'x': 3, 'y': 0, 'parts': [[7, 8], [1, 2, 4, 5], [0, 3]], 'special': 6, 'late': [], 'slot_time': 1, 'now': 4})
+   ('C4', 'sigma', 'MoservK2', (2, 2, 1), {'x': 3, 'y': 0, 'parts': [[7, 8], [1, 2, 4, 5], [0, 3]], 'special': 6})
+   ('C2', 'sigma', 'MoservK2', (2, 2, 1), {'x': 5, 'y': 2, 'parts': [[7, 8], [1, 2, 4, 5], [0, 3]], 'special': 6, 'late': [], 'slot_time': 1, 'now': 4})
+   ('C4', 'sigma', 'MoservK2', (2, 2, 1), {'x': 5, 'y': 2, 'parts': [[7, 8], [1, 2, 4, 5], [0, 3]], 'special': 6})
+   ('C2', 'sigma', 'MoservK2', (2, 2, 1), {'x': 6, 'y': 0, 'parts': [[7, 8], [1, 2, 5, 6], [0, 3]], 'special': 4, 'late': [], 'slot_time': 1, 'now': 3})
+   ('C4', 'sigma', 'MoservK2', (2, 2, 1), {'x': 6, 'y': 0, 'parts': [[7, 8], [1, 2, 5, 6], [0, 3]], 'special': 4})
+   ('C2', 'sigma', 'MoservK2', (2, 2, 1), {'x': 3, 'y': 5, 'parts': [[7, 8], [1, 2, 4, 5], [0, 3]], 'special': 6, 'late': [], 'slot_time': 1, 'now': 3})
+   ('C4', 'sigma', 'MoservK2', (2, 2, 1), {'x': 3, 'y': 5, 'parts': [[7, 8], [1, 2, 4, 5], [0, 3]], 'special': 6})
+   ('C2', 'sigma', 'MoservK2', (2, 2, 1), {'x': 0, 'y': 3, 'parts': [[7, 8], [1, 2, 5, 6], [0, 3]], 'special': 4, 'late': [], 'slot_time': 1, 'now': 4})
+   ('C4', 'sigma', 'MoservK2', (2, 2, 1), {'x': 0, 'y': 3, 'parts': [[7, 8], [1, 2, 5, 6], [0, 3]], 'special': 4})
+   ('C2', 'sigma', 'MoservK2', (2, 2, 1), {'x': 4, 'y': 3, 'parts': [[7, 8], [1, 2, 4, 5], [0, 3]], 'special': 6, 'late': [], 'slot_time': 1, 'now': 3})
+   ('C4', 'sigma', 'MoservK2', (2, 2, 1), {'x': 4, 'y': 3, 'parts': [[7, 8], [1, 2, 4, 5], [0, 3]], 'special': 6})

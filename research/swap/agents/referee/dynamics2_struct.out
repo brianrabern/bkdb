@@ -1,0 +1,5 @@
+/usr/local/lib/python3.13/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+TOTAL from Pi-minimum starts: {'entries into t': 17381, 'exits from t': 20560, 'moves': 96968, 'refill x~y': 520, 'refills': 520, 'sequences with a first refill': 520, 'states': 96968, 'walks': 71400}
+TOTAL from sigma-minimum starts: {'entries into t': 14891, 'exits from t': 17326, 'moves': 59515, 'refill x~y': 843, 'refills': 843, 'sequences with a first refill': 653, 'states': 59515, 'walks': 67500}
+violations: 0

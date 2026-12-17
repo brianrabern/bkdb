@@ -1,0 +1,103 @@
+K6             n= 6 chi=6 D= 5 r=32     t=1 | sigma_min=4 sigma_pi=4 maxsize=2 | MIN=60 PiS=60 PiS∩MIN=60 | sizes in MIN [(2, 60)] | 0.0s
+K9             n= 9 chi=9 D= 8 r=332    t=2 | sigma_min=7 sigma_pi=7 maxsize=2 | MIN=5040 PiS=5040 PiS∩MIN=5040 | sizes in MIN [(2, 5040)] | 0.6s
+C5vK3          n= 8 chi=6 D= 7 r=32     t=1 | sigma_min=6 sigma_pi=6 maxsize=4 | MIN=68 PiS=20 PiS∩MIN=20 | sizes in MIN [(2, 3), (3, 45), (4, 20)] | 0.0s
+C5vK3          n= 8 chi=6 D= 7 r=221    t=0 | sigma_min=2 sigma_pi=4 maxsize=4 | MIN=30 PiS=60 PiS∩MIN=0 | sizes in MIN [(2, 15), (3, 15)] | 0.0s
+C5vC5          n=10 chi=6 D= 7 r=32     t=1 | sigma_min=8 sigma_pi=8 maxsize=4 | MIN=10 PiS=10 PiS∩MIN=10 | sizes in MIN [(4, 10)] | 0.0s
+C5vC5          n=10 chi=6 D= 7 r=221    t=0 | sigma_min=4 sigma_pi=4 maxsize=4 | MIN=100 PiS=50 PiS∩MIN=50 | sizes in MIN [(3, 50), (4, 50)] | 0.0s
+C7vK3          n=10 chi=6 D= 9 r=32     t=1 | sigma_min=8 sigma_pi=8 maxsize=6 | MIN=136 PiS=28 PiS∩MIN=28 | sizes in MIN [(2, 3), (4, 63), (5, 42), (6, 28)] | 0.0s
+C7vK3          n=10 chi=6 D= 9 r=221    t=0 | sigma_min=2 sigma_pi=6 maxsize=6 | MIN=42 PiS=84 PiS∩MIN=0 | sizes in MIN [(2, 21), (4, 21)] | 0.0s
+C7vC5          n=12 chi=6 D= 9 r=32     t=1 | sigma_min=10 sigma_pi=10 maxsize=6 | MIN=12 PiS=7 PiS∩MIN=7 | sizes in MIN [(4, 5), (6, 7)] | 0.0s
+C7vC5          n=12 chi=6 D= 9 r=221    t=0 | sigma_min=4 sigma_pi=6 maxsize=6 | MIN=70 PiS=35 PiS∩MIN=0 | sizes in MIN [(4, 70)] | 0.0s
+C7vC7          n=14 chi=6 D= 9 r=32     t=1 | sigma_min=12 sigma_pi=12 maxsize=6 | MIN=14 PiS=14 PiS∩MIN=14 | sizes in MIN [(6, 14)] | 0.0s
+C7vC7          n=14 chi=6 D= 9 r=221    t=0 | sigma_min=6 sigma_pi=6 maxsize=6 | MIN=196 PiS=98 PiS∩MIN=98 | sizes in MIN [(4, 98), (6, 98)] | 0.0s
+C9vC5          n=14 chi=6 D=11 r=32     t=1 | sigma_min=12 sigma_pi=12 maxsize=8 | MIN=14 PiS=9 PiS∩MIN=9 | sizes in MIN [(4, 5), (8, 9)] | 0.0s
+C9vC5          n=14 chi=6 D=11 r=221    t=0 | sigma_min=4 sigma_pi=8 maxsize=8 | MIN=90 PiS=45 PiS∩MIN=0 | sizes in MIN [(4, 45), (5, 45)] | 0.0s
+MoservK2       n= 9 chi=6 D= 8 r=32     t=1 | sigma_min=6 sigma_pi=6 maxsize=4 | MIN=14 PiS=10 PiS∩MIN=10 | sizes in MIN [(3, 4), (4, 10)] | 0.0s
+MoservK2       n= 9 chi=6 D= 8 r=221    t=0 | sigma_min=3 sigma_pi=3 maxsize=4 | MIN=256 PiS=40 PiS∩MIN=40 | sizes in MIN [(2, 30), (3, 186), (4, 40)] | 0.0s
+Grotzsch       n=11 chi=4 D= 5 r=21     t=0 | sigma_min=3 sigma_pi=8 maxsize=8 | MIN=10 PiS=10 PiS∩MIN=0 | sizes in MIN [(5, 5), (6, 5)] | 0.0s
+Chvatal        n=12 chi=4 D= 4 r=21     t=0 | sigma_min=5 sigma_pi=9 maxsize=8 | MIN=48 PiS=72 PiS∩MIN=0 | sizes in MIN [(7, 48)] | 0.0s
+Myc(C7)        n=15 chi=4 D= 7 r=21     t=0 | sigma_min=3 sigma_pi=14 maxsize=12 | MIN=7 PiS=14 PiS∩MIN=0 | sizes in MIN [(8, 7)] | 0.0s
+GrotzschvK2    n=13 chi=6 D=12 r=32     t=1 | sigma_min=9 sigma_pi=12 maxsize=8 | MIN=20 PiS=10 PiS∩MIN=0 | sizes in MIN [(6, 10), (7, 10)] | 0.0s
+GrotzschvK2    n=13 chi=6 D=12 r=221    t=0 | sigma_min=3 sigma_pi=9 maxsize=8 | MIN=60 PiS=40 PiS∩MIN=0 | sizes in MIN [(3, 30), (4, 10), (5, 20)] | 0.0s
+GrotzschvK3    n=14 chi=7 D=13 r=321    t=1 | sigma_min=6 sigma_pi=11 maxsize=8 | MIN=88 PiS=40 PiS∩MIN=0 | sizes in MIN [(2, 3), (4, 15), (5, 50), (6, 20)] | 0.1s
+GrotzschvK3    n=14 chi=7 D=13 r=222    t=0 | sigma_min=5 sigma_pi=10 maxsize=8 | MIN=90 PiS=30 PiS∩MIN=0 | sizes in MIN [(2, 30), (5, 30), (6, 30)] | 0.0s
+GrotzschvK3    n=14 chi=7 D=13 r=42     t=1 | sigma_min=14 sigma_pi=16 maxsize=8 | MIN=15 PiS=15 PiS∩MIN=0 | sizes in MIN [(7, 15)] | 0.0s
+C5vC5vK1       n=11 chi=7 D=10 r=321    t=1 | sigma_min=6 sigma_pi=7 maxsize=4 | MIN=10 PiS=100 PiS∩MIN=0 | sizes in MIN [(3, 10)] | 0.0s
+C5vC5vK1       n=11 chi=7 D=10 r=222    t=0 | sigma_min=6 sigma_pi=6 maxsize=4 | MIN=750 PiS=250 PiS∩MIN=250 | sizes in MIN [(3, 500), (4, 250)] | 0.0s
+C5vC5vK1       n=11 chi=7 D=10 r=42     t=1 | sigma_min=13 sigma_pi=13 maxsize=4 | MIN=20 PiS=20 PiS∩MIN=20 | sizes in MIN [(4, 20)] | 0.0s
+C7vC5vK1       n=13 chi=7 D=12 r=321    t=1 | sigma_min=6 sigma_pi=9 maxsize=6 | MIN=7 PiS=70 PiS∩MIN=0 | sizes in MIN [(4, 7)] | 0.0s
+C7vC5vK1       n=13 chi=7 D=12 r=222    t=0 | sigma_min=7 sigma_pi=8 maxsize=6 | MIN=420 PiS=140 PiS∩MIN=0 | sizes in MIN [(4, 420)] | 0.0s
+C7vC5vK1       n=13 chi=7 D=12 r=42     t=1 | sigma_min=15 sigma_pi=15 maxsize=6 | MIN=14 PiS=14 PiS∩MIN=14 | sizes in MIN [(6, 14)] | 0.0s
+C5vK4          n= 9 chi=7 D= 8 r=321    t=1 | sigma_min=4 sigma_pi=6 maxsize=4 | MIN=20 PiS=100 PiS∩MIN=0 | sizes in MIN [(3, 20)] | 0.0s
+C5vK4          n= 9 chi=7 D= 8 r=222    t=0 | sigma_min=4 sigma_pi=5 maxsize=4 | MIN=360 PiS=150 PiS∩MIN=0 | sizes in MIN [(2, 120), (3, 240)] | 0.0s
+C5vK4          n= 9 chi=7 D= 8 r=42     t=1 | sigma_min=9 sigma_pi=9 maxsize=4 | MIN=25 PiS=25 PiS∩MIN=25 | sizes in MIN [(4, 25)] | 0.0s
+C5vC5vK2       n=12 chi=8 D=11 r=322    t=1 | sigma_min=8 sigma_pi=9 maxsize=4 | MIN=40 PiS=780 PiS∩MIN=0 | sizes in MIN [(3, 40)] | 0.0s
+C5vC5vK2       n=12 chi=8 D=11 r=421    t=1 | sigma_min=11 sigma_pi=11 maxsize=4 | MIN=170 PiS=150 PiS∩MIN=150 | sizes in MIN [(3, 20), (4, 150)] | 0.0s
+C5vC5vK2       n=12 chi=8 D=11 r=52     t=1 | sigma_min=19 sigma_pi=19 maxsize=4 | MIN=30 PiS=30 PiS∩MIN=30 | sizes in MIN [(4, 30)] | 0.0s
+C5[K3]         n=15 chi=8 D= 8 r=322    t=1 | sigma_min=10 sigma_pi=10 maxsize=4 | MIN=4860 PiS=4860 PiS∩MIN=4860 | sizes in MIN [(4, 4860)] | 0.7s
+C5[K3]         n=15 chi=8 D= 8 r=421    t=1 | sigma_min=15 sigma_pi=15 maxsize=4 | MIN=1620 PiS=1620 PiS∩MIN=1620 | sizes in MIN [(4, 1620)] | 0.4s
+C5[K3]         n=15 chi=8 D= 8 r=52     t=1 | sigma_min=26 sigma_pi=26 maxsize=4 | MIN=945 PiS=945 PiS∩MIN=945 | sizes in MIN [(4, 945)] | 0.1s
+C5vC5vK3       n=13 chi=9 D=12 r=332    t=2 | sigma_min=11 sigma_pi=11 maxsize=4 | MIN=266 PiS=80 PiS∩MIN=80 | sizes in MIN [(2, 6), (3, 180), (4, 80)] | 0.0s
+C7vC5vK3       n=15 chi=9 D=14 r=332    t=2 | sigma_min=13 sigma_pi=13 maxsize=6 | MIN=402 PiS=56 PiS∩MIN=56 | sizes in MIN [(2, 6), (3, 90), (4, 166), (5, 84), (6, 56)] | 0.1s
+C5vK6          n=11 chi=9 D=10 r=332    t=2 | sigma_min=9 sigma_pi=9 maxsize=4 | MIN=2620 PiS=700 PiS∩MIN=700 | sizes in MIN [(2, 120), (3, 1800), (4, 700)] | 0.1s
+MoservK5       n=12 chi=9 D=11 r=332    t=2 | sigma_min=9 sigma_pi=9 maxsize=4 | MIN=280 PiS=200 PiS∩MIN=200 | sizes in MIN [(3, 80), (4, 200)] | 0.0s
+GrotzschvK5    n=16 chi=9 D=15 r=332    t=2 | sigma_min=12 sigma_pi=15 maxsize=8 | MIN=400 PiS=200 PiS∩MIN=0 | sizes in MIN [(6, 200), (7, 200)] | 0.5s
+C5vC5vC5       n=15 chi=9 D=12 r=332    t=2 | sigma_min=13 sigma_pi=13 maxsize=4 | MIN=30 PiS=30 PiS∩MIN=30 | sizes in MIN [(4, 30)] | 0.1s
+C5[22221]      n= 9 chi=5 D= 5 r=22     t=0 | sigma_min=4 sigma_pi=4 maxsize=4 | MIN=26 PiS=26 PiS∩MIN=26 | sizes in MIN [(4, 26)] | 0.0s
+C5[22221]      n= 9 chi=5 D= 5 r=211    t=0 | sigma_min=2 sigma_pi=2 maxsize=4 | MIN=136 PiS=136 PiS∩MIN=136 | sizes in MIN [(4, 136)] | 0.0s
+C5[22221]vK2   n=11 chi=7 D=10 r=321    t=1 | sigma_min=6 sigma_pi=6 maxsize=4 | MIN=180 PiS=132 PiS∩MIN=132 | sizes in MIN [(3, 48), (4, 132)] | 0.0s
+C5[22221]vK2   n=11 chi=7 D=10 r=222    t=0 | sigma_min=5 sigma_pi=5 maxsize=4 | MIN=954 PiS=396 PiS∩MIN=396 | sizes in MIN [(2, 78), (3, 480), (4, 396)] | 0.0s
+C5[22221]vK2   n=11 chi=7 D=10 r=42     t=1 | sigma_min=11 sigma_pi=11 maxsize=4 | MIN=12 PiS=12 PiS∩MIN=12 | sizes in MIN [(4, 12)] | 0.0s
+C5[22221]vC5   n=14 chi=8 D=11 r=322    t=1 | sigma_min=9 sigma_pi=9 maxsize=4 | MIN=86 PiS=86 PiS∩MIN=86 | sizes in MIN [(4, 86)] | 0.0s
+C5[22221]vC5   n=14 chi=8 D=11 r=421    t=1 | sigma_min=14 sigma_pi=14 maxsize=4 | MIN=60 PiS=60 PiS∩MIN=60 | sizes in MIN [(4, 60)] | 0.1s
+C5[22221]vC5   n=14 chi=8 D=11 r=52     t=1 | sigma_min=23 sigma_pi=23 maxsize=4 | MIN=5 PiS=5 PiS∩MIN=5 | sizes in MIN [(4, 5)] | 0.0s
+C5[22221]vK4   n=13 chi=9 D=12 r=332    t=2 | sigma_min=9 sigma_pi=9 maxsize=4 | MIN=48 PiS=48 PiS∩MIN=48 | sizes in MIN [(4, 48)] | 0.0s
+C5[22221]vC5vK1 n=15 chi=9 D=14 r=332    t=2 | sigma_min=11 sigma_pi=11 maxsize=4 | MIN=12 PiS=12 PiS∩MIN=12 | sizes in MIN [(4, 12)] | 0.1s
+C5[22223]      n=11 chi=6 D= 6 r=32     t=1 | sigma_min=8 sigma_pi=8 maxsize=4 | MIN=12 PiS=12 PiS∩MIN=12 | sizes in MIN [(4, 12)] | 0.0s
+C5[22223]      n=11 chi=6 D= 6 r=221    t=0 | sigma_min=4 sigma_pi=4 maxsize=4 | MIN=504 PiS=504 PiS∩MIN=504 | sizes in MIN [(4, 504)] | 0.1s
+C5[32323]      n=13 chi=7 D= 7 r=321    t=1 | sigma_min=8 sigma_pi=8 maxsize=4 | MIN=648 PiS=648 PiS∩MIN=648 | sizes in MIN [(4, 648)] | 0.1s
+C5[32323]      n=13 chi=7 D= 7 r=222    t=0 | sigma_min=6 sigma_pi=6 maxsize=4 | MIN=2754 PiS=2754 PiS∩MIN=2754 | sizes in MIN [(4, 2754)] | 0.3s
+C5[32323]      n=13 chi=7 D= 7 r=42     t=1 | sigma_min=15 sigma_pi=15 maxsize=4 | MIN=36 PiS=36 PiS∩MIN=36 | sizes in MIN [(4, 36)] | 0.0s
+C5[22223]vK1   n=12 chi=7 D=11 r=321    t=1 | sigma_min=6 sigma_pi=6 maxsize=4 | MIN=112 PiS=112 PiS∩MIN=112 | sizes in MIN [(4, 112)] | 0.0s
+C5[22223]vK1   n=12 chi=7 D=11 r=222    t=0 | sigma_min=5 sigma_pi=5 maxsize=4 | MIN=612 PiS=408 PiS∩MIN=408 | sizes in MIN [(3, 204), (4, 408)] | 0.0s
+C5[22223]vK1   n=12 chi=7 D=11 r=42     t=1 | sigma_min=11 sigma_pi=11 maxsize=4 | MIN=1 PiS=1 PiS∩MIN=1 | sizes in MIN [(4, 1)] | 0.0s
+C5[32323]vK1   n=14 chi=8 D=13 r=322    t=1 | sigma_min=8 sigma_pi=8 maxsize=4 | MIN=630 PiS=630 PiS∩MIN=630 | sizes in MIN [(4, 630)] | 0.1s
+C5[32323]vK1   n=14 chi=8 D=13 r=421    t=1 | sigma_min=11 sigma_pi=11 maxsize=4 | MIN=90 PiS=90 PiS∩MIN=90 | sizes in MIN [(4, 90)] | 0.1s
+C5[32323]vK1   n=14 chi=8 D=13 r=52     t=1 | sigma_min=20 sigma_pi=20 maxsize=4 | MIN=18 PiS=18 PiS∩MIN=18 | sizes in MIN [(4, 18)] | 0.0s
+C5[22223]vK3   n=14 chi=9 D=13 r=332    t=2 | sigma_min=11 sigma_pi=11 maxsize=4 | MIN=792 PiS=768 PiS∩MIN=768 | sizes in MIN [(2, 24), (4, 768)] | 0.1s
+C5[32323]vK2   n=15 chi=9 D=14 r=332    t=2 | sigma_min=12 sigma_pi=12 maxsize=4 | MIN=4272 PiS=3600 PiS∩MIN=3600 | sizes in MIN [(3, 672), (4, 3600)] | 0.5s
+C5[22223]vC5   n=16 chi=9 D=13 r=332    t=2 | sigma_min=13 sigma_pi=13 maxsize=4 | MIN=64 PiS=64 PiS∩MIN=64 | sizes in MIN [(4, 64)] | 0.3s
+C5[43433]      n=17 chi=9 D=10 r=332    t=2 | sigma_min=14 sigma_pi=14 maxsize=4 | MIN=13104 PiS=13104 PiS∩MIN=13104 | sizes in MIN [(4, 13104)] | 3.4s
+C5[K3]vK1      n=16 chi=9 D=15 r=332    t=2 | sigma_min=12 sigma_pi=12 maxsize=4 | MIN=2160 PiS=2160 PiS∩MIN=2160 | sizes in MIN [(4, 2160)] | 0.7s
+
+== TOTALS named: 71 (graph, r, t) instances ==
+  sigma_pi > sigma_min (maximising |S_t| costs sigma; PiS disjoint from MIN): 19 instances
+  sigma_pi = sigma_min (PiS is a subset of MIN): 52 instances, of which PiS = MIN in 33 and PiS a proper subset in 19
+  partitions: MIN 47107, PiS 42183, PiS∩MIN 40188
+  -- tested on PiS (size-first) --
+    L4(1)              hypothesis held 68128     violations 0
+    L1                 hypothesis held 168868    violations 0
+    C1                 hypothesis held 398935    violations 0
+    F6 between others  hypothesis held 5416      violations 0
+    F6 out of t        hypothesis held 11352     violations 0
+    L2pi               hypothesis held 459498    violations 0
+    T4a                hypothesis held 94916     violations 0
+    S                  hypothesis held 235180    violations 0
+    S tie              hypothesis held 234796    violations 0
+    ROT1               hypothesis held 147174    violations 0
+    ROT2               hypothesis held 147864    violations 0
+    extra: F6 out of t FAILS (expected loss)=1931 PiC=41883 PiS=42183 active long odd cycle in t=1212 no home=8952
+  -- tested on MIN (plain sigma-minimum) --
+    L4(1)              hypothesis held 70256     violations 0
+    L1                 hypothesis held 175414    violations 0
+    C1                 hypothesis held 440536    violations 0
+    F6 into t          hypothesis held 1117      violations 0
+    F6 between others  hypothesis held 5591      violations 0
+    F6 out of t        hypothesis held 9847      violations 0
+    L2pi               hypothesis held 463194    violations 0
+    T4a                hypothesis held 95306     violations 0
+    S                  hypothesis held 249586    violations 0
+    S tie              hypothesis held 248642    violations 0
+    ROT1               hypothesis held 146224    violations 0
+    ROT2               hypothesis held 146914    violations 0
+    extra: C1 fails=9333 CMIN=45788 L2pi q<=1=456 MIN=47107 active long odd cycle in t=861 no home=11325

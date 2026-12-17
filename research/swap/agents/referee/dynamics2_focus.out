@@ -1,0 +1,27 @@
+K9             r=332   Pi    {'entries into t': 51378, 'exits from t': 44551, 'moves': 146751, 'refill x~y': 38063, 'refills': 38063, 'sequences with a first refill': 18932, 'states': 146751, 'walks': 20000}
+K9             r=332   sigma {'entries into t': 51378, 'exits from t': 44551, 'moves': 146751, 'refill x~y': 38063, 'refills': 38063, 'sequences with a first refill': 18932, 'states': 146751, 'walks': 20000}
+C5[K3]         r=322   Pi    {'entries into t': 56210, 'exits from t': 52849, 'moves': 158933, 'refill x~y': 28402, 'refills': 28402, 'sequences with a first refill': 16121, 'states': 158933, 'walks': 20000}
+C5[K3]         r=322   sigma {'entries into t': 56210, 'exits from t': 52849, 'moves': 158933, 'refill x~y': 28402, 'refills': 28402, 'sequences with a first refill': 16121, 'states': 158933, 'walks': 20000}
+C5[K3]         r=421   Pi    {'entries into t': 30085, 'exits from t': 40000, 'moves': 70085, 'refill x~y': 20000, 'refills': 20000, 'sequences with a first refill': 20000, 'states': 70085, 'walks': 20000}
+C5[K3]         r=421   sigma {'entries into t': 30085, 'exits from t': 40000, 'moves': 70085, 'refill x~y': 20000, 'refills': 20000, 'sequences with a first refill': 20000, 'states': 70085, 'walks': 20000}
+C5[K3]         r=52    Pi    {'walks': 20000}
+C5[K3]         r=52    sigma {'walks': 20000}
+C5[22221]      r=22    Pi    {'entries into t': 21119, 'exits from t': 21077, 'moves': 42196, 'refill x~y': 3275, 'refills': 3275, 'sequences with a first refill': 3275, 'states': 42196, 'walks': 20000}
+C5[22221]      r=22    sigma {'entries into t': 21119, 'exits from t': 21077, 'moves': 42196, 'refill x~y': 3275, 'refills': 3275, 'sequences with a first refill': 3275, 'states': 42196, 'walks': 20000}
+C5[22221]      r=211   Pi    {'entries into t': 17801, 'exits from t': 22418, 'moves': 86659, 'refill x~y': 2118, 'refills': 2118, 'sequences with a first refill': 2118, 'states': 86659, 'walks': 20000}
+C5[22221]      r=211   sigma {'entries into t': 17801, 'exits from t': 22418, 'moves': 86659, 'refill x~y': 2118, 'refills': 2118, 'sequences with a first refill': 2118, 'states': 86659, 'walks': 20000}
+C5[22223]      r=32    Pi    {'entries into t': 20000, 'exits from t': 14955, 'moves': 34955, 'refill x~y': 4981, 'refills': 4981, 'sequences with a first refill': 4981, 'states': 34955, 'walks': 20000}
+C5[22223]      r=32    sigma {'entries into t': 20000, 'exits from t': 14955, 'moves': 34955, 'refill x~y': 4981, 'refills': 4981, 'sequences with a first refill': 4981, 'states': 34955, 'walks': 20000}
+C5[22223]      r=221   Pi    {'entries into t': 31279, 'exits from t': 35380, 'moves': 105984, 'refill x!~y': 70, 'refill x!~y, C2 alternative holds': 70, 'refill x~y': 12405, 'refills': 12475, 'sequences with a first refill': 8731, 'states': 105984, 'walks': 20000}
+C5[22223]      r=221   sigma {'entries into t': 31279, 'exits from t': 35380, 'moves': 105984, 'refill x!~y': 70, 'refill x!~y, C2 alternative holds': 70, 'refill x~y': 12405, 'refills': 12475, 'sequences with a first refill': 8731, 'states': 105984, 'walks': 20000}
+C5[32323]      r=321   Pi    {'entries into t': 36095, 'exits from t': 40374, 'moves': 104611, 'refill x~y': 17902, 'refills': 17902, 'sequences with a first refill': 13306, 'states': 104611, 'walks': 20000}
+C5[32323]      r=321   sigma {'entries into t': 36095, 'exits from t': 40374, 'moves': 104611, 'refill x~y': 17902, 'refills': 17902, 'sequences with a first refill': 13306, 'states': 104611, 'walks': 20000}
+C5[32323]      r=222   Pi    {'entries into t': 49519, 'exits from t': 49499, 'moves': 148693, 'refill x~y': 25871, 'refills': 25871, 'sequences with a first refill': 16582, 'states': 148693, 'walks': 20000}
+C5[32323]      r=222   sigma {'entries into t': 49519, 'exits from t': 49499, 'moves': 148693, 'refill x~y': 25871, 'refills': 25871, 'sequences with a first refill': 16582, 'states': 148693, 'walks': 20000}
+C5[32323]      r=42    Pi    {'walks': 20000}
+C5[32323]      r=42    sigma {'walks': 20000}
+C5[43433]      r=332   Pi    {'entries into t': 64311, 'exits from t': 60508, 'moves': 178272, 'refill x~y': 37840, 'refills': 37840, 'sequences with a first refill': 19352, 'states': 178272, 'walks': 20000}
+C5[43433]      r=332   sigma {'entries into t': 64311, 'exits from t': 60508, 'moves': 178272, 'refill x~y': 37840, 'refills': 37840, 'sequences with a first refill': 19352, 'states': 178272, 'walks': 20000}
+TOTAL from Pi-minimum starts: {'entries into t': 377797, 'exits from t': 381611, 'moves': 1077139, 'refill x!~y': 70, 'refill x!~y, C2 alternative holds': 70, 'refill x~y': 190857, 'refills': 190927, 'sequences with a first refill': 123398, 'states': 1077139, 'walks': 240000}
+TOTAL from sigma-minimum starts: {'entries into t': 377797, 'exits from t': 381611, 'moves': 1077139, 'refill x!~y': 70, 'refill x!~y, C2 alternative holds': 70, 'refill x~y': 190857, 'refills': 190927, 'sequences with a first refill': 123398, 'states': 1077139, 'walks': 240000}
+violations: 0

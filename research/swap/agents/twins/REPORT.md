@@ -1,3 +1,5 @@
+> **Referee note (2026-12-16, agents/referee/REPORT2.md §1.4):** Lemma S, T1, T2, T3, T4(a),(b) read as correct. **T4(c) has a gap** (omitted case: x_e's other original cycle-neighbour exits into x_e's origin part). "= 4" in T1 needs Δ ≤ 9.
+
 # Fork A report: type B twins (2026-12-16)
 
 Setting and notation as in `research/swap/README.md` and `SAFE_SLOT.md`: (σ, c)-minimum (3,3,2)-partition of a

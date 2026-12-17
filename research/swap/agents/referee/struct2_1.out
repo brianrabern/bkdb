@@ -1,0 +1,38 @@
+/usr/local/lib/python3.13/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+
+== TOTALS struct_1: 414 (graph, r, t) instances ==
+  sigma_pi > sigma_min (maximising |S_t| costs sigma; PiS disjoint from MIN): 43 instances
+  sigma_pi = sigma_min (PiS is a subset of MIN): 371 instances, of which PiS = MIN in 304 and PiS a proper subset in 67
+  partitions: MIN 86493, PiS 68210, PiS∩MIN 54156
+  -- tested on PiS (size-first) --
+    L4(1)              hypothesis held 101108    violations 0
+    L1                 hypothesis held 409194    violations 0
+    C1                 hypothesis held 568695    violations 0
+    F6 between others  hypothesis held 10632     violations 0
+    F6 out of t        hypothesis held 116620    violations 0
+    L2pi               hypothesis held 132076    violations 0
+    T4a                hypothesis held 31314     violations 0
+    S                  hypothesis held 119538    violations 0
+    S tie              hypothesis held 118542    violations 0
+    T1                 hypothesis held 9         violations 0
+    T1strict           hypothesis held 4         violations 0
+    ROT1               hypothesis held 189124    violations 0
+    ROT2               hypothesis held 191374    violations 0
+    extra: F6 out of t FAILS (expected loss)=7748 PiC=67013 PiS=68210 active long odd cycle in t=7650 no home=14473
+  -- tested on MIN (plain sigma-minimum) --
+    L4(1)              hypothesis held 106073    violations 0
+    L1                 hypothesis held 450822    violations 0
+    C1                 hypothesis held 752484    violations 0
+    F6 into t          hypothesis held 12        violations 0
+    F6 between others  hypothesis held 11362     violations 0
+    F6 out of t        hypothesis held 94083     violations 0
+    L2pi               hypothesis held 128516    violations 0
+    T4a                hypothesis held 27988     violations 0
+    S                  hypothesis held 174286    violations 0
+    S tie              hypothesis held 173186    violations 0
+    T1                 hypothesis held 9         violations 0
+    T1strict           hypothesis held 4         violations 0
+    ROT1               hypothesis held 147160    violations 0
+    ROT2               hypothesis held 149410    violations 0
+    extra: C1 fails=34327 CMIN=73508 MIN=86493 active long odd cycle in t=5666 no home=15388
