@@ -13,6 +13,7 @@ in the range are K9 and the known 8-mule C5[K3] (which has twins, so no circulan
 One implementation; the two expected graphs at each degree are found, which is the only control.
 Borodin–Kostochka is proved for vertex-transitive graphs only for Δ ≥ 13 (Cranston–Rabern, "A note on coloring
 vertex-transitive graphs", EJC 22(2) P2.1, arXiv 1404.6550); they remark that it likely holds for all Δ ≥ 9 and may be
-much easier than the full conjecture. By Rabern's theorem quoted there (Thm 5.2), at Δ = 9 it would follow from
-"vertex-transitive, χ = 9 ⇒ K8". That is a natural sub-target. Not done: Cayley graphs of non-cyclic groups, and the
+much easier than the full conjecture. At Δ = 9 their argument goes through once ω ≥ 7 (argued here, not checked against the paper: ω > 2(Δ+1)/3, so by
+transitivity the maximum cliques are pairwise disjoint; each vertex then has at most 3 outside neighbours, and
+Haxell's strong colouring bound 3·3 − 1 = 8 gives an 8-colouring). So "vertex-transitive, χ = 9 ⇒ K7" is a natural sub-target. Not done: Cayley graphs of non-cyclic groups, and the
 Holt–Royle census of vertex-transitive graphs on ≤ 47 vertices.
