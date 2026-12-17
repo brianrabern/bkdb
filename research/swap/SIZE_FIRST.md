@@ -16,7 +16,8 @@ What survives: every proof that compares the partition only with partitions of t
 8-colouring. That covers CR Lemma 4(1),(2),(4),(5), Lemma 5(a), the project's 6-R, 6-S, Pairing, Rotation, and
 Lemmas 2–5 of this folder (those that enlarge S3 become outright contradictions).
 What is lost: F6 in the direction "a P3 vertex moves to a 3-part" (that shrinks S3).
-**To audit (open):** that CR's printed proofs of Lemmas 5(b),(c), 6, 7, 9 compare only equal-size partitions.
+**Audit (2026-12-17, done through a summarising reader, not verbatim):** CR's proofs of Lemmas 5(b),(c), 6, 7, 8, 9
+do not compare σ with another partition at all; see "Audit of Cranston–Rabern §2" at the end of this file.
 
 *[R2]* A Π-minimum partition need not be σ-minimum (σ_Π > σ_min in 186 of 811 small instances, e.g. Grötzsch ∨ K5:
 15 against 12). "Minimum" below always means σ-minimum among partitions with |S3| maximum, and nothing derived for
@@ -90,3 +91,34 @@ K6 at χ = Δ = 9 ⇐ Twin Lemma + the audit above + second readings of reductio
 Sanity. K9: every outside vertex closes a triangle with the P3 edge (C1 holds); a refill there is a twin move.
 The second entries into K2 clubs that the old engine found consistent are ping-pongs, i.e. twin moves; and in the
 referee's simulations on small critical graphs all 12,888 refills had x ~ y. Nothing here contradicts them.
+
+## Audit of Cranston–Rabern §2 under size-first (2026-12-17)
+
+Source: arXiv 1305.3526v3 as rendered by ar5iv, read in five slices through the web-fetch tool, which returns a
+small model's paraphrase of each slice and not the text. So this is a structured second-hand reading; a line-by-line
+check against the PDF is still worth doing. Status: **argued**.
+
+What CR minimise: σ(P) = edges inside parts, not counting edges at the special vertex v; then d_j(v) − r_j.
+Every vertex is in a part; the "uncoloured vertex" of our notation is their special vertex v, and our part sizes
+|S_i| exclude it.
+
+| CR item | Where minimality of P enters | Sizes |S_i| | Verdict under size-first |
+| --- | --- | --- | --- |
+| Lemma 4(1) | moves u along a shortest path to v, u becomes the special vertex, v is coloured in its part | unchanged | holds (also re-proved by the referee, REPORT2) |
+| Lemma 4(2) | the move itself; σ unchanged | unchanged | holds |
+| Lemma 4(3),(4),(5) | none: degree count or a proper (χ−1)-colouring | — | holds |
+| Lemma 5(a),(b),(c) | none: a colouring lemma about a graph split into induced subgraphs with χ additive | — | holds |
+| Lemma 6(a),(b) | none: Lemma 5, Lemma 4, colourings | — | holds for 3-part clubs; with a P3 club it is the project's 6-R / 6-S (colouring proofs) |
+| Lemma 7 | none: Lemma 6(b), a shortest counterexample, reversal of the move sequence | — | holds (the reversed sequence also starts size-first) |
+| Lemma 8 | none: Lemmas 4, 5, colourings | — | holds |
+| Lemma 9, Claims 1–5 | none: Lemma 6(a),(b), fullness, "no vertex moves twice", counting | — | holds |
+| Theorem 3 | none directly: maximality of the move sequence, Lemmas 4(2), 8, 9 | — | holds |
+
+So the only direct uses of σ-minimality in CR §2 are Lemma 4(1) and 4(2), and both keep every |S_i|.
+Consequences:
+* The ingredients listed in `docs/K2_CLUB_LEMMA9P.md` (Lemma 4′, 5′(a), Pairing, 6-R, 6-S, [L9-3part]) are all of
+  this kind, so the K2-club statement carries over to size-first partitions with its hypotheses unchanged
+  (every active P3 component a triangle; second reading of §4.2 and the [L9-3part] rewrite still pending).
+  The finite check itself cannot be re-run here: its code is not in the repository.
+* What is genuinely lost under size-first remains only F6 for a vertex leaving P3 (a Dec 16 project fact, not CR's).
+* *[R2]*'s caveat stands: with a path club as the partner, CR's Lemma 9 has no version of Lemma 6 to call.

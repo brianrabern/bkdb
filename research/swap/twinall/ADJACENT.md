@@ -79,6 +79,20 @@ whole cycle: x_1, x_3 adjacent to u and x_2, x_4 adjacent to u′. A twin is *re
 its extra neighbours have left P3, and before the first refill each P3 component gives up at most one vertex.
 So the open problem for long cycles is now this release step, at a triangle or at another long cycle.
 
+## 4c. The same exchange at an exhausted triangle (argued, 2026-12-17, not yet read by anyone)
+
+**Lemma E.** Let the K2 club {a, b} of P3 be entered by e1, then (after a leaves) by e2, then (after b leaves) by
+e3, so that D3 = {e1, e2, e3} is active with every vertex moved. Then (S3 − e1 − e2) + a + b + e3 is not bipartite.
+If no vertex of S3 other than e1, e2 is adjacent to a or b at that time, this says e3 ~ a and e3 ~ b, and then
+{a, b, e1, e2, e3} is a 5-clique as soon as e2 ~ a (which C2 gives for a first refill).
+
+*Proof.* Take e3 uncoloured. e1 is adjacent to a and b, which now lie in 3-parts, and has at most 7 neighbours
+there, at least 3 in each; as in Lemma A some 3-part P has |N_P(e1) − {a, b}| ≤ 2. Move e1 into P − a − b,
+uncolour e2, and put a, b, e3 into S3. The result is admissible if its bipartite part is bipartite, and that
+part is larger by one. ∎
+
+This holds in K9, where all five are adjacent anyway; it is a structural fact about exhaustion, not a contradiction.
+
 ## Second reading (referee agent, 2026-12-17)
 
 `../agents/referee/REPORT4.md`. §1, Lemma A, Lemma A′ and Theorem P read as correct; wording points applied above.
