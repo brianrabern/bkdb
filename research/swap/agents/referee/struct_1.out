@@ -1,0 +1,24 @@
+/usr/local/lib/python3.13/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+
+== TOTALS struct_1: 414 (graph, r) instances, MIN partitions 86493, CMIN partitions 73508 ==
+  L4(1)        hypothesis held 106073    violations 0     instances(graph,r) with hyp>0: 226
+  L1           hypothesis held 450822    violations 0     instances(graph,r) with hyp>0: 226
+  F6           hypothesis held 105457    violations 0     instances(graph,r) with hyp>0: 102
+  L2           hypothesis held 0         violations 0     instances(graph,r) with hyp>0: 0
+  L2strict     hypothesis held 0         violations 0     instances(graph,r) with hyp>0: 0
+  L3           hypothesis held 878       violations 0     instances(graph,r) with hyp>0: 21
+  L3strict     hypothesis held 462       violations 0     instances(graph,r) with hyp>0: 11
+  L3sharp      hypothesis held 212       violations 0     instances(graph,r) with hyp>0: 11
+  L4           hypothesis held 127414    violations 0     instances(graph,r) with hyp>0: 168
+  L4sharp      hypothesis held 44441     violations 0     instances(graph,r) with hyp>0: 96
+  C4.1         hypothesis held 10593     violations 0     instances(graph,r) with hyp>0: 40
+  C4.1relaxed  hypothesis held 11077     violations 0     instances(graph,r) with hyp>0: 50
+  L5s          hypothesis held 11        violations 0     instances(graph,r) with hyp>0: 4
+  L5sstrict    hypothesis held 4         violations 0     instances(graph,r) with hyp>0: 1
+  ROT1         hypothesis held 156122    violations 0     instances(graph,r) with hyp>0: 71
+  ROT1strict   hypothesis held 137490    violations 0     instances(graph,r) with hyp>0: 25
+  ROT2         hypothesis held 158372    violations 0     instances(graph,r) with hyp>0: 85
+  ROT2strict   hypothesis held 157246    violations 0     instances(graph,r) with hyp>0: 64
+  extra: C4.1 (j,e)=(1, 2)=294 C4.1 (j,e)=(2, 2)=504 C4.1 (j,e)=(3, 0)=1439 C4.1 (j,e)=(3, 2)=330 C4.1 (j,e)=(4, 0)=235 C4.1 (j,e)=(5, 0)=4725 C4.1 (j,e)=(7, 0)=3066 L2 domain (x,t,z,y)=149748 L2 domain with d_own(y)>=2 (lemma forces q>=2)=131724 L2strict domain=90038 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=90038 L2strict domain with q=2 (tight)=21718 ROT1 tight (equality)=92392 ROT2 tie case=157166 active_K10_in_9part=50 active_K4_in_3part=25248 active_K5_in_4part=34115 active_K6_in_5part=25290 active_K7_in_6part=10738 active_K8_in_7part=1680 active_K9_in_8part=243 active_long_odd_cycle=6503 active_triangle_in_2part=1812 partitions_with_no_home=15388
+  (chi, r) instance counts: {(6, (3, 2)): 22, (7, (3, 2, 1)): 43, (7, (4, 2)): 43, (8, (3, 2, 2)): 44, (8, (4, 2, 1)): 44, (8, (5, 2)): 44, (9, (3, 3, 2)): 19, (9, (4, 2, 2)): 19, (9, (5, 2, 1)): 19, (9, (6, 2)): 19, (10, (4, 3, 2)): 12, (10, (5, 2, 2)): 12, (10, (6, 2, 1)): 12, (10, (7, 2)): 12, (11, (4, 4, 2)): 6, (11, (5, 3, 2)): 6, (11, (6, 2, 2)): 6, (11, (7, 2, 1)): 6, (11, (8, 2)): 6, (12, (5, 4, 2)): 4, (12, (6, 3, 2)): 4, (12, (7, 2, 2)): 4, (12, (8, 2, 1)): 4, (12, (9, 2)): 4}

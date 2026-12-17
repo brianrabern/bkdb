@@ -1,0 +1,19 @@
+L2 admissible                                 instances 370177  mismatches 0
+L2 sigma                                      instances 370177  mismatches 0
+L3 admissible                                 instances 3290    mismatches 0
+L3 c drops by 1                               instances 3290    mismatches 0
+L3 sigma tie                                  instances 3290    mismatches 0
+L4 admissible (2 nbrs, different comps)       instances 17139   mismatches 0
+L4 admissible (<=1 nbr)                       instances 54975   mismatches 0
+L4 c drops by 1                               instances 17139   mismatches 0
+L4 sigma drops                                instances 54975   mismatches 0
+L4 sigma tie                                  instances 17139   mismatches 0
+L5 K2 component                               instances 7607    mismatches 0
+L5 admissible                                 instances 7607    mismatches 0
+L5 sigma                                      instances 7607    mismatches 0
+ROT(1) admissible                             instances 383     mismatches 0
+ROT(1) sigma                                  instances 383     mismatches 0
+ROT(1) v has 2 nbrs at home                   instances 383     mismatches 0
+ROT(2) admissible                             instances 413     mismatches 0
+ROT(2) sigma                                  instances 413     mismatches 0
+ROT(2) v nbrs at home = 2 + [v~y]             instances 413     mismatches 0

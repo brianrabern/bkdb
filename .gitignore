@@ -8,3 +8,4 @@ gr2state_*.jsonl
 __pycache__/
 !data/logs/*.log
 !research/**/*.log
+research/swap/agents/referee/enum

@@ -27,29 +27,29 @@ So a club vertex with exactly two neighbours on the active cycle has at least fo
 ## Corollary 4.2 (anatomy of a refill)
 
 At time s let D be the active odd cycle, |D| ≥ 5, let y ∈ D leave, with cycle neighbours z, z′, and let x be the
-first vertex to enter the leftover Z = D − y, at time t. Then, at time s:
+first vertex to enter the leftover Z = D − y, at time t. Then (items 1–2 at time s, items 3–4 for the interval from s to t):
 
 1. x is in a K3 component of a 3-part, and stays in one (or in the active K4) until t. (Components of a 3-part change
    only when a vertex arrives, and an arrival joins a K3 full component, or when a vertex leaves the active K4.)
 2. On D, x is adjacent to exactly z, z′ (**type A**) or exactly z, y, z′ (**type B**). In type A, x has at least two
    more P3-neighbours, all off D (Corollary 4.1).
-3. Every P3-neighbour of x other than z, z′ leaves P3 before t, and no neighbour of x enters P3 before t.
+3. Every P3-neighbour of x other than z, z′ leaves P3 before t, and no neighbour of x enters P3 between s and t.
 4. Slot Lemma: x ~ y (so type B), or at least two neighbours of y enter P3 between s and t.
 
 So a type A refill needs a cascade first: at least two other exits from P3 next to x, and two entries into P3 next to y.
 A type B refill with no other P3-neighbour of x is the only one that can happen at once.
 
-## Lemma 5 (two-for-two, for type B twins)
+## Lemma 5 (two-for-two, for type B twins; static)
 
-Let x be a type B refiller for the slot of y with no P3-neighbour other than z, y, z′, with |D| ≥ 5, and suppose y
-leaves for a 3-part P_a other than x's part P_b. Then z and z′ each have exactly four neighbours in P_b.
+Let D be an active odd cycle with |D| ≥ 5, y ∈ D with cycle neighbours z, z′, and let x, in a K3 component of a
+3-part P_b, have N_{P3}(x) = {z, y, z′}. Then z and z′ each have at least four neighbours in P_b; with Δ = 9 exactly
+four, so their profile is (4 in P_b, 3 in the other 3-part, 2 in P3).
 
-*Proof.* Just after y leaves, take y (in the active K4) as the active vertex; x and y both have P3-neighbourhood
-{z, z′}, and z ≁ z′. New partition: z active; x and y into P3 − z − z′, where they form a K2 component; z′ into
-P_b − x. If z′ had only three neighbours in P_b it has two in P_b − x, so that part is 3-colourable, and
-σ′ − σ = (−2 + 1) in P3 plus (−2 + 2) in P_b, which is −1. Symmetric for z. ∎
+*Proof.* Take y as the uncoloured vertex. New partition: z uncoloured; x and y into P3 − z − z′, where they form a K2
+component; z′ into P_b − x. If z′ had only three neighbours in P_b it has two in P_b − x, so that part is
+3-colourable, and σ′ − σ = (−2 + 1) in P3 plus (−2 + 2) in P_b, which is −1. Symmetric for z. ∎
 
-So in that case z and z′ have profile (4 in P_b, 3 in P_a, 2 in P3) at time s: each is joined to a K3 club of P_a.
+(The referee pointed out that where y goes afterwards is irrelevant; fork A found the same statement as its Lemma T1.)
 
 ## What this reduces Lemma 9′ (path clubs) to
 
@@ -78,3 +78,17 @@ dynamics (the cascade in item 3–4) or from deeper structure.
 3. **Rabern's rule** (exiter not adjacent to the last arrival) removes ping-pong only in incomplete components; in a K4
    every mover is adjacent to the arrival. A substitute rule for K4 steps is needed: e.g. never send into a leftover
    if another unmoved member can go elsewhere.
+
+## Second reading and follow-ups (2026-12-16, parallel agents)
+
+* `agents/referee/REPORT.md`: an agent that had not seen this work read Lemmas 1–5, the Slot Lemma, Corollaries 4.1–4.2,
+  F6 and the Rotation Lemma line by line and found no error (two wording fixes, applied above). Its own brute-force
+  enumerator found 0 violations on 349,237 σ-minimum partitions of 649 small vertex-critical graphs. Not exercised
+  by any test: Lemma 2 in the strict (3,3,2) shape, the Slot Lemma's x ≁ y branch, Corollary 4.2 on long cycles.
+  Δ = 9 itself cannot be tested.
+* `agents/strategy/REPORT.md` (fork C): the time-s version of Rabern's swap does not port, but putting |S3| first in
+  the potential does much more; see `SIZE_FIRST.md`.
+* `agents/twins/REPORT.md` (fork A): Lemmas S, T1–T4 on type B twins; a pure twin with d_{P_b}(y) = 3 is a symmetry of
+  the minimum partition (ping-pong), so no static or one-refill argument can exclude it.
+* `agents/cascades/REPORT.md` (fork B): under plain (σ, c) a type A refill survives every tool, by a time-reversal
+  duality; superseded for the first refill by `SIZE_FIRST.md`.

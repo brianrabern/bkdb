@@ -1,0 +1,17 @@
+C5vK3        r=(3, 2)  sigma-min partitions with c > c_min: 15  violations: {'L4': 30}
+C7vK3        r=(3, 2)  sigma-min partitions with c > c_min: 63  violations: {'L4': 147}
+GrotzschvK2  r=(3, 2)  sigma-min partitions with c > c_min: 10  violations: {'L4': 10}
+GrotzschvK3  r=(3, 2, 1)  sigma-min partitions with c > c_min: 45  violations: {'L4': 60}
+C5vC5vK1     r=(2, 2, 2)  sigma-min partitions with c > c_min: 150  violations: {}
+C5vC5vK2     r=(4, 2, 1)  sigma-min partitions with c > c_min: 20  violations: {}
+C5vC5vK3     r=(3, 3, 2)  sigma-min partitions with c > c_min: 60  violations: {'L4': 120}
+C7vC5vK3     r=(3, 3, 2)  sigma-min partitions with c > c_min: 156  violations: {'L4': 354}
+C5vK6        r=(3, 3, 2)  sigma-min partitions with c > c_min: 600  violations: {'L4': 1200}
+GrotzschvK5  r=(3, 3, 2)  sigma-min partitions with c > c_min: 200  violations: {'L4': 200}
+CONTROL2 totals over 1319 sigma-minimum, non-c-minimum partitions:
+  L3           hypothesis held 0         violations 0
+  L3sharp      hypothesis held 0         violations 0
+  L4           hypothesis held 5181      violations 2121
+  L4sharp      hypothesis held 2121      violations 0
+  C4.1         hypothesis held 0         violations 0
+  C4.1relaxed  hypothesis held 0         violations 0

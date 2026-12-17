@@ -1,0 +1,19 @@
+K9             r=(3, 3, 2)  {'moves': 14824, 'refill at once (t = s+1)': 2035, 'refill x~y': 3754, 'refills': 3754, 'slots opened': 4447, 'states': 14824, 'walks': 2000}
+C5vK3          r=(3, 2)  {'moves': 3231, 'slots opened': 1803, 'slots opened on long cycle': 1803, 'states': 3231, 'walks': 2000}
+C7vK3          r=(3, 2)  {'moves': 3313, 'slots opened': 1836, 'slots opened on long cycle': 1836, 'states': 3313, 'walks': 2000}
+C5[22223]      r=(3, 2)  {'moves': 3512, 'refill at once (t = s+1)': 482, 'refill x~y': 482, 'refills': 482, 'slots opened': 1512, 'states': 3512, 'walks': 2000}
+C5[32323]      r=(3, 2, 1)  {'moves': 10526, 'refill at once (t = s+1)': 336, 'refill x~y': 558, 'refills': 558, 'slots opened': 1284, 'states': 10526, 'walks': 2000}
+C5[K3]         r=(3, 2, 2)  {'moves': 15899, 'refill at once (t = s+1)': 1743, 'refill x~y': 2879, 'refills': 2879, 'slots opened': 4659, 'states': 15899, 'walks': 2000}
+C5vC5vK3       r=(3, 3, 2)  {'moves': 3436, 'slots opened': 1897, 'slots opened on long cycle': 1897, 'states': 3436, 'walks': 2000}
+C7vC5vK3       r=(3, 3, 2)  {'moves': 3452, 'slots opened': 1914, 'slots opened on long cycle': 1914, 'states': 3452, 'walks': 2000}
+C5[22223]vK3   r=(3, 3, 2)  {'moves': 3641, 'refill at once (t = s+1)': 54, 'refill x~y': 54, 'refills': 54, 'slots opened': 1713, 'states': 3641, 'walks': 2000}
+C5[22223]vC5   r=(3, 3, 2)  {'moves': 1578, 'refill at once (t = s+1)': 215, 'refill x~y': 215, 'refills': 215, 'slots opened': 671, 'states': 1578, 'walks': 2000}
+C5[43433]      r=(3, 3, 2)  {'moves': 17869, 'refill at once (t = s+1)': 2840, 'refill x~y': 3794, 'refills': 3794, 'slots opened': 6063, 'states': 17869, 'walks': 2000}
+C5vK6          r=(3, 3, 2)  {'moves': 8564, 'refill at once (t = s+1)': 424, 'refill x~y': 424, 'refills': 424, 'slots opened': 982, 'slots opened on long cycle': 558, 'states': 8564, 'walks': 2000}
+C5vC5vK1       r=(3, 2, 1)  {}
+C7vC5vK1       r=(3, 2, 1)  {}
+MoservK5       r=(3, 3, 2)  {'walks': 2000}
+GrotzschvK5    r=(3, 3, 2)  {'walks': 2000}
+C5[22221]vK4   r=(3, 3, 2)  {'walks': 2000}
+TOTAL {'moves': 89845, 'refill at once (t = s+1)': 8129, 'refill x~y': 12160, 'refills': 12160, 'slots opened': 28781, 'slots opened on long cycle': 8008, 'states': 89845, 'walks': 30000}
+violations: 0

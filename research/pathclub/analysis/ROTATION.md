@@ -46,4 +46,5 @@ for each listed K4 vertex w that is unmoved, has d_P3(w) = 2 with neighbours a a
 * **As a tie-break (STATUS §9, attack 1).** The proof shows the rotated partition P′ is strictly worse than P,
   except when d_{P1−v−x}(y) = 2 and y ~ v, a1, a2. So there is almost never an alternative minimum partition
   to rotate into, and a tie-break among minimum partitions cannot remove long odd cycles in general. The one
-  exception (some club vertex joined to X − x) is narrow and does not occur in the survivors examined.
+  exception is a club vertex joined to X − x. (Referee, 2026-12-16: on small dense critical graphs this tie case is the
+  common one, so "rarely available" is not a consequence of the lemma; it did not occur in the survivors examined.)

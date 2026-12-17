@@ -1,0 +1,23 @@
+/usr/local/lib/python3.13/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+
+== TOTALS random9_1: 101 (graph, r) instances, MIN partitions 17624, CMIN partitions 15618 ==
+  L4(1)        hypothesis held 17426     violations 0     instances(graph,r) with hyp>0: 63
+  L1           hypothesis held 50368     violations 0     instances(graph,r) with hyp>0: 63
+  F6           hypothesis held 6938      violations 0     instances(graph,r) with hyp>0: 26
+  L2           hypothesis held 2400      violations 0     instances(graph,r) with hyp>0: 4
+  L2strict     hypothesis held 0         violations 0     instances(graph,r) with hyp>0: 0
+  L3           hypothesis held 0         violations 0     instances(graph,r) with hyp>0: 0
+  L3strict     hypothesis held 0         violations 0     instances(graph,r) with hyp>0: 0
+  L3sharp      hypothesis held 0         violations 0     instances(graph,r) with hyp>0: 0
+  L4           hypothesis held 74322     violations 0     instances(graph,r) with hyp>0: 75
+  L4sharp      hypothesis held 11412     violations 0     instances(graph,r) with hyp>0: 19
+  C4.1         hypothesis held 8520      violations 0     instances(graph,r) with hyp>0: 6
+  C4.1relaxed  hypothesis held 8520      violations 0     instances(graph,r) with hyp>0: 6
+  L5s          hypothesis held 0         violations 0     instances(graph,r) with hyp>0: 0
+  L5sstrict    hypothesis held 0         violations 0     instances(graph,r) with hyp>0: 0
+  ROT1         hypothesis held 36560     violations 0     instances(graph,r) with hyp>0: 9
+  ROT1strict   hypothesis held 3120      violations 0     instances(graph,r) with hyp>0: 1
+  ROT2         hypothesis held 20240     violations 0     instances(graph,r) with hyp>0: 9
+  ROT2strict   hypothesis held 18320     violations 0     instances(graph,r) with hyp>0: 9
+  extra: C4.1 (j,e)=(3, 0)=7560 C4.1 (j,e)=(3, 1)=180 C4.1 (j,e)=(3, 2)=180 C4.1 (j,e)=(5, 0)=600 L2 domain (x,t,z,y)=47720 L2 domain with d_own(y)>=2 (lemma forces q>=2)=18840 L2strict domain=17920 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=17920 L2strict domain with q=2 (tight)=15600 ROT1 tight (equality)=5568 ROT2 tie case=19280 active_K4_in_3part=12856 active_K5_in_4part=1380 active_long_odd_cycle=150 active_triangle_in_2part=2640 partitions_with_no_home=4028

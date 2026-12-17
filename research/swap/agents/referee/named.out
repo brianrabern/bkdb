@@ -1,0 +1,252 @@
+K6           n= 6 chi=6 D= 5 r=32         adm=60         smin=4   MIN=60     CMIN=60     c=2..2  0.0s
+     hyp : L4(1)=120 L1=300 L4=180 L4sharp=180 C4.1=180 C4.1relaxed=180 ROT2=360 ROT2strict=360
+     xtra: C4.1 (j,e)=(3, 0)=180 L2 domain (x,t,z,y)=360 L2 domain with d_own(y)>=2 (lemma forces q>=2)=360 L2strict domain=360 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=360 L2strict domain with q=2 (tight)=360 ROT2 tie case=360 active_K4_in_3part=60 active_triangle_in_2part=60
+K9           n= 9 chi=9 D= 8 r=332        adm=5040       smin=7   MIN=5040   CMIN=5040   c=3..3  2.4s
+     hyp : L4(1)=15120 L1=40320 L4=30240 L4sharp=30240 C4.1=30240 C4.1relaxed=30240 ROT1=60480 ROT1strict=60480 ROT2=60480 ROT2strict=60480
+     xtra: C4.1 (j,e)=(3, 0)=30240 L2 domain (x,t,z,y)=60480 L2 domain with d_own(y)>=2 (lemma forces q>=2)=60480 L2strict domain=60480 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=60480 L2strict domain with q=2 (tight)=60480 ROT1 tight (equality)=60480 ROT2 tie case=60480 active_K4_in_3part=10080 active_triangle_in_2part=5040
+C5vK3        n= 8 chi=6 D= 7 r=32         adm=143        smin=6   MIN=68     CMIN=53     c=2..3  0.0s
+     hyp : L4(1)=28 L1=86 F6=30 L4=120 L4sharp=75 C4.1=15 C4.1relaxed=15 ROT2=60 ROT2strict=60
+     xtra: C4.1 (j,e)=(5, 0)=15 L2 domain (x,t,z,y)=60 L2 domain with d_own(y)>=2 (lemma forces q>=2)=60 L2strict domain=30 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=30 ROT2 tie case=60 active_K4_in_3part=20 active_long_odd_cycle=5 active_triangle_in_2part=3 partitions_with_no_home=45
+C5vK3        n= 8 chi=6 D= 7 r=221        adm=510        smin=2   MIN=30     CMIN=30     c=5..5  0.0s
+     hyp : L4(1)=30 L1=60
+     xtra: L2 domain (x,t,z,y)=300 active_triangle_in_2part=30
+C5vC5        n=10 chi=6 D= 7 r=32         adm=310        smin=8   MIN=10     CMIN=10     c=2..2  0.0s
+     hyp : L4(1)=10 L1=40
+     xtra: L2 domain (x,t,z,y)=100 L2 domain with d_own(y)>=2 (lemma forces q>=2)=100 active_long_odd_cycle=10
+C5vC5        n=10 chi=6 D= 7 r=221        adm=1200       smin=4   MIN=100    CMIN=100    c=5..5  0.0s
+     hyp : L4(1)=100 L1=400
+     xtra: L2 domain (x,t,z,y)=1000 active_long_odd_cycle=100
+C7vK3        n=10 chi=6 D= 9 r=32         adm=325        smin=8   MIN=136    CMIN=73     c=2..4  0.0s
+     hyp : L4(1)=38 L1=132 F6=147 L4=168 L4sharp=105 C4.1=21 C4.1relaxed=21 ROT2=126 ROT2strict=126
+     xtra: C4.1 (j,e)=(7, 0)=21 L2 domain (x,t,z,y)=84 L2 domain with d_own(y)>=2 (lemma forces q>=2)=84 L2strict domain=42 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=42 ROT2 tie case=126 active_K4_in_3part=28 active_long_odd_cycle=7 active_triangle_in_2part=3 partitions_with_no_home=105
+C7vK3        n=10 chi=6 D= 9 r=221        adm=1470       smin=2   MIN=42     CMIN=42     c=7..7  0.0s
+     hyp : L4(1)=42 L1=84
+     xtra: L2 domain (x,t,z,y)=588 active_triangle_in_2part=42
+C7vC5        n=12 chi=6 D= 9 r=32         adm=642        smin=10  MIN=12     CMIN=12     c=2..2  0.0s
+     hyp : L4(1)=12 L1=62
+     xtra: L2 domain (x,t,z,y)=140 L2 domain with d_own(y)>=2 (lemma forces q>=2)=140 active_long_odd_cycle=12
+C7vC5        n=12 chi=6 D= 9 r=221        adm=2940       smin=4   MIN=70     CMIN=70     c=7..7  0.0s
+     hyp : L4(1)=70 L1=280
+     xtra: L2 domain (x,t,z,y)=980 active_long_odd_cycle=70
+C7vC7        n=14 chi=6 D= 9 r=32         adm=1190       smin=12  MIN=14     CMIN=14     c=2..2  0.0s
+     hyp : L4(1)=14 L1=84
+     xtra: L2 domain (x,t,z,y)=196 L2 domain with d_own(y)>=2 (lemma forces q>=2)=196 active_long_odd_cycle=14
+C7vC7        n=14 chi=6 D= 9 r=221        adm=5880       smin=6   MIN=196    CMIN=196    c=7..7  0.1s
+     hyp : L4(1)=196 L1=1176
+     xtra: L2 domain (x,t,z,y)=2744 active_long_odd_cycle=196
+C9vC5        n=14 chi=6 D=11 r=32         adm=1409       smin=12  MIN=14     CMIN=14     c=2..2  0.0s
+     hyp : L4(1)=14 L1=92
+     xtra: L2 domain (x,t,z,y)=180 L2 domain with d_own(y)>=2 (lemma forces q>=2)=180 active_long_odd_cycle=14
+C9vC5        n=14 chi=6 D=11 r=221        adm=8430       smin=4   MIN=90     CMIN=90     c=9..9  0.1s
+     hyp : L4(1)=90 L1=360
+     xtra: L2 domain (x,t,z,y)=1620 active_long_odd_cycle=90
+MoservK2     n= 9 chi=6 D= 8 r=32         adm=239        smin=6   MIN=14     CMIN=14     c=3..3  0.0s
+     hyp : L4=32 L4sharp=24
+     xtra: partitions_with_no_home=14
+MoservK2     n= 9 chi=6 D= 8 r=221        adm=1016       smin=3   MIN=256    CMIN=256    c=5..5  0.0s
+     hyp : L4(1)=112 L1=184 F6=232 L2=208 ROT1=160 ROT2=160
+     xtra: L2 domain (x,t,z,y)=816 ROT1 tight (equality)=48 ROT2 tie case=56 active_triangle_in_2part=72 partitions_with_no_home=176
+Grotzsch     n=11 chi=4 D= 5 r=21         adm=210        smin=3   MIN=10     CMIN=10     c=7..7  0.0s
+     hyp : L4(1)=5 L1=20
+     xtra: L2 domain (x,t,z,y)=50 active_long_odd_cycle=5 partitions_with_no_home=5
+Chvatal      n=12 chi=4 D= 4 r=21         adm=176        smin=5   MIN=48     CMIN=48     c=6..6  0.0s
+     hyp : L4(1)=48 L1=48
+     xtra: 
+Myc(C7)      n=15 chi=4 D= 7 r=21         adm=987        smin=3   MIN=7      CMIN=7      c=11..11  0.0s
+     hyp : 
+     xtra: partitions_with_no_home=7
+GrotzschvK2  n=13 chi=6 D=12 r=32         adm=2565       smin=9   MIN=20     CMIN=10     c=4..5  0.0s
+     hyp : F6=10 L4=20
+     xtra: partitions_with_no_home=20
+GrotzschvK2  n=13 chi=6 D=12 r=221        adm=16840      smin=3   MIN=60     CMIN=60     c=9..9  0.0s
+     hyp : F6=200
+     xtra: partitions_with_no_home=60
+GrotzschvK3  n=14 chi=7 D=13 r=321        adm=39081      smin=6   MIN=88     CMIN=43     c=8..9  0.1s
+     hyp : L4(1)=48 L1=146 F6=315 L4=120 L4sharp=15 C4.1=15 C4.1relaxed=15 ROT1=60 ROT2=60 ROT2strict=60
+     xtra: C4.1 (j,e)=(5, 1)=15 L2 domain (x,t,z,y)=146 L2 domain with d_own(y)>=2 (lemma forces q>=2)=60 L2strict domain=30 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=30 ROT2 tie case=60 active_K4_in_3part=40 active_long_odd_cycle=5 active_triangle_in_2part=3 partitions_with_no_home=45
+GrotzschvK3  n=14 chi=7 D=13 r=222        adm=72000      smin=5   MIN=90     CMIN=90     c=8..8  0.0s
+     hyp : L4(1)=90 L1=180
+     xtra: L2 domain (x,t,z,y)=1980 active_triangle_in_2part=90
+GrotzschvK3  n=14 chi=7 D=13 r=42         adm=4068       smin=14  MIN=15     CMIN=15     c=4..4  0.0s
+     hyp : F6=15 L4=30
+     xtra: partitions_with_no_home=15
+SKIP C5[K2] r=(2, 2): chi=5 critical=0
+SKIP C5[K2] r=(2, 1, 1): chi=5 critical=0
+SKIP C7[K2] r=(2, 2): chi=5 critical=0
+SKIP C7[K2] r=(2, 1, 1): chi=5 critical=0
+C5vC5vK1     n=11 chi=7 D=10 r=321        adm=3050       smin=6   MIN=10     CMIN=10     c=5..5  0.0s
+     hyp : 
+     xtra: partitions_with_no_home=10
+C5vC5vK1     n=11 chi=7 D=10 r=222        adm=5100       smin=6   MIN=750    CMIN=600    c=4..5  0.1s
+     hyp : L4(1)=300 L1=1200
+     xtra: L2 domain (x,t,z,y)=3600 L2 domain with d_own(y)>=2 (lemma forces q>=2)=600 active_long_odd_cycle=300 partitions_with_no_home=450
+C5vC5vK1     n=11 chi=7 D=10 r=42         adm=550        smin=13  MIN=20     CMIN=20     c=2..2  0.0s
+     hyp : L4(1)=10 L1=40
+     xtra: L2 domain (x,t,z,y)=120 L2 domain with d_own(y)>=2 (lemma forces q>=2)=120 active_long_odd_cycle=10 partitions_with_no_home=10
+C7vC5vK1     n=13 chi=7 D=12 r=321        adm=7984       smin=6   MIN=7      CMIN=7      c=7..7  0.0s
+     hyp : 
+     xtra: partitions_with_no_home=7
+C7vC5vK1     n=13 chi=7 D=12 r=222        adm=14280      smin=7   MIN=420    CMIN=420    c=5..5  0.1s
+     hyp : L4(1)=210 L1=840
+     xtra: L2 domain (x,t,z,y)=3360 L2 domain with d_own(y)>=2 (lemma forces q>=2)=420 active_long_odd_cycle=210 partitions_with_no_home=210
+C7vC5vK1     n=13 chi=7 D=12 r=42         adm=1194       smin=15  MIN=14     CMIN=14     c=2..2  0.0s
+     hyp : L4(1)=7 L1=42
+     xtra: L2 domain (x,t,z,y)=84 L2 domain with d_own(y)>=2 (lemma forces q>=2)=84 active_long_odd_cycle=7 partitions_with_no_home=7
+C5vK4        n= 9 chi=7 D= 8 r=321        adm=1192       smin=4   MIN=20     CMIN=20     c=5..5  0.0s
+     hyp : L4(1)=20 L1=60 L4=60
+     xtra: active_K4_in_3part=20
+C5vK4        n= 9 chi=7 D= 8 r=222        adm=1890       smin=4   MIN=360    CMIN=360    c=4..4  0.0s
+     hyp : L4(1)=360 L1=720
+     xtra: L2 domain (x,t,z,y)=4320 L2 domain with d_own(y)>=2 (lemma forces q>=2)=720 active_triangle_in_2part=360
+C5vK4        n= 9 chi=7 D= 8 r=42         adm=247        smin=9   MIN=25     CMIN=25     c=2..2  0.0s
+     hyp : L4(1)=30 L1=120 F6=40 ROT2=80 ROT2strict=80
+     xtra: L2 domain (x,t,z,y)=40 L2 domain with d_own(y)>=2 (lemma forces q>=2)=40 L2strict domain=40 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=40 ROT2 tie case=80 active_K5_in_4part=25 active_long_odd_cycle=5
+C5vC5vK2     n=12 chi=8 D=11 r=322        adm=14340      smin=8   MIN=40     CMIN=40     c=4..4  0.0s
+     hyp : 
+     xtra: partitions_with_no_home=40
+C5vC5vK2     n=12 chi=8 D=11 r=331        adm=8764       smin=9   MIN=40     CMIN=40     c=4..4  0.0s
+     hyp : 
+     xtra: partitions_with_no_home=40
+C5vC5vK2     n=12 chi=8 D=11 r=421        adm=6020       smin=11  MIN=170    CMIN=150    c=4..5  0.0s
+     hyp : L4(1)=50 L1=200 L4=150 C4.1relaxed=50
+     xtra: L2 domain (x,t,z,y)=700 L2 domain with d_own(y)>=2 (lemma forces q>=2)=500 active_long_odd_cycle=50 partitions_with_no_home=120
+C5vC5vK2     n=12 chi=8 D=11 r=52         adm=840        smin=19  MIN=30     CMIN=30     c=2..2  0.0s
+     hyp : L4(1)=10 L1=40
+     xtra: L2 domain (x,t,z,y)=140 L2 domain with d_own(y)>=2 (lemma forces q>=2)=140 active_long_odd_cycle=10 partitions_with_no_home=20
+C5[K3]       n=15 chi=8 D= 8 r=322        adm=444690     smin=10  MIN=4860   CMIN=4860   c=6..6  1.7s
+     hyp : L4(1)=9720 L1=22680 L3=32400 L3strict=19440 L3sharp=16200 L4=58320 L4sharp=19440 C4.1=35640 C4.1relaxed=35640 ROT1=32400 ROT2=32400 ROT2strict=19440
+     xtra: C4.1 (j,e)=(1, 2)=14580 C4.1 (j,e)=(2, 2)=9720 C4.1 (j,e)=(3, 0)=4860 C4.1 (j,e)=(3, 1)=6480 L2 domain (x,t,z,y)=129600 L2 domain with d_own(y)>=2 (lemma forces q>=2)=77760 L2strict domain=38880 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=38880 L2strict domain with q=2 (tight)=16200 ROT1 tight (equality)=9720 ROT2 tie case=16200 active_K4_in_3part=3240 active_triangle_in_2part=6480
+C5[K3]       n=15 chi=8 D= 8 r=421        adm=108135     smin=15  MIN=1620   CMIN=1620   c=5..5  0.5s
+     hyp : L4(1)=3240 L1=4860 ROT1=3240 ROT2=3240
+     xtra: L2 domain (x,t,z,y)=32400 L2 domain with d_own(y)>=2 (lemma forces q>=2)=25920 ROT2 tie case=3240 active_triangle_in_2part=1620
+C5[K3]       n=15 chi=8 D= 8 r=52         adm=6210       smin=26  MIN=945    CMIN=945    c=3..3  0.1s
+     hyp : L4(1)=945 L1=1890
+     xtra: L2 domain (x,t,z,y)=18900 L2 domain with d_own(y)>=2 (lemma forces q>=2)=18900 active_triangle_in_2part=945
+C5vC5vK3     n=13 chi=9 D=12 r=332        adm=45566      smin=11  MIN=266    CMIN=206    c=3..4  0.0s
+     hyp : L4(1)=106 L1=332 F6=120 L4=480 L4sharp=300 C4.1=60 C4.1relaxed=60 ROT1=240 ROT1strict=240 ROT2=240 ROT2strict=240
+     xtra: C4.1 (j,e)=(5, 0)=60 L2 domain (x,t,z,y)=440 L2 domain with d_own(y)>=2 (lemma forces q>=2)=440 L2strict domain=320 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=320 ROT2 tie case=240 active_K4_in_3part=80 active_long_odd_cycle=20 active_triangle_in_2part=6 partitions_with_no_home=180
+C7vC5vK3     n=15 chi=9 D=14 r=332        adm=133650     smin=13  MIN=402    CMIN=246    c=3..5  0.2s
+     hyp : L4(1)=126 L1=424 F6=354 L4=576 L4sharp=360 C4.1=72 C4.1relaxed=72 ROT1=372 ROT1strict=372 ROT2=372 ROT2strict=372
+     xtra: C4.1 (j,e)=(5, 0)=30 C4.1 (j,e)=(7, 0)=42 L2 domain (x,t,z,y)=568 L2 domain with d_own(y)>=2 (lemma forces q>=2)=568 L2strict domain=424 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=424 ROT2 tie case=372 active_K4_in_3part=96 active_long_odd_cycle=24 active_triangle_in_2part=6 partitions_with_no_home=300
+C5vK6        n=11 chi=9 D=10 r=332        adm=15520      smin=9   MIN=2620   CMIN=2020   c=3..4  0.6s
+     hyp : L4(1)=3540 L1=10600 F6=1200 L4=10560 L4sharp=3360 C4.1=960 C4.1relaxed=960 ROT1=3120 ROT1strict=3120 ROT2=3120 ROT2strict=3120
+     xtra: C4.1 (j,e)=(3, 0)=360 C4.1 (j,e)=(5, 0)=600 L2 domain (x,t,z,y)=3120 L2 domain with d_own(y)>=2 (lemma forces q>=2)=3120 L2strict domain=3120 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=3120 L2strict domain with q=2 (tight)=1920 ROT1 tight (equality)=2400 ROT2 tie case=3120 active_K4_in_3part=3320 active_long_odd_cycle=100 active_triangle_in_2part=120
+MoservK5     n=12 chi=9 D=11 r=332        adm=32680      smin=9   MIN=280    CMIN=280    c=4..4  0.1s
+     hyp : L4(1)=280 L1=840 L4=1480 L4sharp=480
+     xtra: active_K4_in_3part=280
+GrotzschvK5  n=16 chi=9 D=15 r=332        adm=613020     smin=12  MIN=400    CMIN=200    c=5..6  0.6s
+     hyp : L4(1)=400 L1=1200 F6=200 L4=1000
+     xtra: active_K4_in_3part=400
+C5vC5vC5     n=15 chi=9 D=12 r=332        adm=121830     smin=13  MIN=30     CMIN=30     c=3..3  0.1s
+     hyp : L4(1)=30 L1=120
+     xtra: L2 domain (x,t,z,y)=600 L2 domain with d_own(y)>=2 (lemma forces q>=2)=600 active_long_odd_cycle=30
+C5[22221]    n= 9 chi=5 D= 5 r=22         adm=202        smin=4   MIN=26     CMIN=26     c=4..4  0.0s
+     hyp : L4(1)=36 L1=72 ROT2=80
+     xtra: L2 domain (x,t,z,y)=288 ROT2 tie case=16 active_triangle_in_2part=36
+C5[22221]    n= 9 chi=5 D= 5 r=211        adm=488        smin=2   MIN=136    CMIN=136    c=6..6  0.0s
+     hyp : L4(1)=312 L1=384 ROT1=224 ROT2=224
+     xtra: L2 domain (x,t,z,y)=576 ROT1 tight (equality)=160 ROT2 tie case=64 active_triangle_in_2part=72
+C5[22221]vK2 n=11 chi=7 D=10 r=321        adm=4556       smin=6   MIN=180    CMIN=180    c=5..5  0.0s
+     hyp : L4(1)=12 L1=12 F6=136 L4=420 L4sharp=244
+     xtra: partitions_with_no_home=168
+C5[22221]vK2 n=11 chi=7 D=10 r=222        adm=8154       smin=5   MIN=954    CMIN=954    c=5..5  0.1s
+     hyp : L4(1)=342 L1=684 F6=1344 L2=1056 ROT1=1104 ROT2=1104
+     xtra: L2 domain (x,t,z,y)=5040 ROT1 tight (equality)=480 ROT2 tie case=480 active_triangle_in_2part=342 partitions_with_no_home=720
+C5[22221]vK2 n=11 chi=7 D=10 r=42         adm=665        smin=11  MIN=12     CMIN=12     c=3..3  0.0s
+     hyp : L4=24
+     xtra: partitions_with_no_home=12
+C5[22221]vC5 n=14 chi=8 D=11 r=322        adm=54072      smin=9   MIN=86     CMIN=86     c=5..5  0.1s
+     hyp : L4(1)=96 L1=312 L4=360 L4sharp=100 C4.1=180 C4.1relaxed=180 ROT1=80 ROT2=80
+     xtra: C4.1 (j,e)=(5, 0)=180 L2 domain (x,t,z,y)=1728 L2 domain with d_own(y)>=2 (lemma forces q>=2)=720 ROT2 tie case=16 active_long_odd_cycle=60 active_triangle_in_2part=36
+C5[22221]vC5 n=14 chi=8 D=11 r=421        adm=19643      smin=14  MIN=60     CMIN=60     c=4..4  0.1s
+     hyp : L4(1)=60 L1=240 L4=40 C4.1relaxed=40
+     xtra: L2 domain (x,t,z,y)=1080 L2 domain with d_own(y)>=2 (lemma forces q>=2)=840 active_long_odd_cycle=60
+C5[22221]vC5 n=14 chi=8 D=11 r=52         adm=1997       smin=23  MIN=5      CMIN=5      c=2..2  0.0s
+     hyp : L4(1)=5 L1=20
+     xtra: L2 domain (x,t,z,y)=90 L2 domain with d_own(y)>=2 (lemma forces q>=2)=90 active_long_odd_cycle=5
+C5[22221]vK4 n=13 chi=9 D=12 r=332        adm=68920      smin=9   MIN=48     CMIN=48     c=5..5  0.0s
+     hyp : L4(1)=48 L1=144 L4=288 L4sharp=80
+     xtra: active_K4_in_3part=48
+C5[22221]vC5vK1 n=15 chi=9 D=14 r=332        adm=186728     smin=11  MIN=12     CMIN=12     c=5..5  0.1s
+     hyp : L4=36 L4sharp=20
+     xtra: partitions_with_no_home=12
+C5[22223]    n=11 chi=6 D= 6 r=32         adm=768        smin=8   MIN=12     CMIN=12     c=4..4  0.0s
+     hyp : L4(1)=16 L1=36 L3=56 L3strict=24 L3sharp=16 L4=72 L4sharp=20 C4.1=72 C4.1relaxed=72 ROT2=24 ROT2strict=24
+     xtra: C4.1 (j,e)=(1, 2)=24 C4.1 (j,e)=(2, 2)=36 C4.1 (j,e)=(3, 0)=12 L2 domain (x,t,z,y)=144 L2 domain with d_own(y)>=2 (lemma forces q>=2)=144 L2strict domain=48 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=48 L2strict domain with q=2 (tight)=8 active_K4_in_3part=4 active_triangle_in_2part=12
+C5[22223]    n=11 chi=6 D= 6 r=221        adm=4248       smin=4   MIN=504    CMIN=504    c=6..6  0.1s
+     hyp : L4(1)=1080 L1=1752 ROT1=2304 ROT2=2304
+     xtra: L2 domain (x,t,z,y)=8064 ROT1 tight (equality)=960 ROT2 tie case=912 active_triangle_in_2part=672
+C5[32323]    n=13 chi=7 D= 7 r=321        adm=25704      smin=8   MIN=648    CMIN=648    c=6..6  0.2s
+     hyp : L4(1)=1404 L1=2628 L3=2448 L3strict=1296 L3sharp=1008 L4=3888 L4sharp=1224 C4.1=2880 C4.1relaxed=2880 ROT1=2088 ROT2=2088 ROT2strict=1296
+     xtra: C4.1 (j,e)=(1, 2)=1080 C4.1 (j,e)=(2, 2)=1080 C4.1 (j,e)=(3, 0)=432 C4.1 (j,e)=(3, 1)=288 L2 domain (x,t,z,y)=8064 L2 domain with d_own(y)>=2 (lemma forces q>=2)=6048 L2strict domain=2592 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=2592 L2strict domain with q=2 (tight)=864 ROT1 tight (equality)=1080 ROT2 tie case=1080 active_K4_in_3part=360 active_triangle_in_2part=504
+C5[32323]    n=13 chi=7 D= 7 r=222        adm=56538      smin=6   MIN=2754   CMIN=2754   c=6..6  0.7s
+     hyp : L4(1)=5670 L1=11340 ROT1=24624 ROT2=24624
+     xtra: L2 domain (x,t,z,y)=90720 ROT1 tight (equality)=14256 ROT2 tie case=10368 active_triangle_in_2part=5670
+C5[32323]    n=13 chi=7 D= 7 r=42         adm=2403       smin=15  MIN=36     CMIN=36     c=3..3  0.0s
+     hyp : L4(1)=36 L1=72
+     xtra: L2 domain (x,t,z,y)=576 L2 domain with d_own(y)>=2 (lemma forces q>=2)=576 active_triangle_in_2part=36
+SKIP C5[33332] r=(3, 2, 1): chi=7 critical=0
+SKIP C5[33332] r=(2, 2, 2): chi=7 critical=0
+SKIP C5[33332] r=(4, 2): chi=7 critical=0
+SKIP C5[K2]vK2 r=(3, 2, 1): chi=7 critical=0
+SKIP C5[K2]vK2 r=(2, 2, 2): chi=7 critical=0
+SKIP C5[K2]vK2 r=(4, 2): chi=7 critical=0
+C5[22223]vK1 n=12 chi=7 D=11 r=321        adm=10208      smin=6   MIN=112    CMIN=112    c=6..6  0.0s
+     hyp : F6=44 L4=336 L4sharp=168
+     xtra: partitions_with_no_home=112
+C5[22223]vK1 n=12 chi=7 D=11 r=222        adm=20268      smin=5   MIN=612    CMIN=612    c=6..6  0.0s
+     hyp : F6=1224
+     xtra: partitions_with_no_home=612
+C5[22223]vK1 n=12 chi=7 D=11 r=42         adm=1213       smin=11  MIN=1      CMIN=1      c=4..4  0.0s
+     hyp : L4=3
+     xtra: partitions_with_no_home=1
+SKIP C5[K2]vC5 r=(3, 2, 2): chi=8 critical=0
+SKIP C5[K2]vC5 r=(4, 2, 1): chi=8 critical=0
+SKIP C5[K2]vC5 r=(5, 2): chi=8 critical=0
+C5[32323]vK1 n=14 chi=8 D=13 r=322        adm=156096     smin=8   MIN=630    CMIN=630    c=6..6  0.1s
+     hyp : F6=612 L4=3780 L4sharp=2052
+     xtra: partitions_with_no_home=630
+C5[32323]vK1 n=14 chi=8 D=13 r=421        adm=45576      smin=11  MIN=90     CMIN=90     c=6..6  0.1s
+     hyp : L4=270
+     xtra: partitions_with_no_home=90
+C5[32323]vK1 n=14 chi=8 D=13 r=52         adm=3285       smin=20  MIN=18     CMIN=18     c=3..3  0.0s
+     hyp : 
+     xtra: partitions_with_no_home=18
+SKIP C5[K2]vK4 r=(3, 3, 2): chi=9 critical=0
+C5[22223]vK3 n=14 chi=9 D=13 r=332        adm=174168     smin=11  MIN=792    CMIN=792    c=5..5  0.1s
+     hyp : L4(1)=152 L1=408 F6=576 L3=112 L3strict=112 L3sharp=32 L4=4440 L4sharp=2344 C4.1=432 C4.1relaxed=432 ROT1=192 ROT1strict=192 ROT2=192 ROT2strict=192
+     xtra: C4.1 (j,e)=(1, 2)=48 C4.1 (j,e)=(2, 2)=72 C4.1 (j,e)=(3, 0)=240 C4.1 (j,e)=(3, 2)=72 L2 domain (x,t,z,y)=960 L2 domain with d_own(y)>=2 (lemma forces q>=2)=864 L2strict domain=432 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=432 L2strict domain with q=2 (tight)=80 ROT1 tight (equality)=96 ROT2 tie case=144 active_K4_in_3part=104 active_triangle_in_2part=48 partitions_with_no_home=672
+C5[32323]vK2 n=15 chi=9 D=14 r=332        adm=506796     smin=12  MIN=4272   CMIN=4272   c=5..5  0.3s
+     hyp : F6=5976 L4=32328 L4sharp=17592
+     xtra: partitions_with_no_home=4272
+SKIP C5[K2]vC5vK1 r=(3, 3, 2): chi=9 critical=0
+C5[22223]vC5 n=16 chi=9 D=13 r=332        adm=443576     smin=13  MIN=64     CMIN=64     c=5..5  0.4s
+     hyp : L4(1)=72 L1=232 L3=112 L3strict=48 L3sharp=32 L4=504 L4sharp=40 C4.1=504 C4.1relaxed=504 ROT1=48 ROT1strict=48 ROT2=48 ROT2strict=48
+     xtra: C4.1 (j,e)=(1, 2)=48 C4.1 (j,e)=(2, 2)=72 C4.1 (j,e)=(3, 0)=24 C4.1 (j,e)=(5, 0)=360 L2 domain (x,t,z,y)=1408 L2 domain with d_own(y)>=2 (lemma forces q>=2)=1248 L2strict domain=176 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=176 L2strict domain with q=2 (tight)=16 active_K4_in_3part=8 active_long_odd_cycle=40 active_triangle_in_2part=24
+C5[43433]    n=17 chi=9 D=10 r=332        adm=3909168    smin=14  MIN=13104  CMIN=13104  c=6..6  6.4s
+     hyp : L4(1)=25344 L1=66816 L3=86976 L3strict=80064 L3sharp=64512 L4=157248 L4sharp=84960 C4.1=83520 C4.1relaxed=83520 ROT1=50112 ROT1strict=50112 ROT2=50112 ROT2strict=50112
+     xtra: C4.1 (j,e)=(1, 2)=15552 C4.1 (j,e)=(2, 2)=18144 C4.1 (j,e)=(3, 0)=25920 C4.1 (j,e)=(3, 1)=21312 C4.1 (j,e)=(3, 2)=2592 L2 domain (x,t,z,y)=221184 L2 domain with d_own(y)>=2 (lemma forces q>=2)=221184 L2strict domain=200448 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=200448 L2strict domain with q=2 (tight)=109440 ROT1 tight (equality)=20736 ROT2 tie case=29376 active_K4_in_3part=16128 active_triangle_in_2part=9216
+C5[K3]vK1    n=16 chi=9 D=15 r=332        adm=1496880    smin=12  MIN=2160   CMIN=2160   c=6..6  0.6s
+     hyp : F6=3780 L4=19440 L4sharp=8640
+     xtra: partitions_with_no_home=2160
+
+== TOTALS named: 72 (graph, r) instances, MIN partitions 47147, CMIN partitions 45828 ==
+  L4(1)        hypothesis held 70256     violations 0     instances(graph,r) with hyp>0: 53
+  L1           hypothesis held 175414    violations 0     instances(graph,r) with hyp>0: 53
+  F6           hypothesis held 16555     violations 0     instances(graph,r) with hyp>0: 20
+  L2           hypothesis held 1264      violations 0     instances(graph,r) with hyp>0: 2
+  L2strict     hypothesis held 0         violations 0     instances(graph,r) with hyp>0: 0
+  L3           hypothesis held 122104    violations 0     instances(graph,r) with hyp>0: 6
+  L3strict     hypothesis held 100984    violations 0     instances(graph,r) with hyp>0: 6
+  L3sharp      hypothesis held 81800     violations 0     instances(graph,r) with hyp>0: 6
+  L4           hypothesis held 327013    violations 0     instances(graph,r) with hyp>0: 33
+  L4sharp      hypothesis held 172063    violations 0     instances(graph,r) with hyp>0: 24
+  C4.1         hypothesis held 154791    violations 0     instances(graph,r) with hyp>0: 15
+  C4.1relaxed  hypothesis held 154881    violations 0     instances(graph,r) with hyp>0: 17
+  L5s          hypothesis held 0         violations 0     instances(graph,r) with hyp>0: 0
+  L5sstrict    hypothesis held 0         violations 0     instances(graph,r) with hyp>0: 0
+  ROT1         hypothesis held 180848    violations 0     instances(graph,r) with hyp>0: 17
+  ROT1strict   hypothesis held 114564    violations 0     instances(graph,r) with hyp>0: 7
+  ROT2         hypothesis held 181578    violations 0     instances(graph,r) with hyp>0: 23
+  ROT2strict   hypothesis held 136010    violations 0     instances(graph,r) with hyp>0: 15
+  extra: C4.1 (j,e)=(1, 2)=31332 C4.1 (j,e)=(2, 2)=29124 C4.1 (j,e)=(3, 0)=62268 C4.1 (j,e)=(3, 1)=28080 C4.1 (j,e)=(3, 2)=2664 C4.1 (j,e)=(5, 0)=1245 C4.1 (j,e)=(5, 1)=15 C4.1 (j,e)=(7, 0)=63 L2 domain (x,t,z,y)=609738 L2 domain with d_own(y)>=2 (lemma forces q>=2)=423306 L2strict domain=307422 L2strict domain with d_own(y)>=2 (lemma forces q>=2)=307422 L2strict domain with q=2 (tight)=189368 ROT1 tight (equality)=110416 ROT2 tie case=126850 active_K4_in_3part=34316 active_K5_in_4part=25 active_long_odd_cycle=1459 active_triangle_in_2part=31548 partitions_with_no_home=11365

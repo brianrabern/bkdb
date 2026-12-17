@@ -1,0 +1,35 @@
+C5vK3        r=(3, 2)  partitions with sigma_min+1: 30  violations: {'L4(1)': 60, 'L3': 30, 'L3strict': 30}
+C5vK3        r=(2, 2, 1)  partitions with sigma_min+1: 240  violations: {'L4(1)': 240}
+C5vC5        r=(2, 2, 1)  partitions with sigma_min+1: 400  violations: {'L4(1)': 400}
+MoservK2     r=(3, 2)  partitions with sigma_min+1: 60  violations: {'L4(1)': 10, 'L4': 32}
+MoservK2     r=(2, 2, 1)  partitions with sigma_min+1: 520  violations: {'L2': 384, 'L4(1)': 864, 'L5s': 16, 'F6': 360}
+C5vC5vK1     r=(3, 2, 1)  partitions with sigma_min+1: 120  violations: {'L4(1)': 40}
+C5vC5vK1     r=(2, 2, 2)  partitions with sigma_min+1: 1650  violations: {'F6': 1200, 'L2': 2400, 'L4(1)': 1800}
+C5[K3]       r=(3, 2, 2)  partitions with sigma_min+1: 19440  violations: {'L4(1)': 24300}
+C5[K3]       r=(4, 2, 1)  partitions with sigma_min+1: 5670  violations: {'L4(1)': 2430}
+C5[K3]       r=(5, 2)  partitions with sigma_min+1: 810  violations: {'L4(1)': 810}
+C5[22223]    r=(3, 2)  partitions with sigma_min+1: 72  violations: {'L4(1)': 24}
+C5[22223]    r=(2, 2, 1)  partitions with sigma_min+1: 1440  violations: {'L4(1)': 1536, 'L5s': 384}
+C5[32323]    r=(3, 2, 1)  partitions with sigma_min+1: 2592  violations: {'L4(1)': 1440}
+C5[32323]    r=(2, 2, 2)  partitions with sigma_min+1: 13608  violations: {'L4(1)': 18144, 'L5s': 5184}
+C5[32323]    r=(4, 2)  partitions with sigma_min+1: 126  violations: {'L4(1)': 54}
+C5[22223]vK3 r=(3, 3, 2)  partitions with sigma_min+1: 6864  violations: {'L4(1)': 48, 'F6': 576, 'L4': 720}
+CONTROL totals over 53642 non-minimum partitions:
+  L4(1)        hypothesis held 94998     violations 52200
+  L1           hypothesis held 150532    violations 0
+  F6           hypothesis held 11432     violations 2136
+  L2           hypothesis held 3776      violations 2784
+  L2strict     hypothesis held 0         violations 0
+  L3           hypothesis held 95832     violations 30
+  L3strict     hypothesis held 40104     violations 30
+  L3sharp      hypothesis held 27568     violations 0
+  L4           hypothesis held 246528    violations 752
+  L4sharp      hypothesis held 107636    violations 0
+  C4.1         hypothesis held 99504     violations 0
+  C4.1relaxed  hypothesis held 165004    violations 0
+  L5s          hypothesis held 10960     violations 5584
+  L5sstrict    hypothesis held 0         violations 0
+  ROT1         hypothesis held 174784    violations 0
+  ROT1strict   hypothesis held 576       violations 0
+  ROT2         hypothesis held 174784    violations 0
+  ROT2strict   hypothesis held 20016     violations 0
