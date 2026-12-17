@@ -29,7 +29,8 @@ def build(M=50, R=(3, 3, 2), DELTA=9, L=5, LEVEL=2, opts=()):
                     m.AddBoolOr([E[i, k].Not(), Bp[k, p].Not()]).OnlyEnforceIf(n.Not())
                     N[i, k, p] = n
     d0 = {(i, p): sum(N[i, k, p] for k in V if k != i) + U[i, p] for i in V for p in P}
-    NF = L + R[0]                                  # C and T0 are always real
+    TYPEB = 'typeB' in opts; UNSAFE = 'unsafe' in opts or TYPEB
+    NF = (L + 1) if TYPEB else (2 * L - 1) if UNSAFE else L + R[0]         # always-real slots: C and T0, or C and the refillers
     used = {i: (True if i < NF else m.NewBoolVar(f'used{i}')) for i in V}
     full = m.NewBoolVar('full')                    # every pool slot is a real vertex
     supports = {i: [] for i in V}
@@ -138,7 +139,7 @@ def build(M=50, R=(3, 3, 2), DELTA=9, L=5, LEVEL=2, opts=()):
         for p in (0, 1): m.Add(d0[i, p] >= R[p])
     F6({}, [], [(c, 2, True) for c in C], skip=())
     # WLOG c0 has exactly r1 neighbours in P1: T0 = pool vertices L..L+r1-1
-    T0 = list(range(L, L + R[0]))
+    T0 = [] if UNSAFE else list(range(L, L + R[0]))
     m.Add(d0[0, 0] == R[0])
     for t in T0: m.Add(E[0, t] == 1); m.Add(Bp[t, 0] == 1)
     eq = {}; mem1 = {}
@@ -146,6 +147,48 @@ def build(M=50, R=(3, 3, 2), DELTA=9, L=5, LEVEL=2, opts=()):
         for p in (0, 1):
             eq[c, p] = eqlit(d0[c, p], R[p])
             mem1[c, p] = state({c: (2, p)}, c, p, [eq[c, p]])
+    if UNSAFE:
+        # Hypothesis "every unmoved slot is unsafe" (research/swap/SAFE_SLOT.md): c0 is the arrival; for i = 1..L-1 the
+        # refiller x_i is a vertex of a K3 club of a 3-part adjacent to c_{i-1}, c_{i+1} and to no other cycle vertex
+        # except possibly c_i.  Lemma 4: a club vertex with exactly two neighbours on the active cycle has d_P3 >= 4.
+        jb = {}
+        def j2(y):                                # literal: y has exactly two neighbours on C
+            if y not in jb: jb[y] = eqlit(sum(E[y, c] for c in C), 2)
+            return jb[y]
+        def club(x, cond):                        # under cond, x is in a K3 full component of its 3-part
+            for p in (0, 1):
+                cp = cond + [Bp[x, p]]
+                m.Add(d0[x, p] == 2).OnlyEnforceIf(cp); m.Add(U[x, p] == 0).OnlyEnforceIf(cp)
+                for k in V:
+                    if k == x or k in C: continue
+                    ck = cp + [N[x, k, p]]
+                    m.Add(d0[k, p] == 2).OnlyEnforceIf(ck); m.Add(U[k, p] == 0).OnlyEnforceIf(ck)
+                    m.Add(d0[k, 2] >= 4).OnlyEnforceIf(ck + [j2(k)])                      # Lemma 4 for the mate
+                    if used[k] is not True:
+                        z = m.NewBoolVar('')
+                        for c in ck: m.AddImplication(z, c)
+                        supports[k].append(z)
+                    for k2 in V:
+                        if k2 <= k or k2 == x or k2 in C: continue
+                        imp(ck + [N[x, k2, p]], [E[k, k2]])
+                        for c in C:                # Lemma 6(a): a cycle vertex with two neighbours in the club sees all of it
+                            for a, b, d in ((x, k, k2), (x, k2, k), (k, k2, x)): imp(ck + [N[x, k2, p], E[c, a], E[c, b]], [E[c, d]])
+        if TYPEB:
+            # one refiller of type B with no other P3-neighbour: x = slot L is a club vertex whose P3-neighbourhood is
+            # exactly {c1, c2, c3} (three consecutive cycle vertices; c2 is not adjacent to the arrival c0: Rabern's rule)
+            x = L; m.Add(Bp[x, 2] == 0); m.Add(d0[x, 2] == 3)
+            for j in range(L): m.Add(E[x, C[j]] == (1 if j in (1, 2, 3) else 0))
+            club(x, [])
+        for i in ([] if TYPEB else range(1, L)):
+            x = L + i - 1
+            m.Add(Bp[x, 2] == 0); m.Add(E[x, C[i - 1]] == 1); m.Add(E[x, C[(i + 1) % L]] == 1)
+            for j in range(L):
+                if j not in ((i - 1) % L, i, (i + 1) % L): m.Add(E[x, C[j]] == 0)
+            m.Add(d0[x, 2] >= 4).OnlyEnforceIf(E[x, C[i]].Not())
+            club(x, [])
+        for (c, p), m1 in mem1.items():           # Lemma 4 for the K3 clubs joined to cycle vertices
+            for k, lit in m1.items():
+                if lit is not None and k not in C: m.Add(d0[k, 2] >= 4).OnlyEnforceIf([eq[c, p], lit, j2(k)])
     if 'l6a' in opts:        # Lemma 6(a) at the base state: c with >= 2 neighbours in the K_r component N_p(c') is joined to it
         for c in C:
             for c2 in C:
@@ -161,7 +204,7 @@ def build(M=50, R=(3, 3, 2), DELTA=9, L=5, LEVEL=2, opts=()):
                     m.Add(sum(b for _, b in prod) <= 1).OnlyEnforceIf(two.Not())
                     for k, b in prod: imp([eq[c2, p], two, N[c2, k, p]], [E[c, k]])
     f6s = 'f6sym' in opts
-    if LEVEL >= 2:
+    if LEVEL >= 2 and not UNSAFE:
         for (c, p), m1 in mem1.items():
             below = (c, p) == (0, 0)
             if not below and 'all2' not in opts: continue

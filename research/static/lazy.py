@@ -9,7 +9,7 @@ import static, sim, cegar
 a = dict(x.split('=') for x in sys.argv[1:])
 M = int(a.get('M', 36)); D = int(a.get('D', 3)); K = int(a.get('K', 40)); R = (3, 3, 2)
 STATE = a.get('STATE'); saved = json.load(open(STATE)) if STATE and os.path.exists(STATE) else dict(paths=[], nogoods=[])
-m, X = static.build(M=M, R=R, LEVEL=1, opts=('hard', 'l6a'))
+m, X = static.build(M=M, R=R, L=int(a.get('L', 5)), LEVEL=1, opts=('hard', 'l6a') + tuple(a['OPTS'].split(',') if a.get('OPTS') else ()))
 E, Bp, d0 = X['E'], X['Bp'], X['d0']; memo = {}
 
 def ensure(path):
