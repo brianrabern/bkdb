@@ -141,9 +141,49 @@ if __name__ == '__main__':
     a = dict(x.split('=') for x in sys.argv[1:])
     opts = tuple(a['OPTS'].split(',')) if a.get('OPTS') else ()
     L = int(a.get('L', 5)); sx = [comp_spec(n) for n in a['SX'].split(',')] if a.get('SX') else []
-    tw = [int(x) for x in a['TW'].split(',')] if a.get('TW') else None
+    tw = ([] if a['TW'] == 'none' else [int(x) for x in a['TW'].split(',')]) if a.get('TW') else None
     twinall.load_cat()
-    m, Xv = twinall.build(L=L, M=int(a.get('M', 40)), opts=opts, tw=tw, sx=sx); E = Xv['E']
+    m, Xv = twinall.build(L=L, M=int(a.get('M', 40)), opts=opts, tw=tw, sx=sx, nfix=int(a.get('NFIX', 0))); E = Xv['E']
+    scen = a.get('SCEN', '')
+    if scen:
+        # Exit scenarios (EXIT.md). Designated slots F[0..]; Z-components are the SX paths, ends = first and last vertex.
+        F = Xv['FIX']; U = Xv['U']; club = Xv['club']; SXl = Xv['SX']; C = list(range(L))
+        comps = []; off = 0
+        for n, _ in sx: comps.append(SXl[off:off + n]); off += n
+        def waiting(xv, yv, comp, cvert):
+            """xv: unmoved K3-club vertex with P3-neighbours exactly cvert and the two ends of comp, adjacent to yv;
+            yv: the vertex that left that cycle (now a K3-club vertex of a 3-part), adjacent to the two ends"""
+            ends = (comp[0], comp[-1])
+            m.Add(club[xv] == 1); m.Add(U[xv, 2] == 0); m.Add(E[xv, yv] == 1)
+            for c in C: m.Add(E[xv, c] == (1 if c == cvert else 0))
+            for k in SXl: m.Add(E[xv, k] == (1 if k in ends else 0))
+            m.Add(club[yv] == 1)
+            for k in comp: m.Add(E[yv, k] == (1 if k in ends else 0))
+        def twin(xv, cvert):
+            m.Add(club[xv] == 1); m.Add(U[xv, 2] == 0)
+            for c in C: m.Add(E[xv, c] == (1 if c in ((cvert - 1) % L, cvert, (cvert + 1) % L) else 0))
+            for k in SXl: m.Add(E[xv, k] == 0)
+        # SCEN = comma list of  slot:kind  with kind 'w<j>' (last extra of a waiting twin of leftover j) or 't' (pure twin)
+        items = [it.split(':') for it in scen.split('+')]; ys = {}; fi = 0
+        for slot, kind in items:
+            slot = int(slot)
+            if kind == 't': twin(F[fi], slot); fi += 1
+            elif kind[0] == 'n':
+                # non-twin refill seen just after it: slot is the entrant x; y = F[fi] is a K3-club vertex adjacent to the two
+                # cycle neighbours of x, not to x, and to both vertices of the K2 component j (its two later arrivals)
+                j = int(kind[1:]); yv = F[fi]; fi += 1; m.Add(club[yv] == 1)
+                for c in C: m.Add(E[yv, c] == (1 if c in ((slot - 1) % L, (slot + 1) % L) else 0))
+                for k in SXl: m.Add(E[yv, k] == (1 if k in comps[j] else 0))
+                if 'ypure' in opts: m.Add(U[yv, 2] == 0)
+            else:
+                j = int(kind[1:])
+                if j not in ys:
+                    ys[j] = F[fi]; fi += 1
+                    for c in C[1:]: m.Add(E[ys[j], c] == 0)            # y was not adjacent to the unmoved cycle vertices
+                waiting(F[fi], ys[j], comps[j], slot); fi += 1
+        assert fi <= len(F), 'increase NFIX'
+        for f in F[:fi]:                                           # mates of designated vertices are named
+            for p in (0, 1): m.AddBoolOr([Xv['ge'](U[f, p], 1).Not(), Xv['inp'](f, p).Not(), Xv['full']])
     for h in (a['HYP'].split(',') if a.get('HYP') else []):
         i, j = h.split(':'); m.Add(E[Xv['X'][int(i)], Xv['SX'][int(j)]] == 1)
     ng = Nogoods(m, Xv); nx_ = 0; nc = 0; t0 = time.time(); kmax = int(a.get('KMAX', 2))

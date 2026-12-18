@@ -48,7 +48,8 @@ def good_patterns(L):
         if ok: good.add(mask)
     return good
 
-def build(L=5, M=30, opts=(), tw=None, sx=()):
+def build(L=5, M=30, opts=(), tw=None, sx=(), nfix=0):
+    # nfix: designated 3-part slots 2L-1 .. 2L-2+nfix (always used, not subject to the free-slot symmetry rules)
     # sx: extra closed components of P3 off the cycle, each (n, edges); their slots come after the 3-part pool
     nsx = sum(n for n, _ in sx); SX = list(range(M, M + nsx))
     m = cp_model.CpModel(); V = range(M + nsx); C = list(range(L)); O = [i for i in range(M) if i >= L]
@@ -63,8 +64,10 @@ def build(L=5, M=30, opts=(), tw=None, sx=()):
     U = {(i, p): m.NewIntVar(0, 9, f'u{i}_{p}') for i in V for p in range(3)}
     used = {i: (True if (i < NF or i >= M) else m.NewBoolVar(f'used{i}')) for i in V}
     for i in X.values(): used[i] = True
+    FIX = list(range(NF, NF + nfix))
     for i in range(L, NF):
         if i not in X.values(): used[i] = m.NewBoolVar(f'used{i}')
+    for i in FIX: used[i] = True
     free = [i for i in O if used[i] is not True]
     for a, b in zip(free, free[1:]): m.AddImplication(used[b], used[a])       # prefix use
     full = m.NewBoolVar('full')
@@ -108,7 +111,7 @@ def build(L=5, M=30, opts=(), tw=None, sx=()):
         for x in X.values():
             t = m.NewBoolVar(''); m.AddBoolAnd([E[i, x], B[i]]).OnlyEnforceIf([t, B[x]]); m.AddBoolAnd([E[i, x], B[i].Not()]).OnlyEnforceIf([t, B[x].Not()])
             same.append(t)
-        m.AddBoolOr([used[i].Not()] + [E[i, c] for c in C + SX] + same)
+        m.AddBoolOr([used[i].Not()] + [E[i, c] for c in C + SX + FIX] + same)
     # symmetry: free slots sorted by (part, cycle neighbourhood), decreasing
     key = {i: (1 << L) * B[i] + sum((1 << c) * E[i, c] for c in C) for i in free}
     for a_, b_ in zip(free, free[1:]): m.Add(key[a_] >= key[b_]).OnlyEnforceIf(used[b_])
@@ -267,7 +270,7 @@ def build(L=5, M=30, opts=(), tw=None, sx=()):
         if 0 not in X.values(): pass
     # symmetry: twin of c_1 in part index 0 unless ent fixes the parts
     if 'ent' not in opts and 1 in X: m.Add(B[X[1]] == 0)
-    return m, dict(E=E, B=B, U=U, M=M + nsx, M3=M, SX=SX, L=L, used=used, club=club, X=X, d=d, ge=ge, inp=inp, N=N)
+    return m, dict(E=E, B=B, U=U, M=M + nsx, M3=M, SX=SX, L=L, used=used, club=club, X=X, d=d, ge=ge, inp=inp, N=N, FIX=FIX, m_imp=imp, full=full)
 
 def solve(m, Xv, tl=600, workers=2):
     s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = tl; s.parameters.num_workers = workers
