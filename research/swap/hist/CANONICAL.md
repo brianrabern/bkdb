@@ -353,7 +353,7 @@ from {e, n, np} is possible). ω ≤ 5 is not used anywhere in this chain.
 
 ## 13. What is still open for path clubs
 
-**(a) First refill not a twin move.** By C1 this needs two neighbours of c_1 to enter P3, at odd distance in one
+**(a) First refill not a twin move (closed in §14 by rule C′).** By C1 this needs two neighbours of c_1 to enter P3, at odd distance in one
 other component, between the exit of c_1 and its refill; so some other leftover is refilled in that window, and it
 cannot be the first refill of the whole sequence. Only Lemma H uses the twin assumption. Without it, n may be bound
 to the club itself (n ~ c_1, c_L), and then (argued): c_1 moves to P_1, to a club containing two of e's
@@ -364,8 +364,46 @@ still excludes mode II. Propositions E and F have to be redone for this case.
 **(b) Engine.** Proposition D is not machine-checked (needs an exchange followed by Lemma 4). The placement rule
 (at most 2 neighbours) could be widened to "at most 2 neighbours in each component".
 
-## 14. Next
+## 14. The twin assumption removed by a choice of end (argued 2026-12-18, evening; unread)
 
-1. Case (a): redo E and F with n bound to the club itself.
-2. A second reading of Lemmas R, G, H and Propositions C–F.
-3. The K2-club lemma with long cycles present and with these rules (see `docs/STOCKTAKE_2026-12-18.md`).
+**Rule C′ (which end leaves a fresh cycle).** When e has just entered a fresh path club, both cycle-neighbours of e
+are unmoved. Among the exits available to them (an end, and a 3-part where it has exactly 3 neighbours, which form a
+club A), choose one whose club A is **not joined to e**, if there is one. Later cycles have only one unmoved
+neighbour of the latest entrant, so nothing else changes; every statement above holds for whichever end leaves
+first.
+
+**Lemma H′.** Under S3F, canonical exit with rule C′ and size-first, the vertex n that exhausts the club is adjacent
+to no c_j. No assumption on the first refill.
+
+*Proof.* Suppose n ~ c_1, the end that leaves first; then n ~ c_1, c_L (§1), and n is unmoved in the K3 component
+M = E − e.
+1. On the first cycle n has the P3-neighbours c_L, e, c_1. Lemma G with c_1 in the role of "e" and a = c_L: n has
+   only e in P3 − {c_1, c_L}, so c_1 has 4 neighbours in P_0, hence exactly 3 in P_1. The same for c_L. So each
+   end can only leave for P_1, to its club A_1, resp. A_L.
+2. M is not active between the exits of c_1 and c_L (n would have exactly the P3-neighbours c_L, e, which are
+   adjacent, and c_L has a further P3-neighbour). On the cycle after the first refill, Lemma G with a = c_2 gives
+   e four neighbours in P_0 and three in P_1; the three are a K3 full component containing c_1; its other two
+   vertices w′, w″ are P_1-neighbours of e that never moved, so they belong to A_1, and e, having two neighbours
+   in the club A_1 at t0, is joined to it (Lemma 5(a)).
+3. By rule C′, c_1 was allowed to leave for a club joined to e only because c_L's only exit also leads to a club
+   joined to e. e has 4 neighbours in P_1, so it is joined to one club there: A_L = A_1 = W = {w′, w″, a}.
+4. After c_1 arrives, the vertex that leaves the K4 {c_1} ∪ W is a (w′, w″ stay, by step 2). a ~ e and a ~ c_L,
+   both in P3, adjacent to each other, and c_L has the further neighbour c_{L−1}: a cannot enter P3. So a moves
+   to P_0, and not to M (step 2).
+5. Now take a uncoloured. c_L has exactly the P_1-neighbours w′, w″ (its three were W; a has left; c_1 ≁ c_L) and
+   the P3-neighbours c_{L−1}, e; n has the P_0-neighbours of its K3 and the P3-neighbours c_L, e. Move c_L into P_1
+   and n into P3. Both parts stay admissible, the sizes are unchanged, and σ changes by 2 + 1 − 2 − 2 = −1. ∎
+
+Computed (`HIST_CONSEC=1 scen.py H2`, moments t0 and the K4 {c_1} ∪ W, `logs/H2_M18.log`): INFEASIBLE when both
+ends are joined to W; a consistent candidate when c_L is not (so rule C′ is doing the work).
+
+**Consequence.** Lemma H was the only place the twin assumption entered. Replacing it by Lemma H′:
+
+**Theorem T′ (argued, unread).** Under S3F, the K2 preference and canonical exit with rule C′, in a size-first
+partition of a 9-critical graph with Δ = 9, no path club on L ≥ 4 vertices is ever exhausted.
+
+## 15. Next
+
+1. The referee's report on §1–§12 (`../agents/referee/REPORT5.md`) and a reading of §14.
+2. The K2-club lemma with long cycles present and under these rules (`docs/STOCKTAKE_2026-12-18.md`).
+3. That S3F, the K2 preference, canonical exit and rule C′ can always be followed together.

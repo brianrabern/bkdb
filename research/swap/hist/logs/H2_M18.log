@@ -1,0 +1,4 @@
+# Lemma H' (scen.py H2, HIST_CONSEC=1, M=18)
+C4W=1 (both ends joined to W): round 2 INFEASIBLE | exchange nogoods 202 | catalogue nogoods 36 | 3s
+C4W=1, HIST_OFF=sig: round 5 INFEASIBLE | exchange nogoods 394 | catalogue nogoods 232 | 6s
+C4W=0 (c4 not forced onto W): CLEAN (consistent candidate) 128s

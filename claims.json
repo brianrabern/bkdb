@@ -1096,5 +1096,21 @@
   ],
   "source": "this project, 2026-12-18",
   "notes": "Argued by one author in one day; read by nobody. Proposition F computed for the single moment it uses when e has no further neighbour in its former part (INFEASIBLE); with one further neighbour the engine cannot certify the re-homing and the hand argument is the only support. Open: first refill not a twin move (then n may be bound to the club itself and E, F must be redone); the K2-club lemma with long cycles present."
+ },
+ {
+  "slug": "path-club-not-exhausted",
+  "status": "argued",
+  "statement": "Theorem T': under S3F, the K2 preference and canonical exit with rule C' (at a fresh cycle prefer an exit whose arrival club is not joined to the entrant), in a size-first (3,3,2) partition of a 9-critical graph with Delta = 9, no path club on L >= 4 vertices is ever exhausted. The twin assumption of Theorem T is removed by Lemma H': if the exhausting mate n were bound to the club itself, both ends would have the same 3-part club W joined to e; the vertex leaving W after c_1 arrives must go to n's part, and then moving c_L into W's part and n into P3 lowers sigma at equal sizes.",
+  "depends": [
+   "path-club-not-exhausted-twin",
+   "waiting-mate-swap"
+  ],
+  "files": [
+   "research/swap/hist/CANONICAL.md",
+   "research/swap/hist/logs/H2_M18.log",
+   "docs/STOCKTAKE_2026-12-18.md"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Argued by one author the same evening; read by nobody (the referee agent was given sections 1-12 only, not section 14). Computed for the two-moment scenario of Lemma H': INFEASIBLE when both ends are joined to W, a consistent candidate when they are not, so the rule is needed. This would close Lemma 9' for path clubs; the K2-club lemma with long cycles present is still open."
  }
 ]

@@ -303,6 +303,27 @@ def LEFT(M, extra=0):
     mdl.Add(h_.d(vn, ix['np'], 1) == 3)                      # np is about to move to part 1
     return h_
 
+def H2(M, c4w=1):
+    """Lemma H' (no twin assumption): the mate n is bound to the club itself (n ~ c1, c4); c1 arrives at the club
+    W = {a, w1, w2} of part 1, to which e is joined; c4w = 1: c4 is joined to W too (rule C'). a is about to leave for
+    part 0. Moments A (E active), K (the K4 {c1, a, w1, w2}); consecutive (run with HIST_CONSEC=1)."""
+    names = ['c1', 'c2', 'c3', 'c4', 'e', 'u', 'n', 'np', 'a', 'w1', 'w2']
+    h = Hist(names, M); ix = h.ix; mdl = h.m
+    h.edge('n', 'c1')
+    for w_ in ('a', 'w1', 'w2'):
+        h.edge('e', w_)
+        if c4w: h.edge('c4', w_)
+    A = h.state('A', part=dict(c1=2, c2=2, c3=2, c4=2, e=0, n=0, np=0, a=1, w1=1, w2=1), unc='u', active=['u', 'e', 'n', 'np'],
+                kind='K4', apart=0, comps=[['c1', 'c2', 'c3', 'c4']])
+    for vw in h.views(A):
+        if h.names[vw['unc']] in ('e', 'n', 'np'): mdl.Add(h.d(vw, vw['unc'], 1) >= 4)
+    K = h.state('K', part=dict(e=2, c2=2, c3=2, c4=2, u=0, n=0, np=0, a=1, w1=1, w2=1), unc='c1', active=['c1', 'a', 'w1', 'w2'],
+                kind='K4', apart=1, comps=[['c2', 'c3', 'c4', 'e']])
+    va = [v for v in h.views(K) if v['unc'] == ix['a']][0]
+    mdl.Add(h.d(va, ix['a'], 0) == 3)                        # a leaves for part 0
+    mdl.Add(h.CL[ix['n'], K['t']] == 1)                      # n still sits in its K3 component
+    return h
+
 def EXH(M, order, twin=(1, 1, 1, 1), L=4):
     """One moment: the path club v1..vL (L = 4) has been exhausted. e1 entered first; then, in the given order of
     positions, v_p left and r_p entered in its place. Final active cycle e1 r1 .. rL, every vertex moved; v1..vL sit in
@@ -348,6 +369,7 @@ if __name__ == '__main__':
     elif name == 'PURE4': h = PURE4(M, last=int(a.get('LAST', 10)), s3f=a.get('S3F', 'all'), only=a['ONLY'].split('+') if 'ONLY' in a else None)
     elif name == 'CLO': h = CLO(M, mode=a.get('MODE', 'II'), cp=tuple(int(x) for x in a.get('CP', '1010')), bmode=a.get('BM', 'B'), pb=tuple(int(x) for x in a.get('PB', '11')), moments=a.get('MOM', 'ALTF'), qp=tuple(int(x) for x in a['QP']) if 'QP' in a else None, full=a.get('FULL'))
     elif name == 'LEFT': h = LEFT(M, extra=int(a.get('EXTRA', 0)))
+    elif name == 'H2': h = H2(M, c4w=int(a.get('C4W', 1)))
     elif name == 'EXH':
         import itertools
         L = int(a.get('L', 4)); orders = [tuple(int(x) for x in a['ORDER'])] if 'ORDER' in a else [o for o in itertools.permutations(range(1, L + 1)) if o <= tuple(L + 1 - x for x in o)]
