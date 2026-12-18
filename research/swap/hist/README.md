@@ -73,3 +73,12 @@ of such branches is affordable; whether the tree is finite is the open question.
 
 `hist.py` (engine), `scen.py` (scenarios H0, TW), `hist_selftest.py`, `hshow.py` (print a candidate), `logs/`.
 `HIST_OFF=cat,S,5a,6a,F6,xA,…` switches fact groups off, to see which ones a result needs.
+
+## Later the same day: canonical exit
+
+`CANONICAL.md`: the forced-refill scenarios one level down (W, with and without the twin structure) and the static
+picture of an exhausted 5-cycle are all consistent; a new exit rule (the vertex next to the latest entrant leaves)
+makes every refill a named neighbour of the previous entrant and the exhausting entrant a mate of the first one;
+and the chain of immediate swaps is impossible (Proposition C, hand proof by Lemma S, computed with `scen.py PURE4`).
+New scenarios in `scen.py`: `W` (`TWN=1`), `CAN`, `PURE4` (`ONLY=`, `S3F=`), `EXH` via `exh1.py`. New switch:
+`HIST_CONSEC=1` (no unnamed vertex moves between moments).

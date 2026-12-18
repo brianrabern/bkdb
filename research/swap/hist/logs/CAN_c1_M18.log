@@ -1,0 +1,83 @@
+CAN {'M': '18', 'UX': 'c1'}
+round 0 SAT | used 14 | exchanges 142 | reducible/K6 62 | 4s | ('A', 'unc', 'u', 'OUT', ['c1'], 'IN', ['np', 'x'], False)
+round 1 SAT | used 18 | exchanges 208 | reducible/K6 16 | 10s | ('A', 'unc', 'u', 'OUT', [], 'IN', ['f11'], False)
+round 2 SAT | used 18 | exchanges 191 | reducible/K6 17 | 17s | ('A', 'unc', 'u', 'OUT', [], 'IN', ['m'], False)
+round 3 SAT | used 18 | exchanges 120 | reducible/K6 60 | 23s | ('A', 'unc', 'u', 'OUT', [], 'IN', ['mp'], False)
+round 4 SAT | used 18 | exchanges 145 | reducible/K6 22 | 30s | ('A', 'unc', 'u', 'OUT', ['c3'], 'IN', ['e', 'f16'], False)
+round 5 SAT | used 18 | exchanges 43 | reducible/K6 60 | 35s | ('C', 'unc', 'x', 'OUT', [], 'IN', ['f11'], False)
+round 6 SAT | used 18 | exchanges 126 | reducible/K6 60 | 40s | ('A', 'unc', 'u', 'OUT', ['c2'], 'IN', ['n', 'x'], False)
+round 7 SAT | used 18 | exchanges 142 | reducible/K6 60 | 44s | ('A', 'unc', 'u', 'OUT', ['c1'], 'IN', ['x'], True)
+round 8 SAT | used 18 | exchanges 59 | reducible/K6 30 | 50s | ('A', 'unc', 'u', 'OUT', ['c2'], 'IN', ['np', 'x'], False)
+round 9 SAT | used 18 | exchanges 126 | reducible/K6 9 | 56s | ('B', 'unc', 'c1', 'OUT', [], 'IN', ['f13'], False)
+round 10 SAT | used 18 | exchanges 138 | reducible/K6 60 | 61s | ('B', 'unc', 'c1', 'OUT', ['c2'], 'IN', ['f12'], True)
+round 11 SAT | used 18 | exchanges 0 | reducible/K6 29 | 69s | 
+round 12 SAT | used 18 | exchanges 155 | reducible/K6 32 | 76s | ('C', 'unc', 'x', 'OUT', [], 'IN', ['u'], False)
+round 13 SAT | used 18 | exchanges 89 | reducible/K6 39 | 82s | ('B', 'unc', 'c1', 'OUT', ['c2'], 'IN', ['m', 'f16'], False)
+round 14 SAT | used 18 | exchanges 121 | reducible/K6 60 | 87s | ('A', 'unc', 'u', 'OUT', ['c1'], 'IN', ['n', 'mp'], False)
+round 15 SAT | used 18 | exchanges 82 | reducible/K6 60 | 92s | ('A', 'unc', 'u', 'OUT', ['c1'], 'IN', ['np', 'm'], False)
+round 16 SAT | used 18 | exchanges 101 | reducible/K6 5 | 99s | ('B', 'unc', 'c1', 'OUT', ['c3'], 'IN', ['f12'], True)
+round 17 SAT | used 18 | exchanges 0 | reducible/K6 41 | 105s | 
+round 18 SAT | used 18 | exchanges 22 | reducible/K6 22 | 112s | ('C', 'unc', 'x', 'OUT', ['c2'], 'IN', ['f13'], True)
+round 19 SAT | used 18 | exchanges 75 | reducible/K6 60 | 118s | ('B', 'unc', 'c1', 'OUT', ['c3'], 'IN', ['f12'], True)
+round 20 SAT | used 18 | exchanges 136 | reducible/K6 60 | 124s | ('B', 'unc', 'c1', 'OUT', ['c4'], 'IN', ['f15'], True)
+round 21 SAT | used 18 | exchanges 50 | reducible/K6 61 | 130s | ('A', 'unc', 'u', 'OUT', ['c3'], 'IN', ['e', 'f16'], False)
+round 22 SAT | used 18 | exchanges 71 | reducible/K6 60 | 135s | ('A', 'unc', 'u', 'OUT', ['c2'], 'IN', ['x', 'f12'], False)
+round 23 SAT | used 18 | exchanges 0 | reducible/K6 18 | 141s | 
+round 24 SAT | used 18 | exchanges 0 | reducible/K6 43 | 149s | 
+round 25 SAT | used 18 | exchanges 72 | reducible/K6 57 | 156s | ('B', 'unc', 'c1', 'OUT', [], 'IN', ['f14'], False)
+round 26 SAT | used 18 | exchanges 102 | reducible/K6 60 | 163s | ('B', 'unc', 'c1', 'OUT', ['c4'], 'IN', ['u'], True)
+round 27 SAT | used 18 | exchanges 0 | reducible/K6 60 | 168s | 
+round 28 SAT | used 18 | exchanges 62 | reducible/K6 60 | 172s | ('A', 'unc', 'u', 'OUT', ['c3'], 'IN', ['e', 'f14'], False)
+round 29 SAT | used 18 | exchanges 0 | reducible/K6 22 | 180s | 
+round 30 SAT | used 18 | exchanges 10 | reducible/K6 12 | 186s | ('A', 'unc', 'u', 'OUT', ['c2'], 'IN', ['e', 'f15'], False)
+round 31 SAT | used 18 | exchanges 66 | reducible/K6 60 | 192s | ('B', 'unc', 'c1', 'OUT', ['c2', 'c4'], 'IN', ['f12', 'f14'], True)
+round 32 SAT | used 18 | exchanges 49 | reducible/K6 31 | 198s | ('A', 'unc', 'u', 'OUT', [], 'IN', [], True)
+round 33 SAT | used 18 | exchanges 25 | reducible/K6 46 | 206s | ('C', 'unc', 'x', 'OUT', [], 'IN', ['m'], False)
+round 34 SAT | used 18 | exchanges 0 | reducible/K6 7 | 212s | 
+round 35 SAT | used 18 | exchanges 82 | reducible/K6 60 | 218s | ('B', 'unc', 'c1', 'OUT', ['c2', 'c4'], 'IN', ['x', 'f13', 'f17'], False)
+round 36 SAT | used 18 | exchanges 47 | reducible/K6 48 | 224s | ('A', 'unc', 'u', 'OUT', ['c1', 'c3'], 'IN', ['x', 'f11'], True)
+round 37 SAT | used 18 | exchanges 0 | reducible/K6 42 | 230s | 
+round 38 SAT | used 18 | exchanges 0 | reducible/K6 43 | 237s | 
+round 39 SAT | used 18 | exchanges 0 | reducible/K6 30 | 245s | 
+round 40 SAT | used 18 | exchanges 112 | reducible/K6 60 | 250s | ('B', 'unc', 'c1', 'OUT', [], 'IN', ['f15'], False)
+round 41 SAT | used 18 | exchanges 0 | reducible/K6 60 | 255s | 
+round 42 SAT | used 18 | exchanges 100 | reducible/K6 62 | 260s | ('A', 'unc', 'u', 'OUT', ['c1', 'c3'], 'IN', ['mp', 'f12', 'f16'], False)
+round 43 SAT | used 18 | exchanges 0 | reducible/K6 60 | 265s | 
+round 44 SAT | used 18 | exchanges 55 | reducible/K6 60 | 271s | ('C', 'unc', 'x', 'OUT', [], 'IN', ['n'], False)
+round 45 SAT | used 18 | exchanges 0 | reducible/K6 51 | 278s | 
+round 46 SAT | used 18 | exchanges 12 | reducible/K6 60 | 283s | ('A', 'unc', 'u', 'OUT', ['c3'], 'IN', ['n', 'f15'], False)
+round 47 SAT | used 18 | exchanges 0 | reducible/K6 60 | 291s | 
+round 48 SAT | used 18 | exchanges 0 | reducible/K6 11 | 297s | 
+round 49 SAT | used 18 | exchanges 10 | reducible/K6 16 | 303s | ('C', 'unc', 'x', 'OUT', ['c2'], 'IN', ['f11'], True)
+round 50 SAT | used 18 | exchanges 20 | reducible/K6 46 | 312s | ('A', 'unc', 'u', 'OUT', ['c1'], 'IN', ['n', 'm'], False)
+round 51 SAT | used 18 | exchanges 0 | reducible/K6 60 | 321s | 
+round 52 SAT | used 18 | exchanges 30 | reducible/K6 60 | 327s | ('A', 'unc', 'u', 'OUT', ['c1'], 'IN', ['mp'], True)
+round 53 SAT | used 18 | exchanges 58 | reducible/K6 37 | 335s | ('B', 'unc', 'c1', 'OUT', ['c2'], 'IN', ['f16'], True)
+round 54 SAT | used 18 | exchanges 0 | reducible/K6 35 | 343s | 
+round 55 SAT | used 18 | exchanges 4 | reducible/K6 13 | 350s | ('A', 'unc', 'e', 'OUT', ['c2'], 'IN', ['f13'], True)
+round 56 SAT | used 18 | exchanges 0 | reducible/K6 56 | 357s | 
+round 57 SAT | used 18 | exchanges 0 | reducible/K6 45 | 364s | 
+round 58 SAT | used 18 | exchanges 0 | reducible/K6 60 | 370s | 
+round 59 SAT | used 18 | exchanges 92 | reducible/K6 60 | 376s | ('A', 'unc', 'u', 'OUT', ['c1'], 'IN', ['e', 'f17'], False)
+round 60 SAT | used 18 | exchanges 0 | reducible/K6 60 | 382s | 
+round 61 SAT | used 18 | exchanges 0 | reducible/K6 54 | 390s | 
+round 62 SAT | used 18 | exchanges 0 | reducible/K6 60 | 396s | 
+round 63 SAT | used 18 | exchanges 28 | reducible/K6 60 | 401s | ('C', 'unc', 'x', 'OUT', [], 'IN', ['f12'], False)
+round 64 SAT | used 18 | exchanges 0 | reducible/K6 55 | 410s | 
+round 65 SAT | used 18 | exchanges 0 | reducible/K6 60 | 416s | 
+round 66 SAT | used 18 | exchanges 0 | reducible/K6 60 | 421s | 
+round 67 SAT | used 18 | exchanges 0 | reducible/K6 60 | 425s | 
+round 68 SAT | used 18 | exchanges 0 | reducible/K6 60 | 431s | 
+round 69 SAT | used 18 | exchanges 13 | reducible/K6 60 | 436s | ('A', 'unc', 'u', 'OUT', ['c1'], 'IN', ['e', 'f16'], False)
+round 70 SAT | used 18 | exchanges 62 | reducible/K6 60 | 443s | ('A', 'unc', 'u', 'OUT', ['c3'], 'IN', ['f11'], True)
+round 71 SAT | used 18 | exchanges 0 | reducible/K6 18 | 450s | 
+round 72 SAT | used 18 | exchanges 0 | reducible/K6 60 | 456s | 
+round 73 SAT | used 18 | exchanges 16 | reducible/K6 60 | 462s | ('C', 'unc', 'x', 'OUT', ['c2'], 'IN', ['c1', 'f15'], False)
+round 74 SAT | used 18 | exchanges 2 | reducible/K6 44 | 470s | ('A', 'unc', 'e', 'OUT', ['c3'], 'IN', ['f14'], True)
+round 75 SAT | used 18 | exchanges 0 | reducible/K6 31 | 476s | 
+round 76 SAT | used 18 | exchanges 58 | reducible/K6 60 | 481s | ('A', 'unc', 'u', 'OUT', [], 'IN', ['f16'], False)
+round 77 SAT | used 18 | exchanges 53 | reducible/K6 50 | 489s | ('B', 'unc', 'c1', 'OUT', ['c2'], 'IN', ['f15'], True)
+round 78 SAT | used 18 | exchanges 0 | reducible/K6 51 | 496s | 
+round 79 SAT | used 18 | exchanges 0 | reducible/K6 14 | 504s | 
+round 80 SAT | used 18 | exchanges 0 | reducible/K6 0 | 512s | 
+CLEAN (consistent candidate) 512s

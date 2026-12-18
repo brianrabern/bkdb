@@ -1,0 +1,9 @@
+round 0 SAT; used 27 reducible/K6 sets 4 nogoods 0 86s
+round 1 SAT; used 27 reducible/K6 sets 1 nogoods 4 163s
+round 2 SAT; used 27 reducible/K6 sets 1 nogoods 5 240s
+round 3 SAT; used 27 reducible/K6 sets 1 nogoods 6 327s
+round 4 SAT; used 27 reducible/K6 sets 1 nogoods 7 413s
+round 5 SAT; used 27 reducible/K6 sets 3 nogoods 8 493s
+round 6 SAT; used 27 reducible/K6 sets 3 nogoods 11 585s
+round 7 SAT; used 27 reducible/K6 sets 7 nogoods 14 676s
+round 8 SAT; used 27 reducible/K6 sets 7 nogoods 21 751s

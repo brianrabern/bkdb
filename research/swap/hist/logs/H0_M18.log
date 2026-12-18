@@ -1,0 +1,5 @@
+H0 W=1 UNMOVED=[m,mp]: CLEAN (consistent candidate) 391s
+H0 W=0 UNMOVED=[m,mp]: CLEAN (consistent candidate) 355s
+H0 W=0 UNMOVED=[m]: CLEAN (consistent candidate) 352s
+H0 W=0 UNMOVED=[]: CLEAN (consistent candidate) 339s
+(W=1 with UNMOVED=[m] and [] were interrupted and not re-run)

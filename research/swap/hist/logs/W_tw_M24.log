@@ -1,0 +1,9 @@
+W TWN=1 MB=P4 MPB=P4:
+round 60 SAT | used 24 | exchanges 0 | reducible/K6 0 | 539s | 
+CLEAN (consistent candidate) 539s
+W TWN=1 MB=K2 MPB=P4:
+round 0 SAT | used 18 | exchanges 0 | reducible/K6 0 | 2s | 
+CLEAN (consistent candidate) 2s
+W TWN=1 SAME=1 MB=P4:
+round 76 SAT | used 24 | exchanges 6 | reducible/K6 14 | 1466s | ('B', 'unc', 'w', 'OUT', ['q0', 'q2'], 'IN', ['ym', 'f17', 'f18'], False)
+round 77 SAT | used 24 | exchanges 143 | reducible/K6 32 | 1494s | ('B', 'unc', 'u', 'OUT', ['c0', 'q0'], 'IN', ['x', 'ym', 'f16'], False)

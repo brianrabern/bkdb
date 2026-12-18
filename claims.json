@@ -1,77 +1,1006 @@
 [
- {"slug":"BK9","statement":"Borodin-Kostochka at Delta=9: chi(G)>=9=Delta(G) implies K9 subset G.","status":"conjecture","source":"Borodin-Kostochka 1977"},
- {"slug":"mule-reducibility","statement":"A 9-mule (vertex-critical, chi=Delta=9, omega<=8) contains no induced H that is choosable from lists d_H(v)-1 at degree-9 and d_H(v) at degree-8 vertices.","status":"known","proof":"colour G-H by criticality; each v of H keeps >= d_H(v)-1 (resp. d_H(v)) colours","source":"standard (Cranston-Rabern, mules)"},
- {"slug":"lemma-C-connected-complement","statement":"A 9-critical graph with Delta=9 and omega<=8 has connected complement; hence (Gallai) at least 17 vertices.","status":"argued","proof":"If M=A*B with chi(A)=a, chi(B)=b, a+b=9, A,B critical: not both complete (else K9); if A incomplete then |A|>=a+2 and each y in B has d(y)>=(b-1)+(a+2)=10. Then Gallai: k-critical on <=2k-2 vertices has disconnected complement.","depends":["mule-reducibility"],"source":"this project, 2026-10-12 (likely folklore)","notes":"Relabelled proved->argued 2026-12-10: proof written by the session that found it, no independent second reading yet."},
- {"slug":"monster-71","statement":"A minimum counterexample to BK at Delta=9 has at least 71 vertices.","status":"unsourced","source":"Rabern, Research/bk/monster.tex (Apr 2017), no proof or citation found in archive"},
- {"slug":"monster-low-clique","statement":"In a minimum (then edge-maximal) counterexample to BK at Delta=9, the degree-8 vertices induce a clique.","status":"argued","proof":"If x,y low and nonadjacent, M+xy has Delta=9, chi>=9; it must contain K9 (else larger counterexample), giving a K7 in N(x)&N(y), so x+K7 is a K8 with y having 7 neighbours in it, contradicting the Cranston-Rabern K_{Delta-1} lemma.","depends":["CR-Kdelta-1"],"notes":"Relabelled proved->argued 2026-12-10: proof written by the session that found it, no independent second reading yet. Only for the global minimum; does not survive omega-stratification.","source":"Rabern monster.tex (statement); proof this project"},
- {"slug":"CR-Kdelta-1","statement":"In a minimum counterexample with Delta>=8, every vertex outside a K_{Delta-1} has at most one neighbour in it.","status":"known","source":"Cranston-Rabern arXiv:1203.5380 Lemma 1.15 / Cor 2.11"},
- {"slug":"CR-two-thirds-clique","statement":"If chi>=Delta>=8 and every vertex lies in a clique of size 2Delta/3+1 (=7 at Delta=9), then G contains K_Delta.","status":"known","source":"Rabern survey (Research/bk/bk-survey.tex), via Reed decomposition + Haxell strong colouring"},
- {"slug":"CR-omega-ge-5","statement":"chi>=Delta implies omega>=Delta-4 (=5 at Delta=9).","status":"known","source":"Cranston-Rabern, Graphs with chi=Delta have big cliques, Thm 3"},
- {"slug":"mozhan-K5","statement":"Every vertex of a 9-mule lies in a K5; a degree-8 vertex lies in two K5s meeting only at it.","status":"known","source":"Mozhan; Cranston-Rabern"},
- {"slug":"theorem-S-retracted","statement":"(Theorem S, earlier session)","status":"retracted","notes":"Follows from Mozhan's lemma; not novel."},
- {"slug":"R2","statement":"Delta<=9, G[B] bipartite, G-B K4-free implies chi<=8.","status":"argued","proof":"Make B maximal; then Delta(G-B)<=7; Lovasz (3,3)-partition plus Brooks colours G-B with 6 colours.","source":"this project","notes":"Relabelled proved->argued 2026-12-10: proof written by the session that found it, no independent second reading yet."},
- {"slug":"GR2","statement":"Delta<=9 and omega<=5 implies G has an R2-set or a d1-reducible induced subgraph. (GR2 implies BK for omega<=5.)","status":"conjecture","depends":["R2"],"source":"this project","files":["research/radius2/README.md","research/radius2/LOCAL_LEMMAS.md"]},
- {"slug":"GR2-symmetric-classes","statement":"GR2 holds for all Z_r-symmetric graphs on [c]xZ_r with degrees in {8,9} (some 9), omega<=5, for (c,r) in {(2,9),(2,10),(2,11),(2,12),(2,13),(2,14),(3,5),(2,8),(3,6),(3,7)}.","status":"computer-verified","depends":["runs:gr2-*"],"notes":"(3,5),(2,8),(3,6) were run before the run ledger existed; logs not imported. (2,9)-(2,14) and (3,7) logs are in data/logs and import as UNSAT runs; (3,8),(4,5),(4,6) are incomplete (budget).","source":"this project","files":["data/logs/gr2orbit.py","data/logs/","scripts/gr2orbit.py"]},
- {"slug":"L8-degree8","statement":"In a 9-mule with omega<=5, for a degree-8 vertex v (N(v)=two K4s A',B'), the A'-B' cross graph is a matching (0-4 edges) or a subgraph of C4.","status":"computer-verified","depends":["census:deg8-patterns"],"notes":"Patterns 'empty' and 'one edge' are genuinely not d1-choosable at N[v].","source":"this project, omega6/low8.py","files":["data/census/deg8_patterns.g6"]},
- {"slug":"L9-degree9","statement":"In a 9-mule with omega<=5, G[N(v)] for a degree-9 vertex is one of 2327 graphs (3046 with AT library only).","status":"computer-verified","depends":["census:deg9-nbhd-omega5-v2"],"source":"this project","files":["data/census/deg9_nbhd_omega5_v1.g6"]},
- {"slug":"K6-at-9","status":"argued","statement":"chi=Delta=9 implies K6 (no 9-critical graph with Delta=9 has omega<=5). Improves the 1977 Borodin-Kostochka K5 bound. Milestone M2.","depends":["K6-step1-partition","K6-step2-joinedness","K6-step3-terminal","lemma9p-3part","lemma9p-K2-club","lemma9p-path-club"],"proof":"Minimum (3,3,2)-partition + Cranston-Rabern move sequences; K6 follows from Lemma 9' (no club is ever exhausted). docs/STATUS.md section 2.","source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Status detail: conditional on lemma9p-path-club. Unconditional version open: path clubs. M2a (conditional on every P3 active component being a triangle) is argued.","files":["docs/K6_REDUCTION.md","docs/STATUS.md"]},
- {"slug":"K6-step1-partition","status":"argued","statement":"Rabern's partition theorem, outcome (1), always gives K6 at Delta=9 with a minimum (3,3,2)-partition.","depends":[],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Needs a second reading.","files":["docs/K6_REDUCTION.md"]},
- {"slug":"K6-step2-joinedness","status":"argued","statement":"Under omega<=5, joinedness never blocks a Cranston-Rabern move in a minimum (3,3,2)-partition.","depends":[],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Needs a second reading.","files":["docs/K6_REDUCTION.md"]},
- {"slug":"K6-step3-terminal","status":"argued","statement":"If the final active component has an unmoved vertex, G contains K6 or an induced K3 v P4 (impossible by Cranston-Rabern Lemma 3.10).","depends":[],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Needs a second reading, together with the pigeonhole step.","files":["docs/K6_REDUCTION.md"]},
- {"slug":"lemma9p-3part","status":"argued","statement":"Lemma 9' for a 3-part club activated 4 times: Cranston-Rabern Lemma 9 with Lemma 6 transferred to a K2 partner.","depends":[],"source":"Cranston-Rabern arXiv:1305.3526 + this project","notes":"Line-by-line rewrite pending.","files":["docs/K2_CLUB_LEMMA9P.md","docs/K6_REDUCTION.md"]},
- {"slug":"lemma9p-K2-club","status":"argued+computed","statement":"Lemma 9' for a K2 club of P3 entered 3 times, assuming every P3 active component is a triangle. Milestone M1.","depends":["pairing-lemma","lemma6-transfer-K2","clublocal-17376"],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Status detail: one encoder. Write-up: docs/K2_CLUB_LEMMA9P.md. Lemma 7 does NOT transfer when the P3 club is active and is not used. Code (window.py, clublocal.py, feeder.py, pipeline2.py) lives in bk_clublocal.tgz, NOT yet in this repo.","files":["docs/K2_CLUB_LEMMA9P.md"]},
- {"slug":"pairing-lemma","status":"argued","statement":"Under the move strategy (prefer moves between the 3-parts; never exhaust if avoidable), every unmoved vertex of a K4 sending into P3 has split (3,4,2), and its two P3-neighbours lie on opposite sides of one component.","depends":[],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","files":["docs/K2_CLUB_LEMMA9P.md"]},
- {"slug":"lemma6-transfer-K2","status":"argued","statement":"Cranston-Rabern Lemma 6 transfers to clubs in P3 (new short proofs), including Lemma 6(b) with a K2 club.","depends":[],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Lemma 6(b) transfer needs a second reading.","files":["docs/K2_CLUB_LEMMA9P.md"]},
- {"slug":"clublocal-17376","status":"computed","statement":"Club-local reduction: any exhaustion of a K2 club is witnessed by the history of the 2-vertex club plus at most two 3-part clubs; with the feeder split this gives 17,376 finite instances, all UNSAT.","depends":["lemma6-transfer-K2","pairing-lemma"],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Status detail: one encoder (CP-SAT, window.py). To certify: independent CNF re-encoding, kissat + drat-trim (M1 pass condition).","files":["docs/K2_CLUB_LEMMA9P.md"]},
- {"slug":"lemma9p-path-club","status":"open","statement":"Lemma 9' for a path club of P3 (long odd cycle): such a club is never exhausted.","depends":[],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"The one substantive gap for K6. Window search (research/pathclub, engine eng.py) leaves SAT survivors under v2-v6, including at the shortest club (C5; witness v5sat_19). SAT is only a candidate: no witness has been extended to a 9-critical graph. Relaxed move rule reopens stuck-K4 (x4: 12/18 SAT). Cycle Pairing Lemma ruled out (trap-cycle-pairing, 2026-12-11); joinedness-based transfers impossible (pathclub-survivors-L9-extremal). Rotation ruled out as constraint and as tie-break (trap-rotation, 2026-12-11). K2 chains ruled out (trap-k2-chains, 2026-12-16): all three cheap attacks are dead. A history-free reformulation is open (static-closure-active-C5). 2026-12-16: Slot Lemma (slot-lemma, argued) restricts every refill of a vacated slot to two cases E1/E2; see research/swap/README.md. Refills are of type A (needs a cascade) or type B (twin); see refill-anatomy. 2026-12-16 (parallel agents): with the size-first potential the first refill is a twin move (first-refill-is-twin), so Lemma 9' for all P3 clubs reduces to the Twin Lemma (twin-lemma, open).","files":["research/pathclub/","docs/STATUS.md","research/pathclub/analysis/README.md","research/pathclub/analysis/ROTATION.md","research/pathclub/analysis/K2_CHAINS.md","research/static/README.md","research/swap/README.md","research/swap/SAFE_SLOT.md","research/swap/SIZE_FIRST.md"]},
- {"slug":"mules7-alpha-le-3","status":"computed","statement":"The only 7-mules with independence number <=3 are M7,1 and M7,2. Milestone M0.","depends":[],"proof":"alpha<=2: nauty complements + SAT, only C13=M7,2. alpha=3: search n=13..24 (Turan bound) finds no graph without K3 v E5; Cranston-Rabern Lemma 2.16 leaves M7,1, M7,2.","source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Status detail: 2nd implementation (research/mule7/ga.py, Glucose4, works in G directly) agrees for n=13..15; n=16 log partial here. Results for n=16..24 were running on the iMac (~/bk_run/mule7run/run3.sh) and are not in this repo. research/descent-alpha3/d7a3/gD7.py is the first implementation.","files":["research/descent-alpha3/d7a3/","research/mule7/ga.py","research/mule7/chk.py","research/mule7/"]},
- {"slug":"mules7-alpha4","status":"partial","statement":"Extension to alpha=4: n<=29 (Turan + Andrasfai-Erdos-Sos); for n>=25 chi>=7 is automatic.","depends":[],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"n=29: 16 of 21 patterns cleared; n=25..28 queued (iMac). n=14..24 out of reach by brute force.","files":["research/mule7/a4_n29.log"]},
- {"slug":"bk-alpha-le-3","status":"argued+computed","statement":"Theorem C: BK holds for every graph with alpha<=3.","depends":["rabern-7.2.23","d8star-omega-le-6-n-le-24"],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Uses Rabern dissertation Thm 7.2.23, Lemma 4.2.1, Lemma 7.2.17. Audit pending (handoff first task 2).","files":["docs/STATUS.md"]},
- {"slug":"d8-alpha4-partial","status":"partial","statement":"BK for alpha<=4, needing only D8*(omega<=6, alpha=4) at n=25..27.","depends":["bk-alpha-le-3"],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Searches: research/d8-alpha4 (a4/*.jsonl; .timeout files list unfinished cases).","files":["research/d8-alpha4/"]},
- {"slug":"d8star-omega-le-6-n-le-24","status":"computed","statement":"D8* verified for omega<=6 with n<=24.","depends":[],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Status detail: audit pending. Earlier sessions could not vouch for this; on the audit list."},
- {"slug":"rabern-7.2.23","status":"known","statement":"No K8 in a 9-mule with alpha<=6.","depends":[],"source":"Rabern dissertation (ASU 2013), Thm 7.2.23"},
- {"slug":"thmH-mule-no-Kk-1","status":"argued","statement":"Theorem H: no K8 in a 9-mule with alpha<=7.","depends":["rabern-7.2.23","CR-Kdelta-1"],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Sharpens Thm 7.2.23 with an independence count when Hall fails on the K8. Audit pending. Covers part of milestone M3.","files":["docs/STATUS.md"]},
- {"slug":"k8-at-most-one-low","status":"argued","statement":"A K8 in a 9-mule has at most one degree-8 vertex.","depends":["CR-Kdelta-1"],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md"},
- {"slug":"a7-mule-k8-locked","status":"argued","statement":"At alpha=7, a K8 in a 9-mule forces a 'locked' pair of maximum colour classes.","depends":[],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Status detail: superseded by Theorem H. Superseded by Theorem H at alpha=7; the same lock blocks the Delta=8 ladder and alpha=8."},
- {"slug":"trap-descent-D7","status":"dead-end","statement":"D7 implies M7,1 and M7,2 are the only 7-mules, so the descent route BK <= D7 + Lift_B requires an open Delta=7 classification.","depends":[],"source":"Cranston-Rabern Lemma 2.16 + this project","notes":"Status detail: proved. Route abandoned. Lemma B (research/descent-alpha3/lemB3) fed this route.","files":["research/descent-alpha3/lemB3/","docs/BK_K6_handoff_2026-11-08.md"]},
- {"slug":"trap-D8star","status":"dead-end","statement":"D8* (and D8*irr) implies M8=C5[K3] is the only 8-mule: an open classification stronger than BK.","depends":[],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Status detail: argued. BK <= D8* and BK <= D8*irr reductions themselves await audit."},
- {"slug":"trap-K7-partition","status":"dead-end","statement":"Pushing the partition method to K7 needs parts (2,2,2,2); the club lemma fails in the Delta=7 analogue (M7,2 with r=(2,2,2)).","depends":[],"source":"move-sequence simulation, this project","notes":"Status detail: computed.","files":["research/reentry/sim.py","research/reentry/sim2.py"]},
- {"slug":"balanced-core-empty","status":"open","statement":"M6: no twin-free, K8-free, 8-critical graph is 8-regular or has exactly one degree-7 and one degree-9 vertex. (Would give BK via the D8*irr reduction, which needs re-checking.)","depends":["trap-D8star"],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md"},
- {"slug":"M3-no-K8","status":"open","statement":"No 9-mule has omega=8.","depends":["thmH-mule-no-Kk-1"],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md","notes":"Status detail: partial: Theorem H covers alpha<=7."},
- {"slug":"M4-no-K7","status":"open","statement":"No 9-mule has omega=7.","depends":[],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md"},
- {"slug":"M5-no-K6","status":"open","statement":"No 9-mule has omega=6. With K6-at-9, M3 and M4 this is BK at Delta=9.","depends":["K6-at-9","M3-no-K8","M4-no-K7"],"source":"this project (Oct-Dec 2026 sessions); see docs/STATUS.md"},
- {"slug":"trap-cycle-pairing","status":"dead-end","statement":"Cycle Pairing Lemma (at the exhausting send into a path club, X's three unmoved members see the same four consecutive club vertices, giving induced K3 v P4) cannot close path clubs: in every stored witness (393, refsat and v2-v6) its hypothesis fails, and X's other three members share at most 2 club neighbours.","depends":[],"files":["research/pathclub/analysis/README.md","research/pathclub/analysis/refill.py","research/pathclub/analysis/refill.out"],"source":"this project, 2026-12-11","notes":"Status detail: computed on witnesses of the local model. Shows the lemma is not derivable from the encoded constraints, not that it is false in real graphs."},
- {"slug":"pathclub-survivors-L9-extremal","status":"computed","statement":"Every path-club survivor from v3 on is the extremal case of CR Lemma 9: X is activated three times by arrivals and sends its three original vertices (p1, the mid send, x). CR's closing step (active K4 joined to the partner club) is impossible for a path club on >=4 vertices, since a vertex of the active K4 has at most 3 P3-neighbours (Lemma 4'(5)).","depends":["lemma9p-3part"],"files":["research/pathclub/analysis/README.md","research/pathclub/analysis/refill.out"],"source":"this project, 2026-12-11","notes":"Consequence: Lemma 9' for path clubs needs a contradiction other than joinedness (another d1-choosable configuration, a recolouring) or a strategy change (rotation)."},
- {"slug":"rotation-lemma","status":"argued","statement":"Rotation Lemma: in a minimum (3,3,2)-partition with active K4 X = {v,x,a1,a2} in P1 (v the active vertex) and x != v having exactly two P3-neighbours, the ends of a path component C of G[P3], every y in C has d_{P2}(y) >= 3 and d_{P1-x}(y) >= 3 (indeed d_{P1-v-x}(y) >= 3 or y ~ v,a1,a2).","depends":[],"files":["research/pathclub/analysis/ROTATION.md","research/swap/agents/referee/REPORT.md"],"source":"this project, 2026-12-11","proof":"Swap x into P3 and y into P2 or P1; compare sigma and the tie-break; tie case uses CR Lemma 4(1).","notes":"Needs a second reading. Encoded in research/pathclub/eng.py as flag rot (env ROT=1). Independent agent reading 2026-12-16 (research/swap/agents/referee/REPORT.md): no error found; 0 violations in brute force on 349,237 sigma-minimum partitions of 649 small vertex-critical graphs. Status kept at argued until a human reads it."},
- {"slug":"trap-rotation","status":"dead-end","statement":"Rotation does not close path clubs: as a constraint (rotation-lemma) the C5 survivor v5#19 stays SAT; as a tie-break among minimum partitions it is almost never available, since the rotated partition is strictly worse unless a club vertex is adjacent to all of X - x.","depends":["rotation-lemma"],"files":["research/pathclub/analysis/ROTATION.md","research/pathclub/analysis/witnesses/rot_v5_19.json"],"source":"this project, 2026-12-11","notes":"Status detail: computed (one instance, CP-SAT engine) + argued (tie-break part)."},
- {"slug":"trap-k2-chains","status":"dead-end","statement":"Treating a path club on >= 4 vertices as a chain of K2 clubs gives no handle: under S3F every unmoved vertex of a K4 that sends into P3 is adjacent to the two ends of a path component (Pairing Lemma + Lemma 4'(2)), never to both ends of an edge of the club, and an edge of the path is not a component of G[P3]; so Lemma 6-S has no instance.","depends":["pairing-lemma"],"files":["research/pathclub/analysis/K2_CHAINS.md"],"source":"this project, 2026-12-16","notes":"Status detail: argued. Third and last of the cheap attacks of STATUS section 9."},
- {"slug":"minimality-single-vertex","status":"argued","statement":"F6: in a minimum (r1,r2,r3)-partition with active vertex v, every vertex y != v in part a satisfies, for each part b != a, d_{P_b - v}(y) >= r_b or d_{P_b - v}(y) >= d_{P_a - v}(y).","depends":[],"files":["research/static/README.md","research/swap/agents/referee/REPORT.md"],"source":"this project, 2026-12-16","proof":"Otherwise moving y to P_b keeps every part properly colourable (y has < r_b neighbours there) and lowers sigma.","notes":"Needs a second reading. Used by research/static. Independent agent reading 2026-12-16 (research/swap/agents/referee/REPORT.md): no error found; 0 violations in brute force on 349,237 sigma-minimum partitions of 649 small vertex-critical graphs. Status kept at argued until a human reads it."},
- {"slug":"static-closure-active-C5","status":"open","statement":"No minimum (3,3,2)-partition of a 9-critical graph with Delta = 9 and omega <= 5 has an active induced odd cycle of length >= 5. (Would turn the conditional K6 result M2a into M2.)","depends":["minimality-single-vertex"],"files":["research/static/README.md","research/static/static.py","research/static/lazy.py","research/static/sim.py"],"source":"this project, 2026-12-16","notes":"History-free formulation: facts F1-F6 hold in every state of the move tree and unnamed vertices never change part, so the gap escapes of research/pathclub cannot occur. Computed so far (CP-SAT, one implementation, witnesses checked by sim.py): eager closure to level 3 (restricted tree, M=28) + catalogue is SAT with a full pool; lazy closure to depth 2 without omega<=5 is CLOSED on 13 vertices but contains K7 and K3 v P4; with K6 and catalogue on, depth 2 at M=36 did not converge in 13 rounds. Inconclusive; needs a bigger machine."},
- {"slug":"circulants-bk-deg9","status":"computed","statement":"Every connected circulant graph of degree 9 on n <= 120 vertices is 8-colourable, except K10 and K9 [] K2 = C18(2,4,6,8,9) (both contain K9). Every connected circulant of degree 8 on n <= 80 vertices is 7-colourable, except K9 and C5[K3] = C15(1,4,5,6).","depends":[],"files":["research/symmetric/circ.py","research/symmetric/circ_9.log","research/symmetric/circ_8.log","research/symmetric/README.md"],"source":"this project, 2026-12-16","notes":"Status detail: one implementation (CaDiCaL via python-sat); 289,756 and 77,097 graphs up to multiplier equivalence; only control is that the expected graphs are found. BK for vertex-transitive graphs is known only for Delta >= 13 (Cranston-Rabern, arXiv 1404.6550)."},
- {"slug":"component-types-invariant","status":"argued","statement":"Along any Cranston-Rabern move sequence the multiset of isomorphism types of the components of the parts (active vertex removed) is invariant; hence the starting minimum partition may be taken to minimise the number of components c as a second criterion, and every admissible partition then has sigma > sigma_min, or sigma = sigma_min and c >= c_min.","depends":[],"files":["research/swap/README.md","research/swap/agents/referee/REPORT.md"],"source":"this project, 2026-12-16, porting Rabern's destroy lemma (thesis, HeightFunctionLemma)","notes":"Needs a second reading. The Mozhan-partition analogue of Rabern's lexicographic (f, c, h). Independent agent reading 2026-12-16 (research/swap/agents/referee/REPORT.md): no error found; 0 violations in brute force on 349,237 sigma-minimum partitions of 649 small vertex-critical graphs. Status kept at argued until a human reads it."},
- {"slug":"two-for-one-swap","status":"argued","statement":"Lemma 2: x in the active K4 with exactly two P3-neighbours z, z'; y outside P3, y != x, in part P_a; q = d_{P3-z}(y) + [x~y]. If q <= 1 then d_{P_a - x}(y) <= q.","depends":[],"files":["research/swap/README.md","research/swap/bookkeeping.py","research/swap/validate.py","research/swap/agents/referee/REPORT.md"],"source":"this project, 2026-12-16, porting Rabern's destroy lemma (thesis, HeightFunctionLemma)","notes":"Status detail: argued; sigma arithmetic checked on 16,780 random instances (bookkeeping.py). validate.py (C5[K3], r=(3,2,2)) is vacuous for this lemma. Engine flag swap in research/pathclub/eng.py. Independent agent reading 2026-12-16 (research/swap/agents/referee/REPORT.md): no error found; 0 violations in brute force on 349,237 sigma-minimum partitions of 649 small vertex-critical graphs. Status kept at argued until a human reads it."},
- {"slug":"slot-lemma","status":"argued","statement":"Slot Lemma: from a (sigma, c)-minimum partition, if y leaves an active odd cycle of P3 and x is the first vertex to re-enter the leftover path (at y's two cycle neighbours), then x ~ y or at least two neighbours of y have entered P3 since y left. Holds for K2 clubs and path clubs.","depends":["component-types-invariant","two-for-one-swap"],"files":["research/swap/README.md","research/swap/agents/referee/REPORT.md"],"source":"this project, 2026-12-16, porting Rabern's destroy lemma (thesis, HeightFunctionLemma)","notes":"Needs a second reading. First positive structural constraint on path-club re-entry. Does not yet give Lemma 9' for path clubs: cases E1 (x ~ y) and E2 (two new P3-neighbours) are open. Independent agent reading 2026-12-16 (research/swap/agents/referee/REPORT.md): no error found; 0 violations in brute force on 349,237 sigma-minimum partitions of 649 small vertex-critical graphs. Status kept at argued until a human reads it."},
- {"slug":"one-for-one-swap","status":"argued","statement":"Lemma 4: in a (sigma, c)-minimum partition with active vertex v, a vertex x != v of a 3-part with exactly two neighbours in its part minus v, adjacent to each other, has at least two neighbours in P3 - v, and if exactly two they lie in one component of G[P3 - v]. Corollary: a K3-club vertex with j >= 1 neighbours on an active odd cycle and e other P3-neighbours has j + e >= 3 and (j, e) != (2, 1).","depends":["component-types-invariant"],"files":["research/swap/SAFE_SLOT.md","research/swap/agents/referee/REPORT.md"],"source":"this project, 2026-12-16, after Rabern's destroy lemma","notes":"Needs a second reading. Independent agent reading 2026-12-16 (research/swap/agents/referee/REPORT.md): no error found; 0 violations in brute force on 349,237 sigma-minimum partitions of 649 small vertex-critical graphs. Status kept at argued until a human reads it."},
- {"slug":"refill-anatomy","status":"argued","statement":"Corollary 4.2: the first vertex x to re-enter the leftover of y in a long odd cycle D is, at the time y leaves, a K3-club vertex adjacent on D to exactly y's two neighbours z, z' (type A, and then x has >= 2 more P3-neighbours, all of which must leave P3 first) or to exactly z, y, z' (type B). Lemma 5: for a type B refiller with no other P3-neighbour, if y leaves for the other 3-part then z and z' have exactly four neighbours in x's part.","depends":["one-for-one-swap","slot-lemma"],"files":["research/swap/SAFE_SLOT.md","research/static/static.py","research/swap/agents/referee/REPORT.md"],"source":"this project, 2026-12-16, after Rabern's destroy lemma","notes":"Status detail: argued. Static-engine checks (options unsafe, typeB): both hypotheses are consistent with the encoded facts and the d1-AT catalogue in the one-move neighbourhood of an active C5; the depth-3 run did not converge. So the threats are not excluded locally. Independent agent reading 2026-12-16 (research/swap/agents/referee/REPORT.md): no error found; 0 violations in brute force on 349,237 sigma-minimum partitions of 649 small vertex-critical graphs. Status kept at argued until a human reads it."},
- {"slug":"size-first-potential","status":"argued","statement":"Part sizes |S_i| are invariant under moves, so the starting partition may be taken Pi-minimum: |S3| maximum, then sigma minimum, then c minimum. Lemma C1: then every vertex outside S3 other than the uncoloured one has two neighbours in one component of G[S3] at odd distance.","depends":["component-types-invariant"],"files":["research/swap/SIZE_FIRST.md","research/swap/agents/strategy/REPORT.md","research/swap/agents/referee/REPORT2.md"],"source":"this project, 2026-12-16 (parallel agents; after Rabern's destroy lemma)","notes":"Independent agent reading 2026-12-16 (agents/referee/REPORT2.md): legitimate; Lemma 4(1) re-proved in this setting; C1 0 violations on 133,883 Pi-minimum partitions (and C1 fails on plain sigma-minimum ones). Pi-minimum need not be sigma-minimum. Lost: F6 in the direction P3 -> 3-part (27,066 failures), so static.py results cannot be combined with this potential. Audit 2026-12-17 (SIZE_FIRST.md, last section; read through a summarising web reader, not verbatim): in Cranston-Rabern section 2 sigma-minimality is used directly only in Lemma 4(1) and 4(2), both size-preserving; Lemmas 5-9 use colourings, earlier lemmas and reversal. A line-by-line check against the PDF is still worth doing. Status kept at argued until a human reads it."},
- {"slug":"first-refill-is-twin","status":"argued","statement":"Theorem C4: from a Pi-minimum partition, with each vertex moving at most once, every refill (x enters the leftover of y) has x ~ y or is preceded by another refill between y's exit and x's entry. So the first refill of any move sequence is a twin move (type B), for K2 clubs and path clubs alike.","depends":["size-first-potential","refill-anatomy"],"files":["research/swap/SIZE_FIRST.md","research/swap/agents/strategy/REPORT.md","research/swap/agents/referee/REPORT2.md"],"source":"this project, 2026-12-16 (parallel agents; after Rabern's destroy lemma)","notes":"Independent agent reading 2026-12-16 (agents/referee/REPORT2.md): C2, C3, C4 correct; 427,400 random move sequences from Pi-minimum starts, 216,085 refills, 0 violations, all 138,770 first refills have x ~ y. Thin: no refill on a cycle of length >= 5 occurred, so the dynamic check covers triangles only; long cycles rest on the reading. Status kept at argued until a human reads it."},
- {"slug":"twin-lemma","status":"open","statement":"Twin Lemma: there is a rule for choosing moves under which no vertex is ever forced to enter the leftover of a neighbour (so the first refill never happens). With first-refill-is-twin this gives Lemma 9' for every P3 club, hence K6 at chi = Delta = 9 modulo the audits.","depends":["first-refill-is-twin"],"files":["research/swap/SIZE_FIRST.md","research/swap/agents/twins/REPORT.md","research/swap/agents/strategy/REPORT.md","research/swap/agents/referee/REPORT2.md","research/swap/twinall/README.md"],"source":"this project, 2026-12-16 (parallel agents; after Rabern's destroy lemma)","notes":"The twin move exchanges two minimum partitions with the same component types when y has 3 neighbours in x's part (fork A, T3), so no exchange-invariant potential excludes it; non-potential arguments are not ruled out. Rule R proposed (fork C), unproved. Fork A lemmas S, T1, T2, T3, T4(a),(b) read as correct by the referee agent; T4(c) has a gap (REPORT2.md 1.4). The step from 'no twin move' to Cranston-Rabern's Lemma 9 for 3-part clubs is not established. 2026-12-16 night (research/swap/twinall): exit rule R2 cannot be justified statically (twins-on-every-slot); Blocker Lemma; for C5 with pure twins the first refill is pushed to the third activation of the twin's club (c5-pure-twin-third-activation). Late night: pure twins are excluded for every long cycle by exit rule R2' (pure-twins-never-first-refill, argued). What is left of the Twin Lemma for long cycles: impure twins, and non-first refills. 2026-12-17: pure twins are excluded statically (no-pure-twins-everywhere). Open for long cycles: impure twins (release of their extra P3-neighbours, e.g. through a K2 club) and refills that are not first."},
- {"slug":"type-A-plain-sigma","status":"dead-end","statement":"Under plain (sigma, c)-minimality a type A refill cannot be excluded by any single-partition swap inequality: time reversal exchanges (x, Y) with (y, W) and maps type A refills to type A refills.","depends":[],"files":["research/swap/agents/cascades/REPORT.md"],"source":"this project, 2026-12-16 (parallel agents; after Rabern's destroy lemma)","notes":"Status detail: argued (fork B). Superseded for the first refill by first-refill-is-twin, which uses the size-first potential."},
- {"slug":"twins-on-every-slot","status":"computed","statement":"Static test of exit rule R2: on an active C5 in a size-first partition, every unmoved vertex c1..c4 can have a pure type B twin without violating the encoded facts (cycle facts, CR Lemma 4, Lemma 6(a), 3-colouring form of Lemma 5(a), F6 between 3-parts, C1, Lemma S, T2, K6-free, d1-AT catalogue). So 'some unmoved vertex has no twin' is not forced statically.","depends":["first-refill-is-twin"],"files":["research/swap/twinall/README.md","research/swap/twinall/twinall.py","research/swap/twinall/witness_pure_all.json"],"source":"this project, 2026-12-16 (night)","notes":"SAT is a candidate structure only (26 named vertices, all cycle neighbours named). One implementation, no independent check of the witness. Twin side matches a hand derivation, unique up to reflection. 2026-12-17: the witness is excluded by Lemma A (adjacent-twins), which the model did not encode; with it the instance is INFEASIBLE. The claim stands only as 'consistent with the facts encoded on 2026-12-16'."},
- {"slug":"blocker-lemma","status":"argued","statement":"Blocker Lemma: let y leave an active cycle D (|D| >= 5), Z = D - y with ends z, z', and let x make the first refill of Z from the active K4 A. An unmoved member m != x of A whose neighbourhood in Z is neither empty nor {z, z'} has exactly 3 neighbours in the other 3-part, so S3F moves m and x does not enter Z (rule R1).","depends":["size-first-potential"],"files":["research/swap/twinall/README.md","research/swap/agents/referee/REPORT3.md"],"source":"this project, 2026-12-16 (night)","notes":"Three-line proof from CR Lemma 4 and degree <= 9. Independent agent reading 2026-12-17 (research/swap/agents/referee/REPORT3.md): read as correct; no small-graph instance exists to test it. Status kept at argued until a human reads it."},
- {"slug":"c5-pure-twin-third-activation","status":"computed","statement":"On an active C5 (size-first partition) it is impossible that every unmoved vertex has a pure type B twin with a mate that is not a blocker. Hence some unmoved y can leave such that a first refill of D - y by a pure twin x happens only in the third activation of x's club, with x its last unmoved vertex.","depends":["blocker-lemma","twins-on-every-slot"],"files":["research/swap/twinall/README.md","research/swap/twinall/twinall.py","research/swap/twinall/logs/pure_named_nb_M48.log"],"source":"this project, 2026-12-16 (night)","notes":"CP-SAT INFEASIBLE at M = 48 (all cycle neighbours and twin mates named), without catalogue nogoods and without T2; also at M = 40 with and without T2. One solver, one implementation. The step from the computation to the consequence is argued. Does not cover impure twins, cycles longer than 5, or the three-activation cascade itself. Superseded the same night by mate-twin-lemma: the third-activation cascade yields a K6."},
- {"slug":"mate-twin-lemma","status":"argued","statement":"Mate-twin Lemma: size-first partition, omega <= 5, rule S3F. Let y leave an active odd cycle D (|D| >= 5), Z = D - y. Let x be an unmoved pure twin of y in the K3 component {x, w, m} of P_b, with w unmoved, w ~ y, N_Z(w) neither empty nor the two ends of Z, and y having at least 4 neighbours in P_b. Then x is never the first vertex to enter Z (otherwise y and the first two arrivals into x's club form a K6 with the club).","depends":["size-first-potential","blocker-lemma"],"files":["research/swap/twinall/README.md","research/swap/agents/referee/REPORT3.md"],"source":"this project, 2026-12-16 (late night)","notes":"Five-step proof from CR Lemma 4, fact 6(a) and S3F. Purity is used only to know the arrivals come from the other 3-part. Independent agent reading 2026-12-17 (research/swap/agents/referee/REPORT3.md): read as correct; no small-graph instance exists to test it. Status kept at argued until a human reads it."},
- {"slug":"pure-twin-structure","status":"argued","statement":"Structure Lemma: if every vertex c_1..c_{L-1} of an active odd cycle (L >= 5) has a pure type B twin x_i, then all twins lie in one 3-part, every cycle vertex has exactly 4 neighbours there, and some consecutive twins x_j, x_{j+1} are club-mates (x_2, x_3 when L = 5).","depends":["size-first-potential"],"files":["research/swap/twinall/README.md","research/swap/twinall/twinall.py","research/swap/twinall/logs/pure_named_no23_M48.log","research/swap/agents/referee/REPORT3.md"],"source":"this project, 2026-12-16 (late night)","notes":"Hand proof from Lemma S, 6(a) and the 3-colouring form of CR Lemma 5(a); T2 not used. L = 5 also computed: CP-SAT INFEASIBLE with x_2, x_3 non-adjacent (M = 48, no catalogue nogoods). L >= 7 by hand only. Independent agent reading 2026-12-17 (research/swap/agents/referee/REPORT3.md): read as correct; no small-graph instance exists to test it. Status kept at argued until a human reads it."},
- {"slug":"pure-twins-never-first-refill","status":"argued","statement":"Under size-first, omega <= 5 and S3F: every active odd cycle D with |D| >= 5 (vertices other than the entrant unmoved) has an unmoved vertex y such that, if y leaves, no vertex that was a pure twin of y is the first to enter D - y. Exit rule R2': let leave a vertex with no unmoved pure twin, or else a guarded one.","depends":["mate-twin-lemma","pure-twin-structure","first-refill-is-twin"],"files":["research/swap/twinall/README.md","research/swap/agents/referee/REPORT3.md"],"source":"this project, 2026-12-16 (late night)","notes":"No second reading. Does not cover impure twins (type B twins with further P3-neighbours that leave before the refill), nor refills that are not first (C2's alternative via an earlier refill, e.g. of a K2 club). Independent agent reading 2026-12-17 (research/swap/agents/referee/REPORT3.md): read as correct; no small-graph instance exists to test it. Status kept at argued until a human reads it."},
- {"slug":"c1-sigma-free","status":"argued","statement":"C1 holds in every admissible (3,3,2) partition whose bipartite part has maximum size, whatever its sigma: every vertex outside S3 other than the uncoloured one has two neighbours in one component of G[S3] at odd distance. So any admissible exchange that keeps |S3| may be followed by C1.","depends":["size-first-potential"],"files":["research/swap/twinall/ADJACENT.md","research/swap/agents/referee/REPORT4.md"],"source":"this project, 2026-12-17","notes":"Independent agent reading and tests 2026-12-17 (REPORT4.md): read as correct. Status kept at argued until a human reads it. Small-graph test: 136,433,813 checks on size-maximum partitions that are not sigma-minimum, 0 violations; control one size below fails."},
- {"slug":"adjacent-twins","status":"argued","statement":"Lemma A: in a size-maximum partition with active odd cycle D (a full component of G[S3 + y]), a pure twin of the uncoloured vertex y and a distinct pure twin of a cycle neighbour z of y are adjacent. Lemma A': for twins with further S3-neighbours, non-adjacency requires two attachment points at odd distance in one component of S3 - z - z+; in particular they are adjacent if together they have at most one further S3-neighbour.","depends":["c1-sigma-free"],"files":["research/swap/twinall/ADJACENT.md","research/swap/agents/referee/REPORT4.md","research/swap/twinall/twinall.py"],"source":"this project, 2026-12-17","notes":"Independent agent reading and tests 2026-12-17 (REPORT4.md): read as correct. Status kept at argued until a human reads it. Small-graph tests (triangles and 5-cycles, size-maximum partitions): 17,991,088 + 13,321,832 pure pairs all adjacent; A' 2,062,412 pairs and 8,087,988 criterion tests, 0 violations; controls on non-maximum partitions fail. No applicable pair on sigma-minimum partitions with |D| >= 5, none at all for |D| >= 7."},
- {"slug":"no-pure-twins-everywhere","status":"argued","statement":"Theorem P: in a size-first partition, an active odd cycle c_0..c_{L-1} with L >= 5 cannot have a pure twin lying in a K3 component of a 3-part at every one of c_1..c_{L-1}. So some non-entrant vertex has no pure twin and exit rule R2 is always available against pure twins. Static: no move rule, no S3F, no omega bound.","depends":["adjacent-twins","pure-twin-structure"],"files":["research/swap/twinall/ADJACENT.md","research/swap/agents/referee/REPORT4.md","research/swap/twinall/logs/pure_named_tt_M48.log"],"source":"this project, 2026-12-17","notes":"Independent agent reading and tests 2026-12-17 (REPORT4.md): read as correct. Status kept at argued until a human reads it. L = 5 re-derived by CP-SAT (INFEASIBLE at M = 48 once 'consecutive twins adjacent' is added; satisfiable without it). No graph test exists. Supersedes twins-on-every-slot (that witness violates Lemma A) and makes mate-twin-lemma / rule R2' unnecessary for pure twins."},
- {"slug":"impure-twin-cascades","status":"argued","statement":"For a type B twin x with further P3-neighbours and an unmoved blocker mate w ~ y (y leaving to the other 3-part): of the possible first two arrivals into x's club after y's exit, 'both from the other 3-part' gives a K6, and 'an extra of x, then a vertex of the other 3-part, with the other mate leaving first' gives an induced K3 v P4 or K3 v C4 (both d1-AT). The remaining orders are open.","depends":["mate-twin-lemma"],"files":["research/swap/twinall/ADJACENT.md"],"source":"this project, 2026-12-17","notes":"Not read by anyone else. No structure lemma supplies the blocker mate for impure twins, so this does not yet give an exit rule. Impure twins are released through exits of their extra P3-neighbours, e.g. a forced exit after a K2 club is refilled; such refills of long leftovers need not be the first refill."},
- {"slug":"k2-club-under-size-first","status":"argued","statement":"The conditional K2-club Lemma 9' (docs/K2_CLUB_LEMMA9P.md: if every active P3 component is a triangle, no K2 club is exhausted) holds for size-first partitions as well, because each ingredient it lists (Lemma 4', 5'(a), Pairing, 6-R, 6-S, [L9-3part]) is proved by a size-preserving comparison or a colouring.","depends":["size-first-potential","lemma9p-K2-club"],"files":["research/swap/SIZE_FIRST.md","docs/K2_CLUB_LEMMA9P.md"],"source":"this project, 2026-12-17","notes":"Carries over the hypotheses and open readings of the original (triangle-only; section 4.2; [L9-3part] rewrite). The finite check's code is not in the repository, so that it encodes only the listed ingredients is taken from the write-up, not verified."},
- {"slug":"exhausted-triangle","status":"argued","statement":"Lemma E: let the K2 club {a, b} of P3 be exhausted, with entrants e1, e2, e3 and D3 = {e1, e2, e3} the active triangle (size-maximum partition). Then (S3 - e1 - e2) + a + b + e3 is not bipartite: e3 is adjacent to both a and b, or later arrivals into S3 adjacent to a or b create a parity conflict.","depends":["c1-sigma-free"],"files":["research/swap/twinall/ADJACENT.md"],"source":"this project, 2026-12-17","notes":"Same exchange as Lemma A (e1 is placed in a 3-part after a, b are removed; e2 becomes uncoloured). Not read by anyone else. True in K9, where everything is adjacent; a contradiction still needs omega <= 5 or a reducible configuration."},
- {"slug":"exchange-engine","status":"computed","statement":"xch.py: CEGAR over the twinall model with exact checking of all size-enlarging exchanges (OUT of at most 2 named P3 vertices, IN of |OUT|+1) on closed named P3 components. Without being given Lemma A it shows 'a pure twin at every non-entrant vertex of an active C5' INFEASIBLE in one round (M = 40, all cycle neighbours named).","depends":["c1-sigma-free"],"files":["research/swap/twinall/xch.py","research/swap/twinall/xch_selftest.py","research/swap/twinall/ADJACENT.md","research/swap/twinall/logs/xch_pure_named_M40.log"],"source":"this project, 2026-12-17","notes":"Self-test of the exchange finder on small random graphs: 0 false reports on 160 size-maximum partitions, an exchange found on all 7,304 partitions one below the maximum. The nogood generalisation (2-colouring argument) is not independently checked. One implementation, one solver. Single-moment only; the impure-twin run with a named K2 club did not converge."},
- {"slug":"trap-one-moment-exit-rule","status":"dead-end","statement":"An exit rule that never releases a twin of a long leftover cannot be justified by a one-moment argument: 'both unmoved vertices of an active triangle are last extras of waiting twins' and mixed patterns on an active C5 are consistent with every encoded fact and every exact exchange of up to two (checked up to three) named vertices. Likewise the one-moment picture of a non-twin refill of a long leftover witnessed by a twice-entered K2 club is consistent.","depends":["exchange-engine"],"files":["research/swap/twinall/EXIT.md","research/swap/twinall/xch.py","research/swap/twinall/logs/xch_exit5_M18.log","research/swap/twinall/logs/xch_exit_tri_same_M12.log"],"source":"this project, 2026-12-17","notes":"Status detail: computed. Consistent = a candidate structure, not a real graph. The pattern 'all four unmoved vertices of a C5 are last extras for one leftover' is INFEASIBLE. Small pools (M = 12 to 20); one implementation."},
- {"slug":"history-engine","status":"computed","statement":"hist.py: several (3,3,2) partitions of one named graph linked by moves, each subject to all current facts and to the exact exchange check; unnamed neighbours are counts that may change part at most once. Reproduces the one-moment results (a pure twin at every slot of a C5: INFEASIBLE for all part patterns) and shows that three consecutive pure twins in one 3-part are already impossible.","depends":["exchange-engine"],"files":["research/swap/hist/README.md","research/swap/hist/hist.py","research/swap/hist/scen.py","research/swap/hist/hist_selftest.py"],"source":"this project, 2026-12-18","notes":"Exchange finder self-tested on small random graphs (0 false reports on 5,349 size-maximum partitions; found on all 46,431 partitions one below). Two modelling errors (unnamed P3-neighbours of the uncoloured vertex of a K4; active K4 not forced to be a clique) were found and fixed; they had produced false INFEASIBLE results, which are not reported. Nogood generalisation not independently tested. One implementation."},
- {"slug":"impure-twin-simplest-history","status":"computed","statement":"Scenario H0 (a twin x of y with one extra u in a K2 club; u leaves the triangle into x's club; S3F fails; x enters the leftover of the C5) is consistent with every encoded fact, also when both exits of the triangle release a twin. It becomes INFEASIBLE if a mate of x is adjacent to both ends of the leftover, or if both mates are adjacent to both vertices of the leftover edge {w, up}.","depends":["history-engine"],"files":["research/swap/hist/README.md","research/swap/hist/logs/H0_M18.log","research/swap/hist/logs/H0x2_M19.log","research/swap/hist/logs/H0bind_M19.log"],"source":"this project, 2026-12-18","notes":"Consistent = a candidate structure at M = 18-19 with exchanges of up to two vertices; not a real graph. Consequence: in a forced refill (no unmoved member of the K4 has a better move) at least one mate is bound to another leftover, whose history is not yet modelled."},
- {"slug":"lemma-Q","status":"argued","statement":"Lemma Q: X = {x, m, m'} a K3 full component, D active odd cycle (|D| >= 5), z, y, z' consecutive on D, x ~ z, y, z'. If a mate of x is adjacent to both z and z', then no vertex non-adjacent to z, y, z' is joined to X (else an induced d1-AT graph on 7 vertices). Lemma Q': if x later enters D - y from the K4 {v, x, m, m'}, then v is adjacent to both z and z' (6a after the entry). So no mate is bound to the leftover when the arrival comes out of P3.","depends":["size-first-potential"],"files":["research/swap/hist/README.md"],"source":"this project, 2026-12-18","notes":"Found by the history engine (INFEASIBLE with moments A, K, resp. A, K, C), then reduced to these hand proofs. Q uses a catalogue lookup; Q' uses only fact 6a. Not read by anyone else. Extends fork A's T2 to twins that are not pure."}
+ {
+  "slug": "BK9",
+  "statement": "Borodin-Kostochka at Delta=9: chi(G)>=9=Delta(G) implies K9 subset G.",
+  "status": "conjecture",
+  "source": "Borodin-Kostochka 1977"
+ },
+ {
+  "slug": "mule-reducibility",
+  "statement": "A 9-mule (vertex-critical, chi=Delta=9, omega<=8) contains no induced H that is choosable from lists d_H(v)-1 at degree-9 and d_H(v) at degree-8 vertices.",
+  "status": "known",
+  "proof": "colour G-H by criticality; each v of H keeps >= d_H(v)-1 (resp. d_H(v)) colours",
+  "source": "standard (Cranston-Rabern, mules)"
+ },
+ {
+  "slug": "lemma-C-connected-complement",
+  "statement": "A 9-critical graph with Delta=9 and omega<=8 has connected complement; hence (Gallai) at least 17 vertices.",
+  "status": "argued",
+  "proof": "If M=A*B with chi(A)=a, chi(B)=b, a+b=9, A,B critical: not both complete (else K9); if A incomplete then |A|>=a+2 and each y in B has d(y)>=(b-1)+(a+2)=10. Then Gallai: k-critical on <=2k-2 vertices has disconnected complement.",
+  "depends": [
+   "mule-reducibility"
+  ],
+  "source": "this project, 2026-10-12 (likely folklore)",
+  "notes": "Relabelled proved->argued 2026-12-10: proof written by the session that found it, no independent second reading yet."
+ },
+ {
+  "slug": "monster-71",
+  "statement": "A minimum counterexample to BK at Delta=9 has at least 71 vertices.",
+  "status": "unsourced",
+  "source": "Rabern, Research/bk/monster.tex (Apr 2017), no proof or citation found in archive"
+ },
+ {
+  "slug": "monster-low-clique",
+  "statement": "In a minimum (then edge-maximal) counterexample to BK at Delta=9, the degree-8 vertices induce a clique.",
+  "status": "argued",
+  "proof": "If x,y low and nonadjacent, M+xy has Delta=9, chi>=9; it must contain K9 (else larger counterexample), giving a K7 in N(x)&N(y), so x+K7 is a K8 with y having 7 neighbours in it, contradicting the Cranston-Rabern K_{Delta-1} lemma.",
+  "depends": [
+   "CR-Kdelta-1"
+  ],
+  "notes": "Relabelled proved->argued 2026-12-10: proof written by the session that found it, no independent second reading yet. Only for the global minimum; does not survive omega-stratification.",
+  "source": "Rabern monster.tex (statement); proof this project"
+ },
+ {
+  "slug": "CR-Kdelta-1",
+  "statement": "In a minimum counterexample with Delta>=8, every vertex outside a K_{Delta-1} has at most one neighbour in it.",
+  "status": "known",
+  "source": "Cranston-Rabern arXiv:1203.5380 Lemma 1.15 / Cor 2.11"
+ },
+ {
+  "slug": "CR-two-thirds-clique",
+  "statement": "If chi>=Delta>=8 and every vertex lies in a clique of size 2Delta/3+1 (=7 at Delta=9), then G contains K_Delta.",
+  "status": "known",
+  "source": "Rabern survey (Research/bk/bk-survey.tex), via Reed decomposition + Haxell strong colouring"
+ },
+ {
+  "slug": "CR-omega-ge-5",
+  "statement": "chi>=Delta implies omega>=Delta-4 (=5 at Delta=9).",
+  "status": "known",
+  "source": "Cranston-Rabern, Graphs with chi=Delta have big cliques, Thm 3"
+ },
+ {
+  "slug": "mozhan-K5",
+  "statement": "Every vertex of a 9-mule lies in a K5; a degree-8 vertex lies in two K5s meeting only at it.",
+  "status": "known",
+  "source": "Mozhan; Cranston-Rabern"
+ },
+ {
+  "slug": "theorem-S-retracted",
+  "statement": "(Theorem S, earlier session)",
+  "status": "retracted",
+  "notes": "Follows from Mozhan's lemma; not novel."
+ },
+ {
+  "slug": "R2",
+  "statement": "Delta<=9, G[B] bipartite, G-B K4-free implies chi<=8.",
+  "status": "argued",
+  "proof": "Make B maximal; then Delta(G-B)<=7; Lovasz (3,3)-partition plus Brooks colours G-B with 6 colours.",
+  "source": "this project",
+  "notes": "Relabelled proved->argued 2026-12-10: proof written by the session that found it, no independent second reading yet."
+ },
+ {
+  "slug": "GR2",
+  "statement": "Delta<=9 and omega<=5 implies G has an R2-set or a d1-reducible induced subgraph. (GR2 implies BK for omega<=5.)",
+  "status": "conjecture",
+  "depends": [
+   "R2"
+  ],
+  "source": "this project",
+  "files": [
+   "research/radius2/README.md",
+   "research/radius2/LOCAL_LEMMAS.md"
+  ]
+ },
+ {
+  "slug": "GR2-symmetric-classes",
+  "statement": "GR2 holds for all Z_r-symmetric graphs on [c]xZ_r with degrees in {8,9} (some 9), omega<=5, for (c,r) in {(2,9),(2,10),(2,11),(2,12),(2,13),(2,14),(3,5),(2,8),(3,6),(3,7)}.",
+  "status": "computer-verified",
+  "depends": [
+   "runs:gr2-*"
+  ],
+  "notes": "(3,5),(2,8),(3,6) were run before the run ledger existed; logs not imported. (2,9)-(2,14) and (3,7) logs are in data/logs and import as UNSAT runs; (3,8),(4,5),(4,6) are incomplete (budget).",
+  "source": "this project",
+  "files": [
+   "data/logs/gr2orbit.py",
+   "data/logs/",
+   "scripts/gr2orbit.py"
+  ]
+ },
+ {
+  "slug": "L8-degree8",
+  "statement": "In a 9-mule with omega<=5, for a degree-8 vertex v (N(v)=two K4s A',B'), the A'-B' cross graph is a matching (0-4 edges) or a subgraph of C4.",
+  "status": "computer-verified",
+  "depends": [
+   "census:deg8-patterns"
+  ],
+  "notes": "Patterns 'empty' and 'one edge' are genuinely not d1-choosable at N[v].",
+  "source": "this project, omega6/low8.py",
+  "files": [
+   "data/census/deg8_patterns.g6"
+  ]
+ },
+ {
+  "slug": "L9-degree9",
+  "statement": "In a 9-mule with omega<=5, G[N(v)] for a degree-9 vertex is one of 2327 graphs (3046 with AT library only).",
+  "status": "computer-verified",
+  "depends": [
+   "census:deg9-nbhd-omega5-v2"
+  ],
+  "source": "this project",
+  "files": [
+   "data/census/deg9_nbhd_omega5_v1.g6"
+  ]
+ },
+ {
+  "slug": "K6-at-9",
+  "status": "argued",
+  "statement": "chi=Delta=9 implies K6 (no 9-critical graph with Delta=9 has omega<=5). Improves the 1977 Borodin-Kostochka K5 bound. Milestone M2.",
+  "depends": [
+   "K6-step1-partition",
+   "K6-step2-joinedness",
+   "K6-step3-terminal",
+   "lemma9p-3part",
+   "lemma9p-K2-club",
+   "lemma9p-path-club"
+  ],
+  "proof": "Minimum (3,3,2)-partition + Cranston-Rabern move sequences; K6 follows from Lemma 9' (no club is ever exhausted). docs/STATUS.md section 2.",
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Status detail: conditional on lemma9p-path-club. Unconditional version open: path clubs. M2a (conditional on every P3 active component being a triangle) is argued.",
+  "files": [
+   "docs/K6_REDUCTION.md",
+   "docs/STATUS.md"
+  ]
+ },
+ {
+  "slug": "K6-step1-partition",
+  "status": "argued",
+  "statement": "Rabern's partition theorem, outcome (1), always gives K6 at Delta=9 with a minimum (3,3,2)-partition.",
+  "depends": [],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Needs a second reading.",
+  "files": [
+   "docs/K6_REDUCTION.md"
+  ]
+ },
+ {
+  "slug": "K6-step2-joinedness",
+  "status": "argued",
+  "statement": "Under omega<=5, joinedness never blocks a Cranston-Rabern move in a minimum (3,3,2)-partition.",
+  "depends": [],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Needs a second reading.",
+  "files": [
+   "docs/K6_REDUCTION.md"
+  ]
+ },
+ {
+  "slug": "K6-step3-terminal",
+  "status": "argued",
+  "statement": "If the final active component has an unmoved vertex, G contains K6 or an induced K3 v P4 (impossible by Cranston-Rabern Lemma 3.10).",
+  "depends": [],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Needs a second reading, together with the pigeonhole step.",
+  "files": [
+   "docs/K6_REDUCTION.md"
+  ]
+ },
+ {
+  "slug": "lemma9p-3part",
+  "status": "argued",
+  "statement": "Lemma 9' for a 3-part club activated 4 times: Cranston-Rabern Lemma 9 with Lemma 6 transferred to a K2 partner.",
+  "depends": [],
+  "source": "Cranston-Rabern arXiv:1305.3526 + this project",
+  "notes": "Line-by-line rewrite pending.",
+  "files": [
+   "docs/K2_CLUB_LEMMA9P.md",
+   "docs/K6_REDUCTION.md"
+  ]
+ },
+ {
+  "slug": "lemma9p-K2-club",
+  "status": "argued+computed",
+  "statement": "Lemma 9' for a K2 club of P3 entered 3 times, assuming every P3 active component is a triangle. Milestone M1.",
+  "depends": [
+   "pairing-lemma",
+   "lemma6-transfer-K2",
+   "clublocal-17376"
+  ],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Status detail: one encoder. Write-up: docs/K2_CLUB_LEMMA9P.md. Lemma 7 does NOT transfer when the P3 club is active and is not used. Code (window.py, clublocal.py, feeder.py, pipeline2.py) lives in bk_clublocal.tgz, NOT yet in this repo.",
+  "files": [
+   "docs/K2_CLUB_LEMMA9P.md"
+  ]
+ },
+ {
+  "slug": "pairing-lemma",
+  "status": "argued",
+  "statement": "Under the move strategy (prefer moves between the 3-parts; never exhaust if avoidable), every unmoved vertex of a K4 sending into P3 has split (3,4,2), and its two P3-neighbours lie on opposite sides of one component.",
+  "depends": [],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "files": [
+   "docs/K2_CLUB_LEMMA9P.md"
+  ]
+ },
+ {
+  "slug": "lemma6-transfer-K2",
+  "status": "argued",
+  "statement": "Cranston-Rabern Lemma 6 transfers to clubs in P3 (new short proofs), including Lemma 6(b) with a K2 club.",
+  "depends": [],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Lemma 6(b) transfer needs a second reading.",
+  "files": [
+   "docs/K2_CLUB_LEMMA9P.md"
+  ]
+ },
+ {
+  "slug": "clublocal-17376",
+  "status": "computed",
+  "statement": "Club-local reduction: any exhaustion of a K2 club is witnessed by the history of the 2-vertex club plus at most two 3-part clubs; with the feeder split this gives 17,376 finite instances, all UNSAT.",
+  "depends": [
+   "lemma6-transfer-K2",
+   "pairing-lemma"
+  ],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Status detail: one encoder (CP-SAT, window.py). To certify: independent CNF re-encoding, kissat + drat-trim (M1 pass condition).",
+  "files": [
+   "docs/K2_CLUB_LEMMA9P.md"
+  ]
+ },
+ {
+  "slug": "lemma9p-path-club",
+  "status": "open",
+  "statement": "Lemma 9' for a path club of P3 (long odd cycle): such a club is never exhausted.",
+  "depends": [],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "The one substantive gap for K6. Window search (research/pathclub, engine eng.py) leaves SAT survivors under v2-v6, including at the shortest club (C5; witness v5sat_19). SAT is only a candidate: no witness has been extended to a 9-critical graph. Relaxed move rule reopens stuck-K4 (x4: 12/18 SAT). Cycle Pairing Lemma ruled out (trap-cycle-pairing, 2026-12-11); joinedness-based transfers impossible (pathclub-survivors-L9-extremal). Rotation ruled out as constraint and as tie-break (trap-rotation, 2026-12-11). K2 chains ruled out (trap-k2-chains, 2026-12-16): all three cheap attacks are dead. A history-free reformulation is open (static-closure-active-C5). 2026-12-16: Slot Lemma (slot-lemma, argued) restricts every refill of a vacated slot to two cases E1/E2; see research/swap/README.md. Refills are of type A (needs a cascade) or type B (twin); see refill-anatomy. 2026-12-16 (parallel agents): with the size-first potential the first refill is a twin move (first-refill-is-twin), so Lemma 9' for all P3 clubs reduces to the Twin Lemma (twin-lemma, open).",
+  "files": [
+   "research/pathclub/",
+   "docs/STATUS.md",
+   "research/pathclub/analysis/README.md",
+   "research/pathclub/analysis/ROTATION.md",
+   "research/pathclub/analysis/K2_CHAINS.md",
+   "research/static/README.md",
+   "research/swap/README.md",
+   "research/swap/SAFE_SLOT.md",
+   "research/swap/SIZE_FIRST.md"
+  ]
+ },
+ {
+  "slug": "mules7-alpha-le-3",
+  "status": "computed",
+  "statement": "The only 7-mules with independence number <=3 are M7,1 and M7,2. Milestone M0.",
+  "depends": [],
+  "proof": "alpha<=2: nauty complements + SAT, only C13=M7,2. alpha=3: search n=13..24 (Turan bound) finds no graph without K3 v E5; Cranston-Rabern Lemma 2.16 leaves M7,1, M7,2.",
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Status detail: 2nd implementation (research/mule7/ga.py, Glucose4, works in G directly) agrees for n=13..15; n=16 log partial here. Results for n=16..24 were running on the iMac (~/bk_run/mule7run/run3.sh) and are not in this repo. research/descent-alpha3/d7a3/gD7.py is the first implementation.",
+  "files": [
+   "research/descent-alpha3/d7a3/",
+   "research/mule7/ga.py",
+   "research/mule7/chk.py",
+   "research/mule7/"
+  ]
+ },
+ {
+  "slug": "mules7-alpha4",
+  "status": "partial",
+  "statement": "Extension to alpha=4: n<=29 (Turan + Andrasfai-Erdos-Sos); for n>=25 chi>=7 is automatic.",
+  "depends": [],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "n=29: 16 of 21 patterns cleared; n=25..28 queued (iMac). n=14..24 out of reach by brute force.",
+  "files": [
+   "research/mule7/a4_n29.log"
+  ]
+ },
+ {
+  "slug": "bk-alpha-le-3",
+  "status": "argued+computed",
+  "statement": "Theorem C: BK holds for every graph with alpha<=3.",
+  "depends": [
+   "rabern-7.2.23",
+   "d8star-omega-le-6-n-le-24"
+  ],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Uses Rabern dissertation Thm 7.2.23, Lemma 4.2.1, Lemma 7.2.17. Audit pending (handoff first task 2).",
+  "files": [
+   "docs/STATUS.md"
+  ]
+ },
+ {
+  "slug": "d8-alpha4-partial",
+  "status": "partial",
+  "statement": "BK for alpha<=4, needing only D8*(omega<=6, alpha=4) at n=25..27.",
+  "depends": [
+   "bk-alpha-le-3"
+  ],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Searches: research/d8-alpha4 (a4/*.jsonl; .timeout files list unfinished cases).",
+  "files": [
+   "research/d8-alpha4/"
+  ]
+ },
+ {
+  "slug": "d8star-omega-le-6-n-le-24",
+  "status": "computed",
+  "statement": "D8* verified for omega<=6 with n<=24.",
+  "depends": [],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Status detail: audit pending. Earlier sessions could not vouch for this; on the audit list."
+ },
+ {
+  "slug": "rabern-7.2.23",
+  "status": "known",
+  "statement": "No K8 in a 9-mule with alpha<=6.",
+  "depends": [],
+  "source": "Rabern dissertation (ASU 2013), Thm 7.2.23"
+ },
+ {
+  "slug": "thmH-mule-no-Kk-1",
+  "status": "argued",
+  "statement": "Theorem H: no K8 in a 9-mule with alpha<=7.",
+  "depends": [
+   "rabern-7.2.23",
+   "CR-Kdelta-1"
+  ],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Sharpens Thm 7.2.23 with an independence count when Hall fails on the K8. Audit pending. Covers part of milestone M3.",
+  "files": [
+   "docs/STATUS.md"
+  ]
+ },
+ {
+  "slug": "k8-at-most-one-low",
+  "status": "argued",
+  "statement": "A K8 in a 9-mule has at most one degree-8 vertex.",
+  "depends": [
+   "CR-Kdelta-1"
+  ],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md"
+ },
+ {
+  "slug": "a7-mule-k8-locked",
+  "status": "argued",
+  "statement": "At alpha=7, a K8 in a 9-mule forces a 'locked' pair of maximum colour classes.",
+  "depends": [],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Status detail: superseded by Theorem H. Superseded by Theorem H at alpha=7; the same lock blocks the Delta=8 ladder and alpha=8."
+ },
+ {
+  "slug": "trap-descent-D7",
+  "status": "dead-end",
+  "statement": "D7 implies M7,1 and M7,2 are the only 7-mules, so the descent route BK <= D7 + Lift_B requires an open Delta=7 classification.",
+  "depends": [],
+  "source": "Cranston-Rabern Lemma 2.16 + this project",
+  "notes": "Status detail: proved. Route abandoned. Lemma B (research/descent-alpha3/lemB3) fed this route.",
+  "files": [
+   "research/descent-alpha3/lemB3/",
+   "docs/BK_K6_handoff_2026-11-08.md"
+  ]
+ },
+ {
+  "slug": "trap-D8star",
+  "status": "dead-end",
+  "statement": "D8* (and D8*irr) implies M8=C5[K3] is the only 8-mule: an open classification stronger than BK.",
+  "depends": [],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Status detail: argued. BK <= D8* and BK <= D8*irr reductions themselves await audit."
+ },
+ {
+  "slug": "trap-K7-partition",
+  "status": "dead-end",
+  "statement": "Pushing the partition method to K7 needs parts (2,2,2,2); the club lemma fails in the Delta=7 analogue (M7,2 with r=(2,2,2)).",
+  "depends": [],
+  "source": "move-sequence simulation, this project",
+  "notes": "Status detail: computed.",
+  "files": [
+   "research/reentry/sim.py",
+   "research/reentry/sim2.py"
+  ]
+ },
+ {
+  "slug": "balanced-core-empty",
+  "status": "open",
+  "statement": "M6: no twin-free, K8-free, 8-critical graph is 8-regular or has exactly one degree-7 and one degree-9 vertex. (Would give BK via the D8*irr reduction, which needs re-checking.)",
+  "depends": [
+   "trap-D8star"
+  ],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md"
+ },
+ {
+  "slug": "M3-no-K8",
+  "status": "open",
+  "statement": "No 9-mule has omega=8.",
+  "depends": [
+   "thmH-mule-no-Kk-1"
+  ],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
+  "notes": "Status detail: partial: Theorem H covers alpha<=7."
+ },
+ {
+  "slug": "M4-no-K7",
+  "status": "open",
+  "statement": "No 9-mule has omega=7.",
+  "depends": [],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md"
+ },
+ {
+  "slug": "M5-no-K6",
+  "status": "open",
+  "statement": "No 9-mule has omega=6. With K6-at-9, M3 and M4 this is BK at Delta=9.",
+  "depends": [
+   "K6-at-9",
+   "M3-no-K8",
+   "M4-no-K7"
+  ],
+  "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md"
+ },
+ {
+  "slug": "trap-cycle-pairing",
+  "status": "dead-end",
+  "statement": "Cycle Pairing Lemma (at the exhausting send into a path club, X's three unmoved members see the same four consecutive club vertices, giving induced K3 v P4) cannot close path clubs: in every stored witness (393, refsat and v2-v6) its hypothesis fails, and X's other three members share at most 2 club neighbours.",
+  "depends": [],
+  "files": [
+   "research/pathclub/analysis/README.md",
+   "research/pathclub/analysis/refill.py",
+   "research/pathclub/analysis/refill.out"
+  ],
+  "source": "this project, 2026-12-11",
+  "notes": "Status detail: computed on witnesses of the local model. Shows the lemma is not derivable from the encoded constraints, not that it is false in real graphs."
+ },
+ {
+  "slug": "pathclub-survivors-L9-extremal",
+  "status": "computed",
+  "statement": "Every path-club survivor from v3 on is the extremal case of CR Lemma 9: X is activated three times by arrivals and sends its three original vertices (p1, the mid send, x). CR's closing step (active K4 joined to the partner club) is impossible for a path club on >=4 vertices, since a vertex of the active K4 has at most 3 P3-neighbours (Lemma 4'(5)).",
+  "depends": [
+   "lemma9p-3part"
+  ],
+  "files": [
+   "research/pathclub/analysis/README.md",
+   "research/pathclub/analysis/refill.out"
+  ],
+  "source": "this project, 2026-12-11",
+  "notes": "Consequence: Lemma 9' for path clubs needs a contradiction other than joinedness (another d1-choosable configuration, a recolouring) or a strategy change (rotation)."
+ },
+ {
+  "slug": "rotation-lemma",
+  "status": "argued",
+  "statement": "Rotation Lemma: in a minimum (3,3,2)-partition with active K4 X = {v,x,a1,a2} in P1 (v the active vertex) and x != v having exactly two P3-neighbours, the ends of a path component C of G[P3], every y in C has d_{P2}(y) >= 3 and d_{P1-x}(y) >= 3 (indeed d_{P1-v-x}(y) >= 3 or y ~ v,a1,a2).",
+  "depends": [],
+  "files": [
+   "research/pathclub/analysis/ROTATION.md",
+   "research/swap/agents/referee/REPORT.md"
+  ],
+  "source": "this project, 2026-12-11",
+  "proof": "Swap x into P3 and y into P2 or P1; compare sigma and the tie-break; tie case uses CR Lemma 4(1).",
+  "notes": "Needs a second reading. Encoded in research/pathclub/eng.py as flag rot (env ROT=1). Independent agent reading 2026-12-16 (research/swap/agents/referee/REPORT.md): no error found; 0 violations in brute force on 349,237 sigma-minimum partitions of 649 small vertex-critical graphs. Status kept at argued until a human reads it."
+ },
+ {
+  "slug": "trap-rotation",
+  "status": "dead-end",
+  "statement": "Rotation does not close path clubs: as a constraint (rotation-lemma) the C5 survivor v5#19 stays SAT; as a tie-break among minimum partitions it is almost never available, since the rotated partition is strictly worse unless a club vertex is adjacent to all of X - x.",
+  "depends": [
+   "rotation-lemma"
+  ],
+  "files": [
+   "research/pathclub/analysis/ROTATION.md",
+   "research/pathclub/analysis/witnesses/rot_v5_19.json"
+  ],
+  "source": "this project, 2026-12-11",
+  "notes": "Status detail: computed (one instance, CP-SAT engine) + argued (tie-break part)."
+ },
+ {
+  "slug": "trap-k2-chains",
+  "status": "dead-end",
+  "statement": "Treating a path club on >= 4 vertices as a chain of K2 clubs gives no handle: under S3F every unmoved vertex of a K4 that sends into P3 is adjacent to the two ends of a path component (Pairing Lemma + Lemma 4'(2)), never to both ends of an edge of the club, and an edge of the path is not a component of G[P3]; so Lemma 6-S has no instance.",
+  "depends": [
+   "pairing-lemma"
+  ],
+  "files": [
+   "research/pathclub/analysis/K2_CHAINS.md"
+  ],
+  "source": "this project, 2026-12-16",
+  "notes": "Status detail: argued. Third and last of the cheap attacks of STATUS section 9."
+ },
+ {
+  "slug": "minimality-single-vertex",
+  "status": "argued",
+  "statement": "F6: in a minimum (r1,r2,r3)-partition with active vertex v, every vertex y != v in part a satisfies, for each part b != a, d_{P_b - v}(y) >= r_b or d_{P_b - v}(y) >= d_{P_a - v}(y).",
+  "depends": [],
+  "files": [
+   "research/static/README.md",
+   "research/swap/agents/referee/REPORT.md"
+  ],
+  "source": "this project, 2026-12-16",
+  "proof": "Otherwise moving y to P_b keeps every part properly colourable (y has < r_b neighbours there) and lowers sigma.",
+  "notes": "Needs a second reading. Used by research/static. Independent agent reading 2026-12-16 (research/swap/agents/referee/REPORT.md): no error found; 0 violations in brute force on 349,237 sigma-minimum partitions of 649 small vertex-critical graphs. Status kept at argued until a human reads it."
+ },
+ {
+  "slug": "static-closure-active-C5",
+  "status": "open",
+  "statement": "No minimum (3,3,2)-partition of a 9-critical graph with Delta = 9 and omega <= 5 has an active induced odd cycle of length >= 5. (Would turn the conditional K6 result M2a into M2.)",
+  "depends": [
+   "minimality-single-vertex"
+  ],
+  "files": [
+   "research/static/README.md",
+   "research/static/static.py",
+   "research/static/lazy.py",
+   "research/static/sim.py"
+  ],
+  "source": "this project, 2026-12-16",
+  "notes": "History-free formulation: facts F1-F6 hold in every state of the move tree and unnamed vertices never change part, so the gap escapes of research/pathclub cannot occur. Computed so far (CP-SAT, one implementation, witnesses checked by sim.py): eager closure to level 3 (restricted tree, M=28) + catalogue is SAT with a full pool; lazy closure to depth 2 without omega<=5 is CLOSED on 13 vertices but contains K7 and K3 v P4; with K6 and catalogue on, depth 2 at M=36 did not converge in 13 rounds. Inconclusive; needs a bigger machine."
+ },
+ {
+  "slug": "circulants-bk-deg9",
+  "status": "computed",
+  "statement": "Every connected circulant graph of degree 9 on n <= 120 vertices is 8-colourable, except K10 and K9 [] K2 = C18(2,4,6,8,9) (both contain K9). Every connected circulant of degree 8 on n <= 80 vertices is 7-colourable, except K9 and C5[K3] = C15(1,4,5,6).",
+  "depends": [],
+  "files": [
+   "research/symmetric/circ.py",
+   "research/symmetric/circ_9.log",
+   "research/symmetric/circ_8.log",
+   "research/symmetric/README.md"
+  ],
+  "source": "this project, 2026-12-16",
+  "notes": "Status detail: one implementation (CaDiCaL via python-sat); 289,756 and 77,097 graphs up to multiplier equivalence; only control is that the expected graphs are found. BK for vertex-transitive graphs is known only for Delta >= 13 (Cranston-Rabern, arXiv 1404.6550)."
+ },
+ {
+  "slug": "component-types-invariant",
+  "status": "argued",
+  "statement": "Along any Cranston-Rabern move sequence the multiset of isomorphism types of the components of the parts (active vertex removed) is invariant; hence the starting minimum partition may be taken to minimise the number of components c as a second criterion, and every admissible partition then has sigma > sigma_min, or sigma = sigma_min and c >= c_min.",
+  "depends": [],
+  "files": [
+   "research/swap/README.md",
+   "research/swap/agents/referee/REPORT.md"
+  ],
+  "source": "this project, 2026-12-16, porting Rabern's destroy lemma (thesis, HeightFunctionLemma)",
+  "notes": "Needs a second reading. The Mozhan-partition analogue of Rabern's lexicographic (f, c, h). Independent agent reading 2026-12-16 (research/swap/agents/referee/REPORT.md): no error found; 0 violations in brute force on 349,237 sigma-minimum partitions of 649 small vertex-critical graphs. Status kept at argued until a human reads it."
+ },
+ {
+  "slug": "two-for-one-swap",
+  "status": "argued",
+  "statement": "Lemma 2: x in the active K4 with exactly two P3-neighbours z, z'; y outside P3, y != x, in part P_a; q = d_{P3-z}(y) + [x~y]. If q <= 1 then d_{P_a - x}(y) <= q.",
+  "depends": [],
+  "files": [
+   "research/swap/README.md",
+   "research/swap/bookkeeping.py",
+   "research/swap/validate.py",
+   "research/swap/agents/referee/REPORT.md"
+  ],
+  "source": "this project, 2026-12-16, porting Rabern's destroy lemma (thesis, HeightFunctionLemma)",
+  "notes": "Status detail: argued; sigma arithmetic checked on 16,780 random instances (bookkeeping.py). validate.py (C5[K3], r=(3,2,2)) is vacuous for this lemma. Engine flag swap in research/pathclub/eng.py. Independent agent reading 2026-12-16 (research/swap/agents/referee/REPORT.md): no error found; 0 violations in brute force on 349,237 sigma-minimum partitions of 649 small vertex-critical graphs. Status kept at argued until a human reads it."
+ },
+ {
+  "slug": "slot-lemma",
+  "status": "argued",
+  "statement": "Slot Lemma: from a (sigma, c)-minimum partition, if y leaves an active odd cycle of P3 and x is the first vertex to re-enter the leftover path (at y's two cycle neighbours), then x ~ y or at least two neighbours of y have entered P3 since y left. Holds for K2 clubs and path clubs.",
+  "depends": [
+   "component-types-invariant",
+   "two-for-one-swap"
+  ],
+  "files": [
+   "research/swap/README.md",
+   "research/swap/agents/referee/REPORT.md"
+  ],
+  "source": "this project, 2026-12-16, porting Rabern's destroy lemma (thesis, HeightFunctionLemma)",
+  "notes": "Needs a second reading. First positive structural constraint on path-club re-entry. Does not yet give Lemma 9' for path clubs: cases E1 (x ~ y) and E2 (two new P3-neighbours) are open. Independent agent reading 2026-12-16 (research/swap/agents/referee/REPORT.md): no error found; 0 violations in brute force on 349,237 sigma-minimum partitions of 649 small vertex-critical graphs. Status kept at argued until a human reads it."
+ },
+ {
+  "slug": "one-for-one-swap",
+  "status": "argued",
+  "statement": "Lemma 4: in a (sigma, c)-minimum partition with active vertex v, a vertex x != v of a 3-part with exactly two neighbours in its part minus v, adjacent to each other, has at least two neighbours in P3 - v, and if exactly two they lie in one component of G[P3 - v]. Corollary: a K3-club vertex with j >= 1 neighbours on an active odd cycle and e other P3-neighbours has j + e >= 3 and (j, e) != (2, 1).",
+  "depends": [
+   "component-types-invariant"
+  ],
+  "files": [
+   "research/swap/SAFE_SLOT.md",
+   "research/swap/agents/referee/REPORT.md"
+  ],
+  "source": "this project, 2026-12-16, after Rabern's destroy lemma",
+  "notes": "Needs a second reading. Independent agent reading 2026-12-16 (research/swap/agents/referee/REPORT.md): no error found; 0 violations in brute force on 349,237 sigma-minimum partitions of 649 small vertex-critical graphs. Status kept at argued until a human reads it."
+ },
+ {
+  "slug": "refill-anatomy",
+  "status": "argued",
+  "statement": "Corollary 4.2: the first vertex x to re-enter the leftover of y in a long odd cycle D is, at the time y leaves, a K3-club vertex adjacent on D to exactly y's two neighbours z, z' (type A, and then x has >= 2 more P3-neighbours, all of which must leave P3 first) or to exactly z, y, z' (type B). Lemma 5: for a type B refiller with no other P3-neighbour, if y leaves for the other 3-part then z and z' have exactly four neighbours in x's part.",
+  "depends": [
+   "one-for-one-swap",
+   "slot-lemma"
+  ],
+  "files": [
+   "research/swap/SAFE_SLOT.md",
+   "research/static/static.py",
+   "research/swap/agents/referee/REPORT.md"
+  ],
+  "source": "this project, 2026-12-16, after Rabern's destroy lemma",
+  "notes": "Status detail: argued. Static-engine checks (options unsafe, typeB): both hypotheses are consistent with the encoded facts and the d1-AT catalogue in the one-move neighbourhood of an active C5; the depth-3 run did not converge. So the threats are not excluded locally. Independent agent reading 2026-12-16 (research/swap/agents/referee/REPORT.md): no error found; 0 violations in brute force on 349,237 sigma-minimum partitions of 649 small vertex-critical graphs. Status kept at argued until a human reads it."
+ },
+ {
+  "slug": "size-first-potential",
+  "status": "argued",
+  "statement": "Part sizes |S_i| are invariant under moves, so the starting partition may be taken Pi-minimum: |S3| maximum, then sigma minimum, then c minimum. Lemma C1: then every vertex outside S3 other than the uncoloured one has two neighbours in one component of G[S3] at odd distance.",
+  "depends": [
+   "component-types-invariant"
+  ],
+  "files": [
+   "research/swap/SIZE_FIRST.md",
+   "research/swap/agents/strategy/REPORT.md",
+   "research/swap/agents/referee/REPORT2.md"
+  ],
+  "source": "this project, 2026-12-16 (parallel agents; after Rabern's destroy lemma)",
+  "notes": "Independent agent reading 2026-12-16 (agents/referee/REPORT2.md): legitimate; Lemma 4(1) re-proved in this setting; C1 0 violations on 133,883 Pi-minimum partitions (and C1 fails on plain sigma-minimum ones). Pi-minimum need not be sigma-minimum. Lost: F6 in the direction P3 -> 3-part (27,066 failures), so static.py results cannot be combined with this potential. Audit 2026-12-17 (SIZE_FIRST.md, last section; read through a summarising web reader, not verbatim): in Cranston-Rabern section 2 sigma-minimality is used directly only in Lemma 4(1) and 4(2), both size-preserving; Lemmas 5-9 use colourings, earlier lemmas and reversal. A line-by-line check against the PDF is still worth doing. Status kept at argued until a human reads it."
+ },
+ {
+  "slug": "first-refill-is-twin",
+  "status": "argued",
+  "statement": "Theorem C4: from a Pi-minimum partition, with each vertex moving at most once, every refill (x enters the leftover of y) has x ~ y or is preceded by another refill between y's exit and x's entry. So the first refill of any move sequence is a twin move (type B), for K2 clubs and path clubs alike.",
+  "depends": [
+   "size-first-potential",
+   "refill-anatomy"
+  ],
+  "files": [
+   "research/swap/SIZE_FIRST.md",
+   "research/swap/agents/strategy/REPORT.md",
+   "research/swap/agents/referee/REPORT2.md"
+  ],
+  "source": "this project, 2026-12-16 (parallel agents; after Rabern's destroy lemma)",
+  "notes": "Independent agent reading 2026-12-16 (agents/referee/REPORT2.md): C2, C3, C4 correct; 427,400 random move sequences from Pi-minimum starts, 216,085 refills, 0 violations, all 138,770 first refills have x ~ y. Thin: no refill on a cycle of length >= 5 occurred, so the dynamic check covers triangles only; long cycles rest on the reading. Status kept at argued until a human reads it."
+ },
+ {
+  "slug": "twin-lemma",
+  "status": "open",
+  "statement": "Twin Lemma: there is a rule for choosing moves under which no vertex is ever forced to enter the leftover of a neighbour (so the first refill never happens). With first-refill-is-twin this gives Lemma 9' for every P3 club, hence K6 at chi = Delta = 9 modulo the audits.",
+  "depends": [
+   "first-refill-is-twin"
+  ],
+  "files": [
+   "research/swap/SIZE_FIRST.md",
+   "research/swap/agents/twins/REPORT.md",
+   "research/swap/agents/strategy/REPORT.md",
+   "research/swap/agents/referee/REPORT2.md",
+   "research/swap/twinall/README.md"
+  ],
+  "source": "this project, 2026-12-16 (parallel agents; after Rabern's destroy lemma)",
+  "notes": "The twin move exchanges two minimum partitions with the same component types when y has 3 neighbours in x's part (fork A, T3), so no exchange-invariant potential excludes it; non-potential arguments are not ruled out. Rule R proposed (fork C), unproved. Fork A lemmas S, T1, T2, T3, T4(a),(b) read as correct by the referee agent; T4(c) has a gap (REPORT2.md 1.4). The step from 'no twin move' to Cranston-Rabern's Lemma 9 for 3-part clubs is not established. 2026-12-16 night (research/swap/twinall): exit rule R2 cannot be justified statically (twins-on-every-slot); Blocker Lemma; for C5 with pure twins the first refill is pushed to the third activation of the twin's club (c5-pure-twin-third-activation). Late night: pure twins are excluded for every long cycle by exit rule R2' (pure-twins-never-first-refill, argued). What is left of the Twin Lemma for long cycles: impure twins, and non-first refills. 2026-12-17: pure twins are excluded statically (no-pure-twins-everywhere). Open for long cycles: impure twins (release of their extra P3-neighbours, e.g. through a K2 club) and refills that are not first."
+ },
+ {
+  "slug": "type-A-plain-sigma",
+  "status": "dead-end",
+  "statement": "Under plain (sigma, c)-minimality a type A refill cannot be excluded by any single-partition swap inequality: time reversal exchanges (x, Y) with (y, W) and maps type A refills to type A refills.",
+  "depends": [],
+  "files": [
+   "research/swap/agents/cascades/REPORT.md"
+  ],
+  "source": "this project, 2026-12-16 (parallel agents; after Rabern's destroy lemma)",
+  "notes": "Status detail: argued (fork B). Superseded for the first refill by first-refill-is-twin, which uses the size-first potential."
+ },
+ {
+  "slug": "twins-on-every-slot",
+  "status": "computed",
+  "statement": "Static test of exit rule R2: on an active C5 in a size-first partition, every unmoved vertex c1..c4 can have a pure type B twin without violating the encoded facts (cycle facts, CR Lemma 4, Lemma 6(a), 3-colouring form of Lemma 5(a), F6 between 3-parts, C1, Lemma S, T2, K6-free, d1-AT catalogue). So 'some unmoved vertex has no twin' is not forced statically.",
+  "depends": [
+   "first-refill-is-twin"
+  ],
+  "files": [
+   "research/swap/twinall/README.md",
+   "research/swap/twinall/twinall.py",
+   "research/swap/twinall/witness_pure_all.json"
+  ],
+  "source": "this project, 2026-12-16 (night)",
+  "notes": "SAT is a candidate structure only (26 named vertices, all cycle neighbours named). One implementation, no independent check of the witness. Twin side matches a hand derivation, unique up to reflection. 2026-12-17: the witness is excluded by Lemma A (adjacent-twins), which the model did not encode; with it the instance is INFEASIBLE. The claim stands only as 'consistent with the facts encoded on 2026-12-16'."
+ },
+ {
+  "slug": "blocker-lemma",
+  "status": "argued",
+  "statement": "Blocker Lemma: let y leave an active cycle D (|D| >= 5), Z = D - y with ends z, z', and let x make the first refill of Z from the active K4 A. An unmoved member m != x of A whose neighbourhood in Z is neither empty nor {z, z'} has exactly 3 neighbours in the other 3-part, so S3F moves m and x does not enter Z (rule R1).",
+  "depends": [
+   "size-first-potential"
+  ],
+  "files": [
+   "research/swap/twinall/README.md",
+   "research/swap/agents/referee/REPORT3.md"
+  ],
+  "source": "this project, 2026-12-16 (night)",
+  "notes": "Three-line proof from CR Lemma 4 and degree <= 9. Independent agent reading 2026-12-17 (research/swap/agents/referee/REPORT3.md): read as correct; no small-graph instance exists to test it. Status kept at argued until a human reads it."
+ },
+ {
+  "slug": "c5-pure-twin-third-activation",
+  "status": "computed",
+  "statement": "On an active C5 (size-first partition) it is impossible that every unmoved vertex has a pure type B twin with a mate that is not a blocker. Hence some unmoved y can leave such that a first refill of D - y by a pure twin x happens only in the third activation of x's club, with x its last unmoved vertex.",
+  "depends": [
+   "blocker-lemma",
+   "twins-on-every-slot"
+  ],
+  "files": [
+   "research/swap/twinall/README.md",
+   "research/swap/twinall/twinall.py",
+   "research/swap/twinall/logs/pure_named_nb_M48.log"
+  ],
+  "source": "this project, 2026-12-16 (night)",
+  "notes": "CP-SAT INFEASIBLE at M = 48 (all cycle neighbours and twin mates named), without catalogue nogoods and without T2; also at M = 40 with and without T2. One solver, one implementation. The step from the computation to the consequence is argued. Does not cover impure twins, cycles longer than 5, or the three-activation cascade itself. Superseded the same night by mate-twin-lemma: the third-activation cascade yields a K6."
+ },
+ {
+  "slug": "mate-twin-lemma",
+  "status": "argued",
+  "statement": "Mate-twin Lemma: size-first partition, omega <= 5, rule S3F. Let y leave an active odd cycle D (|D| >= 5), Z = D - y. Let x be an unmoved pure twin of y in the K3 component {x, w, m} of P_b, with w unmoved, w ~ y, N_Z(w) neither empty nor the two ends of Z, and y having at least 4 neighbours in P_b. Then x is never the first vertex to enter Z (otherwise y and the first two arrivals into x's club form a K6 with the club).",
+  "depends": [
+   "size-first-potential",
+   "blocker-lemma"
+  ],
+  "files": [
+   "research/swap/twinall/README.md",
+   "research/swap/agents/referee/REPORT3.md"
+  ],
+  "source": "this project, 2026-12-16 (late night)",
+  "notes": "Five-step proof from CR Lemma 4, fact 6(a) and S3F. Purity is used only to know the arrivals come from the other 3-part. Independent agent reading 2026-12-17 (research/swap/agents/referee/REPORT3.md): read as correct; no small-graph instance exists to test it. Status kept at argued until a human reads it."
+ },
+ {
+  "slug": "pure-twin-structure",
+  "status": "argued",
+  "statement": "Structure Lemma: if every vertex c_1..c_{L-1} of an active odd cycle (L >= 5) has a pure type B twin x_i, then all twins lie in one 3-part, every cycle vertex has exactly 4 neighbours there, and some consecutive twins x_j, x_{j+1} are club-mates (x_2, x_3 when L = 5).",
+  "depends": [
+   "size-first-potential"
+  ],
+  "files": [
+   "research/swap/twinall/README.md",
+   "research/swap/twinall/twinall.py",
+   "research/swap/twinall/logs/pure_named_no23_M48.log",
+   "research/swap/agents/referee/REPORT3.md"
+  ],
+  "source": "this project, 2026-12-16 (late night)",
+  "notes": "Hand proof from Lemma S, 6(a) and the 3-colouring form of CR Lemma 5(a); T2 not used. L = 5 also computed: CP-SAT INFEASIBLE with x_2, x_3 non-adjacent (M = 48, no catalogue nogoods). L >= 7 by hand only. Independent agent reading 2026-12-17 (research/swap/agents/referee/REPORT3.md): read as correct; no small-graph instance exists to test it. Status kept at argued until a human reads it."
+ },
+ {
+  "slug": "pure-twins-never-first-refill",
+  "status": "argued",
+  "statement": "Under size-first, omega <= 5 and S3F: every active odd cycle D with |D| >= 5 (vertices other than the entrant unmoved) has an unmoved vertex y such that, if y leaves, no vertex that was a pure twin of y is the first to enter D - y. Exit rule R2': let leave a vertex with no unmoved pure twin, or else a guarded one.",
+  "depends": [
+   "mate-twin-lemma",
+   "pure-twin-structure",
+   "first-refill-is-twin"
+  ],
+  "files": [
+   "research/swap/twinall/README.md",
+   "research/swap/agents/referee/REPORT3.md"
+  ],
+  "source": "this project, 2026-12-16 (late night)",
+  "notes": "No second reading. Does not cover impure twins (type B twins with further P3-neighbours that leave before the refill), nor refills that are not first (C2's alternative via an earlier refill, e.g. of a K2 club). Independent agent reading 2026-12-17 (research/swap/agents/referee/REPORT3.md): read as correct; no small-graph instance exists to test it. Status kept at argued until a human reads it."
+ },
+ {
+  "slug": "c1-sigma-free",
+  "status": "argued",
+  "statement": "C1 holds in every admissible (3,3,2) partition whose bipartite part has maximum size, whatever its sigma: every vertex outside S3 other than the uncoloured one has two neighbours in one component of G[S3] at odd distance. So any admissible exchange that keeps |S3| may be followed by C1.",
+  "depends": [
+   "size-first-potential"
+  ],
+  "files": [
+   "research/swap/twinall/ADJACENT.md",
+   "research/swap/agents/referee/REPORT4.md"
+  ],
+  "source": "this project, 2026-12-17",
+  "notes": "Independent agent reading and tests 2026-12-17 (REPORT4.md): read as correct. Status kept at argued until a human reads it. Small-graph test: 136,433,813 checks on size-maximum partitions that are not sigma-minimum, 0 violations; control one size below fails."
+ },
+ {
+  "slug": "adjacent-twins",
+  "status": "argued",
+  "statement": "Lemma A: in a size-maximum partition with active odd cycle D (a full component of G[S3 + y]), a pure twin of the uncoloured vertex y and a distinct pure twin of a cycle neighbour z of y are adjacent. Lemma A': for twins with further S3-neighbours, non-adjacency requires two attachment points at odd distance in one component of S3 - z - z+; in particular they are adjacent if together they have at most one further S3-neighbour.",
+  "depends": [
+   "c1-sigma-free"
+  ],
+  "files": [
+   "research/swap/twinall/ADJACENT.md",
+   "research/swap/agents/referee/REPORT4.md",
+   "research/swap/twinall/twinall.py"
+  ],
+  "source": "this project, 2026-12-17",
+  "notes": "Independent agent reading and tests 2026-12-17 (REPORT4.md): read as correct. Status kept at argued until a human reads it. Small-graph tests (triangles and 5-cycles, size-maximum partitions): 17,991,088 + 13,321,832 pure pairs all adjacent; A' 2,062,412 pairs and 8,087,988 criterion tests, 0 violations; controls on non-maximum partitions fail. No applicable pair on sigma-minimum partitions with |D| >= 5, none at all for |D| >= 7."
+ },
+ {
+  "slug": "no-pure-twins-everywhere",
+  "status": "argued",
+  "statement": "Theorem P: in a size-first partition, an active odd cycle c_0..c_{L-1} with L >= 5 cannot have a pure twin lying in a K3 component of a 3-part at every one of c_1..c_{L-1}. So some non-entrant vertex has no pure twin and exit rule R2 is always available against pure twins. Static: no move rule, no S3F, no omega bound.",
+  "depends": [
+   "adjacent-twins",
+   "pure-twin-structure"
+  ],
+  "files": [
+   "research/swap/twinall/ADJACENT.md",
+   "research/swap/agents/referee/REPORT4.md",
+   "research/swap/twinall/logs/pure_named_tt_M48.log"
+  ],
+  "source": "this project, 2026-12-17",
+  "notes": "Independent agent reading and tests 2026-12-17 (REPORT4.md): read as correct. Status kept at argued until a human reads it. L = 5 re-derived by CP-SAT (INFEASIBLE at M = 48 once 'consecutive twins adjacent' is added; satisfiable without it). No graph test exists. Supersedes twins-on-every-slot (that witness violates Lemma A) and makes mate-twin-lemma / rule R2' unnecessary for pure twins."
+ },
+ {
+  "slug": "impure-twin-cascades",
+  "status": "argued",
+  "statement": "For a type B twin x with further P3-neighbours and an unmoved blocker mate w ~ y (y leaving to the other 3-part): of the possible first two arrivals into x's club after y's exit, 'both from the other 3-part' gives a K6, and 'an extra of x, then a vertex of the other 3-part, with the other mate leaving first' gives an induced K3 v P4 or K3 v C4 (both d1-AT). The remaining orders are open.",
+  "depends": [
+   "mate-twin-lemma"
+  ],
+  "files": [
+   "research/swap/twinall/ADJACENT.md"
+  ],
+  "source": "this project, 2026-12-17",
+  "notes": "Not read by anyone else. No structure lemma supplies the blocker mate for impure twins, so this does not yet give an exit rule. Impure twins are released through exits of their extra P3-neighbours, e.g. a forced exit after a K2 club is refilled; such refills of long leftovers need not be the first refill."
+ },
+ {
+  "slug": "k2-club-under-size-first",
+  "status": "argued",
+  "statement": "The conditional K2-club Lemma 9' (docs/K2_CLUB_LEMMA9P.md: if every active P3 component is a triangle, no K2 club is exhausted) holds for size-first partitions as well, because each ingredient it lists (Lemma 4', 5'(a), Pairing, 6-R, 6-S, [L9-3part]) is proved by a size-preserving comparison or a colouring.",
+  "depends": [
+   "size-first-potential",
+   "lemma9p-K2-club"
+  ],
+  "files": [
+   "research/swap/SIZE_FIRST.md",
+   "docs/K2_CLUB_LEMMA9P.md"
+  ],
+  "source": "this project, 2026-12-17",
+  "notes": "Carries over the hypotheses and open readings of the original (triangle-only; section 4.2; [L9-3part] rewrite). The finite check's code is not in the repository, so that it encodes only the listed ingredients is taken from the write-up, not verified."
+ },
+ {
+  "slug": "exhausted-triangle",
+  "status": "argued",
+  "statement": "Lemma E: let the K2 club {a, b} of P3 be exhausted, with entrants e1, e2, e3 and D3 = {e1, e2, e3} the active triangle (size-maximum partition). Then (S3 - e1 - e2) + a + b + e3 is not bipartite: e3 is adjacent to both a and b, or later arrivals into S3 adjacent to a or b create a parity conflict.",
+  "depends": [
+   "c1-sigma-free"
+  ],
+  "files": [
+   "research/swap/twinall/ADJACENT.md"
+  ],
+  "source": "this project, 2026-12-17",
+  "notes": "Same exchange as Lemma A (e1 is placed in a 3-part after a, b are removed; e2 becomes uncoloured). Not read by anyone else. True in K9, where everything is adjacent; a contradiction still needs omega <= 5 or a reducible configuration."
+ },
+ {
+  "slug": "exchange-engine",
+  "status": "computed",
+  "statement": "xch.py: CEGAR over the twinall model with exact checking of all size-enlarging exchanges (OUT of at most 2 named P3 vertices, IN of |OUT|+1) on closed named P3 components. Without being given Lemma A it shows 'a pure twin at every non-entrant vertex of an active C5' INFEASIBLE in one round (M = 40, all cycle neighbours named).",
+  "depends": [
+   "c1-sigma-free"
+  ],
+  "files": [
+   "research/swap/twinall/xch.py",
+   "research/swap/twinall/xch_selftest.py",
+   "research/swap/twinall/ADJACENT.md",
+   "research/swap/twinall/logs/xch_pure_named_M40.log"
+  ],
+  "source": "this project, 2026-12-17",
+  "notes": "Self-test of the exchange finder on small random graphs: 0 false reports on 160 size-maximum partitions, an exchange found on all 7,304 partitions one below the maximum. The nogood generalisation (2-colouring argument) is not independently checked. One implementation, one solver. Single-moment only; the impure-twin run with a named K2 club did not converge."
+ },
+ {
+  "slug": "trap-one-moment-exit-rule",
+  "status": "dead-end",
+  "statement": "An exit rule that never releases a twin of a long leftover cannot be justified by a one-moment argument: 'both unmoved vertices of an active triangle are last extras of waiting twins' and mixed patterns on an active C5 are consistent with every encoded fact and every exact exchange of up to two (checked up to three) named vertices. Likewise the one-moment picture of a non-twin refill of a long leftover witnessed by a twice-entered K2 club is consistent.",
+  "depends": [
+   "exchange-engine"
+  ],
+  "files": [
+   "research/swap/twinall/EXIT.md",
+   "research/swap/twinall/xch.py",
+   "research/swap/twinall/logs/xch_exit5_M18.log",
+   "research/swap/twinall/logs/xch_exit_tri_same_M12.log"
+  ],
+  "source": "this project, 2026-12-17",
+  "notes": "Status detail: computed. Consistent = a candidate structure, not a real graph. The pattern 'all four unmoved vertices of a C5 are last extras for one leftover' is INFEASIBLE. Small pools (M = 12 to 20); one implementation."
+ },
+ {
+  "slug": "history-engine",
+  "status": "computed",
+  "statement": "hist.py: several (3,3,2) partitions of one named graph linked by moves, each subject to all current facts and to the exact exchange check; unnamed neighbours are counts that may change part at most once. Reproduces the one-moment results (a pure twin at every slot of a C5: INFEASIBLE for all part patterns) and shows that three consecutive pure twins in one 3-part are already impossible.",
+  "depends": [
+   "exchange-engine"
+  ],
+  "files": [
+   "research/swap/hist/README.md",
+   "research/swap/hist/hist.py",
+   "research/swap/hist/scen.py",
+   "research/swap/hist/hist_selftest.py"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Exchange finder self-tested on small random graphs (0 false reports on 5,349 size-maximum partitions; found on all 46,431 partitions one below). Two modelling errors (unnamed P3-neighbours of the uncoloured vertex of a K4; active K4 not forced to be a clique) were found and fixed; they had produced false INFEASIBLE results, which are not reported. Nogood generalisation not independently tested. One implementation."
+ },
+ {
+  "slug": "impure-twin-simplest-history",
+  "status": "computed",
+  "statement": "Scenario H0 (a twin x of y with one extra u in a K2 club; u leaves the triangle into x's club; S3F fails; x enters the leftover of the C5) is consistent with every encoded fact, also when both exits of the triangle release a twin. It becomes INFEASIBLE if a mate of x is adjacent to both ends of the leftover, or if both mates are adjacent to both vertices of the leftover edge {w, up}.",
+  "depends": [
+   "history-engine"
+  ],
+  "files": [
+   "research/swap/hist/README.md",
+   "research/swap/hist/logs/H0_M18.log",
+   "research/swap/hist/logs/H0x2_M19.log",
+   "research/swap/hist/logs/H0bind_M19.log"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Consistent = a candidate structure at M = 18-19 with exchanges of up to two vertices; not a real graph. Consequence: in a forced refill (no unmoved member of the K4 has a better move) at least one mate is bound to another leftover, whose history is not yet modelled."
+ },
+ {
+  "slug": "lemma-Q",
+  "status": "argued",
+  "statement": "Lemma Q: X = {x, m, m'} a K3 full component, D active odd cycle (|D| >= 5), z, y, z' consecutive on D, x ~ z, y, z'. If a mate of x is adjacent to both z and z', then no vertex non-adjacent to z, y, z' is joined to X (else an induced d1-AT graph on 7 vertices). Lemma Q': if x later enters D - y from the K4 {v, x, m, m'}, then v is adjacent to both z and z' (6a after the entry). So no mate is bound to the leftover when the arrival comes out of P3.",
+  "depends": [
+   "size-first-potential"
+  ],
+  "files": [
+   "research/swap/hist/README.md"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Found by the history engine (INFEASIBLE with moments A, K, resp. A, K, C), then reduced to these hand proofs. Q uses a catalogue lookup; Q' uses only fact 6a. Not read by anyone else. Extends fork A's T2 to twins that are not pure."
+ },
+ {
+  "slug": "canonical-exit",
+  "status": "argued",
+  "statement": "Under S3F every P3 entrant eps (from the K4 E in P_a) has N(eps) = (E - eps) + its two ends + four vertices of the other 3-part; every unmoved member of E has profile (3,4,2) with its two P3-neighbours the ends of one path component. Parity Lemma (any rules): an active cycle all of whose vertices are entrants has two consecutive vertices eps, m with m an unmoved member of E_eps. Canonical exit rule (from an active long cycle an unmoved cycle-neighbour of the latest entrant leaves): the refills x_1..x_L of a fresh path club c_1..c_L entered by e satisfy x_j ~ x_{j-1}, x_j is not a mate of x_{j-1} (so lies among four named vertices and origin parts alternate), and the exhausting entrant x_L is an unmoved member of the K4 that e left.",
+  "depends": [
+   "size-first-potential"
+  ],
+  "files": [
+   "research/swap/hist/CANONICAL.md"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Argued by one author, read by nobody. Sections 1-2 of CANONICAL.md. Uses: each vertex moves once, S3F, the odd-cycle structure of the active component. The rule gives up the choice of the exit that R2 used."
+ },
+ {
+  "slug": "waiting-mate-swap",
+  "status": "argued",
+  "statement": "Lemma G: D active, |D| >= 5, e in D, a in D not adjacent to e, n in P_0 adjacent to e with exactly two neighbours in P_0. If e has at most 3 neighbours in P_0 then n has at least 2 neighbours in P3 - {e, a}. Consequence under canonical exit: when the last original vertex c_L of a path club leaves, either e has 4 neighbours in its former part (one of its five outside neighbours has moved there and the other three in the other 3-part form a K3 club), or both original P3-neighbours b1, b2 of the returning mate n are still in P3 and belong to another club.",
+  "depends": [
+   "canonical-exit",
+   "size-first-potential"
+  ],
+  "files": [
+   "research/swap/hist/CANONICAL.md"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Lemma G is the two-swap Lemma S in one position (sigma comparison at equal |S3|). Argued, not read."
+ },
+ {
+  "slug": "all-swap-chain-impossible",
+  "status": "argued",
+  "statement": "Proposition C: under S3F and canonical exit a path club c_1..c_4 cannot be exhausted by a chain of immediate swaps (c_j arrives at the club of x_j and x_j enters at once; finally c_4 arrives at E - e and the mate n of e enters). Hand proof by Lemma G on the last cycle with a = x_3; the proof works for every even L >= 4.",
+  "depends": [
+   "waiting-mate-swap",
+   "history-engine"
+  ],
+  "files": [
+   "research/swap/hist/CANONICAL.md",
+   "research/swap/hist/scen.py",
+   "research/swap/hist/logs/PURE4_M20.log"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Computed for L = 4 (scen.py PURE4): INFEASIBLE in round 0 from facts alone at M = 20 and 28; with HIST_CONSEC=1 the moments S0+S7+S9 suffice; needs Lemma S and S3F at E. Does not cover histories with other moves between an exit and its refill."
+ },
+ {
+  "slug": "forced-refill-level-one",
+  "status": "computed",
+  "statement": "Scenario W (first long refill forced at the K4 {u, x, m, mp}: S3F fails and each unmoved mate is bound to another closed P3 component) is consistent for P4+P4, K2+P4, K2+K2 and one shared K2 at M = 22; with the twin structure added (each mate bound to a long leftover is adjacent to the vertex that left it, which sits in a K3 component of the other 3-part) P4+P4 and K2+P4 are consistent at M = 24. One shared P4 did not converge (900 s, 1500 s).",
+  "depends": [
+   "history-engine",
+   "impure-twin-simplest-history"
+  ],
+  "files": [
+   "research/swap/hist/CANONICAL.md",
+   "research/swap/hist/logs/W_M22.log",
+   "research/swap/hist/logs/W_tw_M24.log"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Negative result: the tree of forced refills does not close at this level. Consistent = candidate structure, exchanges of up to two named P3 vertices, not a real graph. The leftovers' own histories are not modelled."
+ },
+ {
+  "slug": "exhausted-cycle-static-consistent",
+  "status": "computed",
+  "statement": "As a single moment, an exhausted path club c1..c4 (final cycle of five entrants, each refill adjacent to the vertex it replaced) is consistent for every order of the four exits and every placement of c1..c4 in the 3-parts with no three consecutive in one part (M = 14). One canonical immediate swap (scenario CAN, moments A, B, K, C, M = 18) is consistent too.",
+  "depends": [
+   "history-engine"
+  ],
+  "files": [
+   "research/swap/hist/CANONICAL.md",
+   "research/swap/hist/exh1.py",
+   "research/swap/hist/logs/EXH_M14.log",
+   "research/swap/hist/logs/CAN_c1_M18.log"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Negative result: exhaustion is not excluded by a static picture, and Proposition C needs the whole chain. Candidate structures, not graphs."
+ }
 ]

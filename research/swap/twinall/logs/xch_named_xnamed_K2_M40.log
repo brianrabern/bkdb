@@ -1,0 +1,12 @@
+round 0 SAT; used 29 | exchanges 89 | reducible/K6 9 | nogoods so far 0 0 70s | first: {'y': 0, 'OUT': [2], 'with_y': False, 'IN': [5, 6]}
+round 1 SAT; used 22 | exchanges 75 | reducible/K6 150 | nogoods so far 89 9 140s | first: {'y': 0, 'OUT': [3], 'with_y': False, 'IN': [7, 8]}
+round 2 SAT; used 39 | exchanges 0 | reducible/K6 6 | nogoods so far 164 159 242s | first: None
+round 3 SAT; used 40 | exchanges 0 | reducible/K6 1 | nogoods so far 164 165 333s | first: None
+round 4 SAT; used 39 | exchanges 0 | reducible/K6 11 | nogoods so far 164 166 412s | first: None
+round 5 SAT; used 39 | exchanges 0 | reducible/K6 1 | nogoods so far 164 177 493s | first: None
+round 6 SAT; used 39 | exchanges 17 | reducible/K6 0 | nogoods so far 164 178 595s | first: {'y': 0, 'OUT': [2], 'with_y': False, 'IN': [5, 6]}
+round 7 SAT; used 39 | exchanges 31 | reducible/K6 11 | nogoods so far 181 178 693s | first: {'y': 0, 'OUT': [2], 'with_y': False, 'IN': [6, 36]}
+round 8 SAT; used 39 | exchanges 66 | reducible/K6 72 | nogoods so far 212 189 790s | first: {'y': 0, 'OUT': [2], 'with_y': False, 'IN': [6, 25]}
+round 9 SAT; used 34 | exchanges 25 | reducible/K6 49 | nogoods so far 278 261 866s | first: {'y': 0, 'OUT': [2], 'with_y': False, 'IN': [6, 31]}
+round 10 SAT; used 21 | exchanges 0 | reducible/K6 150 | nogoods so far 303 310 929s | first: None
+round 11 SAT; used 21 | exchanges 36 | reducible/K6 88 | nogoods so far 303 460 996s | first: {'y': 0, 'OUT': [2], 'with_y': False, 'IN': [5, 12]}

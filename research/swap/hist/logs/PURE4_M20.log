@@ -1,0 +1,25 @@
+# PURE4, round 0 only (facts, no exchange or catalogue nogoods). Unnamed neighbours may move between moments:
+LAST=4 : round 0 SAT | used 18 | exchanges 204 | reducible/K6 60 | 3s | ('S0', 
+LAST=5 : round 0 SAT | used 20 | exchanges 120 | reducible/K6 60 | 6s | ('S0', 
+LAST=6 : round 0 SAT | used 18 | exchanges 120 | reducible/K6 60 | 4s | ('S0', 
+LAST=7 : round 0 SAT | used 17 | exchanges 153 | reducible/K6 60 | 3s | ('S0', 
+LAST=8 : round 0 SAT | used 20 | exchanges 210 | reducible/K6 60 | 5s | ('S0', 
+LAST=9 : round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 2s
+LAST=10 : round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 3s
+LAST=9 ONLY=S0+S5+S6+S8 : round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 2s
+LAST=9 ONLY=S0+S5+S8 : round 0 SAT | used 17 | exchanges 120 | reducible/K6 9 | 4s | ('S0', '
+LAST=9 ONLY=S0+S6+S8 : round 0 SAT | used 18 | exchanges 120 | reducible/K6 60 | 1s | ('S0', 
+LAST=9 ONLY=S5+S6+S7+S8 : round 0 SAT | used 19 | exchanges 150 | reducible/K6 42 | 5s | ('S5', 
+LAST=9 S3F=e+x1+x2+x3+n : round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 2s
+# HIST_OFF=S (Lemma S off):
+LAST=10 : round 0 SAT | used 20 | exchanges 120 | reducible/K6 61 | 2s | ('S0', 
+# HIST_CONSEC=1 (consecutive moments: no unnamed vertex moves):
+LAST=10 ONLY=S0+S7+S9 : round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+LAST=10 ONLY=S0+S3+S9 : round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+LAST=10 ONLY=S0+S7+S8 : round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+LAST=10 ONLY=S0+S1+S9 : round 0 SAT | used 19 | exchanges 125 | reducible/K6 8 | 3s | ('S0', '
+LAST=10 ONLY=S7+S9 : round 0 SAT | used 17 | exchanges 120 | reducible/K6 9 | 4s | ('S7', '
+LAST=10 ONLY=S0+S9 : round 0 SAT | used 17 | exchanges 120 | reducible/K6 60 | 1s | ('S0', 
+LAST=10 S3F=e ONLY=S0+S7+S9 : round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+LAST=10 S3F=none ONLY=S0+S7+S9 : round 0 SAT | used 17 | exchanges 206 | reducible/K6 13 | 3s | ('S0', 
+HIST_OFF=S LAST=10 ONLY=S0+S7+S9 : round 0 SAT | used 17 | exchanges 132 | reducible/K6 60 | 2s | ('S0', 

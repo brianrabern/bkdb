@@ -1,0 +1,4 @@
+wwww | round 8 INFEASIBLE exchange nogoods 1200 catalogue nogoods 205 35s {'L': '5', 'M': '18', 'TW': 'none', 'SX': '
+twww | CLEAN witness written {'L': '5', 'M': '18', 'TW': 'none', 'SX': 'P4', 'NFIX': '5', 'SCEN': '1:t+2:w0+3:w0+4:w0
+wtww | CLEAN witness written {'L': '5', 'M': '18', 'TW': 'none', 'SX': 'P4', 'NFIX': '5', 'SCEN': '1:w0+2:t+3:w0+4:w0
+ttww | CLEAN witness written {'L': '5', 'M': '18', 'TW': 'none', 'SX': 'P4', 'NFIX': '5', 'SCEN': '1:t+2:t+3:w0+4:w0'

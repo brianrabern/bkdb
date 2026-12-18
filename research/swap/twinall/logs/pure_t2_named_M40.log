@@ -1,0 +1,8 @@
+round 0 SAT; used 17 reducible/K6 sets 127 nogoods 0 67s
+round 1 SAT; used 26 reducible/K6 sets 2 nogoods 127 149s
+round 2 SAT; used 26 reducible/K6 sets 1 nogoods 129 231s
+round 3 SAT; used 26 reducible/K6 sets 1 nogoods 130 310s
+round 4 SAT; used 26 reducible/K6 sets 2 nogoods 131 389s
+round 5 SAT; used 26 reducible/K6 sets 2 nogoods 133 470s
+round 6 SAT; used 26 reducible/K6 sets 0 nogoods 135 545s
+CLEAN witness written {'L': '5', 'M': '40', 'OPTS': 'pure,t2,named', 'TL': '1200', 'ROUNDS': '300', 'OUT': '/home/claude/work/tl/w_pure_t2_n40.json'}

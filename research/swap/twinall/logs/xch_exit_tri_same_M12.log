@@ -1,0 +1,24 @@
+round 0 SAT; used 16 | exchanges 150 | reducible/K6 4 | nogoods so far 0 0 0s | first: {'y': 0, 'OUT': [1], 'with_y': False, 'IN': [3, 4]}
+round 1 SAT; used 16 | exchanges 70 | reducible/K6 0 | nogoods so far 150 4 1s | first: {'y': 0, 'OUT': [1, 12], 'with_y': True, 'IN': [6, 7]}
+round 2 SAT; used 16 | exchanges 26 | reducible/K6 0 | nogoods so far 220 4 1s | first: {'y': 0, 'OUT': [14], 'with_y': False, 'IN': [6, 9]}
+round 3 SAT; used 16 | exchanges 117 | reducible/K6 19 | nogoods so far 246 4 2s | first: {'y': 0, 'OUT': [14], 'with_y': False, 'IN': [4, 8]}
+round 4 SAT; used 16 | exchanges 58 | reducible/K6 2 | nogoods so far 363 23 2s | first: {'y': 0, 'OUT': [14], 'with_y': False, 'IN': [4, 10]}
+round 5 SAT; used 16 | exchanges 51 | reducible/K6 1 | nogoods so far 421 25 3s | first: {'y': 0, 'OUT': [1, 12], 'with_y': True, 'IN': [6, 10]}
+round 6 SAT; used 16 | exchanges 8 | reducible/K6 5 | nogoods so far 472 26 3s | first: {'y': 0, 'OUT': [2, 13], 'with_y': True, 'IN': [7, 8]}
+round 7 SAT; used 16 | exchanges 8 | reducible/K6 1 | nogoods so far 480 31 4s | first: {'y': 0, 'OUT': [1, 13], 'with_y': True, 'IN': [6, 8]}
+round 8 SAT; used 16 | exchanges 30 | reducible/K6 36 | nogoods so far 488 32 5s | first: {'y': 0, 'OUT': [15], 'with_y': False, 'IN': [7, 10]}
+round 9 SAT; used 16 | exchanges 53 | reducible/K6 6 | nogoods so far 518 68 5s | first: {'y': 0, 'OUT': [1], 'with_y': False, 'IN': [4, 9]}
+round 10 SAT; used 16 | exchanges 13 | reducible/K6 51 | nogoods so far 571 74 6s | first: {'y': 0, 'OUT': [1, 12], 'with_y': True, 'IN': [6, 11]}
+round 11 SAT; used 16 | exchanges 42 | reducible/K6 9 | nogoods so far 584 125 7s | first: {'y': 0, 'OUT': [12], 'with_y': False, 'IN': [4, 6]}
+round 12 SAT; used 16 | exchanges 51 | reducible/K6 1 | nogoods so far 626 134 8s | first: {'y': 0, 'OUT': [12], 'with_y': False, 'IN': [3, 6]}
+round 13 SAT; used 16 | exchanges 16 | reducible/K6 0 | nogoods so far 677 135 8s | first: {'y': 0, 'OUT': [1, 13], 'with_y': False, 'IN': [3, 6, 9]}
+round 14 SAT; used 16 | exchanges 73 | reducible/K6 6 | nogoods so far 693 135 9s | first: {'y': 0, 'OUT': [13], 'with_y': False, 'IN': [4, 10]}
+round 15 SAT; used 16 | exchanges 49 | reducible/K6 19 | nogoods so far 766 141 9s | first: {'y': 0, 'OUT': [1], 'with_y': False, 'IN': [3, 4]}
+round 16 SAT; used 16 | exchanges 89 | reducible/K6 2 | nogoods so far 815 160 10s | first: {'y': 0, 'OUT': [12], 'with_y': False, 'IN': [6, 9]}
+round 17 SAT; used 16 | exchanges 17 | reducible/K6 52 | nogoods so far 904 162 11s | first: {'y': 0, 'OUT': [15], 'with_y': False, 'IN': [7, 9]}
+round 18 SAT; used 16 | exchanges 116 | reducible/K6 19 | nogoods so far 921 214 12s | first: {'y': 0, 'OUT': [14], 'with_y': False, 'IN': [6, 9]}
+round 19 SAT; used 16 | exchanges 0 | reducible/K6 5 | nogoods so far 1037 233 13s | first: None
+round 20 SAT; used 16 | exchanges 35 | reducible/K6 43 | nogoods so far 1037 238 15s | first: {'y': 0, 'OUT': [1, 12], 'with_y': True, 'IN': [6, 9]}
+round 21 SAT; used 16 | exchanges 12 | reducible/K6 6 | nogoods so far 1072 281 15s | first: {'y': 0, 'OUT': [1, 13], 'with_y': True, 'IN': [6, 10]}
+round 22 SAT; used 16 | exchanges 0 | reducible/K6 0 | nogoods so far 1084 287 16s | first: None
+CLEAN witness written {'L': '3', 'M': '12', 'TW': 'none', 'SX': 'P4', 'NFIX': '3', 'SCEN': '1:w0+2:w0', 'KMAX': '2', 'TL': '600', 'ROUNDS': '200', 'OUT': '/home/claude/work/x/w_tri_same12.json'}

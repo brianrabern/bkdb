@@ -1,0 +1,2 @@
+round 0 SAT; used 29 | exchanges 46 | reducible/K6 4 | nogoods so far 0 0 126s | first: {'y': 0, 'OUT': [2], 'with_y': False, 'IN': [5, 6]}
+round 1 INFEASIBLE exchange nogoods 46 catalogue nogoods 4 190s {'L': '5', 'M': '40', 'OPTS': 'pure,named', 'KMAX': '2', 'TL': '900', 'ROUNDS': '30', 'OUT': '/home/claude/work/x/w_pure.json'}

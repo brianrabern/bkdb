@@ -1,0 +1,10 @@
+W SAME=1 MB=P4: round 76 SAT | used 22 | exchanges 142 | reducible/K6 8 | 893s | ('B', 'unc', 'u', 'OUT', 
+
+W MB=P4 MPB=P4: CLEAN (consistent candidate) 0s
+
+W MB=K2 MPB=P4: CLEAN (consistent candidate) 7s
+
+W MB=K2 MPB=K2: CLEAN (consistent candidate) 3s
+
+W SAME=1 MB=K2: CLEAN (consistent candidate) 4s
+

@@ -31,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import twinall, xch
 R = (3, 3, 2)
 OFF = set(os.environ.get('HIST_OFF', '').split(','))        # switch fact groups off (to find which ones a result needs)
+CONSEC = os.environ.get('HIST_CONSEC', '0') == '1'
 
 class Hist:
     def __init__(self, names, M):
@@ -79,7 +80,8 @@ class Hist:
     def imp(self, conds, concl):
         if any(c is False for c in conds) or any(c is True for c in concl): return
         self.m.AddBoolOr([c.Not() for c in conds if c is not True] + [c for c in concl if c is not False])
-    def edge(self, a, b, val=1): self.m.Add(self.E[self.ix[a], self.ix[b]] == val)
+    def edge(self, a, b, val=1):
+        if val is not None: self.m.Add(self.E[self.ix[a], self.ix[b]] == val)
     def clique(self, vs):
         for a, b in itertools.combinations(vs, 2): self.edge(a, b, 1)
     def adjp(self, vw, i, k, p):
@@ -127,7 +129,7 @@ class Hist:
             if prev is None:
                 for p in range(3): m.Add(self.W[i, p, t] <= self.U[i, p, t])
             else:                                                  # every unnamed neighbour changes part at most once
-                tp = prev['t']; F = {(p, q): m.NewIntVar(0, 9, '') for p in range(3) for q in range(3) if p != q}
+                tp = prev['t']; F = {(p, q): m.NewIntVar(0, 0 if CONSEC else 9, '') for p in range(3) for q in range(3) if p != q}   # CONSEC: consecutive moments, no unnamed vertex moves
                 for p in range(3):
                     out_ = sum(F[p, q] for q in range(3) if q != p); in_ = sum(F[q, p] for q in range(3) if q != p)
                     m.Add(out_ <= self.W[i, p, tp])

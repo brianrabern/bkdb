@@ -57,6 +57,169 @@ def H0(M, wpart=1, unmoved=('m', 'mp'), moments='ABKC', s3f=True, x2=None, bind=
         mdl.Add(h.CL[ix['c2'], C['t']] == 1); mdl.Add(h.CL[ix['u'], C['t']] == 1)
     return h
 
+def W(M, mb='P4', mpb='P4', same=False, moments='BKC', wpart=1, unmoved=('m', 'mp'), tw=False):
+    """Forced refill seen at the K4: u (out of the triangle w u up) has arrived at X = {x, m, mp}; x is bound to the
+    leftover Z = c3 c4 c0 c1 of y = c2 and is adjacent to y; each unmoved mate is bound to another closed component of
+    P3 (mb, mpb: 'P4' = a long leftover, 'K2' = an edge; same=True: both to the same one). S3F fails at the K4."""
+    def comp(kind, tag): return [f'{tag}{i}' for i in range(4 if kind == 'P4' else 2)]
+    cm = comp(mb, 'q') if 'm' in unmoved else []
+    cmp_ = cm if same else (comp(mpb, 'r') if 'mp' in unmoved else [])
+    # tw: a mate bound to a long leftover would be its first refill, hence (C4) adjacent to the vertex that left it:
+    # ym (ymp) sits in part 1 in a K3 component, adjacent to the two ends of that leftover and to the mate
+    tws = []
+    if tw and cm and mb == 'P4': tws.append(('ym', cm, ['m'] + (['mp'] if same and 'mp' in unmoved else [])))
+    if tw and cmp_ and not same and mpb == 'P4': tws.append(('ymp', cmp_, ['mp']))
+    names = ['c0', 'c1', 'c2', 'c3', 'c4', 'x', 'm', 'mp', 'u', 'up', 'w'] + cm + ([] if same else cmp_) + [t_[0] for t_ in tws]
+    h = Hist(names, M); ix = h.ix; mdl = h.m
+    for yn, cc, mates in tws:
+        h.edge(yn, cc[0]); h.edge(yn, cc[-1]); h.edge(yn, cc[1], 0); h.edge(yn, cc[2], 0)
+        for mt in mates: h.edge(yn, mt)
+    for c_, v in (('c1', 1), ('c2', 1), ('c3', 1), ('c0', 0), ('c4', 0)): h.edge('x', c_, v)
+    h.edge('c2', 'c1'); h.edge('c2', 'c3'); h.edge('c2', 'c0', 0); h.edge('c2', 'c4', 0)
+    h.edge('x', 'u', 1)
+    Z = ['c3', 'c4', 'c0', 'c1']; other = ([cm] if cm else []) + ([cmp_] if cmp_ and not same else [])
+    if cm: h.edge('m', cm[0]); h.edge('m', cm[-1])
+    if cmp_: h.edge('mp', cmp_[0]); h.edge('mp', cmp_[-1])
+    s3 = {k: 2 for k in Z + [y_ for o in other for y_ in o]}
+    yp = {t_[0]: 1 for t_ in tws}
+    if 'B' in moments:
+        B = h.state('B', part=dict(c2=1, x=0, m=0, mp=0, up=2, w=2, **s3, **yp), unc='u', active=['w', 'u', 'up'], kind='cyc',
+                    cyc=['w', 'u', 'up'], comps=[Z] + other)
+        vBw = [v for v in h.views(B) if v['unc'] == ix['w']][0]
+        mdl.Add(h.d(vBw, ix['w'], wpart) == 3); mdl.Add(h.d(vBw, ix['w'], 1 - wpart) == 4)
+        mdl.Add(h.CL[ix['c2'], B['t']] == 1); mdl.Add(h.CL[ix['x'], B['t']] == 1)
+        for yn in yp: mdl.Add(h.CL[ix[yn], B['t']] == 1)
+    if 'K' in moments:
+        K = h.state('K', part=dict(c2=1, x=0, m=0, mp=0, up=2, w=2, **s3, **yp), unc='u', active=['u', 'x', 'm', 'mp'], kind='K4', apart=0,
+                    comps=[Z, ['w', 'up']] + other, same='B' if 'B' in moments else None)
+        for vw in h.views(K):
+            a_ = vw['unc']
+            if a_ != ix['u'] and (a_ == ix['x'] or h.names[a_] in unmoved): mdl.Add(h.d(vw, a_, 1) >= 4)
+        mdl.Add(h.CL[ix['c2'], K['t']] == 1)
+        for yn in yp: mdl.Add(h.CL[ix[yn], K['t']] == 1)
+        h.edge('u', 'w'); h.edge('u', 'up')
+    if 'C' in moments:
+        C = h.state('C', part=dict(c2=1, m=0, mp=0, u=0, up=2, w=2, **s3, **yp), unc='x', active=['x', 'c3', 'c4', 'c0', 'c1'], kind='cyc',
+                    cyc=['x', 'c3', 'c4', 'c0', 'c1'], comps=[['w', 'up']] + other)
+        mdl.Add(h.CL[ix['c2'], C['t']] == 1); mdl.Add(h.CL[ix['u'], C['t']] == 1)
+        for yn in yp: mdl.Add(h.CL[ix[yn], C['t']] == 1)
+    return h
+
+def CAN(M, ux='c1', moments='ABKC', unmoved=('n', 'np'), xun=('m', 'mp'), c1part=1, wpart=0):
+    """Canonical exit (the vertex next to the entrant leaves). Fresh path club c1 c2 c3 c4; e enters from the K4
+    E = {u, e, n, np} of part 0 (S3F fails there), c1 leaves, and the first refill is by x, which then is adjacent to
+    e, c2 and (C4) c1, and lies in a K3 club X = {x, m, mp} of part 1.
+    ux = 'c1': c1 itself arrives at X and x enters at once (x is a pure twin).
+    ux = 'tri': c1 goes to part c1part; later ux, out of a triangle w ux up of P3 (w from part wpart), arrives at X.
+    Moments: A (E active), B (cycle active, c1 leaving), K (K4 at X, S3F fails), C (x has entered)."""
+    tri = ux == 'tri'
+    names = ['c1', 'c2', 'c3', 'c4', 'e', 'u', 'n', 'np', 'x', 'm', 'mp'] + (['ux', 'up', 'w'] if tri else [])
+    h = Hist(names, M); ix = h.ix; mdl = h.m
+    h.clique(['x', 'm', 'mp'])
+    for c_, v in (('e', 1), ('c1', 1), ('c2', 1), ('c3', 0), ('c4', 0)): h.edge('x', c_, v)
+    for c_, v in (('c1', 1), ('c4', 1), ('c2', 0), ('c3', 0)): h.edge('e', c_, v)
+    P = ['c1', 'c2', 'c3', 'c4']; Z = ['c2', 'c3', 'c4', 'e']
+    t3 = dict(ux=2, up=2, w=wpart) if tri else {}
+    if 'A' in moments:
+        A = h.state('A', part=dict(c1=2, c2=2, c3=2, c4=2, e=0, n=0, np=0, x=1, m=1, mp=1, **t3), unc='u', active=['u', 'e', 'n', 'np'],
+                    kind='K4', apart=0, comps=[P] + ([['ux', 'up']] if tri else []))
+        for vw in h.views(A):
+            a_ = vw['unc']
+            if a_ == ix['e'] or h.names[a_] in unmoved: mdl.Add(h.d(vw, a_, 1) >= 4)
+        mdl.Add(h.CL[ix['x'], A['t']] == 1)
+    if 'B' in moments:
+        B = h.state('B', part=dict(e=2, c2=2, c3=2, c4=2, u=0, n=0, np=0, x=1, m=1, mp=1, **t3), unc='c1', active=['e', 'c1', 'c2', 'c3', 'c4'],
+                    kind='cyc', cyc=['e', 'c1', 'c2', 'c3', 'c4'], comps=[['ux', 'up']] if tri else [])
+        vB = [v for v in h.views(B) if v['unc'] == ix['c1']][0]
+        mdl.Add(h.d(vB, ix['c1'], c1part) == 3)
+        mdl.Add(h.CL[ix['x'], B['t']] == 1)
+    if not tri:
+        if 'K' in moments:
+            K = h.state('K', part=dict(e=2, c2=2, c3=2, c4=2, u=0, n=0, np=0, x=1, m=1, mp=1), unc='c1', active=['c1', 'x', 'm', 'mp'],
+                        kind='K4', apart=1, comps=[Z], same='B' if 'B' in moments else None)
+            for vw in h.views(K):
+                a_ = vw['unc']
+                if a_ == ix['x'] or h.names[a_] in xun: mdl.Add(h.d(vw, a_, 0) >= 4)
+        if 'C' in moments:
+            C = h.state('C', part=dict(e=2, c2=2, c3=2, c4=2, u=0, n=0, np=0, c1=1, m=1, mp=1), unc='x', active=['x', 'c2', 'c3', 'c4', 'e'],
+                        kind='cyc', cyc=['x', 'c2', 'c3', 'c4', 'e'])
+            mdl.Add(h.CL[ix['c1'], C['t']] == 1)
+    else:
+        h.edge('x', 'ux', 1); h.edge('x', 'up', 0)
+        if 'T' in moments:
+            T = h.state('T', part=dict(e=2, c2=2, c3=2, c4=2, u=0, n=0, np=0, x=1, m=1, mp=1, c1=c1part, up=2, w=2), unc='ux',
+                        active=['w', 'ux', 'up'], kind='cyc', cyc=['w', 'ux', 'up'], comps=[Z])
+            mdl.Add(h.CL[ix['c1'], T['t']] == 1); mdl.Add(h.CL[ix['x'], T['t']] == 1)
+        if 'K' in moments:
+            K = h.state('K', part=dict(e=2, c2=2, c3=2, c4=2, u=0, n=0, np=0, x=1, m=1, mp=1, c1=c1part, up=2, w=2), unc='ux',
+                        active=['ux', 'x', 'm', 'mp'], kind='K4', apart=1, comps=[Z, ['w', 'up']], same='T' if 'T' in moments else None)
+            for vw in h.views(K):
+                a_ = vw['unc']
+                if a_ == ix['x'] or h.names[a_] in xun: mdl.Add(h.d(vw, a_, 0) >= 4)
+            mdl.Add(h.CL[ix['c1'], K['t']] == 1)
+        if 'C' in moments:
+            C = h.state('C', part=dict(e=2, c2=2, c3=2, c4=2, u=0, n=0, np=0, ux=1, m=1, mp=1, c1=c1part, up=2, w=2), unc='x',
+                        active=['x', 'c2', 'c3', 'c4', 'e'], kind='cyc', cyc=['x', 'c2', 'c3', 'c4', 'e'], comps=[['w', 'up']])
+            mdl.Add(h.CL[ix['c1'], C['t']] == 1); mdl.Add(h.CL[ix['ux'], C['t']] == 1)
+    return h
+
+def PURE4(M, last=10, s3f='all', only=None):
+    """Canonical exit, every refill an immediate swap: e enters the fresh path club c1 c2 c3 c4 from E = {u, e, n, np}
+    (part 0); c_j leaves and arrives at the club X_j = {x_j, a_j, b_j} (parts 1, 0, 1), x_j enters at once; finally c4
+    arrives at {u, n, np} and n enters: the cycle n e x1 x2 x3 has no unmoved vertex. Ten consecutive moments.
+    last: number of moments to model. s3f: 'all' = S3F fails for every unmoved member of every K4, 'x' = only for the
+    member that enters P3."""
+    names = ['c1', 'c2', 'c3', 'c4', 'e', 'u', 'n', 'np', 'x1', 'a1', 'b1', 'x2', 'a2', 'b2', 'x3', 'a3', 'b3']
+    h = Hist(names, M); ix = h.ix; mdl = h.m
+    base = dict(c1=2, c2=2, c3=2, c4=2, e=0, u=0, n=0, np=0, x1=1, a1=1, b1=1, x2=0, a2=0, b2=0, x3=1, a3=1, b3=1)
+    def st(name, upd, unc, active, kind, comps=(), same=None, apart=None):
+        base.update(upd); part = {k: v for k, v in base.items() if k != unc}
+        return h.state(name, part=part, unc=unc, active=active, kind=kind, cyc=active if kind == 'cyc' else None, comps=comps, same=same, apart=apart)
+    def fail(S, who, q):
+        for vw in h.views(S):
+            if h.names[vw['unc']] in who: mdl.Add(h.d(vw, vw['unc'], q) >= 4)
+    seq = [
+        ('S0', {}, 'u', ['u', 'e', 'n', 'np'], 'K4', [['c1', 'c2', 'c3', 'c4']], None, 0, ('e', 'n', 'np'), 1),
+        ('S1', dict(e=2), 'c1', ['e', 'c1', 'c2', 'c3', 'c4'], 'cyc', [], None, None, (), None),
+        ('S2', {}, 'c1', ['c1', 'x1', 'a1', 'b1'], 'K4', [['c2', 'c3', 'c4', 'e']], 'S1', 1, ('x1', 'a1', 'b1'), 0),
+        ('S3', dict(c1=1, x1=2), 'c2', ['x1', 'c2', 'c3', 'c4', 'e'], 'cyc', [], None, None, (), None),
+        ('S4', {}, 'c2', ['c2', 'x2', 'a2', 'b2'], 'K4', [['c3', 'c4', 'e', 'x1']], 'S3', 0, ('x2', 'a2', 'b2'), 1),
+        ('S5', dict(c2=0, x2=2), 'c3', ['x2', 'c3', 'c4', 'e', 'x1'], 'cyc', [], None, None, (), None),
+        ('S6', {}, 'c3', ['c3', 'x3', 'a3', 'b3'], 'K4', [['c4', 'e', 'x1', 'x2']], 'S5', 1, ('x3', 'a3', 'b3'), 0),
+        ('S7', dict(c3=1, x3=2), 'c4', ['x3', 'c4', 'e', 'x1', 'x2'], 'cyc', [], None, None, (), None),
+        ('S8', {}, 'c4', ['c4', 'n', 'u', 'np'], 'K4', [['e', 'x1', 'x2', 'x3']], 'S7', 0, ('n', 'np'), 1),
+        ('S9', dict(c4=0, n=2), 'e', ['n', 'e', 'x1', 'x2', 'x3'], 'cyc', [], None, None, (), None)]
+    done = set()
+    for name, upd, unc, active, kind, comps, same, apart, who, q in seq[:last]:
+        if only and name not in only: base.update(upd); continue
+        S = st(name, upd, unc, active, kind, comps, same if same in done else None, apart); done.add(name)
+        if who: fail(S, [w_ for w_ in who if s3f == 'all' or w_ in s3f.split('+')], q)
+    return h
+
+def EXH(M, order, twin=(1, 1, 1, 1), L=4):
+    """One moment: the path club v1..vL (L = 4) has been exhausted. e1 entered first; then, in the given order of
+    positions, v_p left and r_p entered in its place. Final active cycle e1 r1 .. rL, every vertex moved; v1..vL sit in
+    3-parts. Edges forced by the history: r_p ~ the occupants of the two neighbouring positions at its entry (so
+    r_p ~ v_q if the neighbouring position q was replaced later); v_p v_{p+1}; e1 ~ v1, vL; r_p ~ v_p if that refill
+    was a twin move (twin[p-1] = 1). Non-edges: r_p entered with exactly two P3-neighbours, v_p left with exactly two."""
+    pos = list(range(1, L + 1)); when = {p: order.index(p) for p in pos}
+    names = ['e1'] + [f'r{p}' for p in pos] + [f'v{p}' for p in pos]
+    h = Hist(names, M); mdl = h.m; ix = h.ix
+    for p in pos[:-1]: h.edge(f'v{p}', f'v{p+1}')
+    for p in pos:
+        for q in pos:
+            if abs(p - q) > 1 and p < q: h.edge(f'v{p}', f'v{q}', 0)
+    h.edge('e1', 'v1'); h.edge('e1', f'v{L}')
+    for p in pos[1:-1]: h.edge('e1', f'v{p}', 0)
+    for p in pos:
+        if twin[p - 1]: h.edge(f'r{p}', f'v{p}')
+        for q in pos:
+            if q == p: continue
+            if abs(p - q) == 1: h.edge(f'r{p}', f'v{q}', 1 if when[q] > when[p] else None) if when[q] > when[p] else None
+            elif when[q] > when[p]: h.edge(f'r{p}', f'v{q}', 0)       # v_q was on the cycle, not next to position p, when r_p entered
+    part = {f'r{p}': 2 for p in pos}; part.update({f'v{p}': None for p in pos})
+    return h, part
+
 def TW(M, slots, pure=True):
     """one moment: C5 active, a twin at each listed slot (sanity check against xch.py)"""
     names = ['c0', 'c1', 'c2', 'c3', 'c4'] + [f'x{i}' for i in slots]
@@ -70,6 +233,30 @@ if __name__ == '__main__':
     a = dict(x.split('=') for x in sys.argv[2:]); name = sys.argv[1]; M = int(a.get('M', 18))
     if name == 'H0': h = H0(M, wpart=int(a.get('W', 1)), unmoved=tuple(x for x in a.get('UNMOVED', 'm,mp').split(',') if x), moments=a.get('MOM', 'ABKC'), s3f=a.get('S3F', '1') == '1',
                             x2=int(a['X2']) if 'X2' in a else None, bind=tuple(tuple(b.split(':')) for b in a['BIND'].split(',')) if a.get('BIND') else ())
+    elif name == 'W': h = W(M, mb=a.get('MB', 'P4'), mpb=a.get('MPB', 'P4'), same=a.get('SAME', '0') == '1', moments=a.get('MOM', 'BKC'),
+                            wpart=int(a.get('W', 1)), unmoved=tuple(x for x in a.get('UNMOVED', 'm,mp').split(',') if x), tw=a.get('TWN', '0') == '1')
+    elif name == 'CAN': h = CAN(M, ux=a.get('UX', 'c1'), moments=a.get('MOM', 'ABKC' if a.get('UX', 'c1') == 'c1' else 'ABTKC'),
+                              unmoved=tuple(x for x in a.get('UNMOVED', 'n,np').split(',') if x), xun=tuple(x for x in a.get('XUN', 'm,mp').split(',') if x),
+                              c1part=int(a.get('C1', 1)), wpart=int(a.get('W', 0)))
+    elif name == 'PURE4': h = PURE4(M, last=int(a.get('LAST', 10)), s3f=a.get('S3F', 'all'), only=a['ONLY'].split('+') if 'ONLY' in a else None)
+    elif name == 'EXH':
+        import itertools
+        L = int(a.get('L', 4)); orders = [tuple(int(x) for x in a['ORDER'])] if 'ORDER' in a else [o for o in itertools.permutations(range(1, L + 1)) if o <= tuple(L + 1 - x for x in o)]
+        tw = tuple(int(x) for x in a.get('TWIN', '1' * L)); res = {}
+        for o in orders:
+            out = []
+            for parts in itertools.product((0, 1), repeat=L):
+                if parts[0] == 1: continue
+                h, part = EXH(M, o, tw, L)
+                for p, pp in zip(range(1, L + 1), parts): part[f'v{p}'] = pp
+                cyc = ['e1'] + [f'r{p}' for p in range(1, L + 1)]
+                st = h.state('F', part=part, unc='e1', active=cyc, kind='cyc', cyc=cyc)
+                for p in range(1, L + 1): h.m.Add(h.CL[h.ix[f'v{p}'], 0] == 1)
+                r = h.run(kmax=int(a.get('KMAX', 2)), rounds=int(a.get('ROUNDS', 300)), quiet=True, out=a.get('OUT'))
+                out.append(r)
+                if r != 'INFEASIBLE' and 'ALL' not in a: break
+            res[o] = out; print('order', o, out, flush=True)
+        sys.exit()
     elif name == 'TW':
         slots = [int(x) for x in a.get('SLOTS', '1,2,3,4').split(',')]; res = {}
         import itertools
