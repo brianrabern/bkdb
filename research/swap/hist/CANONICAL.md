@@ -312,6 +312,17 @@ arrives and n enters. Let e be uncoloured after the entry of n; it has α1 and 2
   Γ = {np, c_j, w_c} (the other end c_j of the club sits in np's component); e ≁ α2, α3; and the three P_1-neighbours
   of n other than np form one component not containing np.
 
+**More about the configuration left** (same assumptions; argued). np ~ c_j with c_j in P3 at t0, so np was bound to
+the club itself: np ~ c_1, c_L. An end that leaves for P_0 while np is still there arrives at {α1, n, np} (Pin) and
+is adjacent to n, against Lemma H; c_1 leaves before np does. So **c_1 is the end in P_1 (in Γ) and c_L the end in
+P_0 (in T_0), and c_L leaves after np.** c_1 arrived at the component {x_1, m, m′} of x_1 (Pin, twin); w_c ∈ Γ never
+moved, so w_c ∈ {m, m′}; e then has two neighbours in that K3 component at t0 and is joined to it. Hence
+**{e, c_1, x_1, w_c, w_d} is a K5**, where {x_1, w_c, w_d} is the club of x_1 and w_d is one of the two vertices of
+T_0 other than c_L. np is adjacent to e, c_1, w_c and to exactly one of x_1, w_d... if to both, K6. Two histories
+remain: x_1 enters at once and np later arrives at {c_1, w_c, w_d} (then np ~ w_d, and np ≁ x_1 is needed); or w_d
+leaves first and the arrival that releases x_1 is np itself (then np ~ x_1, and np ≁ w_d is needed).
+Every neighbour of e and of np is now named, so this is a small fully named scenario.
+
 ## 12. Where path-club exhaustion stands under canonical exit
 
 Exhaustion of c_1 … c_L (L ≥ 4) by n needs: n a mate of e (Lemma R); n bound to another club B (Lemma H, twin
