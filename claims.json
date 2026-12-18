@@ -1061,7 +1061,7 @@
    "research/swap/hist/logs/sigma_reruns.log"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "The solver-side sigma expression is asserted equal to the witness count whenever a cut is added. Exchanges move at most two named P3 vertices out and named 3-part vertices in; 3-part to 3-part moves and two-step exchanges are not covered. Earlier CLEAN results (H0, CAN, W P4+P4) were not rerun with it."
+  "notes": "The solver-side sigma expression is asserted equal to the witness count whenever a cut is added. Exchanges move at most two named P3 vertices out and named 3-part vertices in; 3-part to 3-part moves and two-step exchanges are not covered. Earlier CLEAN results (H0, CAN, W P4+P4) were not rerun with it. Later the same day: recolourings that colour every vertex (5,550 reports on random graphs, all verified proper) and the component form of Lemma 5(a) were added; self-test now 0 false reports on 9,521 size-maximum and 4,607 sigma-minimum partitions."
  },
  {
   "slug": "mode-I-np-first-impossible",
@@ -1077,6 +1077,24 @@
    "research/swap/hist/logs/CLO_Ib_P4_full_round0.log"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Argued by one author, read by nobody. Uses the component form of Lemma 5(a): with exactly 4 neighbours in a 3-part, three lie in one component. Computed for one sub-case only (four-moment skeleton, B on four vertices whole at the last cycle, all neighbours of e and n named): every placement INFEASIBLE in round 0, the last 15 only with the component form of Lemma 5(a) added to the engine that day."
+  "notes": "Argued by one author, read by nobody. Uses the component form of Lemma 5(a): with exactly 4 neighbours in a 3-part, three lie in one component. Computed for one sub-case only (four-moment skeleton, B on four vertices whole at the last cycle, all neighbours of e and n named): every placement INFEASIBLE in round 0, the last 15 only with the component form of Lemma 5(a) added to the engine that day. The configuration left in the other order is excluded by Proposition F (path-club-not-exhausted-twin)."
+ },
+ {
+  "slug": "path-club-not-exhausted-twin",
+  "status": "argued",
+  "statement": "Theorem T: G 9-critical, Delta = 9, size-first (3,3,2) partition, move sequence under S3F, the K2 preference and canonical exit. A fresh path club on L >= 4 vertices whose first refill is a twin move (x_1 ~ c_1) is never exhausted. Chain: Lemma R, Lemma H, Proposition D, Propositions E and F (F: when np leaves second, at that moment np can be put into P3 and e moved to its former part, an 8-colouring). omega <= 5 is not used.",
+  "depends": [
+   "canonical-exit",
+   "returning-mate-other-club",
+   "mode-II-impossible",
+   "mode-I-np-first-impossible"
+  ],
+  "files": [
+   "research/swap/hist/CANONICAL.md",
+   "research/swap/hist/logs/LEFT_M16.log",
+   "docs/STOCKTAKE_2026-12-18.md"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Argued by one author in one day; read by nobody. Proposition F computed for the single moment it uses when e has no further neighbour in its former part (INFEASIBLE); with one further neighbour the engine cannot certify the re-homing and the hand argument is the only support. Open: first refill not a twin move (then n may be bound to the club itself and E, F must be redone); the K2-club lemma with long cycles present."
  }
 ]

@@ -1,0 +1,4 @@
+# Proposition F at the moment np leaves (scen.py LEFT), M=16
+LEFT: round 1 INFEASIBLE | exchange nogoods 138 | catalogue nogoods 7 | 0s
+LEFT, HIST_OFF=col (colouring exchanges off): round 1 INFEASIBLE | exchange nogoods 142 | catalogue nogoods 7 | 0s
+LEFT EXTRA=1 (e has a third neighbour in part 0; the engine's placement rule needs at most 2): CLEAN (consistent candidate) 7s

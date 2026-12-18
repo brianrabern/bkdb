@@ -276,6 +276,21 @@ class Hist:
                     if uy > 1: continue
                     if with_y and k == 0:                    # the uncoloured vertex fits into P3: a proper 8-colouring
                         out.append(dict(vw=vw, OUT=[], with_y=True, IN=[], place=[])); continue
+                    if with_y and 'col' not in OFF:          # ... or fits once OUT has been re-homed: also an 8-colouring
+                        hit = False
+                        for order in itertools.permutations(OUT):
+                            for parts in itertools.product((0, 1), repeat=k):
+                                info = []
+                                for idx, (o, P) in enumerate(zip(order, parts)):
+                                    add = [o2 for o2, P2 in zip(order[:idx], parts[:idx]) if P2 == P and o2 in adj[o]]
+                                    if d3(o, P) + len(add) > 2: break
+                                    info.append((o, P, len(add)))
+                                else:
+                                    out.append(dict(vw=vw, OUT=list(OUT), with_y=True, IN=[], place=info)); hit = True; break
+                            if hit: break
+                        if hit:
+                            if len(out) >= limit: return out
+                            continue
                     cand = [p for p in outside if xch.bipartite(b0 | {p}, adj)]
                     need = k + 1 - (1 if with_y else 0)
                     for INo in itertools.combinations(cand, need):

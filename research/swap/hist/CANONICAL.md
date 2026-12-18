@@ -323,15 +323,49 @@ remain: x_1 enters at once and np later arrives at {c_1, w_c, w_d} (then np ~ w_
 leaves first and the arrival that releases x_1 is np itself (then np ~ x_1, and np ≁ w_d is needed).
 Every neighbour of e and of np is now named, so this is a small fully named scenario.
 
-## 12. Where path-club exhaustion stands under canonical exit
+**Proposition F.** The configuration left cannot occur either; so the order (e, np, n) is impossible.
 
-Exhaustion of c_1 … c_L (L ≥ 4) by n needs: n a mate of e (Lemma R); n bound to another club B (Lemma H, twin
-first refill); not mode II (Proposition D); not the order (np, e, n) (Proposition E, B long); and in the order
-(e, np, n) the single configuration above. Everything is argued by one author and unread.
+*Proof.* Look at the moment τ when np leaves: the K4 {α2, α1, n, np} is active, np unmoved. np moves to P_1, so it
+has exactly 3 neighbours there and 3 in P_0, hence exactly 3 in P3: e, c_L (still in P3, as c_L leaves after np)
+and one more vertex g. g is not an original vertex of the club (at t0 the P3-neighbours of np were c_1 and c_L only).
+Take np uncoloured, put np into P3 and move e into P_0.
+* (P3 − e) + np is bipartite. The club's component is a leftover in which e separates the remaining originals
+  (c_L's side) from the entrants; g is not on c_L's side, so c_L and g lie in different components of P3 − e.
+* P_0 + e is 3-colourable. e ≁ α2, so in the K3 component {α2, α1, n} it has the two neighbours α1, n and can take
+  the colour of α2; its other neighbours in P_0 are among w_d, w_e, in other components, which can be recoloured so
+  that neither has that colour.
+Every vertex is now coloured: G is 8-colourable. ∎
 
-## 13. Next
+Computed (`scen.py LEFT`, that single moment, `logs/LEFT_M16.log`): INFEASIBLE when e has no further neighbour in
+P_0. With one further neighbour the engine reports a consistent candidate, because it only re-homes a vertex where
+it has at most 2 neighbours; that case rests on the second bullet above.
 
-1. The configuration left in §11 (hand, or a fully named scenario: N(e) and N(n) are known vertex by vertex).
-2. A second reading of Lemma H and Propositions D, E.
-3. Remove the two assumptions: refills that are not twin moves, and B a K2 club without the K2 preference.
-4. Two-step exchanges in the engine, so that Proposition D's argument is found by machine.
+## 12. The statement reached
+
+**Theorem T (argued by one author; unread; parts computed).** Let G be 9-critical with Δ = 9, with a size-first
+(3,3,2) partition, and run a move sequence under S3F, the K2 preference (§8) and canonical exit (§2). Let a fresh
+path club on L ≥ 4 vertices be entered, and suppose its first refill is a twin move (x_1 ~ c_1). Then the club is
+never exhausted.
+
+Chain: Lemma R (the exhausting vertex n is a mate of the first entrant e) → Lemma H (n is bound to another club B)
+→ Proposition D (n is alone unmoved in its K4) → Propositions E, F (neither order of the two earlier departures
+from {e, n, np} is possible). ω ≤ 5 is not used anywhere in this chain.
+
+## 13. What is still open for path clubs
+
+**(a) First refill not a twin move.** By C1 this needs two neighbours of c_1 to enter P3, at odd distance in one
+other component, between the exit of c_1 and its refill; so some other leftover is refilled in that window, and it
+cannot be the first refill of the whole sequence. Only Lemma H uses the twin assumption. Without it, n may be bound
+to the club itself (n ~ c_1, c_L), and then (argued): c_1 moves to P_1, to a club containing two of e's
+P_1-neighbours; n's component is not active between the exits of c_1 and c_L; e has 4 neighbours in P_0 on every
+cycle from the first refill on, so one of its P_1-neighbours has moved to P_0 before that refill; Proposition D
+still excludes mode II. Propositions E and F have to be redone for this case.
+
+**(b) Engine.** Proposition D is not machine-checked (needs an exchange followed by Lemma 4). The placement rule
+(at most 2 neighbours) could be widened to "at most 2 neighbours in each component".
+
+## 14. Next
+
+1. Case (a): redo E and F with n bound to the club itself.
+2. A second reading of Lemmas R, G, H and Propositions C–F.
+3. The K2-club lemma with long cycles present and with these rules (see `docs/STOCKTAKE_2026-12-18.md`).
