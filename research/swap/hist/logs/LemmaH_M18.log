@@ -1,0 +1,6 @@
+# Lemma H, step (i): c1 arrives at {u, n, np} (so n ~ c1), moments A, B, K, consecutive:
+CAN UX=E: round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+# Lemma H, steps (ii)-(v): c1 arrives at x1's club, x1 enters at once, n ~ c1, n not adjacent to x1, n's P3-neighbours at the end are c4, e only; consecutive:
+CAN UX=c1 NCL=1: round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+same, HIST_OFF=S: round 0 SAT | used 11 | exchanges 132 | reducible/K6 9 | 3s | ('A', 'u
+same without NCL (control, round 0 only): round 0 SAT | used 12 | exchanges 44 | reducible/K6 0 | 3s | ('A', 'un

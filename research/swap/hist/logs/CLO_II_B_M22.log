@@ -1,0 +1,4 @@
+CLO CP=1010:
+CLEAN (consistent candidate) 324s
+CLO CP=0101:
+round 15 SAT | used 22 | exchanges 145 | reducible/K6 7 | 241s | ('L', 'unc', 'c4', 'OUT', [], 'IN', ['f14'], False)

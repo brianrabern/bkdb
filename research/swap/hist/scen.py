@@ -105,7 +105,7 @@ def W(M, mb='P4', mpb='P4', same=False, moments='BKC', wpart=1, unmoved=('m', 'm
         for yn in yp: mdl.Add(h.CL[ix[yn], C['t']] == 1)
     return h
 
-def CAN(M, ux='c1', moments='ABKC', unmoved=('n', 'np'), xun=('m', 'mp'), c1part=1, wpart=0):
+def CAN(M, ux='c1', moments='ABKC', unmoved=('n', 'np'), xun=('m', 'mp'), c1part=1, wpart=0, ncl=False):
     """Canonical exit (the vertex next to the entrant leaves). Fresh path club c1 c2 c3 c4; e enters from the K4
     E = {u, e, n, np} of part 0 (S3F fails there), c1 leaves, and the first refill is by x, which then is adjacent to
     e, c2 and (C4) c1, and lies in a K3 club X = {x, m, mp} of part 1.
@@ -120,6 +120,18 @@ def CAN(M, ux='c1', moments='ABKC', unmoved=('n', 'np'), xun=('m', 'mp'), c1part
     for c_, v in (('c1', 1), ('c4', 1), ('c2', 0), ('c3', 0)): h.edge('e', c_, v)
     P = ['c1', 'c2', 'c3', 'c4']; Z = ['c2', 'c3', 'c4', 'e']
     t3 = dict(ux=2, up=2, w=wpart) if tri else {}
+    if ncl:                                                # Lemma H: the mate n is adjacent to c1 and not to x1
+        h.edge('n', 'c1'); h.edge('n', 'x', 0)
+    if ux == 'E':                                          # Lemma H (i): c1 arrives at {u, n, np}
+        A = h.state('A', part=dict(c1=2, c2=2, c3=2, c4=2, e=0, n=0, np=0, x=1, m=1, mp=1), unc='u', active=['u', 'e', 'n', 'np'],
+                    kind='K4', apart=0, comps=[P])
+        for vw in h.views(A):
+            if h.names[vw['unc']] in ('e', 'n', 'np'): mdl.Add(h.d(vw, vw['unc'], 1) >= 4)
+        B = h.state('B', part=dict(e=2, c2=2, c3=2, c4=2, u=0, n=0, np=0, x=1, m=1, mp=1), unc='c1', active=['e', 'c1', 'c2', 'c3', 'c4'],
+                    kind='cyc', cyc=['e', 'c1', 'c2', 'c3', 'c4'])
+        K = h.state('K', part=dict(e=2, c2=2, c3=2, c4=2, u=0, n=0, np=0, x=1, m=1, mp=1), unc='c1', active=['c1', 'u', 'n', 'np'],
+                    kind='K4', apart=0, comps=[Z], same='B')
+        return h
     if 'A' in moments:
         A = h.state('A', part=dict(c1=2, c2=2, c3=2, c4=2, e=0, n=0, np=0, x=1, m=1, mp=1, **t3), unc='u', active=['u', 'e', 'n', 'np'],
                     kind='K4', apart=0, comps=[P] + ([['ux', 'up']] if tri else []))
@@ -144,6 +156,7 @@ def CAN(M, ux='c1', moments='ABKC', unmoved=('n', 'np'), xun=('m', 'mp'), c1part
             C = h.state('C', part=dict(e=2, c2=2, c3=2, c4=2, u=0, n=0, np=0, c1=1, m=1, mp=1), unc='x', active=['x', 'c2', 'c3', 'c4', 'e'],
                         kind='cyc', cyc=['x', 'c2', 'c3', 'c4', 'e'])
             mdl.Add(h.CL[ix['c1'], C['t']] == 1)
+            if ncl: mdl.Add(h.U[ix['n'], 2, C['t']] == 0); mdl.Add(h.CL[ix['n'], C['t']] == 1)
     else:
         h.edge('x', 'ux', 1); h.edge('x', 'up', 0)
         if 'T' in moments:
@@ -196,6 +209,44 @@ def PURE4(M, last=10, s3f='all', only=None):
         if who: fail(S, [w_ for w_ in who if s3f == 'all' or w_ in s3f.split('+')], q)
     return h
 
+def CLO(M, cp=(1, 0, 1, 0), mode='II', bmode='B', pb=(1, 1), moments='ALTF'):
+    """Closure of a canonically consumed path club c1..c4 (CANONICAL.md, sections 8-9). The exhausting entrant n is an
+    unmoved mate of the first entrant e, bound at the start to another club B = {b1, b2} (a K2 club here).
+    Moments: A (E = {u, e, n, np} active, e about to enter), L (last cycle x3 c4 e x1 x2 active, c4 about to leave),
+    T (the K4 {w, n, u, np} active: mode II, np unmoved; w arrives from part 1), F (n has entered: all five moved).
+    cp: parts of c1..c4 after they left. bmode 'B': b1, b2 both still in P3 at L. pb: parts of b1, b2 at T.
+    Nothing between the moments is modelled (unnamed neighbours may move)."""
+    names = ['c1', 'c2', 'c3', 'c4', 'e', 'u', 'n', 'np', 'x1', 'x2', 'x3', 'b1', 'b2', 'w']
+    h = Hist(names, M); ix = h.ix; mdl = h.m
+    for b_ in ('b1', 'b2'): h.edge('n', b_)
+    for c_ in ('c1', 'c2', 'c3', 'c4'): h.edge('n', c_, 0)
+    for a_, b_, v in (('x1', 'c1', 1), ('x1', 'c2', 1), ('x2', 'c3', 1), ('x3', 'c4', 1), ('x1', 'c3', 0), ('x1', 'c4', 0), ('x2', 'c4', 0)):
+        h.edge(a_, b_, v)
+    def cl(S, who):
+        for k in who: mdl.Add(h.CL[ix[k], S['t']] == 1)
+    def fail(S, who, q):
+        for vw in h.views(S):
+            if h.names[vw['unc']] in who: mdl.Add(h.d(vw, vw['unc'], q) >= 4)
+    if 'A' in moments:
+        A = h.state('A', part=dict(c1=2, c2=2, c3=2, c4=2, b1=2, b2=2, e=0, n=0, np=0, x1=1, x2=0, x3=1, w=1), unc='u',
+                    active=['u', 'e', 'n', 'np'], kind='K4', apart=0, comps=[['c1', 'c2', 'c3', 'c4'], ['b1', 'b2']])
+        fail(A, ('e', 'n', 'np'), 1); cl(A, ('x1', 'x2', 'x3', 'w'))
+    if 'L' in moments:
+        bp = dict(b1=2, b2=2) if bmode == 'B' else dict(b1=pb[0], b2=2)
+        L = h.state('L', part=dict(c1=cp[0], c2=cp[1], c3=cp[2], e=2, x1=2, x2=2, x3=2, u=0, n=0, np=0, w=1, **bp), unc='c4',
+                    active=['x3', 'c4', 'e', 'x1', 'x2'], kind='cyc', cyc=['x3', 'c4', 'e', 'x1', 'x2'],
+                    comps=[['b1', 'b2']] if bmode == 'B' else [['b2']])
+        cl(L, ('c1', 'c2', 'c3', 'n', 'w'))
+    if 'T' in moments:
+        T = h.state('T', part=dict(c1=cp[0], c2=cp[1], c3=cp[2], c4=cp[3], e=2, x1=2, x2=2, x3=2, u=0, n=0, np=0, b1=pb[0], b2=pb[1]), unc='w',
+                    active=['w', 'n', 'u', 'np'], kind='K4', apart=0, comps=[['e', 'x1', 'x2', 'x3']])
+        fail(T, ('n', 'np'), 1); cl(T, ('c1', 'c2', 'c3', 'c4', 'b1', 'b2'))
+    if 'F' in moments:
+        F = h.state('F', part=dict(c1=cp[0], c2=cp[1], c3=cp[2], c4=cp[3], x1=2, x2=2, x3=2, n=2, u=0, w=0, np=0, b1=pb[0], b2=pb[1]), unc='e',
+                    active=['n', 'e', 'x1', 'x2', 'x3'], kind='cyc', cyc=['n', 'e', 'x1', 'x2', 'x3'])
+        cl(F, ('c1', 'c2', 'c3', 'c4', 'b1', 'b2'))
+    return h
+
 def EXH(M, order, twin=(1, 1, 1, 1), L=4):
     """One moment: the path club v1..vL (L = 4) has been exhausted. e1 entered first; then, in the given order of
     positions, v_p left and r_p entered in its place. Final active cycle e1 r1 .. rL, every vertex moved; v1..vL sit in
@@ -237,8 +288,9 @@ if __name__ == '__main__':
                             wpart=int(a.get('W', 1)), unmoved=tuple(x for x in a.get('UNMOVED', 'm,mp').split(',') if x), tw=a.get('TWN', '0') == '1')
     elif name == 'CAN': h = CAN(M, ux=a.get('UX', 'c1'), moments=a.get('MOM', 'ABKC' if a.get('UX', 'c1') == 'c1' else 'ABTKC'),
                               unmoved=tuple(x for x in a.get('UNMOVED', 'n,np').split(',') if x), xun=tuple(x for x in a.get('XUN', 'm,mp').split(',') if x),
-                              c1part=int(a.get('C1', 1)), wpart=int(a.get('W', 0)))
+                              c1part=int(a.get('C1', 1)), wpart=int(a.get('W', 0)), ncl=a.get('NCL', '0') == '1')
     elif name == 'PURE4': h = PURE4(M, last=int(a.get('LAST', 10)), s3f=a.get('S3F', 'all'), only=a['ONLY'].split('+') if 'ONLY' in a else None)
+    elif name == 'CLO': h = CLO(M, cp=tuple(int(x) for x in a.get('CP', '1010')), bmode=a.get('BM', 'B'), pb=tuple(int(x) for x in a.get('PB', '11')), moments=a.get('MOM', 'ALTF'))
     elif name == 'EXH':
         import itertools
         L = int(a.get('L', 4)); orders = [tuple(int(x) for x in a['ORDER'])] if 'ORDER' in a else [o for o in itertools.permutations(range(1, L + 1)) if o <= tuple(L + 1 - x for x in o)]

@@ -1002,5 +1002,36 @@
   ],
   "source": "this project, 2026-12-18",
   "notes": "Negative result: exhaustion is not excluded by a static picture, and Proposition C needs the whole chain. Candidate structures, not graphs."
+ },
+ {
+  "slug": "returning-mate-other-club",
+  "status": "argued",
+  "statement": "Lemma H: under S3F, canonical exit and size-first, if the first refill x_1 of the club c_1..c_L is adjacent to c_1, then the mate n of the first entrant e that would exhaust the club is adjacent to no c_j; its two original P3-neighbours b1, b2 are the ends of another path component B. While n waits its P3-neighbours lie in {e, b1, b2, x_{L-1}}; its component can be active only with three of them present (then S3F moves someone to the other 3-part) or at the exhausting moment. If the mate np is still unmoved in the last K4 {u_T, n, u, np}, then np also closes the same leftover, u_T is one of the four other-part neighbours of e, {e, n, np, u, u_T} is a K5, and b1, b2 lie in the other 3-part. With a preference for K2 entries, B is a long path component and is saturated before the exhaustion.",
+  "depends": [
+   "canonical-exit",
+   "waiting-mate-swap",
+   "first-refill-is-twin"
+  ],
+  "files": [
+   "research/swap/hist/CANONICAL.md",
+   "research/swap/hist/logs/LemmaH_M18.log"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Argued by one author, read by nobody (CANONICAL.md section 8). Computed for the two fully determined scenarios the proof of Lemma H reduces to (INFEASIBLE in round 0, one implementation); the reduction itself is by hand. Uses the Pin: a vertex moving into a 3-part has exactly three neighbours there, a K3 full component."
+ },
+ {
+  "slug": "closure-skeleton-consistent",
+  "status": "computed",
+  "statement": "Scenario CLO (the four moments A, L, T, F of an exhaustion of c1..c4 under canonical exit, mode II, the second club B a K2 club still whole at the last cycle, c1..c4 placed in parts 1,0,1,0) is consistent at M = 22.",
+  "depends": [
+   "history-engine",
+   "returning-mate-other-club"
+  ],
+  "files": [
+   "research/swap/hist/CANONICAL.md",
+   "research/swap/hist/logs/CLO_II_B_1010_M22.json"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Negative result: nothing between the four moments is modelled, so this only says the skeleton is not contradictory. The other nine placements were stopped before finishing. Candidate structure, not a graph."
  }
 ]
