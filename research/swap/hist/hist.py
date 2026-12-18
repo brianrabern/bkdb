@@ -1,0 +1,352 @@
+"""hist.py: several moments of one named graph, linked by moves (size-first partitions).
+
+One graph on M named vertices (plus unnamed neighbours, kept as counts). A scenario lists designated vertices, fixed
+edges and a sequence of MOMENTS. A moment is a (3,3,2) partition of the same graph: every designated vertex has a
+part (0, 1 = the two 3-parts, 2 = the bipartite part P3) or is the uncoloured vertex, and the active component is
+named (a K4 in a 3-part or an odd cycle in P3). Free pool vertices are 3-part vertices that never move; anything
+else that happens between two moments is absorbed by the unnamed counts U[i, part, moment]: between consecutive
+moments an unnamed neighbour may change part, but each at most once over the whole history (every vertex moves at
+most once). So skipping moves between moments is sound.
+
+Every component of P3 that contains a named vertex is closed: all its vertices are designated. This makes the
+exchange check exact (see ../twinall/ADJACENT.md section 1 and ../twinall/xch.py).
+
+Facts imposed at every moment (each holds for every size-first partition; sources in ../twinall/README.md):
+  act   the active component is a K4 / odd cycle and a full component; any of its vertices may be the uncoloured one
+        ("view"); in each view the uncoloured vertex has >= 3, 3, 2 neighbours in the three parts
+  L4    uncoloured vertex with exactly 3 neighbours in another 3-part: they form a K3 full component;
+        with exactly 2 neighbours in P3 (active part not P3): they are the two ends of an even path component
+  6a/5a uncoloured vertex and K3 full components of another 3-part
+  F6    non-active 3-part vertex: at least 3 neighbours in the other 3-part, or at least as many as in its own
+  S     Lemma S in every view of an active cycle
+  X     no admissible exchange enlarges P3 (exact on the named part, CEGAR), which includes C1
+  cat   no K6 and no induced d1-AT catalogue graph among named vertices (CEGAR)
+plus whatever the scenario asserts (S3F at a K4 that sends into P3, etc.).
+
+UNSAT is sound for every pool size M: no fact requires a neighbour to be named.
+"""
+import sys, os, json, time, itertools, networkx as nx
+from ortools.sat.python import cp_model
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'twinall'))
+import twinall, xch
+R = (3, 3, 2)
+OFF = set(os.environ.get('HIST_OFF', '').split(','))        # switch fact groups off (to find which ones a result needs)
+
+class Hist:
+    def __init__(self, names, M):
+        self.m = m = cp_model.CpModel(); self.names = list(names); self.ix = {n: i for i, n in enumerate(names)}
+        self.nd = nd = len(names); self.M = M; self.V = V = range(M); self.D = range(nd)
+        self.E = {}
+        for i in V:
+            for k in V:
+                if i < k: self.E[i, k] = self.E[k, i] = m.NewBoolVar(f'e{i}_{k}')
+        self.free = list(range(nd, M))
+        self.B = {k: m.NewBoolVar(f'b{k}') for k in self.free}
+        self.used = {k: m.NewBoolVar(f'used{k}') for k in self.free}
+        for a, b in zip(self.free, self.free[1:]): m.AddImplication(self.used[b], self.used[a])
+        key = {k: (1 << nd) * self.B[k] + sum((1 << i) * self.E[k, i] for i in self.D) for k in self.free}
+        for a, b in zip(self.free, self.free[1:]): m.Add(key[a] >= key[b]).OnlyEnforceIf(self.used[b])
+        for k in self.free:
+            for i in V:
+                if i != k: m.AddImplication(self.E[i, k], self.used[k])
+            m.AddBoolOr([self.used[k].Not()] + [self.E[k, i] for i in self.D])
+        self.N = {}
+        for i in V:
+            for k in self.free:
+                if i == k: continue
+                for p in (0, 1):
+                    n = m.NewBoolVar(''); l = self.B[k] if p else self.B[k].Not()
+                    m.AddBoolAnd([self.E[i, k], l]).OnlyEnforceIf(n); m.AddBoolOr([self.E[i, k].Not(), l.Not(), n]); self.N[i, k, p] = n
+        self.SP = {}                                   # two free vertices adjacent and in the same part
+        for a in self.free:
+            for b in self.free:
+                if a < b:
+                    s = m.NewBoolVar(''); eq = m.NewBoolVar('')
+                    m.Add(self.B[a] == self.B[b]).OnlyEnforceIf(eq); m.Add(self.B[a] != self.B[b]).OnlyEnforceIf(eq.Not())
+                    m.AddBoolAnd([self.E[a, b], eq]).OnlyEnforceIf(s); m.AddBoolOr([self.E[a, b].Not(), eq.Not(), s]); self.SP[a, b] = self.SP[b, a] = s
+        self.UT = {i: m.NewIntVar(0, 9, f'ut{i}') for i in V}
+        for i in V:
+            deg = sum(self.E[i, k] for k in V if k != i) + self.UT[i]
+            m.Add(deg <= 9)
+            if i < nd: m.Add(deg >= 8)
+            else: m.Add(deg >= 8).OnlyEnforceIf(self.used[i]); m.Add(self.UT[i] == 0).OnlyEnforceIf(self.used[i].Not())
+        self.states = []; self.U = {}; self.W = {}; self.CL = {}; self._re = {}
+    # ---- helpers
+    def ge(self, e, k):
+        b = self.m.NewBoolVar(''); self.m.Add(e >= k).OnlyEnforceIf(b); self.m.Add(e <= k - 1).OnlyEnforceIf(b.Not()); return b
+    def eq(self, e, k):
+        b = self.m.NewBoolVar(''); self.m.Add(e == k).OnlyEnforceIf(b); self.m.Add(e != k).OnlyEnforceIf(b.Not()); return b
+    def imp(self, conds, concl):
+        if any(c is False for c in conds) or any(c is True for c in concl): return
+        self.m.AddBoolOr([c.Not() for c in conds if c is not True] + [c for c in concl if c is not False])
+    def edge(self, a, b, val=1): self.m.Add(self.E[self.ix[a], self.ix[b]] == val)
+    def clique(self, vs):
+        for a, b in itertools.combinations(vs, 2): self.edge(a, b, 1)
+    def adjp(self, vw, i, k, p):
+        """literal: k is a neighbour of i lying in part p in this view (True/False/BoolVar)"""
+        if k < self.nd: return self.E[i, k] if vw['part'].get(k) == p else False
+        return self.N[i, k, p] if p < 2 else False
+    def d(self, vw, i, p):
+        """number of neighbours of i in part p in this view (the uncoloured vertex is in no part)"""
+        terms = [self.E[i, k] for k in self.D if k != i and vw['part'].get(k) == p]
+        if p < 2: terms += [self.N[i, k, p] for k in self.free if k != i]
+        return sum(terms) + self.U[i, p, vw['t']]
+    def dminus(self, vw, i, p, IN):
+        """neighbours of i in part p once the vertices IN are removed"""
+        e = self.d(vw, i, p)
+        for k in IN:
+            l = self.adjp(vw, i, k, p)
+            if l is not False: e = e - l
+        return e
+    def partof(self, vw, k, p):
+        if k < self.nd: return vw['part'].get(k) == p
+        return (self.B[k] if p else self.B[k].Not()) if p < 2 else False
+    def samepart(self, vw, k, j):
+        """literal: j is a neighbour of k in k's own 3-part (both 3-part vertices in this view)"""
+        if k < self.nd and j < self.nd: return self.E[k, j] if vw['part'].get(k) == vw['part'].get(j) and vw['part'].get(k) in (0, 1) else False
+        if k < self.nd: return self.N[k, j, vw['part'][k]] if vw['part'].get(k) in (0, 1) else False
+        if j < self.nd: return self.N[j, k, vw['part'][j]] if vw['part'].get(j) in (0, 1) else False
+        return self.SP[k, j]
+    # ---- moments
+    def state(self, name, part, unc, active, kind, comps=(), cyc=None, apart=None, same=None):
+        # same: name of an earlier moment with the identical partition (another home of the same uncoloured vertex)
+        m = self.m; t = len(self.states); ix = self.ix
+        st = dict(name=name, t=t, part={ix[k]: v for k, v in part.items()}, unc=ix[unc], active=[ix[a] for a in active], kind=kind,
+                  comps=[[ix[a] for a in c] for c in comps], cyc=[ix[a] for a in cyc] if cyc else None, apart=2 if kind == 'cyc' else apart)
+        assert set(st['part']) | {st['unc']} == set(self.D) and st['unc'] not in st['part'], name
+        prev = self.states[-1] if self.states else None
+        t0 = [s_['t'] for s_ in self.states if s_['name'] == same][0] if same else None
+        if same: assert self.states[t0]['part'] == st['part'] and self.states[t0]['unc'] == st['unc'], 'same= needs the identical partition'
+        for i in self.V:
+            if same:
+                for p in range(3): self.U[i, p, t] = self.U[i, p, t0]; self.W[i, p, t] = self.W[i, p, t0]
+                continue
+            for p in range(3):
+                self.U[i, p, t] = m.NewIntVar(0, 9, ''); self.W[i, p, t] = m.NewIntVar(0, 9, '')     # W: of these, still unmoved
+            m.Add(sum(self.U[i, p, t] for p in range(3)) == self.UT[i])
+            if prev is None:
+                for p in range(3): m.Add(self.W[i, p, t] <= self.U[i, p, t])
+            else:                                                  # every unnamed neighbour changes part at most once
+                tp = prev['t']; F = {(p, q): m.NewIntVar(0, 9, '') for p in range(3) for q in range(3) if p != q}
+                for p in range(3):
+                    out_ = sum(F[p, q] for q in range(3) if q != p); in_ = sum(F[q, p] for q in range(3) if q != p)
+                    m.Add(out_ <= self.W[i, p, tp])
+                    m.Add(self.U[i, p, t] == self.U[i, p, tp] - out_ + in_)
+                    m.Add(self.W[i, p, t] == self.W[i, p, tp] - out_)
+        self.states.append(st); base = self.views(st)[0]
+        if kind == 'K4':                                           # the active K4 is a clique
+            for a, b in itertools.combinations(st['active'], 2): m.Add(self.E[a, b] == 1)
+        # closed P3 components: fixed edges inside, nothing else in P3
+        allc = st['comps'] + ([st['cyc']] if st['cyc'] else [])
+        s3 = [k for k in self.D if st['part'].get(k) == 2] + ([st['unc']] if kind == 'cyc' else [])
+        assert sorted(s3) == sorted(x for c in allc for x in c), (name, 'P3 vertices must be listed in comps/cyc')
+        where = {x: (ci, j) for ci, c in enumerate(allc) for j, x in enumerate(c)}
+        for a, b in itertools.combinations(s3, 2):
+            (ca, ja), (cb, jb) = where[a], where[b]; n = len(allc[ca])
+            adj = ca == cb and (abs(ja - jb) == 1 or (st['cyc'] and ca == len(allc) - 1 and abs(ja - jb) == n - 1))
+            m.Add(self.E[a, b] == (1 if adj else 0))
+        for a in s3:
+            m.Add(self.U[a, 2, t] == 0)
+        # clubs (K3 full components of a 3-part) among non-active 3-part vertices
+        three = [k for k in self.V if (k >= self.nd or st['part'].get(k) in (0, 1)) and k not in st['active']]
+        for k in three: self.CL[k, t] = m.NewBoolVar('')
+        for k in three:
+            for p in (0, 1):
+                inp = self.partof(base, k, p)
+                if inp is False: continue
+                c0 = [self.CL[k, t]] + ([] if inp is True else [inp])
+                m.Add(self.d(base, k, p) == 2).OnlyEnforceIf(c0)
+                oth = [j for j in three if j != k]
+                for j in oth:
+                    sj = self.samepart(base, k, j)
+                    if sj is False: continue
+                    self.imp(c0 + [sj], [self.CL[j, t]])
+                    for j2 in oth:
+                        if j2 <= j: continue
+                        s2 = self.samepart(base, k, j2)
+                        if s2 is not False: self.imp(c0 + [sj, s2], [self.E[j, j2]])
+                # F6 between the 3-parts
+                if 'F6' in OFF: continue
+                q = 1 - p; g1 = self.ge(self.d(base, k, q), 3); g2 = m.NewBoolVar('')
+                m.Add(self.d(base, k, q) >= self.d(base, k, p)).OnlyEnforceIf(g2)
+                self.imp(([] if inp is True else [inp]) + ([self.used[k]] if k >= self.nd else []), [g1, g2])
+        st['three'] = three
+        for vw in self.views(st): self.active_facts(vw)
+        return st
+    def views(self, st):
+        out = []
+        for a in [st['unc']] + [x for x in st['active'] if x != st['unc']]:
+            part = dict(st['part'])
+            if a != st['unc']: part[st['unc']] = st['apart']; del part[a]
+            comps = list(st['comps'])
+            if st['kind'] == 'cyc':
+                c = st['cyc']; j = c.index(a); comps.append(c[j + 1:] + c[:j])
+            out.append(dict(t=st['t'], unc=a, part=part, comps=comps, st=st))
+        return out
+    def active_facts(self, vw):
+        m = self.m; a = vw['unc']; st = vw['st']; t = st['t']; ap = st['apart']
+        m.Add(self.d(vw, a, ap) == R[ap])
+        ends = {}
+        for c in vw['comps']:
+            if len(c) % 2 == 0: ends[c[0]] = c[-1]; ends[c[-1]] = c[0]
+        for q in range(3):
+            if q == ap: continue
+            m.Add(self.d(vw, a, q) >= R[q])
+            if q == 2:
+                e2 = self.eq(self.d(vw, a, 2), 2)
+                for s in self.D:
+                    if vw['part'].get(s) != 2: continue
+                    if s in ends: self.imp([e2, self.E[a, s]], [self.E[a, ends[s]]])
+                    else: self.imp([e2, self.E[a, s]], [])
+                continue
+            e3 = self.eq(self.d(vw, a, q), 3); e4 = self.eq(self.d(vw, a, q), 4)
+            cand = [k for k in st['three'] if self.adjp(vw, a, k, q) is not False]
+            for k in cand:
+                ak = self.adjp(vw, a, k, q)
+                self.imp([e3, ak], [self.CL[k, t]])
+                for k2 in cand:
+                    if k2 <= k: continue
+                    ak2 = self.adjp(vw, a, k2, q)
+                    self.imp([e3, ak, ak2], [self.E[k, k2]])
+                    # 5a
+                    alts = []
+                    for x_ in (k, k2):
+                        alts.append(self.ge(self.U[x_, q, t], 1))
+                        for j in cand:
+                            if j in (k, k2): continue
+                            sj = self.samepart(vw, x_, j); aj = self.adjp(vw, a, j, q)
+                            if sj is False or aj is False: continue
+                            tt = m.NewBoolVar(''); m.AddBoolAnd([sj, aj]).OnlyEnforceIf(tt); alts.append(tt)
+                    if '5a' not in OFF: self.imp([e4, ak, ak2, self.CL[k, t], self.CL[k2, t], self.E[k, k2].Not()], alts)
+                # 6a
+                for j in st['three']:
+                    if j == k: continue
+                    sj = self.samepart(vw, k, j)
+                    if sj is False: continue
+                    for j2 in st['three']:
+                        if j2 <= j or j2 == k: continue
+                        s2 = self.samepart(vw, k, j2)
+                        if s2 is False: continue
+                        for x1, x2, x3 in ((k, j, j2), (k, j2, j), (j, j2, k)):
+                            l1, l2, l3 = self.adjp(vw, a, x1, q), self.adjp(vw, a, x2, q), self.adjp(vw, a, x3, q)
+                            if l1 is False or l2 is False: continue
+                            if '6a' not in OFF: self.imp([self.CL[k, t], sj, s2, l1, l2], [l3])
+        if st['kind'] == 'cyc' and 'S' not in OFF:                 # Lemma S, v = a
+            for x in st['three']:
+                for p in (0, 1):
+                    inp = self.partof(vw, x, p)
+                    if inp is False: continue
+                    for qv in st['cyc']:
+                        if qv == a: continue
+                        dq3 = sum(1 for s in st['cyc'] if s != a and s != qv and abs(st['cyc'].index(s) - st['cyc'].index(qv)) in (1, len(st['cyc']) - 1))
+                        aa = self.d(vw, x, 2) - self.E[x, qv]; bq = self.adjp(vw, qv, x, p); bb = self.d(vw, qv, p) - (bq if bq is not False else 0)
+                        ga = self.ge(aa, 2); gb = self.ge(bb, 3)
+                        conds = [ga.Not(), gb.Not()] + ([] if inp is True else [inp]) + ([self.used[x]] if x >= self.nd else [])
+                        m.Add(aa - self.d(vw, x, p) + bb - dq3 >= 0).OnlyEnforceIf(conds)
+    # ---- solving
+    def solve(self, tl=600):
+        s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = tl; s.parameters.num_workers = 2
+        r = s.Solve(self.m); nm = s.StatusName(r)
+        if nm not in ('OPTIMAL', 'FEASIBLE'): return nm, None
+        used = [True] * self.nd + [bool(s.Value(self.used[k])) for k in self.free]
+        return 'SAT', dict(used=used, B={k: int(s.Value(self.B[k])) for k in self.free},
+                           edges=[(i, k) for i in self.V for k in self.V if i < k and s.Value(self.E[i, k])],
+                           U={(i, p, t): s.Value(self.U[i, p, t]) for (i, p, t) in self.U})
+    def view_violations(self, vw, w, adj, kmax, limit):
+        nd = self.nd; t = vw['t']; unc = vw['unc']
+        part = lambda k: vw['part'].get(k) if k < nd else w['B'][k]
+        S3 = [k for k in self.D if vw['part'].get(k) == 2]
+        outside = [k for k in self.V if k != unc and w['used'][k] and part(k) in (0, 1) and w['U'][k, 2, t] <= 1]
+        def d3(o, P): return sum(1 for k in adj[o] if k != unc and part(k) == P) + w['U'][o, P, t]
+        out = []
+        for k in range(0, kmax + 1):
+            for OUT in itertools.combinations(S3, k):
+                base = set(S3) - set(OUT)
+                for with_y in (True, False):
+                    b0 = base | ({unc} if with_y else set())
+                    if not xch.bipartite(b0, adj): continue
+                    uy = w['U'][unc, 2, t] if with_y else 0          # unnamed P3-neighbours of the uncoloured vertex
+                    if uy > 1: continue
+                    if with_y and k == 0:                    # the uncoloured vertex fits into P3: a proper 8-colouring
+                        out.append(dict(vw=vw, OUT=[], with_y=True, IN=[], place=[])); continue
+                    cand = [p for p in outside if xch.bipartite(b0 | {p}, adj)]
+                    need = k + 1 - (1 if with_y else 0)
+                    for INo in itertools.combinations(cand, need):
+                        if uy + sum(w['U'][p, 2, t] for p in INo) > 1: continue
+                        if not xch.bipartite(b0 | set(INo), adj): continue
+                        done = False
+                        for uncn in (list(OUT) if with_y else [None]):
+                            placed = [o for o in OUT if o != uncn]
+                            for order in itertools.permutations(placed):
+                                for parts in itertools.product((0, 1), repeat=len(order)):
+                                    ok = True; info = []
+                                    for idx, (o, P) in enumerate(zip(order, parts)):
+                                        sub = [i for i in INo if part(i) == P and i in adj[o]]
+                                        add = [o2 for o2, P2 in zip(order[:idx], parts[:idx]) if P2 == P and o2 in adj[o]]
+                                        if d3(o, P) - len(sub) + len(add) > 2: ok = False; break
+                                        info.append((o, P, len(add)))
+                                    if ok: out.append(dict(vw=vw, OUT=list(OUT), with_y=with_y, IN=list(INo), place=info)); done = True; break
+                                if done: break
+                            if done: break
+                        if len(out) >= limit: return out
+        return out
+    def add_nogood(self, v, w, es):
+        vw = v['vw']; t = vw['t']; unc = vw['unc']
+        S3 = {k for k in self.D if vw['part'].get(k) == 2}
+        new = (S3 - set(v['OUT'])) | set(v['IN']) | ({unc} if v['with_y'] else set())
+        adj = {i: set() for i in new}
+        for a, b in es:
+            if a in new and b in new: adj[a].add(b); adj[b].add(a)
+        col = {}
+        for s0 in sorted(new):
+            if s0 in col: continue
+            col[s0] = 0; stk = [s0]
+            while stk:
+                a = stk.pop()
+                for b in adj[a]:
+                    if b not in col: col[b] = 1 - col[a]; stk.append(b)
+        lits = []; movers = list(v['IN']) + ([unc] if v['with_y'] else [])
+        for p in movers:
+            for s in new:
+                if s != p and col[s] == col[p] and not (s in movers and s < p): lits.append(self.E[p, s])
+            key = ('gu', p, t, w['U'][p, 2, t] + 1)
+            if key not in self._re: self._re[key] = self.ge(self.U[p, 2, t], w['U'][p, 2, t] + 1)
+            lits.append(self._re[key])
+        for o, P, nadd in v['place']:
+            key = ('pl', o, P, t, unc, tuple(v['IN']), nadd)
+            if key not in self._re:
+                b = self.m.NewBoolVar(''); e = self.dminus(vw, o, P, v['IN'])
+                self.m.Add(e <= 2 - nadd).OnlyEnforceIf(b); self.m.Add(e >= 3 - nadd).OnlyEnforceIf(b.Not()); self._re[key] = b
+            lits.append(self._re[key].Not())
+        self.m.AddBoolOr(lits)
+    def run(self, kmax=2, rounds=300, tl=600, limit=120, out=None, quiet=False):
+        twinall.load_cat(); nx_ = nc = 0; t0 = time.time()
+        for rnd in range(rounds):
+            r, w = self.solve(tl)
+            if not w:
+                print('round', rnd, r, '| exchange nogoods', nx_, '| catalogue nogoods', nc, f'| {time.time()-t0:.0f}s', flush=True); return r
+            es = set(w['edges']); adj = {i: set() for i in self.V}
+            for a, b in es: adj[a].add(b); adj[b].add(a)
+            vio = []
+            for st in self.states:
+                if 'x' + st['name'] in OFF: continue
+                for vw in self.views(st):
+                    vio += self.view_violations(vw, w, adj, kmax, limit)
+                    if len(vio) >= limit: break
+                if len(vio) >= limit: break
+            G = nx.Graph(); G.add_nodes_from(i for i in self.V if w['used'][i]); G.add_edges_from(es)
+            bad = [sorted(c)[:6] for c in nx.find_cliques(G) if len(c) >= 6] + ([] if 'cat' in OFF else twinall.cat.find_all(G, 6, 9, 60))
+            if not quiet:
+                f = vio[0] if vio else None
+                print('round', rnd, 'SAT | used', sum(w['used']), '| exchanges', len(vio), '| reducible/K6', len(bad), f'| {time.time()-t0:.0f}s |',
+                      (self.states[f['vw']['t']]['name'], 'unc', self.nm(f['vw']['unc']), 'OUT', [self.nm(i) for i in f['OUT']], 'IN', [self.nm(i) for i in f['IN']], f['with_y']) if f else '', flush=True)
+            if not vio and not bad:
+                if out: json.dump(dict(names=self.names, M=self.M, used=w['used'], B={str(k): v for k, v in w['B'].items()}, edges=w['edges'],
+                                       U={f'{i},{p},{t}': v for (i, p, t), v in w['U'].items()},
+                                       states=[dict(name=s['name'], part={str(k): v for k, v in s['part'].items()}, unc=s['unc']) for s in self.states]), open(out, 'w'))
+                print('CLEAN (consistent candidate)', f'{time.time()-t0:.0f}s', flush=True); return 'CLEAN'
+            for v in vio: self.add_nogood(v, w, es); nx_ += 1
+            for S in bad:
+                self.m.AddBoolOr([self.E[i, k].Not() if (i, k) in es else self.E[i, k] for i, k in itertools.combinations(sorted(S), 2)]); nc += 1
+        return 'ROUNDS'
+    def nm(self, i): return self.names[i] if i < self.nd else f'f{i}'
