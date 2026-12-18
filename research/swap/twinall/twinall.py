@@ -267,7 +267,7 @@ def build(L=5, M=30, opts=(), tw=None, sx=()):
         if 0 not in X.values(): pass
     # symmetry: twin of c_1 in part index 0 unless ent fixes the parts
     if 'ent' not in opts and 1 in X: m.Add(B[X[1]] == 0)
-    return m, dict(E=E, B=B, U=U, M=M + nsx, M3=M, SX=SX, L=L, used=used, club=club, X=X, d=d, ge=ge, inp=inp)
+    return m, dict(E=E, B=B, U=U, M=M + nsx, M3=M, SX=SX, L=L, used=used, club=club, X=X, d=d, ge=ge, inp=inp, N=N)
 
 def solve(m, Xv, tl=600, workers=2):
     s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = tl; s.parameters.num_workers = workers

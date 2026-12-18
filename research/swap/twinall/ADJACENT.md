@@ -93,6 +93,32 @@ part is larger by one. ∎
 
 This holds in K9, where all five are adjacent anyway; it is a structural fact about exhaustion, not a contradiction.
 
+## 4d. An engine that finds such exchanges by itself (`xch.py`, 2026-12-17)
+
+`xch.py` runs the model of `twinall.py` in a CEGAR loop. In each candidate structure every vertex of the active
+cycle and of chosen extra components of P3 (`SX=K2`, `SX=P4`, …) is named and those components are closed. For every
+choice of the uncoloured cycle vertex, every set OUT of at most KMAX named P3 vertices and every set IN of |OUT| + 1
+vertices (the uncoloured vertex and/or 3-part vertices with at most one unnamed P3-neighbour in total), it decides
+exactly whether (S3 − OUT) + IN is bipartite and whether OUT can be placed (greedy: at most two neighbours left in
+the target part). An admissible enlargement contradicts size-maximality, so the candidate is cut off by a nogood:
+fix a 2-colouring of the new bipartite part; the exchange survives as long as no edge appears inside a colour class,
+the unnamed counts do not grow and the placements still work.
+
+| Check | Result |
+| --- | --- |
+| Self-test of the exchange finder (`xch_selftest.py`, random graphs on 8–9 vertices, all admissible partitions enumerated) | 160 true size-maximum partitions with an active odd cycle: 0 exchanges reported. 7,304 partitions one below the maximum: an exchange reported in all 7,304 |
+| `OPTS=pure,named`, L = 5, M = 40, KMAX = 2 (no `tt`, i.e. without being told Lemma A) | INFEASIBLE after one round (46 exchange nogoods, 4 catalogue nogoods): `logs/xch_pure_named_M40.log` |
+| `OPTS=named,xnamed SX=K2` (a twin at every slot, further P3-neighbours only in one named K2 club) | not converged: 12 rounds, 303 exchange and 460 catalogue nogoods, several intermediate candidates with no exchange of size ≤ 2; stopped (`logs/xch_named_xnamed_K2_M40.log`) |
+
+The first exchange it found for pure twins is smaller than Lemma A's: with c0 uncoloured, take c2 out and put
+x1, x2 in (one out, two in).
+
+Limits. (1) The self-test checks the exchange finder, not the nogood generalisation; the nogood argument is in the
+file header and has not been read by anyone else. (2) The engine sees one moment in time. Everything still open
+(release of impure twins, refills that are not first, triangle clubs with long-cycle feeders) involves two or more
+moments, so the next version needs several partitions of one named graph linked by moves, each checked this way.
+(3) With every neighbour named the pool is symmetric and the loop learns one labelled pair at a time, which is slow.
+
 ## Second reading (referee agent, 2026-12-17)
 
 `../agents/referee/REPORT4.md`. §1, Lemma A, Lemma A′ and Theorem P read as correct; wording points applied above.

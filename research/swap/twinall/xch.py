@@ -15,8 +15,9 @@ Admissibility as checked (sufficient conditions only, so every nogood is sound):
   * each placed vertex o goes to a 3-part P in which it has at most 2 neighbours after IN is removed and the vertices
     placed before it are added (greedy 3-colouring);
   * exactly one vertex is uncoloured afterwards: y if y is not in IN, otherwise one vertex of OUT.
-Nogood: the exchange stays admissible while the listed non-edges stay non-edges, the unnamed-P3 counts of IN do not
-grow, the 3-part degree of each placed vertex does not grow, and the removed neighbours stay neighbours in that part.
+Nogood: fix a 2-colouring of S3'. The exchange stays admissible while no edge appears inside a colour class, the
+unnamed-P3 counts of IN do not
+grow, and each placed vertex still has at most 2 neighbours left in its target part.
 
 usage: python3 xch.py [L=5] [M=40] [OPTS=named,...] [SX=K2,K2 | P4] [KMAX=2] [TL=900] [ROUNDS=60] [OUT=w.json] [HYP=...]
 HYP (optional hypotheses on how twins meet the extra components), comma separated:  i:j  = twin x_i adjacent to SX vertex number j
@@ -77,7 +78,7 @@ def violations(w, kmax=2, limit=150):
                                         sub = [i for i in INo if part[i] == P and i in adj[o]]
                                         add = [o2 for o2, P2 in zip(order[:idx], parts[:idx]) if P2 == P and o2 in adj[o]]
                                         if d3(o, P) - len(sub) + len(add) > 2: ok = False; break
-                                        info.append((o, P, d3(o, P), sub))
+                                        info.append((o, P, len(add), sub))
                                     if ok:
                                         key = (y, OUT, with_y, INo)
                                         if key not in seen:
@@ -97,6 +98,13 @@ class Nogoods:
             b = self.m.NewBoolVar(''); e = self.X['d'](o, P)
             self.m.Add(e <= val).OnlyEnforceIf(b); self.m.Add(e >= val + 1).OnlyEnforceIf(b.Not()); self.le[k] = b
         return self.le[k]
+    def place_lit(self, o, P, IN, nadd):
+        # o has at most 2 neighbours in part P once IN is removed and nadd earlier placed neighbours are added
+        k = (o, P, IN, nadd)
+        if k not in self.le:
+            b = self.m.NewBoolVar(''); e = self.X['d'](o, P) - sum(self.X['N'][o, i, P] for i in IN)
+            self.m.Add(e <= 2 - nadd).OnlyEnforceIf(b); self.m.Add(e >= 3 - nadd).OnlyEnforceIf(b.Not()); self.le[k] = b
+        return self.le[k]
     def gu_lit(self, p, val):
         k = (p, val)
         if k not in self.gu: self.gu[k] = self.X['ge'](self.X['U'][p, 2], val)
@@ -106,17 +114,27 @@ class Nogoods:
         es = {(min(a, b), max(a, b)) for a, b in w['edges']}
         S3n = (set(range(L)) - {v['y']}) | set(SX)
         new = (S3n - set(v['OUT'])) | set(v['IN']) | ({v['y']} if v['with_y'] else set())
+        # 2-colour the new bipartite part; it stays bipartite as long as no edge appears inside a colour class
+        adj = {i: set() for i in new}
+        for a, b in es:
+            if a in new and b in new: adj[a].add(b); adj[b].add(a)
+        col = {}
+        for s0 in sorted(new):
+            if s0 in col: continue
+            col[s0] = 0; st = [s0]
+            while st:
+                a = st.pop()
+                for b in adj[a]:
+                    if b not in col: col[b] = 1 - col[a]; st.append(b)
         lits = []
         for p in v['IN']:
             for s in new:
-                if s != p and (min(p, s), max(p, s)) not in es and not (p in named3 and s in named3):
+                if s != p and col[s] == col[p] and not (p in named3 and s in named3):
                     if s in v['IN'] and s < p: continue
                     lits.append(E[p, s])
             lits.append(self.gu_lit(p, w['U'][p][2] + 1))
-        for o, P, dval, sub in v['place']:
-            lits.append(self.le_lit(o, P, dval).Not())
-            for i in sub:
-                lits.append(E[o, i].Not()); lits.append(B[i].Not() if P == 1 else B[i])
+        for o, P, nadd, sub in v['place']:
+            lits.append(self.place_lit(o, P, tuple(v['IN']), nadd).Not())
         self.m.AddBoolOr(lits)
 
 if __name__ == '__main__':
