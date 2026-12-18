@@ -191,6 +191,12 @@ So the first exhaustion of a canonically consumed club (with a twin first refill
 is drained at both ends before T, the vertices b1, b2 end in P_1 in K3 components, and either the last K4 contains
 a K5 with e (mode II), or E's club is at its third activation (mode I). Neither is yet a contradiction.
 
+**The exhausting move is not a twin move.** By Lemma H, n ≁ c_L. Apply C1 to the exhausted cycle with e taken as
+the uncoloured vertex: c_L, which is outside P3, has two neighbours at odd distance in one component of P3 − e. On
+the path x_1 … x_{L−1} n its only neighbour is x_{L−1}. So **two neighbours of c_L entered P3 after c_L left, into
+one other component, at odd distance from each other** (for instance two consecutive entrants of another club).
+The same holds for np in mode II.
+
 **A rule that narrows B.** If, when S3F fails, a member bound to a K2 component whose entry does not exhaust it is
 preferred over a member bound to a long path, then at t0 the mate n was not bound to such a K2 component (it
 would have been sent instead of e). A twice-entered K2 leftover has no unmoved vertex, so its ends could not leave
