@@ -209,14 +209,14 @@ def PURE4(M, last=10, s3f='all', only=None):
         if who: fail(S, [w_ for w_ in who if s3f == 'all' or w_ in s3f.split('+')], q)
     return h
 
-def CLO(M, cp=(1, 0, 1, 0), mode='II', bmode='B', pb=(1, 1), moments='ALTF'):
+def CLO(M, cp=(1, 0, 1, 0), mode='II', bmode='B', pb=(1, 1), moments='ALTF', qp=None, full=None):
     """Closure of a canonically consumed path club c1..c4 (CANONICAL.md, sections 8-9). The exhausting entrant n is an
     unmoved mate of the first entrant e, bound at the start to another club B = {b1, b2} (a K2 club here).
     Moments: A (E = {u, e, n, np} active, e about to enter), L (last cycle x3 c4 e x1 x2 active, c4 about to leave),
     T (the K4 {w, n, u, np} active: mode II, np unmoved; w arrives from part 1), F (n has entered: all five moved).
     cp: parts of c1..c4 after they left. bmode 'B': b1, b2 both still in P3 at L. pb: parts of b1, b2 at T.
     Nothing between the moments is modelled (unnamed neighbours may move)."""
-    names = ['c1', 'c2', 'c3', 'c4', 'e', 'u', 'n', 'np', 'x1', 'x2', 'x3', 'b1', 'b2', 'w']
+    names = ['c1', 'c2', 'c3', 'c4', 'e', 'u', 'n', 'np', 'x1', 'x2', 'x3', 'b1', 'b2', 'w'] + (['a1'] if mode == 'Ib' else []) + (['q1', 'q2'] if qp else []) + ({'m': ['wv'], 'd0': ['wp', 'vp'], 'd1': ['wp', 'vp']}[full] if full else [])
     h = Hist(names, M); ix = h.ix; mdl = h.m
     for b_ in ('b1', 'b2'): h.edge('n', b_)
     for c_ in ('c1', 'c2', 'c3', 'c4'): h.edge('n', c_, 0)
@@ -227,6 +227,8 @@ def CLO(M, cp=(1, 0, 1, 0), mode='II', bmode='B', pb=(1, 1), moments='ALTF'):
     def fail(S, who, q):
         for vw in h.views(S):
             if h.names[vw['unc']] in who: mdl.Add(h.d(vw, vw['unc'], q) >= 4)
+    if mode == 'Ib':                                        # np left for part 1 before e entered; a1 took its place
+        return CLO_Ib(h, cp, bmode, pb, moments, cl, fail, qp, full)
     if 'A' in moments:
         A = h.state('A', part=dict(c1=2, c2=2, c3=2, c4=2, b1=2, b2=2, e=0, n=0, np=0, x1=1, x2=0, x3=1, w=1), unc='u',
                     active=['u', 'e', 'n', 'np'], kind='K4', apart=0, comps=[['c1', 'c2', 'c3', 'c4'], ['b1', 'b2']])
@@ -245,6 +247,43 @@ def CLO(M, cp=(1, 0, 1, 0), mode='II', bmode='B', pb=(1, 1), moments='ALTF'):
         F = h.state('F', part=dict(c1=cp[0], c2=cp[1], c3=cp[2], c4=cp[3], x1=2, x2=2, x3=2, n=2, u=0, w=0, np=0, b1=pb[0], b2=pb[1]), unc='e',
                     active=['n', 'e', 'x1', 'x2', 'x3'], kind='cyc', cyc=['n', 'e', 'x1', 'x2', 'x3'])
         cl(F, ('c1', 'c2', 'c3', 'c4', 'b1', 'b2'))
+    return h
+
+def CLO_Ib(h, cp, bmode, pb, moments, cl, fail, qp=None, full=None):
+    """Mode I, order np, e, n: the club {e, n, np} lost np to part 1 (arrival a1) before e entered; E = {u, a1, e, n};
+    the last K4 is {w, n, u, a1} and n is its only unmoved vertex."""
+    ix = h.ix; mdl = h.m
+    for a_ in ('a1', 'e', 'n'): h.edge('np', a_)             # the K4 {a1, e, n, np} of the first activation
+    # full: every neighbour of e and of n is named (Proposition E). e: a1 u n | c1 c4 | x1 np w w'; n: a1 u e | b1 b2 | np x3 w v'
+    fx = {}; fT = {}
+    if full:
+        h.edge('e', 'w'); h.edge('n', 'w')
+        if full == 'm': h.edge('e', 'wv'); h.edge('n', 'wv'); fx = dict(wv=1); fT = dict(wv=1)
+        else: h.edge('e', 'wp'); h.edge('n', 'vp'); h.edge('e', 'vp', 0); h.edge('n', 'wp', 0); fx = dict(wp=1, vp=1); fT = dict(wp=int(full[1]), vp=1)
+    if 'A' in moments:
+        Bc = ['b1', 'q1', 'q2', 'b2'] if qp else ['b1', 'b2']; q2_ = dict(q1=2, q2=2) if qp else {}
+        A = h.state('A', part=dict(c1=2, c2=2, c3=2, c4=2, b1=2, b2=2, e=0, n=0, a1=0, np=1, x1=1, x2=0, x3=1, w=1, **q2_, **fx), unc='u',
+                    active=['u', 'a1', 'e', 'n'], kind='K4', apart=0, comps=[['c1', 'c2', 'c3', 'c4'], Bc])
+        fail(A, ('e', 'n'), 1); cl(A, ('x1', 'x2', 'x3', 'w', 'np'))
+        if full:
+            for k_ in ('e', 'n'):
+                for p_ in range(3): mdl.Add(h.U[ix[k_], p_, A['t']] == 0)
+                for f_ in h.free: mdl.Add(h.E[min(ix[k_], f_), max(ix[k_], f_)] == 0)
+    if 'L' in moments:
+        bp = dict(b1=2, b2=2) if bmode == 'B' else dict(b1=pb[0], b2=2)
+        Bc = ['b1', 'q1', 'q2', 'b2'] if qp else ['b1', 'b2']; q2_ = dict(q1=2, q2=2) if qp else {}
+        L = h.state('L', part=dict(c1=cp[0], c2=cp[1], c3=cp[2], e=2, x1=2, x2=2, x3=2, u=0, n=0, a1=0, np=1, w=1, **bp, **q2_, **fx), unc='c4',
+                    active=['x3', 'c4', 'e', 'x1', 'x2'], kind='cyc', cyc=['x3', 'c4', 'e', 'x1', 'x2'],
+                    comps=[Bc] if bmode == 'B' else [['b2']])
+        cl(L, ('c1', 'c2', 'c3', 'n', 'w', 'np'))
+    if 'T' in moments:
+        T = h.state('T', part=dict(c1=cp[0], c2=cp[1], c3=cp[2], c4=cp[3], e=2, x1=2, x2=2, x3=2, u=0, n=0, a1=0, np=1, b1=pb[0], b2=pb[1], **(dict(q1=qp[0], q2=qp[1]) if qp else {}), **fT), unc='w',
+                    active=['w', 'n', 'u', 'a1'], kind='K4', apart=0, comps=[['e', 'x1', 'x2', 'x3']])
+        fail(T, ('n',), 1); cl(T, ('c1', 'c2', 'c3', 'c4', 'b1', 'b2', 'np') + (('q1', 'q2') if qp else ()))
+    if 'F' in moments:
+        F = h.state('F', part=dict(c1=cp[0], c2=cp[1], c3=cp[2], c4=cp[3], x1=2, x2=2, x3=2, n=2, u=0, w=0, a1=0, np=1, b1=pb[0], b2=pb[1], **(dict(q1=qp[0], q2=qp[1]) if qp else {}), **fT), unc='e',
+                    active=['n', 'e', 'x1', 'x2', 'x3'], kind='cyc', cyc=['n', 'e', 'x1', 'x2', 'x3'])
+        cl(F, ('c1', 'c2', 'c3', 'c4', 'b1', 'b2', 'np'))
     return h
 
 def EXH(M, order, twin=(1, 1, 1, 1), L=4):
@@ -290,7 +329,7 @@ if __name__ == '__main__':
                               unmoved=tuple(x for x in a.get('UNMOVED', 'n,np').split(',') if x), xun=tuple(x for x in a.get('XUN', 'm,mp').split(',') if x),
                               c1part=int(a.get('C1', 1)), wpart=int(a.get('W', 0)), ncl=a.get('NCL', '0') == '1')
     elif name == 'PURE4': h = PURE4(M, last=int(a.get('LAST', 10)), s3f=a.get('S3F', 'all'), only=a['ONLY'].split('+') if 'ONLY' in a else None)
-    elif name == 'CLO': h = CLO(M, cp=tuple(int(x) for x in a.get('CP', '1010')), bmode=a.get('BM', 'B'), pb=tuple(int(x) for x in a.get('PB', '11')), moments=a.get('MOM', 'ALTF'))
+    elif name == 'CLO': h = CLO(M, mode=a.get('MODE', 'II'), cp=tuple(int(x) for x in a.get('CP', '1010')), bmode=a.get('BM', 'B'), pb=tuple(int(x) for x in a.get('PB', '11')), moments=a.get('MOM', 'ALTF'), qp=tuple(int(x) for x in a['QP']) if 'QP' in a else None, full=a.get('FULL'))
     elif name == 'EXH':
         import itertools
         L = int(a.get('L', 4)); orders = [tuple(int(x) for x in a['ORDER'])] if 'ORDER' in a else [o for o in itertools.permutations(range(1, L + 1)) if o <= tuple(L + 1 - x for x in o)]

@@ -211,15 +211,20 @@ class Hist:
                     ak2 = self.adjp(vw, a, k2, q)
                     self.imp([e3, ak, ak2], [self.E[k, k2]])
                     # 5a
-                    alts = []
+                    alts = []; strong = []
                     for x_ in (k, k2):
-                        alts.append(self.ge(self.U[x_, q, t], 1))
+                        alts.append(self.ge(self.U[x_, q, t], 1)); mine = []
                         for j in cand:
                             if j in (k, k2): continue
                             sj = self.samepart(vw, x_, j); aj = self.adjp(vw, a, j, q)
                             if sj is False or aj is False: continue
                             tt = m.NewBoolVar(''); m.AddBoolAnd([sj, aj]).OnlyEnforceIf(tt); alts.append(tt)
+                            m.AddBoolOr([sj.Not(), aj.Not(), tt]); mine.append(tt)
+                        # component form of Lemma 5(a): with 4 neighbours, three lie in one component T with T + a not
+                        # 3-colourable; of two neighbours in different K3 clubs one club is T, so a is joined to it
+                        strong.append(self.ge(sum(mine) + self.U[a, q, t], 2))
                     if '5a' not in OFF: self.imp([e4, ak, ak2, self.CL[k, t], self.CL[k2, t], self.E[k, k2].Not()], alts)
+                    if '5a' not in OFF and '5c' not in OFF: self.imp([e4, ak, ak2, self.CL[k, t], self.CL[k2, t], self.E[k, k2].Not()], strong)
                 # 6a
                 for j in st['three']:
                     if j == k: continue
@@ -248,7 +253,7 @@ class Hist:
     # ---- solving
     def solve(self, tl=600):
         s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = tl; s.parameters.num_workers = 2
-        r = s.Solve(self.m); nm = s.StatusName(r)
+        r = s.Solve(self.m); nm = s.StatusName(r); self._s = s
         if nm not in ('OPTIMAL', 'FEASIBLE'): return nm, None
         used = [True] * self.nd + [bool(s.Value(self.used[k])) for k in self.free]
         return 'SAT', dict(used=used, B={k: int(s.Value(self.B[k])) for k in self.free},
@@ -320,7 +325,79 @@ class Hist:
                 b = self.m.NewBoolVar(''); e = self.dminus(vw, o, P, v['IN'])
                 self.m.Add(e <= 2 - nadd).OnlyEnforceIf(b); self.m.Add(e >= 3 - nadd).OnlyEnforceIf(b.Not()); self._re[key] = b
             lits.append(self._re[key].Not())
+        if 'uncn' in v:                                    # sigma exchange: same |S3|, so sigma must not drop
+            old_, new_ = self._oldnew(v); M = sorted(old_)
+            expr = 0
+            for m_ in M:
+                rest = [x for x in M if x != m_]
+                if new_[m_] is not None: expr = expr + self.dminus(vw, m_, new_[m_], rest)
+                if old_[m_] is not None: expr = expr - self.dminus(vw, m_, old_[m_], rest)
+            for a_, b_ in itertools.combinations(M, 2):
+                cf = int(new_[a_] is not None and new_[a_] == new_[b_]) - int(old_[a_] is not None and old_[a_] == old_[b_])
+                if cf: expr = expr + cf * self.E[a_, b_]
+            assert self._s.Value(expr) == v['delta'], ('sigma expression disagrees with the witness count', self._s.Value(expr), v['delta'])
+            b = self.m.NewBoolVar(''); self.m.Add(expr <= -1).OnlyEnforceIf(b); self.m.Add(expr >= 0).OnlyEnforceIf(b.Not())
+            lits.append(b.Not())
         self.m.AddBoolOr(lits)
+    @staticmethod
+    def _oldnew(v):
+        vw = v['vw']; unc = vw['unc']; old_ = {}; new_ = {}
+        for i in v['IN']: old_[i] = vw['part'][i]; new_[i] = 2
+        for o in v['OUT']: old_[o] = 2; new_[o] = None
+        for o, P, _ in v['place']: new_[o] = P
+        if v['with_y']: old_[unc] = None; new_[unc] = 2
+        return old_, new_
+    def sigma_violations(self, vw, w, adj, kmax, limit):
+        """Exchanges that keep |S3| and every part admissible for certain, and lower sigma (edges inside parts).
+        OUT: at most kmax named P3 vertices; IN: named 3-part vertices; with_y: the uncoloured vertex enters P3 and one
+        vertex of OUT becomes uncoloured. Vertices leaving P3 are placed where they have at most 2 neighbours."""
+        nd = self.nd; t = vw['t']; unc = vw['unc']
+        part = lambda k: vw['part'].get(k) if k < nd else w['B'][k]
+        S3 = [k for k in self.D if vw['part'].get(k) == 2]
+        outside = [k for k in self.D if k != unc and vw['part'].get(k) in (0, 1) and w['U'][k, 2, t] <= 1]
+        def d3(o, P): return sum(1 for k in adj[o] if k != unc and part(k) == P) + w['U'][o, P, t]
+        out = []
+        for k in range(1, kmax + 1):
+            for OUT in itertools.combinations(S3, k):
+                base = set(S3) - set(OUT)
+                for with_y in (True, False):
+                    b0 = base | ({unc} if with_y else set())
+                    if not xch.bipartite(b0, adj): continue
+                    uy = w['U'][unc, 2, t] if with_y else 0
+                    if uy > 1: continue
+                    need = k - (1 if with_y else 0)
+                    cand = [p for p in outside if xch.bipartite(b0 | {p}, adj)]
+                    for INo in itertools.combinations(cand, need):
+                        if uy + sum(w['U'][p, 2, t] for p in INo) > 1: continue
+                        if not xch.bipartite(b0 | set(INo), adj): continue
+                        for uncn in (list(OUT) if with_y else [None]):
+                            placed = [o for o in OUT if o != uncn]; found = False
+                            for order in itertools.permutations(placed):
+                                for parts in itertools.product((0, 1), repeat=len(order)):
+                                    ok = True; info = []
+                                    for idx, (o, P) in enumerate(zip(order, parts)):
+                                        sub = [i for i in INo if part(i) == P and i in adj[o]]
+                                        add = [o2 for o2, P2 in zip(order[:idx], parts[:idx]) if P2 == P and o2 in adj[o]]
+                                        if d3(o, P) - len(sub) + len(add) > 2: ok = False; break
+                                        info.append((o, P, len(add)))
+                                    if not ok: continue
+                                    v = dict(vw=vw, OUT=list(OUT), with_y=with_y, IN=list(INo), place=info, uncn=uncn)
+                                    old_, new_ = self._oldnew(v); M = set(old_); dl = 0
+                                    for m_ in M:
+                                        for x in adj[m_]:
+                                            if x in M:
+                                                if x < m_: continue
+                                                ox, nx2 = old_[x], new_[x]
+                                            else:
+                                                if x == unc or not w['used'][x]: continue
+                                                ox = nx2 = part(x)
+                                            dl += int(new_[m_] is not None and new_[m_] == nx2) - int(old_[m_] is not None and old_[m_] == ox)
+                                        if new_[m_] is not None: dl += w['U'][m_, new_[m_], t]
+                                        if old_[m_] is not None: dl -= w['U'][m_, old_[m_], t]
+                                    if dl < 0: v['delta'] = dl; out.append(v); found = True; break
+                                if found: break
+                            if len(out) >= limit: return out
+        return out
     def run(self, kmax=2, rounds=300, tl=600, limit=120, out=None, quiet=False):
         twinall.load_cat(); nx_ = nc = 0; t0 = time.time()
         for rnd in range(rounds):
@@ -334,6 +411,7 @@ class Hist:
                 if 'x' + st['name'] in OFF: continue
                 for vw in self.views(st):
                     vio += self.view_violations(vw, w, adj, kmax, limit)
+                    if 'sig' not in OFF: vio += self.sigma_violations(vw, w, adj, kmax, limit)
                     if len(vio) >= limit: break
                 if len(vio) >= limit: break
             G = nx.Graph(); G.add_nodes_from(i for i in self.V if w['used'][i]); G.add_edges_from(es)

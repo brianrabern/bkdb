@@ -215,11 +215,112 @@ and b2 last: B is saturated (all its original vertices gone) before the club of 
 hand. The CLO result says the four-moment skeleton of an exhaustion is consistent; as with Proposition C, a
 contradiction can only come from accounting for every move between the moments.
 
-## 10. Next
+## 10. Mode II cannot occur (argued 2026-12-18, late afternoon; read by nobody, not computed)
 
-1. The club-local computation for a canonically consumed P4 club, as was done for K2 clubs
-   (`docs/K2_CLUB_LEMMA9P.md` §5–7): clubs E, X_1, X_2, X_3, the club 𝒫 and the second club B; every activation
-   an event; each event order one solver instance. Lemma R fixes the senders, Lemma H and the activation rules of §8
-   cut the orders. This is the finite statement that would settle path clubs on 4 vertices under canonical exit.
-2. Mode I (third activation of E's club) against the 3-part Lemma 9 of Cranston–Rabern.
-3. Drop the assumption x_1 ~ c_1 (refills that are not twin moves: Slot Lemma case E2).
+**Proposition D.** Under S3F, canonical exit and the size-first potential, let the club c_1 … c_L (L ≥ 4 even) be
+exhausted at T by n. Then n is the only unmoved vertex of the K4 it leaves. (So that K4 is the third activation of
+the club {e, n, np}: "mode I".) Lemma H and the twin assumption are not used.
+
+*Proof.* Suppose the K4 at T is {w, n, u, np} with np unmoved (w the arrival). Write x = x_{L−1}, and Λ = e x_1 … x
+for the leftover n enters.
+
+1. *Both mates close Λ.* S3F fails, so np has exactly two P3-neighbours, the ends of one path component; np ~ e, so
+   they are e and x. The same holds for n.
+2. *e ~ w.* After n has entered, take e uncoloured. P_0 + e is not 3-colourable, so e has three neighbours in one
+   component of P_0; it has u, np in the K3 component {w, u, np} and at most 4 neighbours in P_0. So e ~ w, u, np.
+3. *An exchange of equal size.* Start from the partition with n uncoloured. Uncolour x, put n and np into P3, and
+   move e into P_0 or into P_1. The new bipartite part is (P3 − e − x) + n + np, in which n, np form a K2 component;
+   its size is unchanged. Edges lost: np–u, np–w, e–x_1, x–x_{L−2}. Edges gained: n–np and the k (resp. k_1)
+   edges from e to its neighbours in P_0 − n − np (resp. P_1). So σ changes by k − 3 (resp. k_1 − 3), and
+   k + k_1 = 6. If k ≤ 2 the first exchange is admissible and lowers σ. k_1 ≥ 3 because e, taken uncoloured after
+   the entry of n, needs three neighbours in P_1. Hence **k = k_1 = 3**: e has in P_0 exactly n, np, u, w and one
+   more vertex g, and three neighbours R in P_1.
+4. *The tie partition.* With k = 3 the first exchange is admissible ({u, w} is a K2 component of P_0 − np and g lies
+   in another component) and keeps σ, so the partition Q = (x; P_0 − np + e, P_1, (P3 − e − x) + n + np) is again
+   size-maximum and σ-minimum, and Lemma 4 holds in it. In Q the uncoloured x has the P3-neighbours x_{L−2}, n, np,
+   so exactly three neighbours S_0 in P_0 − np + e and three neighbours S_1 in P_1, each a K3 full component.
+5. *c_L is in P_1, in S_1.* c_L ~ x and c_L is in a 3-part. If c_L ∈ S_0, then e, which is in that part, adjacent
+   to c_L and not to x, lies in the component of S_0. So c_L ∈ S_1.
+6. *e and x are joined to the same club.* After the entry of n, e has exactly three neighbours R in P_1, so R is a
+   K3 full component; it contains c_L, so R = S_1 = {c_L, s, s′}.
+7. *Who s, s′ are.* They are neighbours of e in P_1 other than c_L. N(e) = {u, n, np, c_1, c_L, x_1} ∪ three more
+   vertices of P_1 (at t0), one of which is w. c_1 ≁ c_L. So s, s′ are the two remaining vertices: they are in P_1
+   from t0 to T and never move in between.
+8. *The contradiction.* x came from P_1 (Lemma R). When x left for P3 its neighbours in P_1 were exactly its three
+   K4-mates; s, s′ are neighbours of x in P_1 then, so that K4 was {x, s, s′, q}, and q is the vertex that had just
+   arrived (x is unmoved, s and s′ have been in P_1 since t0). The next move is the exit of c_L, the only unmoved
+   vertex of the cycle. c_L goes to P_1 (step 5), and by the Pin (c_L ~ s) it arrives at {s, s′, q}. The move after
+   that takes an unmoved vertex out of the K4 {c_L, s, s′, q}: that is s or s′ (or nobody, and the sequence stops
+   before T). But s and s′ are still in P_1 at T. ∎
+
+What to check first when reading this: step 4 (Lemma 4 in a partition reached by an exchange, which needs only
+size-maximum and σ-minimum), and step 3's edge count.
+
+The history engine does not see this argument: it has no two-step exchanges, and the moments around the exit of c_L
+are not in scenario CLO. Its CLEAN result for CLO (c_4 in P_0) is therefore no evidence against the proposition; by
+step 5 that placement is impossible.
+
+**Engine change the same hour.** `hist.py` now also searches exact *σ-exchanges*: the same exchanges as before but
+of equal size, reported when σ drops (`sigma_violations`; switch off with `HIST_OFF=sig`). Self-test: 0 reports on
+435 size-maximum σ-minimum partitions, 4,361 of 4,914 found on size-maximum partitions that are not σ-minimum. The
+solver-side σ expression is asserted equal to the witness count every time a cut is added. Reruns in
+`logs/sigma_reruns.log`.
+
+## 11. Mode I, when np left first (argued; partly computed)
+
+Mode I has two orders in which the club {e, n, np} loses its vertices: (np, e, n) and (e, np, n). In both, np goes
+to P_1 (in P3 it would be a P3-neighbour of e or of n that the counts do not allow). Assumptions of this section:
+Lemma H (so the twin assumption x_1 ~ c_1) and **b1 ≁ b2** (B long; guaranteed by the K2 preference of §8).
+
+**Lemma 5(a), component form.** If the uncoloured vertex a has exactly 4 neighbours in a 3-part P, at least three of
+them lie in one component T of P with T + a not 3-colourable. (P + a is not 3-colourable, and a component with at
+most two neighbours of a can be coloured around it.) So of two neighbours in different K3 components, a is joined to
+one of the two components.
+
+**Proposition E.** The order (np, e, n) is impossible.
+
+*Proof.* Activations: α1 arrives and np leaves for P_1; α2 arrives, E = {α2, α1, e, n}, e enters the club; α3
+arrives, the K4 is {α3, α2, α1, n}, n enters Λ.
+1. e ~ α1, α2, so after the entry of n it is joined to the K3 component {α3, α2, α1} (as in Proposition D, step 2).
+2. N(e) = {α2, α1, n, c_1, c_L} ∪ {x_1, np, w, w′}, the last four in P_1 at t0. α3 is a neighbour of e that moves at
+   T, so α3 ∈ {c_L, w, w′}; α3 = c_L would make c_L ~ n, against Lemma H. Say α3 = w.
+3. N(n) = {α2, α1, e, b1, b2} ∪ {np, x_{L−1}, w, v′} (w ~ n, and w was in P_1 at t0). At T the P3-neighbours of n are
+   e and x_{L−1}, its P_0-neighbours are α1, α2, w, so **np, v′, b1, b2 are all in P_1**.
+4. Lemma 5(a) for n: three of np, v′, b1, b2 lie in one component T_n. np, b1, b2 have moved into P_1, so each lies
+   in a K3 component; T_n contains two of them, so it is a K3; b1 ≁ b2; hence T_n = {np, v′, b_i}.
+5. e after the entry, uncoloured: outside P3 it has α1, α2, α3 in P_0 and np, c_1, c_L, w′ elsewhere, and b_i ∉ N(e).
+   If exactly three of the latter are in P_1, they are a K3 full component containing np, i.e. T_n, which contains
+   b_i: impossible. If all four are in P_1, three of them lie in one component T_e; T_e ≠ T_n (which holds at most
+   np and v′ of them), so T_e ⊇ {c_1, c_L, w′}; c_1 has moved, so its component is a K3 and c_1 ~ c_L: impossible. ∎
+
+Computed (`scen.py CLO MODE=Ib QP=.. FULL=..`, the four-moment skeleton with B = b1 q1 q2 b2 still whole at the last
+cycle, every neighbour of e and of n named): all placements of c_1 … c_4 and of q1, q2 are INFEASIBLE in round 0 —
+25 of 40 without naming the neighbours, the other 15 in each of the three ways of naming them
+(`logs/CLO_Ib_P4_round0.log`, `logs/CLO_Ib_P4_full_round0.log`). The last step needs the component form of
+Lemma 5(a), which was added to the engine for this (`HIST_OFF=5c` switches it off; the pairwise form used before is
+weaker when a club has unnamed members). This checks one sub-case of the proposition (B on four vertices, untouched
+until c_L leaves), not the proposition.
+
+**The order (e, np, n): one configuration left.** E = {α1, e, n, np}; α2 arrives later and np leaves for P_1; α3
+arrives and n enters. Let e be uncoloured after the entry of n; it has α1 and 2 or 3 further neighbours in P_0.
+* If e is joined to {α3, α2, α1}: α2, α3 are two of the P_1-neighbours w of e at t0 (not c_1, c_L, by Lemma H), and
+  steps 3–5 above go through unchanged. Impossible.
+* Otherwise e has α1 and three neighbours T_0 in one other component of P_0, and its three P_1-neighbours are the
+  K3 component Γ of np. If T_n ∋ np, then T_n = Γ, its other two vertices are common P_1-neighbours of e and n,
+  and T_0 = {c_1, c_L, w} would be one K3: impossible.
+* **Left:** T_n ∌ np. Then T_0 = {c_i, w_a, w_b} is a K3 component of P_0 made of three moved vertices, joined to e;
+  Γ = {np, c_j, w_c} (the other end c_j of the club sits in np's component); e ≁ α2, α3; and the three P_1-neighbours
+  of n other than np form one component not containing np.
+
+## 12. Where path-club exhaustion stands under canonical exit
+
+Exhaustion of c_1 … c_L (L ≥ 4) by n needs: n a mate of e (Lemma R); n bound to another club B (Lemma H, twin
+first refill); not mode II (Proposition D); not the order (np, e, n) (Proposition E, B long); and in the order
+(e, np, n) the single configuration above. Everything is argued by one author and unread.
+
+## 13. Next
+
+1. The configuration left in §11 (hand, or a fully named scenario: N(e) and N(n) are known vertex by vertex).
+2. A second reading of Lemma H and Propositions D, E.
+3. Remove the two assumptions: refills that are not twin moves, and B a K2 club without the K2 preference.
+4. Two-step exchanges in the engine, so that Proposition D's argument is found by machine.

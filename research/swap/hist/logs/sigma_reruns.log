@@ -1,0 +1,5 @@
+# reruns with exact sigma exchanges switched on (default)
+exh1 1234 0010 M=14: (1, 2, 3, 4) (0, 0, 1, 0) (1, 1, 1, 1) CLEAN
+exh1 1234 0101 M=14: (1, 2, 3, 4) (0, 1, 0, 1) (1, 1, 1, 1) CLEAN
+W TWN=1 MB=K2 MPB=P4 M=24: round 29 SAT | used 24 | exchanges 184 | reducible/K6 2 | 694s | ('B', 'unc', 'u', 'OUT', ['c0', 'up'], 'IN', ['c2', 'f1
+CAN UX=c1 M=18: round 55 SAT | used 18 | exchanges 0 | reducible/K6 4 | 354s | 

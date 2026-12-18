@@ -1,0 +1,4 @@
+# scen.py CLO MODE=Ib M=22 (mode I, order np, e, n; B a K2 club whole at the last cycle; sigma exchanges on)
+CP=1100: round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 8s
+CP=0011: round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 8s
+CP=1010: round 35 SAT | used 22 | exchanges 8 | reducible/K6 16 | 483s | ('T', 'unc', 'w', 'OUT', ['x1'], 'IN', ['np'], False)

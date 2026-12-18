@@ -28,11 +28,13 @@ def run(n, p, seed, tot):
             for u, a in zip(others, asg): S[a].append(u)
             if len(S[2]) < best - 1: continue
             if not xch.bipartite(set(S[2]), adj) or not col3(S[0], adj) or not col3(S[1], adj): continue
-            parts.append((len(S[2]), v, asg)); best = max(best, len(S[2]))
+            sg = sum(1 for a_ in range(3) for x in S[a_] for y in S[a_] if x < y and y in adj[x])
+            parts.append((len(S[2]), v, asg, sg)); best = max(best, len(S[2]))
     H = object.__new__(hist.Hist); H.nd = n; H.D = range(n); H.V = range(n)
     w = dict(used=[True] * n, B={}, U=collections.defaultdict(int))
+    smin = min(sg for size, v, asg, sg in parts if size == best)
     rnd.shuffle(parts)
-    for size, v, asg in parts[:4000]:
+    for size, v, asg, sg in parts[:4000]:
         if size not in (best, best - 1): continue
         others = [u for u in range(n) if u != v]
         vw = dict(t=0, unc=v, part={u: a for u, a in zip(others, asg)}, st=dict(kind='K4'))
@@ -40,7 +42,12 @@ def run(n, p, seed, tot):
         k = 'max' if size == best else 'sub'
         tot[k][0] += 1; tot[k][1] += 1 if vio else 0
         if k == 'max' and vio: print('FALSE VIOLATION', n, p, seed, v, asg, vio[0]); sys.exit(1)
-tot = {'max': [0, 0], 'sub': [0, 0]}
+        if size == best:                                   # sigma exchanges: nothing on sigma-minimum partitions
+            sv = H.sigma_violations(vw, w, adj, 2, 1)
+            k2 = 'sigmin' if sg == smin else 'sigsub'
+            tot[k2][0] += 1; tot[k2][1] += 1 if sv else 0
+            if k2 == 'sigmin' and sv: print('FALSE SIGMA VIOLATION', n, p, seed, v, asg, sg, smin, sv[0]); sys.exit(1)
+tot = {'max': [0, 0], 'sub': [0, 0], 'sigmin': [0, 0], 'sigsub': [0, 0]}
 for seed in range(int(sys.argv[1]) if len(sys.argv) > 1 else 6):
     for n, p in ((8, 0.8), (9, 0.75), (9, 0.9)): run(n, p, seed, tot)
     print(seed, tot, flush=True)

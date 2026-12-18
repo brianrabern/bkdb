@@ -1033,5 +1033,50 @@
   ],
   "source": "this project, 2026-12-18",
   "notes": "Negative result: nothing between the four moments is modelled, so this only says the skeleton is not contradictory. The other nine placements were stopped before finishing. Candidate structure, not a graph."
+ },
+ {
+  "slug": "mode-II-impossible",
+  "status": "argued",
+  "statement": "Proposition D: under S3F, canonical exit and the size-first potential, if the club c_1..c_L (L >= 4 even) is exhausted at T by n, then n is the only unmoved vertex of the K4 it leaves (the club {e, n, np} is at its third activation). Proof: if np were unmoved in that K4, both n and np close the same leftover; an equal-size exchange (x_{L-1} uncoloured, n and np into P3, e moved to a 3-part) forces e to have exactly 3 neighbours in each 3-part besides n, np; in the resulting tie partition Lemma 4 puts c_L in the other 3-part in a K3 component joined to both e and x_{L-1}; its other two vertices are original other-part neighbours of e and were K4-mates of x_{L-1}; then the K4 that c_L arrives at has no unmoved vertex that may leave.",
+  "depends": [
+   "canonical-exit",
+   "size-first-potential"
+  ],
+  "files": [
+   "research/swap/hist/CANONICAL.md"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Argued by one author, read by nobody, NOT computed: the history engine has no two-step exchanges (an exchange followed by Lemma 4 in the result), and its CLEAN result for scenario CLO does not test this. Does not use Lemma H or the twin assumption. Check first: Lemma 4 in a partition reached by a sigma-neutral exchange, and the edge count of the exchange."
+ },
+ {
+  "slug": "sigma-exchange-engine",
+  "status": "computed",
+  "statement": "hist.py also finds exact equal-size exchanges that lower sigma (sigma_violations) and cuts them off. Self-test on random graphs with every admissible partition enumerated: 0 reports on 435 size-maximum sigma-minimum partitions; 4,361 of 4,914 size-maximum partitions that are not sigma-minimum are caught. With it, scenario CLO (mode II skeleton, placement 1,0,1,0) is still consistent; W TWN=1 K2+P4, consistent before in round 0, no longer converges in 700 s.",
+  "depends": [
+   "history-engine"
+  ],
+  "files": [
+   "research/swap/hist/hist.py",
+   "research/swap/hist/hist_selftest.py",
+   "research/swap/hist/logs/sigma_reruns.log"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "The solver-side sigma expression is asserted equal to the witness count whenever a cut is added. Exchanges move at most two named P3 vertices out and named 3-part vertices in; 3-part to 3-part moves and two-step exchanges are not covered. Earlier CLEAN results (H0, CAN, W P4+P4) were not rerun with it."
+ },
+ {
+  "slug": "mode-I-np-first-impossible",
+  "status": "argued",
+  "statement": "Proposition E: under S3F, canonical exit, size-first, a twin first refill (Lemma H) and b1 not adjacent to b2 (B long), the club c_1..c_L cannot be exhausted when the club {e, n, np} loses its vertices in the order np, e, n. In the order e, np, n one configuration is left: e is joined in its former part to a K3 component of three moved vertices containing one end c_i of the club, and in the other 3-part to the K3 component of np, which contains the other end c_j; the three other-part neighbours of n besides np form one component without np.",
+  "depends": [
+   "returning-mate-other-club",
+   "mode-II-impossible"
+  ],
+  "files": [
+   "research/swap/hist/CANONICAL.md",
+   "research/swap/hist/logs/CLO_Ib_P4_round0.log",
+   "research/swap/hist/logs/CLO_Ib_P4_full_round0.log"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Argued by one author, read by nobody. Uses the component form of Lemma 5(a): with exactly 4 neighbours in a 3-part, three lie in one component. Computed for one sub-case only (four-moment skeleton, B on four vertices whole at the last cycle, all neighbours of e and n named): every placement INFEASIBLE in round 0, the last 15 only with the component form of Lemma 5(a) added to the engine that day."
  }
 ]
