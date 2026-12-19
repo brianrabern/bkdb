@@ -1,0 +1,2 @@
+CLEAN (consistent candidate) 123s
+II17 mid 2 {'var': 'i'} -> CLEAN 125.0s

@@ -42,6 +42,7 @@ OFF = set(os.environ.get('HIST_OFF', '').split(','))        # switch fact groups
 CONSEC = os.environ.get('HIST_CONSEC', '0') == '1'
 
 EAGERK6 = os.environ.get('HIST_K6', '0') == '1'
+VMDEPTH = int(os.environ.get('HIST_VM', 1))               # virtual 3-part moves followed in a row (0: none)
 TIEDEPTH = int(os.environ.get('HIST_TIEDEPTH', 1))     # how many tie exchanges in a row are followed
 def odd_cycle(vs, adj):
     """an odd cycle of the graph induced on vs (list of vertices in order), or None"""
@@ -311,6 +312,15 @@ class Hist:
                 m.Add(self.d(base, k, q) >= self.d(base, k, p)).OnlyEnforceIf(g2)
                 self.imp(([] if inp is True else [inp]) + ([self.used[k]] if k >= self.nd else []), [g1, g2])
         st['three'] = three
+        if kind == 'K4' and 'F6' not in OFF and 'F6v' not in OFF:      # F6 in the other views of the active K4 (each is a partition of its own)
+            for vw in self.views(st)[1:]:
+                for k in three:
+                    for p in (0, 1):
+                        inp = self.partof(vw, k, p)
+                        if inp is False: continue
+                        g1 = self.ge(self.d(vw, k, 1 - p), 3); g2 = m.NewBoolVar('')
+                        m.Add(self.d(vw, k, 1 - p) >= self.d(vw, k, p)).OnlyEnforceIf(g2)
+                        self.imp(([] if inp is True else [inp]) + ([self.used[k]] if k >= self.nd else []), [g1, g2])
         for vw in self.views(st):
             self.active_facts(vw)
             if 'C1' not in OFF: self.c1_facts(vw)
@@ -539,31 +549,96 @@ class Hist:
             if tf is None or tf[0] != 'col':               # a colouring needs no comparison of sigma
                 lits.append(self.le(expr, -1 if tf is None else 0).Not())
             if tf is not None:
-                yp = v['uncn'] if v['with_y'] else unc
-                def notin(n, i):
-                    if n in old_: return []
-                    l = self.inpart(vw, n, i)
-                    return [] if l is True else [l.Not()]
-                def chk(x, i, val):
-                    e = self.dexp(vw, x, i, old_, new_)
-                    assert self._s.Value(e) == val, ('tie expression disagrees with the witness', x, i, self._s.Value(e), val)
-                    return e
-                wp = lambda z: new_[z] if z in old_ else (None if z == unc else self.wpart(vw, w, z))
-                adjw = lambda x: [z for z in self.V if z != x and w['used'][z] and ((x, z) in es or (z, x) in es)]
-                cnt = lambda x, i: sum(1 for z in adjw(x) if wp(z) == i) + w['U'][x, i, t]
-                if tf[0] == 'col':
-                    i = tf[1]; lits.append(self.le(chk(yp, i, cnt(yp, i)), 2 if i < 2 else 1).Not())
-                elif tf[0] == 'full':
-                    _, i, n = tf
-                    lits += [self.le(chk(yp, i, cnt(yp, i)), 3).Not(), self.E[yp, n].Not()] + notin(n, i) + [self.le(chk(n, i, cnt(n, i)), 2)]
-                elif tf[0] == 'adj':
-                    _, i, n1, n2 = tf
-                    lits += [self.le(chk(yp, i, cnt(yp, i)), 3).Not(), self.E[yp, n1].Not(), self.E[yp, n2].Not()] + notin(n1, i) + notin(n2, i) + [self.E[n1, n2]]
-                elif tf[0] == 'end':
-                    q = tf[1]
-                    lits += [self.le(chk(yp, 2, cnt(yp, 2)), 2).Not(), self.E[yp, q].Not(), self.le(chk(q, 2, cnt(q, 2)), 1)]
-                elif tf[0] == 'rec': lits += self.nogood_lits(tf[1], w, es)     # a violation found from the tie partition
+                if tf[0] == 'rec': lits += self.nogood_lits(tf[1], w, es)     # a violation found from the tie partition
+                else: lits += self.tf_lits(vw, w, es, tf, old_, new_, v['uncn'] if v['with_y'] else unc)
         return lits
+    def tf_lits(self, vw, w, es, tf, old_, new_, yp):
+        """literals of the nogood for a Lemma 4 / Lemma 6(a) fact that fails for yp, the uncoloured vertex after the change old_ -> new_"""
+        unc = vw['unc']; t = vw['t']
+        def notin(n, i):
+            if n in old_: return []
+            l = self.inpart(vw, n, i)
+            return [] if l is True else [l.Not()]
+        def chk(x, i, val):
+            e = self.dexp(vw, x, i, old_, new_)
+            assert self._s.Value(e) == val, ('tie expression disagrees with the witness', x, i, self._s.Value(e), val)
+            return e
+        wp = lambda z: new_[z] if z in old_ else (None if z == unc else self.wpart(vw, w, z))
+        adjw = lambda x: [z for z in self.V if z != x and w['used'][z] and ((x, z) in es or (z, x) in es)]
+        cnt = lambda x, i: sum(1 for z in adjw(x) if wp(z) == i) + w['U'][x, i, t]
+        if tf[0] == 'col':
+            i = tf[1]; return [self.le(chk(yp, i, cnt(yp, i)), 2 if i < 2 else 1).Not()]
+        if tf[0] == 'full':
+            _, i, n = tf
+            return [self.le(chk(yp, i, cnt(yp, i)), 3).Not(), self.E[yp, n].Not()] + notin(n, i) + [self.le(chk(n, i, cnt(n, i)), 2)]
+        if tf[0] == 'adj':
+            _, i, n1, n2 = tf
+            return [self.le(chk(yp, i, cnt(yp, i)), 3).Not(), self.E[yp, n1].Not(), self.E[yp, n2].Not()] + notin(n1, i) + notin(n2, i) + [self.E[n1, n2]]
+        if tf[0] == 'end':
+            q = tf[1]
+            return [self.le(chk(yp, 2, cnt(yp, 2)), 2).Not(), self.E[yp, q].Not(), self.le(chk(q, 2, cnt(q, 2)), 1)]
+        if tf[0] == 'f6':
+            _, x, p = tf; eo = chk(x, 1 - p, cnt(x, 1 - p)); ew = chk(x, p, cnt(x, p))
+            return notin(x, p) + [self.ge(eo, 3), self.ge(eo - ew, 0)]
+        if tf[0] == '6a':                                   # yp adjacent to x1, x2 of a K3 full component {x1, x2, x3} of part i, not to x3
+            _, i, x1, x2, x3 = tf; X = (x1, x2, x3)
+            lits = [self.E[yp, x1].Not(), self.E[yp, x2].Not(), self.E[yp, x3]] + [self.E[a_, b_].Not() for a_, b_ in itertools.combinations(X, 2)]
+            for x in X: lits += notin(x, i) + [self.le(chk(x, i, cnt(x, i)), 2).Not()]
+            return lits
+        raise ValueError(tf)
+    # ---- virtual moves: the uncoloured vertex has exactly 3 neighbours in a 3-part q, so it may move there (Lemma 4: they
+    # are a K3 full component joined to it) and any of the three becomes the uncoloured vertex.  The move keeps |S3| and
+    # sigma, so the new partition is again size-maximum and sigma-minimum and every fact holds in it.
+    def vm_moves(self, vw, w, adj):
+        t = vw['t']; unc = vw['unc']; ap = vw['ap'] if 'ap' in vw else vw['st'].get('apart'); out = []
+        for q in (0, 1):
+            if q == ap: continue                         # that is the active K4 itself: its other views are listed anyway
+            nb = [z for z in adj[unc] if w['used'][z] and self.wpart(vw, w, z) == q]
+            if len(nb) + w['U'][unc, q, t] != 3: continue
+            out += [(q, vn) for vn in nb if vn < self.nd]
+        return out
+    def vm_view(self, vw, q, vn):
+        part = dict(vw['part']); part[vw['unc']] = q; part.pop(vn, None)
+        vw2 = dict(vw); vw2['part'] = part; vw2['unc'] = vn; vw2['ap'] = q
+        vw2['sig'] = tuple(sorted((k, str(x)) for k, x in part.items())) + (vn,)
+        return vw2
+    def six_a(self, vw, w, adj, old_, new_, yp, i):
+        """Lemma 6(a) for yp, uncoloured after the change, and the K3 full components of the 3-part i (not its active part)"""
+        t = vw['t']; unc = vw['unc']; M = set(old_)
+        def np_(z):
+            if z in M: return new_[z]
+            if z == unc: return None
+            return self.wpart(vw, w, z)
+        def dn(x): return sum(1 for z in adj[x] if w['used'][z] and np_(z) == i) + w['U'][x, i, t]
+        nb = sorted(z for z in adj[yp] if w['used'][z] and z < self.nd and np_(z) == i)
+        for x1, x2 in itertools.combinations(nb, 2):
+            if x2 not in adj[x1] or dn(x1) != 2 or dn(x2) != 2: continue
+            for x3 in sorted(adj[x1] & adj[x2]):
+                if x3 < self.nd and x3 != yp and w['used'][x3] and np_(x3) == i and dn(x3) == 2 and x3 not in adj[yp]: return ('6a', i, x1, x2, x3)
+        return None
+    def vm_violations(self, vw, w, adj, kmax, limit, depth=0):
+        out = []; u = vw['unc']
+        for q, vn in self.vm_moves(vw, w, adj):
+            old_ = {u: None, vn: q}; new_ = {u: q, vn: None}; base = dict(kind='vm', vw=vw, q=q, vn=vn)
+            tf = self.tie_fact(vw, w, adj, dict(with_y=True, uncn=vn), old_, new_, 0)
+            if not tf and 'v6a' not in OFF: tf = self.six_a(vw, w, adj, old_, new_, vn, 1 - q)
+            if tf: out.append(dict(base, tf=tf))
+            else:
+                vw2 = self.vm_view(vw, q, vn)
+                r2 = self.view_violations(vw2, w, adj, kmax, 1) or ([] if 'sig' in OFF else self.sigma_violations(vw2, w, adj, kmax, 1))
+                if not r2 and depth + 1 < VMDEPTH: r2 = self.vm_violations(vw2, w, adj, kmax, 1, depth + 1)
+                if r2: out.append(dict(base, rec=r2[0]))
+            if len(out) >= limit: break
+        return out
+    def vm_lits(self, v, w, es):
+        vw = v['vw']; u = vw['unc']; q = v['q']; vn = v['vn']
+        key = ('vm3', vw.get('sig', ('base', vw['t'], u)), q)
+        if key not in self._re: self._re[key] = self.eq(self.d(vw, u, q), 3)
+        lits = [self._re[key].Not(), self.E[u, vn].Not()]; l = self.inpart(vw, vn, q)
+        if l is not True: lits.append(l.Not())
+        if 'tf' in v: return lits + self.tf_lits(vw, w, es, v['tf'], {u: None, vn: q}, {u: q, vn: None}, vn)
+        r = v['rec']
+        return lits + (self.vm_lits(r, w, es) if r.get('kind') == 'vm' else self.nogood_lits(r, w, es))
     @staticmethod
     def _oldnew(v):
         vw = v['vw']; unc = vw['unc']; old_ = {}; new_ = {}
@@ -669,6 +744,11 @@ class Hist:
             for q in sorted(adj[yp]):
                 fixed3 = (q in M and new_[q] == 2) or (q not in M and q < self.nd and vw['part'].get(q) == 2)
                 if fixed3 and dn(q, 2) >= 2: return ('end', q)
+        if 'F6t' not in OFF:                              # F6 in the new partition: a 3-part vertex with at most 2 neighbours in the
+            for x in self.D:                              # other 3-part has at least as many in its own (else moving it lowers sigma)
+                if not w['used'][x] or x == yp: continue
+                p = np_(x)
+                if p in (0, 1) and dn(x, 1 - p) <= 2 and dn(x, 1 - p) < dn(x, p): return ('f6', x, p)
         return None
     def dexp(self, vw, x, i, old_, new_):
         """number of neighbours of x in part i after the exchange (solver expression)"""
@@ -681,14 +761,14 @@ class Hist:
     def le(self, e, k):
         b = self.m.NewBoolVar(''); self.m.Add(e <= k).OnlyEnforceIf(b); self.m.Add(e >= k + 1).OnlyEnforceIf(b.Not()); return b
     def run(self, kmax=2, rounds=300, tl=600, limit=120, out=None, quiet=False):
-        twinall.load_cat(); nx_ = nc = 0; t0 = time.time()
+        twinall.load_cat(); nx_ = nc = nv = 0; t0 = time.time()
         if EAGERK6 and not getattr(self, '_k6', False):            # omega <= 5 for all 6-sets at once, instead of one cut per witness
             self._k6 = True
             for S in itertools.combinations(self.V, 6): self.m.AddBoolOr([self.E[i, k].Not() for i, k in itertools.combinations(S, 2)])
         for rnd in range(rounds):
             r, w = self.solve(tl)
             if not w:
-                print('round', rnd, r, '| exchange nogoods', nx_, '| catalogue nogoods', nc, f'| {time.time()-t0:.0f}s', flush=True); return r
+                print('round', rnd, r, '| exchange nogoods', nx_, f'(virtual moves {nv})', '| catalogue nogoods', nc, f'| {time.time()-t0:.0f}s', flush=True); return r
             es = set(w['edges']); adj = {i: set() for i in self.V}
             for a, b in es: adj[a].add(b); adj[b].add(a)
             vio = []
@@ -697,6 +777,7 @@ class Hist:
                 for vw in self.views(st):
                     vio += self.view_violations(vw, w, adj, kmax, limit)
                     if 'sig' not in OFF: vio += self.sigma_violations(vw, w, adj, kmax, limit)
+                    if VMDEPTH: vio += self.vm_violations(vw, w, adj, kmax, limit)
                     if len(vio) >= limit: break
                 if len(vio) >= limit: break
             hb = []
@@ -712,13 +793,16 @@ class Hist:
             if not quiet:
                 f = vio[0] if vio else None
                 print('round', rnd, 'SAT | used', sum(w['used']), '| exchanges', len(vio), '| reducible/K6', len(bad), f'| {time.time()-t0:.0f}s |',
-                      (self.states[f['vw']['t']]['name'], 'unc', self.nm(f['vw']['unc']), 'OUT', [self.nm(i) for i in f['OUT']], 'IN', [self.nm(i) for i in f['IN']], f['with_y']) if f else '', flush=True)
+                      ((self.states[f['vw']['t']]['name'], 'unc', self.nm(f['vw']['unc']), 'virtual move to', f['q'], 'out', self.nm(f['vn']), f.get('tf', 'rec')) if f.get('kind') == 'vm' else (self.states[f['vw']['t']]['name'], 'unc', self.nm(f['vw']['unc']), 'OUT', [self.nm(i) for i in f['OUT']], 'IN', [self.nm(i) for i in f['IN']], f['with_y'])) if f else '', flush=True)
             if not vio and not bad:
                 if out: json.dump(dict(names=self.names, M=self.M, used=w['used'], B={str(k): v for k, v in w['B'].items()}, edges=w['edges'],
                                        U={f'{i},{p},{t}': v for (i, p, t), v in w['U'].items()}, F={f'{k},{t}': v for (k, t), v in w['F'].items()},
                                        states=[dict(name=s['name'], part={str(k): v for k, v in s['part'].items()}, unc=s['unc']) for s in self.states]), open(out, 'w'))
                 print('CLEAN (consistent candidate)', f'{time.time()-t0:.0f}s', flush=True); return 'CLEAN'
-            for v in vio: self.add_nogood(v, w, es); nx_ += 1
+            for v in vio:
+                if v.get('kind') == 'vm': self.m.AddBoolOr(self.vm_lits(v, w, es)); nv += 1
+                else: self.add_nogood(v, w, es)
+                nx_ += 1
             for S in bad:
                 self.m.AddBoolOr([self.E[i, k].Not() if (i, k) in es else self.E[i, k] for i, k in itertools.combinations(sorted(S), 2)]); nc += 1
         return 'ROUNDS'

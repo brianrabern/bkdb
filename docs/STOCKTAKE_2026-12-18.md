@@ -62,6 +62,18 @@ has degree 9), departed originals and two more listed partitions where needed, *
 and 5 are left** (`research/swap/hist/K2X.md` §8). In four of the five, a and b join the same club, which the model
 does not contain yet.
 
+**19 December, day (third pass on gap 1).** All 5 remaining cases are refuted (`research/swap/hist/K2X.md` §9), so
+**all 189 club-local cases of a K2-club exhaustion are refuted**: computed with one implementation, the splits into
+sub-cases by hand, read by nobody. I 4 needed virtual moves (the uncoloured vertex moves into a 3-part where it has
+exactly 3 neighbours, and one of them becomes uncoloured: again a minimum partition). The four cases in which a and
+b join the same club C needed C's K4s as listed partitions, and in the last sub-case the K4 of C's third
+activation; that sub-case then falls at once to Lemma 6(a), by hand in three of the four cases.
+
+So the chain now reads: step 1 argued; step 2 argued; step 3 **computed (189 of 189), case splits argued**; step 4
+argued. No statement in the chain to K6 is without an argument or a computation. None of it has been read by a
+person; step 3 has one implementation and no independent check; the hand inputs of step 3 (Proposition L9 and D4,
+start convention, Lemma λ, departed originals, the order of bad events) are themselves unread.
+
 ## What the history engine now checks
 
 Size-enlarging exchanges (exact), equal-size exchanges that lower σ (exact), recolourings that colour every vertex,

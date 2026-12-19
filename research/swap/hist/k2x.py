@@ -52,7 +52,7 @@ def instances(pat):
                             out.append(dict(pat=pat, j=j, da=da, db=db, g=g, w=w, Sa=Sa, Sb=Sb))
     return out
 
-def build(I, extra=2, d4=True, rule=None, link=True, name='', ng=10, lam=True, do=True, gf=True, mid=None, xb=False):
+def build(I, extra=2, d4=True, rule=None, link=True, name='', ng=10, lam=True, do=True, gf=True, mid=None, xb=False, club=None):
     pat = I['pat']; cfg = PAT[pat]; o = cfg['o']; m1, m2 = cfg['rep']; ms = cfg['ms']; pR = o[m1 - 1]; pS = o[ms - 1]; j = I['j']
     ent = {1: 'e1', 2: 'e2', 3: 'e3'}; sfree = ['s1', 's2', 's3']; Sm = (['a'] if I['Sa'] else []) + (['b'] if I['Sb'] else [])
     um = {}                                           # (vertex, moment) -> True / False / 'var'
@@ -83,6 +83,38 @@ def build(I, extra=2, d4=True, rule=None, link=True, name='', ng=10, lam=True, d
     BB = ['b1', 'b2', 'b3'] if xb else []
     if xb: assert 'b' not in E[3] and 'b' not in E[2]
     others = others + BB
+    # club: a and b join the same club C of part da = db.  KA = {a, c1, c2, c3} right after the first triangle; c1,
+    # unmoved, leaves.  Variant i: nothing else happens to C before b arrives, KB = {b, a, c2, c3}.  Variant ii: one
+    # more arrival c4 in between (KM = {c4, a, c2, c3}, c2 leaves), KB = {b, a, c3, c4}; then c1, c2, c3 are all
+    # unmoved at KA, since b's arrival is at most the third activation of C.  ids: listed roles that are c1, c2 or c3.
+    CA = calpha = None
+    if club:
+        var = club['var']; assert I['da'] == I['db'] and 'a' not in E[2] + E[3] and 'b' not in E[3]
+        CA = ['c1', 'c2', 'c3']
+        for r, i in club.get('ids', {}).items():
+            assert r in others, r
+            CA[i - 1] = r
+        calpha = 'c4' if var == 'ii' else None
+        others = others + [x for x in CA if x not in others] + ([calpha] if calpha else [])
+    # kc (variant i): C is active a third time before the third entry: KC = {x, a, b, c3}, x a new arrival (or the listed
+    # role xid), after KB (kc='pre': before the activation in between `mid`, kc='post': after it); c2 left at KB, c3
+    # leaves at KC, so c1, c2, c3 are all unmoved at KA.  noc3: C is not active between KB and the third entry.
+    XC = None
+    if club and club.get('kc'):
+        assert club['var'] == 'i'
+        XC = club.get('xid', 'x'); assert XC == 'x' or XC in others
+        if XC not in others: others = others + [XC]
+    # kd (variant i): c1 leaves by S3F and joins a club D of the other 3-part; KD = {c1, q1, q2, q3} is the partition right
+    # after KA.  q1, unmoved, leaves: by S3F to a's part (not next to a: that would be an activation of C), else into P3.
+    # qids: listed roles that are q1, q2 or q3.
+    QD = None
+    if club and club.get('kd'):
+        assert club['var'] == 'i'
+        QD = ['q1', 'q2', 'q3']
+        for r, i in club.get('qids', {}).items():
+            assert r in others and r not in CA, r
+            QD[i - 1] = r
+        others = others + [x for x in QD if x not in others]
     # name='e': every neighbour of e1, e2, e3 is a named vertex (a role, or one of ng ghosts: further vertices of G that
     # may sit in any part at any moment, or be absent).  Outside its three mates, a, b and the other entrants an
     # entrant has 4 neighbours, so 10 ghosts are enough for the three entrants.  name='eab': also a and b (23 ghosts).
@@ -119,16 +151,42 @@ def build(I, extra=2, d4=True, rule=None, link=True, name='', ng=10, lam=True, d
             else: part[v] = '?'
         for v in E[t]:
             if v in ('a', 'b'): assert part[v] == o[t - 1], (I, v, t)
+        if QD and t == 1:                               # D's members at KD were in D's part at the first triangle (two moves earlier)
+            for v in QD:
+                assert part[v] in ('?', 1 - da), (v, part[v])
+                part[v] = 1 - da
         e = ent[t]
         cl = None
         if t in cons:
             cl = m.NewBoolVar(f'consec{t}'); cons[t] = cons[t] + (cl,)
+        if club and club.get('chain') == t: cl = True               # this sending K4 is active right after the previous listed K4
         st['K', t] = h.state(f'K{t}', part=part, unc=e, active=E[t], kind='K4', apart=o[t - 1], comps=[comp[t]], consec=cl)
         st['T', t] = h.state(f'T{t}', part=part, unc=e, active=[e] + comp[t], kind='cyc', cyc=[e] + comp[t], same=f'K{t}')
         if xb and t == 2:                               # right after the second triangle: b uncoloured, e2 in P3
             pb = dict(part); pb['e2'] = 2; del pb['b']
             for v in BB: pb[v] = I['db']
             st['K', 'B'] = h.state('KB', part=pb, unc='b', active=['b'] + BB, kind='K4', apart=I['db'], comps=[['e1', 'e2']], consec=True)
+        if club and t == 1:                             # right after the first triangle: a uncoloured, e1 in P3
+            pa = dict(part); pa['e1'] = 2; del pa['a']
+            for v in CA: pa[v] = da
+            st['K', 'A'] = h.state('KA', part=pa, unc='a', active=['a'] + CA, kind='K4', apart=da, comps=[['e1', 'b']], consec=True)
+            if QD:
+                pd = dict(pa); pd['a'] = da; del pd[CA[0]]
+                st['K', 'D'] = h.state('KD', part=pd, unc=CA[0], active=[CA[0]] + QD, kind='K4', apart=1 - da, comps=[['e1', 'b']], consec=True)
+            if calpha:
+                pm = dict(pa); pm['a'] = da; del pm[CA[1]]; pm[calpha] = da; pm[CA[0]] = '?'
+                st['K', 'M'] = h.state('KM', part=pm, unc=CA[1], active=[CA[1], 'a', CA[2], calpha], kind='K4', apart=da, comps=[['e1', 'b']])
+        if club and t == 2:                             # right after the second triangle: b uncoloured, e2 in P3
+            pb = dict(part); pb['e2'] = 2; del pb['b']; yy = [CA[1], CA[2]] if not calpha else [CA[2], calpha]
+            for v in yy: pb[v] = db
+            st['K', 'B'] = h.state('KB', part=pb, unc='b', active=['b', 'a'] + yy, kind='K4', apart=db, comps=[['e1', 'e2']], consec=True)
+        def kc_state(base):
+            pc = dict(base); pc['b'] = db; pc['e2'] = 2; pc[CA[2]] = da; pc.pop(XC)
+            if pat != 'I':                              # KC is later than the second entry: the members of S may have left by then
+                for v in E[2]:                          # (in pattern I the K4 of the second entry is R, which is never active again)
+                    if v in others and v != XC: pc[v] = '?'
+            st['K', 'C'] = h.state('KC', part=pc, unc=XC, active=[XC, 'a', 'b', CA[2]], kind='K4', apart=da, comps=[['e1', 'e2']])
+        if XC and t == 2 and club['kc'] == 'pre': kc_state(part)
         if mid == t:
             act = [g2, ent[m2], g1, w1]; part = dict(a=da, b=2 if mid < 2 else db, e1=2)
             if 'e2' not in act: part['e2'] = o[1] if mid < 2 else 2
@@ -138,7 +196,10 @@ def build(I, extra=2, d4=True, rule=None, link=True, name='', ng=10, lam=True, d
                 if v == g2: continue
                 part[v] = pR if v in act else '?'
             part[ent[m2]] = pR
-            st['K', 'd'] = h.state('Kd', part=part, unc=g2, active=act, kind='K4', apart=pR, comps=[['e1', 'b'] if mid < 2 else ['e1', 'e2']])
+            st['K', 'd'] = h.state('Kd', part=part, unc=g2, active=act, kind='K4', apart=pR, comps=[['e1', 'b'] if mid < 2 else ['e1', 'e2']],
+                                   consec=True if club and club.get('chain') == 'd' else None)
+            if XC and t == 2 and club['kc'] == 'post':
+                pp = dict(part); pp[g2] = '?'; kc_state(pp)
     def view(s, v): return [w for w in h.views(s) if w['unc'] == ix[v]][0]
     uv = {}
     def U(v, t):
@@ -256,6 +317,57 @@ def build(I, extra=2, d4=True, rule=None, link=True, name='', ng=10, lam=True, d
         for v in ('a', 'b', 'e1', 'e2', 'e3'): deg9(v)
     gch = {}
     for v in ghosts: gch[v] = h.traj(v)
+    if club:
+        KA = st['K', 'A']; KB = st['K', 'B']; q = 1 - da; nms = [x['name'] for x in h.states]
+        ua = {v: (True if (i == 0 or calpha or XC or not v.startswith('c')) else m.NewBoolVar(f'um_{v}')) for i, v in enumerate(CA)}
+        vs = [ua[v] for v in CA[1:] if ua[v] is not True]
+        if len(vs) == 2: m.AddBoolOr(vs)                                        # the K4 at b's arrival has an unmoved vertex
+        for v in CA: h.traj(v, um=ua[v], at='KA')
+        def leave(S, v, unm):
+            # v, unmoved, leaves the K4 of state S: to the other 3-part if it has exactly 3 neighbours there (S3F), and
+            # otherwise into P3, and then S3F fails for every unmoved member
+            N = h.states[nms.index(S['name']) + 1]; c3 = h.eq(h.d(view(S, v), ix[v], q), 3); pn = N['part'].get(ix[v])
+            if pn == '?':
+                m.AddImplication(c3, h.FP[ix[v], N['t']][q]); m.AddImplication(c3.Not(), h.FP[ix[v], N['t']][2])
+            elif pn is not None: m.Add(c3 == (1 if pn == q else 0))
+            for u, x in unm:
+                if x is not False: m.Add(h.d(view(S, u), ix[u], q) >= 4).OnlyEnforceIf([c3.Not()] + ([] if x is True else [x]))
+        leave(KA, CA[0], [(v, ua[v]) for v in CA[1:]])
+        if calpha:
+            KM = st['K', 'M']; leave(KM, CA[1], [(CA[2], True)]); leave(KB, CA[2], [])
+            for s_ in h.states:                                                 # c4 arrives at KM and stays
+                if s_['t'] < KM['t'] and (ix[calpha], s_['t']) in h.FP: m.Add(h.FP[ix[calpha], s_['t']][da] == 0)
+            h.traj(calpha, um=False, at='KM')
+            va = view(KM, calpha); m.AddBoolOr([h.eq(h.d(va, ix[calpha], q), 3), h.eq(h.d(va, ix[calpha], 2), 2)])
+        if club.get('kb'): leave(KB, club['kb'], [(v, ua[v]) for v in CA[1:] if v != club['kb']])
+        if club.get('noc3'):                                                      # one of c2, c3 is still in C at the third entry
+            K3s = st['K', 3]; m.AddBoolOr([h.FP[ix[v], K3s['t']][da] for v in CA[1:] if K3s['part'].get(ix[v]) == '?'])
+        if XC:
+            KC = st['K', 'C']; c2n, c3n = CA[1], CA[2]; KO = set(os.environ.get('K2X_KCOFF', '').split(','))    # switches, to trace a refutation
+            if 'lb' not in KO: leave(KB, c2n, [(c3n, True)])                      # c2 leaves at KB, c3 at KC
+            for s_ in h.states:
+                if 'c2' not in KO and s_['t'] > KB['t'] and (ix[c2n], s_['t']) in h.FP: m.Add(h.FP[ix[c2n], s_['t']][da] == 0)
+                if 'c3' not in KO and s_['t'] > KC['t'] and (ix[c3n], s_['t']) in h.FP: m.Add(h.FP[ix[c3n], s_['t']][da] == 0)
+                if 'xa' not in KO and s_['t'] < KC['t'] and (ix[XC], s_['t']) in h.FP: m.Add(h.FP[ix[XC], s_['t']][da] == 0)      # x arrives at KC
+                if 'xa' not in KO and s_['t'] < KC['t'] and s_['part'].get(ix[XC]) == da: m.AddBoolOr([])
+            if 'c3t' not in KO: h.traj(c3n, um=True, at='KC')
+            if 'lc' not in KO: leave(KC, c3n, [])
+            if 'xt' not in KO: h.traj(XC, um=False, at='KC')
+            vx = view(KC, XC)
+            if 'xh' not in KO: m.AddBoolOr([h.eq(h.d(vx, ix[XC], q), 3), h.eq(h.d(vx, ix[XC], 2), 2)])        # x still has its previous home
+        if club.get('c1p3'): m.Add(h.d(view(KA, CA[0]), ix[CA[0]], q) >= 4)      # c1 enters P3 (S3F fails for it)
+        if QD:
+            KD = st['K', 'D']; q1 = QD[0]; N = h.states[nms.index('KD') + 1]
+            uq = {v: (True if (i == 0 or not v.startswith('q')) else m.NewBoolVar(f'um_{v}')) for i, v in enumerate(QD)}
+            for v in QD: h.traj(v, um=uq[v], at='KD')
+            m.Add(h.d(view(KA, CA[0]), ix[CA[0]], q) == 3)                         # c1 moves by S3F
+            c3q = h.eq(h.d(view(KD, q1), ix[q1], da), 3); pn = N['part'].get(ix[q1])
+            if pn == '?':
+                m.AddImplication(c3q, h.FP[ix[q1], N['t']][da]); m.AddImplication(c3q.Not(), h.FP[ix[q1], N['t']][2])
+            elif pn is not None: m.Add(c3q == (1 if pn == da else 0))
+            m.AddImplication(c3q, h.E[ix[q1], ix['a']].Not())                      # variant i: C is not active before b arrives
+            for u in QD[1:]:
+                if uq[u] is not False: m.Add(h.d(view(KD, u), ix[u], da) >= 4).OnlyEnforceIf([c3q.Not()] + ([] if uq[u] is True else [uq[u]]))
     if xb:                                                                      # b's club is not exhausted by b's arrival
         ub = {v: m.NewBoolVar(f'um_{v}') for v in BB}; m.AddBoolOr(list(ub.values()))
         for v in BB: h.traj(v, um=ub[v], at='KB')
@@ -286,11 +398,15 @@ def build(I, extra=2, d4=True, rule=None, link=True, name='', ng=10, lam=True, d
 if __name__ == '__main__':
     a = dict(x.split('=') for x in sys.argv[1:]); res = []
     only = [int(x) for x in a['ONLY'].split(',')] if 'ONLY' in a else None
+    CLUB = None
+    if 'CLUB' in a:      # CLUB=i|ii  IDS=w1:2,s1:1  CHAIN=2|3|d  KBL=w1
+        CLUB = dict(var=a['CLUB'], ids={x.split(':')[0]: int(x.split(':')[1]) for x in a['IDS'].split(',')} if a.get('IDS') else {},
+                    chain=(int(a['CHAIN']) if a.get('CHAIN', '').isdigit() else a.get('CHAIN')), kb=a.get('KBL'))
     for pat in a.get('PAT', 'I,II,III').split(','):
         L = instances(pat); print(pat, len(L), 'instances', flush=True)
         for idx, I in enumerate(L):
             if only is not None and idx not in only: continue
-            t0 = time.time(); h = build(I, extra=int(a.get('EXTRA', 2)), d4=a.get('D4', '1') == '1', rule=a.get('RULE'), link=a.get('LINK', '1') == '1', name=a.get('NAME', ''), ng=int(a.get('NG', 10)), lam=a.get('LAM', '1') == '1', do=a.get('DO', '1') == '1', gf=a.get('GF', '1') == '1', mid=int(a['MID']) if 'MID' in a else None, xb=a.get('XB', '0') == '1')
+            t0 = time.time(); h = build(I, extra=int(a.get('EXTRA', 2)), d4=a.get('D4', '1') == '1', rule=a.get('RULE'), link=a.get('LINK', '1') == '1', name=a.get('NAME', ''), ng=int(a.get('NG', 10)), lam=a.get('LAM', '1') == '1', do=a.get('DO', '1') == '1', gf=a.get('GF', '1') == '1', mid=int(a['MID']) if 'MID' in a else None, xb=a.get('XB', '0') == '1', club=CLUB)
             if int(a.get('ROUNDS', 0)) == 0: r = h.solve(float(a.get('TL', 60)))[0]
             else: r = h.run(kmax=2, rounds=int(a['ROUNDS']), tl=float(a.get('TL', 60)), quiet='V' not in a)
             res.append(dict(I, idx=idx, r=r, s=round(time.time() - t0, 1)))

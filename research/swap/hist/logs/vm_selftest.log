@@ -1,0 +1,3 @@
+0 {'sigmin': [852, 0], 'sigsub': [2708, 2708], 'graphs': 4, 'colourable': 1} {'moves': 36696, '6a looked': 22483, '6a failed': 0}
+1 {'sigmin': [1412, 0], 'sigsub': [2848, 2848], 'graphs': 6, 'colourable': 4} {'moves': 50976, '6a looked': 36063, '6a failed': 0}
+2 {'sigmin': [1787, 0], 'sigsub': [4253, 4253], 'graphs': 8, 'colourable': 7} {'moves': 68406, '6a looked': 46341, '6a failed': 0}

@@ -3,8 +3,10 @@
 Goal: every number we would put in a paper can be regenerated and re-checked from this repo with one command.
 
 **Start here:** `docs/STATUS.md` (findings, milestone ladder M0–M6, rules of evidence, known traps, plan) and
-`claims.json` (the ledger). Current headline (Dec 2026): χ = Δ = 9 ⇒ K6 is *argued*, with one open gap
-(Lemma 9′ for path clubs); the 7-mules-with-α ≤ 3 result is *computed*; full BK has no viable route.
+`claims.json` (the ledger). Current headline (19 Dec 2026): for χ = Δ = 9 ⇒ K6 every link of the chain now has an
+argument or a computation (Lemma 9′ in three parts: 3-part clubs *argued*, path clubs *argued*, K2 clubs *computed*,
+189 club-local cases, one implementation), and **none of it has been read by a person**, so nothing is proved; the
+7-mules-with-α ≤ 3 result is *computed*; full BK has no viable route.
 
     bash scripts/verify.sh            # ledger integrity + rebuild + AT certificate sample + tests (~20 s)
 

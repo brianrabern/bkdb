@@ -94,6 +94,13 @@ So with ω ≤ 5, no 3-part club is active 4 times, whether its partner is a 3-p
 
 **A possible handle on the K2 case.** Suppose the K2 club X sends v_a to a 3-part club Y, so Y\_{a+1} = Y_a + v_a is an active K4. Lemma 6(b), with u = v_a, says each vertex of X\_{a+1} having at least 2 neighbours in Y_a is joined to Y\_{a+1}. If both vertices are, we get K6. So at most one vertex of each K2 club is heavily attached to each 3-part partner. We have not turned this asymmetry into a proof.
 
+**State on 19 December 2026 (this section is the text of 8 November; it is kept as written).** The re-entry lemma
+is now handled in the form "no club is the first to be exhausted", in three parts: 3-part clubs
+(`docs/LEMMA9_AUDIT.md`, Proposition L9, argued), path clubs (`research/swap/hist/CANONICAL.md`, Theorem T′, argued,
+under rules for the choice of moves), K2 clubs (`research/swap/hist/K2X.md`, computed: all 189 club-local cases
+refuted, case splits by hand). Nothing of this has been read by a person and the computation has one
+implementation, so the lemma is not proved; see `docs/STATUS.md`.
+
 ## 7. Questions
 
 1.  Is it right that the only obstruction to running Mozhan/CR at Δ = 9 is the bipartite part, and is that why Mozhan's bound starts at Δ ≥ 10?

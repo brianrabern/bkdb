@@ -1,0 +1,25 @@
+II17C sub 1 all-KC-constraints-off: INFEASIBLE
+   6a off: SAT
+II17C sub 3 all-KC-constraints-off: INFEASIBLE
+   6a off: INFEASIBLE
+II17C sub 4 all-KC-constraints-off: INFEASIBLE
+   6a off: INFEASIBLE
+II17C 0 6a off: SAT
+II17C 2 6a off: SAT
+I8C 0 6a off: SAT
+I8C 1 6a off: SAT
+II13C 0 6a off: SAT
+II13C 1 6a off: SAT
+II62C 0 6a off: SAT
+II62C 1 6a off: SAT
+II62C 2 6a off: SAT
+II17C sub 3 generic facts off: SAT
+   OFF=6a,L4c: SAT
+   OFF=6a,5a: INFEASIBLE
+   OFF=6a,C1: INFEASIBLE
+   OFF=6a,F6: INFEASIBLE
+II17C sub 4 generic facts off: SAT
+   OFF=6a,L4c: SAT
+   OFF=6a,5a: INFEASIBLE
+   OFF=6a,C1: INFEASIBLE
+   OFF=6a,F6: INFEASIBLE

@@ -1,0 +1,2 @@
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 0s
+II13 mid None {'var': 'i', 'ids': {'w1': 2}} -> INFEASIBLE 2.0s

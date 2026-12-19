@@ -1,0 +1,34 @@
+CLEAN (consistent candidate) 164s
+II13 mid None {'var': 'i'} -> CLEAN 165.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II13 mid None {'var': 'i', 'ids': {'w1': 2}, 'chain': 3, 'kb': 'w1'} -> INFEASIBLE 1.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II13 mid None {'var': 'ii'} -> INFEASIBLE 3.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II13 mid None {'var': 'ii', 'ids': {'w1': 3}, 'chain': 3} -> INFEASIBLE 2.5s
+CLEAN (consistent candidate) 190s
+II62 mid 2 {'var': 'i'} -> CLEAN 192.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II62 mid 2 {'var': 'i', 'ids': {'w1': 2}, 'chain': 'd', 'kb': 'w1'} -> INFEASIBLE 2.6s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II62 mid 2 {'var': 'i', 'ids': {'w2': 2}} -> INFEASIBLE 2.6s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II62 mid 2 {'var': 'i', 'ids': {'w1': 2, 'w2': 3}, 'chain': 'd', 'kb': 'w1'} -> INFEASIBLE 2.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II62 mid 2 {'var': 'ii'} -> INFEASIBLE 3.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II62 mid 2 {'var': 'ii', 'ids': {'w1': 3}, 'chain': 'd'} -> INFEASIBLE 3.4s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II62 mid 2 {'var': 'ii', 'ids': {'w2': 3}} -> INFEASIBLE 3.3s
+CLEAN (consistent candidate) 421s
+II17 mid 2 {'var': 'i'} -> CLEAN 424.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 7s
+II17 mid 2 {'var': 'i', 'ids': {'s1': 1}} -> INFEASIBLE 8.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II17 mid 2 {'var': 'ii'} -> INFEASIBLE 3.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II17 mid 2 {'var': 'ii', 'ids': {'s1': 1}} -> INFEASIBLE 3.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II17 mid 2 {'var': 'ii', 'ids': {'s1': 2}} -> INFEASIBLE 4.3s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II17 mid 2 {'var': 'ii', 'ids': {'s1': 1, 's2': 2}} -> INFEASIBLE 2.6s

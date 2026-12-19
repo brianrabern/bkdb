@@ -1,0 +1,8 @@
+CLEAN (consistent candidate) 432s
+I8 mid None {'var': 'i'} -> CLEAN 434.1s
+round 5 INFEASIBLE | exchange nogoods 656 | catalogue nogoods 298 | 43s
+I8 mid None {'var': 'i', 'ids': {'w1': 1}, 'chain': 2} -> INFEASIBLE 44.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+I8 mid None {'var': 'ii'} -> INFEASIBLE 2.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+I8 mid None {'var': 'ii', 'ids': {'w1': 2}, 'chain': 2} -> INFEASIBLE 2.7s

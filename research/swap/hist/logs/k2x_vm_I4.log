@@ -1,0 +1,23 @@
+I 36 instances
+round 0 SAT | used 13 | exchanges 129 | reducible/K6 45 | 5s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 1 SAT | used 14 | exchanges 126 | reducible/K6 3 | 9s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 2 SAT | used 13 | exchanges 121 | reducible/K6 7 | 15s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 3 SAT | used 15 | exchanges 131 | reducible/K6 10 | 20s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 4 SAT | used 15 | exchanges 122 | reducible/K6 61 | 26s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 5 SAT | used 15 | exchanges 124 | reducible/K6 17 | 32s | ('K1', 'unc', 'e1', 'OUT', ['s1', 's2'], 'IN', ['e3', 'g1', 's3'], False)
+round 6 SAT | used 14 | exchanges 125 | reducible/K6 21 | 38s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 7 SAT | used 14 | exchanges 130 | reducible/K6 5 | 43s | ('K1', 'unc', 'e1', 'OUT', ['s1', 's2'], 'IN', ['e3', 'g2', 's3'], False)
+round 8 SAT | used 15 | exchanges 100 | reducible/K6 1 | 48s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 9 SAT | used 15 | exchanges 127 | reducible/K6 11 | 54s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 10 SAT | used 15 | exchanges 6 | reducible/K6 3 | 60s | ('K1', 'unc', 'g1', 'virtual move to', 1, 'out', 'o3', 'rec')
+round 11 SAT | used 14 | exchanges 108 | reducible/K6 4 | 66s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 12 SAT | used 14 | exchanges 131 | reducible/K6 2 | 72s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 13 SAT | used 12 | exchanges 126 | reducible/K6 50 | 77s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 14 SAT | used 14 | exchanges 2 | reducible/K6 1 | 84s | ('T3', 'unc', 'e1', 'virtual move to', 0, 'out', 'a', ('adj', 1, 1, 11))
+round 15 SAT | used 13 | exchanges 133 | reducible/K6 15 | 93s | ('K1', 'unc', 'e1', 'OUT', ['s2', 's3'], 'IN', ['e3', 'g1', 'f14'], False)
+round 16 SAT | used 13 | exchanges 4 | reducible/K6 0 | 106s | ('K1', 'unc', 'g2', 'virtual move to', 1, 'out', 'o1', ('6a', 0, 2, 3, 5))
+round 17 SAT | used 11 | exchanges 2 | reducible/K6 4 | 118s | ('K2', 'unc', 'g1', 'virtual move to', 1, 'out', 'o1', ('6a', 0, 3, 6, 0))
+round 18 SAT | used 13 | exchanges 78 | reducible/K6 0 | 131s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 19 INFEASIBLE | exchange nogoods 1825 (virtual moves 203) | catalogue nogoods 260 | 145s
+I 4 j 1 a> 0 b> 1 g ('own', 'own') w ('a',)   -> INFEASIBLE 146.1s
+Counter({('I', 'INFEASIBLE'): 1})

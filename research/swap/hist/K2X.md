@@ -1,9 +1,10 @@
 # K2 clubs with long cycles allowed: a club-local recomputation (2026-12-18, night)
 
 Status: **computed with one implementation (`k2x.py` on `hist.py`), read by nobody**; the reduction to cases in §1
-is argued. This does not prove the K2-club lemma: after the second pass (§8) **5 of the 189 cases are left**
-(20 after the first pass, §3). "CLEAN" means a candidate structure that satisfies every encoded fact; it is not a
-graph.
+and the splits into sub-cases in §9 are argued by hand. After the third pass (§9, 19 December) **all 189 cases are
+refuted** (20 were left after the first pass, §3; 5 after the second, §8). "CLEAN" means a candidate structure that
+satisfies every encoded fact; it is not a graph. "Refuted" means the constraint model has no solution; it is not a
+proof that a person has checked.
 
 Why: `docs/K2_CLUB_LEMMA9P.md` proves that no K2 club of P3 is exhausted only if every active component of P3 is a
 triangle, and its code is lost. Path clubs are now handled separately (`CANONICAL.md`, Theorem T′), so long cycles
@@ -210,3 +211,143 @@ the club b joins is not modelled either. That is the next step, with the same to
   needs at most one at its first moment, the other club at most two.
 * The float self-test now reports a difference in *convergence* (CLEAN against "no verdict after 40 rounds") on one
   placement; verdicts never disagree.
+
+## 9. Third pass (19 December, day): the last 5 cases
+
+Everything in this section is **argued by one author and computed with one implementation; read by nobody**.
+
+**Result: all 5 remaining cases are refuted, so all 189 club-local cases are.** With Proposition L9 and Theorem T′
+this is the statement the chain to K6 was missing: a K2 club is not the first club to be exhausted. It rests on one
+implementation, on the reduction to 189 cases (section 1), and on the splits into sub-cases made by hand in (h)–(j)
+below. Nobody has read any of it.
+
+**(f) Lemma 6(a), with its proof.** It decides most of what follows, so here it is in full.
+*Let u be the uncoloured vertex of a partition (P_0, P_1, P3) of G − u into 3-colourable, 3-colourable, bipartite,
+G not 8-colourable, and let T = {x1, x2, x3} be a K3 that is a whole component of a 3-part P_q in which u has at
+most 4 neighbours. If u is adjacent to x1 and x2, it is adjacent to x3.*
+Proof. Suppose not. Colour T by x1 → 1, x2 → 2, x3 → 3. u has at most two neighbours y, y′ in P_q outside T. If they
+are in different components of P_q, colour each component so that y and y′ get colour 1. If they are in one
+component, take any 3-colouring of it and rename its colours so that y and y′ get colours in {1, 2}. Then u can
+take colour 3, and G is 8-colourable. ∎
+No minimality is used. An uncoloured vertex has at most 4 neighbours in any 3-part other than its active part (it
+has 3 in an active K4, or 2 in an active cycle, at least 3, 3, 2 in the three parts, and degree at most 9).
+
+**(g) Virtual moves.** Let u be the uncoloured vertex of a Π-minimum partition (or of one of its views) with exactly
+3 neighbours in a 3-part q that is not its active part. By Lemma 4 they are a K3 full component T joined to u. Put u
+into q and take any v ∈ T out. No part changes size, and σ is unchanged (v had two neighbours in its part, u has two
+there now). So the new partition is again size-maximum and σ-minimum, and every fact holds in it with v uncoloured:
+Lemma 4 for v, Lemma 6(a) for v, F6, no enlarging exchange, no σ-lowering exchange, tie closure, and a further
+step of the same kind. This is a legal move of the sequence that the rules did not choose. Until now the engine
+looked only at exchanges through P3 and at the views of the active component.
+In `hist.py`: `vm_violations`, `vm_lits`, depth `HIST_VM` (default 1).
+Test (`vm_selftest.py`, depth 2): the 8 test graphs of `tie_selftest.py` that are not 8-colourable; on 1,787
+size-maximum σ-minimum partitions no report, on 4,253 size-maximum partitions that are not σ-minimum a report every
+time; 68,406 moves looked at (`logs/vm_selftest.log`). Lemma 6(a) after a move, and F6 after a tie, never fired in
+the tests (dense graphs), so the tests do not exercise those two.
+Also new in the engine: F6 in the other views of an active K4 (model) and after every tie exchange and virtual move
+(`tie_fact`, kind `f6`); switches `F6v`, `F6t`. It has not decided any case.
+
+**(h) The club that both exits join.** In I 8, II 13, II 17, II 62 the exits a and b go to the same 3-part. b is
+adjacent to a, and b lands in a's part with exactly 3 neighbours there, so a is one of them: b joins the club C that
+a joined. Its K4s are partitions of the sequence: KA = {a, c1, c2, c3} right after the first triangle (c1, unmoved,
+leaves) and KB right after the second. C is active at KA, at KB, and at most once in between, because the fourth
+activation of C would be a bad event before the third entry. So: variant i, KB = {b, a, c2, c3}; variant ii, one
+arrival c4 in between, KM = {c4, a, c2, c3} (c2 leaves), KB = {b, a, c3, c4}. In `k2x.py`: `club=dict(var=...)`.
+
+*Which listed roles can be c1, c2, c3.* A listed role is in C at KA only if it sits in C's part then and is somewhere
+else at a later listed moment, so it leaves C in between. The entrant from C's part and the members of the sending
+club S of that part are not in C: S = C would put a into S's K4, which is a different case of the 189 (`Sa`), and a
+vertex does not change clubs inside one part. What remains:
+
+| Case | C in | roles that can be in C | sub-cases run |
+| --- | --- | --- | --- |
+| I 8 | P_1 | w1 (the arrival at R at the second entry): c1 in variant i, c2 in variant ii, and then the second K4 follows at once | i; i, w1 = c1; ii; ii, w1 = c2 |
+| II 13 | P_1 | w1 (arrives at R at the third entry): leaves C at KB or at a third activation of C | i; i, w1 = c2 (leaving at KB, and without fixing when); ii; ii, w1 = c3 |
+| II 62 | P_1 | w1 (arrives after the second entry), w2 (at the third entry) | i; i with w1, with w2, with both (and without fixing when); ii; ii with w1 = c3; ii with w2 = c3 |
+| II 17 | P_0 | members of S that arrive there before the second entry: c1 (variant i), c1 and c2 (variant ii) | i; i, s1 = c1; ii; ii with s1 = c1, s1 = c2, both |
+
+A member of an original K3 that left a listed club earlier ("departed original", section 8(d)) may be a member of C:
+the selection of section 8(d) already ranges over c1, c2, c3.
+
+Every sub-case with a listed role in C and every sub-case of variant ii is refuted with the engine of section 8
+(`logs/k2x_club_a.log`, `_b.log`, `_c.log`, and `logs/k2x_vm_II13g.log`, `logs/k2x_vm_II62g.log` for the versions
+that do not fix when the role leaves C). What is left in each of the four cases is **variant i with no listed role
+in C**.
+
+**(j) Variant i, no listed role in C: is C active a third time?** Between KB and the third entry C is active at
+most once (again the fourth activation would be an earlier bad event).
+* *Not active* (`noc3`): one of c2, c3 is still in C at the third entry.
+* *Active once* (`kc`): then KA was C's first activation, c1, c2, c3 are all unmoved at KA, c2 leaves at KB, and
+  KC = {x, a, b, c3} is a partition of the sequence, x the arrival, c3 leaves. With an activation of R in between
+  (II 17, II 62), KC comes before it (`pre`) or after it (`post`). Listed roles that can be x: in II 17 a member of
+  S that leaves S after the second entry (`xid='s1'`); in II 62 the member g2 that leaves R after the second entry
+  (`xid='g2'`); in I 8 and II 13 none (the listed vertices of C's part at the third entry are in S, or have been
+  there since before the first entry).
+
+All of these are refuted **at round 0** (facts only, no exchange and no catalogue): `logs/k2x_kc.log` (I 8: 2
+sub-cases; II 17: 5), `logs/k2x_kc2.log` (II 13: 2; II 62: 4). With 6a switched off each of them is satisfiable,
+except II 62 with x = g2, which needs any one of several facts.
+
+*By hand, for C in the 3-part that e1 did not come from (I 8, II 13, II 62).* Let e1 come from P_0 and C lie in P_1.
+(1) At the K4 that sends e1, its neighbours are its 3 mates in P_0, a and b in P3, and exactly 4 vertices of P_1
+(S3F fails, degree at most 9). So every neighbour of e1 other than a, b is a mate or is in P_1 at that moment.
+(2) {a, b, c1, c2, c3} is a K5: b is adjacent to c2, c3 (KB), and C is a K3 component at the first triangle, where
+b may be taken as the uncoloured vertex; Lemma 6(a). (3) At the third triangle, with e1 uncoloured, a and b lie in a
+K3 component {a, b, z} of P_1; Lemma 6(a): e1 is adjacent to z. (4) *Not active:* z is c2 or c3. At the second
+triangle {a, c2, c3} is a K3 component and e1 is adjacent to a and z, so to c2 and c3; at e1's own K4 {c1, c2, c3}
+is a K3 component, so e1 is adjacent to c1: {a, b, c1, c2, c3, e1} is a K6. (5) *Active once:* z = x, and x was not
+in P_1 before it arrived, so by (1) x is a mate of e1. In I 8 the mates never move again (corollary D4), in II 13
+they stay until the third entry; in II 62 the mate g2 may be x, and that sub-case is refuted by the computation only.
+*For C in e1's own part (II 17)* step (4) is immediate from (1) (z would be a neighbour of e1 in P_0 that is not a
+mate), but in step (5) x may come from P_1; the computation refutes it (needs 6a and "joined to the K3"). A hand
+trace exists in outline only: x, n1, n2 (the other P_1-neighbours of e1) form a club joined to e1 and b; c2 must
+be the arrival that pushes x out; then at the third triangle e1 needs g2 in that club, and nobody can leave it.
+
+So for I 8, II 13 and II 62 the decisive sub-case has a hand proof (one sub-case of II 62 excepted), and the
+computation agrees with it.
+
+**(i) Other things built in this pass.** *Where c1 goes:* in variant i with no role in C, "c1 enters P3" is refuted
+at round 0 in I 8 and II 17, so c1 moves by S3F to a club D of the other 3-part, and KD = {c1, q1, q2, q3} is the
+partition right after KA (`kd=True`, `qids`). In I 8 the sub-cases with a member of S among q1, q2, q3 are refuted;
+the one without is still consistent after 2,171 s (`logs/k2x_kd_I8.log`). The II 17 run was stopped after 70
+minutes without a verdict. Not needed after (j).
+
+### Result
+
+| Case | Result | By |
+| --- | --- | --- |
+| I 4 | **refuted** | virtual moves alone, no new partition (`logs/k2x_vm_I4.log`, 19 rounds, 146 s) |
+| II 13 | **refuted** | 5 sub-cases of (h); "variant i, no role in C" twice: with virtual moves (`logs/k2x_vm_II13.log`, 350 s) and by (j) at round 0 |
+| II 62 | **refuted** | 9 sub-cases of (h); "variant i, no role in C" twice: with virtual moves (`logs/k2x_vm_II62.log`, 72 s) and by (j) at round 0 |
+| I 8 | **refuted** | 4 sub-cases of (h); "variant i, no role in C" by (j) at round 0. (Without (j) it stays consistent: virtual moves and F6, 915 s; with KD, 2,171 s.) |
+| II 17 | **refuted** | 6 sub-cases of (h); "variant i, no role in C" by (j) at round 0, 5 sub-cases. (Without (j) it stays consistent: virtual moves at depth 2, 670 s; with F6, 342 s.) |
+
+| Pattern | Cases | Refuted | Left |
+| --- | --- | --- | --- |
+| I | 36 | 36 | — |
+| II | 73 | 73 | — |
+| III | 80 | 80 | — |
+| all | 189 | **189** | **0** |
+
+Negative results of this pass: tie closure at depth 3 leaves II 13 "variant i" consistent (81 s); virtual moves at
+depth 2 leave II 17 consistent; KD leaves I 8 consistent. What decided I 8 and II 17 was a partition that had not
+been listed (the third activation of C), not a deeper search.
+
+### What this is and is not
+
+* It is a computation with one implementation plus case splits by hand. "Refuted" means: the constraint model of
+  that case, or of each of its listed sub-cases, has no solution (`INFEASIBLE` from CP-SAT), possibly after cuts
+  from exchanges and the catalogue.
+* The splits of (h) and (j) are argued in this section only. A coincidence of roles that is possible and not listed
+  would be a hole that no computation shows. The same holds for the 189 cases of section 1.
+* Inputs taken from elsewhere, all argued and unread: Proposition L9 and corollary D4, the start convention,
+  Lemma λ, departed originals, the order of bad events ("first bad event").
+* Refutations at round 0 that were looked at: II 13 and II 62 with w1 in C (need 6a at several moments); the
+  sub-cases of (j) (6a; II 17 also "joined to the K3"; none needs the constraints written for KC itself, the listed
+  K4 {x, a, b, c3} is enough); II 62 with x = g2 (each generic fact can be dropped singly); II 17 with x from S
+  (needs 6a or "joined to the K3"). With all generic facts off every one of them is satisfiable
+  (`logs/k2x_kc_trace.log`).
+* Engine self-tests after today's changes: `logs/vm_selftest.log`, `logs/tie_selftest2.log`,
+  `logs/float_selftest2.log` (0 disagreements), `logs/hist_selftest2.log` (no false report).
+* The 189 cases have not been re-run as a whole with today's engine. The 184 earlier refutations do not use
+  virtual moves and stand as they were; more facts can only refute more.

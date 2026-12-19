@@ -1,0 +1,14 @@
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 2s
+I8C mid None {'var': 'i', 'noc3': True} -> INFEASIBLE 3.6s
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 1s
+I8C mid None {'var': 'i', 'kc': 'pre'} -> INFEASIBLE 3.0s
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 1s
+II17C mid 2 {'var': 'i', 'noc3': True} -> INFEASIBLE 3.2s
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 9s
+II17C mid 2 {'var': 'i', 'kc': 'pre'} -> INFEASIBLE 11.9s
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 7s
+II17C mid 2 {'var': 'i', 'kc': 'post'} -> INFEASIBLE 10.3s
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 2s
+II17C mid 2 {'var': 'i', 'kc': 'pre', 'xid': 's1'} -> INFEASIBLE 5.5s
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 2s
+II17C mid 2 {'var': 'i', 'kc': 'post', 'xid': 's1'} -> INFEASIBLE 4.9s

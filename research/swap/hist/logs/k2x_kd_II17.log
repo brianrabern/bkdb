@@ -1,0 +1,2 @@
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 4s
+II17D mid 2 {'var': 'i', 'c1p3': True} -> INFEASIBLE 8.6s

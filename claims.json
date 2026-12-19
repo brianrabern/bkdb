@@ -1152,14 +1152,15 @@
  },
  {
   "slug": "k2-club-local-long-cycles",
-  "status": "partial",
-  "statement": "Exhaustion of a K2 club of P3 with no assumption on the rest of P3 (long cycles allowed): every exhaustion falls into one of 189 club-local cases (which club sends which entrant, 1 or 2 arrivals in between, where the two exits go, which roles coincide). First pass (three listed partitions, floats): 169 refuted, 20 consistent. Second pass (tie closure, Lemma lambda, C1 and 'joined to the K3' in the model, hidden vertices in exchanges, departed originals, the last arrival's previous home, the activation in between, neighbours of the entrants named): 184 refuted, 5 consistent (I 4, I 8, II 13, and II 17, II 62 with the middle activation after the second entry).",
+  "status": "computed",
+  "statement": "Exhaustion of a K2 club of P3 with no assumption on the rest of P3 (long cycles allowed): every exhaustion falls into one of 189 club-local cases (which club sends which entrant, 1 or 2 arrivals in between, where the two exits go, which roles coincide). First pass (three listed partitions, floats): 169 refuted, 20 consistent. Second pass (tie closure, Lemma lambda, C1 and 'joined to the K3' in the model, hidden vertices in exchanges, departed originals, the last arrival's previous home, the activation in between, neighbours of the entrants named): 184 refuted, 5 consistent (I 4, I 8, II 13, and II 17, II 62 with the middle activation after the second entry). Third pass (2026-12-19 day: virtual moves; the club C that both exits join as listed partitions, split by hand into sub-cases by other arrivals, listed roles in C and a third activation of C): the last 5 refuted, so all 189 club-local cases are refuted. Hence, given the reduction to cases and the hand inputs, a K2 club is not the first club to be exhausted.",
   "depends": [
    "lemma9-3part-all-partners",
    "sigma-exchange-engine",
    "lemma9p-K2-club",
    "tie-closure",
-   "lemma-lambda"
+   "lemma-lambda",
+   "virtual-moves"
   ],
   "files": [
    "research/swap/hist/K2X.md",
@@ -1173,10 +1174,29 @@
    "research/swap/hist/logs/k2x_final2.json",
    "research/swap/hist/logs/k2x_mid.log",
    "research/swap/hist/logs/k2x_III15_name.log",
-   "research/swap/hist/tie_selftest.py"
+   "research/swap/hist/tie_selftest.py",
+   "research/swap/hist/k2x_club.py",
+   "research/swap/hist/wshow.py",
+   "research/swap/hist/logs/k2x_club_a.log",
+   "research/swap/hist/logs/k2x_club_b.log",
+   "research/swap/hist/logs/k2x_club_c.log",
+   "research/swap/hist/logs/k2x_vm_I4.log",
+   "research/swap/hist/logs/k2x_vm_II62.log",
+   "research/swap/hist/logs/k2x_vm_II13g.log",
+   "research/swap/hist/logs/k2x_vm_II62g.log",
+   "research/swap/hist/logs/k2x_vm_I8.log",
+   "research/swap/hist/logs/k2x_vm_II17.log",
+   "research/swap/hist/logs/k2x_vm2_II17.log",
+   "research/swap/hist/logs/k2x_vmf_I8.log",
+   "research/swap/hist/logs/k2x_vmf_II17.log",
+   "research/swap/hist/logs/k2x_vm_II13.log",
+   "research/swap/hist/logs/k2x_kc.log",
+   "research/swap/hist/logs/k2x_kc2.log",
+   "research/swap/hist/logs/k2x_kd_I8.log",
+   "research/swap/hist/logs/k2x_kd_II17.log"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Computed with one implementation (k2x.py on hist.py with floats), read by nobody; the reduction to cases is argued. Not a proof of the K2 lemma: the 20 cases need the history between the listed moments (arrival feeders, including out of a long cycle). Hand inputs: at most 3 activations of a 3-part club, corollary D4 in pattern I, start convention, S3F. Negative: consecutive links and two candidate rules for the exit from a triangle remove none of the 20. Float self-test: 0 disagreements on 16 placements. Independent of the lost code of lemma9p-K2-club. Second pass, 2026-12-19 early: one implementation, read by nobody; three of the quick refutations traced by hand. In four of the five cases left a and b join the same club, which is not modelled yet."
+  "notes": "Computed with one implementation (k2x.py on hist.py with floats), read by nobody; the reduction to cases is argued. Not a proof of the K2 lemma: the 20 cases need the history between the listed moments (arrival feeders, including out of a long cycle). Hand inputs: at most 3 activations of a 3-part club, corollary D4 in pattern I, start convention, S3F. Negative: consecutive links and two candidate rules for the exit from a triangle remove none of the 20. Float self-test: 0 disagreements on 16 placements. Independent of the lost code of lemma9p-K2-club. Second pass, 2026-12-19 early: one implementation, read by nobody; three of the quick refutations traced by hand. In four of the five cases left a and b join the same club, which is not modelled yet. Third pass, 2026-12-19 day: one implementation, read by nobody. The splits into sub-cases (K2X.md section 9(h), (j)) and the reduction to 189 cases are argued by hand; an omitted coincidence of roles would be a hole no computation shows. The decisive sub-case of I 8, II 13, II 62 also has a hand proof from Lemma 6(a) (K2X.md 9(j)); II 17 and one sub-case of II 62 are computation only. Not re-run as a whole with the final engine; no second implementation."
  },
  {
   "slug": "tie-closure",
@@ -1204,5 +1224,35 @@
   ],
   "source": "this project, 2026-12-19",
   "notes": "Argued by one author, read by nobody. A free choice of the start, compatible with the other rules. Used in k2x.py for a, b and every named vertex seen both in P3 and in a 3-part."
+ },
+ {
+  "slug": "virtual-moves",
+  "status": "argued+computed",
+  "statement": "Virtual moves: if the uncoloured vertex u of a size-maximum sigma-minimum partition has exactly 3 neighbours in a 3-part q other than its active part, moving u into q and taking any of the three out gives again a size-maximum sigma-minimum partition (Lemma 4: the three are a K3 full component joined to u; sizes and sigma are unchanged), so Lemma 4, Lemma 6(a), F6 and the exclusion of enlarging, sigma-lowering and colouring exchanges hold there for the new uncoloured vertex. Implemented in the history engine (vm_violations, depth HIST_VM), together with F6 in every view of an active K4 and after every tie.",
+  "depends": [
+   "sigma-exchange-engine",
+   "tie-closure"
+  ],
+  "files": [
+   "research/swap/hist/hist.py",
+   "research/swap/hist/vm_selftest.py",
+   "research/swap/hist/logs/vm_selftest.log",
+   "research/swap/hist/logs/tie_selftest2.log",
+   "research/swap/hist/K2X.md"
+  ],
+  "source": "this project, 2026-12-19; it is a legal move of Cranston-Rabern's sequence that the rules did not choose",
+  "notes": "Argued by one author, read by nobody. Self-test at depth 2 on the 8 non-8-colourable test graphs: no report on 1,787 size-maximum sigma-minimum partitions, a report on each of 4,253 size-maximum partitions that are not sigma-minimum, 68,406 moves looked at. Lemma 6(a) after a move and F6 after a tie never fired in the test (dense graphs), so the test does not exercise them; they are the same statements as the model facts 6a and F6. Decides I 4 of the K2 computation, and II 13, II 62 a second way."
+ },
+ {
+  "slug": "lemma6a-colouring",
+  "status": "argued",
+  "statement": "Lemma 6(a) in the form used by the history engine: let u be the uncoloured vertex of a partition of G - u into two 3-colourable parts and a bipartite part, G not 8-colourable, and T a K3 that is a whole component of a 3-part in which u has at most 4 neighbours; if u is adjacent to two vertices of T it is adjacent to the third. Proof by recolouring the other components of that part (K2X.md section 9(f)); no minimality.",
+  "depends": [],
+  "files": [
+   "research/swap/hist/K2X.md",
+   "docs/LEMMA9_AUDIT.md"
+  ],
+  "source": "Cranston and Rabern, arXiv 1305.3526, Lemmas 5(a), 6(a); this direct proof 2026-12-19",
+  "notes": "Argued by one author, read by nobody. Six lines. It is the model fact 6a, which decides the last sub-cases of the K2 computation at round 0."
  }
 ]

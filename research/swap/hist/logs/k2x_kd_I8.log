@@ -1,0 +1,14 @@
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 3s
+I8D mid None {'var': 'i', 'c1p3': True} -> INFEASIBLE 6.3s
+CLEAN (consistent candidate) 2164s
+I8D mid None {'var': 'i', 'kd': True} -> CLEAN 2170.6s
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 29s
+I8D mid None {'var': 'i', 'kd': True, 'qids': {'s1': 1}} -> INFEASIBLE 34.4s
+round 3 INFEASIBLE | exchange nogoods 363 (virtual moves 41) | catalogue nogoods 68 | 247s
+I8D mid None {'var': 'i', 'kd': True, 'qids': {'s1': 2}} -> INFEASIBLE 252.6s
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 11s
+I8D mid None {'var': 'i', 'kd': True, 'qids': {'s1': 1, 's2': 2}} -> INFEASIBLE 13.6s
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 17s
+I8D mid None {'var': 'i', 'kd': True, 'qids': {'s1': 2, 's2': 3}} -> INFEASIBLE 21.0s
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 4s
+I8D mid None {'var': 'i', 'kd': True, 'qids': {'s1': 1, 's2': 2, 's3': 3}} -> INFEASIBLE 5.8s

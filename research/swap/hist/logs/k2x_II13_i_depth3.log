@@ -1,0 +1,10 @@
+II 73 instances
+round 0 SAT | used 19 | exchanges 42 | reducible/K6 0 | 13s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 1 SAT | used 18 | exchanges 42 | reducible/K6 0 | 26s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 2 SAT | used 18 | exchanges 0 | reducible/K6 1 | 40s | 
+round 3 SAT | used 18 | exchanges 26 | reducible/K6 0 | 55s | ('K1', 'unc', 'e1', 'OUT', ['a'], 'IN', [], True)
+round 4 SAT | used 18 | exchanges 64 | reducible/K6 11 | 68s | ('K1', 'unc', 'e1', 'OUT', ['s2', 's3'], 'IN', ['e2', 'g2', 's1'], False)
+round 5 SAT | used 19 | exchanges 0 | reducible/K6 0 | 79s | 
+CLEAN (consistent candidate) 79s
+II 13 j 1 a> 1 b> 1 g ('own', 'own') w ('own',)   -> CLEAN 81.3s
+Counter({('II', 'CLEAN'): 1})
