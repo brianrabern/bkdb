@@ -1,5 +1,10 @@
 # Borodin–Kostochka at Δ = 9: findings and status
 
+> **K₇ at minimum order.** The [Lean proof](../proofs/k7-minimum/README.md) establishes
+> that every globally smallest BK9 counterexample contains a seven-clique. The comparison
+> includes smaller graphs with seven- or eight-cliques. No edge-count tie break is needed.
+> The broader M5 statement remains open. See `K7-at-minimum` in the [ledger](../claims.json).
+>
 > **K₆ at every order.** The [Lean proof of M2](../proofs/k6-free/README.md) shows that
 > χ = Δ = 9 forces a six-clique. The [ledger](../claims.json) records the (5,3) proof
 > under `k6-at-9-five-plus-three` and the separate club argument under `K6-at-9`.

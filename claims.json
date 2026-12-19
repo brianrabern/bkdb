@@ -1839,5 +1839,26 @@
   ],
   "source": "argued 2026-12-20 from section 2 of six-cliques.tex in proofs/k6-free (read, not copied); the last sentence is Lean (six_two_exists_crit) plus Brooks",
   "notes": "That K7-freeness with maximum degree 9 implying 8-colourability is beyond the published results (Reed's bound at omega = 6, Delta = 9; Cranston-Rabern reach Delta - 3 for Delta >= 13) is stated from memory and was not searched. K7 is not proved."
+ },
+ {
+  "slug": "K7-at-minimum",
+  "status": "proved",
+  "statement": "Every finite simple graph of maximum degree at most nine with no K9 and no eight-colouring, of minimum order among all such graphs, contains a K7.",
+  "depends": [
+   "k6-at-9-five-plus-three"
+  ],
+  "proof": "BK9.Reverse.seven_of_minimum_order. The proof uses the five-colour matching theorem from the K6 proof, a density optimisation on five-cliques and the stronger five-colour theorem BK9.Branch.five. Run bash proofs/k7-minimum/verify.sh.",
+  "source": "Seven-cliques in minimum counterexamples at degree nine",
+  "notes": "Global minimum order, with no edge-count tie break. Smaller graphs may contain K7 or K8. This rules out clique number six at a global minimum. It does not prove the K7-free theorem at all orders or exclude clique number seven. The written argument awaits independent review.",
+  "files": [
+   "proofs/k7-minimum/README.md",
+   "proofs/k7-minimum/seven-cliques.tex",
+   "proofs/k7-minimum/Seven.lean",
+   "proofs/k7-minimum/Seven/",
+   "proofs/k7-minimum/BK9.lean",
+   "proofs/k7-minimum/BK9/",
+   "proofs/k7-minimum/Audit.lean",
+   "proofs/k7-minimum/verify.sh"
+  ]
  }
 ]
