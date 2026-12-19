@@ -1,0 +1,19 @@
+#!/bin/sh
+# Compile the Lean files of this folder and print the axioms of the main theorems.
+# Usage: sh lean/check.sh            (uses `lean` on PATH; core Lean 4 only, no Mathlib, no lake project)
+#        LEAN=/path/to/lean sh lean/check.sh
+LEAN=${LEAN:-lean}; here=$(cd "$(dirname "$0")" && pwd); tmp=$(mktemp -d); rc=0; mkdir "$tmp/BK"
+cp "$here"/BK/*.lean "$tmp/BK/"
+printf '\n#print axioms BK.lemma_6a\n#print axioms BK.extend_colouring\n#print axioms BK.assemble\n' > "$tmp/ax_Lemma6a"
+printf '\n#print axioms BK.extend_two_blocks\n#print axioms BK.extend_le_two\n#print axioms BK.extend_le_one\n' > "$tmp/ax_Static"
+printf '\n#print axioms BK.k6_of_bk9\n' > "$tmp/ax_K6Statement"
+"$LEAN" --version
+cd "$tmp" || exit 1
+for f in Lemma6a Static K6Statement; do                 # Static imports Lemma6a: its .olean is written first
+  cat "ax_$f" >> "BK/$f.lean"
+  LEAN_PATH="${LEAN_PATH:+$LEAN_PATH:}$tmp" "$LEAN" -o "BK/$f.olean" "BK/$f.lean" > "$f.out" 2>&1; e=$?
+  n=$(grep -c "error" "$f.out"); s=$(grep -c "sorry" "$f.out")
+  echo "$f.lean: exit $e, errors $n, sorry $s"; grep "depends on axioms\|does not depend" "$f.out"
+  [ "$e" = 0 ] && [ "$n" = 0 ] && [ "$s" = 0 ] || rc=1
+done
+cd /; rm -rf "$tmp"; [ $rc = 0 ] && echo "ALL CHECKED" || echo "FAILED"; exit $rc
