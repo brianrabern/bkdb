@@ -12,8 +12,8 @@ G 9-critical, Δ = 9, ω ≤ 5; derive a contradiction (K6 at χ = Δ = 9, miles
 | Step | Statement | Status | Where |
 | --- | --- | --- | --- |
 | 1 | K6 follows if no club is ever exhausted in a suitable move sequence (Lemma 9′) | argued | `docs/K6_REDUCTION.md` |
-| 2 | 3-part clubs are not exhausted (Cranston–Rabern Lemma 9, with a P3 partner where needed) | argued; CR's proofs audited only through a summarising reader | `docs/K2_CLUB_LEMMA9P.md` §4.4, `research/swap/SIZE_FIRST.md` |
-| 3 | K2 clubs are not exhausted | argued and computed (17,376 instances), **only if every active P3 component is a triangle**; the code (`bk_clublocal.tgz`) is not in the repository | `docs/K2_CLUB_LEMMA9P.md` |
+| 2 | 3-part clubs are not the first to be exhausted (Cranston–Rabern Lemma 9, for a 3-part, a K2 or a path-club partner) | argued, against the paper's own text (`docs/LEMMA9_AUDIT.md`, late 18 Dec); unread | `docs/LEMMA9_AUDIT.md` |
+| 3 | K2 clubs are not exhausted | argued and computed (17,376 instances), **only if every active P3 component is a triangle**; the code (`bk_clublocal.tgz`) is not in the repository. With long cycles allowed: recomputed club-locally, 169 of 189 cases refuted, **20 left** (`research/swap/hist/K2X.md`) | `docs/K2_CLUB_LEMMA9P.md`, `research/swap/hist/K2X.md` |
 | 4 | Path clubs (4 or more vertices) are not exhausted | argued today under canonical exit with rule C′ (Theorem T′); the twin assumption of Theorem T is removed in §14 | `research/swap/hist/CANONICAL.md` |
 
 ## Gaps, in order of weight
@@ -37,6 +37,24 @@ G 9-critical, Δ = 9, ω ≤ 5; derive a contradiction (K6 at χ = Δ = 9, miles
 6. **Cranston–Rabern audit.** Their §2 lemmas under the size-first potential were checked through a summarising
    reader, not line by line (no copy of the paper in the repository).
 7. **Missing inputs.** `bk_clublocal.tgz`, the iMac 7-mule results.
+
+## Late 18 December: gaps 1, 5 and 6 worked on
+
+* **Gap 6 (Cranston–Rabern audit) and the start convention.** The PDF was in the Downloads folder. Lemmas 4–9
+  and Theorem 3 were read first-hand (`docs/LEMMA9_AUDIT.md`): minimality enters only Lemma 4(1), (2); Lemma 9's
+  five claims use Lemma 6 between the two clubs and nothing else. Proposition L9 there covers a 3-part partner
+  (their proof, K7), a K2 partner (K6) and a path-club partner (the second send would be the exhausting entry).
+  The start convention only removes moves, so it is compatible with all of it. Argued, unread.
+* **Gap 5 (rules).** Written out in the same note, §5: the rules apply to different active components or are
+  nested priorities, and canonical exit always has a vertex to move. Argued, unread.
+* **Gap 1 (K2 clubs with long cycles).** Not closed. A new club-local computation that assumes nothing about the
+  rest of P3 (`research/swap/hist/K2X.md`) refutes 169 of the 189 ways a K2 club can be exhausted; 20 generic
+  histories stay consistent at that resolution, also with consecutive links and with two candidate rules for the
+  exit from a triangle. They need the history between the listed moments (the feeders of the November proof,
+  plus a feeder out of a long cycle).
+
+So the chain to K6 now has one statement without an argued proof: **a K2 club is not the first club to be
+exhausted, in the 20 histories of `K2X.md` §4.** Everything else in the chain is argued and unread by a person.
 
 ## What the history engine now checks
 

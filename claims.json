@@ -190,7 +190,7 @@
   "statement": "Lemma 9' for a 3-part club activated 4 times: Cranston-Rabern Lemma 9 with Lemma 6 transferred to a K2 partner.",
   "depends": [],
   "source": "Cranston-Rabern arXiv:1305.3526 + this project",
-  "notes": "Line-by-line rewrite pending.",
+  "notes": "Line-by-line rewrite pending. 2026-12-18: superseded in scope by lemma9-3part-all-partners (docs/LEMMA9_AUDIT.md), written against the paper's text.",
   "files": [
    "docs/K2_CLUB_LEMMA9P.md",
    "docs/K6_REDUCTION.md"
@@ -1119,6 +1119,56 @@
    "research/swap/agents/referee/REPORT5.md"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Argued by one author the same evening; then read by the referee agent (REPORT5.md, 'Section 14'): steps 1-5 correct, two wordings fixed; not a human reading. The engine refutes the two-moment scenario only through K6 cuts, so it does not confirm that the lemma is free of omega <= 5. Computed for the two-moment scenario of Lemma H': INFEASIBLE when both ends are joined to W, a consistent candidate when they are not, so the rule is needed. This would close Lemma 9' for path clubs; the K2-club lemma with long cycles present is still open."
+  "notes": "Argued by one author the same evening; then read by the referee agent (REPORT5.md, 'Section 14'): steps 1-5 correct, two wordings fixed; not a human reading. The engine refutes the two-moment scenario only through K6 cuts, so it does not confirm that the lemma is free of omega <= 5. Computed for the two-moment scenario of Lemma H': INFEASIBLE when both ends are joined to W, a consistent candidate when they are not, so the rule is needed. This would close Lemma 9' for path clubs; the K2-club lemma with long cycles present is still open (20 club-local cases left, k2-club-local-long-cycles)."
+ },
+ {
+  "slug": "lemma9-3part-all-partners",
+  "status": "argued",
+  "statement": "Proposition L9: in a rule-following sequence (size-first (3,3,2), 9-critical, Delta = 9, omega <= 5) the first bad event (fourth activation of a 3-part club, third entry into a K2 club, (L+1)-th entry into a path club) is not the fourth activation of a 3-part club. Two of the club's three sends go to the same part, hence the same club Y. Y in the other 3-part: Cranston-Rabern's Claims 1-5 verbatim, K7. Y a K2 club: the claims with Lemma 6 for a K2 club (6-S), K6. Y a path club: under canonical exit two K4-mates among its entrants are the first and the exhausting one. Corollary D4: a club that has sent both e1 and e2 into one K2 club is never active again.",
+  "depends": [
+   "lemma9p-3part",
+   "lemma6-transfer-K2",
+   "canonical-exit"
+  ],
+  "files": [
+   "docs/LEMMA9_AUDIT.md"
+  ],
+  "source": "this project, 2026-12-18; Cranston-Rabern arXiv 1305.3526v3 read from the PDF",
+  "notes": "Argued by one author, read by nobody. First-hand reading of CR Definitions 1-8, Lemmas 4-9, Theorem 3: minimality enters only Lemma 4(1),(2), both size-preserving; every use of Lemma 6 in the proof of Lemma 9 is static and between the two clubs. Replaces the 'line-by-line rewrite pending' of lemma9p-3part and covers the path-club partner that had no version of Lemma 6."
+ },
+ {
+  "slug": "rules-compatible",
+  "status": "argued",
+  "statement": "The start convention (initial vertex placed in a 3-part and counted as moved), S3F, the priority among entries into P3 (K2 preference, FE), canonical exit and rule C' can always be followed together until a bad event: they apply to different active components or are nested priorities, canonical exit always has an unmoved cycle-neighbour of the latest entrant, and a blocked move gives K6, K7 or a reducible subgraph. The start convention only removes moves, so every lemma about all sequences still applies.",
+  "depends": [
+   "canonical-exit"
+  ],
+  "files": [
+   "docs/LEMMA9_AUDIT.md",
+   "research/swap/hist/CANONICAL.md"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Argued by one author, read by nobody. Closes the referee's gap G1 as far as compatibility goes."
+ },
+ {
+  "slug": "k2-club-local-long-cycles",
+  "status": "partial",
+  "statement": "Exhaustion of a K2 club of P3 with no assumption on the rest of P3 (long cycles allowed): every exhaustion falls into one of 189 club-local cases (which club sends which entrant, 1 or 2 arrivals in between, where the two exits go, which roles coincide). In a three-moment model with floats, 137 cases are refuted by the facts alone, 32 more after exchange, catalogue and K6 cuts, and 20 generic cases have a consistent candidate.",
+  "depends": [
+   "lemma9-3part-all-partners",
+   "sigma-exchange-engine",
+   "lemma9p-K2-club"
+  ],
+  "files": [
+   "research/swap/hist/K2X.md",
+   "research/swap/hist/k2x.py",
+   "research/swap/hist/k2.py",
+   "research/swap/hist/float_selftest.py",
+   "research/swap/hist/logs/k2x_final.log",
+   "research/swap/hist/logs/k2x_final.json",
+   "research/swap/hist/logs/k2x_round0.log"
+  ],
+  "source": "this project, 2026-12-18",
+  "notes": "Computed with one implementation (k2x.py on hist.py with floats), read by nobody; the reduction to cases is argued. Not a proof of the K2 lemma: the 20 cases need the history between the listed moments (arrival feeders, including out of a long cycle). Hand inputs: at most 3 activations of a 3-part club, corollary D4 in pattern I, start convention, S3F. Negative: consecutive links and two candidate rules for the exit from a triangle remove none of the 20. Float self-test: 0 disagreements on 16 placements. Independent of the lost code of lemma9p-K2-club."
  }
 ]

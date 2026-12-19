@@ -10,8 +10,8 @@ exactly 3 neighbours in the other 3-part), every vertex moves once.
 **Start convention (added after the referee's report, G1).** The initial uncoloured vertex is first placed in a
 3-part where it has exactly 3 neighbours (one exists) and is counted as moved. So every active K4 contains a moved
 arrival, and every vertex entering P3 comes out of such a K4. Without this, three cases are not covered: a first K4
-whose fourth vertex is unmoved, mode II after that vertex has left, and a first entrant with no K4 behind it. That
-this convention is compatible with the 3-part Lemma 9 and the K2-club lemma has not been checked.
+whose fourth vertex is unmoved, mode II after that vertex has left, and a first entrant with no K4 behind it. Compatibility
+with the 3-part Lemma 9 and the K2-club lemma: `../../../docs/LEMMA9_AUDIT.md` §4 (argued the same night).
 
 ## 1. Two facts that hold under S3F, whatever the exit rule
 
@@ -438,5 +438,6 @@ An independent agent read §1–§12 line by line (not §14, written while it wo
 ## 15. Next
 
 1. A person's reading. The referee agent has now read §1–§12 and §14.
-2. The K2-club lemma with long cycles present and under these rules (`docs/STOCKTAKE_2026-12-18.md`).
-3. That S3F, the K2 preference, canonical exit and rule C′ can always be followed together.
+2. The K2-club lemma with long cycles present: 20 club-local cases left (`K2X.md`).
+3. Done the same night, argued: the rules can be followed together, the start convention is compatible, and no
+   3-part club is the first to be exhausted whatever its partner (`../../../docs/LEMMA9_AUDIT.md`).
