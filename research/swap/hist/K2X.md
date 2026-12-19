@@ -176,7 +176,11 @@ III 15 on its own but is slow.
 ### Result
 
 `logs/k2x_tie.log` (the 20 with (a) alone), `logs/k2x_do.log` (the 14 then left, with (b)–(d)), `logs/k2x_final2.log`, `logs/k2x_final2.json` (all 189 with (a)–(d): 182 refuted, 7 consistent), `logs/k2x_mid.log` ((e) on
-the three j = 2 cases among the 7), `logs/k2x_III15_name.log` (case III 15 with all neighbours of the entrants named).
+the three j = 2 cases among the 7), `logs/k2x_III15_name.log` (case III 15 with all neighbours of the entrants named). **That run used an unsound
+constraint** (referee report 6 K2, finding 1: the engine ordered the two kinds of ghosts, neighbours of the entrants
+and departed originals, as if they were interchangeable). With the ordering restricted to ghosts of one kind the
+case is still refuted at round 0: `logs/k2x_III15_name2.log` (184 s; the referee's private re-run agrees). III 15
+is the only case that rested on a run with both kinds of ghosts.
 
 | Pattern | Cases | Refuted | Left |
 | --- | --- | --- | --- |
@@ -305,9 +309,13 @@ is a K3 component, so e1 is adjacent to c1: {a, b, c1, c2, c3, e1} is a K6. (5) 
 in P_1 before it arrived, so by (1) x is a mate of e1. In I 8 the mates never move again (corollary D4), in II 13
 they stay until the third entry; in II 62 the mate g2 may be x, and that sub-case is refuted by the computation only.
 *For C in e1's own part (II 17)* step (4) is immediate from (1) (z would be a neighbour of e1 in P_0 that is not a
-mate), but in step (5) x may come from P_1; the computation refutes it (needs 6a and "joined to the K3"). A hand
-trace exists in outline only: x, n1, n2 (the other P_1-neighbours of e1) form a club joined to e1 and b; c2 must
-be the arrival that pushes x out; then at the third triangle e1 needs g2 in that club, and nobody can leave it.
+mate), but in step (5) x may come from P_1; the computation refutes it (needs 6a and "joined to the K3"). There is
+no hand proof. Two readings agree on this much: e1's three P_1-neighbours at the second triangle are a K3 component
+{x, n1, n2}, and at the third triangle they must be {g2, n1, n2}, so g2 would have to be the arrival that pushes x
+out of that club. The author's outline also had c2 arrive there (which leaves no room for g2); the referee could
+confirm that in one branch only. So II 17 with a third activation of C is **computation only**. It is refuted with
+nothing but: the active component is full, Lemma 4, "joined to the K3", Lemma 6(a), the listed parts and one move
+per vertex (referee report 6 K2, finding 4).
 
 So for I 8, II 13 and II 62 the decisive sub-case has a hand proof (one sub-case of II 62 excepted), and the
 computation agrees with it.
@@ -359,3 +367,25 @@ been listed (the third activation of C), not a deeper search.
   final code in one go: 33 of 33 refuted (`logs/k2x_final3.log`).
 * The 189 cases have not been re-run as a whole with today's engine. The 184 earlier refutations do not use
   virtual moves and stand as they were; more facts can only refute more.
+
+## 10. Referee report (agent, 2026-12-19; `../agents/referee/REPORT6_K2.md`)
+
+An agent that had not seen the work read this note, the audit, `k2x.py`, `k2x_club.py` and the model half of
+`hist.py` line by line, with the brief to find a missing case or a constraint stronger than the mathematics.
+Verdict: no error; it could not break the reduction to 189 cases (counts 36/73/80 reproduced; D4 and Lemma λ
+re-derived), the splits of §9(h) and §9(j) (tables complete, also for the arrivals c4 and x, which the text covers
+only partly), Lemma 6(a) and where it is applied, the hand proof of §9(j), or the virtual-move argument.
+
+* One unsound constraint found (ghost ordering across kinds). It affected only III 15; fixed in `hist.py`, III 15
+  re-run and still refuted (§8 above).
+* One latent over-constraint (the partition KM copies fixed parts of the first moment): not triggered by any run;
+  `k2x.py` now asserts the condition under which it is sound.
+* The hand proof of §9(j) also disposes of variant ii in I 8, II 13, II 62 (the third vertex of C at the third
+  triangle is then c4, which would have to be a mate of e1).
+* Wording of §9(h): "a listed role is in C only if it is somewhere else later" holds here because every listed role
+  is a member of R or S at a listed moment and R, S ≠ C; as a general statement it would not be justified.
+
+**Not audited by anyone but the author:** how exchange, tie and catalogue cuts are turned into clauses
+(`nogood_lits`, `sigma_violations`, `tf_lits`, `vm_lits` in `hist.py`). I 4 and the 31 base cases that are not
+refuted at round 0 depend on it; 151 of the 182 base refutations of `logs/k2x_final2.log`, and all sub-cases of
+§9(j), are at round 0 and do not. Status stays "computed, case splits argued; read by one agent, by no person".

@@ -120,8 +120,9 @@ def build(I, extra=2, d4=True, rule=None, link=True, name='', ng=10, lam=True, d
     # entrant has 4 neighbours, so 10 ghosts are enough for the three entrants.  name='eab': also a and b (23 ghosts).
     ghosts = [f'x{i}' for i in range(ng)] if name else []
     dog = ['o1', 'o2', 'o3'] if do else []              # ghosts that may stand for members that left a club before its listed moment
-    names = ['a', 'b', 'e1', 'e2', 'e3'] + others + ghosts + dog; ghosts = ghosts + dog
-    h = Hist(names, len(names) + extra, ghosts=ghosts); ix = h.ix; m = h.m
+    names = ['a', 'b', 'e1', 'e2', 'e3'] + others + ghosts + dog
+    h = Hist(names, len(names) + extra, ghosts=[g_ for g_ in (ghosts, dog) if g_]); ix = h.ix; m = h.m     # two kinds of ghosts
+    ghosts = ghosts + dog
     named = {'e': ['e1', 'e2', 'e3'], 'eab': ['e1', 'e2', 'e3', 'a', 'b'], '': []}.get(name, name.split('+'))    # or a list: NAME=e1+e3
     for v in named:
         m.Add(h.UT[ix[v]] == 0)
@@ -174,6 +175,9 @@ def build(I, extra=2, d4=True, rule=None, link=True, name='', ng=10, lam=True, d
                 pd = dict(pa); pd['a'] = da; del pd[CA[0]]
                 st['K', 'D'] = h.state('KD', part=pd, unc=CA[0], active=[CA[0]] + QD, kind='K4', apart=1 - da, comps=[['e1', 'b']], consec=True)
             if calpha:
+                # KM copies the fixed parts of the first moment: sound only while R (or S in pattern III) is not active
+                # between the first and the second entry (referee report 6 K2, finding 2)
+                assert mid != 1 and pat != 'III', 'KM would inherit parts that may have changed'
                 pm = dict(pa); pm['a'] = da; del pm[CA[1]]; pm[calpha] = da; pm[CA[0]] = '?'
                 st['K', 'M'] = h.state('KM', part=pm, unc=CA[1], active=[CA[1], 'a', CA[2], calpha], kind='K4', apart=da, comps=[['e1', 'b']])
         if club and t == 2:                             # right after the second triangle: b uncoloured, e2 in P3

@@ -97,12 +97,17 @@ class Hist:
         # ghosts: designated floats that stand for "some further vertex of G"; a ghost may be absent (then it has no
         # edges and lies in no part), so a scenario may ask that all neighbours of a vertex be named without fixing how many
         # of them are new vertices
-        self.present = {self.ix[g]: m.NewBoolVar(f'present_{g}') for g in ghosts}; gl = sorted(self.present)
-        for a, b in zip(gl, gl[1:]): m.AddImplication(self.present[b], self.present[a])
-        if len(gl) > 1:                                 # ghosts are interchangeable: order them by their neighbours among the roles
-            core = [i for i in self.D if i not in self.present]
-            gk = {g: sum((1 << j) * self.E[g, i] for j, i in enumerate(core)) for g in gl}
-            for a, b in zip(gl, gl[1:]): m.Add(gk[a] >= gk[b])
+        # `ghosts` is a list of names (one kind) or a list of lists (several kinds).  Only ghosts of ONE kind are
+        # interchangeable; ordering them across kinds is unsound (referee report 6 K2, finding 1).
+        kinds = [list(k) for k in ghosts] if ghosts and not isinstance(ghosts[0], str) else ([list(ghosts)] if ghosts else [])
+        self.present = {self.ix[g]: m.NewBoolVar(f'present_{g}') for k in kinds for g in k}; gl = sorted(self.present)
+        core = [i for i in self.D if i not in self.present]
+        for k in kinds:
+            kl = sorted(self.ix[g] for g in k)
+            for a, b in zip(kl, kl[1:]): m.AddImplication(self.present[b], self.present[a])
+            if len(kl) > 1:                             # order the ghosts of one kind by their neighbours among the roles
+                gk = {g: sum((1 << j) * self.E[g, i] for j, i in enumerate(core)) for g in kl}
+                for a, b in zip(kl, kl[1:]): m.Add(gk[a] >= gk[b])
         for g in gl:
             for i in V:
                 if i != g: m.AddImplication(self.E[i, g], self.present[g])
