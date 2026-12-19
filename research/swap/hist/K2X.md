@@ -131,7 +131,8 @@ Everything in this section is **argued by one author and computed with one imple
 Five new ingredients, each a statement that holds for every Π-minimum partition or every rule-following sequence.
 
 **(a) Tie closure.** An admissible exchange that keeps |S3| and keeps σ leads to a partition that is again
-size-maximum and σ-minimum. So everything holds there too: Lemma 4 for its uncoloured vertex (with exactly 3
+size-maximum and σ-minimum. So everything that depends on the partition alone holds there too (not: who has moved,
+full clubs of named vertices, S3F having failed, Lemma λ's degrees): Lemma 4 for its uncoloured vertex (with exactly 3
 neighbours in a 3-part they form a K3 full component; with exactly 2 in P3 each of them has one P3-neighbour), and
 again no enlarging exchange, no σ-lowering exchange, no colouring. This is how Proposition D of `CANONICAL.md` was
 proved by hand; the engine now does it for every exchange it enumerates (`tie_fact`, and one further step from the
@@ -155,11 +156,15 @@ moment induce a bipartite graph, and a hidden vertex may be taken out of P3 in a
 
 **(d) Departed originals.** A sending K4 with k moved members is the k-th activation of its club, so k − 1 members
 of the original K3 have left before. Such a vertex is adjacent to the entrant, to every unmoved member, to the
-other departed ones and to at least one arrival. It is not in P3 (it would be a P3-neighbour of the entrant, and
-those are the two vertices of the component). So it sits in the other 3-part, in a full club, and never moves
-again. In the model: up to three "ghost" vertices (named vertices that may be absent), and a choice, for each
+other departed ones and to at least one arrival. At R's first listed send and at S's send it is not in P3 (it
+would be a P3-neighbour of the entrant, and those are the two vertices of the component, neither of which was ever
+in the sending club), so it sits in the other 3-part, in a full club, and never moves again. (At R's second send
+the earlier entrant from R is a departed original that IS in P3; the model imposes the constraint only at the two
+moments where it holds. Statement corrected after referee report 6 L9, finding 2; the code was already right.) In the model: up to three "ghost" vertices (named vertices that may be absent), and a choice, for each
 club, of which named vertices these are. Also: the last arrival at a sending K4 still has its previous home, so it
-has exactly 3 neighbours in the other 3-part or exactly 2 in P3.
+has exactly 3 neighbours in the other 3-part or exactly 2 in P3. (Referee report 6 L9, finding 3: this follows from
+degree counting for every member of an active K4 and adds nothing to the engine; with `GF=0` the five cases it
+re-ran, I 6, II 4, II 7, II 8, II 10, are still refuted.)
 
 **(e) The activation in between (j = 2).** The K4 {w1, e′, g1, g2} from which g2 leaves is a fourth listed
 partition (`MID=1` after the first entry, `MID=2` after the second): g2 moves by S3F, or enters P3 if S3F fails for
@@ -235,9 +240,10 @@ has 3 in an active K4, or 2 in an active cycle, at least 3, 3, 2 in the three pa
 **(g) Virtual moves.** Let u be the uncoloured vertex of a Π-minimum partition (or of one of its views) with exactly
 3 neighbours in a 3-part q that is not its active part. By Lemma 4 they are a K3 full component T joined to u. Put u
 into q and take any v ∈ T out. No part changes size, and σ is unchanged (v had two neighbours in its part, u has two
-there now). So the new partition is again size-maximum and σ-minimum, and every fact holds in it with v uncoloured:
+there now). So the new partition is again size-maximum and σ-minimum, and every fact that depends on the partition alone holds in it with v uncoloured:
 Lemma 4 for v, Lemma 6(a) for v, F6, no enlarging exchange, no σ-lowering exchange, tie closure, and a further
-step of the same kind. This is a legal move of the sequence that the rules did not choose. Until now the engine
+step of the same kind. It has the form of a move (u has usually moved already, so it is not a move of the once-only sequence; only
+the partition matters). Until now the engine
 looked only at exchanges through P3 and at the views of the active component.
 In `hist.py`: `vm_violations`, `vm_lits`, depth `HIST_VM` (default 1).
 Test (`vm_selftest.py`, depth 2): the 8 test graphs of `tie_selftest.py` that are not 8-colourable; on 1,787

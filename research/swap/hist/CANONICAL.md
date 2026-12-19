@@ -109,8 +109,9 @@ where (A) or (B) of §3 can hold. Those are the open case.
 ## 5. A remark on dead leftovers
 
 If the vertex y leaving an active long cycle has no twin at that moment (no vertex outside P3 adjacent to y and its
-two cycle-neighbours), its leftover is never refilled: the first refill is a twin move (C4), and a vertex that is
-in P3 when y leaves cannot enter P3 later. So twin-free exits should be preferred whenever they exist; the rule of
+two cycle-neighbours), its refill is not the first refill of the sequence: the first refill is a twin move (C4), and a
+vertex that is in P3 when y leaves cannot enter P3 later. (Corrected after referee report 6, E1: a later refill by a
+vertex not adjacent to y is possible, see §13(a). Nothing uses this remark.) So twin-free exits should be preferred whenever they exist; the rule of
 §2 is for the case that every unmoved vertex has a twin.
 
 ## 6. Negative results of the same day (computed, one implementation)
@@ -215,7 +216,7 @@ and b2 last: B is saturated (all its original vertices gone) before the club of 
 | --- | --- |
 | `HIST_CONSEC=1 scen.py CAN UX=E M=18` (Lemma H step (i): c1 arrives at {u, n, np}; moments A, B, K) | INFEASIBLE in round 0 |
 | `HIST_CONSEC=1 scen.py CAN UX=c1 NCL=1 M=18` (Lemma H steps (ii)–(v): c1 arrives at x1's club, x1 enters at once, n ~ c1, n ≁ x1, n has no other P3-neighbour) | INFEASIBLE in round 0; satisfiable with `HIST_OFF=S`, so it is Lemma G that decides, as in the proof |
-| `scen.py CLO CP=1010 M=22` (mode II closure with B a K2 club still whole at the last cycle; moments A, L, T, F only) | CLEAN (324 s), candidate in `logs/CLO_II_B_1010_M22.json`. The other nine placements of c1…c4 were not run to the end |
+| `scen.py CLO CP=1010 M=22` (mode II closure with B a K2 club still whole at the last cycle; moments A, L, T, F only) | CLEAN (324 s) with the engine of 18 December, candidate in `logs/CLO_II_B_1010_M22.json`. **Out of date** (referee report 6, E2): with the engine of 19 December the referee's re-run is INFEASIBLE in round 2 (114 s, one catalogue nogood), and the stored candidate violates Lemma 5(a) at moment F. The other nine placements of c1…c4 were not run to the end |
 
 `logs/LemmaH_M18.log`. The reduction of Lemma H to these two fully determined scenarios (steps (iii), (iv)) is by
 hand. The CLO result says the four-moment skeleton of an exhaustion is consistent; as with Proposition C, a
@@ -234,6 +235,8 @@ for the leftover n enters.
    they are e and x. The same holds for n.
 2. *e ~ w.* After n has entered, take e uncoloured. P_0 + e is not 3-colourable, so e has three neighbours in one
    component of P_0; it has u, np in the K3 component {w, u, np} and at most 4 neighbours in P_0. So e ~ w, u, np.
+   (e ~ u because u was in e's K4: by the start convention that K4 had one moved member and e, n, np unmoved, and an
+   activation of {u, n, np} before T would have sent n or np. Added after referee report 6, G2.)
 3. *An exchange of equal size.* Start from the partition with n uncoloured. Uncolour x, put n and np into P3, and
    move e into P_0 or into P_1. The new bipartite part is (P3 − e − x) + n + np, in which n, np form a K2 component;
    its size is unchanged. Edges lost: np–u, np–w, e–x_1, x–x_{L−2}. Edges gained: n–np and the k (resp. k_1)
@@ -262,9 +265,10 @@ for the leftover n enters.
 What to check first when reading this: step 4 (Lemma 4 in a partition reached by an exchange, which needs only
 size-maximum and σ-minimum), and step 3's edge count.
 
-The history engine does not see this argument: it has no two-step exchanges, and the moments around the exit of c_L
-are not in scenario CLO. Its CLEAN result for CLO (c_4 in P_0) is therefore no evidence against the proposition; by
-step 5 that placement is impossible.
+The history engine of 18 December reported CLO (c_4 in P_0) as CLEAN. That was not because the two-step exchange is
+out of its reach: the stored candidate breaks step 2 (Lemma 5(a) for e at moment F), a fact the engine did not
+impose at that moment. With the engine of 19 December the scenario is INFEASIBLE (referee report 6, E2), but through
+a catalogue cut, so it is not an ω-free confirmation either. The proposition rests on the hand proof alone.
 
 **Engine change the same hour.** `hist.py` now also searches exact *σ-exchanges*: the same exchanges as before but
 of equal size, reported when σ drops (`sigma_violations`; switch off with `HIST_OFF=sig`). Self-test: 0 reports on
@@ -274,9 +278,12 @@ solver-side σ expression is asserted equal to the witness count every time a cu
 
 ## 11. Mode I, when np left first (argued; partly computed)
 
-Mode I has two orders in which the club {e, n, np} loses its vertices: (np, e, n) and (e, np, n). In both, np goes
+Mode I has two orders in which the club {e, n, np} loses its vertices: (np, e, n) and (e, np, n). (e and n are
+original members of one club with three original members; e's K4 is its first or second activation, and by
+Proposition D the K4 at T has three moved members, so T is its third. Added after referee report 6, G3.) In both, np goes
 to P_1 (in P3 it would be a P3-neighbour of e or of n that the counts do not allow). Assumptions of this section:
-Lemma H (so the twin assumption x_1 ~ c_1) and **b1 ≁ b2** (B long; guaranteed by the K2 preference of §8).
+Lemma H (so the twin assumption x_1 ~ c_1), or Lemma H′ of §14 in its place, and **b1 ≁ b2** (B long; guaranteed by
+the K2 preference of §8). Only the K5 paragraph marked below needs the twin assumption itself.
 
 **Lemma 5(a), component form.** If the uncoloured vertex a has exactly 4 neighbours in a 3-part P, at least three of
 them lie in one component T of P with T + a not 3-colourable. (P + a is not 3-colourable, and a component with at
@@ -321,7 +328,9 @@ arrives and n enters. Let e be uncoloured after the entry of n; it has α1 and 2
 **More about the configuration left** (same assumptions; argued). np ~ c_j with c_j in P3 at t0, so np was bound to
 the club itself: np ~ c_1, c_L. An end that leaves for P_0 while np is still there arrives at {α1, n, np} (Pin) and
 is adjacent to n, against Lemma H; c_1 leaves before np does. So **c_1 is the end in P_1 (in Γ) and c_L the end in
-P_0 (in T_0), and c_L leaves after np.** c_1 arrived at the component {x_1, m, m′} of x_1 (Pin, twin); w_c ∈ Γ never
+P_0 (in T_0), and c_L leaves after np.** *(From here to the end of this paragraph the twin assumption is used
+directly, so it holds under Theorem T only, not under T′; Proposition F does not use it. Referee report 6, G5.)*
+c_1 arrived at the component {x_1, m, m′} of x_1 (Pin, twin); w_c ∈ Γ never
 moved, so w_c ∈ {m, m′}; e then has two neighbours in that K3 component at t0 and is joined to it. Hence
 **{e, c_1, x_1, w_c, w_d} is a K5**, where {x_1, w_c, w_d} is the club of x_1 and w_d is one of the two vertices of
 T_0 other than c_L. np is adjacent to e, c_1, w_c and to exactly one of x_1, w_d... if to both, K6. Two histories
@@ -338,13 +347,14 @@ Take np uncoloured, put np into P3 and move e into P_0.
 * (P3 − e) + np is bipartite. The club's component is a leftover in which e separates the remaining originals
   (c_L's side) from the entrants; g is not on c_L's side, so c_L and g lie in different components of P3 − e.
 * P_0 + e is 3-colourable. e ≁ α2, so in the K3 component {α2, α1, n} it has the two neighbours α1, n and can take
-  the colour of α2; its other neighbours in P_0 are among w_d, w_e, in other components, which can be recoloured so
+  the colour of α2; its other neighbours in P_0 (at most two, here called w_d, w_e) are in other components, which can be recoloured so
   that neither has that colour.
 Every vertex is now coloured: G is 8-colourable. ∎
 
 Computed (`scen.py LEFT`, that single moment, `logs/LEFT_M16.log`): INFEASIBLE when e has no further neighbour in
-P_0. With one further neighbour the engine reports a consistent candidate, because it only re-homes a vertex where
-it has at most 2 neighbours; that case rests on the second bullet above.
+P_0. With one further neighbour the engine of 18 December reported a consistent candidate. **Out of date** (referee
+report 6, E3): with the engine of 19 December it is INFEASIBLE in round 1, but only through K6 and catalogue cuts. The
+ω-free statement, and the case of two further neighbours, rest on the second bullet above.
 
 ## 12. The statement reached
 
@@ -378,6 +388,12 @@ club A), choose one whose club A is **not joined to e**, if there is one. Later 
 neighbour of the latest entrant, so nothing else changes; every statement above holds for whichever end leaves
 first.
 
+**The rule set (fixed after referee report 6, G4).** The rules are exactly those of the table in
+`../../../docs/LEMMA9_AUDIT.md` §5, with rule C′ applied at every fresh long cycle and nothing overriding it. In
+particular FE ("do not exhaust the target club", `docs/K2_CLUB_LEMMA9P.md` §3.3) is NOT a rule for exits from a
+long cycle; it survives only as the order of P3 targets at a K4 where S3F fails. If FE overrode C′, step 3 of
+Lemma H′ would have no basis.
+
 **Lemma H′.** Under S3F, canonical exit with rule C′ and size-first, the vertex n that exhausts the club is adjacent
 to no c_j. No assumption on the first refill.
 
@@ -399,7 +415,9 @@ M = E − e.
    to P_0, and not to M (step 2). (In particular a ≠ x_1, which has to enter P3.)
 5. Now take a uncoloured. c_L has exactly the P_1-neighbours w′, w″ (its three were W; a has left; c_1 ≁ c_L) and
    the P3-neighbours c_{L−1}, e; n has the P_0-neighbours of its K3 and the P3-neighbours c_L, e. Move c_L into P_1
-   and n into P3. Both parts stay admissible, the sizes are unchanged, and σ changes by 2 + 1 − 2 − 2 = −1. ∎
+   and n into P3. Both parts stay admissible, |P3| is unchanged (P_1 gains c_L and P_0 loses n: Π compares all admissible partitions
+   with |S3| maximum, whatever |P_0| and |P_1| are), and σ changes by 2 + 1 − 2 − 2 = −1. ∎
+   (Referee report 6, N1: step 4 is not needed; any z ∈ W can be the uncoloured vertex here.)
 
 Computed (`HIST_CONSEC=1 scen.py H2`, moments t0 and the K4 {c_1} ∪ W, `logs/H2_M18.log`): INFEASIBLE when both
 ends are joined to W; a consistent candidate when c_L is not (so rule C′ is doing the work). The referee found
@@ -410,10 +428,15 @@ Referee agent (REPORT5.md, section "Section 14"): rule C′ well defined and wit
 correct, with the reason in step 2 and the remark in step 4 corrected as above; Propositions E and F use Lemma H
 only through "n is adjacent to no c_j".
 
-**Consequence.** Lemma H was the only place the twin assumption entered. Replacing it by Lemma H′:
+**Consequence.** Inside the chain Lemma R → Proposition D → Propositions E, F, Lemma H was the only place the twin
+assumption entered (the K5 paragraph of §11 uses it directly and is outside the chain). Replacing it by Lemma H′:
 
-**Theorem T′ (argued, unread).** Under S3F, the K2 preference and canonical exit with rule C′, in a size-first
-partition of a 9-critical graph with Δ = 9, no path club on L ≥ 4 vertices is ever exhausted.
+**Theorem T′ (argued; read by two agents, by no person).** Let G be 9-critical with Δ = 9. Take partitions that are
+Π-minimum among ALL admissible partitions with |S3| maximum (whatever |P_0|, |P_1|), the start convention, and the
+rule set fixed above (S3F, the K2 preference, canonical exit, rule C′ at every fresh long cycle, nothing overriding
+it). Then the first bad event of the sequence is not the exhaustion of a path club on L ≥ 4 vertices. (Statement
+completed after referee report 6, G1; "ever exhausted" and "first bad event" are the same here, since the sequence
+stops at a bad event.)
 
 ## 15. Referee report (agent, 2026-12-18; `../agents/referee/REPORT5.md`)
 
@@ -441,3 +464,15 @@ An independent agent read §1–§12 line by line (not §14, written while it wo
 2. The K2-club lemma with long cycles present: all 189 club-local cases refuted by computation (`K2X.md` §9); the case splits are by hand. What it needs now is a reader, and a second implementation.
 3. Done the same night, argued: the rules can be followed together, the start convention is compatible, and no
    3-part club is the first to be exhausted whatever its partner (`../../../docs/LEMMA9_AUDIT.md`).
+
+## 16. Second referee report (agent, 2026-12-19; `../agents/referee/REPORT6_T.md`)
+
+An agent that had not seen the work read all of this note, `SIZE_FIRST.md`, `SAFE_SLOT.md`, the audit and the
+paper's Lemmas 4–7 line by line, and opened REPORT5 only afterwards. Verdict: it could not break any step of
+Lemma R → Lemma H′ → Proposition D → Propositions E, F for any even L ≥ 4, and found no way to exhaust a path club
+that escapes the chain; no chain step rests on a solver run. Its findings are worked into the text above and marked:
+E1 (§5 too strong), E2 and E3 (two "consistent" engine results that are out of date), G1 (hypotheses missing from
+the statement of T′), G2, G3 (one sentence each), G4 (FE against rule C′: the rule set is now fixed in §14), G5
+(the K5 paragraph of §11 needs the twin assumption and is outside the chain), N1–N6. It agrees with every verdict
+of REPORT5. Limits, in its words: no configuration of §8–§14 occurs in any test graph, the engine runs are L = 4
+skeletons, and all three readings (author, REPORT5, this one) are by agents. Status stays "argued".

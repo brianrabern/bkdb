@@ -69,10 +69,15 @@ of a 3-part club.
      X ∪ {e1, e2} is a K6.
    * *A path club on L ≥ 4 vertices.* Under canonical exit its entrants are e, x_1, x_2, … in a forced order
      (`CANONICAL.md` §2). An unmoved mate of an entrant x_i has, at x_i's entry, exactly two P3-neighbours, the
-     ends of one path component (Named neighbourhood). If it later enters as x_j, j < L, it is adjacent to
-     c_{j+1}, which was an inner vertex of the path x_i entered; and for j = L it is adjacent to e, which is inner
-     unless i = 0. So two mates among the entrants are e and x_L: the second send is the exhausting entry, a bad
-     event before t4. ∎
+     ends of one path component (Named neighbourhood), so it is adjacent to no inner vertex of that path. Let
+     x_i, x_j (i < j) be mates. (1) By Lemma R(b) of `CANONICAL.md` consecutive entrants come from different
+     3-parts, so j − i is even; as L is even this removes (0, L−1) and (1, L). (2) For j − i even and at least 2:
+     if j < L, x_j is adjacent to c_{j+1}, an inner vertex of the path x_i entered (for i = 0 because
+     3 ≤ j+1 ≤ L−1; for i ≥ 1 because that path has the ends x_{i−1} and c_{i+1}); if j = L and i ≥ 2, x_L is
+     adjacent to e, again inner. Only (0, L) is left. (The first version of this bullet used the inner-vertex
+     reason alone, which fails for (0, L−1) and (1, L); a correction used parity alone, which fails for (0, 2) and
+     the like. Both steps are needed: referee reports 6, T N3 and L9 finding 1.) So two mates among the entrants
+     are e and x_L: the second send is the exhausting entry, a bad event before t4. ∎
 
 **Two corollaries used by the K2 computation.**
 * (D4) If one K4 club sends both e1 and e2 into a K2 club, it is never active again (K6 at its next activation).
@@ -114,3 +119,17 @@ Step 2 of `STOCKTAKE_2026-12-18.md` (3-part clubs) is now: argued, against the p
 kinds of partner, in the form "not the first bad event". Steps 3 and 4 have to be read in the same form: a K2 club
 (a path club) is not the first to be exhausted. Theorem T′ is of that form. The K2 lemma with long cycles present
 is still open; see `research/swap/hist/K2X.md`.
+
+## 7. Referee report (agent, 2026-12-19; `../research/swap/agents/referee/REPORT6_L9.md`)
+
+An agent that had not seen the work read the paper's section 2 first-hand and this note line by line. It could not
+break: Lemma 4 under size-first (minimality enters only through exchanges that keep |P3|); that r_i ≥ 3 is unused
+in Lemma 5(a), 5(b) and 6; Proposition L9 for each partner (K7, K6, exhausting entry); D4 and the 000 corollary
+(re-derived); the start convention and the compatibility of the rules; Lemma λ; departed originals; tie closure
+and virtual moves as the code applies them; Lemma 6(a). Corrections made on its account: the path-club bullet of
+§3 (above); `K2X.md` §8(d) (a departed original can be in P3 at R's second send: the statement is now restricted
+as the code already was; GF follows from degree counting and adds nothing); `K2X.md` §8(a), §9(g) (only facts that
+depend on the partition alone carry over to a tie partition or after a virtual move). Notes not acted on: in §2
+"Claim 1 needs Y to be active at most once" is stronger than needed, and so is "a move is never blocked" in §5.
+Its own test (a (3,2) analogue at Δ = 6) has low power: sequences of at most 3 moves. Not checked by it: the 189
+cases, the nogood generalisation in `hist.py`, the splits of `K2X.md` §9, Theorem T′. Status stays "argued".
