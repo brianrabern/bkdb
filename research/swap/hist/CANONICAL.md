@@ -387,7 +387,8 @@ M = E − e.
    only e in P3 − {c_1, c_L}, so c_1 has 4 neighbours in P_0, hence exactly 3 in P_1. The same for c_L. So each
    end can only leave for P_1, to its club A_1, resp. A_L.
 2. M is not active between the exits of c_1 and c_L (n would have exactly the P3-neighbours c_L, e, which are
-   adjacent, and c_L has a further P3-neighbour). On the cycle after the first refill, Lemma G with a = c_2 gives
+   adjacent and, the leftover having at least 4 vertices, are not its two ends; reason corrected after the referee's
+   reading). On the cycle after the first refill, Lemma G with a = c_2 gives
    e four neighbours in P_0 and three in P_1; the three are a K3 full component containing c_1; its other two
    vertices w′, w″ are P_1-neighbours of e that never moved, so they belong to A_1, and e, having two neighbours
    in the club A_1 at t0, is joined to it (Lemma 5(a)).
@@ -395,13 +396,19 @@ M = E − e.
    joined to e. e has 4 neighbours in P_1, so it is joined to one club there: A_L = A_1 = W = {w′, w″, a}.
 4. After c_1 arrives, the vertex that leaves the K4 {c_1} ∪ W is a (w′, w″ stay, by step 2). a ~ e and a ~ c_L,
    both in P3, adjacent to each other, and c_L has the further neighbour c_{L−1}: a cannot enter P3. So a moves
-   to P_0, and not to M (step 2).
+   to P_0, and not to M (step 2). (In particular a ≠ x_1, which has to enter P3.)
 5. Now take a uncoloured. c_L has exactly the P_1-neighbours w′, w″ (its three were W; a has left; c_1 ≁ c_L) and
    the P3-neighbours c_{L−1}, e; n has the P_0-neighbours of its K3 and the P3-neighbours c_L, e. Move c_L into P_1
    and n into P3. Both parts stay admissible, the sizes are unchanged, and σ changes by 2 + 1 − 2 − 2 = −1. ∎
 
 Computed (`HIST_CONSEC=1 scen.py H2`, moments t0 and the K4 {c_1} ∪ W, `logs/H2_M18.log`): INFEASIBLE when both
-ends are joined to W; a consistent candidate when c_L is not (so rule C′ is doing the work).
+ends are joined to W; a consistent candidate when c_L is not (so rule C′ is doing the work). The referee found
+that the engine's refutation goes through K6 cuts, so it does **not** confirm that the lemma is free of ω ≤ 5; that
+rests on step 5 by hand.
+
+Referee agent (REPORT5.md, section "Section 14"): rule C′ well defined and without conflict with §1–§12; steps 1–5
+correct, with the reason in step 2 and the remark in step 4 corrected as above; Propositions E and F use Lemma H
+only through "n is adjacent to no c_j".
 
 **Consequence.** Lemma H was the only place the twin assumption entered. Replacing it by Lemma H′:
 
@@ -430,6 +437,6 @@ An independent agent read §1–§12 line by line (not §14, written while it wo
 
 ## 15. Next
 
-1. A reading of §14 (Lemma H′, rule C′), which the referee did not see.
+1. A person's reading. The referee agent has now read §1–§12 and §14.
 2. The K2-club lemma with long cycles present and under these rules (`docs/STOCKTAKE_2026-12-18.md`).
 3. That S3F, the K2 preference, canonical exit and rule C′ can always be followed together.

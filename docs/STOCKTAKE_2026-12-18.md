@@ -26,7 +26,7 @@ G 9-critical, Δ = 9, ω ≤ 5; derive a contradiction (K6 at χ = Δ = 9, miles
 3. **Second reading.** §1–§12 of `CANONICAL.md` were read by a referee agent the same evening: no error in the
    chain, one gap (the start convention: place the initial vertex in a 3-part and count it as moved; its
    compatibility with steps 2 and 3 is open), two harmless sentences corrected. §14 (the rule for which end leaves
-   first, which removes the twin assumption) has had no second reading. No person has read any of it. Lemma H and
+   first, which removes the twin assumption) was read afterwards: correct, two wordings fixed. No person has read any of it. Lemma H and
    Propositions D, E, F are supported by no computed instance.
 4. **Must-fail test** (referee): it has no power here, because in C5[K3] and its relatives no size-first partition
    has a path component on 4 or more vertices. A test graph with long path clubs is needed.

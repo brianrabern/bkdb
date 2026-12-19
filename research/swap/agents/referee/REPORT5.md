@@ -186,3 +186,85 @@ engine result that converges after clique nogoods is not.
 ## Files
 `r5_core.py` (enumerator and static tests), `r5_static.py`, `r5_dyn.py`, `r5_control.py`, `r5_where.py`; outputs
 `r5_static_332.out`, `r5_static_small.out`, `r5_dyn_named.out`, `r5_dyn_random_11.out`, `r5_dyn_random_12.out`.
+
+## Section 14 (Rule C′, Lemma H′, Theorem T′; read after the start convention was added)
+
+Reading only, plus two re-runs of the author's `scen.py H2`. The start convention at the top of the note is assumed.
+
+**Bottom line.** Lemma H′ is correct. One stated reason in step 2 is wrong for the last gap, and the conclusion
+still holds. Rule C′ is well defined and conflicts with nothing in §1–§12. Propositions E and F use Lemma H only
+through "n is adjacent to no c_j". The engine's H2 result is not ω-free.
+
+| Step | Verdict | Note |
+| --- | --- | --- |
+| Rule C′ | well defined | "joined to e" is read on the first cycle, where P_1 is as at t0 |
+| 1 | correct | (a) below |
+| 2 | correct; **one reason wrong** | (b) below |
+| 3 | correct | (c) below |
+| 4 | correct | (d) below |
+| 5 | correct | (e) below |
+| Theorem T′ | follows from H′, D, E, F | not verified by any instance |
+
+**(a) Step 1.** Lemma G applies with c_1 as "e" and a = c_L: the first cycle has length L + 1 ≥ 5, c_1 ≁ c_L, n is
+in the K3 component M (two neighbours in P_0), n ~ c_1. n has only e in P3 − {c_1, c_L}, so d_0(c_1) ≥ 4. A cycle
+vertex has at most 4, and degree ≤ 9 with 2 on the cycle leaves exactly 3 in P_1. Symmetric for c_L. Each end has
+exactly one exit.
+
+**(b) Step 2.** Three points.
+* *M not active between the exits of c_1 and c_L: true, but the stated reason fails in the last gap.* Between the
+  exit of c_{L−1} and the entry of x_{L−1} the leftover is c_L e x_1 … x_{L−2}, and c_L has no P3-neighbour other
+  than e. The correct reason for every gap: n would have exactly the P3-neighbours c_L, e, which are adjacent, and
+  the leftover has L ≥ 4 vertices, so they are not its two ends (in the last gap it is e that has the further
+  neighbour x_1). After x_{L−1} has entered no K4 is active until c_L leaves.
+* *e after the first refill.* Lemma G with a = c_2 gives d_0(e) = 4 (n has only c_L in P3 − {e, c_2}). Then e has
+  u, n, np in P_0 (M not active), c_L, x_1 in P3 (x_1 ∈ N_b(e) by Lemma R(b), no twin needed), c_1 in P_1 (step
+  1). So exactly one of w, w′, w″ is in P_0 and e has exactly c_1, w′, w″ in P_1, a K3 full component by Lemma 4.
+* *w′, w″ ∈ A_1 and e joined to A_1.* w′, w″ are in P_1 at t0 and at r_1, so they are not arrivals after t0; the
+  club of c_1 consists of c_1, members of A_1 and later arrivals. At t0, A_1 is a K3 component (P_1 does not change
+  before c_1 arrives), e has exactly 4 neighbours in P_1 and two of them in A_1; the component form of Lemma 5(a)
+  gives a component with three of the four, which must be A_1.
+
+**(c) Step 3.** The rule is well defined. In general an end can have two exits (profile (3, 3, 2)); here step 1
+gives each end exactly one. c_1 left for A_1, which is joined to e, so no available exit leads to a club not
+joined to e; c_L has an exit, so A_L is joined to e. Two distinct K3 clubs joined to e need 6 neighbours in P_1
+and e has 4, so A_L = A_1 = W. What step 5 uses is only the static fact that the three P_1-neighbours of c_L at t0
+are W.
+
+**(d) Step 4.** The K4 {c_1} ∪ W must send an unmoved vertex at the next move, and w′, w″ are still in P_1 at r_1,
+so it is a (if a has moved the sequence stops, and there is no exhaustion). a has e and c_L among its
+P3-neighbours; the leftover is c_2 … c_L e, where c_L is internal, so they are not the two ends and a cannot
+enter P3. Degree 9 then forces exactly 3 neighbours in P_0, so the move to P_0 exists. It does not arrive at M, by
+step 2. Consequence not stated in the note: a ≠ x_1, so a is the one w of step 2 that is in P_0 at r_1; the two
+steps agree.
+
+**(e) Step 5.** With a uncoloured, the only moves since t0 are those of e, c_1, a. c_L's P_1-neighbours are W − a
+= {w′, w″} (c_1 ≁ c_L), its P3-neighbours c_{L−1}, e. n has u, np in P_0 and c_L, e in P3. After the exchange:
+P_1 + c_L is 3-colourable (two neighbours), (P3 − c_L) + n is bipartite (n pendant on e), P_0 − n is a subgraph,
+|P3| is unchanged, a is uncoloured in both. σ: + 2 (c_L in P_1) + 1 (n–e) − 2 (c_L–c_{L−1}, c_L–e) − 2 (n–u,
+n–np) = −1. Correct.
+
+**Rule C′ against §1–§12.** No conflict. Canonical exit left the first end and every destination free; C′ only
+fixes that choice on the first cycle of a fresh club, and S3F and the K2 preference act on K4s only. I checked each
+use of "c_1 leaves first" in §2–§12: Lemma R, Proposition D (uses the last end only), Proposition E (symmetric in
+the ends), the (e, np, n) bullets and Proposition F ("c_1 leaves before np", "c_L leaves after np") hold for
+whichever end is called c_1. Not checked: that S3F, the K2 preference, canonical exit and C′ can be combined with
+FE and the rules of the K2-club lemma.
+
+**Do E and F use Lemma H only through "n ~ no c_j"? Yes.** The uses are: B is a component other than the club
+(§8 activations, K2 preference, b_i ∉ N(e) in E step 5); α_i ≠ c_1, c_L because α_i ~ n (E step 2, bullet 1);
+γ ∉ {c_1, c_L} (bullet 2); an end arriving in P_0 next to np would be adjacent to n (bullet 3, F). Proposition F
+needs from the "configuration left" only T_0 = {c_L, w_a, w_b}, e ≁ α2 and "c_L leaves after np", none of which
+uses the twin. The twin assumption is used directly in one place of §11, "c_1 arrived at the component of x_1
+(Pin, twin)", which serves the K5 remark and the two histories. That paragraph is outside the chain, but under
+Theorem T′ it is no longer available and should be marked so. The header of §11 still lists the twin assumption.
+
+**Theorem T′ wording.** "No path club" must mean a path component with unmoved vertices only at its first entry,
+entered under C′; with the start convention every P3 component is of this kind at time 0.
+
+**Re-run.** `HIST_CONSEC=1 scen.py H2 M=18`: INFEASIBLE in round 2, as logged (202 exchange and 36 catalogue
+nogoods). With `HIST_OFF=cat` it is still INFEASIBLE in round 2 but with 4 clique nogoods (the K6 ban that
+`hist.py` cannot switch off). So the engine result for Lemma H′ uses ω ≤ 5 and does not confirm the ω-free claim;
+the hand proof above does not use it. `C4W=0`: consistent candidate after 57 rounds (110 s), as logged.
+
+**Not verified.** Lemma H′ on any instance (none exists in the test graphs); Theorem T′ beyond the reading of its
+parts; the compatibility of the rules with the rest of the programme.

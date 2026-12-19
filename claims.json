@@ -1115,9 +1115,10 @@
   "files": [
    "research/swap/hist/CANONICAL.md",
    "research/swap/hist/logs/H2_M18.log",
-   "docs/STOCKTAKE_2026-12-18.md"
+   "docs/STOCKTAKE_2026-12-18.md",
+   "research/swap/agents/referee/REPORT5.md"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Argued by one author the same evening; read by nobody (the referee agent was given sections 1-12 only, not section 14). Computed for the two-moment scenario of Lemma H': INFEASIBLE when both ends are joined to W, a consistent candidate when they are not, so the rule is needed. This would close Lemma 9' for path clubs; the K2-club lemma with long cycles present is still open."
+  "notes": "Argued by one author the same evening; then read by the referee agent (REPORT5.md, 'Section 14'): steps 1-5 correct, two wordings fixed; not a human reading. The engine refutes the two-moment scenario only through K6 cuts, so it does not confirm that the lemma is free of omega <= 5. Computed for the two-moment scenario of Lemma H': INFEASIBLE when both ends are joined to W, a consistent candidate when they are not, so the rule is needed. This would close Lemma 9' for path clubs; the K2-club lemma with long cycles present is still open."
  }
 ]
