@@ -1,0 +1,382 @@
+I 36 instances
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 6s
+I 0 j 1 a> 0 b> 0 g ('own', 'own') w ('own',)   -> INFEASIBLE 7.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+I 1 j 1 a> 0 b> 0 g ('own', 'own') w ('a',)   -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 7s
+I 2 j 1 a> 0 b> 1 g ('own', 'own') w ('own',)   -> INFEASIBLE 8.3s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+I 3 j 1 a> 0 b> 1 g ('own', 'own') w ('own',)  Sb -> INFEASIBLE 1.4s
+CLEAN (consistent candidate) 104s
+I 4 j 1 a> 0 b> 1 g ('own', 'own') w ('a',)   -> CLEAN 105.2s
+round 25 INFEASIBLE | exchange nogoods 170 | catalogue nogoods 154 | 83s
+I 5 j 1 a> 0 b> 1 g ('own', 'own') w ('a',)  Sb -> INFEASIBLE 83.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 12s
+I 6 j 1 a> 1 b> 0 g ('own', 'own') w ('own',)   -> INFEASIBLE 13.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 3s
+I 7 j 1 a> 1 b> 0 g ('own', 'own') w ('own',) Sa  -> INFEASIBLE 3.6s
+CLEAN (consistent candidate) 236s
+I 8 j 1 a> 1 b> 1 g ('own', 'own') w ('own',)   -> CLEAN 237.4s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+I 9 j 1 a> 1 b> 1 g ('own', 'own') w ('own',)  Sb -> INFEASIBLE 0.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+I 10 j 1 a> 1 b> 1 g ('own', 'own') w ('own',) Sa  -> INFEASIBLE 0.8s
+round 2 INFEASIBLE | exchange nogoods 22 | catalogue nogoods 3 | 6s
+I 11 j 1 a> 1 b> 1 g ('own', 'own') w ('own',) Sa Sb -> INFEASIBLE 7.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 7s
+I 12 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 8.4s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+I 13 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 'a')   -> INFEASIBLE 1.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+I 14 j 2 a> 0 b> 0 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 1.6s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+I 15 j 2 a> 0 b> 0 g ('own', 's') w ('own', 'a')   -> INFEASIBLE 1.3s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 6s
+I 16 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 7.5s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 3s
+I 17 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'own')  Sb -> INFEASIBLE 4.1s
+round 1 INFEASIBLE | exchange nogoods 72 | catalogue nogoods 8 | 9s
+I 18 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'a')   -> INFEASIBLE 10.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 2s
+I 19 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'a')  Sb -> INFEASIBLE 3.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+I 20 j 2 a> 0 b> 1 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 1.5s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+I 21 j 2 a> 0 b> 1 g ('own', 's') w ('own', 'own')  Sb -> INFEASIBLE 1.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+I 22 j 2 a> 0 b> 1 g ('own', 's') w ('own', 'a')   -> INFEASIBLE 1.2s
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 1 | 1s
+I 23 j 2 a> 0 b> 1 g ('own', 's') w ('own', 'a')  Sb -> INFEASIBLE 2.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 6s
+I 24 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 7.4s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 2s
+I 25 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'own') Sa  -> INFEASIBLE 2.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 2s
+I 26 j 2 a> 1 b> 0 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 3.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+I 27 j 2 a> 1 b> 0 g ('own', 's') w ('own', 'own') Sa  -> INFEASIBLE 1.7s
+round 1 INFEASIBLE | exchange nogoods 44 | catalogue nogoods 6 | 11s
+I 28 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 12.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+I 29 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own')  Sb -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+I 30 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own') Sa  -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+I 31 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own') Sa Sb -> INFEASIBLE 1.3s
+CLEAN (consistent candidate) 46s
+I 32 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own')   -> CLEAN 46.6s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+I 33 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own')  Sb -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+I 34 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own') Sa  -> INFEASIBLE 0.8s
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 1 | 2s
+I 35 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own') Sa Sb -> INFEASIBLE 2.5s
+II 73 instances
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 4s
+II 0 j 1 a> 0 b> 0 g ('own', 'own') w ('own',)   -> INFEASIBLE 4.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 1 j 1 a> 0 b> 0 g ('own', 'own') w ('a',)   -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 2 j 1 a> 0 b> 0 g ('own', 'own') w ('b',)   -> INFEASIBLE 1.3s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 3 j 1 a> 0 b> 0 g ('own', 'own') w ('s',)   -> INFEASIBLE 1.3s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 9s
+II 4 j 1 a> 0 b> 1 g ('own', 'own') w ('own',)   -> INFEASIBLE 10.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 5 j 1 a> 0 b> 1 g ('own', 'own') w ('a',)   -> INFEASIBLE 1.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 6 j 1 a> 0 b> 1 g ('own', 'own') w ('s',)   -> INFEASIBLE 1.3s
+round 2 INFEASIBLE | exchange nogoods 72 | catalogue nogoods 2 | 19s
+II 7 j 1 a> 1 b> 0 g ('own', 'own') w ('own',)   -> INFEASIBLE 19.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 4s
+II 8 j 1 a> 1 b> 0 g ('own', 'own') w ('own',) Sa  -> INFEASIBLE 4.5s
+round 17 INFEASIBLE | exchange nogoods 351 | catalogue nogoods 51 | 78s
+II 9 j 1 a> 1 b> 0 g ('own', 'own') w ('b',)   -> INFEASIBLE 79.3s
+round 20 INFEASIBLE | exchange nogoods 4 | catalogue nogoods 272 | 63s
+II 10 j 1 a> 1 b> 0 g ('own', 'own') w ('b',) Sa  -> INFEASIBLE 64.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II 11 j 1 a> 1 b> 0 g ('own', 'own') w ('s',)   -> INFEASIBLE 1.4s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 12 j 1 a> 1 b> 0 g ('own', 'own') w ('s',) Sa  -> INFEASIBLE 1.1s
+CLEAN (consistent candidate) 43s
+II 13 j 1 a> 1 b> 1 g ('own', 'own') w ('own',)   -> CLEAN 44.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 3s
+II 14 j 1 a> 1 b> 1 g ('own', 'own') w ('own',) Sa  -> INFEASIBLE 3.5s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II 15 j 1 a> 1 b> 1 g ('own', 'own') w ('s',)   -> INFEASIBLE 1.4s
+round 4 INFEASIBLE | exchange nogoods 4 | catalogue nogoods 24 | 4s
+II 16 j 1 a> 1 b> 1 g ('own', 'own') w ('s',) Sa  -> INFEASIBLE 5.1s
+CLEAN (consistent candidate) 14s
+II 17 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 'own')   -> CLEAN 14.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 18 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 'a')   -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 19 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 'b')   -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II 20 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 's')   -> INFEASIBLE 1.5s
+round 1 INFEASIBLE | exchange nogoods 122 | catalogue nogoods 1 | 2s
+II 21 j 2 a> 0 b> 0 g ('own', 'own') w ('a', 'b')   -> INFEASIBLE 3.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 22 j 2 a> 0 b> 0 g ('own', 'own') w ('a', 's')   -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 23 j 2 a> 0 b> 0 g ('own', 'own') w ('b', 's')   -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 24 j 2 a> 0 b> 0 g ('own', 'own') w ('s', 's')   -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II 25 j 2 a> 0 b> 0 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 1.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 26 j 2 a> 0 b> 0 g ('own', 's') w ('own', 'a')   -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 27 j 2 a> 0 b> 0 g ('own', 's') w ('own', 'b')   -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II 28 j 2 a> 0 b> 0 g ('own', 's') w ('own', 's')   -> INFEASIBLE 2.1s
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 1 | 2s
+II 29 j 2 a> 0 b> 0 g ('own', 's') w ('a', 'b')   -> INFEASIBLE 2.4s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 30 j 2 a> 0 b> 0 g ('own', 's') w ('a', 's')   -> INFEASIBLE 0.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 31 j 2 a> 0 b> 0 g ('own', 's') w ('b', 's')   -> INFEASIBLE 0.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 32 j 2 a> 0 b> 0 g ('own', 's') w ('s', 's')   -> INFEASIBLE 0.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 9s
+II 33 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 10.4s
+round 1 INFEASIBLE | exchange nogoods 125 | catalogue nogoods 2 | 5s
+II 34 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'a')   -> INFEASIBLE 6.5s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II 35 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 's')   -> INFEASIBLE 1.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 36 j 2 a> 0 b> 1 g ('own', 'own') w ('a', 's')   -> INFEASIBLE 1.3s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 37 j 2 a> 0 b> 1 g ('own', 'own') w ('s', 's')   -> INFEASIBLE 1.4s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II 38 j 2 a> 0 b> 1 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 1.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 39 j 2 a> 0 b> 1 g ('own', 's') w ('own', 'a')   -> INFEASIBLE 1.4s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 40 j 2 a> 0 b> 1 g ('own', 's') w ('own', 's')   -> INFEASIBLE 1.2s
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 1 | 1s
+II 41 j 2 a> 0 b> 1 g ('own', 's') w ('a', 's')   -> INFEASIBLE 2.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 42 j 2 a> 0 b> 1 g ('own', 's') w ('s', 's')   -> INFEASIBLE 0.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 8s
+II 43 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 8.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 5s
+II 44 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'own') Sa  -> INFEASIBLE 5.7s
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 32 | 11s
+II 45 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'b')   -> INFEASIBLE 11.6s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 4s
+II 46 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'b') Sa  -> INFEASIBLE 4.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II 47 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 's')   -> INFEASIBLE 2.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 48 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 's') Sa  -> INFEASIBLE 1.3s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 49 j 2 a> 1 b> 0 g ('own', 'own') w ('b', 's')   -> INFEASIBLE 1.3s
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 1 | 1s
+II 50 j 2 a> 1 b> 0 g ('own', 'own') w ('b', 's') Sa  -> INFEASIBLE 1.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 51 j 2 a> 1 b> 0 g ('own', 'own') w ('s', 's')   -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 52 j 2 a> 1 b> 0 g ('own', 'own') w ('s', 's') Sa  -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II 53 j 2 a> 1 b> 0 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 1.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 54 j 2 a> 1 b> 0 g ('own', 's') w ('own', 'own') Sa  -> INFEASIBLE 1.3s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II 55 j 2 a> 1 b> 0 g ('own', 's') w ('own', 'b')   -> INFEASIBLE 1.4s
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 1 | 1s
+II 56 j 2 a> 1 b> 0 g ('own', 's') w ('own', 'b') Sa  -> INFEASIBLE 2.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 57 j 2 a> 1 b> 0 g ('own', 's') w ('own', 's')   -> INFEASIBLE 1.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 58 j 2 a> 1 b> 0 g ('own', 's') w ('own', 's') Sa  -> INFEASIBLE 1.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 59 j 2 a> 1 b> 0 g ('own', 's') w ('b', 's')   -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 60 j 2 a> 1 b> 0 g ('own', 's') w ('b', 's') Sa  -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 61 j 2 a> 1 b> 0 g ('own', 's') w ('s', 's')   -> INFEASIBLE 0.8s
+CLEAN (consistent candidate) 59s
+II 62 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own')   -> CLEAN 59.8s
+round 1 INFEASIBLE | exchange nogoods 156 | catalogue nogoods 5 | 6s
+II 63 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own') Sa  -> INFEASIBLE 7.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II 64 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 's')   -> INFEASIBLE 1.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 65 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 's') Sa  -> INFEASIBLE 1.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 66 j 2 a> 1 b> 1 g ('own', 'own') w ('s', 's')   -> INFEASIBLE 1.1s
+round 2 INFEASIBLE | exchange nogoods 130 | catalogue nogoods 8 | 2s
+II 67 j 2 a> 1 b> 1 g ('own', 'own') w ('s', 's') Sa  -> INFEASIBLE 2.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 3s
+II 68 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 3.5s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+II 69 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own') Sa  -> INFEASIBLE 2.4s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 70 j 2 a> 1 b> 1 g ('own', 's') w ('own', 's')   -> INFEASIBLE 1.3s
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 7 | 1s
+II 71 j 2 a> 1 b> 1 g ('own', 's') w ('own', 's') Sa  -> INFEASIBLE 1.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+II 72 j 2 a> 1 b> 1 g ('own', 's') w ('s', 's')   -> INFEASIBLE 0.9s
+III 80 instances
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 1 | 16s
+III 0 j 1 a> 0 b> 0 g ('own', 'own') w ('own',)   -> INFEASIBLE 16.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 1 j 1 a> 0 b> 0 g ('own', 'own') w ('s',)   -> INFEASIBLE 1.3s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 2 j 1 a> 0 b> 0 g ('own', 's') w ('own',)   -> INFEASIBLE 1.0s
+round 2 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 8 | 3s
+III 3 j 1 a> 0 b> 0 g ('own', 's') w ('s',)   -> INFEASIBLE 4.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 4 j 1 a> 0 b> 0 g ('s', 's') w ('own',)   -> INFEASIBLE 0.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 5 j 1 a> 0 b> 0 g ('s', 's') w ('s',)   -> INFEASIBLE 0.6s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 3s
+III 6 j 1 a> 0 b> 1 g ('own', 'own') w ('own',)   -> INFEASIBLE 3.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 6s
+III 7 j 1 a> 0 b> 1 g ('own', 'own') w ('b',)   -> INFEASIBLE 6.6s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 8 j 1 a> 0 b> 1 g ('own', 'own') w ('s',)   -> INFEASIBLE 1.3s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 9 j 1 a> 0 b> 1 g ('own', 's') w ('own',)   -> INFEASIBLE 1.0s
+round 2 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 8 | 3s
+III 10 j 1 a> 0 b> 1 g ('own', 's') w ('b',)   -> INFEASIBLE 3.5s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 11 j 1 a> 0 b> 1 g ('own', 's') w ('s',)   -> INFEASIBLE 1.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 12 j 1 a> 0 b> 1 g ('s', 's') w ('own',)   -> INFEASIBLE 0.8s
+round 2 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 8 | 3s
+III 13 j 1 a> 0 b> 1 g ('s', 's') w ('b',)   -> INFEASIBLE 3.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 14 j 1 a> 0 b> 1 g ('s', 's') w ('s',)   -> INFEASIBLE 0.6s
+CLEAN (consistent candidate) 117s
+III 15 j 1 a> 1 b> 0 g ('own', 'own') w ('own',)   -> CLEAN 117.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 16 j 1 a> 1 b> 0 g ('own', 'own') w ('s',)   -> INFEASIBLE 1.3s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 17 j 1 a> 1 b> 0 g ('own', 'a') w ('own',)   -> INFEASIBLE 1.0s
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 1 | 2s
+III 18 j 1 a> 1 b> 0 g ('own', 'a') w ('s',)   -> INFEASIBLE 2.4s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 19 j 1 a> 1 b> 0 g ('own', 's') w ('own',)   -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 20 j 1 a> 1 b> 0 g ('own', 's') w ('s',)   -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 21 j 1 a> 1 b> 0 g ('a', 's') w ('own',)   -> INFEASIBLE 0.8s
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 1 | 2s
+III 22 j 1 a> 1 b> 0 g ('a', 's') w ('s',)   -> INFEASIBLE 2.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 23 j 1 a> 1 b> 0 g ('s', 's') w ('own',)   -> INFEASIBLE 0.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 24 j 1 a> 1 b> 0 g ('s', 's') w ('s',)   -> INFEASIBLE 0.6s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 4s
+III 25 j 1 a> 1 b> 1 g ('own', 'own') w ('own',)   -> INFEASIBLE 6.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 26 j 1 a> 1 b> 1 g ('own', 'own') w ('b',)   -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 27 j 1 a> 1 b> 1 g ('own', 'own') w ('s',)   -> INFEASIBLE 1.4s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 28 j 1 a> 1 b> 1 g ('own', 'a') w ('own',)   -> INFEASIBLE 1.0s
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 1 | 2s
+III 29 j 1 a> 1 b> 1 g ('own', 'a') w ('b',)   -> INFEASIBLE 2.4s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 30 j 1 a> 1 b> 1 g ('own', 'a') w ('s',)   -> INFEASIBLE 0.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 31 j 1 a> 1 b> 1 g ('own', 's') w ('own',)   -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 32 j 1 a> 1 b> 1 g ('own', 's') w ('b',)   -> INFEASIBLE 0.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 33 j 1 a> 1 b> 1 g ('own', 's') w ('s',)   -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 34 j 1 a> 1 b> 1 g ('a', 's') w ('own',)   -> INFEASIBLE 0.8s
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 1 | 1s
+III 35 j 1 a> 1 b> 1 g ('a', 's') w ('b',)   -> INFEASIBLE 1.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 36 j 1 a> 1 b> 1 g ('a', 's') w ('s',)   -> INFEASIBLE 0.6s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 37 j 1 a> 1 b> 1 g ('s', 's') w ('own',)   -> INFEASIBLE 0.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 38 j 1 a> 1 b> 1 g ('s', 's') w ('b',)   -> INFEASIBLE 0.6s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 39 j 1 a> 1 b> 1 g ('s', 's') w ('s',)   -> INFEASIBLE 0.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 40 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 1.5s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 41 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 's')   -> INFEASIBLE 1.3s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 42 j 2 a> 0 b> 0 g ('own', 'own') w ('s', 's')   -> INFEASIBLE 1.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+III 43 j 2 a> 0 b> 0 g ('s', 'own') w ('own', 'own')   -> INFEASIBLE 1.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 44 j 2 a> 0 b> 0 g ('s', 'own') w ('own', 's')   -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 45 j 2 a> 0 b> 0 g ('s', 'own') w ('s', 's')   -> INFEASIBLE 0.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 46 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 1.4s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 47 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'b')   -> INFEASIBLE 1.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 48 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 's')   -> INFEASIBLE 1.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 49 j 2 a> 0 b> 1 g ('own', 'own') w ('b', 's')   -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 50 j 2 a> 0 b> 1 g ('own', 'own') w ('s', 's')   -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+III 51 j 2 a> 0 b> 1 g ('s', 'own') w ('own', 'own')   -> INFEASIBLE 1.6s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 52 j 2 a> 0 b> 1 g ('s', 'own') w ('own', 'b')   -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 53 j 2 a> 0 b> 1 g ('s', 'own') w ('own', 's')   -> INFEASIBLE 1.0s
+round 2 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 8 | 2s
+III 54 j 2 a> 0 b> 1 g ('s', 'own') w ('b', 's')   -> INFEASIBLE 2.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 55 j 2 a> 0 b> 1 g ('s', 'own') w ('s', 's')   -> INFEASIBLE 0.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 56 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 1.5s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 57 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 's')   -> INFEASIBLE 1.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 58 j 2 a> 1 b> 0 g ('own', 'own') w ('s', 's')   -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 2s
+III 59 j 2 a> 1 b> 0 g ('a', 'own') w ('own', 'own')   -> INFEASIBLE 3.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 60 j 2 a> 1 b> 0 g ('a', 'own') w ('own', 's')   -> INFEASIBLE 2.3s
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 1 | 1s
+III 61 j 2 a> 1 b> 0 g ('a', 'own') w ('s', 's')   -> INFEASIBLE 1.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+III 62 j 2 a> 1 b> 0 g ('s', 'own') w ('own', 'own')   -> INFEASIBLE 1.6s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 63 j 2 a> 1 b> 0 g ('s', 'own') w ('own', 's')   -> INFEASIBLE 1.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 64 j 2 a> 1 b> 0 g ('s', 'own') w ('s', 's')   -> INFEASIBLE 0.7s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 65 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 1.5s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 66 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'b')   -> INFEASIBLE 1.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 67 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 's')   -> INFEASIBLE 1.2s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 68 j 2 a> 1 b> 1 g ('own', 'own') w ('b', 's')   -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 69 j 2 a> 1 b> 1 g ('own', 'own') w ('s', 's')   -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 70 j 2 a> 1 b> 1 g ('a', 'own') w ('own', 'own')   -> INFEASIBLE 1.1s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 71 j 2 a> 1 b> 1 g ('a', 'own') w ('own', 'b')   -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 72 j 2 a> 1 b> 1 g ('a', 'own') w ('own', 's')   -> INFEASIBLE 0.9s
+round 1 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 1 | 1s
+III 73 j 2 a> 1 b> 1 g ('a', 'own') w ('b', 's')   -> INFEASIBLE 2.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 74 j 2 a> 1 b> 1 g ('a', 'own') w ('s', 's')   -> INFEASIBLE 0.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 1s
+III 75 j 2 a> 1 b> 1 g ('s', 'own') w ('own', 'own')   -> INFEASIBLE 1.6s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 76 j 2 a> 1 b> 1 g ('s', 'own') w ('own', 'b')   -> INFEASIBLE 0.9s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 77 j 2 a> 1 b> 1 g ('s', 'own') w ('own', 's')   -> INFEASIBLE 1.0s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 78 j 2 a> 1 b> 1 g ('s', 'own') w ('b', 's')   -> INFEASIBLE 0.8s
+round 0 INFEASIBLE | exchange nogoods 0 | catalogue nogoods 0 | 0s
+III 79 j 2 a> 1 b> 1 g ('s', 'own') w ('s', 's')   -> INFEASIBLE 0.7s
+Counter({('III', 'INFEASIBLE'): 79, ('II', 'INFEASIBLE'): 70, ('I', 'INFEASIBLE'): 33, ('I', 'CLEAN'): 3, ('II', 'CLEAN'): 3, ('III', 'CLEAN'): 1})

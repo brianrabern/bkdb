@@ -438,6 +438,6 @@ An independent agent read §1–§12 line by line (not §14, written while it wo
 ## 15. Next
 
 1. A person's reading. The referee agent has now read §1–§12 and §14.
-2. The K2-club lemma with long cycles present: 20 club-local cases left (`K2X.md`).
+2. The K2-club lemma with long cycles present: 5 club-local cases left (`K2X.md` §8).
 3. Done the same night, argued: the rules can be followed together, the start convention is compatible, and no
    3-part club is the first to be exhausted whatever its partner (`../../../docs/LEMMA9_AUDIT.md`).

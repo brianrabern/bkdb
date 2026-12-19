@@ -1,8 +1,9 @@
 # K2 clubs with long cycles allowed: a club-local recomputation (2026-12-18, night)
 
 Status: **computed with one implementation (`k2x.py` on `hist.py`), read by nobody**; the reduction to cases in §1
-is argued. This does not prove the K2-club lemma: 20 cases are left. "CLEAN" means a candidate structure that
-satisfies every encoded fact; it is not a graph.
+is argued. This does not prove the K2-club lemma: after the second pass (§8) **5 of the 189 cases are left**
+(20 after the first pass, §3). "CLEAN" means a candidate structure that satisfies every encoded fact; it is not a
+graph.
 
 Why: `docs/K2_CLUB_LEMMA9P.md` proves that no K2 club of P3 is exhausted only if every active component of P3 is a
 triangle, and its code is lost. Path clubs are now handled separately (`CANONICAL.md`, Theorem T′), so long cycles
@@ -122,3 +123,90 @@ feeder variants.
 * Next, in order: (a) for the five j = 2 cases, add the activation in between as a state; (b) the feeder of the
   last arrival (from a K4 of the other 3-part, from a triangle, from a long cycle under canonical exit, where the
   arrival is a neighbour of the cycle's latest entrant); (c) FE and the K2 preference at the last send.
+
+## 8. Second pass (night of 18–19 December): from 20 cases to 5
+
+Everything in this section is **argued by one author and computed with one implementation; read by nobody**.
+Five new ingredients, each a statement that holds for every Π-minimum partition or every rule-following sequence.
+
+**(a) Tie closure.** An admissible exchange that keeps |S3| and keeps σ leads to a partition that is again
+size-maximum and σ-minimum. So everything holds there too: Lemma 4 for its uncoloured vertex (with exactly 3
+neighbours in a 3-part they form a K3 full component; with exactly 2 in P3 each of them has one P3-neighbour), and
+again no enlarging exchange, no σ-lowering exchange, no colouring. This is how Proposition D of `CANONICAL.md` was
+proved by hand; the engine now does it for every exchange it enumerates (`tie_fact`, and one further step from the
+tie partition, `HIST_TIEDEPTH=1`). Test (`tie_selftest.py`): complements of sparse random graphs on 10 and 11
+vertices that are not 8-colourable; on 1,787 size-maximum σ-minimum partitions no report at all, on 4,253 size-maximum
+partitions that are not σ-minimum a report every time; 20,907 ties looked at (`logs/tie_selftest.log`).
+
+**(b) Lemma λ.** *Start from a Π-minimum partition with the fewest degree-8 vertices in P3. Then every vertex that
+leaves P3 during the sequence has degree 9.* Proof: a vertex enters P3 only from a K4 at which S3F fails, so it has
+at least 3, 4, 2 neighbours in its own part, the other 3-part and P3: degree 9. A move into P3 puts the entrant in
+and takes one cycle vertex out, so the number of degree-8 vertices in P3 never goes up, and goes down when a
+degree-8 vertex leaves; but every partition of the sequence is Π-minimum, and the start had the fewest. ∎
+This is a free choice of the start, compatible with every other rule. Used here as: a, b, and every named vertex
+that is in P3 at one listed moment and in a 3-part at another, have degree 9.
+
+**(c) Facts that were only found one witness at a time, now in the model.** Lemma C1 for every 3-part vertex (two
+neighbours at odd distance in a named component, or two P3-neighbours outside the named components). "Joined to
+the K3": an uncoloured vertex with exactly 3 neighbours in a 3-part is adjacent to every same-part neighbour of
+each of them, and their unnamed same-part neighbours are counted among its own. The vertices hidden in P3 at one
+moment induce a bipartite graph, and a hidden vertex may be taken out of P3 in an exchange like a named one.
+
+**(d) Departed originals.** A sending K4 with k moved members is the k-th activation of its club, so k − 1 members
+of the original K3 have left before. Such a vertex is adjacent to the entrant, to every unmoved member, to the
+other departed ones and to at least one arrival. It is not in P3 (it would be a P3-neighbour of the entrant, and
+those are the two vertices of the component). So it sits in the other 3-part, in a full club, and never moves
+again. In the model: up to three "ghost" vertices (named vertices that may be absent), and a choice, for each
+club, of which named vertices these are. Also: the last arrival at a sending K4 still has its previous home, so it
+has exactly 3 neighbours in the other 3-part or exactly 2 in P3.
+
+**(e) The activation in between (j = 2).** The K4 {w1, e′, g1, g2} from which g2 leaves is a fourth listed
+partition (`MID=1` after the first entry, `MID=2` after the second): g2 moves by S3F, or enters P3 if S3F fails for
+g2 and e′.
+
+Also built, used only to explore: ghosts for *all* neighbours of the entrants (`NAME=e`), which refutes case
+III 15 on its own but is slow.
+
+### Result
+
+`logs/k2x_tie.log` (the 20 with (a) alone), `logs/k2x_do.log` (the 14 then left, with (b)–(d)), `logs/k2x_final2.log`, `logs/k2x_final2.json` (all 189 with (a)–(d): 182 refuted, 7 consistent), `logs/k2x_mid.log` ((e) on
+the three j = 2 cases among the 7), `logs/k2x_III15_name.log` (case III 15 with all neighbours of the entrants named).
+
+| Pattern | Cases | Refuted | Left |
+| --- | --- | --- | --- |
+| I | 36 | 34 | I 4, I 8 |
+| II | 73 | 70 | II 13; II 17 and II 62 with the activation in between after the second entry |
+| III | 80 | 80 | — |
+| all | 189 | 184 | **5** |
+
+What killed the 15 that went: tie closure 5 (III 0, III 7, I 7, II 14, II 63); the facts of (b), (c) 1 (II 43);
+departed originals and the last arrival's home 7 (I 5, I 6, II 4, II 7, II 8, II 9, II 10); all neighbours of the
+entrants named 1 (III 15); the activation in between 1 (I 32), and it removes the order "before the second entry"
+for II 17 and II 62.
+
+Tried on I 4 without success: the K4 of the club that b joins as a fifth listed partition (`XB=1`): still a
+consistent candidate after 28 rounds (440 s). All neighbours of the entrants named (`NAME=e`): consistent (680 s).
+
+### The 5 cases left
+
+| Case | Pattern | Arrivals at R | a goes to | b goes to |
+| --- | --- | --- | --- | --- |
+| I 4 | X sends e1, e2 | a itself (ping-pong) | X | part 1, a club that is not e3's |
+| I 8 | X sends e1, e2 | one new vertex | part 1 | part 1, the club a joined |
+| II 13 | X sends e1, e3 | one new vertex | part 1 | part 1, the club a joined |
+| II 17 | X sends e1, e3 | two new vertices, the first after the second entry | part 0 | part 0, the club a joined |
+| II 62 | X sends e1, e3 | two new vertices, the first after the second entry | part 1 | part 1, the club a joined |
+
+In four of the five, a and b go to the same club. That club is not modelled at all yet: its K4 when a arrives and
+its K4 when b arrives are actual partitions of the sequence, consecutive to the two triangles. In the fifth (I 4)
+the club b joins is not modelled either. That is the next step, with the same tools.
+
+### Caveats specific to this pass
+
+* Three quick refutations were traced by hand to see that they are not artefacts: II 4 (departed originals: needs
+  both "adjacent to an arrival" and "never moves again"), I 32 with the activation in between (the candidates are
+  two 3-part clubs sending to each other, which Lemma 6(a) forbids, as in Lemma 9), III 15 (not traced).
+* The departed-original constraint asks that these vertices be named. Three ghosts are enough: the repeated club
+  needs at most one at its first moment, the other club at most two.
+* The float self-test now reports a difference in *convergence* (CLEAN against "no verdict after 40 rounds") on one
+  placement; verdicts never disagree.

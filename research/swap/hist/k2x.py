@@ -52,7 +52,7 @@ def instances(pat):
                             out.append(dict(pat=pat, j=j, da=da, db=db, g=g, w=w, Sa=Sa, Sb=Sb))
     return out
 
-def build(I, extra=2, d4=True, rule=None, link=True):
+def build(I, extra=2, d4=True, rule=None, link=True, name='', ng=10, lam=True, do=True, gf=True, mid=None, xb=False):
     pat = I['pat']; cfg = PAT[pat]; o = cfg['o']; m1, m2 = cfg['rep']; ms = cfg['ms']; pR = o[m1 - 1]; pS = o[ms - 1]; j = I['j']
     ent = {1: 'e1', 2: 'e2', 3: 'e3'}; sfree = ['s1', 's2', 's3']; Sm = (['a'] if I['Sa'] else []) + (['b'] if I['Sb'] else [])
     um = {}                                           # (vertex, moment) -> True / False / 'var'
@@ -78,8 +78,22 @@ def build(I, extra=2, d4=True, rule=None, link=True):
         if v in ('a', 'b'): um[v, ms] = False
     E = {m1: R1, m2: R2, ms: [ent[ms]] + Sm}
     others = sorted({v for t in E for v in E[t]} - {'a', 'b', 'e1', 'e2', 'e3'})
-    names = ['a', 'b', 'e1', 'e2', 'e3'] + others
-    h = Hist(names, len(names) + extra); ix = h.ix; m = h.m
+    # xb: the club b joins, with three vertices of its own (b1, b2, b3).  Only for cases in which no listed role can be
+    # in that club: b is not in the third sending K4, and R and S are not in b's part or are known not to be its club.
+    BB = ['b1', 'b2', 'b3'] if xb else []
+    if xb: assert 'b' not in E[3] and 'b' not in E[2]
+    others = others + BB
+    # name='e': every neighbour of e1, e2, e3 is a named vertex (a role, or one of ng ghosts: further vertices of G that
+    # may sit in any part at any moment, or be absent).  Outside its three mates, a, b and the other entrants an
+    # entrant has 4 neighbours, so 10 ghosts are enough for the three entrants.  name='eab': also a and b (23 ghosts).
+    ghosts = [f'x{i}' for i in range(ng)] if name else []
+    dog = ['o1', 'o2', 'o3'] if do else []              # ghosts that may stand for members that left a club before its listed moment
+    names = ['a', 'b', 'e1', 'e2', 'e3'] + others + ghosts + dog; ghosts = ghosts + dog
+    h = Hist(names, len(names) + extra, ghosts=ghosts); ix = h.ix; m = h.m
+    named = {'e': ['e1', 'e2', 'e3'], 'eab': ['e1', 'e2', 'e3', 'a', 'b'], '': []}.get(name, name.split('+'))    # or a list: NAME=e1+e3
+    for v in named:
+        m.Add(h.UT[ix[v]] == 0)
+        for k in h.free: m.Add(h.E[ix[v], k] == 0)
     da, db = I['da'], I['db']
     fixed = {1: dict(a=2, b=2, e2=o[1], e3=o[2]), 2: dict(a=da, b=2, e1=2, e3=o[2]), 3: dict(a=da, b=db, e1=2, e2=2)}
     comp = {1: ['a', 'b'], 2: ['e1', 'b'], 3: ['e1', 'e2']}
@@ -91,8 +105,14 @@ def build(I, extra=2, d4=True, rule=None, link=True):
             return [v for v in E[club_t] if v not in ('a', 'b', 'e1', 'e2', 'e3') and v != who and um[v, club_t] is not True]
         if 'a' in E[2]: cons[2] = ('a', later(2, 'a'))
         if 'b' in E[3]: cons[3] = ('b', later(3, 'b'))
+    # mid (j = 2 only): the activation of R between its two sends, placed after the listed moment `mid`.  The K4 is
+    # {w1, e', g1, g2}; g2, unmoved, leaves: by S3F to the other 3-part, or into P3 if S3F fails for g2 and e'.
+    if mid is not None:
+        assert j == 2 and I['w'] == ('own', 'own') and m1 <= mid < m2, 'mid needs two new arrivals'
+        cons = {}
     for t in (1, 2, 3):
         part = dict(fixed[t])
+        for v in ghosts: part[v] = '?'
         for v in others:
             if v in E[t]: part[v] = o[t - 1]
             elif d4 and pat == 'I' and t == 3 and v in R2: part[v] = pR      # R is never active after its second send
@@ -105,6 +125,20 @@ def build(I, extra=2, d4=True, rule=None, link=True):
             cl = m.NewBoolVar(f'consec{t}'); cons[t] = cons[t] + (cl,)
         st['K', t] = h.state(f'K{t}', part=part, unc=e, active=E[t], kind='K4', apart=o[t - 1], comps=[comp[t]], consec=cl)
         st['T', t] = h.state(f'T{t}', part=part, unc=e, active=[e] + comp[t], kind='cyc', cyc=[e] + comp[t], same=f'K{t}')
+        if xb and t == 2:                               # right after the second triangle: b uncoloured, e2 in P3
+            pb = dict(part); pb['e2'] = 2; del pb['b']
+            for v in BB: pb[v] = I['db']
+            st['K', 'B'] = h.state('KB', part=pb, unc='b', active=['b'] + BB, kind='K4', apart=I['db'], comps=[['e1', 'e2']], consec=True)
+        if mid == t:
+            act = [g2, ent[m2], g1, w1]; part = dict(a=da, b=2 if mid < 2 else db, e1=2)
+            if 'e2' not in act: part['e2'] = o[1] if mid < 2 else 2
+            if 'e3' not in act: part['e3'] = o[2]
+            for v in ghosts: part[v] = '?'
+            for v in others:
+                if v == g2: continue
+                part[v] = pR if v in act else '?'
+            part[ent[m2]] = pR
+            st['K', 'd'] = h.state('Kd', part=part, unc=g2, active=act, kind='K4', apart=pR, comps=[['e1', 'b'] if mid < 2 else ['e1', 'e2']])
     def view(s, v): return [w for w in h.views(s) if w['unc'] == ix[v]][0]
     uv = {}
     def U(v, t):
@@ -138,8 +172,93 @@ def build(I, extra=2, d4=True, rule=None, link=True):
         for T, z, dz, oe in ((st['T', 1], 'a', da, o[0]), (st['T', 2], 'b', db, o[1])):
             if rule == 'PP' and dz != oe: m.Add(h.d(view(T, z), ix[z], oe) >= 4)        # ping-pong side preferred
             if rule == 'AP' and dz == oe: m.Add(h.d(view(T, z), ix[z], 1 - oe) >= 4)    # the other side preferred
+    # the last arrival at a sending K4 still has its previous home: exactly 3 neighbours in the other 3-part (it left a
+    # K4 there) or exactly 2 in P3 (it left an odd cycle)
+    for t in (1, 2, 3):
+        alts = []
+        for v in E[t]:
+            if v == ent[t] or (t == m1 and v == ent[m2]): continue
+            x = U(v, t)
+            if x is True: continue
+            vv = view(st['K', t], v); b_ = m.NewBoolVar('')
+            c3 = h.eq(h.d(vv, ix[v], 1 - o[t - 1]), 3); c2 = h.eq(h.d(vv, ix[v], 2), 2)
+            m.AddBoolOr([c3, c2]).OnlyEnforceIf(b_)
+            if x is not False: m.AddImplication(b_, x.Not())
+            alts.append(b_)
+        if gf: m.AddBoolOr(alts)
+    # departed originals.  A sending K4 with k moved members is the k-th activation of its club, so k - 1 members of
+    # the original K3 have left.  Such a vertex c is adjacent to the entrant and to every unmoved member, to the other
+    # departed ones and to an arrival; it is not in P3 (it would be a P3-neighbour of the entrant, and those are the two
+    # vertices of the component, taken care of by the pattern), so it sits in the other 3-part, in a full club, and
+    # never moves again.  For the club R this is asked at its first moment, for S at its moment.
+    if do:
+        sel = {}
+        for t in (m1, ms):
+            mem = [v for v in E[t] if v != ent[t]]; q = 1 - o[t - 1]; K = st['K', t]; tt = K['t']
+            ums = [True if (t == m1 and v == ent[m2]) else U(v, t) for v in mem]
+            moved = [(v, x) for v, x in zip(mem, ums) if x is not True]
+            kk = sum((1 if x is False else 1 - x) for v, x in moved)
+            cands = [c for c in others + dog if c not in E[t]]
+            row = []
+            for c in cands:
+                pc = K['part'].get(ix[c])
+                if pc != '?' and pc != q: continue
+                b_ = m.NewBoolVar(f'do_{t}_{c}'); sel[t, c] = b_; row.append(b_)
+                if pc == '?': m.AddImplication(b_, h.FP[ix[c], tt][q])
+                m.AddImplication(b_, h.E[ix[c], ix[ent[t]]])
+                for v, x in zip(mem, ums):
+                    if x is True: m.AddImplication(b_, h.E[ix[c], ix[v]])
+                    elif x is not False: m.AddBoolOr([b_.Not(), x.Not(), h.E[ix[c], ix[v]]])
+                near = []
+                for v, x in moved:
+                    n_ = m.NewBoolVar(''); m.AddImplication(n_, h.E[ix[c], ix[v]])
+                    if x is not False: m.AddImplication(n_, x.Not())
+                    near.append(n_)
+                m.AddBoolOr([b_.Not()] + near)
+                for s_ in h.states:                                # it has moved by t: same place afterwards; before, there or still in the club
+                    pv = s_['part'].get(ix[c])
+                    if s_['t'] > tt:
+                        if pv == '?': m.AddImplication(b_, h.FP[ix[c], s_['t']][q])
+                        elif pv != q: m.Add(b_ == 0)
+                    elif s_['t'] < tt and pv == '?': m.AddImplication(b_, h.FP[ix[c], s_['t']][2].Not())
+                    if (ix[c], s_['t']) in h.CL and c in dog:
+                        m.AddBoolOr([b_.Not(), h.CL[ix[c], s_['t']]] + ([h.FP[ix[c], s_['t']][2]] if pv == '?' else []))
+            for b1, b2 in itertools.combinations([c for c in cands if (t, c) in sel], 2):
+                m.AddBoolOr([sel[t, b1].Not(), sel[t, b2].Not(), h.E[ix[b1], ix[b2]]])
+            m.Add(sum(row) == kk - 1)
+        for g in dog:                                               # a ghost of this kind is there only if it is used
+            m.AddBoolOr([h.present[ix[g]].Not()] + [sel[t, g] for t in (m1, ms) if (t, g) in sel])
+    if mid is not None:
+        Kd = st['K', 'd']; nxt = st['K', mid + 1]; q = 1 - pR; eo = ent[m2]
+        if (ix[w2], Kd['t']) in h.FP: m.Add(h.FP[ix[w2], Kd['t']][pR] == 0)        # w2 has not arrived yet
+        c3 = h.eq(h.d(view(Kd, g2), ix[g2], q), 3); pn = nxt['part'].get(ix[g2])
+        if pn == '?':
+            m.AddImplication(c3, h.FP[ix[g2], nxt['t']][q]); m.AddImplication(c3.Not(), h.FP[ix[g2], nxt['t']][2])
+        else: m.Add(c3 == (1 if pn == q else 0))
+        m.Add(h.d(view(Kd, eo), ix[eo], q) >= 4).OnlyEnforceIf(c3.Not())
+        vw1 = view(Kd, w1)                                                      # w1 is the last arrival there
+        m.AddBoolOr([h.eq(h.d(vw1, ix[w1], q), 3), h.eq(h.d(vw1, ix[w1], 2), 2)])
     m.Add(h.d(view(st['T', 1], 'a'), ix['a'], da) == 3)                         # the exits
     m.Add(h.d(view(st['T', 2], 'b'), ix['b'], db) == 3)
+    # Lemma lambda (start with the fewest degree-8 vertices in P3): every vertex that enters P3 has degree 9 (S3F fails
+    # at its K4), so the number of degree-8 vertices in P3 never goes up, and no degree-8 vertex ever leaves P3.
+    # Hence every vertex that is in P3 at one moment and in a 3-part at another has degree 9.
+    def deg9(v): m.Add(sum(h.E[ix[v], k] for k in h.V if k != ix[v]) + h.UT[ix[v]] == 9)
+    def p3_and_out(v):                                # literal: v is hidden in P3 at some listed moment and in a 3-part at another
+        ts = sorted({s_['t'] for s_ in h.states if (ix[v], s_['t']) in h.FP and s_['part'].get(ix[v]) == '?'})
+        fx = [s_['part'].get(ix[v]) for s_ in h.states if s_['part'].get(ix[v]) not in ('?', None)]
+        hid = m.NewBoolVar(''); m.AddMaxEquality(hid, [h.FP[ix[v], t][2] for t in ts] or [m.NewConstant(0)])
+        if any(x in (0, 1) for x in fx): out3 = m.NewConstant(1)
+        else:
+            out3 = m.NewBoolVar(''); m.AddMaxEquality(out3, [h.FP[ix[v], t][p] for t in ts for p in (0, 1)] or [m.NewConstant(0)])
+        b_ = m.NewBoolVar(''); m.AddBoolAnd([hid, out3]).OnlyEnforceIf(b_); m.AddBoolOr([hid.Not(), out3.Not(), b_]); return b_
+    if lam:
+        for v in ('a', 'b', 'e1', 'e2', 'e3'): deg9(v)
+    gch = {}
+    for v in ghosts: gch[v] = h.traj(v)
+    if xb:                                                                      # b's club is not exhausted by b's arrival
+        ub = {v: m.NewBoolVar(f'um_{v}') for v in BB}; m.AddBoolOr(list(ub.values()))
+        for v in BB: h.traj(v, um=ub[v], at='KB')
     for v in others:                                                            # one move per vertex
         for t in (1, 2, 3):
             if (v, t) in um: h.traj(v, um=U(v, t), at=f'K{t}')
@@ -149,9 +268,17 @@ def build(I, extra=2, d4=True, rule=None, link=True):
         for t in (1, 2, 3):
             if t <= m1 and (ix[w], st['K', t]['t']) in h.FP: m.Add(h.FP[ix[w], st['K', t]['t']][pR] == 0)
     if j == 2 and (ix[g2], st['K', m2]['t']) in h.FP: m.Add(h.FP[ix[g2], st['K', m2]['t']][pR] == 0)    # g2 has left R
+    if lam:
+        for v in others + ghosts:
+            x = p3_and_out(v); m.Add(sum(h.E[ix[v], k] for k in h.V if k != ix[v]) + h.UT[ix[v]] == 9).OnlyEnforceIf(x)
+    gmoved = {}
+    for v in ghosts:                                  # a ghost that changes part is in a full club whenever it is in a 3-part
+        gmoved[ix[v]] = m.NewBoolVar(''); m.AddMaxEquality(gmoved[ix[v]], [c for _, _, c in gch[v]])
     for s in h.states:                                                          # full clubs: K3 components while inactive
         for k in s['three']:
             if k >= h.nd: continue
+            if k in h.present:
+                m.AddBoolOr([gmoved[k].Not(), h.FP[k, s['t']][0].Not(), h.CL[k, s['t']]]); m.AddBoolOr([gmoved[k].Not(), h.FP[k, s['t']][1].Not(), h.CL[k, s['t']]]); continue
             if s['part'].get(k) == '?': m.AddBoolOr([h.FP[k, s['t']][2], h.CL[k, s['t']]])
             else: m.Add(h.CL[k, s['t']] == 1)
     return h
@@ -163,9 +290,9 @@ if __name__ == '__main__':
         L = instances(pat); print(pat, len(L), 'instances', flush=True)
         for idx, I in enumerate(L):
             if only is not None and idx not in only: continue
-            t0 = time.time(); h = build(I, extra=int(a.get('EXTRA', 2)), d4=a.get('D4', '1') == '1', rule=a.get('RULE'), link=a.get('LINK', '1') == '1')
+            t0 = time.time(); h = build(I, extra=int(a.get('EXTRA', 2)), d4=a.get('D4', '1') == '1', rule=a.get('RULE'), link=a.get('LINK', '1') == '1', name=a.get('NAME', ''), ng=int(a.get('NG', 10)), lam=a.get('LAM', '1') == '1', do=a.get('DO', '1') == '1', gf=a.get('GF', '1') == '1', mid=int(a['MID']) if 'MID' in a else None, xb=a.get('XB', '0') == '1')
             if int(a.get('ROUNDS', 0)) == 0: r = h.solve(float(a.get('TL', 60)))[0]
-            else: r = h.run(kmax=2, rounds=int(a['ROUNDS']), tl=float(a.get('TL', 60)), quiet=True)
+            else: r = h.run(kmax=2, rounds=int(a['ROUNDS']), tl=float(a.get('TL', 60)), quiet='V' not in a)
             res.append(dict(I, idx=idx, r=r, s=round(time.time() - t0, 1)))
             print(pat, idx, 'j', I['j'], 'a>', I['da'], 'b>', I['db'], 'g', I['g'], 'w', I['w'], 'Sa' if I['Sa'] else '', 'Sb' if I['Sb'] else '', '->', r, f'{time.time()-t0:.1f}s', flush=True)
     from collections import Counter

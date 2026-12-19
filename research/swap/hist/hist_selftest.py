@@ -56,11 +56,12 @@ def run(n, p, seed, tot):
         tot[k][0] += 1; tot[k][1] += 1 if vio else 0
         if k == 'max' and vio: print('FALSE VIOLATION', n, p, seed, v, asg, vio[0]); sys.exit(1)
         if size == best:                                   # sigma exchanges: nothing on sigma-minimum partitions
-            sv = H.sigma_violations(vw, w, adj, 2, 1)
+            hist.OFF.add('tie'); sv = H.sigma_violations(vw, w, adj, 2, 1); hist.OFF.discard('tie')   # tie facts need a graph that is not 8-colourable: tie_selftest.py
             k2 = 'sigmin' if sg == smin else 'sigsub'
             tot[k2][0] += 1; tot[k2][1] += 1 if sv else 0
             if k2 == 'sigmin' and sv: print('FALSE SIGMA VIOLATION', n, p, seed, v, asg, sg, smin, sv[0]); sys.exit(1)
-tot = {'max': [0, 0], 'sub': [0, 0], 'sigmin': [0, 0], 'sigsub': [0, 0], 'colourable': [0, 0], 'critical-like': [0, 0], 'col': [0, 0]}
-for seed in range(int(sys.argv[1]) if len(sys.argv) > 1 else 6):
-    for n, p in ((8, 0.8), (9, 0.75), (9, 0.9), (10, 0.97)): run(n, p, seed, tot)
-    print(seed, tot, flush=True)
+if __name__ == '__main__':
+    tot = {'max': [0, 0], 'sub': [0, 0], 'sigmin': [0, 0], 'sigsub': [0, 0], 'colourable': [0, 0], 'critical-like': [0, 0], 'col': [0, 0]}
+    for seed in range(int(sys.argv[1]) if len(sys.argv) > 1 else 6):
+        for n, p in ((8, 0.8), (9, 0.75), (9, 0.9), (10, 0.97)): run(n, p, seed, tot)
+        print(seed, tot, flush=True)

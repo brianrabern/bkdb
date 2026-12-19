@@ -1,0 +1,3 @@
+0 {'sigmin': [852, 0], 'sigsub': [2708, 2708], 'graphs': 4, 'tie reports on non-minimum': 2511, 'colourable': 1} ties looked at 12888 facts failed 389
+1 {'sigmin': [1412, 0], 'sigsub': [2848, 2848], 'graphs': 6, 'tie reports on non-minimum': 2511, 'colourable': 4} ties looked at 14008 facts failed 389
+2 {'sigmin': [1787, 0], 'sigsub': [4253, 4253], 'graphs': 8, 'tie reports on non-minimum': 3816, 'colourable': 7} ties looked at 20907 facts failed 497

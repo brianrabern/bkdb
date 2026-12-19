@@ -56,6 +56,12 @@ G 9-critical, Δ = 9, ω ≤ 5; derive a contradiction (K6 at χ = Δ = 9, miles
 So the chain to K6 now has one statement without an argued proof: **a K2 club is not the first club to be
 exhausted, in the 20 histories of `K2X.md` §4.** Everything else in the chain is argued and unread by a person.
 
+**19 December, early (second pass on gap 1).** With tie closure (the principle of Proposition D, now applied by the
+engine to every exchange), Lemma λ (start with the fewest degree-8 vertices in P3: then every vertex that leaves P3
+has degree 9), departed originals and two more listed partitions where needed, **184 of the 189 cases are refuted
+and 5 are left** (`research/swap/hist/K2X.md` §8). In four of the five, a and b join the same club, which the model
+does not contain yet.
+
 ## What the history engine now checks
 
 Size-enlarging exchanges (exact), equal-size exchanges that lower σ (exact), recolourings that colour every vertex,

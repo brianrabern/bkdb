@@ -8,6 +8,10 @@ else that happens between two moments is absorbed by the unnamed counts U[i, par
 moments an unnamed neighbour may change part, but each at most once over the whole history (every vertex moves at
 most once). So skipping moves between moments is sound.
 
+Added 2026-12-19: tie closure (tie_fact, tie_view: after an exchange that keeps sizes and sigma, Lemma 4 and the
+exchange checks apply again), Lemma C1 and "joined to the K3" as model facts, hidden floats as movers in exchanges,
+ghosts (designated floats that may be absent), an option to forbid K6 on all 6-sets at once (HIST_K6=1).
+
 A designated vertex may be a FLOAT at a moment (part '?'): the solver chooses whether it lies in part 0, in part 1
 or is hidden in P3 (in a component none of whose vertices is listed). A hidden float counts as a P3-neighbour and is
 treated in the exchange check like an unnamed P3-neighbour. Scenarios link the moments of a float with traj().
@@ -37,8 +41,28 @@ R = (3, 3, 2)
 OFF = set(os.environ.get('HIST_OFF', '').split(','))        # switch fact groups off (to find which ones a result needs)
 CONSEC = os.environ.get('HIST_CONSEC', '0') == '1'
 
+EAGERK6 = os.environ.get('HIST_K6', '0') == '1'
+TIEDEPTH = int(os.environ.get('HIST_TIEDEPTH', 1))     # how many tie exchanges in a row are followed
+def odd_cycle(vs, adj):
+    """an odd cycle of the graph induced on vs (list of vertices in order), or None"""
+    vs = set(vs); col = {}; par = {}
+    for s0 in vs:
+        if s0 in col: continue
+        col[s0] = 0; par[s0] = None; q = [s0]
+        while q:
+            a = q.pop(0)
+            for b in adj[a]:
+                if b not in vs: continue
+                if b not in col: col[b] = 1 - col[a]; par[b] = a; q.append(b)
+                elif col[b] == col[a]:
+                    pa, pb = [a], [b]
+                    while par[pa[-1]] is not None: pa.append(par[pa[-1]])
+                    while par[pb[-1]] is not None: pb.append(par[pb[-1]])
+                    sa = set(pa); j = next(i_ for i_, x in enumerate(pb) if x in sa); l = pb[j]
+                    return pa[:pa.index(l) + 1] + pb[:j][::-1]
+    return None
 class Hist:
-    def __init__(self, names, M):
+    def __init__(self, names, M, ghosts=()):
         self.m = m = cp_model.CpModel(); self.names = list(names); self.ix = {n: i for i, n in enumerate(names)}
         self.nd = nd = len(names); self.M = M; self.V = V = range(M); self.D = range(nd)
         self.E = {}
@@ -69,11 +93,24 @@ class Hist:
                     s = m.NewBoolVar(''); eq = m.NewBoolVar('')
                     m.Add(self.B[a] == self.B[b]).OnlyEnforceIf(eq); m.Add(self.B[a] != self.B[b]).OnlyEnforceIf(eq.Not())
                     m.AddBoolAnd([self.E[a, b], eq]).OnlyEnforceIf(s); m.AddBoolOr([self.E[a, b].Not(), eq.Not(), s]); self.SP[a, b] = self.SP[b, a] = s
+        # ghosts: designated floats that stand for "some further vertex of G"; a ghost may be absent (then it has no
+        # edges and lies in no part), so a scenario may ask that all neighbours of a vertex be named without fixing how many
+        # of them are new vertices
+        self.present = {self.ix[g]: m.NewBoolVar(f'present_{g}') for g in ghosts}; gl = sorted(self.present)
+        for a, b in zip(gl, gl[1:]): m.AddImplication(self.present[b], self.present[a])
+        if len(gl) > 1:                                 # ghosts are interchangeable: order them by their neighbours among the roles
+            core = [i for i in self.D if i not in self.present]
+            gk = {g: sum((1 << j) * self.E[g, i] for j, i in enumerate(core)) for g in gl}
+            for a, b in zip(gl, gl[1:]): m.Add(gk[a] >= gk[b])
+        for g in gl:
+            for i in V:
+                if i != g: m.AddImplication(self.E[i, g], self.present[g])
         self.UT = {i: m.NewIntVar(0, 9, f'ut{i}') for i in V}
         for i in V:
             deg = sum(self.E[i, k] for k in V if k != i) + self.UT[i]
             m.Add(deg <= 9)
-            if i < nd: m.Add(deg >= 8)
+            if i in self.present: m.Add(deg >= 8).OnlyEnforceIf(self.present[i]); m.Add(self.UT[i] == 0).OnlyEnforceIf(self.present[i].Not())
+            elif i < nd: m.Add(deg >= 8)
             else: m.Add(deg >= 8).OnlyEnforceIf(self.used[i]); m.Add(self.UT[i] == 0).OnlyEnforceIf(self.used[i].Not())
         self.states = []; self.U = {}; self.W = {}; self.CL = {}; self._re = {}
         self.FP = {}; self._nf = {}; self._spf = {}      # floats: designated vertices whose part at a moment is left to the solver
@@ -195,7 +232,10 @@ class Hist:
         for k in self.D:
             if st['part'].get(k) == '?':
                 if same: self.FP[k, t] = self.FP[k, t0]
-                else: self.FP[k, t] = [m.NewBoolVar(f'fp{k}_{t}_{p}') for p in range(3)]; m.AddExactlyOne(self.FP[k, t])
+                else:
+                    self.FP[k, t] = [m.NewBoolVar(f'fp{k}_{t}_{p}') for p in range(3)]
+                    if k in self.present: m.Add(sum(self.FP[k, t]) == self.present[k])
+                    else: m.AddExactlyOne(self.FP[k, t])
         st['fl'] = [k for k in self.D if st['part'].get(k) == '?']
         for f in st['fl']:                                  # all float literals exist before the first solve (add_nogood evaluates them)
             for i in self.V:
@@ -271,8 +311,26 @@ class Hist:
                 m.Add(self.d(base, k, q) >= self.d(base, k, p)).OnlyEnforceIf(g2)
                 self.imp(([] if inp is True else [inp]) + ([self.used[k]] if k >= self.nd else []), [g1, g2])
         st['three'] = three
-        for vw in self.views(st): self.active_facts(vw)
+        for vw in self.views(st):
+            self.active_facts(vw)
+            if 'C1' not in OFF: self.c1_facts(vw)
         return st
+    def c1_facts(self, vw):
+        """Lemma C1 (size-first) in the model: a vertex x of a 3-part cannot be added to P3, so it has two neighbours at
+        odd distance in one component of P3: two such vertices of a named component, or at least two P3-neighbours
+        outside the named components. (The exchange check finds the same thing one witness at a time.)"""
+        m = self.m; st = vw['st']; t = st['t']
+        for x in st['three']:
+            cond = []
+            if x >= self.nd: cond = [self.used[x]]
+            elif vw['part'].get(x) == '?': cond = [self.FP[x, t][2].Not()] + ([self.present[x]] if x in self.present else [])
+            unk = self.U[x, 2, t] + sum(self.nf(x, f, 2, t) for f in st['fl'] if f != x)
+            alts = [self.ge(unk, 2)]
+            for c in vw['comps']:
+                for i in range(len(c)):
+                    for j in range(i + 1, len(c), 2):
+                        b = m.NewBoolVar(''); m.AddBoolAnd([self.E[x, c[i]], self.E[x, c[j]]]).OnlyEnforceIf(b); alts.append(b)
+            self.imp(cond, alts)
     def views(self, st):
         out = []
         for a in [st['unc']] + [x for x in st['active'] if x != st['unc']]:
@@ -304,6 +362,15 @@ class Hist:
             for k in cand:
                 ak = self.adjp(vw, a, k, q)
                 self.imp([e3, ak], [self.CL[k, t]])
+                if 'L4c' not in OFF:                 # the three neighbours are a whole K3 component: a is joined to k's component
+                    for j in st['three']:
+                        if j == k: continue
+                        sj = self.samepart(vw, k, j)
+                        if sj is False: continue
+                        aj = self.adjp(vw, a, j, q)
+                        self.imp([e3, ak, sj], [] if aj is False else [aj])
+                    c_ = [e3] + ([] if ak is True else [ak])     # ... and k's unnamed neighbours there are a's
+                    m.Add(self.U[k, q, t] == self.U[a, q, t]).OnlyEnforceIf(c_)
                 for k2 in cand:
                     if k2 <= k: continue
                     ak2 = self.adjp(vw, a, k2, q)
@@ -335,7 +402,7 @@ class Hist:
                         for x1, x2, x3 in ((k, j, j2), (k, j2, j), (j, j2, k)):
                             l1, l2, l3 = self.adjp(vw, a, x1, q), self.adjp(vw, a, x2, q), self.adjp(vw, a, x3, q)
                             if l1 is False or l2 is False: continue
-                            if '6a' not in OFF: self.imp([self.CL[k, t], sj, s2, l1, l2], [l3])
+                            if '6a' not in OFF and '6a@' + st['name'] not in OFF: self.imp([self.CL[k, t], sj, s2, l1, l2], [l3])
         if st['kind'] == 'cyc' and 'S' not in OFF:                 # Lemma S, v = a
             for x in st['three']:
                 for p in (0, 1):
@@ -353,11 +420,11 @@ class Hist:
         s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = tl; s.parameters.num_workers = 2
         r = s.Solve(self.m); nm = s.StatusName(r); self._s = s
         if nm not in ('OPTIMAL', 'FEASIBLE'): return nm, None
-        used = [True] * self.nd + [bool(s.Value(self.used[k])) for k in self.free]
+        used = [bool(s.Value(self.present[k])) if k in self.present else True for k in self.D] + [bool(s.Value(self.used[k])) for k in self.free]
         return 'SAT', dict(used=used, B={k: int(s.Value(self.B[k])) for k in self.free},
                            edges=[(i, k) for i in self.V for k in self.V if i < k and s.Value(self.E[i, k])],
                            U={(i, p, t): s.Value(self.U[i, p, t]) for (i, p, t) in self.U},
-                           F={(k, t): [p for p in range(3) if s.Value(self.FP[k, t][p])][0] for (k, t) in self.FP})
+                           F={(k, t): ([p for p in range(3) if s.Value(self.FP[k, t][p])] + [None])[0] for (k, t) in self.FP})
     def wpart(self, vw, w, k):
         if k >= self.nd: return w['B'][k]
         pv = vw['part'].get(k)
@@ -371,12 +438,14 @@ class Hist:
         part = lambda k: self.wpart(vw, w, k)
         S3 = [k for k in self.D if vw['part'].get(k) == 2]
         UE = {k: self.ueff(vw, w, adj, k) for k in self.V}
-        outside = [k for k in self.V if k != unc and w['used'][k] and part(k) in (0, 1) and UE[k] <= 1]
+        UE0 = UE; HID = [f for f in self.floats(vw) if w['used'][f] and w['F'][f, t] == 2] if 'hid' not in OFF else []
         def d3(o, P): return sum(1 for k in adj[o] if k != unc and part(k) == P) + w['U'][o, P, t]
         out = []
         for k in range(0, kmax + 1):
-            for OUT in itertools.combinations(S3, k):
-                base = set(S3) - set(OUT)
+            for OUT in itertools.combinations(S3 + HID, k):       # OUT may contain floats hidden in P3: removing them is always safe
+                base = set(S3) - set(OUT); oh = [f for f in OUT if f in HID]
+                UE = {p: UE0[p] - sum(1 for f in oh if f in adj[p]) for p in self.V} if oh else UE0
+                outside = [k_ for k_ in self.V if k_ != unc and w['used'][k_] and part(k_) in (0, 1) and UE[k_] <= 1]
                 for with_y in (True, False):
                     b0 = base | ({unc} if with_y else set())
                     if not xch.bipartite(b0, adj): continue
@@ -420,7 +489,8 @@ class Hist:
                             if done: break
                         if len(out) >= limit: return out
         return out
-    def add_nogood(self, v, w, es):
+    def add_nogood(self, v, w, es): self.m.AddBoolOr(self.nogood_lits(v, w, es))
+    def nogood_lits(self, v, w, es):
         vw = v['vw']; t = vw['t']; unc = vw['unc']
         S3 = {k for k in self.D if vw['part'].get(k) == 2}
         new = (S3 - set(v['OUT'])) | set(v['IN']) | ({unc} if v['with_y'] else set())
@@ -443,10 +513,13 @@ class Hist:
             if key not in self._re: self._re[key] = self.ge(self.U[p, 2, t], w['U'][p, 2, t] + 1)
             lits.append(self._re[key])
             for f in self.floats(vw):                    # ... or a float that becomes a hidden P3-neighbour of the mover
+                if f in v['OUT']: continue
                 if f != p and not ((p, f) in es or (f, p) in es) or (f != p and w['F'][f, t] != 2): lits.append(self.nf(p, f, 2, t))
             if p < self.nd and vw['part'].get(p) == '?': lits.append(self.FP[p, t][2])      # the mover itself is a float: it may be hidden instead
+        for o in v['OUT']:                               # a float taken out of P3 has to be hidden there
+            if o < self.nd and vw['part'].get(o) == '?': lits.append(self.FP[o, t][2].Not())
         for o, P, nadd in v['place']:
-            key = ('pl', o, P, t, unc, tuple(v['IN']), nadd)
+            key = ('pl', o, P, t, unc, tuple(v['IN']), nadd, vw.get('sig'))
             if key not in self._re:
                 b = self.m.NewBoolVar(''); e = self.dminus(vw, o, P, v['IN'])
                 self.m.Add(e <= 2 - nadd).OnlyEnforceIf(b); self.m.Add(e >= 3 - nadd).OnlyEnforceIf(b.Not()); self._re[key] = b
@@ -462,9 +535,35 @@ class Hist:
                 cf = int(new_[a_] is not None and new_[a_] == new_[b_]) - int(old_[a_] is not None and old_[a_] == old_[b_])
                 if cf: expr = expr + cf * self.E[a_, b_]
             assert self._s.Value(expr) == v['delta'], ('sigma expression disagrees with the witness count', self._s.Value(expr), v['delta'])
-            b = self.m.NewBoolVar(''); self.m.Add(expr <= -1).OnlyEnforceIf(b); self.m.Add(expr >= 0).OnlyEnforceIf(b.Not())
-            lits.append(b.Not())
-        self.m.AddBoolOr(lits)
+            tf = v.get('tie')
+            if tf is None or tf[0] != 'col':               # a colouring needs no comparison of sigma
+                lits.append(self.le(expr, -1 if tf is None else 0).Not())
+            if tf is not None:
+                yp = v['uncn'] if v['with_y'] else unc
+                def notin(n, i):
+                    if n in old_: return []
+                    l = self.inpart(vw, n, i)
+                    return [] if l is True else [l.Not()]
+                def chk(x, i, val):
+                    e = self.dexp(vw, x, i, old_, new_)
+                    assert self._s.Value(e) == val, ('tie expression disagrees with the witness', x, i, self._s.Value(e), val)
+                    return e
+                wp = lambda z: new_[z] if z in old_ else (None if z == unc else self.wpart(vw, w, z))
+                adjw = lambda x: [z for z in self.V if z != x and w['used'][z] and ((x, z) in es or (z, x) in es)]
+                cnt = lambda x, i: sum(1 for z in adjw(x) if wp(z) == i) + w['U'][x, i, t]
+                if tf[0] == 'col':
+                    i = tf[1]; lits.append(self.le(chk(yp, i, cnt(yp, i)), 2 if i < 2 else 1).Not())
+                elif tf[0] == 'full':
+                    _, i, n = tf
+                    lits += [self.le(chk(yp, i, cnt(yp, i)), 3).Not(), self.E[yp, n].Not()] + notin(n, i) + [self.le(chk(n, i, cnt(n, i)), 2)]
+                elif tf[0] == 'adj':
+                    _, i, n1, n2 = tf
+                    lits += [self.le(chk(yp, i, cnt(yp, i)), 3).Not(), self.E[yp, n1].Not(), self.E[yp, n2].Not()] + notin(n1, i) + notin(n2, i) + [self.E[n1, n2]]
+                elif tf[0] == 'end':
+                    q = tf[1]
+                    lits += [self.le(chk(yp, 2, cnt(yp, 2)), 2).Not(), self.E[yp, q].Not(), self.le(chk(q, 2, cnt(q, 2)), 1)]
+                elif tf[0] == 'rec': lits += self.nogood_lits(tf[1], w, es)     # a violation found from the tie partition
+        return lits
     @staticmethod
     def _oldnew(v):
         vw = v['vw']; unc = vw['unc']; old_ = {}; new_ = {}
@@ -473,20 +572,32 @@ class Hist:
         for o, P, _ in v['place']: new_[o] = P
         if v['with_y']: old_[unc] = None; new_[unc] = 2
         return old_, new_
-    def sigma_violations(self, vw, w, adj, kmax, limit):
+    def tie_view(self, vw, v, old_, new_):
+        """the partition after the exchange, as a view of the same moment"""
+        part = dict(vw['part'])
+        for m_, q in new_.items():
+            if q is None: part.pop(m_, None)
+            else: part[m_] = q
+        yp = v['uncn'] if v['with_y'] else vw['unc']; vw2 = dict(vw); vw2['part'] = part; vw2['unc'] = yp
+        vw2['sig'] = tuple(sorted((k, str(x)) for k, x in part.items())) + (yp,)
+        return vw2
+    def sigma_violations(self, vw, w, adj, kmax, limit, depth=0):
         """Exchanges that keep |S3| and every part admissible for certain, and lower sigma (edges inside parts).
         OUT: at most kmax named P3 vertices; IN: named 3-part vertices; with_y: the uncoloured vertex enters P3 and one
-        vertex of OUT becomes uncoloured. Vertices leaving P3 are placed where they have at most 2 neighbours."""
+        vertex of OUT becomes uncoloured. Vertices leaving P3 are placed where they have at most 2 neighbours.
+        Also (tie_fact): exchanges that keep sigma, after which Lemma 4 fails for the new uncoloured vertex."""
         nd = self.nd; t = vw['t']; unc = vw['unc']
         part = lambda k: self.wpart(vw, w, k)
         S3 = [k for k in self.D if vw['part'].get(k) == 2]
         UE = {k: self.ueff(vw, w, adj, k) for k in self.V}
-        outside = [k for k in self.D if k != unc and vw['part'].get(k) in (0, 1) and UE[k] <= 1]
+        UE0 = UE; HID = [f for f in self.floats(vw) if w['used'][f] and w['F'][f, t] == 2] if 'hid' not in OFF else []
         def d3(o, P): return sum(1 for k in adj[o] if k != unc and part(k) == P) + w['U'][o, P, t]
         out = []
         for k in range(1, kmax + 1):
-            for OUT in itertools.combinations(S3, k):
-                base = set(S3) - set(OUT)
+            for OUT in itertools.combinations(S3 + HID, k):
+                base = set(S3) - set(OUT); oh = [f for f in OUT if f in HID]
+                UE = {p: UE0[p] - sum(1 for f in oh if f in adj[p]) for p in self.V} if oh else UE0
+                outside = [k_ for k_ in self.D if k_ != unc and vw['part'].get(k_) in (0, 1) and UE[k_] <= 1]
                 for with_y in (True, False):
                     b0 = base | ({unc} if with_y else set())
                     if not xch.bipartite(b0, adj): continue
@@ -522,11 +633,58 @@ class Hist:
                                         if new_[m_] is not None: dl += w['U'][m_, new_[m_], t]
                                         if old_[m_] is not None: dl -= w['U'][m_, old_[m_], t]
                                     if dl < 0: v['delta'] = dl; out.append(v); found = True; break
+                                    if 'tie' not in OFF:
+                                        tv = self.tie_fact(vw, w, adj, v, old_, new_, dl)
+                                        if not tv and dl == 0 and depth < TIEDEPTH and uy + sum(UE[p] for p in INo) == 0:
+                                            vw2 = self.tie_view(vw, v, old_, new_)       # everything holds in the tie partition too
+                                            r2 = self.view_violations(vw2, w, adj, kmax, 1) or self.sigma_violations(vw2, w, adj, kmax, 1, depth + 1)
+                                            if r2: tv = ('rec', r2[0])
+                                        if tv: v['delta'] = dl; v['tie'] = tv; out.append(v); found = True; break
                                 if found: break
                             if len(out) >= limit: return out
         return out
+    def tie_fact(self, vw, w, adj, v, old_, new_, dl):
+        """The partition P' reached by an admissible exchange of equal size. If its uncoloured vertex y' can be coloured
+        there, G is 8-colourable ('col', any dl). If dl = 0, P' is again size-maximum and sigma-minimum, so Lemma 4
+        holds in it: with exactly 3 neighbours in a 3-part they form a K3 full component ('adj', 'full'); with exactly
+        2 in P3 each of them has one P3-neighbour ('end'). Returns the first fact that fails in the witness."""
+        t = vw['t']; unc = vw['unc']; M = set(old_); yp = v['uncn'] if v['with_y'] else unc
+        def np_(z):
+            if z in M: return new_[z]
+            if z == unc: return None
+            return self.wpart(vw, w, z)
+        def dn(x, i): return sum(1 for z in adj[x] if w['used'][z] and np_(z) == i) + w['U'][x, i, t]
+        for i in (0, 1):
+            if dn(yp, i) <= 2: return ('col', i)
+        if dn(yp, 2) <= 1: return ('col', 2)
+        if dl != 0: return None
+        for i in (0, 1):
+            if dn(yp, i) != 3: continue
+            nb = sorted(z for z in adj[yp] if w['used'][z] and np_(z) == i)
+            for n in nb:
+                if dn(n, i) >= 3: return ('full', i, n)
+            for n1, n2 in itertools.combinations(nb, 2):
+                if n2 not in adj[n1]: return ('adj', i, n1, n2)
+        if dn(yp, 2) == 2:
+            for q in sorted(adj[yp]):
+                fixed3 = (q in M and new_[q] == 2) or (q not in M and q < self.nd and vw['part'].get(q) == 2)
+                if fixed3 and dn(q, 2) >= 2: return ('end', q)
+        return None
+    def dexp(self, vw, x, i, old_, new_):
+        """number of neighbours of x in part i after the exchange (solver expression)"""
+        e = self.d(vw, x, i)
+        for m_ in old_:
+            if m_ == x: continue
+            if old_[m_] == i: e = e - self.E[x, m_]
+            if new_[m_] == i: e = e + self.E[x, m_]
+        return e
+    def le(self, e, k):
+        b = self.m.NewBoolVar(''); self.m.Add(e <= k).OnlyEnforceIf(b); self.m.Add(e >= k + 1).OnlyEnforceIf(b.Not()); return b
     def run(self, kmax=2, rounds=300, tl=600, limit=120, out=None, quiet=False):
         twinall.load_cat(); nx_ = nc = 0; t0 = time.time()
+        if EAGERK6 and not getattr(self, '_k6', False):            # omega <= 5 for all 6-sets at once, instead of one cut per witness
+            self._k6 = True
+            for S in itertools.combinations(self.V, 6): self.m.AddBoolOr([self.E[i, k].Not() for i, k in itertools.combinations(S, 2)])
         for rnd in range(rounds):
             r, w = self.solve(tl)
             if not w:
@@ -541,6 +699,14 @@ class Hist:
                     if 'sig' not in OFF: vio += self.sigma_violations(vw, w, adj, kmax, limit)
                     if len(vio) >= limit: break
                 if len(vio) >= limit: break
+            hb = []
+            for st in self.states:                                       # the vertices hidden in P3 at one moment induce a bipartite graph
+                Hd = [f for f in st['fl'] if w['used'][f] and w['F'][f, st['t']] == 2]
+                cyc = odd_cycle(Hd, adj)
+                if cyc: hb.append((st['t'], cyc))
+            for t_, cyc in hb:
+                self.m.AddBoolOr([self.FP[f, t_][2].Not() for f in cyc] + [self.E[a_, b_].Not() for a_, b_ in zip(cyc, cyc[1:] + cyc[:1])])
+            if hb: nx_ += len(hb); continue
             G = nx.Graph(); G.add_nodes_from(i for i in self.V if w['used'][i]); G.add_edges_from(es)
             bad = [sorted(c)[:6] for c in nx.find_cliques(G) if len(c) >= 6] + ([] if 'cat' in OFF else twinall.cat.find_all(G, 6, 9, 60))
             if not quiet:

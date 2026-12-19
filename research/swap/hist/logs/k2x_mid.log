@@ -1,0 +1,5 @@
+I 32 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 1.7s
+II 17 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 2.4s
+II 62 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 13.1s
+II 17 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 'own')   -> CLEAN 53.9s
+II 62 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own')   -> CLEAN 27.5s

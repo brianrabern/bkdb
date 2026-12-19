@@ -1,0 +1,3524 @@
+[
+{
+"pat": "I",
+"j": 1,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 0,
+"r": "INFEASIBLE",
+"s": 7.0
+},
+{
+"pat": "I",
+"j": 1,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"a"
+],
+"Sa": false,
+"Sb": false,
+"idx": 1,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "I",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 2,
+"r": "INFEASIBLE",
+"s": 8.3
+},
+{
+"pat": "I",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": true,
+"idx": 3,
+"r": "INFEASIBLE",
+"s": 1.4
+},
+{
+"pat": "I",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"a"
+],
+"Sa": false,
+"Sb": false,
+"idx": 4,
+"r": "CLEAN",
+"s": 105.2
+},
+{
+"pat": "I",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"a"
+],
+"Sa": false,
+"Sb": true,
+"idx": 5,
+"r": "INFEASIBLE",
+"s": 83.9
+},
+{
+"pat": "I",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 6,
+"r": "INFEASIBLE",
+"s": 13.1
+},
+{
+"pat": "I",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": true,
+"Sb": false,
+"idx": 7,
+"r": "INFEASIBLE",
+"s": 3.6
+},
+{
+"pat": "I",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 8,
+"r": "CLEAN",
+"s": 237.4
+},
+{
+"pat": "I",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": true,
+"idx": 9,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "I",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": true,
+"Sb": false,
+"idx": 10,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "I",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": true,
+"Sb": true,
+"idx": 11,
+"r": "INFEASIBLE",
+"s": 7.2
+},
+{
+"pat": "I",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 12,
+"r": "INFEASIBLE",
+"s": 8.4
+},
+{
+"pat": "I",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"a"
+],
+"Sa": false,
+"Sb": false,
+"idx": 13,
+"r": "INFEASIBLE",
+"s": 1.1
+},
+{
+"pat": "I",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 14,
+"r": "INFEASIBLE",
+"s": 1.6
+},
+{
+"pat": "I",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"a"
+],
+"Sa": false,
+"Sb": false,
+"idx": 15,
+"r": "INFEASIBLE",
+"s": 1.3
+},
+{
+"pat": "I",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 16,
+"r": "INFEASIBLE",
+"s": 7.5
+},
+{
+"pat": "I",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": true,
+"idx": 17,
+"r": "INFEASIBLE",
+"s": 4.1
+},
+{
+"pat": "I",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"a"
+],
+"Sa": false,
+"Sb": false,
+"idx": 18,
+"r": "INFEASIBLE",
+"s": 10.1
+},
+{
+"pat": "I",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"a"
+],
+"Sa": false,
+"Sb": true,
+"idx": 19,
+"r": "INFEASIBLE",
+"s": 3.2
+},
+{
+"pat": "I",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 20,
+"r": "INFEASIBLE",
+"s": 1.5
+},
+{
+"pat": "I",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": true,
+"idx": 21,
+"r": "INFEASIBLE",
+"s": 1.2
+},
+{
+"pat": "I",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"a"
+],
+"Sa": false,
+"Sb": false,
+"idx": 22,
+"r": "INFEASIBLE",
+"s": 1.2
+},
+{
+"pat": "I",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"a"
+],
+"Sa": false,
+"Sb": true,
+"idx": 23,
+"r": "INFEASIBLE",
+"s": 2.0
+},
+{
+"pat": "I",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 24,
+"r": "INFEASIBLE",
+"s": 7.4
+},
+{
+"pat": "I",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": true,
+"Sb": false,
+"idx": 25,
+"r": "INFEASIBLE",
+"s": 2.7
+},
+{
+"pat": "I",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 26,
+"r": "INFEASIBLE",
+"s": 3.1
+},
+{
+"pat": "I",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": true,
+"Sb": false,
+"idx": 27,
+"r": "INFEASIBLE",
+"s": 1.7
+},
+{
+"pat": "I",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 28,
+"r": "INFEASIBLE",
+"s": 12.1
+},
+{
+"pat": "I",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": true,
+"idx": 29,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "I",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": true,
+"Sb": false,
+"idx": 30,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "I",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": true,
+"Sb": true,
+"idx": 31,
+"r": "INFEASIBLE",
+"s": 1.3
+},
+{
+"pat": "I",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 32,
+"r": "CLEAN",
+"s": 46.6
+},
+{
+"pat": "I",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": true,
+"idx": 33,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "I",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": true,
+"Sb": false,
+"idx": 34,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "I",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": true,
+"Sb": true,
+"idx": 35,
+"r": "INFEASIBLE",
+"s": 2.5
+},
+{
+"pat": "II",
+"j": 1,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 0,
+"r": "INFEASIBLE",
+"s": 4.9
+},
+{
+"pat": "II",
+"j": 1,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"a"
+],
+"Sa": false,
+"Sb": false,
+"idx": 1,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "II",
+"j": 1,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 2,
+"r": "INFEASIBLE",
+"s": 1.3
+},
+{
+"pat": "II",
+"j": 1,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 3,
+"r": "INFEASIBLE",
+"s": 1.3
+},
+{
+"pat": "II",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 4,
+"r": "INFEASIBLE",
+"s": 10.2
+},
+{
+"pat": "II",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"a"
+],
+"Sa": false,
+"Sb": false,
+"idx": 5,
+"r": "INFEASIBLE",
+"s": 1.1
+},
+{
+"pat": "II",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 6,
+"r": "INFEASIBLE",
+"s": 1.3
+},
+{
+"pat": "II",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 7,
+"r": "INFEASIBLE",
+"s": 19.9
+},
+{
+"pat": "II",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": true,
+"Sb": false,
+"idx": 8,
+"r": "INFEASIBLE",
+"s": 4.5
+},
+{
+"pat": "II",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 9,
+"r": "INFEASIBLE",
+"s": 79.3
+},
+{
+"pat": "II",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"b"
+],
+"Sa": true,
+"Sb": false,
+"idx": 10,
+"r": "INFEASIBLE",
+"s": 64.0
+},
+{
+"pat": "II",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 11,
+"r": "INFEASIBLE",
+"s": 1.4
+},
+{
+"pat": "II",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s"
+],
+"Sa": true,
+"Sb": false,
+"idx": 12,
+"r": "INFEASIBLE",
+"s": 1.1
+},
+{
+"pat": "II",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 13,
+"r": "CLEAN",
+"s": 44.8
+},
+{
+"pat": "II",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": true,
+"Sb": false,
+"idx": 14,
+"r": "INFEASIBLE",
+"s": 3.5
+},
+{
+"pat": "II",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 15,
+"r": "INFEASIBLE",
+"s": 1.4
+},
+{
+"pat": "II",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s"
+],
+"Sa": true,
+"Sb": false,
+"idx": 16,
+"r": "INFEASIBLE",
+"s": 5.1
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 17,
+"r": "CLEAN",
+"s": 14.9
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"a"
+],
+"Sa": false,
+"Sb": false,
+"idx": 18,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 19,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 20,
+"r": "INFEASIBLE",
+"s": 1.5
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"a",
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 21,
+"r": "INFEASIBLE",
+"s": 3.1
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"a",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 22,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"b",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 23,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 24,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 25,
+"r": "INFEASIBLE",
+"s": 1.7
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"a"
+],
+"Sa": false,
+"Sb": false,
+"idx": 26,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 27,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 28,
+"r": "INFEASIBLE",
+"s": 2.1
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"a",
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 29,
+"r": "INFEASIBLE",
+"s": 2.4
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"a",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 30,
+"r": "INFEASIBLE",
+"s": 0.7
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"b",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 31,
+"r": "INFEASIBLE",
+"s": 0.7
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 32,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 33,
+"r": "INFEASIBLE",
+"s": 10.4
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"a"
+],
+"Sa": false,
+"Sb": false,
+"idx": 34,
+"r": "INFEASIBLE",
+"s": 6.5
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 35,
+"r": "INFEASIBLE",
+"s": 1.7
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"a",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 36,
+"r": "INFEASIBLE",
+"s": 1.3
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 37,
+"r": "INFEASIBLE",
+"s": 1.4
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 38,
+"r": "INFEASIBLE",
+"s": 1.7
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"a"
+],
+"Sa": false,
+"Sb": false,
+"idx": 39,
+"r": "INFEASIBLE",
+"s": 1.4
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 40,
+"r": "INFEASIBLE",
+"s": 1.2
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"a",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 41,
+"r": "INFEASIBLE",
+"s": 2.0
+},
+{
+"pat": "II",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 42,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 43,
+"r": "INFEASIBLE",
+"s": 8.9
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": true,
+"Sb": false,
+"idx": 44,
+"r": "INFEASIBLE",
+"s": 5.7
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 45,
+"r": "INFEASIBLE",
+"s": 11.6
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"b"
+],
+"Sa": true,
+"Sb": false,
+"idx": 46,
+"r": "INFEASIBLE",
+"s": 4.8
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 47,
+"r": "INFEASIBLE",
+"s": 2.9
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": true,
+"Sb": false,
+"idx": 48,
+"r": "INFEASIBLE",
+"s": 1.3
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"b",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 49,
+"r": "INFEASIBLE",
+"s": 1.3
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"b",
+"s"
+],
+"Sa": true,
+"Sb": false,
+"idx": 50,
+"r": "INFEASIBLE",
+"s": 1.7
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 51,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": true,
+"Sb": false,
+"idx": 52,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 53,
+"r": "INFEASIBLE",
+"s": 1.7
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": true,
+"Sb": false,
+"idx": 54,
+"r": "INFEASIBLE",
+"s": 1.3
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 55,
+"r": "INFEASIBLE",
+"s": 1.4
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"b"
+],
+"Sa": true,
+"Sb": false,
+"idx": 56,
+"r": "INFEASIBLE",
+"s": 2.2
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 57,
+"r": "INFEASIBLE",
+"s": 1.2
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": true,
+"Sb": false,
+"idx": 58,
+"r": "INFEASIBLE",
+"s": 1.1
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"b",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 59,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"b",
+"s"
+],
+"Sa": true,
+"Sb": false,
+"idx": 60,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 61,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 62,
+"r": "CLEAN",
+"s": 59.8
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": true,
+"Sb": false,
+"idx": 63,
+"r": "INFEASIBLE",
+"s": 7.2
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 64,
+"r": "INFEASIBLE",
+"s": 1.8
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": true,
+"Sb": false,
+"idx": 65,
+"r": "INFEASIBLE",
+"s": 1.1
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 66,
+"r": "INFEASIBLE",
+"s": 1.1
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": true,
+"Sb": false,
+"idx": 67,
+"r": "INFEASIBLE",
+"s": 2.8
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 68,
+"r": "INFEASIBLE",
+"s": 3.5
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": true,
+"Sb": false,
+"idx": 69,
+"r": "INFEASIBLE",
+"s": 2.4
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 70,
+"r": "INFEASIBLE",
+"s": 1.3
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": true,
+"Sb": false,
+"idx": 71,
+"r": "INFEASIBLE",
+"s": 1.8
+},
+{
+"pat": "II",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 72,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 0,
+"r": "INFEASIBLE",
+"s": 16.7
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 1,
+"r": "INFEASIBLE",
+"s": 1.3
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 2,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 3,
+"r": "INFEASIBLE",
+"s": 4.2
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 0,
+"g": [
+"s",
+"s"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 4,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 0,
+"g": [
+"s",
+"s"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 5,
+"r": "INFEASIBLE",
+"s": 0.6
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 6,
+"r": "INFEASIBLE",
+"s": 3.8
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 7,
+"r": "INFEASIBLE",
+"s": 6.6
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 8,
+"r": "INFEASIBLE",
+"s": 1.3
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 9,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 10,
+"r": "INFEASIBLE",
+"s": 3.5
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 11,
+"r": "INFEASIBLE",
+"s": 1.1
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"s",
+"s"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 12,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"s",
+"s"
+],
+"w": [
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 13,
+"r": "INFEASIBLE",
+"s": 3.2
+},
+{
+"pat": "III",
+"j": 1,
+"da": 0,
+"db": 1,
+"g": [
+"s",
+"s"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 14,
+"r": "INFEASIBLE",
+"s": 0.6
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 15,
+"r": "CLEAN",
+"s": 117.7
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 16,
+"r": "INFEASIBLE",
+"s": 1.3
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"a"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 17,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"a"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 18,
+"r": "INFEASIBLE",
+"s": 2.4
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 19,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"s"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 20,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"a",
+"s"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 21,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"a",
+"s"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 22,
+"r": "INFEASIBLE",
+"s": 2.2
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"s",
+"s"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 23,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 0,
+"g": [
+"s",
+"s"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 24,
+"r": "INFEASIBLE",
+"s": 0.6
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 25,
+"r": "INFEASIBLE",
+"s": 6.2
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 26,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 27,
+"r": "INFEASIBLE",
+"s": 1.4
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"a"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 28,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"a"
+],
+"w": [
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 29,
+"r": "INFEASIBLE",
+"s": 2.4
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"a"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 30,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 31,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 32,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"s"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 33,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"a",
+"s"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 34,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"a",
+"s"
+],
+"w": [
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 35,
+"r": "INFEASIBLE",
+"s": 1.7
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"a",
+"s"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 36,
+"r": "INFEASIBLE",
+"s": 0.6
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"s",
+"s"
+],
+"w": [
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 37,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"s",
+"s"
+],
+"w": [
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 38,
+"r": "INFEASIBLE",
+"s": 0.6
+},
+{
+"pat": "III",
+"j": 1,
+"da": 1,
+"db": 1,
+"g": [
+"s",
+"s"
+],
+"w": [
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 39,
+"r": "INFEASIBLE",
+"s": 0.7
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 40,
+"r": "INFEASIBLE",
+"s": 1.5
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 41,
+"r": "INFEASIBLE",
+"s": 1.3
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 42,
+"r": "INFEASIBLE",
+"s": 1.1
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"s",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 43,
+"r": "INFEASIBLE",
+"s": 1.8
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"s",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 44,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 0,
+"g": [
+"s",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 45,
+"r": "INFEASIBLE",
+"s": 0.7
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 46,
+"r": "INFEASIBLE",
+"s": 1.4
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 47,
+"r": "INFEASIBLE",
+"s": 1.2
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 48,
+"r": "INFEASIBLE",
+"s": 1.2
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"b",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 49,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 50,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"s",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 51,
+"r": "INFEASIBLE",
+"s": 1.6
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"s",
+"own"
+],
+"w": [
+"own",
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 52,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"s",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 53,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"s",
+"own"
+],
+"w": [
+"b",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 54,
+"r": "INFEASIBLE",
+"s": 2.7
+},
+{
+"pat": "III",
+"j": 2,
+"da": 0,
+"db": 1,
+"g": [
+"s",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 55,
+"r": "INFEASIBLE",
+"s": 0.7
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 56,
+"r": "INFEASIBLE",
+"s": 1.5
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 57,
+"r": "INFEASIBLE",
+"s": 1.2
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 58,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"a",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 59,
+"r": "INFEASIBLE",
+"s": 3.1
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"a",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 60,
+"r": "INFEASIBLE",
+"s": 2.3
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"a",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 61,
+"r": "INFEASIBLE",
+"s": 1.9
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"s",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 62,
+"r": "INFEASIBLE",
+"s": 1.6
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"s",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 63,
+"r": "INFEASIBLE",
+"s": 1.1
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 0,
+"g": [
+"s",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 64,
+"r": "INFEASIBLE",
+"s": 0.7
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 65,
+"r": "INFEASIBLE",
+"s": 1.5
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 66,
+"r": "INFEASIBLE",
+"s": 1.1
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 67,
+"r": "INFEASIBLE",
+"s": 1.2
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"b",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 68,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"own",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 69,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"a",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 70,
+"r": "INFEASIBLE",
+"s": 1.1
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"a",
+"own"
+],
+"w": [
+"own",
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 71,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"a",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 72,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"a",
+"own"
+],
+"w": [
+"b",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 73,
+"r": "INFEASIBLE",
+"s": 2.0
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"a",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 74,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"s",
+"own"
+],
+"w": [
+"own",
+"own"
+],
+"Sa": false,
+"Sb": false,
+"idx": 75,
+"r": "INFEASIBLE",
+"s": 1.6
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"s",
+"own"
+],
+"w": [
+"own",
+"b"
+],
+"Sa": false,
+"Sb": false,
+"idx": 76,
+"r": "INFEASIBLE",
+"s": 0.9
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"s",
+"own"
+],
+"w": [
+"own",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 77,
+"r": "INFEASIBLE",
+"s": 1.0
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"s",
+"own"
+],
+"w": [
+"b",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 78,
+"r": "INFEASIBLE",
+"s": 0.8
+},
+{
+"pat": "III",
+"j": 2,
+"da": 1,
+"db": 1,
+"g": [
+"s",
+"own"
+],
+"w": [
+"s",
+"s"
+],
+"Sa": false,
+"Sb": false,
+"idx": 79,
+"r": "INFEASIBLE",
+"s": 0.7
+}
+]

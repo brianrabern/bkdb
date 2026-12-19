@@ -1153,11 +1153,13 @@
  {
   "slug": "k2-club-local-long-cycles",
   "status": "partial",
-  "statement": "Exhaustion of a K2 club of P3 with no assumption on the rest of P3 (long cycles allowed): every exhaustion falls into one of 189 club-local cases (which club sends which entrant, 1 or 2 arrivals in between, where the two exits go, which roles coincide). In a three-moment model with floats, 137 cases are refuted by the facts alone, 32 more after exchange, catalogue and K6 cuts, and 20 generic cases have a consistent candidate.",
+  "statement": "Exhaustion of a K2 club of P3 with no assumption on the rest of P3 (long cycles allowed): every exhaustion falls into one of 189 club-local cases (which club sends which entrant, 1 or 2 arrivals in between, where the two exits go, which roles coincide). First pass (three listed partitions, floats): 169 refuted, 20 consistent. Second pass (tie closure, Lemma lambda, C1 and 'joined to the K3' in the model, hidden vertices in exchanges, departed originals, the last arrival's previous home, the activation in between, neighbours of the entrants named): 184 refuted, 5 consistent (I 4, I 8, II 13, and II 17, II 62 with the middle activation after the second entry).",
   "depends": [
    "lemma9-3part-all-partners",
    "sigma-exchange-engine",
-   "lemma9p-K2-club"
+   "lemma9p-K2-club",
+   "tie-closure",
+   "lemma-lambda"
   ],
   "files": [
    "research/swap/hist/K2X.md",
@@ -1166,9 +1168,41 @@
    "research/swap/hist/float_selftest.py",
    "research/swap/hist/logs/k2x_final.log",
    "research/swap/hist/logs/k2x_final.json",
-   "research/swap/hist/logs/k2x_round0.log"
+   "research/swap/hist/logs/k2x_round0.log",
+   "research/swap/hist/logs/k2x_final2.log",
+   "research/swap/hist/logs/k2x_final2.json",
+   "research/swap/hist/logs/k2x_mid.log",
+   "research/swap/hist/logs/k2x_III15_name.log",
+   "research/swap/hist/tie_selftest.py"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Computed with one implementation (k2x.py on hist.py with floats), read by nobody; the reduction to cases is argued. Not a proof of the K2 lemma: the 20 cases need the history between the listed moments (arrival feeders, including out of a long cycle). Hand inputs: at most 3 activations of a 3-part club, corollary D4 in pattern I, start convention, S3F. Negative: consecutive links and two candidate rules for the exit from a triangle remove none of the 20. Float self-test: 0 disagreements on 16 placements. Independent of the lost code of lemma9p-K2-club."
+  "notes": "Computed with one implementation (k2x.py on hist.py with floats), read by nobody; the reduction to cases is argued. Not a proof of the K2 lemma: the 20 cases need the history between the listed moments (arrival feeders, including out of a long cycle). Hand inputs: at most 3 activations of a 3-part club, corollary D4 in pattern I, start convention, S3F. Negative: consecutive links and two candidate rules for the exit from a triangle remove none of the 20. Float self-test: 0 disagreements on 16 placements. Independent of the lost code of lemma9p-K2-club. Second pass, 2026-12-19 early: one implementation, read by nobody; three of the quick refutations traced by hand. In four of the five cases left a and b join the same club, which is not modelled yet."
+ },
+ {
+  "slug": "tie-closure",
+  "status": "argued+computed",
+  "statement": "An admissible exchange that keeps |S3| and keeps sigma leads from a size-maximum sigma-minimum partition to another one, so Lemma 4 (K3 full component for exactly 3 neighbours in a 3-part; each of exactly 2 P3-neighbours has one P3-neighbour) and the exclusion of enlarging, sigma-lowering and colouring exchanges hold in the new partition as well. Implemented in the history engine for every exchange it enumerates, one further step deep.",
+  "depends": [
+   "sigma-exchange-engine"
+  ],
+  "files": [
+   "research/swap/hist/hist.py",
+   "research/swap/hist/tie_selftest.py",
+   "research/swap/hist/logs/tie_selftest.log",
+   "research/swap/hist/K2X.md"
+  ],
+  "source": "this project, 2026-12-19; the principle is the one used by hand in Proposition D of CANONICAL.md",
+  "notes": "Self-test on complements of sparse random graphs on 10-11 vertices that are not 8-colourable: no report on size-maximum sigma-minimum partitions, a report on every size-maximum partition that is not sigma-minimum (numbers in logs/tie_selftest.log). The test graphs are dense; no test on a graph with omega <= 5 (none is known)."
+ },
+ {
+  "slug": "lemma-lambda",
+  "status": "argued",
+  "statement": "Lemma lambda: if the starting partition has, among Pi-minimum partitions, the fewest degree-8 vertices in P3, then under S3F every vertex that leaves P3 during the move sequence has degree 9. (An entrant into P3 leaves a K4 at which S3F fails, so it has degree 9; hence the number of degree-8 vertices in P3 never increases and drops when one leaves.)",
+  "depends": [],
+  "files": [
+   "research/swap/hist/K2X.md"
+  ],
+  "source": "this project, 2026-12-19",
+  "notes": "Argued by one author, read by nobody. A free choice of the start, compatible with the other rules. Used in k2x.py for a, b and every named vertex seen both in P3 and in a 3-part."
  }
 ]

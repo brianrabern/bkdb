@@ -24,5 +24,5 @@ for parts in itertools.product((0, 1), repeat=4):
 c = build((0, 0, 0, 0), 'free').solve(60)[0]; print('free', c); bad += (c == 'SAT') != anyfix
 for parts in ((0, 0, 1, 0), (0, 1, 1, 1)):
     a = build(parts, 'fixed').run(rounds=40, tl=60, quiet=True); b = build(parts, 'forced').run(rounds=40, tl=60, quiet=True)
-    print('cegar', parts, a, b, flush=True); bad += a != b
+    print('cegar', parts, a, b, flush=True); bad += {a, b} == {'CLEAN', 'INFEASIBLE'}     # ROUNDS is no verdict
 print('DISAGREEMENTS', bad)

@@ -1,0 +1,20 @@
+III 0 j 1 a> 0 b> 0 g ('own', 'own') w ('own',)   -> INFEASIBLE 4.2s
+III 7 j 1 a> 0 b> 1 g ('own', 'own') w ('b',)   -> INFEASIBLE 4.0s
+III 15 j 1 a> 1 b> 0 g ('own', 'own') w ('own',)   -> CLEAN 10.4s
+I 4 j 1 a> 0 b> 1 g ('own', 'own') w ('a',)   -> CLEAN 26.0s
+I 5 j 1 a> 0 b> 1 g ('own', 'own') w ('a',)  Sb -> CLEAN 6.9s
+I 6 j 1 a> 1 b> 0 g ('own', 'own') w ('own',)   -> CLEAN 11.9s
+I 7 j 1 a> 1 b> 0 g ('own', 'own') w ('own',) Sa  -> INFEASIBLE 1.5s
+I 8 j 1 a> 1 b> 1 g ('own', 'own') w ('own',)   -> CLEAN 14.3s
+I 32 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own')   -> CLEAN 7.4s
+II 4 j 1 a> 0 b> 1 g ('own', 'own') w ('own',)   -> CLEAN 16.4s
+II 7 j 1 a> 1 b> 0 g ('own', 'own') w ('own',)   -> CLEAN 6.6s
+II 8 j 1 a> 1 b> 0 g ('own', 'own') w ('own',) Sa  -> CLEAN 2.8s
+II 9 j 1 a> 1 b> 0 g ('own', 'own') w ('b',)   -> CLEAN 11.1s
+II 10 j 1 a> 1 b> 0 g ('own', 'own') w ('b',) Sa  -> CLEAN 14.4s
+II 13 j 1 a> 1 b> 1 g ('own', 'own') w ('own',)   -> CLEAN 12.2s
+II 14 j 1 a> 1 b> 1 g ('own', 'own') w ('own',) Sa  -> INFEASIBLE 1.7s
+II 17 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 'own')   -> CLEAN 25.2s
+II 43 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'own')   -> CLEAN 51.4s
+II 62 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own')   -> CLEAN 40.0s
+II 63 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own') Sa  -> INFEASIBLE 3.7s
