@@ -309,15 +309,28 @@ is a K3 component, so e1 is adjacent to c1: {a, b, c1, c2, c3, e1} is a K6. (5) 
 in P_1 before it arrived, so by (1) x is a mate of e1. In I 8 the mates never move again (corollary D4), in II 13
 they stay until the third entry; in II 62 the mate g2 may be x, and that sub-case is refuted by the computation only.
 *For C in e1's own part (II 17)* step (4) is immediate from (1) (z would be a neighbour of e1 in P_0 that is not a
-mate), but in step (5) x may come from P_1; the computation refutes it (needs 6a and "joined to the K3"). There is
-no hand proof. Two readings agree on this much: e1's three P_1-neighbours at the second triangle are a K3 component
-{x, n1, n2}, and at the third triangle they must be {g2, n1, n2}, so g2 would have to be the arrival that pushes x
-out of that club. The author's outline also had c2 arrive there (which leaves no room for g2); the referee could
-confirm that in one branch only. So II 17 with a third activation of C is **computation only**. It is refuted with
-nothing but: the active component is full, Lemma 4, "joined to the K3", Lemma 6(a), the listed parts and one move
-per vertex (referee report 6 K2, finding 4).
+mate), but in step (5) x may come from P_1; the computation refutes it (needs 6a and "joined to the K3"). A hand
+proof, written after the referee's partial derivation (argued by the author, **read by nobody**); the mates of e1
+are e3, g1, g2, and g2 leaves R only after the second entry:
+(i) x ~ a, b (the K4 of C's third activation) and e1 ~ x (Lemma 6(a) at the third triangle), so by (1) x is in P_1
+at the first entry, and the nine neighbours of e1 are e3, g1, g2, a, b, e2, x, n1, n2 with e2, x, n1, n2 in P_1.
+(ii) At the second triangle, e1 uncoloured: e2, b are its P3-neighbours and e3, g1, g2, a its P_0-neighbours, so
+x, n1, n2 are all still in P_1, exactly three: a K3 full component (Lemma 4).
+(iii) At the third triangle, e1 uncoloured: P3 holds e2, e3; P_0 holds g1, a, b, x; so g2, n1, n2 are in P_1,
+exactly three: again a K3 full component. So g2 has joined the club of n1, n2 and x has left it.
+(iv) If x was pushed out by an arrival other than g2, that arrival stays, and when g2 arrives later n1 or n2 must
+leave, against (iii). So g2 pushes x out: the order "KC before the activation in between" is impossible, and in the
+other order the K4 {g2, x, n1, n2} comes right after that activation.
+(v) b ~ n1, n2. The neighbours of b are a, e1, e2, c1, c2, c3, x and two more, β1, β2, all four of c1, x, β1, β2 in
+P_1 at the second triangle. With b uncoloured there, three of them lie in one component (Lemma 5(a), component
+form): either {x, β1, β2} = {x, n1, n2}, or c1, β1, β2 are the club D′ that c1 joined; in the second case, at the
+first triangle b has the P_1-neighbours e2, x and two members of the K3 component D, no three in one component.
+(vi) At KC, b uncoloured: {g2, n1, n2} is a K3 full component of P_1 and b is adjacent to n1, n2, so to g2
+(Lemma 6(a)); but g2 is not among the nine neighbours of b. ∎
+The computation refutes this sub-case with nothing but: the active component is full, Lemma 4, "joined to the K3",
+Lemma 6(a), the listed parts and one move per vertex (referee report 6 K2, finding 4).
 
-So for I 8, II 13 and II 62 the decisive sub-case has a hand proof (one sub-case of II 62 excepted), and the
+So in all four cases the decisive sub-case has a hand proof (the sub-case x = g2 of II 62 excepted), and the
 computation agrees with it.
 
 **(i) Other things built in this pass.** *Where c1 goes:* in variant i with no role in C, "c1 enters P3" is refuted
