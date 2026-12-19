@@ -1247,14 +1247,18 @@
  },
  {
   "slug": "lemma6a-colouring",
-  "status": "argued",
+  "status": "argued+computed",
   "statement": "Lemma 6(a) in the form used by the history engine: let u be the uncoloured vertex of a partition of G - u into two 3-colourable parts and a bipartite part, G not 8-colourable, and T a K3 that is a whole component of a 3-part in which u has at most 4 neighbours; if u is adjacent to two vertices of T it is adjacent to the third. Proof by recolouring the other components of that part (K2X.md section 9(f)); no minimality.",
   "depends": [],
   "files": [
    "research/swap/hist/K2X.md",
-   "docs/LEMMA9_AUDIT.md"
+   "docs/LEMMA9_AUDIT.md",
+   "lean/BK/Lemma6a.lean",
+   "lean/README.md",
+   "lean/lemma6a_z3.py",
+   "lean/lemma6a_z3.log"
   ],
   "source": "Cranston and Rabern, arXiv 1305.3526, Lemmas 5(a), 6(a); this direct proof 2026-12-19",
-  "notes": "Argued by one author, read by nobody. Six lines. It is the model fact 6a, which decides the last sub-cases of the K2 computation at round 0."
+  "notes": "Argued by one author, read by nobody. Six lines. It is the model fact 6a, which decides the last sub-cases of the K2 computation at round 0. 2026-12-19: checked with Z3 as SMT queries over uninterpreted sorts (lean/lemma6a_z3.py: unsat, hypotheses satisfiable), in a simpler form with an arbitrary colour set. A Lean 4 file with the same statements is written (lean/BK/Lemma6a.lean) but has NOT been compiled: no toolchain was available. Not Lean-verified."
  }
 ]
