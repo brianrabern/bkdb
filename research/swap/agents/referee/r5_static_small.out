@@ -1,0 +1,96 @@
+K6               n= 6 D= 5 r=32    |P3|max=2 sigma=4 maxsize=60 Pi-min=60  0s :: PIN tests r=2=60 PIN tests r=3=60
+C5vK3            n= 8 D= 7 r=32    |P3|max=4 sigma=6 maxsize=20 Pi-min=20  0s :: G tests r_j=3=30 PIN tests r=2=5 PIN tests r=3=20 partitions with active cycle >= 5 (v = a)=5
+C5vK3            n= 8 D= 7 r=212   |P3|max=4 sigma=4 maxsize=60 Pi-min=60  0s :: G tests r_j=1=30 G tests r_j=2=60 PIN tests r=1=60 PIN tests r=2=75 partitions with active cycle >= 5 (v = a)=15
+C5vC5            n=10 D= 7 r=32    |P3|max=4 sigma=8 maxsize=160 Pi-min=10  0s :: PIN tests r=2=10 partitions with active cycle >= 5 (v = a)=10
+C5vC5            n=10 D= 7 r=212   |P3|max=4 sigma=4 maxsize=750 Pi-min=50  0s :: G4 tests=200 L5A corollary tests=50 L5A tests=100 PIN tests r=2=50 partitions with active cycle >= 5 (v = a)=50
+C7vK3            n=10 D= 9 r=32    |P3|max=6 sigma=8 maxsize=28 Pi-min=28  0s :: G tests r_j=3=84 PIN tests r=2=7 PIN tests r=3=28 partitions with active cycle >= 5 (v = a)=7
+C7vK3            n=10 D= 9 r=212   |P3|max=6 sigma=6 maxsize=84 Pi-min=84  0s :: G tests r_j=1=84 G tests r_j=2=168 PIN tests r=1=84 PIN tests r=2=105 partitions with active cycle >= 5 (v = a)=21
+C7vC5            n=12 D= 9 r=32    |P3|max=6 sigma=10 maxsize=42 Pi-min=7  0s :: PIN tests r=2=7 partitions with active cycle >= 5 (v = a)=7
+C7vC5            n=12 D= 9 r=212   |P3|max=6 sigma=6 maxsize=175 Pi-min=35  0s :: G4 tests=280 L5A corollary tests=35 L5A tests=70 PIN tests r=2=35 partitions with active cycle >= 5 (v = a)=35
+C7vC7            n=14 D= 9 r=32    |P3|max=6 sigma=12 maxsize=308 Pi-min=14  0s :: PIN tests r=2=14 partitions with active cycle >= 5 (v = a)=14
+C7vC7            n=14 D= 9 r=212   |P3|max=6 sigma=6 maxsize=2450 Pi-min=98  0s :: PIN tests r=2=98 partitions with active cycle >= 5 (v = a)=98
+C9vC5            n=14 D=11 r=32    |P3|max=8 sigma=12 maxsize=54 Pi-min=9  0s :: PIN tests r=2=9 partitions with active cycle >= 5 (v = a)=9
+C9vC5            n=14 D=11 r=212   |P3|max=8 sigma=8 maxsize=225 Pi-min=45  0s :: G4 tests=540 L5A corollary tests=45 L5A tests=90 PIN tests r=2=45 partitions with active cycle >= 5 (v = a)=45
+MoservK2         n= 9 D= 8 r=32    |P3|max=4 sigma=6 maxsize=80 Pi-min=10  0s :: L5A tests=10
+MoservK2         n= 9 D= 8 r=212   |P3|max=4 sigma=3 maxsize=308 Pi-min=40  0s :: L5A corollary tests=20 L5A tests=30 PIN tests r=1=20 PIN tests r=2=36
+Grotzsch         n=11 D= 5 r=12    |P3|max=8 sigma=8 maxsize=30 Pi-min=10  0s :: PIN tests r=1=10
+Chvatal          n=12 D= 4 r=12    |P3|max=8 sigma=9 maxsize=84 Pi-min=72  0s :: PIN tests r=1=72
+Myc(C7)          n=15 D= 7 r=12    |P3|max=12 sigma=14 maxsize=28 Pi-min=14  0s :: PIN tests r=1=14
+GrotzschvK2      n=13 D=12 r=32    |P3|max=8 sigma=12 maxsize=60 Pi-min=10  0s :: L5A tests=10
+GrotzschvK2      n=13 D=12 r=212   |P3|max=8 sigma=9 maxsize=240 Pi-min=40  0s :: L5A corollary tests=20 L5A tests=30 PIN tests r=1=20 PIN tests r=2=30
+GrotzschvK3      n=14 D=13 r=312   |P3|max=8 sigma=11 maxsize=390 Pi-min=40  0s :: L5A corollary tests=30 L5A tests=30 PIN tests r=1=10 PIN tests r=3=40
+GrotzschvK3      n=14 D=13 r=222   |P3|max=8 sigma=10 maxsize=630 Pi-min=30  0s :: L5A tests=30 PIN tests r=2=30
+GrotzschvK3      n=14 D=13 r=42    |P3|max=8 sigma=16 maxsize=75 Pi-min=15  0s :: L5A tests=15
+SKIP C5[K2] (2, 2)
+SKIP C5[K2] (1, 1, 2)
+SKIP C7[K2] (2, 2)
+SKIP C7[K2] (1, 1, 2)
+C5vC5vK1         n=11 D=10 r=312   |P3|max=4 sigma=7 maxsize=1220 Pi-min=100  0s :: G4 tests=200 L5A corollary tests=100 L5A tests=200 PIN tests r=2=50 partitions with active cycle >= 5 (v = a)=50
+C5vC5vK1         n=11 D=10 r=222   |P3|max=4 sigma=6 maxsize=2150 Pi-min=250  0s :: G4 tests=400 L5A tests=500 PIN tests r=2=100 partitions with active cycle >= 5 (v = a)=100
+C5vC5vK1         n=11 D=10 r=42    |P3|max=4 sigma=13 maxsize=195 Pi-min=20  0s :: PIN tests r=2=10 partitions with active cycle >= 5 (v = a)=10
+C7vC5vK1         n=13 D=12 r=312   |P3|max=6 sigma=9 maxsize=294 Pi-min=70  0s :: G4 tests=280 L5A corollary tests=70 L5A tests=140 PIN tests r=2=35 partitions with active cycle >= 5 (v = a)=35
+C7vC5vK1         n=13 D=12 r=222   |P3|max=6 sigma=8 maxsize=490 Pi-min=140  0s :: G4 tests=560 L5A tests=280 PIN tests r=2=70 partitions with active cycle >= 5 (v = a)=70
+C7vC5vK1         n=13 D=12 r=42    |P3|max=6 sigma=15 maxsize=49 Pi-min=14  0s :: PIN tests r=2=7 partitions with active cycle >= 5 (v = a)=7
+C5vK4            n= 9 D= 8 r=312   |P3|max=4 sigma=6 maxsize=100 Pi-min=100  0s :: G tests r_j=1=40 G tests r_j=3=120 PIN tests r=1=100 PIN tests r=2=20 PIN tests r=3=100 partitions with active cycle >= 5 (v = a)=20
+C5vK4            n= 9 D= 8 r=222   |P3|max=4 sigma=5 maxsize=150 Pi-min=150  0s :: G tests r_j=2=240 PIN tests r=2=330 partitions with active cycle >= 5 (v = a)=30
+C5vK4            n= 9 D= 8 r=42    |P3|max=4 sigma=9 maxsize=25 Pi-min=25  0s :: G tests r_j=4=40 PIN tests r=2=5 PIN tests r=4=25 partitions with active cycle >= 5 (v = a)=5
+C5vC5vK2         n=12 D=11 r=322   |P3|max=4 sigma=9 maxsize=4330 Pi-min=780  0s :: G tests r_j=2=40 G tests r_j=3=300 G4 tests=600 L5A tests=1100 PIN tests r=2=290 PIN tests r=3=200 partitions with active cycle >= 5 (v = a)=210
+C5vC5vK2         n=12 D=11 r=412   |P3|max=4 sigma=11 maxsize=1760 Pi-min=150  0s :: G4 tests=200 L5A corollary tests=150 L5A tests=300 PIN tests r=2=50 partitions with active cycle >= 5 (v = a)=50
+C5vC5vK2         n=12 D=11 r=52    |P3|max=4 sigma=19 maxsize=230 Pi-min=30  0s :: PIN tests r=2=10 partitions with active cycle >= 5 (v = a)=10
+C5[K3]           n=15 D= 8 r=322   |P3|max=4 sigma=10 maxsize=444690 Pi-min=4860  1s :: L5A corollary tests=3240 L5A tests=3240 PIN tests r=2=6480 PIN tests r=3=3240
+C5[K3]           n=15 D= 8 r=412   |P3|max=4 sigma=15 maxsize=108135 Pi-min=1620  0s :: L5A tests=1620 PIN tests r=1=1620 PIN tests r=2=1620
+C5[K3]           n=15 D= 8 r=52    |P3|max=4 sigma=26 maxsize=6210 Pi-min=945  0s :: L5A tests=945 PIN tests r=2=945
+C5[22221]        n= 9 D= 5 r=22    |P3|max=4 sigma=4 maxsize=202 Pi-min=26  0s :: L5A corollary tests=8 L5A tests=8 PIN tests r=2=36
+C5[22221]        n= 9 D= 5 r=112   |P3|max=4 sigma=2 maxsize=488 Pi-min=136  0s :: L5A corollary tests=32 L5A tests=32 PIN tests r=1=240 PIN tests r=2=72
+C5[22221]vK2     n=11 D=10 r=312   |P3|max=4 sigma=6 maxsize=1988 Pi-min=132  0s :: L5A corollary tests=120 L5A tests=240 PIN tests r=1=12
+C5[22221]vK2     n=11 D=10 r=222   |P3|max=4 sigma=5 maxsize=3324 Pi-min=396  0s :: L5A corollary tests=16 L5A tests=496 PIN tests r=2=228
+C5[22221]vK2     n=11 D=10 r=42    |P3|max=4 sigma=11 maxsize=326 Pi-min=12  0s :: 
+C5[22221]vC5     n=14 D=11 r=322   |P3|max=4 sigma=9 maxsize=37442 Pi-min=86  0s :: L5A corollary tests=8 L5A tests=8 PIN tests r=2=96 partitions with active cycle >= 5 (v = a)=30
+C5[22221]vC5     n=14 D=11 r=412   |P3|max=4 sigma=14 maxsize=12928 Pi-min=60  0s :: L5A corollary tests=60 L5A tests=60 PIN tests r=2=60 partitions with active cycle >= 5 (v = a)=60
+C5[22221]vC5     n=14 D=11 r=52    |P3|max=4 sigma=23 maxsize=1162 Pi-min=5  0s :: PIN tests r=2=5 partitions with active cycle >= 5 (v = a)=5
+C5[22223]        n=11 D= 6 r=32    |P3|max=4 sigma=8 maxsize=768 Pi-min=12  0s :: L5A corollary tests=8 L5A tests=8 PIN tests r=2=12 PIN tests r=3=4
+C5[22223]        n=11 D= 6 r=212   |P3|max=4 sigma=4 maxsize=4248 Pi-min=504  0s :: L5A corollary tests=264 L5A tests=264 PIN tests r=1=408 PIN tests r=2=672
+C5[32323]        n=13 D= 7 r=312   |P3|max=4 sigma=8 maxsize=25704 Pi-min=648  0s :: L5A corollary tests=396 L5A tests=396 PIN tests r=1=540 PIN tests r=2=504 PIN tests r=3=360
+C5[32323]        n=13 D= 7 r=222   |P3|max=4 sigma=6 maxsize=56538 Pi-min=2754  0s :: L5A corollary tests=1728 L5A tests=1728 PIN tests r=2=5670
+C5[32323]        n=13 D= 7 r=42    |P3|max=4 sigma=15 maxsize=2403 Pi-min=36  0s :: L5A tests=36 PIN tests r=2=36
+SKIP C5[33332] (3, 1, 2)
+SKIP C5[33332] (2, 2, 2)
+SKIP C5[33332] (4, 2)
+SKIP C5[K2]vK2 (3, 1, 2)
+SKIP C5[K2]vK2 (2, 2, 2)
+SKIP C5[K2]vK2 (4, 2)
+C5[22223]vK1     n=12 D=11 r=312   |P3|max=4 sigma=6 maxsize=7160 Pi-min=112  0s :: L5A corollary tests=112 L5A tests=112
+C5[22223]vK1     n=12 D=11 r=222   |P3|max=4 sigma=5 maxsize=13512 Pi-min=408  0s :: L5A tests=408
+C5[22223]vK1     n=12 D=11 r=42    |P3|max=4 sigma=11 maxsize=919 Pi-min=1  0s :: 
+SKIP C5[K2]vC5 (3, 2, 2)
+SKIP C5[K2]vC5 (4, 1, 2)
+SKIP C5[K2]vC5 (5, 2)
+C5[32323]vK1     n=14 D=13 r=322   |P3|max=4 sigma=8 maxsize=115434 Pi-min=630  0s :: 
+C5[32323]vK1     n=14 D=13 r=412   |P3|max=4 sigma=11 maxsize=35568 Pi-min=90  0s :: L5A corollary tests=90 L5A tests=90
+C5[32323]vK1     n=14 D=13 r=52    |P3|max=4 sigma=20 maxsize=2718 Pi-min=18  0s :: 
+C5vC5vK1         n=11 D=10 r=222   |P3|max=4 sigma=6 maxsize=2150 Pi-min=250  0s :: G4 tests=400 L5A tests=500 PIN tests r=2=100 partitions with active cycle >= 5 (v = a)=100
+C7vC7vK1         n=15 D=14 r=222   |P3|max=6 sigma=9 maxsize=8918 Pi-min=392  0s :: PIN tests r=2=196 partitions with active cycle >= 5 (v = a)=196
+C9vC7vK1         n=17 D=16 r=222   |P3|max=8 sigma=11 maxsize=1386 Pi-min=252  0s :: PIN tests r=2=126 partitions with active cycle >= 5 (v = a)=126
+C7vK4            n=11 D=10 r=222   |P3|max=6 sigma=7 maxsize=210 Pi-min=210  0s :: G tests r_j=2=672 PIN tests r=2=462 partitions with active cycle >= 5 (v = a)=42
+C9vK4            n=13 D=12 r=222   |P3|max=8 sigma=9 maxsize=270 Pi-min=270  0s :: G tests r_j=2=1296 PIN tests r=2=594 partitions with active cycle >= 5 (v = a)=54
+C7vC5vK2         n=14 D=13 r=322   |P3|max=6 sigma=11 maxsize=1001 Pi-min=476  0s :: G tests r_j=2=56 G tests r_j=3=420 G4 tests=840 L5A tests=630 PIN tests r=2=203 PIN tests r=3=140 partitions with active cycle >= 5 (v = a)=147
+C7vK5            n=12 D=11 r=322   |P3|max=6 sigma=9 maxsize=420 Pi-min=420  0s :: G tests r_j=2=560 G tests r_j=3=840 PIN tests r=2=490 PIN tests r=3=420 partitions with active cycle >= 5 (v = a)=70
+C9vK5            n=14 D=13 r=322   |P3|max=8 sigma=11 maxsize=540 Pi-min=540  0s :: G tests r_j=2=1080 G tests r_j=3=1620 PIN tests r=2=630 PIN tests r=3=540 partitions with active cycle >= 5 (v = a)=90
+C7vMoser         n=14 D=11 r=222   |P3|max=6 sigma=8 maxsize=826 Pi-min=70  0s :: G4 tests=560 L5A tests=70 PIN tests r=2=70 partitions with active cycle >= 5 (v = a)=70
+C7vMoser         n=14 D=11 r=312   |P3|max=6 sigma=9 maxsize=434 Pi-min=14  0s :: L5A corollary tests=14 L5A tests=14 PIN tests r=2=14 partitions with active cycle >= 5 (v = a)=14
+C7vMoservK1      n=15 D=14 r=322   |P3|max=6 sigma=11 maxsize=1673 Pi-min=98  0s :: G4 tests=280 L5A tests=98 PIN tests r=2=49 partitions with active cycle >= 5 (v = a)=49
+== TOTALS small: 68 (graph, r) instances, 2s ==
+  G tests r_j=1                                                          154
+  G tests r_j=2                                                          4172
+  G tests r_j=3                                                          3414
+  G tests r_j=4                                                          40
+  G4 tests                                                               5340
+  L5A corollary tests                                                    6616
+  L5A tests                                                              13938
+  PIN tests r=1                                                          3210
+  PIN tests r=2                                                          20963
+  PIN tests r=3                                                          5152
+  PIN tests r=4                                                          25
+  partitions                                                             19113
+  partitions with active cycle >= 5 (v = a)                              1966
+violations: 0

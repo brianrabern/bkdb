@@ -23,14 +23,20 @@ G 9-critical, Δ = 9, ω ≤ 5; derive a contradiction (K6 at χ = Δ = 9, miles
    recovered or rewritten. The Parity Lemma (any exhausted cycle, triangles included, has two neighbours that were
    K4-mates) and the club-local reduction of that proof are the natural frame for both steps 3 and 4.
 2. ~~Step 4 when the first refill is not a twin move.~~ Closed the same evening by a rule for which end leaves first (`CANONICAL.md` §14, argued, unread).
-3. **Second reading.** Lemmas R, G, H and Propositions C–F of `CANONICAL.md` were all written on 18 December and
-   read by nobody. Proposition D is also not machine-checked.
-4. **Rules.** S3F, FE, the K2 preference and canonical exit are all choices among legal moves, and a blocked move
-   (joined components) gives K6 or a reducible configuration by the table in `K6_REDUCTION.md` §4b. That the four
-   rules can always be followed together has not been written out.
-5. **Cranston–Rabern audit.** Their §2 lemmas under the size-first potential were checked through a summarising
+3. **Second reading.** §1–§12 of `CANONICAL.md` were read by a referee agent the same evening: no error in the
+   chain, one gap (the start convention: place the initial vertex in a 3-part and count it as moved; its
+   compatibility with steps 2 and 3 is open), two harmless sentences corrected. §14 (the rule for which end leaves
+   first, which removes the twin assumption) has had no second reading. No person has read any of it. Lemma H and
+   Propositions D, E, F are supported by no computed instance.
+4. **Must-fail test** (referee): it has no power here, because in C5[K3] and its relatives no size-first partition
+   has a path component on 4 or more vertices. A test graph with long path clubs is needed.
+5. **Rules.** S3F, FE, the K2 preference and canonical exit are all choices among legal moves, and a blocked move
+   (joined components) gives K6 or a reducible configuration by the table in `K6_REDUCTION.md` §4b. That the
+   rules (now also the start convention and the rule for which end leaves first) can always be followed together
+   has not been written out.
+6. **Cranston–Rabern audit.** Their §2 lemmas under the size-first potential were checked through a summarising
    reader, not line by line (no copy of the paper in the repository).
-6. **Missing inputs.** `bk_clublocal.tgz`, the iMac 7-mule results.
+7. **Missing inputs.** `bk_clublocal.tgz`, the iMac 7-mule results.
 
 ## What the history engine now checks
 

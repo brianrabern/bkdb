@@ -1,0 +1,98 @@
+K9               n= 9 D= 8 r=332 Pi-min=5040 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+C5vK3            n= 8 D= 7 r=212 Pi-min=60 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=60
+C5vC5            n=10 D= 7 r=212 Pi-min=50 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=50
+C7vK3            n=10 D= 9 r=212 Pi-min=84 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=84
+C7vC5            n=12 D= 9 r=212 Pi-min=35 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=35
+C7vC7            n=14 D= 9 r=212 Pi-min=98 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=98
+C9vC5            n=14 D=11 r=212 Pi-min=45 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=45
+MoservK2         n= 9 D= 8 r=212 Pi-min=40 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+GrotzschvK2      n=13 D=12 r=212 Pi-min=40 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=40
+GrotzschvK3      n=14 D=13 r=312 Pi-min=40 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=40
+GrotzschvK3      n=14 D=13 r=222 Pi-min=30 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=30
+C5vC5vK1         n=11 D=10 r=312 Pi-min=100 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=100
+C5vC5vK1         n=11 D=10 r=222 Pi-min=250 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=250
+C7vC5vK1         n=13 D=12 r=312 Pi-min=70 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=70
+C7vC5vK1         n=13 D=12 r=222 Pi-min=140 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=140
+C5vK4            n= 9 D= 8 r=312 Pi-min=100 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=100
+C5vK4            n= 9 D= 8 r=222 Pi-min=150 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=150
+C5vC5vK2         n=12 D=11 r=322 Pi-min=780 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=780
+C5vC5vK2         n=12 D=11 r=412 Pi-min=150 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=150
+C5[K3]           n=15 D= 8 r=322 Pi-min=4860 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0 first refills of a sequence=118 refills, club with 2 vertices=236
+C5[K3]           n=15 D= 8 r=412 Pi-min=1620 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+C5vC5vK3         n=13 D=12 r=332 Pi-min=80 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=80
+C7vC5vK3         n=15 D=14 r=332 Pi-min=56 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=56
+C5vK6            n=11 D=10 r=332 Pi-min=700 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=700
+MoservK5         n=12 D=11 r=332 Pi-min=200 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+GrotzschvK5      n=16 D=15 r=332 Pi-min=200 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=200
+C5vC5vC5         n=15 D=12 r=332 Pi-min=30 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=30
+C5[22221]        n= 9 D= 5 r=112 Pi-min=136 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+C5[22221]vK2     n=11 D=10 r=312 Pi-min=132 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+C5[22221]vK2     n=11 D=10 r=222 Pi-min=396 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+C5[22221]vC5     n=14 D=11 r=322 Pi-min=86 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=30
+C5[22221]vC5     n=14 D=11 r=412 Pi-min=60 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=60
+C5[22221]vK4     n=13 D=12 r=332 Pi-min=48 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+C5[22221]vC5vK1  n=15 D=14 r=332 Pi-min=12 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+C5[22223]        n=11 D= 6 r=212 Pi-min=504 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0 first refills of a sequence=71 refills, club with 2 vertices=87
+C5[32323]        n=13 D= 7 r=312 Pi-min=648 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0 first refills of a sequence=48 refills, club with 2 vertices=84
+C5[32323]        n=13 D= 7 r=222 Pi-min=2754 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0 first refills of a sequence=186 refills, club with 2 vertices=272
+C5[22223]vK1     n=12 D=11 r=312 Pi-min=112 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+C5[22223]vK1     n=12 D=11 r=222 Pi-min=408 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+C5[32323]vK1     n=14 D=13 r=322 Pi-min=630 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+C5[32323]vK1     n=14 D=13 r=412 Pi-min=90 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+C5[22223]vK3     n=14 D=13 r=332 Pi-min=768 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+C5[32323]vK2     n=15 D=14 r=332 Pi-min=3600 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+C5[22223]vC5     n=16 D=13 r=332 Pi-min=64 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=40
+C5[43433]        n=17 D=10 r=332 Pi-min=13104 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0 first refills of a sequence=287 refills, club with 2 vertices=408
+C5[K3]vK1        n=16 D=15 r=332 Pi-min=2160 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+C7vK6            n=13 D=12 r=332 Pi-min=980 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=980
+C9vK6            n=15 D=14 r=332 Pi-min=1260 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=1260
+C5vMoservK2      n=14 D=13 r=332 Pi-min=20 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=0
+MoservMoservK1   n=15 D=14 r=332 Pi-min=8 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=8
+C7vC7vK3         n=17 D=16 r=332 Pi-min=112 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=112
+C5vC5vK1         n=11 D=10 r=222 Pi-min=250 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=250
+C7vC7vK1         n=15 D=14 r=222 Pi-min=392 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=392
+C9vC7vK1         n=17 D=16 r=222 Pi-min=252 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=252
+C7vK4            n=11 D=10 r=222 Pi-min=210 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=210
+C9vK4            n=13 D=12 r=222 Pi-min=270 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=270
+C7vC5vK2         n=14 D=13 r=322 Pi-min=476 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=476
+C7vK5            n=12 D=11 r=322 Pi-min=420 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=420
+C9vK5            n=14 D=13 r=322 Pi-min=540 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=540
+C7vMoser         n=14 D=11 r=222 Pi-min=70 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=70
+C7vMoser         n=14 D=11 r=312 Pi-min=14 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=14
+C7vMoservK1      n=15 D=14 r=322 Pi-min=98 :: Pi-min partitions whose P3 has a path component with >= 4 vertices=98
+== TOTALS named 300: 62 (graph, r) instances, 12s ==
+  G tests r_j=1                                                               154
+  G tests r_j=2                                                               4172
+  G tests r_j=3                                                               14964
+  G4 tests                                                                    5340
+  L5A corollary tests                                                         14984
+  L5A tests                                                                   23462
+  NN skipped (unbounded member)                                               4721
+  NN tests                                                                    3989
+  PIN tests r=1                                                               3114
+  PIN tests r=2                                                               34641
+  PIN tests r=3                                                               37936
+  Pi-min partitions whose P3 has a path component with >= 4 vertices          8770
+  entries into a never-active P3 component with 2 vertices                    2368
+  entries into a never-active P3 component with >=4 vertices                  1116
+  exits from cycles of length 3                                               2739
+  exits from cycles of length >=5                                             1116
+  first refills of a sequence                                                 710
+  instances r=112                                                             1
+  instances r=212                                                             9
+  instances r=222                                                             13
+  instances r=312                                                             8
+  instances r=322                                                             8
+  instances r=332                                                             19
+  instances r=412                                                             4
+  moves                                                                       30394
+  partitions                                                                  46132
+  partitions with active cycle >= 5 (v = a)                                   2429
+  refills, club with 2 vertices                                               1087
+  states                                                                      30394
+  stop: exhausted P3 cycle of length 3                                        377
+  stop: exhausted component in a non-P3 part                                  5323
+  stop: no legal exit from cycle                                              339
+  stop: no legal move (unbounded degrees)                                     4761
+  walks                                                                       10800
+violations and exhaustion records: 0

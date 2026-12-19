@@ -1,0 +1,58 @@
+/usr/local/lib/python3.13/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+== TOTALS random 12 100000 13 200 520: 9751 (graph, r) instances, 520s ==
+    long refills twin                                                         4
+  G control: d_j(e) > r_j and n has < 2 (lemma silent)                        380
+  G tests r_j=1                                                               6766
+  G tests r_j=2                                                               1708
+  G tests r_j=3                                                               2340
+  G tests r_j=4                                                               1240
+  G tests r_j=5                                                               450
+  G tests r_j=6                                                               60
+  G tight (exactly 2)                                                         1589
+  G4 tests                                                                    4032
+  G4 tight (exactly 1)                                                        120
+  L5A corollary tests                                                         59651
+  L5A tests                                                                   132016
+  NN skipped (unbounded member)                                               10549
+  NN tests                                                                    13672
+  PIN tests r=1                                                               69640
+  PIN tests r=2                                                               28124
+  PIN tests r=3                                                               9152
+  PIN tests r=4                                                               3310
+  PIN tests r=5                                                               822
+  PIN tests r=6                                                               63
+  Pi-min partitions whose P3 has a path component with >= 4 vertices          106606
+  Rb tests                                                                    4
+  entries into a never-active P3 component with 2 vertices                    12227
+  entries into a never-active P3 component with >=4 vertices                  5591
+  exits from cycles of length 3                                               10415
+  exits from cycles of length >=5                                             4281
+  first refills of a sequence                                                 194
+  first refills of a sequence on a long club                                  4
+  instances r=112                                                             1429
+  instances r=12                                                              649
+  instances r=212                                                             1654
+  instances r=22                                                              1429
+  instances r=222                                                             785
+  instances r=312                                                             785
+  instances r=32                                                              1654
+  instances r=322                                                             163
+  instances r=332                                                             23
+  instances r=412                                                             163
+  instances r=42                                                              785
+  instances r=422                                                             23
+  instances r=512                                                             23
+  instances r=52                                                              163
+  instances r=62                                                              23
+  moves                                                                       511953
+  partitions                                                                  149846
+  partitions with active cycle >= 5 (v = a)                                   5500
+  refills, club with 2 vertices                                               190
+  refills, club with >=4 vertices                                             4
+  states                                                                      511953
+  stop: exhausted component in a non-P3 part                                  129480
+  stop: no legal exit from cycle                                              3316
+  stop: no legal move (unbounded degrees)                                     518004
+  walks                                                                       650800
+violations and exhaustion records: 0

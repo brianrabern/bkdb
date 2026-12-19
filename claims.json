@@ -936,10 +936,11 @@
    "size-first-potential"
   ],
   "files": [
-   "research/swap/hist/CANONICAL.md"
+   "research/swap/hist/CANONICAL.md",
+   "research/swap/agents/referee/REPORT5.md"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Argued by one author, read by nobody. Sections 1-2 of CANONICAL.md. Uses: each vertex moves once, S3F, the odd-cycle structure of the active component. The rule gives up the choice of the exit that R2 used."
+  "notes": "Argued by one author, read by nobody. Sections 1-2 of CANONICAL.md. Uses: each vertex moves once, S3F, the odd-cycle structure of the active component. The rule gives up the choice of the exit that R2 used. Referee agent, 2026-12-18 (research/swap/agents/referee/REPORT5.md): read as correct, given the start convention (the initial vertex is placed in a 3-part and counted as moved); not a human reading."
  },
  {
   "slug": "waiting-mate-swap",
@@ -950,10 +951,11 @@
    "size-first-potential"
   ],
   "files": [
-   "research/swap/hist/CANONICAL.md"
+   "research/swap/hist/CANONICAL.md",
+   "research/swap/agents/referee/REPORT5.md"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Lemma G is the two-swap Lemma S in one position (sigma comparison at equal |S3|). Argued, not read."
+  "notes": "Lemma G is the two-swap Lemma S in one position (sigma comparison at equal |S3|). Argued, not read. Referee agent, 2026-12-18 (research/swap/agents/referee/REPORT5.md): read as correct, given the start convention (the initial vertex is placed in a 3-part and counted as moved); not a human reading."
  },
  {
   "slug": "all-swap-chain-impossible",
@@ -966,10 +968,11 @@
   "files": [
    "research/swap/hist/CANONICAL.md",
    "research/swap/hist/scen.py",
-   "research/swap/hist/logs/PURE4_M20.log"
+   "research/swap/hist/logs/PURE4_M20.log",
+   "research/swap/agents/referee/REPORT5.md"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Computed for L = 4 (scen.py PURE4): INFEASIBLE in round 0 from facts alone at M = 20 and 28; with HIST_CONSEC=1 the moments S0+S7+S9 suffice; needs Lemma S and S3F at E. Does not cover histories with other moves between an exit and its refill."
+  "notes": "Computed for L = 4 (scen.py PURE4): INFEASIBLE in round 0 from facts alone at M = 20 and 28; with HIST_CONSEC=1 the moments S0+S7+S9 suffice; needs Lemma S and S3F at E. Does not cover histories with other moves between an exit and its refill. Referee agent, 2026-12-18 (research/swap/agents/referee/REPORT5.md): read as correct, given the start convention (the initial vertex is placed in a 3-part and counted as moved); not a human reading."
  },
  {
   "slug": "forced-refill-level-one",
@@ -1014,10 +1017,11 @@
   ],
   "files": [
    "research/swap/hist/CANONICAL.md",
-   "research/swap/hist/logs/LemmaH_M18.log"
+   "research/swap/hist/logs/LemmaH_M18.log",
+   "research/swap/agents/referee/REPORT5.md"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Argued by one author, read by nobody (CANONICAL.md section 8). Computed for the two fully determined scenarios the proof of Lemma H reduces to (INFEASIBLE in round 0, one implementation); the reduction itself is by hand. Uses the Pin: a vertex moving into a 3-part has exactly three neighbours there, a K3 full component."
+  "notes": "Argued by one author, read by nobody (CANONICAL.md section 8). Computed for the two fully determined scenarios the proof of Lemma H reduces to (INFEASIBLE in round 0, one implementation); the reduction itself is by hand. Uses the Pin: a vertex moving into a 3-part has exactly three neighbours there, a K3 full component. Referee agent, 2026-12-18 (research/swap/agents/referee/REPORT5.md): read as correct, given the start convention (the initial vertex is placed in a 3-part and counted as moved); not a human reading."
  },
  {
   "slug": "closure-skeleton-consistent",
@@ -1043,10 +1047,11 @@
    "size-first-potential"
   ],
   "files": [
-   "research/swap/hist/CANONICAL.md"
+   "research/swap/hist/CANONICAL.md",
+   "research/swap/agents/referee/REPORT5.md"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Argued by one author, read by nobody, NOT computed: the history engine has no two-step exchanges (an exchange followed by Lemma 4 in the result), and its CLEAN result for scenario CLO does not test this. Does not use Lemma H or the twin assumption. Check first: Lemma 4 in a partition reached by a sigma-neutral exchange, and the edge count of the exchange."
+  "notes": "Argued by one author, read by nobody, NOT computed: the history engine has no two-step exchanges (an exchange followed by Lemma 4 in the result), and its CLEAN result for scenario CLO does not test this. Does not use Lemma H or the twin assumption. Check first: Lemma 4 in a partition reached by a sigma-neutral exchange, and the edge count of the exchange. Referee agent, 2026-12-18 (research/swap/agents/referee/REPORT5.md): read as correct, given the start convention (the initial vertex is placed in a 3-part and counted as moved); not a human reading."
  },
  {
   "slug": "sigma-exchange-engine",
@@ -1074,10 +1079,11 @@
   "files": [
    "research/swap/hist/CANONICAL.md",
    "research/swap/hist/logs/CLO_Ib_P4_round0.log",
-   "research/swap/hist/logs/CLO_Ib_P4_full_round0.log"
+   "research/swap/hist/logs/CLO_Ib_P4_full_round0.log",
+   "research/swap/agents/referee/REPORT5.md"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Argued by one author, read by nobody. Uses the component form of Lemma 5(a): with exactly 4 neighbours in a 3-part, three lie in one component. Computed for one sub-case only (four-moment skeleton, B on four vertices whole at the last cycle, all neighbours of e and n named): every placement INFEASIBLE in round 0, the last 15 only with the component form of Lemma 5(a) added to the engine that day. The configuration left in the other order is excluded by Proposition F (path-club-not-exhausted-twin)."
+  "notes": "Argued by one author, read by nobody. Uses the component form of Lemma 5(a): with exactly 4 neighbours in a 3-part, three lie in one component. Computed for one sub-case only (four-moment skeleton, B on four vertices whole at the last cycle, all neighbours of e and n named): every placement INFEASIBLE in round 0, the last 15 only with the component form of Lemma 5(a) added to the engine that day. The configuration left in the other order is excluded by Proposition F (path-club-not-exhausted-twin). Referee agent, 2026-12-18 (research/swap/agents/referee/REPORT5.md): read as correct, given the start convention (the initial vertex is placed in a 3-part and counted as moved); not a human reading."
  },
  {
   "slug": "path-club-not-exhausted-twin",
@@ -1092,10 +1098,11 @@
   "files": [
    "research/swap/hist/CANONICAL.md",
    "research/swap/hist/logs/LEFT_M16.log",
-   "docs/STOCKTAKE_2026-12-18.md"
+   "docs/STOCKTAKE_2026-12-18.md",
+   "research/swap/agents/referee/REPORT5.md"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Argued by one author in one day; read by nobody. Proposition F computed for the single moment it uses when e has no further neighbour in its former part (INFEASIBLE); with one further neighbour the engine cannot certify the re-homing and the hand argument is the only support. Open: first refill not a twin move (then n may be bound to the club itself and E, F must be redone); the K2-club lemma with long cycles present."
+  "notes": "Argued by one author in one day; read by nobody. Proposition F computed for the single moment it uses when e has no further neighbour in its former part (INFEASIBLE); with one further neighbour the engine cannot certify the re-homing and the hand argument is the only support. Open: first refill not a twin move (then n may be bound to the club itself and E, F must be redone); the K2-club lemma with long cycles present. Referee agent, 2026-12-18 (research/swap/agents/referee/REPORT5.md): read as correct, given the start convention (the initial vertex is placed in a 3-part and counted as moved); not a human reading. Must-fail test: no power (no path component on 4+ vertices in any size-first partition of C5[K3] and five relatives)."
  },
  {
   "slug": "path-club-not-exhausted",

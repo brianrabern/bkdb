@@ -7,7 +7,13 @@ Setting as in `../SIZE_FIRST.md`: size-first potential Π (|S3| maximum, then σ
 (3-colourable) and P3 = S3 (bipartite), rule S3F (P3 is entered from an active K4 only if no unmoved member has
 exactly 3 neighbours in the other 3-part), every vertex moves once.
 
-## 1. Two facts that hold for any rules
+**Start convention (added after the referee's report, G1).** The initial uncoloured vertex is first placed in a
+3-part where it has exactly 3 neighbours (one exists) and is counted as moved. So every active K4 contains a moved
+arrival, and every vertex entering P3 comes out of such a K4. Without this, three cases are not covered: a first K4
+whose fourth vertex is unmoved, mode II after that vertex has left, and a first entrant with no K4 behind it. That
+this convention is compatible with the 3-part Lemma 9 and the K2-club lemma has not been checked.
+
+## 1. Two facts that hold under S3F, whatever the exit rule
 
 **Named neighbourhood.** Let ε enter P3 from the active K4 E ⊂ P_a, landing between the ends o, o′ of a path
 component of P3. S3F fails at E and ε is unmoved, so ε has 3 neighbours in P_a, at least 4 in P_b, 2 in P3: degree
@@ -175,7 +181,7 @@ leave that K4, i.e. it entered P3 immediately.
 
 **Activations of n's component.** Let {u, n, np} (or its later form) be active at some τ ∈ (t0, T) with n unmoved.
 |S_n(τ)| ≤ 3 by degree. S_n = {e, b_i} is impossible (e and b_i lie in different components of P3, so n could be
-coloured). S_n = {e, x_{L−1}} occurs only after c_L has left: that is the exhausting moment. In the other cases
+coloured). S_n = {e, x_{L−1}} occurs only after c_L has left; then n has profile (3,4,2) and enters, unless S3F moves another unmoved member (np) to P_1 first, in which case n stays (corrected after the referee's report, E2). In the other cases
 |S_n| = 3, n has profile (3,3,3), S3F applies, and n survives unmoved only if another unmoved member with exactly
 three neighbours in P_1 is moved there instead. In particular after x_{L−1} has entered, n's component is never
 active while both b1 and b2 are in P3.
@@ -185,7 +191,7 @@ fails, so np has exactly two P3-neighbours, the ends of one path component; e is
 both mates close the same leftover. After n has entered, e has the neighbours u, np in the K3 component
 {u_T, u, np}, so e ~ u_T (6a). u_T is not c_1 (moved long before), not c_L (it would be adjacent to n, Lemma H).
 Hence **u_T is one of the four P_1-neighbours w of e, and {e, n, np, u, w} is a K5.** Counting N(n) at that
-moment, b1 and b2 are both in P_1.
+moment, b1 and b2 are both in P_1 (this count assumes e is joined to the last K4, as it is in mode II; in general a b_i can arrive at n's club: referee, E3).
 
 So the first exhaustion of a canonically consumed club (with a twin first refill) has this shape: a second club B
 is drained at both ends before T, the vertices b1, b2 end in P_1 in K3 components, and either the last K4 contains
@@ -342,7 +348,7 @@ it has at most 2 neighbours; that case rests on the second bullet above.
 
 ## 12. The statement reached
 
-**Theorem T (argued by one author; unread; parts computed).** Let G be 9-critical with Δ = 9, with a size-first
+**Theorem T (argued; §1–§12 read by a referee agent, no error found given the start convention; parts computed).** Let G be 9-critical with Δ = 9, the start convention in force, with a size-first
 (3,3,2) partition, and run a move sequence under S3F, the K2 preference (§8) and canonical exit (§2). Let a fresh
 path club on L ≥ 4 vertices be entered, and suppose its first refill is a twin move (x_1 ~ c_1). Then the club is
 never exhausted.
@@ -402,8 +408,28 @@ ends are joined to W; a consistent candidate when c_L is not (so rule C′ is do
 **Theorem T′ (argued, unread).** Under S3F, the K2 preference and canonical exit with rule C′, in a size-first
 partition of a 9-critical graph with Δ = 9, no path club on L ≥ 4 vertices is ever exhausted.
 
+## 15. Referee report (agent, 2026-12-18; `../agents/referee/REPORT5.md`)
+
+An independent agent read §1–§12 line by line (not §14, written while it worked).
+* **Verdict:** no step of Lemma R → Lemma H → Proposition D → Propositions E, F could be broken. Lemma G,
+  Proposition C, the Pin, the component form of Lemma 5(a) and the case analysis of §11 are read as correct and
+  exhaustive.
+* **Gap G1:** the note assumed every K4 has a moved arrival. Fixed by the start convention above; its compatibility
+  with the other lemmas of the programme is open.
+* **Errors E2, E3:** two sentences of §8, neither used later; corrected in place.
+* **Must-fail test:** §1–§4 carry over verbatim to (3,2,2) at Δ = 8 and (2,2,2) at Δ = 7 and are harmless there;
+  §8–§11 need K4/K3 clubs in both other parts, so only (3,3,2). In C5[K3] and five relatives no size-first
+  partition has a P3 path component on 4 or more vertices, so the theorem is vacuous there: **the test has no power
+  against §8–§11.**
+* **Computed by the referee (own code):** on 324,142 size-first partitions, 0 violations of the Pin (292,981
+  tests), of Lemma 5(a) (266,316) and of Lemma G (44,320, of which 2,962 tight); on partitions that are not
+  σ-minimum Lemma G fails 1,433 times (so the test is not vacuous). 1,261,400 rule-following walks: 0 exhaustions,
+  only 4 refills of a long club, and the hypothesis of Proposition D never occurred. Four engine runs reproduced.
+* **Not verified by computation:** Lemma H, Propositions D, E, F, the Parity Lemma, Lemma R(c). They rest on two
+  readings (author, referee agent) and no instance.
+
 ## 15. Next
 
-1. The referee's report on §1–§12 (`../agents/referee/REPORT5.md`) and a reading of §14.
+1. A reading of §14 (Lemma H′, rule C′), which the referee did not see.
 2. The K2-club lemma with long cycles present and under these rules (`docs/STOCKTAKE_2026-12-18.md`).
 3. That S3F, the K2 preference, canonical exit and rule C′ can always be followed together.
