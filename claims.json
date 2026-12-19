@@ -1193,7 +1193,9 @@
    "research/swap/hist/logs/k2x_kc.log",
    "research/swap/hist/logs/k2x_kc2.log",
    "research/swap/hist/logs/k2x_kd_I8.log",
-   "research/swap/hist/logs/k2x_kd_II17.log"
+   "research/swap/hist/logs/k2x_kd_II17.log",
+   "research/swap/hist/logs/k2x_final3.log",
+   "research/swap/hist/logs/k2x_kc_trace.log"
   ],
   "source": "this project, 2026-12-18",
   "notes": "Computed with one implementation (k2x.py on hist.py with floats), read by nobody; the reduction to cases is argued. Not a proof of the K2 lemma: the 20 cases need the history between the listed moments (arrival feeders, including out of a long cycle). Hand inputs: at most 3 activations of a 3-part club, corollary D4 in pattern I, start convention, S3F. Negative: consecutive links and two candidate rules for the exit from a triangle remove none of the 20. Float self-test: 0 disagreements on 16 placements. Independent of the lost code of lemma9p-K2-club. Second pass, 2026-12-19 early: one implementation, read by nobody; three of the quick refutations traced by hand. In four of the five cases left a and b join the same club, which is not modelled yet. Third pass, 2026-12-19 day: one implementation, read by nobody. The splits into sub-cases (K2X.md section 9(h), (j)) and the reduction to 189 cases are argued by hand; an omitted coincidence of roles would be a hole no computation shows. The decisive sub-case of I 8, II 13, II 62 also has a hand proof from Lemma 6(a) (K2X.md 9(j)); II 17 and one sub-case of II 62 are computation only. Not re-run as a whole with the final engine; no second implementation."

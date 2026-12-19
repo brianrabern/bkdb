@@ -1,0 +1,33 @@
+I8 mid None {'var': 'i', 'ids': {'w1': 1}, 'chain': 2} -> INFEASIBLE 133.0s
+I8 mid None {'var': 'ii'} -> INFEASIBLE 3.1s
+I8 mid None {'var': 'ii', 'ids': {'w1': 2}, 'chain': 2} -> INFEASIBLE 2.6s
+II13 mid None {'var': 'i', 'ids': {'w1': 2}, 'chain': 3, 'kb': 'w1'} -> INFEASIBLE 2.1s
+II13 mid None {'var': 'ii'} -> INFEASIBLE 3.2s
+II13 mid None {'var': 'ii', 'ids': {'w1': 3}, 'chain': 3} -> INFEASIBLE 2.6s
+II13 mid None {'var': 'i', 'ids': {'w1': 2}} -> INFEASIBLE 2.1s
+II62 mid 2 {'var': 'i', 'ids': {'w1': 2}, 'chain': 'd', 'kb': 'w1'} -> INFEASIBLE 2.7s
+II62 mid 2 {'var': 'i', 'ids': {'w2': 2}} -> INFEASIBLE 2.7s
+II62 mid 2 {'var': 'i', 'ids': {'w1': 2, 'w2': 3}, 'chain': 'd', 'kb': 'w1'} -> INFEASIBLE 2.3s
+II62 mid 2 {'var': 'ii'} -> INFEASIBLE 4.4s
+II62 mid 2 {'var': 'ii', 'ids': {'w1': 3}, 'chain': 'd'} -> INFEASIBLE 3.6s
+II62 mid 2 {'var': 'ii', 'ids': {'w2': 3}} -> INFEASIBLE 4.0s
+II62 mid 2 {'var': 'i', 'ids': {'w1': 2}} -> INFEASIBLE 2.9s
+II62 mid 2 {'var': 'i', 'ids': {'w1': 2, 'w2': 3}} -> INFEASIBLE 2.4s
+II17 mid 2 {'var': 'i', 'ids': {'s1': 1}} -> INFEASIBLE 11.6s
+II17 mid 2 {'var': 'ii'} -> INFEASIBLE 4.1s
+II17 mid 2 {'var': 'ii', 'ids': {'s1': 1}} -> INFEASIBLE 3.4s
+II17 mid 2 {'var': 'ii', 'ids': {'s1': 2}} -> INFEASIBLE 3.3s
+II17 mid 2 {'var': 'ii', 'ids': {'s1': 1, 's2': 2}} -> INFEASIBLE 2.8s
+I8C mid None {'var': 'i', 'noc3': True} -> INFEASIBLE 3.8s
+I8C mid None {'var': 'i', 'kc': 'pre'} -> INFEASIBLE 3.1s
+II13C mid None {'var': 'i', 'noc3': True} -> INFEASIBLE 3.8s
+II13C mid None {'var': 'i', 'kc': 'pre'} -> INFEASIBLE 3.2s
+II62C mid 2 {'var': 'i', 'noc3': True} -> INFEASIBLE 5.7s
+II62C mid 2 {'var': 'i', 'kc': 'pre'} -> INFEASIBLE 4.8s
+II62C mid 2 {'var': 'i', 'kc': 'post'} -> INFEASIBLE 4.2s
+II62C mid 2 {'var': 'i', 'kc': 'post', 'xid': 'g2'} -> INFEASIBLE 5.5s
+II17C mid 2 {'var': 'i', 'noc3': True} -> INFEASIBLE 3.1s
+II17C mid 2 {'var': 'i', 'kc': 'pre'} -> INFEASIBLE 12.8s
+II17C mid 2 {'var': 'i', 'kc': 'post'} -> INFEASIBLE 11.6s
+II17C mid 2 {'var': 'i', 'kc': 'pre', 'xid': 's1'} -> INFEASIBLE 5.1s
+II17C mid 2 {'var': 'i', 'kc': 'post', 'xid': 's1'} -> INFEASIBLE 5.0s

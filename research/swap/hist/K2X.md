@@ -349,5 +349,7 @@ been listed (the third activation of C), not a deeper search.
   (`logs/k2x_kc_trace.log`).
 * Engine self-tests after today's changes: `logs/vm_selftest.log`, `logs/tie_selftest2.log`,
   `logs/float_selftest2.log` (0 disagreements), `logs/hist_selftest2.log` (no false report).
+* All 33 sub-cases of (h) and (j) other than the four "variant i, no listed role in C" runs were re-run with the
+  final code in one go: 33 of 33 refuted (`logs/k2x_final3.log`).
 * The 189 cases have not been re-run as a whole with today's engine. The 184 earlier refutations do not use
   virtual moves and stand as they were; more facts can only refute more.
