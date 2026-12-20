@@ -30,7 +30,9 @@ Axioms used by the theorems: `propext`, `Classical.choice`, `Quot.sound` (the st
 In `Exchange.lean` sizes are compared by injections (`Emb A B`: A injects into B), so no counting and no Mathlib
 is needed; `IsMin` is the size-first minimum in that form, and finiteness enters only as `DFin` (an injective
 self-map of a subset is onto it). For a finite graph this is the minimum of the notes; that equivalence is not
-formalised. Lemma 4 itself is an input to the virtual move, not proved.
+formalised. Lemma 4 itself is an input to the virtual move, not proved. The same text is the library folder
+`formal/Konigsberg/Areas/Coloring/Mozhan` of the Konigsberg repository, where the pinned Lean 4.31.0 toolchain
+builds it and the axiom gate covers 17 of its theorems (CI on `48e3ed4`, 20 December 2026 UTC).
 
 The first three files are the colouring facts that need no minimality. The proof of 6(a) is simpler than the one in
 `research/swap/hist/K2X.md` §9(f): the triangle keeps its colours, u takes the colour of x3, and everywhere else in
