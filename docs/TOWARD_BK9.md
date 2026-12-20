@@ -142,3 +142,56 @@ coloured differently in every 3-colouring of R. This is `Optimal.degIn_J_le_six`
 `Optimal.not_colOn_cross_of_six` of `Cross.lean` without the K6-free hypothesis and for all of A, at the price
 of a different optimum. Not in Lean (their `Optimal` is defined with the fixed cost). It does not by itself
 settle the open lemma of `docs/FOR_K6_FREE.md` §4.
+
+## 8. An attack plan around the K7 (20 December, later still)
+
+Reported by the author of `proofs/k6-free`, as Lean-verified; **not seen or checked by us**: a counterexample G of
+minimum order and, among those, maximum number of edges contains a K7, call it Q, all of whose vertices have
+degree 9, and either Q lies in a K8 or every vertex outside Q has at most three neighbours in Q. If that
+stands, **the conjecture at Δ = 9 is equivalent to: this configuration cannot occur in such a G.** Everything
+below is aimed at that one statement. All of it is **argued**, by hand, unless marked.
+
+**(1) What non-colourability says at Q.** Every vertex of Q has exactly three neighbours outside Q. Let φ be an
+8-colouring of G − Q and L(q) the colours not on the three outside neighbours of q, so |L(q)| ≥ 5. φ extends
+to G exactly when the lists have distinct representatives. By Hall's theorem, since G has no 8-colouring:
+
+> For every 8-colouring of G − Q, either **two colours are each seen by all seven vertices of Q**, or **six
+> vertices of Q see the same three colours**.
+
+In the first case at least 14 of the 21 edges leaving Q go to two colour classes, and each of those classes
+needs at least three outside vertices (an outside vertex meets at most three members of Q). If Q lies in a K8,
+the same argument on the K8 gives: one colour seen by all eight, or seven vertices seeing the same two colours.
+This is the whole content of "G is not 8-colourable" as seen from Q, and it must survive every Kempe change in
+G − Q. It is finite and local, and is the natural first thing to put in Lean.
+
+**(2) Constraints available at the same spot.**
+* Edge-maximality: any two non-adjacent vertices of degree 8 would force a K9 minus an edge; so the vertices of
+  degree 8 form a clique (§6) and almost every outside neighbour of Q has degree 9.
+* Minimum order: identifying two non-adjacent vertices x, y with |N(x) ∪ N(y)| ≤ 9 gives a smaller graph with
+  χ ≥ 9 and Δ ≤ 9, which must then contain K9. So such a pair forces a K8 inside N(x) ∪ N(y).
+* Cranston–Rabern (quoted): a vertex outside a K8 has at most four neighbours in it. Their equivalent form
+  (quoted): the conjecture holds if every graph with χ = Δ = 9 contains K3 ∨ E6. **If** the minimal object can
+  also be taken K3 ∨ E6-free (this is how their equivalence is proved for their notion of minimal
+  counterexample; whether it is compatible with "minimum order, maximum edges" has to be checked), then every
+  triangle of Q has at most one common neighbour outside Q, and no outside vertex has three neighbours in a K8
+  containing Q.
+* Rabern (quoted, arXiv 1209.3646 and thesis): the conjecture holds when every vertex lies in a large enough
+  clique; in a counterexample some vertex lies in no K8.
+* Hitting sets (from memory, to be checked: King's lemma needs ω > 2(Δ + 1)/3, which is ω ≥ 7 at Δ = 9): a
+  stable set S meeting every maximum clique. Then §2 applies to G − S.
+* Partition lens: for h ∈ Q, split an 8-colouring of G − h into the six colours on Q − h and the other two.
+  The three outside neighbours of h must carry both of the other two colours, for every h and every colouring.
+  With an optimal (6,2) state in which Q − h lies on the 6-colour side, all 21 outside edges of Q go to the
+  bipartite side and each vertex of Q closes an odd cycle there.
+
+**(3) Order of work.**
+1. Verify the reported K7 statement and its strengthening on a clean runner, as was done for K6.
+2. Lean: the Hall statement of (1), in both forms.
+3. Decide the compatibility question about K3 ∨ E6-freeness. If it holds, add the two consequences above.
+4. Enumerate how the 21 edges can leave Q (each outside vertex takes 1, 2 or 3; triangles of Q with a common
+   outside neighbour) and, for each pattern, run the Kempe argument: starting from the two colours seen by all
+   of Q, exchange one of them with a third colour on the component of an outside neighbour; the alternative of
+   (1) has to hold again. The patterns are finitely many; the exchanges are where a computer search or an
+   exhaustive Lean case split belongs.
+5. Only if 4 leaves a residue: bring in the second neighbourhood, where the vertices are again of degree 9
+   outside a set of at most 28 (§6).
