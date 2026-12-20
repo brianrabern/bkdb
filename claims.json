@@ -1257,10 +1257,11 @@
    "research/swap/hist/logs/vm_selftest.log",
    "research/swap/hist/logs/tie_selftest2.log",
    "research/swap/hist/K2X.md",
-   "research/swap/agents/referee/REPORT7_NOGOODS.md"
+   "research/swap/agents/referee/REPORT7_NOGOODS.md",
+   "lean/BK/Exchange.lean"
   ],
   "source": "this project, 2026-12-19; it is a legal move of Cranston-Rabern's sequence that the rules did not choose",
-  "notes": "Argued by one author, read by nobody. Self-test at depth 2 on the 8 non-8-colourable test graphs: no report on 1,787 size-maximum sigma-minimum partitions, a report on each of 4,253 size-maximum partitions that are not sigma-minimum, 68,406 moves looked at. Lemma 6(a) after a move and F6 after a tie never fired in the test (dense graphs), so the test does not exercise them; they are the same statements as the model facts 6a and F6. Decides I 4 of the K2 computation, and II 13, II 62 a second way. 2026-12-19 evening: referee report 7 (research/swap/agents/referee/REPORT7_NOGOODS.md) found four unsound clause constructions in hist.py (absent ghost or pool vertex as a mover; edge between two re-homed hidden floats; non-edges inside P3 of a tie view; a cache key without the moment), each demonstrated on a true partition of a real graph. Fixed the same day; clause self-test research/swap/hist/clause_selftest (0 of about 130,000 clauses falsified after the fix, 3,979 of 18,756 before). Refutations that needed cuts and were computed before the fix must be re-run before they are cited."
+  "notes": "Argued by one author, read by nobody. Self-test at depth 2 on the 8 non-8-colourable test graphs: no report on 1,787 size-maximum sigma-minimum partitions, a report on each of 4,253 size-maximum partitions that are not sigma-minimum, 68,406 moves looked at. Lemma 6(a) after a move and F6 after a tie never fired in the test (dense graphs), so the test does not exercise them; they are the same statements as the model facts 6a and F6. Decides I 4 of the K2 computation, and II 13, II 62 a second way. 2026-12-19 evening: referee report 7 (research/swap/agents/referee/REPORT7_NOGOODS.md) found four unsound clause constructions in hist.py (absent ghost or pool vertex as a mover; edge between two re-homed hidden floats; non-edges inside P3 of a tie view; a cache key without the moment), each demonstrated on a true partition of a real graph. Fixed the same day; clause self-test research/swap/hist/clause_selftest (0 of about 130,000 clauses falsified after the fix, 3,979 of 18,756 before). Refutations that needed cuts and were computed before the fix must be re-run before they are cited. 2026-12-19 night: the step from Lemma 4's conclusion to the new partition being a size-first minimum is Lean-checked (lean/BK/Exchange.lean, BK.virtual_move0, BK.virtual_move1; claim exchange-lemmas-lean). Lemma 4 itself is an input there, and so are the partition-level facts then applied to the new partition."
  },
  {
   "slug": "lemma6a-colouring",
@@ -1281,5 +1282,21 @@
   ],
   "source": "Cranston and Rabern, arXiv 1305.3526, Lemmas 5(a), 6(a); this direct proof 2026-12-19",
   "notes": "Argued by one author, read by nobody. Six lines. It is the model fact 6a, which decides the last sub-cases of the K2 computation at round 0. 2026-12-19: checked with Z3 as SMT queries over uninterpreted sorts (lean/lemma6a_z3.py: unsat, hypotheses satisfiable), in a simpler form with an arbitrary colour set. Later the same day: Lean-checked. lean/BK/Lemma6a.lean (BK.lemma_6a) and lean/BK/Static.lean (component form of Lemma 5(a), the degree bounds) compile with no error and no sorry in core Lean 4 built from source at v4.37.1 (bootstrap compiler, version string 4.37.0-pre); axioms propext, Classical.choice, Quot.sound; lean/check.log. Not yet repeated with an official release binary. This verifies these colouring lemmas only, not the K6 chain. 2026-12-20 (UTC): the same proofs, as the Konigsberg entry Literature/Coloring/CranstonRabern_PartitionColoringLemmas, compile with the official Lean 4.31.0 toolchain in that repository's CI (GitHub run 50567764190, commit b80874e: lake build of 1509 jobs and the live axiom gate, which compares #print axioms with the recorded three). The files in lean/ here have not themselves been run through an official binary."
+ },
+ {
+  "slug": "exchange-lemmas-lean",
+  "status": "computer-verified",
+  "statement": "Exchanges in a size-first minimum (3,3,2) partition, in core Lean 4 with minimality stated by injections (Emb A B: A injects into B; IsMin: Pb injects into no smaller Pb, and among partitions whose Pb is as large the edges inside parts inject). (1) Exchanging the uncoloured vertex u with a vertex x of a part keeps a size-first minimum when the neighbours of u in the part other than x are matched injectively with neighbours of x in the part and the new part is colourable (exch0_isMin, exch1_isMin, exchb_isMin); the virtual move and the triangle exchange in the bipartite part are instances (virtual_move0, virtual_move1, triangle_exch_b). (2) With finiteness in the form DFin (an injective self-map of a subset is onto it): no such exchange leaves a neighbour of x unmatched (no_lower0, no_lower1, no_lowerb); hence a neighbour of u in a 3-part where u has at most three neighbours has at most two neighbours in that part, and in the bipartite part at most one (nbr_le_two_0, nbr_le_two_1, nbr_le_one_b: the first step of Lemma 4(1)); every vertex of a 3-part has two neighbours in the bipartite part (pb_nbrs_two_0, pb_nbrs_two_1).",
+  "depends": [
+   "lemma6a-colouring"
+  ],
+  "files": [
+   "lean/BK/Exchange.lean",
+   "lean/check.sh",
+   "lean/check.log",
+   "lean/README.md"
+  ],
+  "source": "this project, 2026-12-19; the facts are Cranston-Rabern's (arXiv 1305.3526, section 2) and Mozhan's, the injection form and the proofs are new",
+  "notes": "Compiles with no error and no sorry in core Lean 4 built from source at v4.37.1 (bootstrap compiler); axioms propext, Classical.choice, Quot.sound. Not yet run through an official toolchain: the same text is bk/scratch/Exchange.lean in the Konigsberg repository, with the bridge from mathlib's Finite to DFin, waiting for that repository's CI. What a reader still has to check is the statement: that IsMin by injections is the size-first minimum of the notes (for a finite graph it is: A injects into B iff |A| <= |B|; that equivalence is not formalised), and that Part is the partition of the notes (parts as predicates, colourings by Fin 3, Fin 3, Fin 2). Lemma 4 itself (K4 or odd cycle; needs Brooks' theorem for maximum degree 3) is not formalised. Nothing about move sequences is."
  }
 ]
