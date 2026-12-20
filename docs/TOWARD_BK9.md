@@ -98,3 +98,47 @@ with a contradiction in the count, hence the largest k).
   neighbours in the rest of R that block it. Nothing forces the first alternative. No result.
 * Using the K6 theorem as a black box on subgraphs of a counterexample: gives nothing beyond "every
   non-8-colourable induced subgraph contains K6".
+
+## 6. Two normalisations of a counterexample, and why "s" runs out (20 December, later)
+
+The table of `docs/FOR_K6_FREE.md` §5 is about a 9-critical spanning subgraph G′ (edges deleted). The author of
+`proofs/k6-free` passed on a second table, for a counterexample G of minimum order and, among those, with the
+maximum number of edges (edges added): if every vertex of degree 9 has at most s neighbours of degree 9, the
+order is at most 8, 9, 9, 9, 10, 12, 15, 25 for s = 1, …, 8, and unbounded for s = 9.
+
+**Reproduced (computed), from one fact:** in such a G the vertices of degree 8 form a clique K_l, l ≤ 8. Then each
+has 9 − l neighbours of degree 9, there are l(9 − l) ≤ 20 edges between the two kinds, and
+n ≤ l + l(9 − l)/(9 − s). Maximising over l gives exactly the eight numbers above (for s = 1 after excluding
+K9). We do not know that this is how the table was obtained; it is the count that reproduces it.
+
+**The fact (argued; one quoted lemma).** If x, y have degree 8 and are not adjacent, G + xy has the same order,
+more edges, Δ ≤ 9 and χ ≥ 9, so it is not a counterexample and contains a K9 through x and y. Then G contains a
+K8 (the K9 minus y) and y has seven neighbours in it. Cranston–Rabern (arXiv 1203.5380, quoted): in a
+vertex-critical graph with χ = Δ ≥ 9 of minimum order, a vertex outside a (Δ − 1)-clique has at most four
+neighbours in it.
+
+**Consequences.**
+
+* At most 20 vertices of degree 9 have a neighbour of degree 8. So for n ≥ 29 some vertex of degree 9 has nine
+  neighbours of degree 9: in this normalisation the column s = 9 is not one case among nine, it is every
+  counterexample on at least 29 vertices. A bound for s = 9 is a bound on the order of a counterexample
+  outright. No count of low and high neighbours can give it, and neither can Kostochka–Yancey (the average
+  degree is at least 9 − 8/n, above 8.75).
+* The two tables are about different graphs and do not combine: G is as dense as possible (at most 8 vertices
+  of degree 8), G′ as sparse as possible (at least 0.75n − 4.75 of degree 9, possibly many of degree 8).
+  Degree statements about G say little about G′.
+* What is left in this normalisation is purely local: G is 9-regular outside at most 28 vertices, so the
+  question is which graphs can be the neighbourhood of a vertex all of whose neighbours have degree 9.
+
+## 7. The linear term of the cost is free (argued)
+
+In §2 of the manuscript every comparison is between two states with the same |A| (the hole changes side
+or one vertex is exchanged for one). So the term −2|A| is never used, and the whole of §2 holds at any state
+that minimises e(A) + e(R) among the states with a given |A|. Take |R| as large as possible first, then
+e(A) + e(R) as small as possible. At such a state, for **every** v ∈ A the set R + v is not 3-colourable
+(otherwise v could move and |R| would grow). Hence every vertex of A has at least three neighbours in R, every
+vertex of J has at most six neighbours in J, and every vertex of A with exactly three neighbours in R has them
+coloured differently in every 3-colouring of R. This is `Optimal.degIn_J_le_six` and
+`Optimal.not_colOn_cross_of_six` of `Cross.lean` without the K6-free hypothesis and for all of A, at the price
+of a different optimum. Not in Lean (their `Optimal` is defined with the fixed cost). It does not by itself
+settle the open lemma of `docs/FOR_K6_FREE.md` §4.
