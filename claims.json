@@ -1617,5 +1617,18 @@
   ],
   "source": "read and argued 2026-12-20, one reader, one sitting",
   "notes": "Argued only: not computed, not in Lean, not read by anyone else, and it rests on a reading of a manuscript that was not gone through in full. The O5 component at D = 8 is not excluded. The author of the proof may already have these."
+ },
+ {
+  "slug": "sparse-highs-kostochka-yancey-2026-12-20",
+  "status": "argued",
+  "statement": "(docs/FRAME.md sections 5-8.) (a) At an optimal (k,3) state every vertex of J = A + h has at most k + 1 neighbours in J (k >= 4), by moving a vertex across the sides. (b) For k >= 5, a (k+1)-critical graph with maximum degree at most k + 1 in which every vertex of degree k + 1 has at most one neighbour of degree k + 1 is K_{k+1}; derived from Gallai's theorem on low vertices, the Kostochka-Yancey bound for critical graphs that are not Ore graphs, and the remark that a c-Ore graph other than K_c has a vertex of degree at least c + 1 for c >= 6. (c) A 9-critical graph with maximum degree 9 and no K9 in which every vertex of degree 9 has at most s neighbours of degree 9 has at most 35, 57, 209 vertices for s = 4, 5, 6.",
+  "depends": [
+   "frame-k-r-reading-2026-12-20"
+  ],
+  "files": [
+   "docs/FRAME.md"
+  ],
+  "source": "argued 2026-12-20; Kostochka-Yancey (JCTB 2014; Combinatorica 2018) and Rabern's theorems quoted from abstracts and search extracts",
+  "notes": "Argued only; arithmetic done once by hand; the quoted theorems not checked against the papers. (b) does not yet replace the five-colour lemma of the external proof: that lemma bounds high neighbours of removable vertices of J, (b) needs it for every vertex of a critical subgraph, and the two agree only if J has a single minimal obstruction (not proved). Whether (b) is already in the literature was not checked beyond noticing that the independent case is Kostochka-Rabern-Stiebitz."
  }
 ]
