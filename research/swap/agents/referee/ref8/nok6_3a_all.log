@@ -1,0 +1,206 @@
+I-0 I j=1 a->0 b->0 - | no K6 clause: UNSAT | 4s
+I-1 I j=1 a->0 b->0 w1=a | no K6 clause: UNSAT | 3s
+I-2 I j=1 a->0 b->1 - | no K6 clause: UNSAT | 5s
+I-3 I j=1 a->0 b->1 b=S | no K6 clause: UNSAT | 4s
+I-4 I j=1 a->0 b->1 b=S w1=a | no K6 clause: SAT | 4s
+I-5 I j=1 a->0 b->1 w1=a | no K6 clause: SAT | 6s
+I-6 I j=1 a->1 b->0 - | no K6 clause: UNSAT | 8s
+I-7 I j=1 a->1 b->0 a=S | no K6 clause: UNSAT | 5s
+I-8 I j=1 a->1 b->1 - | no K6 clause: UNSAT | 8s
+I-9 I j=1 a->1 b->1 a=S | no K6 clause: UNSAT | 4s
+I-10 I j=1 a->1 b->1 a=S b=S | no K6 clause: SAT | 5s
+I-11 I j=1 a->1 b->1 b=S | no K6 clause: UNSAT | 4s
+I-12 I j=2 a->0 b->0 - | no K6 clause: UNSAT | 7s
+I-13 I j=2 a->0 b->0 g2=S | no K6 clause: UNSAT | 6s
+I-14 I j=2 a->0 b->0 g2=S w1=a | no K6 clause: UNSAT | 4s
+I-15 I j=2 a->0 b->0 w1=a | no K6 clause: UNSAT | 4s
+I-16 I j=2 a->0 b->1 - | no K6 clause: UNSAT | 7s
+I-17 I j=2 a->0 b->1 b=S | no K6 clause: UNSAT | 6s
+I-18 I j=2 a->0 b->1 b=S g2=S | no K6 clause: UNSAT | 5s
+I-19 I j=2 a->0 b->1 b=S g2=S w1=a | no K6 clause: UNSAT | 3s
+I-20 I j=2 a->0 b->1 b=S w1=a | no K6 clause: UNSAT | 5s
+I-21 I j=2 a->0 b->1 g2=S | no K6 clause: UNSAT | 6s
+I-22 I j=2 a->0 b->1 g2=S w1=a | no K6 clause: UNSAT | 5s
+I-23 I j=2 a->0 b->1 w1=a | no K6 clause: UNSAT | 5s
+I-24 I j=2 a->1 b->0 - | no K6 clause: UNSAT | 10s
+I-25 I j=2 a->1 b->0 a=S | no K6 clause: UNSAT | 5s
+I-26 I j=2 a->1 b->0 a=S g2=S | no K6 clause: UNSAT | 4s
+I-27 I j=2 a->1 b->0 g2=S | no K6 clause: UNSAT | 6s
+I-28 I j=2 a->1 b->1 - | no K6 clause: UNSAT | 7s
+I-29 I j=2 a->1 b->1 a=S | no K6 clause: UNSAT | 4s
+I-30 I j=2 a->1 b->1 a=S b=S | no K6 clause: UNSAT | 4s
+I-31 I j=2 a->1 b->1 a=S b=S g2=S | no K6 clause: SAT | 4s
+I-32 I j=2 a->1 b->1 a=S g2=S | no K6 clause: UNSAT | 3s
+I-33 I j=2 a->1 b->1 b=S | no K6 clause: UNSAT | 4s
+I-34 I j=2 a->1 b->1 b=S g2=S | no K6 clause: UNSAT | 3s
+I-35 I j=2 a->1 b->1 g2=S | no K6 clause: UNSAT | 5s
+II-36 II j=1 a->0 b->0 - | no K6 clause: UNSAT | 4s
+II-37 II j=1 a->0 b->0 w1=S | no K6 clause: UNSAT | 4s
+II-38 II j=1 a->0 b->0 w1=b | no K6 clause: UNSAT | 3s
+II-39 II j=1 a->0 b->1 - | no K6 clause: UNSAT | 8s
+II-40 II j=1 a->0 b->1 w1=S | no K6 clause: UNSAT | 5s
+II-41 II j=1 a->1 b->0 - | no K6 clause: UNSAT | 7s
+II-42 II j=1 a->1 b->0 a=S | no K6 clause: UNSAT | 5s
+II-43 II j=1 a->1 b->0 a=S w1=S | no K6 clause: UNSAT | 4s
+II-44 II j=1 a->1 b->0 a=S w1=b | no K6 clause: SAT | 4s
+II-45 II j=1 a->1 b->0 w1=S | no K6 clause: UNSAT | 5s
+II-46 II j=1 a->1 b->0 w1=b | no K6 clause: SAT | 8s
+II-47 II j=1 a->1 b->1 - | no K6 clause: UNSAT | 6s
+II-48 II j=1 a->1 b->1 a=S | no K6 clause: UNSAT | 4s
+II-49 II j=1 a->1 b->1 a=S w1=S | no K6 clause: SAT | 4s
+II-50 II j=1 a->1 b->1 w1=S | no K6 clause: UNSAT | 4s
+II-51 II j=2 a->0 b->0 - | no K6 clause: UNSAT | 7s
+II-52 II j=2 a->0 b->0 g2=S | no K6 clause: UNSAT | 4s
+II-53 II j=2 a->0 b->0 g2=S w1=a | no K6 clause: UNSAT | 3s
+II-54 II j=2 a->0 b->0 g2=S w1=a w2=S | no K6 clause: UNSAT | 3s
+II-55 II j=2 a->0 b->0 g2=S w1=a w2=b | no K6 clause: UNSAT | 3s
+II-56 II j=2 a->0 b->0 g2=S w2=S | no K6 clause: UNSAT | 4s
+II-57 II j=2 a->0 b->0 g2=S w2=b | no K6 clause: UNSAT | 3s
+II-58 II j=2 a->0 b->0 w1=S | no K6 clause: UNSAT | 5s
+II-59 II j=2 a->0 b->0 w1=S w2=S | no K6 clause: UNSAT | 4s
+II-60 II j=2 a->0 b->0 w1=a | no K6 clause: UNSAT | 4s
+II-61 II j=2 a->0 b->0 w1=a w2=S | no K6 clause: UNSAT | 3s
+II-62 II j=2 a->0 b->0 w1=a w2=b | no K6 clause: UNSAT | 4s
+II-63 II j=2 a->0 b->0 w1=b | no K6 clause: UNSAT | 4s
+II-64 II j=2 a->0 b->0 w1=b w2=S | no K6 clause: UNSAT | 3s
+II-65 II j=2 a->0 b->0 w2=S | no K6 clause: UNSAT | 5s
+II-66 II j=2 a->0 b->0 w2=b | no K6 clause: UNSAT | 4s
+II-67 II j=2 a->0 b->1 - | no K6 clause: UNSAT | 13s
+II-68 II j=2 a->0 b->1 g2=S | no K6 clause: UNSAT | 8s
+II-69 II j=2 a->0 b->1 g2=S w1=a | no K6 clause: UNSAT | 4s
+II-70 II j=2 a->0 b->1 g2=S w1=a w2=S | no K6 clause: UNSAT | 3s
+II-71 II j=2 a->0 b->1 g2=S w2=S | no K6 clause: UNSAT | 4s
+II-72 II j=2 a->0 b->1 w1=S | no K6 clause: UNSAT | 7s
+II-73 II j=2 a->0 b->1 w1=S w2=S | no K6 clause: UNSAT | 4s
+II-74 II j=2 a->0 b->1 w1=a | no K6 clause: UNSAT | 5s
+II-75 II j=2 a->0 b->1 w1=a w2=S | no K6 clause: UNSAT | 5s
+II-76 II j=2 a->0 b->1 w2=S | no K6 clause: UNSAT | 8s
+II-77 II j=2 a->1 b->0 - | no K6 clause: UNSAT | 11s
+II-78 II j=2 a->1 b->0 a=S | no K6 clause: UNSAT | 7s
+II-79 II j=2 a->1 b->0 a=S g2=S | no K6 clause: UNSAT | 4s
+II-80 II j=2 a->1 b->0 a=S g2=S w2=S | no K6 clause: UNSAT | 4s
+II-81 II j=2 a->1 b->0 a=S g2=S w2=b | no K6 clause: SAT | 4s
+II-82 II j=2 a->1 b->0 a=S w1=S | no K6 clause: UNSAT | 5s
+II-83 II j=2 a->1 b->0 a=S w1=S w2=S | no K6 clause: UNSAT | 4s
+II-84 II j=2 a->1 b->0 a=S w1=b | no K6 clause: UNSAT | 5s
+II-85 II j=2 a->1 b->0 a=S w1=b w2=S | no K6 clause: UNSAT | 4s
+II-86 II j=2 a->1 b->0 a=S w2=S | no K6 clause: UNSAT | 4s
+II-87 II j=2 a->1 b->0 a=S w2=b | no K6 clause: UNSAT | 4s
+II-88 II j=2 a->1 b->0 g2=S | no K6 clause: UNSAT | 6s
+II-89 II j=2 a->1 b->0 g2=S w2=S | no K6 clause: UNSAT | 4s
+II-90 II j=2 a->1 b->0 g2=S w2=b | no K6 clause: UNSAT | 7s
+II-91 II j=2 a->1 b->0 w1=S | no K6 clause: UNSAT | 5s
+II-92 II j=2 a->1 b->0 w1=S w2=S | no K6 clause: UNSAT | 4s
+II-93 II j=2 a->1 b->0 w1=b | no K6 clause: UNSAT | 5s
+II-94 II j=2 a->1 b->0 w1=b w2=S | no K6 clause: UNSAT | 4s
+II-95 II j=2 a->1 b->0 w2=S | no K6 clause: UNSAT | 5s
+II-96 II j=2 a->1 b->0 w2=b | no K6 clause: SAT | 6s
+II-97 II j=2 a->1 b->1 - | no K6 clause: UNSAT | 7s
+II-98 II j=2 a->1 b->1 a=S | no K6 clause: SAT | 6s
+II-99 II j=2 a->1 b->1 a=S g2=S | no K6 clause: UNSAT | 4s
+II-100 II j=2 a->1 b->1 a=S g2=S w2=S | no K6 clause: SAT | 3s
+II-101 II j=2 a->1 b->1 a=S w1=S | no K6 clause: UNSAT | 4s
+II-102 II j=2 a->1 b->1 a=S w1=S w2=S | no K6 clause: SAT | 4s
+II-103 II j=2 a->1 b->1 a=S w2=S | no K6 clause: UNSAT | 4s
+II-104 II j=2 a->1 b->1 g2=S | no K6 clause: UNSAT | 5s
+II-105 II j=2 a->1 b->1 g2=S w2=S | no K6 clause: UNSAT | 4s
+II-106 II j=2 a->1 b->1 w1=S | no K6 clause: UNSAT | 5s
+II-107 II j=2 a->1 b->1 w1=S w2=S | no K6 clause: UNSAT | 4s
+II-108 II j=2 a->1 b->1 w2=S | no K6 clause: UNSAT | 6s
+III-109 III j=1 a->0 b->0 - | no K6 clause: SAT | 7s
+III-110 III j=1 a->0 b->0 g1=S | no K6 clause: UNSAT | 4s
+III-111 III j=1 a->0 b->0 g1=S g2=S | no K6 clause: UNSAT | 3s
+III-112 III j=1 a->0 b->0 g1=S w1=S | no K6 clause: SAT | 8s
+III-113 III j=1 a->0 b->0 g2=S | no K6 clause: UNSAT | 4s
+III-114 III j=1 a->0 b->0 g2=S w1=S | no K6 clause: UNSAT | 3s
+III-115 III j=1 a->0 b->0 w1=S | no K6 clause: UNSAT | 5s
+III-116 III j=1 a->0 b->1 - | no K6 clause: UNSAT | 6s
+III-117 III j=1 a->0 b->1 g1=S | no K6 clause: UNSAT | 4s
+III-118 III j=1 a->0 b->1 g1=S g2=S | no K6 clause: UNSAT | 3s
+III-119 III j=1 a->0 b->1 g1=S g2=S w1=b | no K6 clause: SAT | 4s
+III-120 III j=1 a->0 b->1 g1=S w1=S | no K6 clause: UNSAT | 4s
+III-121 III j=1 a->0 b->1 g1=S w1=b | no K6 clause: SAT | 4s
+III-122 III j=1 a->0 b->1 g2=S | no K6 clause: UNSAT | 4s
+III-123 III j=1 a->0 b->1 g2=S w1=S | no K6 clause: UNSAT | 3s
+III-124 III j=1 a->0 b->1 g2=S w1=b | no K6 clause: UNSAT | 3s
+III-125 III j=1 a->0 b->1 w1=S | no K6 clause: UNSAT | 5s
+III-126 III j=1 a->0 b->1 w1=b | no K6 clause: UNSAT | 6s
+III-127 III j=1 a->1 b->0 - | no K6 clause: UNSAT | 10s
+III-128 III j=1 a->1 b->0 g1=S | no K6 clause: UNSAT | 4s
+III-129 III j=1 a->1 b->0 g1=S g2=S | no K6 clause: UNSAT | 3s
+III-130 III j=1 a->1 b->0 g1=S g2=a | no K6 clause: UNSAT | 3s
+III-131 III j=1 a->1 b->0 g1=S g2=a w1=S | no K6 clause: SAT | 4s
+III-132 III j=1 a->1 b->0 g1=S w1=S | no K6 clause: UNSAT | 4s
+III-133 III j=1 a->1 b->0 g1=a | no K6 clause: UNSAT | 4s
+III-134 III j=1 a->1 b->0 g1=a w1=S | no K6 clause: SAT | 6s
+III-135 III j=1 a->1 b->0 g2=S | no K6 clause: UNSAT | 3s
+III-136 III j=1 a->1 b->0 g2=S w1=S | no K6 clause: UNSAT | 3s
+III-137 III j=1 a->1 b->0 g2=a | no K6 clause: UNSAT | 3s
+III-138 III j=1 a->1 b->0 g2=a w1=S | no K6 clause: UNSAT | 3s
+III-139 III j=1 a->1 b->0 w1=S | no K6 clause: UNSAT | 4s
+III-140 III j=1 a->1 b->1 - | no K6 clause: UNSAT | 5s
+III-141 III j=1 a->1 b->1 g1=S | no K6 clause: UNSAT | 3s
+III-142 III j=1 a->1 b->1 g1=S g2=S | no K6 clause: UNSAT | 3s
+III-143 III j=1 a->1 b->1 g1=S g2=S w1=b | no K6 clause: UNSAT | 2s
+III-144 III j=1 a->1 b->1 g1=S g2=a | no K6 clause: UNSAT | 3s
+III-145 III j=1 a->1 b->1 g1=S g2=a w1=S | no K6 clause: UNSAT | 2s
+III-146 III j=1 a->1 b->1 g1=S g2=a w1=b | no K6 clause: SAT | 3s
+III-147 III j=1 a->1 b->1 g1=S w1=S | no K6 clause: UNSAT | 3s
+III-148 III j=1 a->1 b->1 g1=S w1=b | no K6 clause: UNSAT | 3s
+III-149 III j=1 a->1 b->1 g1=a | no K6 clause: UNSAT | 3s
+III-150 III j=1 a->1 b->1 g1=a w1=S | no K6 clause: UNSAT | 3s
+III-151 III j=1 a->1 b->1 g1=a w1=b | no K6 clause: SAT | 3s
+III-152 III j=1 a->1 b->1 g2=S | no K6 clause: UNSAT | 3s
+III-153 III j=1 a->1 b->1 g2=S w1=S | no K6 clause: UNSAT | 3s
+III-154 III j=1 a->1 b->1 g2=S w1=b | no K6 clause: UNSAT | 3s
+III-155 III j=1 a->1 b->1 g2=a | no K6 clause: UNSAT | 3s
+III-156 III j=1 a->1 b->1 g2=a w1=S | no K6 clause: UNSAT | 5s
+III-157 III j=1 a->1 b->1 g2=a w1=b | no K6 clause: UNSAT | 3s
+III-158 III j=1 a->1 b->1 w1=S | no K6 clause: UNSAT | 4s
+III-159 III j=1 a->1 b->1 w1=b | no K6 clause: UNSAT | 3s
+III-160 III j=2 a->0 b->0 - | no K6 clause: UNSAT | 6s
+III-161 III j=2 a->0 b->0 g1=S | no K6 clause: UNSAT | 5s
+III-162 III j=2 a->0 b->0 g1=S w1=S | no K6 clause: UNSAT | 4s
+III-163 III j=2 a->0 b->0 g1=S w2=S | no K6 clause: UNSAT | 4s
+III-164 III j=2 a->0 b->0 w1=S | no K6 clause: UNSAT | 5s
+III-165 III j=2 a->0 b->0 w1=S w2=S | no K6 clause: UNSAT | 4s
+III-166 III j=2 a->0 b->0 w2=S | no K6 clause: UNSAT | 5s
+III-167 III j=2 a->0 b->1 - | no K6 clause: UNSAT | 5s
+III-168 III j=2 a->0 b->1 g1=S | no K6 clause: UNSAT | 5s
+III-169 III j=2 a->0 b->1 g1=S w1=S | no K6 clause: UNSAT | 4s
+III-170 III j=2 a->0 b->1 g1=S w1=b | no K6 clause: UNSAT | 4s
+III-171 III j=2 a->0 b->1 g1=S w1=b w2=S | no K6 clause: UNSAT | 4s
+III-172 III j=2 a->0 b->1 g1=S w2=S | no K6 clause: UNSAT | 4s
+III-173 III j=2 a->0 b->1 w1=S | no K6 clause: UNSAT | 5s
+III-174 III j=2 a->0 b->1 w1=S w2=S | no K6 clause: UNSAT | 4s
+III-175 III j=2 a->0 b->1 w1=b | no K6 clause: UNSAT | 5s
+III-176 III j=2 a->0 b->1 w1=b w2=S | no K6 clause: UNSAT | 4s
+III-177 III j=2 a->0 b->1 w2=S | no K6 clause: UNSAT | 5s
+III-178 III j=2 a->1 b->0 - | no K6 clause: UNSAT | 8s
+III-179 III j=2 a->1 b->0 g1=S | no K6 clause: UNSAT | 5s
+III-180 III j=2 a->1 b->0 g1=S w1=S | no K6 clause: UNSAT | 4s
+III-181 III j=2 a->1 b->0 g1=S w2=S | no K6 clause: UNSAT | 4s
+III-182 III j=2 a->1 b->0 g1=a | no K6 clause: UNSAT | 5s
+III-183 III j=2 a->1 b->0 g1=a w1=S | no K6 clause: UNSAT | 4s
+III-184 III j=2 a->1 b->0 g1=a w1=S w2=S | no K6 clause: SAT | 4s
+III-185 III j=2 a->1 b->0 g1=a w2=S | no K6 clause: UNSAT | 4s
+III-186 III j=2 a->1 b->0 w1=S | no K6 clause: UNSAT | 5s
+III-187 III j=2 a->1 b->0 w1=S w2=S | no K6 clause: UNSAT | 4s
+III-188 III j=2 a->1 b->0 w2=S | no K6 clause: UNSAT | 4s
+III-189 III j=2 a->1 b->1 - | no K6 clause: UNSAT | 5s
+III-190 III j=2 a->1 b->1 g1=S | no K6 clause: UNSAT | 5s
+III-191 III j=2 a->1 b->1 g1=S w1=S | no K6 clause: UNSAT | 4s
+III-192 III j=2 a->1 b->1 g1=S w1=b | no K6 clause: UNSAT | 3s
+III-193 III j=2 a->1 b->1 g1=S w1=b w2=S | no K6 clause: UNSAT | 3s
+III-194 III j=2 a->1 b->1 g1=S w2=S | no K6 clause: UNSAT | 4s
+III-195 III j=2 a->1 b->1 g1=a | no K6 clause: UNSAT | 4s
+III-196 III j=2 a->1 b->1 g1=a w1=S | no K6 clause: UNSAT | 3s
+III-197 III j=2 a->1 b->1 g1=a w1=S w2=S | no K6 clause: UNSAT | 3s
+III-198 III j=2 a->1 b->1 g1=a w1=b | no K6 clause: UNSAT | 4s
+III-199 III j=2 a->1 b->1 g1=a w1=b w2=S | no K6 clause: UNSAT | 3s
+III-200 III j=2 a->1 b->1 g1=a w2=S | no K6 clause: UNSAT | 6s
+III-201 III j=2 a->1 b->1 w1=S | no K6 clause: UNSAT | 4s
+III-202 III j=2 a->1 b->1 w1=S w2=S | no K6 clause: UNSAT | 3s
+III-203 III j=2 a->1 b->1 w1=b | no K6 clause: UNSAT | 4s
+III-204 III j=2 a->1 b->1 w1=b w2=S | no K6 clause: UNSAT | 3s
+III-205 III j=2 a->1 b->1 w2=S | no K6 clause: UNSAT | 4s

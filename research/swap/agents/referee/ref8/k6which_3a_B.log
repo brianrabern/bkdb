@@ -1,0 +1,23 @@
+II-37 II j=1 a->0 b->0 w1=S | forbidden: [] | UNSAT | 4s
+II-39 II j=1 a->0 b->1 - | forbidden: [('LemmaS {e1,e2}+R(m2)', 'ok'), ('LemmaX family', 380)] | UNSAT | 8s
+II-41 II j=1 a->1 b->0 - | forbidden: [('LemmaS {e1,e2}+R(m2)', 'ok')] | UNSAT | 7s
+II-43 II j=1 a->1 b->0 a=S w1=S | forbidden: [('LemmaS {e1,e2}+R(m2)', 'ok')] | UNSAT | 4s
+II-45 II j=1 a->1 b->0 w1=S | forbidden: [('LemmaS {e1,e2}+R(m2)', 'ok')] | UNSAT | 4s
+II-47 II j=1 a->1 b->1 - | forbidden: [('LemmaS {e1,e2}+R(m2)', 'ok'), ('LemmaX family', 380)] | UNSAT | 6s
+II-49 II j=1 a->1 b->1 a=S w1=S | forbidden: [('LemmaS {e1,e2}+R(m2)', 'ok'), ('{e1,e2,b}+S-e2', 'ok'), ('LemmaX family', 306)] | UNSAT | 3s
+II-51 II j=2 a->0 b->0 - | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 8s
+II-53 II j=2 a->0 b->0 g2=S w1=a | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 3s
+II-55 II j=2 a->0 b->0 g2=S w1=a w2=b | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 3s
+II-57 II j=2 a->0 b->0 g2=S w2=b | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 3s
+II-59 II j=2 a->0 b->0 w1=S w2=S | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 4s
+II-61 II j=2 a->0 b->0 w1=a w2=S | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 3s
+II-63 II j=2 a->0 b->0 w1=b | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 4s
+II-65 II j=2 a->0 b->0 w2=S | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 5s
+II-67 II j=2 a->0 b->1 - | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 13s
+II-69 II j=2 a->0 b->1 g2=S w1=a | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 4s
+II-71 II j=2 a->0 b->1 g2=S w2=S | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 4s
+II-73 II j=2 a->0 b->1 w1=S w2=S | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 5s
+II-75 II j=2 a->0 b->1 w1=a w2=S | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 5s
+II-77 II j=2 a->1 b->0 - | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 12s
+II-79 II j=2 a->1 b->0 a=S g2=S | forbidden: [('F6 Z+R(m1)', 'ok'), ('{e1,e2,b}+S-e2', 'ok')] | UNSAT | 4s
+II-81 II j=2 a->1 b->0 a=S g2=S w2=b | forbidden: [('F6 Z+R(m1)', 'ok'), ('{e1,e2,b}+S-e2', 'ok')] | UNSAT | 3s

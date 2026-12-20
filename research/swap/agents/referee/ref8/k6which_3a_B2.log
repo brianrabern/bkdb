@@ -1,0 +1,13 @@
+II-83 II j=2 a->1 b->0 a=S w1=S w2=S | forbidden: [('F6 Z+R(m1)', 'ok'), ('{e1,e2,b}+S-e2', 'ok')] | UNSAT | 4s
+II-85 II j=2 a->1 b->0 a=S w1=b w2=S | forbidden: [('F6 Z+R(m1)', 'ok'), ('{e1,e2,b}+S-e2', 'ok')] | UNSAT | 3s
+II-87 II j=2 a->1 b->0 a=S w2=b | forbidden: [('F6 Z+R(m1)', 'ok'), ('{e1,e2,b}+S-e2', 'ok')] | UNSAT | 5s
+II-89 II j=2 a->1 b->0 g2=S w2=S | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 4s
+II-91 II j=2 a->1 b->0 w1=S | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 6s
+II-93 II j=2 a->1 b->0 w1=b | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 5s
+II-95 II j=2 a->1 b->0 w2=S | forbidden: [('F6 Z+R(m1)', 'ok')] | UNSAT | 5s
+II-97 II j=2 a->1 b->1 - | forbidden: [('F6 Z+R(m1)', 'ok'), ('LemmaX2 family', 20)] | UNSAT | 9s
+II-99 II j=2 a->1 b->1 a=S g2=S | forbidden: [('F6 Z+R(m1)', 'ok'), ('{e1,e2,b}+S-e2', 'ok'), ('LemmaX2 family', 18)] | UNSAT | 3s
+II-101 II j=2 a->1 b->1 a=S w1=S | forbidden: [('F6 Z+R(m1)', 'ok'), ('{e1,e2,b}+S-e2', 'ok'), ('LemmaX2 family', 18)] | UNSAT | 4s
+II-103 II j=2 a->1 b->1 a=S w2=S | forbidden: [('F6 Z+R(m1)', 'ok'), ('{e1,e2,b}+S-e2', 'ok'), ('LemmaX2 family', 18)] | UNSAT | 4s
+II-105 II j=2 a->1 b->1 g2=S w2=S | forbidden: [('F6 Z+R(m1)', 'ok'), ('LemmaX2 family', 18)] | UNSAT | 4s
+II-107 II j=2 a->1 b->1 w1=S w2=S | forbidden: [('F6 Z+R(m1)', 'ok'), ('LemmaX2 family', 18)] | UNSAT | 5s

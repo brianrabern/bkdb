@@ -1,0 +1,2 @@
+I-4 I j=1 a->0 b->1 b=S w1=a | forbidden K6 families: [(('a', 'e1', 'e2', 'g1', 'g2'), 17)] | UNSAT | 8s
+I-5 I j=1 a->0 b->1 w1=a | forbidden K6 families: [(('a', 'e1', 'e2', 'g1', 'g2'), 18)] | UNSAT | 12s

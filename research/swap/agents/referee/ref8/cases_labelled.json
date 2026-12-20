@@ -1,0 +1,3266 @@
+[
+{
+"id": "I-0",
+"pattern": "I",
+"j": 1,
+"a_to": 0,
+"b_to": 0,
+"co": [],
+"n_histories": 66
+},
+{
+"id": "I-1",
+"pattern": "I",
+"j": 1,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w1",
+"a"
+]
+],
+"n_histories": 38
+},
+{
+"id": "I-2",
+"pattern": "I",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [],
+"n_histories": 66
+},
+{
+"id": "I-3",
+"pattern": "I",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"b",
+"S"
+]
+],
+"n_histories": 66
+},
+{
+"id": "I-4",
+"pattern": "I",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"b",
+"S"
+],
+[
+"w1",
+"a"
+]
+],
+"n_histories": 38
+},
+{
+"id": "I-5",
+"pattern": "I",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w1",
+"a"
+]
+],
+"n_histories": 38
+},
+{
+"id": "I-6",
+"pattern": "I",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [],
+"n_histories": 66
+},
+{
+"id": "I-7",
+"pattern": "I",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+]
+],
+"n_histories": 28
+},
+{
+"id": "I-8",
+"pattern": "I",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [],
+"n_histories": 66
+},
+{
+"id": "I-9",
+"pattern": "I",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"a",
+"S"
+]
+],
+"n_histories": 28
+},
+{
+"id": "I-10",
+"pattern": "I",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"a",
+"S"
+],
+[
+"b",
+"S"
+]
+],
+"n_histories": 28
+},
+{
+"id": "I-11",
+"pattern": "I",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"b",
+"S"
+]
+],
+"n_histories": 66
+},
+{
+"id": "I-12",
+"pattern": "I",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [],
+"n_histories": 33
+},
+{
+"id": "I-13",
+"pattern": "I",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "I-14",
+"pattern": "I",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w1",
+"a"
+]
+],
+"n_histories": 10
+},
+{
+"id": "I-15",
+"pattern": "I",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w1",
+"a"
+]
+],
+"n_histories": 19
+},
+{
+"id": "I-16",
+"pattern": "I",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [],
+"n_histories": 33
+},
+{
+"id": "I-17",
+"pattern": "I",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"b",
+"S"
+]
+],
+"n_histories": 33
+},
+{
+"id": "I-18",
+"pattern": "I",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"b",
+"S"
+],
+[
+"g2",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "I-19",
+"pattern": "I",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"b",
+"S"
+],
+[
+"g2",
+"S"
+],
+[
+"w1",
+"a"
+]
+],
+"n_histories": 10
+},
+{
+"id": "I-20",
+"pattern": "I",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"b",
+"S"
+],
+[
+"w1",
+"a"
+]
+],
+"n_histories": 19
+},
+{
+"id": "I-21",
+"pattern": "I",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "I-22",
+"pattern": "I",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w1",
+"a"
+]
+],
+"n_histories": 10
+},
+{
+"id": "I-23",
+"pattern": "I",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w1",
+"a"
+]
+],
+"n_histories": 19
+},
+{
+"id": "I-24",
+"pattern": "I",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [],
+"n_histories": 33
+},
+{
+"id": "I-25",
+"pattern": "I",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "I-26",
+"pattern": "I",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+],
+[
+"g2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "I-27",
+"pattern": "I",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "I-28",
+"pattern": "I",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [],
+"n_histories": 33
+},
+{
+"id": "I-29",
+"pattern": "I",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"a",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "I-30",
+"pattern": "I",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"a",
+"S"
+],
+[
+"b",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "I-31",
+"pattern": "I",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"a",
+"S"
+],
+[
+"b",
+"S"
+],
+[
+"g2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "I-32",
+"pattern": "I",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"a",
+"S"
+],
+[
+"g2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "I-33",
+"pattern": "I",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"b",
+"S"
+]
+],
+"n_histories": 33
+},
+{
+"id": "I-34",
+"pattern": "I",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"b",
+"S"
+],
+[
+"g2",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "I-35",
+"pattern": "I",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "II-36",
+"pattern": "II",
+"j": 1,
+"a_to": 0,
+"b_to": 0,
+"co": [],
+"n_histories": 52
+},
+{
+"id": "II-37",
+"pattern": "II",
+"j": 1,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "II-38",
+"pattern": "II",
+"j": 1,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w1",
+"b"
+]
+],
+"n_histories": 38
+},
+{
+"id": "II-39",
+"pattern": "II",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [],
+"n_histories": 66
+},
+{
+"id": "II-40",
+"pattern": "II",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 28
+},
+{
+"id": "II-41",
+"pattern": "II",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [],
+"n_histories": 52
+},
+{
+"id": "II-42",
+"pattern": "II",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+]
+],
+"n_histories": 52
+},
+{
+"id": "II-43",
+"pattern": "II",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "II-44",
+"pattern": "II",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+],
+[
+"w1",
+"b"
+]
+],
+"n_histories": 38
+},
+{
+"id": "II-45",
+"pattern": "II",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "II-46",
+"pattern": "II",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"w1",
+"b"
+]
+],
+"n_histories": 38
+},
+{
+"id": "II-47",
+"pattern": "II",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [],
+"n_histories": 66
+},
+{
+"id": "II-48",
+"pattern": "II",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"a",
+"S"
+]
+],
+"n_histories": 66
+},
+{
+"id": "II-49",
+"pattern": "II",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"a",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 28
+},
+{
+"id": "II-50",
+"pattern": "II",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 28
+},
+{
+"id": "II-51",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [],
+"n_histories": 52
+},
+{
+"id": "II-52",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+]
+],
+"n_histories": 26
+},
+{
+"id": "II-53",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w1",
+"a"
+]
+],
+"n_histories": 14
+},
+{
+"id": "II-54",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w1",
+"a"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 5
+},
+{
+"id": "II-55",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w1",
+"a"
+],
+[
+"w2",
+"b"
+]
+],
+"n_histories": 9
+},
+{
+"id": "II-56",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 7
+},
+{
+"id": "II-57",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w2",
+"b"
+]
+],
+"n_histories": 19
+},
+{
+"id": "II-58",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 7
+},
+{
+"id": "II-59",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "II-60",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w1",
+"a"
+]
+],
+"n_histories": 14
+},
+{
+"id": "II-61",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w1",
+"a"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 5
+},
+{
+"id": "II-62",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w1",
+"a"
+],
+[
+"w2",
+"b"
+]
+],
+"n_histories": 9
+},
+{
+"id": "II-63",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w1",
+"b"
+]
+],
+"n_histories": 19
+},
+{
+"id": "II-64",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w1",
+"b"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 10
+},
+{
+"id": "II-65",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w2",
+"S"
+]
+],
+"n_histories": 19
+},
+{
+"id": "II-66",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w2",
+"b"
+]
+],
+"n_histories": 19
+},
+{
+"id": "II-67",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [],
+"n_histories": 66
+},
+{
+"id": "II-68",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+]
+],
+"n_histories": 33
+},
+{
+"id": "II-69",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w1",
+"a"
+]
+],
+"n_histories": 19
+},
+{
+"id": "II-70",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w1",
+"a"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 10
+},
+{
+"id": "II-71",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "II-72",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "II-73",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "II-74",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w1",
+"a"
+]
+],
+"n_histories": 19
+},
+{
+"id": "II-75",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w1",
+"a"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 10
+},
+{
+"id": "II-76",
+"pattern": "II",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w2",
+"S"
+]
+],
+"n_histories": 28
+},
+{
+"id": "II-77",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [],
+"n_histories": 52
+},
+{
+"id": "II-78",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+]
+],
+"n_histories": 38
+},
+{
+"id": "II-79",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+],
+[
+"g2",
+"S"
+]
+],
+"n_histories": 12
+},
+{
+"id": "II-80",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+],
+[
+"g2",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "II-81",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+],
+[
+"g2",
+"S"
+],
+[
+"w2",
+"b"
+]
+],
+"n_histories": 10
+},
+{
+"id": "II-82",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 7
+},
+{
+"id": "II-83",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+],
+[
+"w1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "II-84",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+],
+[
+"w1",
+"b"
+]
+],
+"n_histories": 19
+},
+{
+"id": "II-85",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+],
+[
+"w1",
+"b"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 10
+},
+{
+"id": "II-86",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "II-87",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"a",
+"S"
+],
+[
+"w2",
+"b"
+]
+],
+"n_histories": 10
+},
+{
+"id": "II-88",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+]
+],
+"n_histories": 26
+},
+{
+"id": "II-89",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 7
+},
+{
+"id": "II-90",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w2",
+"b"
+]
+],
+"n_histories": 19
+},
+{
+"id": "II-91",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 7
+},
+{
+"id": "II-92",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"w1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "II-93",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"w1",
+"b"
+]
+],
+"n_histories": 19
+},
+{
+"id": "II-94",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"w1",
+"b"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 10
+},
+{
+"id": "II-95",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"w2",
+"S"
+]
+],
+"n_histories": 19
+},
+{
+"id": "II-96",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"w2",
+"b"
+]
+],
+"n_histories": 19
+},
+{
+"id": "II-97",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [],
+"n_histories": 66
+},
+{
+"id": "II-98",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"a",
+"S"
+]
+],
+"n_histories": 47
+},
+{
+"id": "II-99",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"a",
+"S"
+],
+[
+"g2",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "II-100",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"a",
+"S"
+],
+[
+"g2",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "II-101",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"a",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "II-102",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"a",
+"S"
+],
+[
+"w1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "II-103",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"a",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 18
+},
+{
+"id": "II-104",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+]
+],
+"n_histories": 33
+},
+{
+"id": "II-105",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "II-106",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "II-107",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"w1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "II-108",
+"pattern": "II",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"w2",
+"S"
+]
+],
+"n_histories": 28
+},
+{
+"id": "III-109",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 0,
+"co": [],
+"n_histories": 118
+},
+{
+"id": "III-110",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g1",
+"S"
+]
+],
+"n_histories": 52
+},
+{
+"id": "III-111",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"g2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "III-112",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 16
+},
+{
+"id": "III-113",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "III-114",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "III-115",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 52
+},
+{
+"id": "III-116",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [],
+"n_histories": 92
+},
+{
+"id": "III-117",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+]
+],
+"n_histories": 44
+},
+{
+"id": "III-118",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"g2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "III-119",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"g2",
+"S"
+],
+[
+"w1",
+"b"
+]
+],
+"n_histories": 4
+},
+{
+"id": "III-120",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 8
+},
+{
+"id": "III-121",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w1",
+"b"
+]
+],
+"n_histories": 36
+},
+{
+"id": "III-122",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+]
+],
+"n_histories": 12
+},
+{
+"id": "III-123",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "III-124",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w1",
+"b"
+]
+],
+"n_histories": 10
+},
+{
+"id": "III-125",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 26
+},
+{
+"id": "III-126",
+"pattern": "III",
+"j": 1,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w1",
+"b"
+]
+],
+"n_histories": 66
+},
+{
+"id": "III-127",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [],
+"n_histories": 92
+},
+{
+"id": "III-128",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g1",
+"S"
+]
+],
+"n_histories": 31
+},
+{
+"id": "III-129",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"g2",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "III-130",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"g2",
+"a"
+]
+],
+"n_histories": 10
+},
+{
+"id": "III-131",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"g2",
+"a"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "III-132",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 10
+},
+{
+"id": "III-133",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g1",
+"a"
+]
+],
+"n_histories": 47
+},
+{
+"id": "III-134",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g1",
+"a"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 26
+},
+{
+"id": "III-135",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+]
+],
+"n_histories": 7
+},
+{
+"id": "III-136",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "III-137",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g2",
+"a"
+]
+],
+"n_histories": 19
+},
+{
+"id": "III-138",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g2",
+"a"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 10
+},
+{
+"id": "III-139",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 44
+},
+{
+"id": "III-140",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [],
+"n_histories": 70
+},
+{
+"id": "III-141",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+]
+],
+"n_histories": 26
+},
+{
+"id": "III-142",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"g2",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "III-143",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"g2",
+"S"
+],
+[
+"w1",
+"b"
+]
+],
+"n_histories": 2
+},
+{
+"id": "III-144",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"g2",
+"a"
+]
+],
+"n_histories": 8
+},
+{
+"id": "III-145",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"g2",
+"a"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "III-146",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"g2",
+"a"
+],
+[
+"w1",
+"b"
+]
+],
+"n_histories": 6
+},
+{
+"id": "III-147",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 5
+},
+{
+"id": "III-148",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w1",
+"b"
+]
+],
+"n_histories": 21
+},
+{
+"id": "III-149",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"a"
+]
+],
+"n_histories": 34
+},
+{
+"id": "III-150",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"a"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 13
+},
+{
+"id": "III-151",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"a"
+],
+[
+"w1",
+"b"
+]
+],
+"n_histories": 21
+},
+{
+"id": "III-152",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+]
+],
+"n_histories": 6
+},
+{
+"id": "III-153",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 1
+},
+{
+"id": "III-154",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g2",
+"S"
+],
+[
+"w1",
+"b"
+]
+],
+"n_histories": 5
+},
+{
+"id": "III-155",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g2",
+"a"
+]
+],
+"n_histories": 14
+},
+{
+"id": "III-156",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g2",
+"a"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 5
+},
+{
+"id": "III-157",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g2",
+"a"
+],
+[
+"w1",
+"b"
+]
+],
+"n_histories": 9
+},
+{
+"id": "III-158",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 22
+},
+{
+"id": "III-159",
+"pattern": "III",
+"j": 1,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"w1",
+"b"
+]
+],
+"n_histories": 48
+},
+{
+"id": "III-160",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [],
+"n_histories": 33
+},
+{
+"id": "III-161",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g1",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "III-162",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "III-163",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "III-164",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "III-165",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "III-166",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 0,
+"co": [
+[
+"w2",
+"S"
+]
+],
+"n_histories": 14
+},
+{
+"id": "III-167",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [],
+"n_histories": 26
+},
+{
+"id": "III-168",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+]
+],
+"n_histories": 12
+},
+{
+"id": "III-169",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "III-170",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w1",
+"b"
+]
+],
+"n_histories": 10
+},
+{
+"id": "III-171",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w1",
+"b"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "III-172",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "III-173",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 7
+},
+{
+"id": "III-174",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "III-175",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w1",
+"b"
+]
+],
+"n_histories": 19
+},
+{
+"id": "III-176",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w1",
+"b"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 10
+},
+{
+"id": "III-177",
+"pattern": "III",
+"j": 2,
+"a_to": 0,
+"b_to": 1,
+"co": [
+[
+"w2",
+"S"
+]
+],
+"n_histories": 12
+},
+{
+"id": "III-178",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [],
+"n_histories": 26
+},
+{
+"id": "III-179",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g1",
+"S"
+]
+],
+"n_histories": 7
+},
+{
+"id": "III-180",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "III-181",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "III-182",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g1",
+"a"
+]
+],
+"n_histories": 19
+},
+{
+"id": "III-183",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g1",
+"a"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 10
+},
+{
+"id": "III-184",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g1",
+"a"
+],
+[
+"w1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "III-185",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"g1",
+"a"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 10
+},
+{
+"id": "III-186",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 12
+},
+{
+"id": "III-187",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"w1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 4
+},
+{
+"id": "III-188",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 0,
+"co": [
+[
+"w2",
+"S"
+]
+],
+"n_histories": 12
+},
+{
+"id": "III-189",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [],
+"n_histories": 20
+},
+{
+"id": "III-190",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+]
+],
+"n_histories": 6
+},
+{
+"id": "III-191",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 1
+},
+{
+"id": "III-192",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w1",
+"b"
+]
+],
+"n_histories": 5
+},
+{
+"id": "III-193",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w1",
+"b"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "III-194",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "III-195",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"a"
+]
+],
+"n_histories": 14
+},
+{
+"id": "III-196",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"a"
+],
+[
+"w1",
+"S"
+]
+],
+"n_histories": 5
+},
+{
+"id": "III-197",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"a"
+],
+[
+"w1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "III-198",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"a"
+],
+[
+"w1",
+"b"
+]
+],
+"n_histories": 9
+},
+{
+"id": "III-199",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"a"
+],
+[
+"w1",
+"b"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 6
+},
+{
+"id": "III-200",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"g1",
+"a"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 8
+},
+{
+"id": "III-201",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"w1",
+"S"
+]
+],
+"n_histories": 6
+},
+{
+"id": "III-202",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"w1",
+"S"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 2
+},
+{
+"id": "III-203",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"w1",
+"b"
+]
+],
+"n_histories": 14
+},
+{
+"id": "III-204",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"w1",
+"b"
+],
+[
+"w2",
+"S"
+]
+],
+"n_histories": 8
+},
+{
+"id": "III-205",
+"pattern": "III",
+"j": 2,
+"a_to": 1,
+"b_to": 1,
+"co": [
+[
+"w2",
+"S"
+]
+],
+"n_histories": 10
+}
+]

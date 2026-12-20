@@ -12,7 +12,13 @@ sequence under the rules of `docs/LEMMA9_AUDIT.md` §5; every vertex moves once.
 becomes active: a K3 of a 3-part, or a path component of P3 on L ≥ 2 vertices (a K2 club when L = 2).
 A club is *exhausted* when its active component has no unmoved vertex.
 
-> **Sender Theorem.** A club R of a 3-part does not send two of its original vertices into the same club.
+> **Sender Theorem.** No club R of a 3-part sends two of its original vertices into the same club with that
+> club's exhaustion as the first bad event.
+
+(Correction after referee report 8: the first version said "does not send two of its original vertices into the
+same club" without qualification. For a K2 receiver that is more than is argued: when the mates are the first two
+entrants, `K2_HAND.md` §2 uses views at the third entry, so a double send into a K2 club that is never entered
+again is not excluded. The qualified statement is what the reduction needs.)
 
 **Reduction (every exhaustion is a double send).**
 * *Receiver in a 3-part* (Cranston–Rabern, Lemma 9). A K3 club active four times has made three sends into two
@@ -62,7 +68,7 @@ is v. ∎
 
 **Arrivals.** In X1, e ~ α3: after n has entered, e is a view with the neighbours α1, α2 in the K3 whole
 component {α1, α2, α3}. In X2, e ~ α2 implies e ~ α3 in the same way; e ~ α2 holds when the mates are consecutive
-entrants (`K2_HAND.md` §2) and, for a K2 receiver, whenever some member of the K4 at the activation in between
+entrants (first and second: `K2_HAND.md` §2; second and third: the next clause, with u = e3) and, for a K2 receiver, whenever some member of the K4 at the activation in between
 is adjacent to both vertices of e's component then (6-S(b)); it can fail otherwise.
 
 **Lemma H6 (the history of R is a clique).** Let H = {e, n, z, α1, α2, α3}, all six vertices that are ever in R.
@@ -85,6 +91,9 @@ Lemma H6 holds for every receiver in P3. With ω ≤ 5 it ends the argument.
 both are adjacent to v (Lemma W); after n has entered, the view v has α1, α2 in {α1, α2, α3}: v ~ α3. So e and v
 are adjacent to all of K_T, and e ~ v. (U3): the two members are adjacent to c and c′; in the triangle {e, c, c′}
 the views c, c′ have them in the K3 whole component K_{t0} − e, so they are adjacent to its third vertex. ∎
+
+(U2′), noticed by referee report 8: in the proof of (U2) the branch "both paired at T" does not use that α1 is
+homed at t0. So **X1 with α1 and α2 both paired at T gives K6 = D2 ∨ K_T with no further hypothesis.**
 
 (U1) alone covers X2 for consecutive mates (patterns I and III of `K2_HAND.md`) in three lines, where that note
 uses exits. Consistency test in the second implementation: §7.
@@ -133,7 +142,8 @@ at T, and then adjacent to the other end v, or homed, and then its home contains
 rest of R. For a K2 receiver two paired arrivals finish (K6 = D2 ∨ K_T) and one homed arrival with the right
 adjacency finishes (K6 = H). What is left for a K2 receiver after Corollary U:
 
-* X1 with α1 paired at t0, with a component other than D1 when the mates are consecutive;
+* X1 with α1 paired at t0 (with a component other than D1 when the mates are consecutive) and α1 or α2 homed
+  at T (by (U2′));
 * X2 with e ≁ α2 (only for mates first and third, with the activation in between before the second entry).
 
 These are done in `K2_HAND.md` by the ledgers of e1 and b, that is, with the exits of the receiver.

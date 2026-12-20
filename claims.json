@@ -1396,7 +1396,7 @@
    "research/swap/agents/implementer/oracle/out/S_III1.log"
   ],
   "source": "this project, 2026-12-20",
-  "notes": "Argued by the author, read by nobody. No exit, coincidence or pattern is used. Consistency check in the second implementation (stage 2 facts, K6 clause removed, 'g2 unmoved at m2' added, 78 cases with j = 1): six-clique forced in 11, hypothesis infeasible in 57, g2 moved by the case in 10, never satisfiable with a non-edge. That check cannot confirm the proof."
+  "notes": "Argued by the author, read by nobody. No exit, coincidence or pattern is used. Consistency check in the second implementation (stage 2 facts, K6 clause removed, 'g2 unmoved at m2' added, 78 cases with j = 1): six-clique forced in 11, hypothesis infeasible in 57, g2 moved by the case in 10, never satisfiable with a non-edge. That check cannot confirm the proof. 2026-12-20: read line by line by an independent agent (research/swap/agents/referee/REPORT8_K2HAND.md): no error and no missing case found; four wording errors and three presentation gaps, all repaired in the text. A model agent's reading, not a person's: status stays argued."
  },
  {
   "slug": "k2-lemma-by-hand",
@@ -1415,7 +1415,7 @@
    "docs/K2_HAND.md"
   ],
   "source": "this project, 2026-12-20",
-  "notes": "A detailed claim, not a proof: one author, one day, unread. Inputs: Lemma 4 under size-first, Lemma 5(a), Lemma 6(a), Pairing, 6-S(b), D4 (from Proposition L9), the start convention, the reduction to mates (K2X.md section 1). The two computations (k2-club-local-long-cycles, k2-second-implementation) refute every case independently of this argument."
+  "notes": "A detailed claim, not a proof: one author, one day, unread. Inputs: Lemma 4 under size-first, Lemma 5(a), Lemma 6(a), Pairing, 6-S(b), D4 (from Proposition L9), the start convention, the reduction to mates (K2X.md section 1). The two computations (k2-club-local-long-cycles, k2-second-implementation) refute every case independently of this argument. 2026-12-20: read line by line by an independent agent (research/swap/agents/referee/REPORT8_K2HAND.md): no error and no missing case found; four wording errors and three presentation gaps, all repaired in the text. A model agent's reading, not a person's: status stays argued."
  },
  {
   "slug": "sender-theorem-shape",
@@ -1434,7 +1434,7 @@
    "research/swap/agents/implementer/oracle/out/u1c_b.log"
   ],
   "source": "this project, 2026-12-20",
-  "notes": "Argued by the author, read by nobody. A single argument for the extremal step was looked for and NOT found: for paths the endings use that the two ends of a path are not adjacent and the K2 preference, for K2 clubs they are K6s involving the receiver's exits. Corollary U1 tested in the second implementation with virtual moves on and the K6 clause off: infeasible to violate in 256 tests, informative in 9 of 128 cases. Theorem T' is restated, not re-proved: Proposition D steps 3-8 are summarised and cited."
+  "notes": "Argued by the author, read by nobody. A single argument for the extremal step was looked for and NOT found: for paths the endings use that the two ends of a path are not adjacent and the K2 preference, for K2 clubs they are K6s involving the receiver's exits. Corollary U1 tested in the second implementation with virtual moves on and the K6 clause off: infeasible to violate in 256 tests, informative in 9 of 128 cases. Theorem T' is restated, not re-proved: Proposition D steps 3-8 are summarised and cited. 2026-12-20: referee report 8 found the boxed statement over-stated for a K2 receiver (a double send into a K2 club never entered again is not excluded); the box now carries the qualifier 'as the first bad event'. Corollary U sharpened (U2')."
  },
  {
   "slug": "literature-check-2026-12-20",
@@ -1446,5 +1446,19 @@
   ],
   "source": "arXiv abstracts, search extracts and machine summaries of PDFs, 2026-12-20",
   "notes": "Weak evidence: about ten searches, summaries instead of readings. Open: Mozhan 1983 not seen; Rabern 1202.5855 Theorem 2.1 outcome (1) versus the K6 claimed for it in K6_REDUCTION.md section 3."
+ },
+ {
+  "slug": "k2-hand-referee-8",
+  "status": "evidence",
+  "statement": "An independent agent read docs/K2_HAND.md (all sections) and docs/SENDER.md sections 3, 4 (L = 2), 5.1 line by line and found no mathematical error and no missing case; it listed the 15 edges of every claimed K6. In the second implementation, with the K6 clause off and only the K6s named by the hand proof forbidden, all 206 cases are infeasible (the test has power on 21 cases).",
+  "depends": [
+   "k2-lemma-by-hand"
+  ],
+  "files": [
+   "research/swap/agents/referee/REPORT8_K2HAND.md",
+   "research/swap/agents/referee/ref8/"
+  ],
+  "source": "referee agent, 2026-12-20",
+  "notes": "Not checked by it: Lemma 4 under size-first, existence of a rule-following sequence, Proposition L9, Theorem T', SENDER section 4 for L >= 4. The main session re-read sections 1a to 3c line by line the same day and also found no error (same author, weak evidence). No person has read any of it."
  }
 ]
