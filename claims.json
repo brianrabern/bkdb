@@ -1603,5 +1603,19 @@
   ],
   "source": "lean/check.sh and lean/skeleton.sh, 2026-12-20",
   "notes": "Proved in Lean, standard axioms only. Uses the degree bound 9: three neighbours in the K4, more than three in the other 3-part, hence at most two in the bipartite part; on a cycle two, hence at most three in one 3-part."
+ },
+ {
+  "slug": "frame-k-r-reading-2026-12-20",
+  "status": "argued",
+  "statement": "Reading of the five-plus-three proof (cvlessis/bkdb a55194f) for other degrees (docs/FRAME.md): (1) its Claims 2.1, 2.2 and the first half of 2.3 hold for every split D - 1 = k + 3; the second half of Claim 2.3 and the step 'every high lies in R_0' use D = 9 as a number; (2) at D = 8 (k = 4) the marks of a tracked triangle never change, no two highs are adjacent at a reference state, and their four-colour lemma gives: a graph with maximum degree at most 8, no 7-colouring and no K5 has, at a reference state, an O5 component in G[A + h].",
+  "depends": [
+   "k6-at-9-five-plus-three"
+  ],
+  "files": [
+   "docs/FRAME.md",
+   "docs/EXTERNAL_K6.md"
+  ],
+  "source": "read and argued 2026-12-20, one reader, one sitting",
+  "notes": "Argued only: not computed, not in Lean, not read by anyone else, and it rests on a reading of a manuscript that was not gone through in full. The O5 component at D = 8 is not excluded. The author of the proof may already have these."
  }
 ]
