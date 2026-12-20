@@ -25,7 +25,9 @@ ten searches, which is weak evidence of absence.
 * A Waterloo thesis of about 2025 ("On the relation among the maximum degree, the chromatic number and the clique
   number") still lists Cranston–Rabern 2015 as the best result for small Δ. MacDonald's thesis (Waterloo 2020,
   with Haxell) and Haxell–MacDonald treat χ = Δ − t for large Δ.
-* Large Δ: Reed (Δ ≥ 10^14); a 2026 preprint (arXiv 2603.16670) lowers the threshold to about 5 × 10^9.
+* Large Δ: Reed (Δ ≥ 10^14); Liu–Sun–Wang–Zeng (arXiv 2603.16670): Δ ≥ 5.3 × 10^6 as the abstract read on
+  20 December 2026 (an earlier entry here said 5 × 10^9); a preprint of late 2026 (arXiv 2611.05423, one author,
+  computer-assisted, not refereed) claims Δ ≥ 750. None of these touches Δ = 9.
 * Not found: any K6 at Δ = 9, any K_{Δ−3} at Δ = 11 or 12, any use of a part with r = 2 in a Mozhan partition
   for this purpose.
 

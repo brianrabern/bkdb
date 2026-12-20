@@ -1,7 +1,7 @@
 # K6 at Δ = 9: the proof on one page
 
 This is the main line as it stands in `lean/BK/Skeleton.lean`. The Lean name of each step is in brackets.
-State on 20 December 2026: the main line is checked by Lean **from six lemmas that are still `sorry`**
+State on 20 December 2026 (evening): the main line is checked by Lean **from five lemmas that are still `sorry`**
 (`sh lean/skeleton.sh` lists them). The theorem is proved when that list is empty.
 
 **Theorem** [`k6_at_nine`]. A graph with maximum degree at most 9 that has no 8-colouring contains a K6.
@@ -11,18 +11,20 @@ State on 20 December 2026: the main line is checked by Lean **from six lemmas th
 1. **Critical** [`critical`, proved]. Remove edges until every vertex matters: deleting any vertex that has
    a neighbour leaves an 8-colourable graph. The graph is still a counterexample.
 
-2. **Partition** [`partition`, sorry]. Split the vertices but one into three parts, two 3-colourable and one
+2. **Partition** [`partition`, **proved**; `Partition.lean`]. Split the vertices but one into three parts, two 3-colourable and one
    bipartite, *optimally*: the bipartite part as large as possible, then as few edges inside parts as possible.
    The vertex left out has at least 3, 3, 2 neighbours in the parts and at most 9 in all, so it can be put in a
-   3-part where it has exactly three. Its component there is the *active component*.
+   3-part where it has at most three. Its component there is the *active component*.
 
 3. **Structure** [`structure_lemma`, sorry]. In an optimal partition the active component is a K4 of a 3-part
    or an odd cycle of the bipartite part, and it is a whole component. Any of its vertices can be the one left
    out. An active vertex has at most four neighbours in another 3-part.
 
-4. **Shuffle** [`shuffle`, sorry]. A vertex of the active component that has not moved can move to another part
-   where it just fails to fit, and the partition is again optimal. Which vertex moves, and where, is fixed by
-   rules. A *walk* is a sequence of such moves in which each vertex moves at most once.
+4. **Shuffle** [`shuffle`, proved from two lemmas]. A vertex of the active component that has not moved can
+   move to another part where it just fails to fit, and the partition is again optimal. Which vertex moves,
+   and where, is fixed by rules. A *walk* is a sequence of such moves in which each vertex moves at most once.
+   * a walk and one more legal move give a longer walk [`Walk.extend`, **proved**];
+   * the rules always name a legal move [`move_exists`, sorry].
 
 5. **Supply** [`supply`, proved from three lemmas]. The active component of a walk always has a vertex that has
    not moved. If it did not, some K3 of a 3-part would have sent two of its own vertices into the same place, and
@@ -42,7 +44,8 @@ State on 20 December 2026: the main line is checked by Lean **from six lemmas th
    such vertex moves there (S3F).
 2. Otherwise a vertex moves into the bipartite part. An entry that does not use up its target is chosen if there
    is one, and among those a single edge before a longer path.
-3. From a cycle of the bipartite part: a neighbour of the vertex that entered last leaves (canonical exit).
+3. From a cycle of the bipartite part: a neighbour of the vertex that entered last leaves, if one of them has
+   not moved (canonical exit).
 4. At a long cycle that has just been entered for the first time: the neighbour leaves whose new club is not
    completely joined to the entrant, if there is one (rule C′).
 
@@ -50,9 +53,8 @@ State on 20 December 2026: the main line is checked by Lean **from six lemmas th
 
 | Lemma | What it contains | Where the hand argument is |
 | --- | --- | --- |
-| `partition` | a finite graph has an optimal partition; the count 3 + 3 + 2 ≤ 9 | `docs/LEMMA9_AUDIT.md` §4 |
 | `structure_lemma` | Lemma 4 (needs Brooks' theorem for Δ ≤ 3), the virtual move, the profile (3,4,2) | Cranston–Rabern §2; `research/swap/SIZE_FIRST.md`; `lean/BK/Exchange.lean` has the exchange step |
-| `shuffle` | the rules always name a move; the exchange keeps the partition optimal | `docs/LEMMA9_AUDIT.md` §5; `lean/BK/Exchange.lean` (`exch0_isMin`, …) |
+| `move_exists` | the rules always name a move (degree 9 = 3 + 4 + 2); the exchange keeps the partition optimal | `docs/LEMMA9_AUDIT.md` §5; `lean/BK/Exchange.lean` (`exch0_isMin`, …) |
 | `no_exhaust_three` | Cranston–Rabern Lemma 9 with a bipartite partner allowed | `docs/LEMMA9_AUDIT.md` (Proposition L9) |
 | `no_exhaust_edge` | the K2 lemma: witness case (done in Lean), the extremal cases | `docs/K2_HAND.md` |
 | `no_exhaust_path` | Theorem T′ | `research/swap/hist/CANONICAL.md` |

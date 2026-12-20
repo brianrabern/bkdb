@@ -13,9 +13,9 @@ that are still `sorry`. The proof in words is `lean/PROOF.md`.
 | Lemma of the main line | State | Items below |
 | --- | --- | --- |
 | `critical` | **proved** | A2 |
-| `partition` | sorry | A3 |
+| `partition` | **proved** (`Partition.lean`: `exists_isMin`, `start_fits`; `Skeleton.lean`: `walk0`) | A3 |
 | `structure_lemma` | sorry | A4 |
-| `shuffle` | sorry | A5 |
+| `shuffle` | proved from `Walk.extend` (**proved**) and `move_exists` (sorry) | A5 |
 | `supply` | proved from the next three | |
 | `no_exhaust_three` | sorry | B2 |
 | `no_exhaust_edge` | sorry (witness case and the sender's structure proved in `Sender.lean`) | B1 |
@@ -24,15 +24,21 @@ that are still `sorry`. The proof in words is `lean/PROOF.md`.
 | `too_long` | **proved** | |
 | `k6_at_nine` | proved from the above | C1 |
 
-**6 `sorry` left at this level.** Each will be split into its own lemmas before it is filled.
+**5 `sorry` left at this level** (`structure_lemma`, `move_exists`, three `no_exhaust_*`). Each will be split into
+its own lemmas before it is filled.
 
 Two kinds of object: a `Walk` is the bare sequence (positions, moves, optimality, rules); a `Hist` is the
-sequence decorated with Lemma 4. `structure_lemma` is the only bridge, so Lemma 4 is proved once.
-`Rules` now states the full rule set (S3F, the order of targets, canonical exit, rule C′).
+sequence decorated with Lemma 4. `structure_lemma` is the only bridge, so Lemma 4 is proved once. The rules are
+a property of one step (`StepOK`: S3F, the order of targets, canonical exit, rule C′). Canonical exit is
+conditional ("if a neighbour of the latest entrant has not moved"); stated unconditionally the rule could not
+always be followed and `move_exists` would have been false.
 
-**Not yet checked:** that the definition of `Walk` is satisfiable (a walk in K9, as was done for `Hist`), and
-that the rules as stated are the ones the hand proofs of Theorem T′ use. Both matter: a wrong definition would
-make `partition` false or `no_exhaust_path` unprovable.
+`move_exists` will split into: any vertex of the active component can be the left-out one with the partition
+still optimal (exchanges along the component; `Exchange.lean`); a vertex that has not moved fits another part
+(degree count, as in `start_fits`); the choice of the vertex by the rules (a case distinction).
+
+**Not yet checked:** that the rules as stated are the ones the hand proofs of Theorem T′ use. A wrong
+statement would make `no_exhaust_path` unprovable.
 
 ## A. Outside the move sequence
 
@@ -40,9 +46,9 @@ make `partition` false or `no_exhaust_path` unprovable.
 | --- | --- | --- |
 | A1 | Target statement | done in core Lean (`K6Statement.lean`); the Mathlib form is not yet stated in Konigsberg |
 | A2 | Reduction: a counterexample gives a critical counterexample | **done** (`Skeleton.lean`: `critical`) |
-| A3 | A size-first minimum (3,3,2) partition with one uncoloured vertex exists (`partition`) | stated; not started |
+| A3 | A size-first minimum (3,3,2) partition with one uncoloured vertex exists, and that vertex fits a 3-part (`partition`) | **done** (`Partition.lean`, `Skeleton.lean`) |
 | A4 | Lemma 4 under the size-first potential (K4 or odd cycle; whole component; degrees) | exchange step and the degree bound next to u done (`Exchange.lean`); the rest needs Brooks' theorem for Δ ≤ 3, which Mathlib does not have |
-| A5 | The rules can be followed and a move keeps the partition optimal (`shuffle`) | stated; the exchange step is in `Exchange.lean` |
+| A5 | The rules can be followed and a move keeps the partition optimal (`shuffle`) | bookkeeping **done** (`Walk.extend`); `move_exists` stated, not started; the exchange step is in `Exchange.lean` |
 | A6 | The end of the proof: runs of every length against "each vertex moves at most once" | **done** (`Skeleton.lean`: `supply`, `step`, `runs`, `too_long`, from the lemmas above) |
 
 ## B. Inside the move sequence (`Hist`): no club is the first to be exhausted
@@ -64,7 +70,7 @@ make `partition` false or `no_exhaust_path` unprovable.
 
 | # | Item | State |
 | --- | --- | --- |
-| C1 | `K6Statement` from A and B | **done as a skeleton**: `k6_at_nine` is proved from five `sorry` lemmas |
+| C1 | `K6Statement` from A and B | **done as a skeleton**: `k6_at_nine` is proved from five `sorry` lemmas (`structure_lemma`, `move_exists`, `no_exhaust_three`, `no_exhaust_edge`, `no_exhaust_path`) |
 
 ## What the done items establish
 

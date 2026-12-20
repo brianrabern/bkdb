@@ -1511,18 +1511,50 @@
  {
   "slug": "k6-lean-skeleton",
   "status": "partial",
-  "statement": "In Lean (lean/BK/Skeleton.lean): K6Statement follows from six stated lemmas that are still sorry: partition (an optimal (3,3,2) partition exists: a walk of length 0), structure_lemma (Lemma 4 for every partition of a walk: the walk has a Hist), shuffle (a vertex of the active component that has not moved can move and optimality is kept), and no exhaustion for the three kinds of active component (K4 of a 3-part; triangle of the bipartite part; longer odd cycle). Proved in the file: a counterexample gives a critical one; supply, step and walks of every length from those lemmas; a walk is no longer than the number of vertices. A Walk is the bare sequence (positions, moves, optimality, the full rule set); it carries no Lemma 4 fact.",
+  "statement": "In Lean (lean/BK/Skeleton.lean): K6Statement follows from five stated lemmas that are still sorry: structure_lemma (Lemma 4 for every partition of a walk: the walk has a Hist), move_exists (if the active component has a vertex that has not moved, the rules name a legal move and the partition stays optimal), and no exhaustion for the three kinds of active component (K4 of a 3-part; triangle of the bipartite part; longer odd cycle). Proved in the file: a counterexample gives a critical one (critical); a critical counterexample has a walk of length 0 (partition); a walk and one more legal move give a longer walk (Walk.extend); supply, step and walks of every length from the five lemmas; a walk is no longer than the number of vertices (too_long). A Walk is the bare sequence (positions, moves, optimality, the rules as a property of each step); it carries no Lemma 4 fact.",
   "depends": [
+   "lean-partition",
    "lean-witness-case-k2"
   ],
   "files": [
+   "lean/BK/Partition.lean",
    "lean/BK/Skeleton.lean",
-   "lean/skeleton.sh",
-   "lean/skeleton.log",
+   "lean/PROGRESS.md",
    "lean/PROOF.md",
-   "lean/PROGRESS.md"
+   "lean/skeleton.log",
+   "lean/skeleton.sh"
   ],
   "source": "lean/skeleton.sh (Lean built here, stage0 of v4.37.1), 2026-12-20",
-  "notes": "Not a proof: #print axioms shows sorryAx. Version 2 of 2026-12-20 (the owner asked for the two weak spots of version 1 to be fixed): Rules now states S3F, the order of targets in the bipartite part, canonical exit and rule C'; Lemma 4 is a lemma of its own, so partition and shuffle no longer carry it. Not yet checked: that Walk is satisfiable (no model built), and that the rules as stated are those the hand proof of Theorem T' uses. Compiles locally and in Konigsberg CI (bk/scratch/Skeleton.lean); see docs/STATUS.md."
+  "notes": "Not a proof: #print axioms BK.k6_at_nine shows sorryAx; critical, partition, Walk.extend and too_long show only propext, Classical.choice, Quot.sound (lean/skeleton.log). 2026-12-20 evening: partition proved (was sorry); shuffle reduced to move_exists; the rules restated as StepOK, a property of one step; canonical exit made conditional on a neighbour of the latest entrant not having moved (unconditional, the rule could not always be followed). Not yet checked: that the rules as stated are those the hand proof of Theorem T' uses. See docs/STATUS.md."
+ },
+ {
+  "slug": "lean-partition",
+  "status": "proved",
+  "statement": "In core Lean 4 (lean/BK/Partition.lean, lean/BK/Skeleton.lean): (1) for a finite graph, if a (3,3,2) partition with one vertex left out exists, then a size-first minimum one exists (exists_isMin; sizes compared by injections, which for an enumerated type is comparison of cardinalities: Enum.emb_of_cnt_le, Enum.cnt_le_of_emb); (2) in a graph with maximum degree at most 9 that has no 8-colouring, the left-out vertex of any (3,3,2) partition has at most three neighbours in one of the two 3-parts (start_fits); (3) hence a critical counterexample to the K6 statement has a walk of length 0 in the sense of the skeleton (partition); (4) a walk together with one more legal move is a walk one move longer (Walk.extend).",
+  "depends": [
+   "exchange-lemmas-lean"
+  ],
+  "files": [
+   "lean/BK/Partition.lean",
+   "lean/BK/Skeleton.lean",
+   "lean/check.log",
+   "lean/skeleton.log"
+  ],
+  "source": "lean/check.sh and lean/skeleton.sh (Lean built here, stage0 of v4.37.1), 2026-12-20",
+  "notes": "Proved in Lean (owner's rule of 2026-12-20): #print axioms shows propext, Classical.choice, Quot.sound only. These are two of the lemmas of the main line of the skeleton (partition) and the bookkeeping half of a third (shuffle). They do not make K6 at Delta = 9 proved: five lemmas of the skeleton are still sorry."
+ },
+ {
+  "slug": "generalisation-plan-2026-12-20",
+  "status": "evidence",
+  "statement": "A plan, not a result (docs/GENERALISE.md). Counts: the five open cases of Cranston-Rabern's Conjecture 1 (Delta in {6, 8, 9, 11, 12}) are exactly those where Delta - 1 written with parts 3 and 2 needs one bipartite part (Delta = 0 mod 3: 6, 9, 12) or two (Delta = 2 mod 3: 8, 11); a left-out vertex has exactly one unit of slack; with three parts a joined pair of components already has r_a + r_b = Delta - 1 - r_c vertices, which is why the ending at Delta = 9 is a count; a Cranston-Rabern ending with (3,3,2) gives at most K7 (Delta - 2) and no partition argument of this kind gives K9.",
+  "depends": [
+   "literature-check-2026-12-20"
+  ],
+  "files": [
+   "docs/GENERALISE.md",
+   "docs/LITERATURE.md"
+  ],
+  "source": "written 2026-12-20; literature facts from arXiv abstracts and search extracts",
+  "notes": "Judgements, not theorems. Nothing here has been proved or computed. The statements about the literature (the equivalence with K3 v E6, the reduction to Delta = 9, the thresholds for large Delta including the unrefereed preprint arXiv 2611.05423) are from abstracts and extracts and should be checked against the papers."
  }
 ]
