@@ -1351,7 +1351,7 @@
  {
   "slug": "k2-pattern-I-by-hand",
   "status": "argued",
-  "statement": "By hand, in the club-local setting of K2X.md (two of the three entrants of a K2 club are K4-mates sent by one club R): Proposition I (mates first and second), Proposition III with section 3a (mates second and third) and section 3b (mates first and third, R not active between its two sends) each end in an explicit K6 or a count contradiction. Open by hand: mates first and third with R active between its two sends (pattern II, j = 2).",
+  "statement": "By hand, in the club-local setting of K2X.md (two of the three entrants of a K2 club are K4-mates sent by one club R): Proposition I (mates first and second), Proposition III with section 3a (mates second and third) and section 3b (mates first and third, R not active between its two sends) each end in an explicit K6 or a count contradiction. For mates first and third with R active between its two sends (pattern II, j = 2): exits (0,1), and every case in which a or b is the arrival in between (Lemma S': Z joined to R's first K4). Open by hand: pattern II, j = 2, exits (0,0) with a not that arrival, (1,0) with b not that arrival, (1,1).",
   "depends": [
    "ping-pong-k6",
    "lemma6a-colouring",
@@ -1362,7 +1362,7 @@
    "docs/K2_HAND.md"
   ],
   "source": "this project, 2026-12-19/20",
-  "notes": "Argued by the author in two sittings, read by nobody. Tools: views, Lemma 4(1),(2),(5), Lemma 6(a), Pairing, club dynamics, D4, the ledger of e1, and the implementer's appendices A, A' (re-read). Covers 133 of the 189 cases of k2x.py (I: 36; III: 80; II with j = 1: 17); 56 open. Five of the seven cases that needed exchange cuts in the engine. First version had an empty case (corrected)."
+  "notes": "Argued by the author in two sittings, read by nobody. Tools: views, Lemma 4(1),(2),(5), Lemma 6(a), Pairing, club dynamics, D4, the ledger of e1, and the implementer's appendices A, A' (re-read). Covers 149 of the 189 cases of k2x.py (I: 36; III: 80; II with j = 1: 17; II with j = 2: 16); 40 open. Five of the seven cases that needed exchange cuts in the engine. First version had an empty case (corrected)."
  },
  {
   "slug": "k4-three-common-neighbours",

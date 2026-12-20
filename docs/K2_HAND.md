@@ -7,7 +7,8 @@ Appendices A, A′ and B of the implementer's report are used; I re-read them li
 
 What this note does: it replaces most of the 189-case computation of `research/swap/hist/K2X.md` by short
 arguments that end in an explicit K6 or a count contradiction. **Patterns I and III are done completely, pattern II
-when the mates' club is not activated between its two sends (j = 1); pattern II with j = 2 is open by hand.**
+when the mates' club is not activated between its two sends (j = 1) and in part when it is (j = 2); 40 of the
+189 cases, all in pattern II with j = 2, are open by hand.**
 The organising statement is §1a: one lemma for all three patterns, and what is left after it.
 
 ## 1. Setting and tools
@@ -217,16 +218,40 @@ a joined {q2, c, c0} right after T1 and c0 left; at T1 the view e1 has q2, c in 
 * c = q1, c0 = q3: {q1, q2, q3} is a K3 whole component at m1; q1, q3 leave it unmoved, so in X1 o = q2, and
   w1 = q1 is in it too: Lemma X, **K6 = {e1, e3, g′} ∨ {q1, q2, q3}.** Otherwise Lemma S. ∎
 
-Open by hand: **pattern II with j = 2** (R active between its two sends: X2). One piece is done: exits (0,0) with
-a = w1 force b = w2, then g2 ~ a gives g2 ~ b (P), e3 ~ a, b and r ~ a, b from the two K4s:
-K6 = {a, b} ∨ {e1, e3, r, g2}, Z joined to R at m1.
+## 3c. Pattern II with j = 2 (X2): what is done
+
+R at m1 is {e1, e3, r, g2} with r the arrival and e3, g2 unmoved; w1 arrives at the activation A2 in between and
+g2 leaves, into P_1 (into P3 it would enter the component of e1 and be an entrant); w2 arrives at m2.
+
+**Lemma S′ (two witnesses at the first send).** Let u, u′ be two members of R at m1 other than the mate e that is
+sent, both unmoved, and let D1 = {d, d′} be the K2 component e enters. If each of u, u′ has a neighbour in D1,
+then D1 ∨ (R at m1) is a K6.
+*Proof.* By (P) the two P3-neighbours of u lie in one component, and D1 is a whole component: u ~ d, d′; the same
+for u′. In the triangle {e, d, d′} the views d, d′ have u, u′ in the K3 whole component left by e, so they are
+adjacent to its third vertex (J), and to e. ∎
+
+**Corollary.** In pattern II with j = 2, if a or b is the arrival w1, then **K6 = {a, b} ∨ {e1, e3, r, g2}**:
+w1 is adjacent to e3 and g2 in the K4 at A2.
+
+**(0,1).** a → P_0, b → P_1. If a = w1, the corollary. Otherwise a sits in P_0 outside R from T1 on, and we show
+g2 ~ b; then g2 ~ a (P), and at A2 the K4-member g2 has a and its three mates in P_0, four in its own part:
+impossible. Ledger of e1, with k the number of q's that have moved to P_0:
+* A2 after T2. At T2, e1 has e3, r, g2, a in P_0. At T3 it has r, a and k q's in P_0, k ∈ {1, 2}, and g2, b and
+  the other q's in P_1. k = 1 would make {r, a, q} a K3 whole component containing r, so a ∈ R: no. k = 2:
+  {g2, b, q} is a K3 whole component, g2 ~ b.
+* A2 before T2. At T2, P_0 has e3, r, a and k q's. k = 0 puts a in the component of e3: no. So k ≥ 1 and at T3,
+  as before, k = 2 and {g2, b, q} is a K3 whole component: g2 ~ b.
+
+**Open by hand:** (0,0) with a ≠ w1; (1,0) with b ≠ w1; (1,1). For (0,0) the ledger gives: b joins the club of
+a, exactly one q moves to P_0, into that same club, and g2 joins the club of the other two q's.
 
 ## 4. What is covered
 
 In the case list of `k2x.py` (189 cases): pattern I, all 36; pattern III, all 80; pattern II, the 17 cases with
-j = 1. Open by hand: the 56 cases of pattern II with j = 2. Of the seven cases that engine 1 could only refute
-with exchange cuts (§12 of `K2X.md`), I 4, I 8, I 32, II 13 and III 15 are covered here; II 17 and II 62 (j = 2)
-are not.
+j = 1 and, for j = 2, the 10 cases with exits (0,1) and the 6 with exits (0,0) and a = w1: **149**. Open by hand:
+40 cases of pattern II with j = 2 (exits (0,0) with a ≠ w1: 10; (1,0): 19, of which those with b = w1 are done but
+not separated in that list; (1,1): 11). Of the seven cases that engine 1 could only refute with exchange cuts
+(§12 of `K2X.md`), I 4, I 8, I 32, II 13 and III 15 are covered here; II 17 and II 62 are among the open ones.
 
 Lemma S makes parts of §2 and §3 redundant (every case there in which the K4 at m2 has an unmoved member besides
 the mate); they are kept because they were written first and give different K6s.

@@ -491,7 +491,7 @@ So the K2 lemma is, for 178 of the 189 cases, Lemma 4, Lemma 6(a), the counts 3 
 catalogue matters for 4 cases here and for none in the second implementation.
 
 **(d) By hand.** `docs/K2_HAND.md` (argued, unread): patterns I and III completely and pattern II for j = 1,
-133 of the 189 cases, each ending in an explicit K6 or a count contradiction; open by hand is pattern II with
-j = 2 (56 cases). The organising lemma (Lemma S there): if the K4 that sends the second of two mates has another
+and part of pattern II for j = 2, 149 of the 189 cases, each ending in an explicit K6 or a count contradiction;
+open by hand are 40 cases of pattern II with j = 2. The organising lemma (Lemma S there): if the K4 that sends the second of two mates has another
 member that never moved, the K2 component it enters is joined to that K4. What is left after it is a club at
 its third activation. Five of the seven cases of (c) are covered.
