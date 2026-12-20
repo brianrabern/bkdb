@@ -38,6 +38,20 @@ History.lean: exit 0, errors 0, sorry 0
 'BK.Hist.lemma_X' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BK.Hist.lemma_K' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BK.Hist.prop_III' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamics.lean: exit 0, errors 0, sorry 0
+'BK.Hist.loc_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Hist.club_not_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Hist.club_before' depends on axioms: [propext]
+'BK.Hist.k4_of_send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Hist.club_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Hist.club_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Hist.club_persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Hist.arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sender.lean: exit 0, errors 0, sorry 0
+'BK.Hist.witness_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Hist.witness_K6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Hist.witness_K6'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Hist.sender_idle_or_once' depends on axioms: [propext, Classical.choice, Quot.sound]
 HistorySanity.lean: exit 0, errors 0, sorry 0
 'BK.hist9' depends on axioms: [propext, Classical.choice, Quot.sound]
 ALL CHECKED

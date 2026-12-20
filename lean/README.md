@@ -1,7 +1,9 @@
 # Lean
 
-**Status on 20 December 2026: the eight files in `BK/` compile with no error and no `sorry`** (`check.log`).
+**Status on 20 December 2026: the ten files in `BK/` compile with no error and no `sorry`** (`check.log`).
 **The theorem χ = Δ = 9 ⇒ K6 is not proved in Lean.** What is checked is listed below; what is missing is listed after it.
+
+**Progress list: `lean/PROGRESS.md`.**
 
 **Rule (owner, 20 December 2026): a complete Lean proof is a proof; no human reading is required.** For K6 at Δ = 9
 that means: `K6Statement` (or its Mathlib form in Konigsberg) proved with no `sorry`, only the three standard
@@ -43,6 +45,10 @@ Axioms used by the theorems: `propext`, `Classical.choice`, `Quot.sound` (the st
 | | `BK.Hist.club_after`, `Hist.enter` | (D): a K4 without the vertex that moves is a K3 whole component at the next time; a vertex that enters the bipartite part next to e puts e in the new active component |
 | | `BK.Hist.lemma_S`, `Hist.lemma_S_consec` | **Lemma S from the move sequence**, no view among the hypotheses; for consecutive mates (patterns I, III) the hypotheses are the two K4s, the two moves, that g never moved, and the K2 component entered |
 | | `BK.Hist.lemma_S'`, `Hist.lemma_X`, `Hist.lemma_K`, `Hist.prop_III` | Lemma S′, Lemma X = X2, Lemma K, Proposition III (with its binding step) from the move sequence |
+| `BK/Dynamics.lean` | `BK.Hist.loc_const`, `loc_after`, `club_not_act`, `club_before`, `k4_of_send`, `club_step`, `club_absorb`, `club_persist`, `arrival` | **(D), derived from the fields:** a vertex keeps its part while it does not move; a K3 whole component is never the active component; arrival (the new K4 is the arriving vertex plus a K3 that was a whole component); every K4 after time 0 is the last arrival plus a club; persistence (a club is, one step later, still a club or absorbed with the arrival) |
+| `BK/Sender.lean` | `BK.Hist.witness_structure` | if a club sends e and later n into the bipartite part, e ~ n, and the second K4 has a never-moved member g ≠ n (not the start vertex), then the first K4 is {e, n, g, r}, the club is not active in between, and the second K4 is {n, g, r, w} |
+| | `BK.Hist.sender_idle_or_once` | with no hypothesis about a witness: the sender is idle between its two sends (Lemma S, or the case X1) or active exactly once (the case X2); the two K4s and the clubs in between are named |
+| | `BK.Hist.witness_K6`, `Hist.witness_K6'` | **Lemma S from the fields of `Hist` alone, every pattern: the witness case of the K2 lemma is complete in `Hist`** |
 | `BK/HistorySanity.lean` | `BK.hist9` | a three-move sequence in K9 that satisfies every field of `Hist` and the hypotheses of `Hist.lemma_S` and `Hist.lemma_S_consec`: the structure is consistent |
 | `BK/K6Statement.lean` | `BK.K6Statement`, `BK.BK9Statement` | the target statements for graphs on `Fin n`, as definitions. **Not proved.** `BK.k6_of_bk9` (the second implies the first) is a sanity lemma |
 

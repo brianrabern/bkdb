@@ -1490,5 +1490,22 @@
   ],
   "source": "lean/check.sh (Lean built here, stage0 of v4.37.1); Konigsberg CI with Lean 4.31.0 and Mathlib, see docs/STATUS.md",
   "notes": "The fields of Hist are assumptions: that a counterexample to K6 at Delta = 9 has a sequence with these properties (Lemma 4 under size-first, the rules) is not formalised. The K2 lemma is NOT proved in Lean: the ledger cases of K2_HAND sections 2 to 3c, the appendices, the pattern classification, D4 are not written in Hist; nor are Proposition L9 and Theorem T'. Statements not read by a person. Relabelled computer-verified -> proved on 2026-12-20 under the owner's rule: a complete Lean proof is a proof, no human reading required. What is proved is the statement as given here, hypotheses included."
+ },
+ {
+  "slug": "lean-witness-case-k2",
+  "status": "proved",
+  "statement": "For every move sequence satisfying the fields of the Lean structure Hist (lean/BK/History.lean): if a club of a 3-part sends e at time m1 and n at time m2 > m1 into the bipartite part, n enters the K2 whole component {e, v}, v is in the active component in the bipartite part at some time strictly between (for consecutive mates: e entered next to v), and the K4 at m2 has a member g other than n that has never moved and is not the start vertex, then the graph has a K6 (Hist.witness_K6, Hist.witness_K6'). The structure of the two K4s is derived, not assumed (Hist.witness_structure).",
+  "depends": [
+   "lean-history-layer"
+  ],
+  "files": [
+   "lean/BK/Dynamics.lean",
+   "lean/BK/Sender.lean",
+   "lean/BK/HistorySanity.lean",
+   "lean/check.log",
+   "lean/PROGRESS.md"
+  ],
+  "source": "lean/check.sh (Lean built here, stage0 of v4.37.1); Konigsberg CI, see docs/STATUS.md",
+  "notes": "Proved in Lean (owner's rule of 2026-12-20). A conditional statement: the fields of Hist are hypotheses, and that a counterexample to K6 at Delta = 9 has such a sequence is not formalised. This is the witness case only; the extremal cases of the K2 lemma, Proposition L9 and Theorem T' are not in Lean (lean/PROGRESS.md)."
  }
 ]
