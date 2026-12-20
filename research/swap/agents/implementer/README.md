@@ -7,8 +7,9 @@ of `docs/K6_REDUCTION.md`, `docs/LEMMA9_AUDIT.md`, `docs/K2_CLUB_LEMMA9P.md`, `r
 kept here, the rest are files of this repository as of commit 236f3c3). It was not given `hist.py`, `k2x.py`
 or any log.
 
-`REPORT.md` is its report, unedited except that `finalize_report.py` was run by the main session after a
-restart of the machine cut the agent's ablation queue short (rows "not run" and "run stopped" in the table).
+`REPORT.md` is its final report, unedited. (Its item "Incident": the main session ran `finalize_report.py` in
+the agent's folder after a restart of the machine, believing the agent had stopped; the agent had not, and
+regenerated the affected sections. No other process worked in that folder.)
 `out/` holds its logs. Re-run: `python3 -W ignore run_stages.py` (about 9 minutes on 2 cores).
 
 Everything in this directory is model output that no person has read.

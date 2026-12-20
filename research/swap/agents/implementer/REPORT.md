@@ -32,6 +32,9 @@ writes `results.json`, `results_table.md`). Fact test: `python3 static_test.py 1
   minimality beyond Lemma 4(2), C1 and Pairing, and does not need the third entry in pattern I.
   K2X.md has I 4 only as "refuted by virtual moves alone, 19 rounds". Appendix A′ does the same for
   pattern II with b = w1.
+* What the refutations need (ablations in (c)): Lemma λ, the exchange fact and the exclusion constraints are not
+  needed by any case. C1, Lemma 6(a), Lemma 4(2), S3F/Pairing and K6-freeness carry stage 2; departed originals
+  and the naming of the clubs that a and b join carry stage 3a; departed originals plus virtual moves carry 3b.
 * The most important doubts are in (d): the III count; `F6` and several other named facts are used but not
   defined in the documents I was given; the catalogue's use is not specified (I did not use it); the Lean files
   say themselves that they must not be cited as checked.
@@ -160,7 +163,9 @@ K4 minus the view), hence d_{P_k}(x) ≥ 2. The direction "out of P3" is not use
    With all stage 3 facts the same control is satisfiable for the pattern II and III cases I tried and
    infeasible for the pattern I cases I tried (table in (c); (d) item 12). For I-4 and I-5 that looked like a
    bug and turned out to be the lemma of appendix A; for the other pattern I cases I have no explanation by hand.
-3. Refutations traced by hand: I-0 (appendix B), the ping-pong cases (appendix A), pattern II with b = w1 (appendix A′).
+3. Refutations traced by hand: the ping-pong cases (appendix A), pattern II with b = w1 (appendix A′), the
+   cases that are empty by Binding (appendix B), and one branch of III-109 (III, j = 1, exits 0,0, nothing
+   coincides), which ends in a K6 after five uses of Lemma 6(a) (not written up).
 4. Ablations: see (c).
 What I could **not** do: test the encoding against a real configuration (none exists for χ = Δ = 9, ω ≤ 5), or
 have the code read by anyone. An unsound line in `model.py` would show up as "everything refuted", which is
@@ -170,7 +175,7 @@ main external evidence.
 ## (c) Results
 
 `results.json` (per case: verdict, stage, times), `results_table.md` = the table at the end of this file,
-`run_stages.log`. Total 504 s. Stage 2: 191 refuted, each in under 3 s. Cases left after stage 2 (convention A ids):
+`run_stages.log`. Total 504 s. Stage 2: 191 refuted, each in under 8 s (build + solve). Case ids are pattern + index in the sorted list of all 206. Cases left after stage 2 (convention A ids):
 
 | case | pattern, j, exits (a,b), coincidences | K2X name (my reading) | refuted by |
 |---|---|---|---|
@@ -204,17 +209,17 @@ main external evidence.
 | stage 3b without exch | 4 | 4 | 0 | not refuted: none |
 | stage 3b without late | 4 | 4 | 0 | not refuted: none |
 | stage 3b without DO | 4 | 0 | 4 | not refuted: I-4, I-5, II-44, II-46 |
-| stage 3a without Lemma λ (the 11 cases it refutes) | 10 | 10 | 0 | not refuted: none |
-| stage 3b (DO + vm) without Lemma λ (the 4 cases) | (not run) | | | |
+| stage 3a without Lemma λ (the 11 cases it refutes) | 11 | 11 | 0 | not refuted: none |
+| stage 3b (DO + vm) without Lemma λ (the 4 cases) | 4 | 4 | 0 | not refuted: none |
 
 **Controls** (first two entries only: every constraint at t6, t7 removed).
 
 | run | cases | satisfiable | infeasible |
 |---|---|---|---|
 | stage 2 facts | 206 | 102 | 104 |
-| all stage 3 facts, pattern I: I-4, I-5, I-6, I-8, I-28 | 5 | 0 | 5 |
-| all stage 3 facts, pattern II: II-39, II-46, II-47, II-51 | 4 | 4 | 0 |
-| all stage 3 facts, pattern III: III-127 | 1 | 1 | 0 |
+| stage 3 facts (DO, late, vm), pattern I: I-0, I-1, I-2, I-3, I-4, I-5, I-6, I-7, I-8, I-9, I-10, I-11, I-28, I-35 | 14 | 0 | 14 |
+| stage 3 facts (DO, late, vm, exch), pattern II: II-39, II-46, II-47, II-51 | 4 | 4 | 0 |
+| stage 3 facts (DO, late, vm, exch), pattern III: III-127 | 1 | 1 | 0 |
 
 ## (d) Ambiguities and suspected errors in the documents
 
@@ -253,7 +258,8 @@ main external evidence.
    partitions. The proof is right as far as I can see, with P3 read as the part S3 of the partition (the
    uncoloured vertex excluded). It is a second normalisation of the start besides the start convention; the
    text says "compatible with every other rule" without argument. I see no conflict (both restrict the first
-   partition only; the homing of the first vertex does not change S3). How many of my refutations need λ: see (c).
+   partition only; the homing of the first vertex does not change S3). **None of my refutations needs λ**: with it
+   switched off the verdicts of all three stages are the same ((c), ablations).
 10. **K2X.md §4 / §8, table of survivors.** "I | 1 | 0 | 1 | a (ping-pong; the second entry follows at once)" is
     listed as consistent after the first two passes. By appendix A this history is contradictory already at the
     second entry, by Lemma 6(a) and C1; no long computation is needed. Not an error of the note, a simplification.
@@ -261,9 +267,9 @@ main external evidence.
     By appendix A the sequence (X sends into Z, the exit returns to X, X sends into Z again) is impossible under
     ω ≤ 5. So those old candidates must violate Lemma 6(a), C1, Pairing or the start convention, or they are
     ping-pongs between different clubs; worth a look.
-12. **Pattern I at the second entry.** With all stage 3 facts, my model has no solution for the first two entries
-    alone in each of the five pattern-I cases I tried (I-4, I-5, I-6, I-8, I-28), while the same control is
-    satisfiable for the five pattern-II/III cases I tried. K2_CLUB_LEMMA9P.md §7 reports the same for its own
+12. **Pattern I at the second entry.** With the stage 3 facts, my model has no solution for the first two entries
+    alone in each of the 14 pattern-I cases I tried (all twelve with j = 1, and I-28, I-35), while the same control
+    is satisfiable for the five pattern-II/III cases I tried. (Three of the twelve are empty by Binding, appendix B.) K2_CLUB_LEMMA9P.md §7 reports the same for its own
     model ("X sending both e1 and e2 with its whole history explicit is UNSAT"). If this is a theorem (no club
     sends the first two entrants of a K2 club), K2X.md §1 loses pattern I altogether; I have a hand argument
     only for the ping-pong sub-case, so for the rest this is a computed observation, or a sign of an unsound
@@ -273,7 +279,7 @@ main external evidence.
 
 * No independent checker of candidates, no second reading of `model.py`, no test of the encoding on a real graph.
 * No unsat cores: for the refutations I only know which constraint families are needed (ablations), except the
-  two hand traces.
+  hand traces of appendices A, A′, B.
 * Catalogue not used. Tie closure in general, virtual moves beyond depth 1, FE, the K2 preference, the activation
   in between as a separate state: not implemented.
 * I did not verify Theorem T′, Proposition L9 for a path-club partner, or Lemma 4 under size-first beyond reading
@@ -281,12 +287,20 @@ main external evidence.
 * The K2X sub-case splits of §9(h),(j) were not reproduced as such; my stage 3a reaches the same four cases
   differently (naming the later members of the club of a and b), and I did not compare sub-case by sub-case.
 * Convention B was not run separately (every B-case is a union of A-cases, all refuted).
+* Ablations of stage 2 without F and without 6a were not run; the one without C1 was stopped after 109 cases.
+
+**Incident, for the record.** At 22:19:42 a file `REPORT.before_finalize.md` (a copy of this report as it then
+was) appeared in my work folder and `finalize_report.py` was executed, while my own shell was in a `sleep`.
+No command of mine does that and no script of mine contains that file name. Modification times show no other
+file touched; a diff of that copy against this file shows only edits I made myself; I cut the generated sections
+and regenerated them from the finished logs. I left the stray file where it is. If another process works in
+`/home/claude/a2/work`, the independence of this folder should be checked by whoever started it.
 
 ## Appendix A. A club cannot send twice into a K2 leftover with the exit returning in between (argued by me)
 
 *Setting.* A K4 X = {p, q, g, g′} ⊂ P_0 is active, S3F fails, p enters the K2 component {z, z′} of P3; the
 triangle p z z′ sends z, and z has exactly the neighbours q, g, g′ in P_0 (it returns to X); S3F fails again and
-q enters {p, z′}. (Pattern I with a = w1, j = 1: p = e1, q = e2, z = a, z′ = b. Pattern III with b = w1, j = 1:
+q enters {p, z′}. Neither z nor z′ was ever a member of X. (Pattern I with a = w1, j = 1: p = e1, q = e2, z = a, z′ = b. Pattern III with b = w1, j = 1:
 p = e2, q = e3, z = b, z′ = e1, and the next triangle is the third entry.) Claim: G has a K6.
 
 1. q is unmoved at the first K4, so by Pairing its two P3-neighbours lie in one component; q ~ z′ (second
@@ -336,11 +350,14 @@ R = {e1, e3, g, g′} ⊂ P_0 sends e1; later b joins R and R = {b, e3, g, g′}
 So all four cases that needed stage 3b (my I-4, I-5, II-44, II-46) have a hand argument; the solver needs exactly
 the families these arguments use (DO and vm; not exch, not late).
 
-## Appendix B. Case I-0 by hand (pattern I, j = 1, a and b both to part 0, nothing coincides)
+## Appendix B. Cases that are empty by Binding alone (found when a control came out infeasible)
 
-At T2 take e1 uncoloured. P_0 contains the K3 whole component {g1, g2, w1} and the vertex a; e1 ~ g1, g2, a.
-Lemma 6(a): e1 ~ w1. At T3, P_0 contains g1, g2, w1 (D4), a and b, all neighbours of e1: five neighbours in a
-3-part, against Lemma 4(5). The solver needs the same families (4(2) or 6a, the bound 4, the roles).
+Pattern I with a going to part 0 but not into R (9 of my cases, e.g. I-0): by Binding e2 ~ a. When a moves into
+P_0 its three neighbours there are a K3 whole component (Lemma 4(2)); e2 is one of them and lies in the K3
+component {e2, g1, g2} left by R. So a joins R, i.e. a = w1, against the case. The same in pattern III with b
+going to part 1 but not into R (38 of my cases): e3 ~ b and e3 is still in R. K2X.md §1 lists these exits as
+possible ("a goes to part 0 or 1, b goes to part 0 or 1"); they are harmless, the model refutes them at once.
+(My first hand trace of I-0 went through T3 and Lemma 4(5); it is correct but not needed.)
 
 ## Appendix D. Pattern III under convention B (82 cases), for a diff against the other list
 

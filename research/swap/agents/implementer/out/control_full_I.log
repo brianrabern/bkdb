@@ -1,1 +1,10 @@
 I-0      I j=1 a->0 b->0 -                             UNSAT    build 5.0s solve 2.9s
+I-1      I j=1 a->0 b->0 w1=a                          UNSAT    build 4.5s solve 0.1s
+I-2      I j=1 a->0 b->1 -                             UNSAT    build 5.1s solve 2.7s
+I-3      I j=1 a->0 b->1 b=S                           UNSAT    build 4.7s solve 2.2s
+I-7      I j=1 a->1 b->0 a=S                           UNSAT    build 4.4s solve 143.8s
+I-9      I j=1 a->1 b->1 a=S                           UNSAT    build 4.1s solve 0.1s
+I-10     I j=1 a->1 b->1 a=S b=S                       UNSAT    build 3.5s solve 9.9s
+I-11     I j=1 a->1 b->1 b=S                           UNSAT    build 4.1s solve 11.4s
+I-35     I j=2 a->1 b->1 g2=S                          UNSAT    build 4.9s solve 4.6s
+{('I', 'UNSAT'): 9} total time 218s

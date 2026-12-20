@@ -1314,7 +1314,7 @@
    "research/swap/hist/K2X.md"
   ],
   "source": "this project, 2026-12-19/20 (agent, given documents but not code)",
-  "notes": "Status detail: written by an agent of the same model family; not blind (it had read K2X.md); model read by nobody; an unsound constraint would also give 'all refuted'. The agreement of its intermediate survivor list with K2X.md section 4 is the main external evidence. Ablation queue cut short by a machine restart. The list comparison was made by the author of the first list."
+  "notes": "Status detail: written by an agent of the same model family; not blind (it had read K2X.md); model read by nobody; an unsound constraint would also give 'all refuted'. The agreement of its intermediate survivor list with K2X.md section 4 is the main external evidence. Its ablations: Lemma lambda, the exchange fact and the exclusion constraints are needed by no refutation; three ablation runs unfinished. Two-entry control infeasible in all 14 pattern-I cases tried. The list comparison was made by the author of the first list."
  },
  {
   "slug": "k2-anatomy",
@@ -1337,7 +1337,7 @@
  {
   "slug": "ping-pong-k6",
   "status": "argued",
-  "statement": "A club of a 3-part cannot send two of its members into the same K2 component of P3 with the vertex that leaves the triangle in between returning to the club: G then has a K6. Uses Pairing/S3F, Lemma 4(2), 4(5), 5'(a), C1, the start convention and Lemma 6(a) three times, twice on a partition that is only colourable.",
+  "statement": "A club of a 3-part cannot send two of its members into the same K2 component of P3 with the vertex that leaves the triangle in between returning to the club: G then has a K6. Uses Pairing/S3F, Lemma 4(2), 4(5), 5'(a), C1, the start convention and Lemma 6(a) three times, twice on a partition that is only colourable. Variant (appendix A'): in pattern II, if b joins the mates' club and e3 is sent at once, K6.",
   "depends": [
    "lemma6a-colouring"
   ],
@@ -1351,7 +1351,7 @@
  {
   "slug": "k2-pattern-I-by-hand",
   "status": "argued",
-  "statement": "Proposition I: if the first two entrants of a K2 club are K4-mates (pattern I, 36 club-local cases), G contains a K6 or a view has five neighbours in a 3-part. Each K6 is the two entrants joined to a K4 of a 3-part (the K4 made by the arrival of a or b, or the sending K4 of e3). Proposition III (partial): if the last two entrants are mates and their club R is not active between the first triangle and its send of e2, then {e1, b} joined to R's K4 is a K6; with b moving to R's part the ping-pong lemma applies. Open by hand: pattern III with R active once in between and b to the other part; all of pattern II.",
+  "statement": "Proposition I: if the first two entrants of a K2 club are K4-mates (pattern I, 36 club-local cases), G contains a K6 or the sending club is active again after its second send (against D4). Each K6 is the two entrants joined to a K4 of a 3-part (the K4 made by the arrival of a or b, or the sending K4 of e3). Proposition III (partial): if the last two entrants are mates and their club R is not active between the first triangle and its send of e2, then {e1, b} joined to R's K4 is a K6; with b moving to R's part the ping-pong lemma applies. Open by hand: pattern III with R active once in between and b to the other part; all of pattern II.",
   "depends": [
    "ping-pong-k6",
    "lemma6a-colouring",
@@ -1361,7 +1361,7 @@
    "docs/K2_HAND.md"
   ],
   "source": "this project, 2026-12-19/20",
-  "notes": "Argued by the author in one sitting, read by nobody. Tools: views, Lemma 4(1),(2),(5), Lemma 6(a), Pairing, club dynamics, D4. Covers 100 of the 189 cases of k2x.py fully (I: 36; III: 64) and 16 conditionally; three of the seven cases that needed exchange cuts in the engine (I 4, I 8, I 32)."
+  "notes": "Argued by the author in one sitting, read by nobody. Tools: views, Lemma 4(1),(2),(5), Lemma 6(a), Pairing, club dynamics, D4. Covers 103 of the 189 cases of k2x.py fully (I: 36; III: 64; II: 3 by the implementer's appendix A') and 16 conditionally; three of the seven cases that needed exchange cuts in the engine (I 4, I 8, I 32). Corrected the same day: a fifth case of the first version was empty by Binding (implementer's appendix B)."
  },
  {
   "slug": "k4-three-common-neighbours",

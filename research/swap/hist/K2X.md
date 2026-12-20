@@ -458,8 +458,11 @@ refuted**, 191 of its 206 by the static facts with ω ≤ 5 imposed up front (ea
 naming the later members of the clubs that a and b join and the departed originals, the last 4 with virtual
 moves. The 15 cases its facts leave open are 14 of the 20 that §4 lists after the first pass, plus one.
 It was not blind (it had read this note, numbers included), nobody has read its model, and an unsound line would
-also show up as "everything refuted". Its ablation queue was cut short by a restart of the machine; the table in
-its report says which runs exist.
+also show up as "everything refuted". Its ablations say Lemma λ, the exchange fact and (at stage 2) the
+exclusion constraints are needed by no refutation; three ablation runs were not finished. Its two-entry control
+is infeasible in all 14 pattern-I cases tried. It gives hand arguments for its four last cases (appendices A, A′)
+and notes that "a to P_0 but not into R" (pattern I) and "b to P_1 but not into R" (pattern III) are empty by
+Binding, 9 and 38 of its cases; they are in the list of §1 and harmless.
 
 **(b) The case lists agree.** The agent counted 82 cases in pattern III (97 if g1 is by definition the arrival
 at m1) against 80 here. Compared by program on 20 December (`ablate/compare_lists.py`,
