@@ -10,3 +10,11 @@ Not the agent's work: scripts by the main session that import the agent's `../mo
 
 A forced edge is an edge of every solution of a model nobody has read; it is a lead for a hand argument and a
 consistency test of one, not a proof.
+
+Added later the same day:
+
+| File | Question | Output |
+| --- | --- | --- |
+| `x2checks.py` | (F6) and Lemma S′ of `docs/K2_HAND.md` §3c | `out/x2_*.log` |
+| `u1check2.py`, `u1check3.py PATTERN k/n MID` | Corollary U1 of `docs/SENDER.md`, without and with virtual moves (`vm=1`) | `out/u1b_*.log`, `out/u1c_*.log` |
+| `u1hyp.py` | is the hypothesis of U1 satisfiable at all in that model | `out/u1h_*.log` |

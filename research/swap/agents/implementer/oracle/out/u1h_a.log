@@ -1,0 +1,72 @@
+I-12 I j=2 a->0 b->0 - | hypothesis infeasible | 2s
+I-13 I j=2 a->0 b->0 g2=S | hypothesis infeasible | 2s
+I-14 I j=2 a->0 b->0 g2=S w1=a | hypothesis infeasible | 1s
+I-15 I j=2 a->0 b->0 w1=a | hypothesis infeasible | 2s
+I-16 I j=2 a->0 b->1 - | hypothesis infeasible | 3s
+I-17 I j=2 a->0 b->1 b=S | hypothesis infeasible | 2s
+I-18 I j=2 a->0 b->1 b=S g2=S | hypothesis infeasible | 2s
+I-19 I j=2 a->0 b->1 b=S g2=S w1=a | hypothesis infeasible | 1s
+I-20 I j=2 a->0 b->1 b=S w1=a | hypothesis infeasible | 2s
+I-21 I j=2 a->0 b->1 g2=S | hypothesis infeasible | 3s
+I-22 I j=2 a->0 b->1 g2=S w1=a | hypothesis infeasible | 2s
+I-23 I j=2 a->0 b->1 w1=a | hypothesis infeasible | 2s
+I-24 I j=2 a->1 b->0 - | hypothesis infeasible | 4s
+I-25 I j=2 a->1 b->0 a=S | hypothesis infeasible | 2s
+I-26 I j=2 a->1 b->0 a=S g2=S | hypothesis infeasible | 2s
+I-27 I j=2 a->1 b->0 g2=S | hypothesis infeasible | 2s
+I-28 I j=2 a->1 b->1 - | hypothesis satisfiable | 4s
+I-29 I j=2 a->1 b->1 a=S | hypothesis infeasible | 2s
+I-30 I j=2 a->1 b->1 a=S b=S | hypothesis infeasible | 1s
+I-31 I j=2 a->1 b->1 a=S b=S g2=S | hypothesis satisfiable | 1s
+I-32 I j=2 a->1 b->1 a=S g2=S | hypothesis infeasible | 1s
+I-33 I j=2 a->1 b->1 b=S | hypothesis infeasible | 2s
+I-34 I j=2 a->1 b->1 b=S g2=S | hypothesis infeasible | 1s
+I-35 I j=2 a->1 b->1 g2=S | hypothesis infeasible | 2s
+TOTAL I {'hypothesis infeasible': 22, 'hypothesis satisfiable': 2}
+III-160 III j=2 a->0 b->0 - | hypothesis infeasible | 2s
+III-161 III j=2 a->0 b->0 g1=S | hypothesis infeasible | 2s
+III-162 III j=2 a->0 b->0 g1=S w1=S | hypothesis infeasible | 1s
+III-163 III j=2 a->0 b->0 g1=S w2=S | hypothesis infeasible | 1s
+III-164 III j=2 a->0 b->0 w1=S | hypothesis infeasible | 2s
+III-165 III j=2 a->0 b->0 w1=S w2=S | hypothesis infeasible | 1s
+III-166 III j=2 a->0 b->0 w2=S | hypothesis infeasible | 2s
+III-167 III j=2 a->0 b->1 - | hypothesis infeasible | 3s
+III-168 III j=2 a->0 b->1 g1=S | hypothesis infeasible | 2s
+III-169 III j=2 a->0 b->1 g1=S w1=S | hypothesis infeasible | 1s
+III-170 III j=2 a->0 b->1 g1=S w1=b | hypothesis infeasible | 1s
+III-171 III j=2 a->0 b->1 g1=S w1=b w2=S | hypothesis infeasible | 1s
+III-172 III j=2 a->0 b->1 g1=S w2=S | hypothesis infeasible | 1s
+III-173 III j=2 a->0 b->1 w1=S | hypothesis infeasible | 2s
+III-174 III j=2 a->0 b->1 w1=S w2=S | hypothesis infeasible | 1s
+III-175 III j=2 a->0 b->1 w1=b | hypothesis infeasible | 2s
+III-176 III j=2 a->0 b->1 w1=b w2=S | hypothesis infeasible | 1s
+III-177 III j=2 a->0 b->1 w2=S | hypothesis infeasible | 2s
+III-178 III j=2 a->1 b->0 - | hypothesis infeasible | 2s
+III-179 III j=2 a->1 b->0 g1=S | hypothesis infeasible | 2s
+III-180 III j=2 a->1 b->0 g1=S w1=S | hypothesis infeasible | 1s
+III-181 III j=2 a->1 b->0 g1=S w2=S | hypothesis infeasible | 1s
+III-182 III j=2 a->1 b->0 g1=a | hypothesis infeasible | 2s
+III-183 III j=2 a->1 b->0 g1=a w1=S | hypothesis infeasible | 1s
+III-184 III j=2 a->1 b->0 g1=a w1=S w2=S | hypothesis satisfiable | 1s
+III-185 III j=2 a->1 b->0 g1=a w2=S | hypothesis infeasible | 1s
+III-186 III j=2 a->1 b->0 w1=S | hypothesis infeasible | 2s
+III-187 III j=2 a->1 b->0 w1=S w2=S | hypothesis infeasible | 1s
+III-188 III j=2 a->1 b->0 w2=S | hypothesis infeasible | 2s
+III-189 III j=2 a->1 b->1 - | hypothesis infeasible | 2s
+III-190 III j=2 a->1 b->1 g1=S | hypothesis infeasible | 2s
+III-191 III j=2 a->1 b->1 g1=S w1=S | hypothesis infeasible | 1s
+III-192 III j=2 a->1 b->1 g1=S w1=b | hypothesis infeasible | 1s
+III-193 III j=2 a->1 b->1 g1=S w1=b w2=S | hypothesis infeasible | 1s
+III-194 III j=2 a->1 b->1 g1=S w2=S | hypothesis infeasible | 3s
+III-195 III j=2 a->1 b->1 g1=a | hypothesis infeasible | 2s
+III-196 III j=2 a->1 b->1 g1=a w1=S | hypothesis infeasible | 1s
+III-197 III j=2 a->1 b->1 g1=a w1=S w2=S | hypothesis infeasible | 1s
+III-198 III j=2 a->1 b->1 g1=a w1=b | hypothesis infeasible | 1s
+III-199 III j=2 a->1 b->1 g1=a w1=b w2=S | hypothesis infeasible | 1s
+III-200 III j=2 a->1 b->1 g1=a w2=S | hypothesis infeasible | 1s
+III-201 III j=2 a->1 b->1 w1=S | hypothesis infeasible | 2s
+III-202 III j=2 a->1 b->1 w1=S w2=S | hypothesis infeasible | 1s
+III-203 III j=2 a->1 b->1 w1=b | hypothesis infeasible | 2s
+III-204 III j=2 a->1 b->1 w1=b w2=S | hypothesis infeasible | 1s
+III-205 III j=2 a->1 b->1 w2=S | hypothesis infeasible | 2s
+TOTAL III {'hypothesis infeasible': 45, 'hypothesis satisfiable': 1}

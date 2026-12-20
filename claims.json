@@ -1415,5 +1415,24 @@
   ],
   "source": "this project, 2026-12-20",
   "notes": "A detailed claim, not a proof: one author, one day, unread. Inputs: Lemma 4 under size-first, Lemma 5(a), Lemma 6(a), Pairing, 6-S(b), D4 (from Proposition L9), the start convention, the reduction to mates (K2X.md section 1). The two computations (k2-club-local-long-cycles, k2-second-implementation) refute every case independently of this argument."
+ },
+ {
+  "slug": "sender-theorem-shape",
+  "status": "argued",
+  "statement": "The three exhaustion lemmas (Cranston-Rabern Lemma 9 for 3-part clubs, Theorem T' for path clubs, the K2 lemma) are cases of one statement: a 3-part club does not send two of its original vertices into the same club. For a receiver in P3 the proofs share the reduction (Parity), the Witness Lemma (the mate that closes the component is the only unmoved vertex of its K4: Lemma S for L = 2, Proposition D for L >= 4, same first two steps) and the split of the extremal case into the two orders of the third send (Propositions E, F; K2_HAND sections 2 to 3c). New receiver-independent lemmas: the profile dichotomy homed/paired, Lemma V (virtual move), Lemma W, Lemma H6 (the six vertices ever in the extremal club form a K6 once an arrival is homed at the right moment), Corollary U for K2 receivers.",
+  "depends": [
+   "k2-lemma-by-hand",
+   "path-club-not-exhausted",
+   "lemma9-3part-all-partners",
+   "k2-witness-lemma"
+  ],
+  "files": [
+   "docs/SENDER.md",
+   "research/swap/agents/implementer/oracle/u1check3.py",
+   "research/swap/agents/implementer/oracle/out/u1c_a.log",
+   "research/swap/agents/implementer/oracle/out/u1c_b.log"
+  ],
+  "source": "this project, 2026-12-20",
+  "notes": "Argued by the author, read by nobody. A single argument for the extremal step was looked for and NOT found: for paths the endings use that the two ends of a path are not adjacent and the K2 preference, for K2 clubs they are K6s involving the receiver's exits. Corollary U1 tested in the second implementation with virtual moves on and the K6 clause off: infeasible to violate in 256 tests, informative in 9 of 128 cases. Theorem T' is restated, not re-proved: Proposition D steps 3-8 are summarised and cited."
  }
 ]

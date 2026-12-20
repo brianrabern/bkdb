@@ -1,0 +1,98 @@
+I-12 I j=2 a->0 b->0 - | ok (infeasible) | 2s
+I-13 I j=2 a->0 b->0 g2=S | ok (infeasible) | 2s
+I-14 I j=2 a->0 b->0 g2=S w1=a | ok (infeasible) | 1s
+I-15 I j=2 a->0 b->0 w1=a | ok (infeasible) | 2s
+I-16 I j=2 a->0 b->1 - | ok (infeasible) | 3s
+I-17 I j=2 a->0 b->1 b=S | ok (infeasible) | 2s
+I-18 I j=2 a->0 b->1 b=S g2=S | ok (infeasible) | 1s
+I-19 I j=2 a->0 b->1 b=S g2=S w1=a | ok (infeasible) | 1s
+I-20 I j=2 a->0 b->1 b=S w1=a | ok (infeasible) | 2s
+I-21 I j=2 a->0 b->1 g2=S | ok (infeasible) | 2s
+I-22 I j=2 a->0 b->1 g2=S w1=a | ok (infeasible) | 1s
+I-23 I j=2 a->0 b->1 w1=a | ok (infeasible) | 2s
+I-24 I j=2 a->1 b->0 - | ok (infeasible) | 4s
+I-25 I j=2 a->1 b->0 a=S | ok (infeasible) | 2s
+I-26 I j=2 a->1 b->0 a=S g2=S | ok (infeasible) | 1s
+I-27 I j=2 a->1 b->0 g2=S | ok (infeasible) | 2s
+I-28 I j=2 a->1 b->1 - | ok (infeasible) | 3s
+I-29 I j=2 a->1 b->1 a=S | ok (infeasible) | 2s
+I-30 I j=2 a->1 b->1 a=S b=S | ok (infeasible) | 2s
+I-31 I j=2 a->1 b->1 a=S b=S g2=S | ok (infeasible) | 1s
+I-32 I j=2 a->1 b->1 a=S g2=S | ok (infeasible) | 1s
+I-33 I j=2 a->1 b->1 b=S | ok (infeasible) | 2s
+I-34 I j=2 a->1 b->1 b=S g2=S | ok (infeasible) | 1s
+I-35 I j=2 a->1 b->1 g2=S | ok (infeasible) | 2s
+TOTAL I {'ok (infeasible)': 24}
+III-160 III j=2 a->0 b->0 - | ok (infeasible) | 2s
+III-162 III j=2 a->0 b->0 g1=S w1=S | ok (infeasible) | 1s
+III-164 III j=2 a->0 b->0 w1=S | ok (infeasible) | 2s
+III-166 III j=2 a->0 b->0 w2=S | ok (infeasible) | 2s
+III-168 III j=2 a->0 b->1 g1=S | ok (infeasible) | 2s
+III-170 III j=2 a->0 b->1 g1=S w1=b | ok (infeasible) | 1s
+III-172 III j=2 a->0 b->1 g1=S w2=S | ok (infeasible) | 1s
+III-174 III j=2 a->0 b->1 w1=S w2=S | ok (infeasible) | 1s
+III-176 III j=2 a->0 b->1 w1=b w2=S | ok (infeasible) | 1s
+III-178 III j=2 a->1 b->0 - | ok (infeasible) | 3s
+III-180 III j=2 a->1 b->0 g1=S w1=S | ok (infeasible) | 1s
+III-182 III j=2 a->1 b->0 g1=a | ok (infeasible) | 2s
+III-184 III j=2 a->1 b->0 g1=a w1=S w2=S | ok (infeasible) | 1s
+III-186 III j=2 a->1 b->0 w1=S | ok (infeasible) | 2s
+III-188 III j=2 a->1 b->0 w2=S | ok (infeasible) | 2s
+III-190 III j=2 a->1 b->1 g1=S | ok (infeasible) | 2s
+III-192 III j=2 a->1 b->1 g1=S w1=b | ok (infeasible) | 1s
+III-194 III j=2 a->1 b->1 g1=S w2=S | ok (infeasible) | 1s
+III-196 III j=2 a->1 b->1 g1=a w1=S | ok (infeasible) | 1s
+III-198 III j=2 a->1 b->1 g1=a w1=b | ok (infeasible) | 1s
+III-200 III j=2 a->1 b->1 g1=a w2=S | ok (infeasible) | 1s
+III-202 III j=2 a->1 b->1 w1=S w2=S | ok (infeasible) | 1s
+III-204 III j=2 a->1 b->1 w1=b w2=S | ok (infeasible) | 1s
+TOTAL III {'ok (infeasible)': 23}
+I-12 I j=2 a->0 b->0 - | ok (infeasible) | 2s
+I-13 I j=2 a->0 b->0 g2=S | ok (infeasible) | 2s
+I-14 I j=2 a->0 b->0 g2=S w1=a | ok (infeasible) | 1s
+I-15 I j=2 a->0 b->0 w1=a | ok (infeasible) | 2s
+I-16 I j=2 a->0 b->1 - | ok (infeasible) | 3s
+I-17 I j=2 a->0 b->1 b=S | ok (infeasible) | 2s
+I-18 I j=2 a->0 b->1 b=S g2=S | ok (infeasible) | 1s
+I-19 I j=2 a->0 b->1 b=S g2=S w1=a | ok (infeasible) | 1s
+I-20 I j=2 a->0 b->1 b=S w1=a | ok (infeasible) | 1s
+I-21 I j=2 a->0 b->1 g2=S | ok (infeasible) | 2s
+I-22 I j=2 a->0 b->1 g2=S w1=a | ok (infeasible) | 1s
+I-23 I j=2 a->0 b->1 w1=a | ok (infeasible) | 2s
+I-24 I j=2 a->1 b->0 - | ok (infeasible) | 3s
+I-25 I j=2 a->1 b->0 a=S | ok (infeasible) | 2s
+I-26 I j=2 a->1 b->0 a=S g2=S | ok (infeasible) | 1s
+I-27 I j=2 a->1 b->0 g2=S | ok (infeasible) | 2s
+I-28 I j=2 a->1 b->1 - | ok (infeasible) | 3s
+I-29 I j=2 a->1 b->1 a=S | ok (infeasible) | 2s
+I-30 I j=2 a->1 b->1 a=S b=S | ok (infeasible) | 2s
+I-31 I j=2 a->1 b->1 a=S b=S g2=S | ok (infeasible) | 1s
+I-32 I j=2 a->1 b->1 a=S g2=S | ok (infeasible) | 1s
+I-33 I j=2 a->1 b->1 b=S | ok (infeasible) | 2s
+I-34 I j=2 a->1 b->1 b=S g2=S | ok (infeasible) | 1s
+I-35 I j=2 a->1 b->1 g2=S | ok (infeasible) | 2s
+TOTAL I {'ok (infeasible)': 24}
+III-160 III j=2 a->0 b->0 - | ok (infeasible) | 2s
+III-162 III j=2 a->0 b->0 g1=S w1=S | ok (infeasible) | 1s
+III-164 III j=2 a->0 b->0 w1=S | ok (infeasible) | 2s
+III-166 III j=2 a->0 b->0 w2=S | ok (infeasible) | 2s
+III-168 III j=2 a->0 b->1 g1=S | ok (infeasible) | 2s
+III-170 III j=2 a->0 b->1 g1=S w1=b | ok (infeasible) | 1s
+III-172 III j=2 a->0 b->1 g1=S w2=S | ok (infeasible) | 1s
+III-174 III j=2 a->0 b->1 w1=S w2=S | ok (infeasible) | 1s
+III-176 III j=2 a->0 b->1 w1=b w2=S | ok (infeasible) | 1s
+III-178 III j=2 a->1 b->0 - | ok (infeasible) | 3s
+III-180 III j=2 a->1 b->0 g1=S w1=S | ok (infeasible) | 1s
+III-182 III j=2 a->1 b->0 g1=a | ok (infeasible) | 2s
+III-184 III j=2 a->1 b->0 g1=a w1=S w2=S | ok (infeasible) | 1s
+III-186 III j=2 a->1 b->0 w1=S | ok (infeasible) | 2s
+III-188 III j=2 a->1 b->0 w2=S | ok (infeasible) | 2s
+III-190 III j=2 a->1 b->1 g1=S | ok (infeasible) | 2s
+III-192 III j=2 a->1 b->1 g1=S w1=b | ok (infeasible) | 1s
+III-194 III j=2 a->1 b->1 g1=S w2=S | ok (infeasible) | 1s
+III-196 III j=2 a->1 b->1 g1=a w1=S | ok (infeasible) | 1s
+III-198 III j=2 a->1 b->1 g1=a w1=b | ok (infeasible) | 1s
+III-200 III j=2 a->1 b->1 g1=a w2=S | ok (infeasible) | 1s
+III-202 III j=2 a->1 b->1 w1=S w2=S | ok (infeasible) | 1s
+III-204 III j=2 a->1 b->1 w1=b w2=S | ok (infeasible) | 1s
+TOTAL III {'ok (infeasible)': 23}

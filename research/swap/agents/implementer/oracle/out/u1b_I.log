@@ -1,0 +1,50 @@
+I-12 I j=2 a->0 b->0 - | ok (infeasible) | 1s
+I-13 I j=2 a->0 b->0 g2=S | ok (infeasible) | 1s
+I-14 I j=2 a->0 b->0 g2=S w1=a | ok (infeasible) | 1s
+I-15 I j=2 a->0 b->0 w1=a | ok (infeasible) | 1s
+I-16 I j=2 a->0 b->1 - | ok (infeasible) | 2s
+I-17 I j=2 a->0 b->1 b=S | ok (infeasible) | 1s
+I-18 I j=2 a->0 b->1 b=S g2=S | ok (infeasible) | 1s
+I-19 I j=2 a->0 b->1 b=S g2=S w1=a | ok (infeasible) | 1s
+I-20 I j=2 a->0 b->1 b=S w1=a | ok (infeasible) | 1s
+I-21 I j=2 a->0 b->1 g2=S | ok (infeasible) | 1s
+I-22 I j=2 a->0 b->1 g2=S w1=a | ok (infeasible) | 1s
+I-23 I j=2 a->0 b->1 w1=a | ok (infeasible) | 1s
+I-24 I j=2 a->1 b->0 - | ok (infeasible) | 2s
+I-25 I j=2 a->1 b->0 a=S | ok (infeasible) | 1s
+I-26 I j=2 a->1 b->0 a=S g2=S | ok (infeasible) | 1s
+I-27 I j=2 a->1 b->0 g2=S | ok (infeasible) | 1s
+I-28 I j=2 a->1 b->1 - | COUNTEREXAMPLE CANDIDATE | 2s
+I-29 I j=2 a->1 b->1 a=S | ok (infeasible) | 1s
+I-30 I j=2 a->1 b->1 a=S b=S | ok (infeasible) | 1s
+I-31 I j=2 a->1 b->1 a=S b=S g2=S | ok (infeasible) | 1s
+I-32 I j=2 a->1 b->1 a=S g2=S | ok (infeasible) | 1s
+I-33 I j=2 a->1 b->1 b=S | ok (infeasible) | 1s
+I-34 I j=2 a->1 b->1 b=S g2=S | ok (infeasible) | 1s
+I-35 I j=2 a->1 b->1 g2=S | ok (infeasible) | 1s
+TOTAL I {'ok (infeasible)': 23, 'COUNTEREXAMPLE CANDIDATE': 1}
+I-12 I j=2 a->0 b->0 - | ok (infeasible) | 1s
+I-13 I j=2 a->0 b->0 g2=S | ok (infeasible) | 1s
+I-14 I j=2 a->0 b->0 g2=S w1=a | ok (infeasible) | 1s
+I-15 I j=2 a->0 b->0 w1=a | ok (infeasible) | 1s
+I-16 I j=2 a->0 b->1 - | ok (infeasible) | 2s
+I-17 I j=2 a->0 b->1 b=S | ok (infeasible) | 1s
+I-18 I j=2 a->0 b->1 b=S g2=S | ok (infeasible) | 1s
+I-19 I j=2 a->0 b->1 b=S g2=S w1=a | ok (infeasible) | 1s
+I-20 I j=2 a->0 b->1 b=S w1=a | ok (infeasible) | 1s
+I-21 I j=2 a->0 b->1 g2=S | ok (infeasible) | 1s
+I-22 I j=2 a->0 b->1 g2=S w1=a | ok (infeasible) | 1s
+I-23 I j=2 a->0 b->1 w1=a | ok (infeasible) | 1s
+I-24 I j=2 a->1 b->0 - | ok (infeasible) | 2s
+I-25 I j=2 a->1 b->0 a=S | ok (infeasible) | 1s
+I-26 I j=2 a->1 b->0 a=S g2=S | ok (infeasible) | 1s
+I-27 I j=2 a->1 b->0 g2=S | ok (infeasible) | 1s
+I-28 I j=2 a->1 b->1 - | COUNTEREXAMPLE CANDIDATE | 2s
+I-29 I j=2 a->1 b->1 a=S | ok (infeasible) | 1s
+I-30 I j=2 a->1 b->1 a=S b=S | ok (infeasible) | 1s
+I-31 I j=2 a->1 b->1 a=S b=S g2=S | ok (infeasible) | 1s
+I-32 I j=2 a->1 b->1 a=S g2=S | ok (infeasible) | 1s
+I-33 I j=2 a->1 b->1 b=S | ok (infeasible) | 1s
+I-34 I j=2 a->1 b->1 b=S g2=S | ok (infeasible) | 1s
+I-35 I j=2 a->1 b->1 g2=S | ok (infeasible) | 1s
+TOTAL I {'ok (infeasible)': 23, 'COUNTEREXAMPLE CANDIDATE': 1}

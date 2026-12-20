@@ -327,6 +327,10 @@ in an earlier version. The two engines refute every case, the tools were tested 
 refuted, but no test checks that the cases listed here are all the cases, and none checks a line of the proofs.
 It should be read as a detailed claim, not as a proof.
 
+`docs/SENDER.md` §3 has shorter, exit-free arguments for part of the extremal case (Corollary U: X2 when e is
+adjacent to the arrival in between, which covers all of X2 for patterns I and III; X1 when the first arrival is
+homed at t0), and puts this note next to the path-club proof.
+
 Lemma S makes parts of §2 and §3 redundant (every case there in which the K4 at m2 has an unmoved member besides
 the mate); they are kept because they were written first and give different K6s.
 
