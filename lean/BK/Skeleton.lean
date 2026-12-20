@@ -19,7 +19,7 @@ once (`too_long`).
     k6_at_nine
     ├── critical           a counterexample gives a critical one                       PROVED
     ├── walks              walks of every length                                       proved from:
-    │   ├── partition      an optimal partition exists: a walk of length 0             sorry
+    │   ├── partition      an optimal partition exists: a walk of length 0             PROVED
     │   └── step           a walk can be made one move longer                          proved from:
     │       ├── structure_lemma   Lemma 4 for every partition of a walk                sorry
     │       ├── supply     the active component has a vertex that has not moved        proved from:
@@ -41,7 +41,7 @@ that does; a K2 component before a long path); canonical exit; rule C′.  These
 been tested against a formal proof of the lemmas that use them.
 -/
 import BK.Sender
-import BK.Exchange
+import BK.Partition
 
 namespace BK
 
@@ -255,11 +255,88 @@ structure Run (adj : V → V → Prop) where
 
 /-! ### The lemmas of the main line -/
 
+/-- A size-first minimum partition whose left-out vertex has at most three neighbours in the
+3-part `q` is a walk of length 0. -/
+theorem walk0 (p : Part adj) (hmin : p.IsMin) (q : Fin 3) (hq : q ≠ 2)
+    (hdeg : DegLe3At adj (locOf p q) q p.u) : ∃ W : Walk adj, W.N = 0 := by
+  let S : Seq adj :=
+    { N := 0, loc := fun _ => locOf p q, mv := fun _ => p.u, start := p.u,
+      mv_loc := fun t h => absurd h (Nat.not_lt_zero t),
+      frame := fun t h => absurd h (Nat.not_lt_zero t),
+      once := fun s _ h => absurd h (Nat.not_lt_zero s),
+      start_fixed := fun t h => absurd h (Nat.not_lt_zero t) }
+  refine ⟨{ toSeq := S, mv_act := fun t h => absurd h (Nat.not_lt_zero t), opt := ?_, fits := ?_,
+            start3 := ?_, rules := ?_ }, rfl⟩
+  · intro t ht
+    have ht0 : t = 0 := Nat.le_zero.mp ht
+    subst ht0
+    refine ⟨p, rfl, ?_, ?_, ?_, hmin⟩
+    · intro z
+      constructor
+      · intro hz
+        have hne : z ≠ p.u := fun e => p.u0 (e ▸ hz)
+        exact ⟨(locOf_eq0 p q z hne).mpr hz, hne⟩
+      · intro ⟨hl, hne⟩
+        exact (locOf_eq0 p q z hne).mp hl
+    · intro z
+      constructor
+      · intro hz
+        have hne : z ≠ p.u := fun e => p.u1 (e ▸ hz)
+        exact ⟨(locOf_eq1 p q z hne).mpr hz, hne⟩
+      · intro ⟨hl, hne⟩
+        exact (locOf_eq1 p q z hne).mp hl
+    · intro z
+      constructor
+      · intro hz
+        have hne : z ≠ p.u := fun e => p.ub (e ▸ hz)
+        exact ⟨(locOf_eq2 p q z hne).mpr hz, hne⟩
+      · intro ⟨hl, hne⟩
+        exact (locOf_eq2 p q z hne).mp hl
+  · intro t ht
+    have ht0 : t = 0 := Nat.le_zero.mp ht
+    subst ht0
+    refine ⟨fun _ => ?_, fun h => ?_⟩
+    · show DegLe3At adj (locOf p q) (locOf p q p.u) p.u
+      rw [locOf_u]
+      exact hdeg
+    · have h' : locOf p q p.u = 2 := h
+      rw [locOf_u] at h'
+      exact absurd h' hq
+  · show locOf p q p.u ≠ 2
+    rw [locOf_u]
+    exact hq
+  · exact ⟨fun t h => absurd h (Nat.not_lt_zero t), fun t h => absurd h (Nat.not_lt_zero t),
+      fun t h => absurd h (Nat.not_lt_zero t), fun t h => absurd h (Nat.not_lt_zero t),
+      fun t h => absurd h (Nat.not_lt_zero t)⟩
+
 /-- **Partition.**  A critical counterexample has an optimal (3,3,2) partition with one vertex left
-out, and that vertex can be put in a 3-part where it has exactly three neighbours: a walk of
-length 0.  (Finiteness; the count 3 + 3 + 2 ≤ 9.) -/
+out, and that vertex can be put in a 3-part where it has at most three neighbours: a walk of
+length 0.  (Finiteness, `exists_isMin`; the count 3 + 3 + 2 ≤ 9, `start_fits`.)  PROVED. -/
 theorem partition {n : Nat} {G : Graph n} (hG : CritCounter G) : ∃ W : Walk G.adj, W.N = 0 := by
-  sorry
+  have hedge : ∃ v w, G.adj v w := by
+    apply Classical.byContradiction
+    intro h
+    apply hG.ncol
+    exact ⟨fun _ => ⟨0, by decide⟩, fun x y hxy => absurd ⟨x, y, hxy⟩ h⟩
+  obtain ⟨v, w, hvw⟩ := hedge
+  obtain ⟨c, hc⟩ := hG.crit v ⟨w, hvw⟩
+  obtain ⟨p, hmin⟩ := exists_isMin (enumFin n) ((enumFin n).prod (enumFin n))
+    (partOfColouring G v c (fun x y hxy hx hy => hc x y ⟨hxy, hx, hy⟩))
+  rcases start_fits hG.deg hG.ncol p with ⟨z1, z2, z3, hz⟩ | ⟨z1, z2, z3, hz⟩
+  · refine walk0 p hmin 0 (by decide) ⟨z1, z2, z3, ?_⟩
+    intro z hl ha
+    have hne : z ≠ p.u := by
+      intro e
+      rw [e] at ha
+      exact G.irrefl _ ha
+    exact hz z ((locOf_eq0 p 0 z hne).mp hl) ha
+  · refine walk0 p hmin 1 (by decide) ⟨z1, z2, z3, ?_⟩
+    intro z hl ha
+    have hne : z ≠ p.u := by
+      intro e
+      rw [e] at ha
+      exact G.irrefl _ ha
+    exact hz z ((locOf_eq1 p 1 z hne).mp hl) ha
 
 /-- **Structure (Lemma 4).**  In every partition of a walk the active component is a K4 of a 3-part
 or an odd cycle of the bipartite part and a whole component; every vertex of it can be left out;

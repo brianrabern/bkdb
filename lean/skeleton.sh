@@ -3,7 +3,7 @@
 # Usage: sh lean/skeleton.sh      (LEAN=/path/to/lean to choose the binary)
 LEAN=${LEAN:-lean}; here=$(cd "$(dirname "$0")" && pwd); tmp=$(mktemp -d); mkdir "$tmp/BK"
 cp "$here"/BK/*.lean "$tmp/BK/"; cd "$tmp" || exit 1
-for f in Lemma6a Static K6Statement Exchange Witness History Dynamics Sender; do
+for f in Lemma6a Static K6Statement Exchange Partition Witness History Dynamics Sender; do
   LEAN_PATH="$tmp" "$LEAN" -o "BK/$f.olean" "BK/$f.lean" > "$f.out" 2>&1 || { echo "$f.lean does not compile"; exit 1; }
 done
 printf '\n#print axioms BK.k6_at_nine\n' >> BK/Skeleton.lean
