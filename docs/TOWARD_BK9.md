@@ -57,7 +57,7 @@ Read from §2 of their manuscript, for a split 8 = k + r at Δ = 9.
   r in the rest of the small side and r on the mark: k + 2r − 1 in all, against Δ = k + r + 1. This is a
   contradiction exactly when r ≥ 3. At r = 2 it is an equality (such vertices exist only with degrees exactly
   5, 2, 2), and the bound "at most two witnesses" becomes "at most three of one kind and any number of the
-  other", which permits no departure. At r = 1 the count is two short.
+  other", so it can happen that no departure is permitted. At r = 1 the count is two short.
 * **The marks.** For r = 3 the mark is a K4, and a tracked triangle stays inside one 5-clique. For r = 2 the
   mark is an odd cycle and the tracked object is a path whose vertex set changes by one vertex per visit, with
   nothing confining it. For r = 1 the mark is an edge, the tracked object is a single vertex, and successive
