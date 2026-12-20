@@ -20,8 +20,10 @@ Tools, with where they come from. "View" means: the named vertex is taken as the
 
 * **(V) Views.** Every vertex of an active K4 or triangle can be taken as the uncoloured vertex; the partition is
   again minimum (`lean/BK/Exchange.lean`, `triangle_exch_b`, `virtual_move0/1`).
-* **(C) Counts.** A view u in a triangle has exactly 2 neighbours in P3 and at most 4 in each 3-part
-  (Lemma 4(1), 4(5)); if it has exactly 3 in a 3-part, they form a K3 that is a whole component (Lemma 4(2)).
+* **(C) Counts.** A view u in a triangle has exactly 2 neighbours in P3 and at least 3 and at most 4 in each
+  3-part (with at most 2 it could be coloured there; Lemma 4(1), 4(5)); so its degree is 8 or 9 and at least one
+  3-part holds exactly 3. If it has exactly 3 in a 3-part, they form a K3 that is a whole component
+  (Lemma 4(2)). A member of an active K4 has exactly its three mates as neighbours in its own part.
   A vertex that moves into a 3-part has exactly 3 neighbours there, a K3 whole component.
 * **(J) Joining.** A view u that has at most 2 neighbours in a 3-part outside a K3 whole component of that part is
   adjacent to all three of its vertices. (Lemma 6(a), colouring only: `lean/BK/Lemma6a.lean`, `lemma_6a`.)
@@ -203,7 +205,7 @@ C: Lemma X. **K6 = {e1, e3, g′} ∨ {q1, q2, q3}.**
 {q2, q3, c0} and c0 left at once; the view e1 at T1 has q2, q3 in it and two more neighbours in P_1, so e1 ~ c0
 (J), c0 ∈ {e2, q1}; q1 does not move before T2, so c0 = e2: S is {a, e2, q2, q3}. In X1, o ∈ {q2, q3}. The view
 e3 at m1 has e2 and o in the K3 whole component {e2, q2, q3}: e3 ~ q2, q3 (J). At T3, e3 has exactly g1, g2, q1
-in P_0, so its four neighbours in P_1 are q2, q3 and its two paired neighbours p, p′ of m1, which have both moved
+in P_0 (its mates in the K4 at m2, a whole component; nothing has moved since), so its four neighbours in P_1 are q2, q3 and its two paired neighbours p, p′ of m1, which have both moved
 there. {a, q2, q3} is a K3 whole component with two neighbours of the view e3 and only p, p′ outside: e3 ~ a (J).
 a was in P3 at m1, so a ∈ {p, p′} and the other is b (same component); but b is in P_0. Impossible.
 
@@ -259,7 +261,8 @@ k = 0 would make {r, a, b} a K3 whole component, so a ∈ R: no. So k = 1, and t
 with e1 ~ z′ (J), z′ ≠ r: z′ = q1, which has moved into the club of a.
 * A2 after T2: e1 ~ w1, w2 (Arrivals), so e1 has r, w1, w2, a, b in P_0: five. Impossible.
 * A2 before T2: at T2, e1 has e3, r, a and the q's that have moved; with none, {e3, r, a} is a K3 whole component,
-  a ∈ R: no. So q1 is already in the club of a at T2, which is then {a, q1, α} with α an original member.
+  a ∈ R: no. So q1 is already in the club of a at T2, which is then {a, q1, α} with α an original member
+  (a and q1 are arrivals; a third arrival before b would make b's arrival a fourth activation, an earlier bad event).
   The view e1 has a, q1 in it and e3, r outside: e1 ~ α (J). But α was in P_0 at m1 and is none of e3, r, g2.
   Impossible.
 
