@@ -133,6 +133,8 @@ class Nogoods:
                     if s in v['IN'] and s < p: continue
                     lits.append(E[p, s])
             lits.append(self.gu_lit(p, w['U'][p][2] + 1))
+            u_ = self.X.get('used', {}).get(p, True) if isinstance(self.X.get('used', {}), dict) else True
+            if u_ is not True: lits.append(u_.Not())      # the mover must exist (hist referee report 7, error A'): an unused slot has no edges
         for o, P, nadd, sub in v['place']:
             lits.append(self.place_lit(o, P, tuple(v['IN']), nadd).Not())
         self.m.AddBoolOr(lits)

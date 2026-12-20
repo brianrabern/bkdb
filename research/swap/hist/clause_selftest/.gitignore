@@ -1,0 +1,3 @@
+enum
+*.pkl
+__pycache__

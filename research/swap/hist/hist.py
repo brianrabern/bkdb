@@ -531,6 +531,10 @@ class Hist:
                 if f in v['OUT']: continue
                 if f != p and not ((p, f) in es or (f, p) in es) or (f != p and w['F'][f, t] != 2): lits.append(self.nf(p, f, 2, t))
             if p < self.nd and vw['part'].get(p) == '?': lits.append(self.FP[p, t][2])      # the mover itself is a float: it may be hidden instead
+            # the mover has to exist (referee report 7, errors A and A'): an absent ghost or an unused pool slot has no
+            # edges and lies in no part, so without these literals the clause would assert that it exists
+            if p >= self.nd: lits.append(self.used[p].Not())
+            if p in self.present: lits.append(self.present[p].Not())
         for o in v['OUT']:                               # a float taken out of P3 has to be hidden there
             if o < self.nd and vw['part'].get(o) == '?': lits.append(self.FP[o, t][2].Not())
         for o, P, nadd in v['place']:
@@ -539,6 +543,18 @@ class Hist:
                 b = self.m.NewBoolVar(''); e = self.dminus(vw, o, P, v['IN'])
                 self.m.Add(e <= 2 - nadd).OnlyEnforceIf(b); self.m.Add(e >= 3 - nadd).OnlyEnforceIf(b.Not()); self._re[key] = b
             lits.append(self._re[key].Not())
+        # two vertices placed into the same 3-part that are not adjacent in the witness: the placement count of the
+        # second does not see an edge between them unless both are fixed vertices of P3 in a base view (then the edge
+        # is fixed by the model).  Referee report 7, error B.
+        for (o, P, _), (o2, P2, _) in itertools.combinations(v['place'], 2):
+            if P == P2 and (o, o2) not in es and (o2, o) not in es and not (vw['part'].get(o) == 2 and vw['part'].get(o2) == 2 and 'sig' not in vw):
+                lits.append(self.E[o, o2])
+        # in a derived view (after a tie exchange) the vertices that entered P3 have edges inside P3 that the model does
+        # not fix; the exactness of the check rests on the non-edges of the witness there.  Referee report 7, error C.
+        if 'sig' in vw:
+            base3 = {k for k in self.D if vw['st']['part'].get(k) == 2} | ({vw['st']['unc']} if vw['st']['kind'] == 'cyc' else set())
+            for a_, b_ in itertools.combinations(sorted(S3), 2):
+                if (a_, b_) not in es and (b_, a_) not in es and not (a_ in base3 and b_ in base3): lits.append(self.E[a_, b_])
         if 'uncn' in v:                                    # sigma exchange: same |S3|, so sigma must not drop
             old_, new_ = self._oldnew(v); M = sorted(old_)
             expr = 0
@@ -637,7 +653,7 @@ class Hist:
         return out
     def vm_lits(self, v, w, es):
         vw = v['vw']; u = vw['unc']; q = v['q']; vn = v['vn']
-        key = ('vm3', vw.get('sig', ('base', vw['t'], u)), q)
+        key = ('vm3', vw['t'], vw.get('sig', ('base', u)), q)      # the moment belongs to the key (referee report 7, gap D)
         if key not in self._re: self._re[key] = self.eq(self.d(vw, u, q), 3)
         lits = [self._re[key].Not(), self.E[u, vn].Not()]; l = self.inpart(vw, vn, q)
         if l is not True: lits.append(l.Not())
