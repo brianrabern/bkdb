@@ -7,6 +7,7 @@ cp "$here"/BK/*.lean "$tmp/BK/"
 printf '\n#print axioms BK.lemma_6a\n#print axioms BK.extend_colouring\n#print axioms BK.assemble\n' > "$tmp/ax_Lemma6a"
 printf '\n#print axioms BK.extend_two_blocks\n#print axioms BK.extend_le_two\n#print axioms BK.extend_le_one\n' > "$tmp/ax_Static"
 printf '\n#print axioms BK.k6_of_bk9\n' > "$tmp/ax_K6Statement"
+printf '\n#print axioms BK.Enum.emb_of_cnt_le\n#print axioms BK.Enum.cnt_le_of_emb\n#print axioms BK.Enum.dfin\n#print axioms BK.exists_isMin\n#print axioms BK.glue8\n#print axioms BK.start_fits\n' > "$tmp/ax_Partition"
 printf '\n#print axioms BK.virtual_move0\n#print axioms BK.virtual_move1\n#print axioms BK.triangle_exch_b\n#print axioms BK.nbr_le_two_0\n#print axioms BK.nbr_le_two_1\n#print axioms BK.nbr_le_one_b\n#print axioms BK.pb_nbrs_two_0\n#print axioms BK.pb_nbrs_two_1\n' > "$tmp/ax_Exchange"
 printf '\n#print axioms BK.View.join\n#print axioms BK.View.pair\n#print axioms BK.View.six_Sb\n#print axioms BK.lemma_S\n#print axioms BK.lemma_S'"'"'\n#print axioms BK.lemma_K\n#print axioms BK.lemma_X\n#print axioms BK.lemma_D4\n#print axioms BK.Graph.hasClique_of_isK6\n' > "$tmp/ax_Witness"
 printf '\n#print axioms BK.noCol9\n' > "$tmp/ax_WitnessSanity"
@@ -16,7 +17,7 @@ printf '\n#print axioms BK.Hist.loc_after\n#print axioms BK.Hist.club_not_act\n#
 printf '\n#print axioms BK.Hist.witness_structure\n#print axioms BK.Hist.witness_K6\n#print axioms BK.Hist.witness_K6'"'"'\n#print axioms BK.Hist.sender_idle_or_once\n' > "$tmp/ax_Sender"
 "$LEAN" --version
 cd "$tmp" || exit 1
-for f in Lemma6a Static K6Statement Exchange Witness WitnessSanity History Dynamics Sender HistorySanity; do        # later files import earlier ones: their .olean come first
+for f in Lemma6a Static K6Statement Exchange Partition Witness WitnessSanity History Dynamics Sender HistorySanity; do        # later files import earlier ones: their .olean come first
   cat "ax_$f" >> "BK/$f.lean"
   LEAN_PATH="${LEAN_PATH:+$LEAN_PATH:}$tmp" "$LEAN" -o "BK/$f.olean" "BK/$f.lean" > "$f.out" 2>&1; e=$?
   n=$(grep -c "error" "$f.out"); s=$(grep -c "sorry" "$f.out")

@@ -26,7 +26,9 @@ once (`too_long`).
     │       │   ├── no_exhaust_three   the active component is a K4 of a 3-part        sorry
     │       │   ├── no_exhaust_edge    it is a triangle of the bipartite part          sorry
     │       │   └── no_exhaust_path    it is a longer odd cycle                        sorry
-    │       └── shuffle    a vertex that has not moved can move; optimality is kept    sorry
+    │       └── shuffle    a walk and one more legal move give a longer walk           proved from:
+    │           ├── Walk.extend   bookkeeping                                          PROVED
+    │           └── move_exists   the rules name a move; optimality is kept            sorry
     └── too_long           a walk is no longer than the number of vertices             PROVED
 
 Two kinds of object.  A `Walk` is bare: where each vertex is at each time, which vertex moves,
@@ -35,10 +37,12 @@ degrees is part of it.  A `Hist` (`History.lean`) is the decorated sequence that
 lemmas work in: it carries Lemma 4 as fields.  `structure_lemma` is the only bridge from the first
 to the second, so Lemma 4 is proved once and `partition` and `shuffle` do not carry it.
 
-`Rules` states the full rule set of `docs/LEMMA9_AUDIT.md` §5 and `research/swap/hist/CANONICAL.md`
-§14: S3F; the order of targets in the bipartite part (an entry that does not exhaust before one
-that does; a K2 component before a long path); canonical exit; rule C′.  These statements have not
-been tested against a formal proof of the lemmas that use them.
+The rules speak about one step (`StepOK`): the parts, the left-out vertex, the vertices that may
+still move, the vertex that moves and where it goes.  They are the rule set of
+`docs/LEMMA9_AUDIT.md` §5 and `research/swap/hist/CANONICAL.md` §14: S3F; the order of targets in
+the bipartite part (an entry that does not exhaust before one that does; a K2 component before a
+long path); canonical exit; rule C′.  These statements have not been tested against a formal
+proof of the lemmas that use them.
 -/
 import BK.Sender
 import BK.Partition
@@ -161,66 +165,76 @@ def Seq.Fresh (S : Seq adj) (t : Nat) (x : V) : Prop :=
 def DegLe3At (adj : V → V → Prop) (l : V → Fin 3) (p : Fin 3) (u : V) : Prop :=
   ∃ z1 z2 z3 : V, ∀ z, l z = p → adj u z → z = z1 ∨ z = z2 ∨ z = z3
 
-/-- The partition at time `t`, with the left-out vertex left out, is a size-first minimum: the
-bipartite part as large as possible, then as few edges inside parts as possible
-(`Part.IsMin`, `Exchange.lean`). -/
-def Seq.OptimalAt (S : Seq adj) (t : Nat) : Prop :=
-  ∃ P : Part adj, P.u = S.des t ∧
-    (∀ z, P.P0 z ↔ (S.loc t z = 0 ∧ z ≠ S.des t)) ∧
-    (∀ z, P.P1 z ↔ (S.loc t z = 1 ∧ z ≠ S.des t)) ∧
-    (∀ z, P.Pb z ↔ (S.loc t z = 2 ∧ z ≠ S.des t)) ∧ P.IsMin
+/-- **Optimal.**  With the parts given by `l` and the vertex `d` left out, the partition is a
+size-first minimum: the bipartite part as large as possible, then as few edges inside parts as
+possible (`Part.IsMin`, `Exchange.lean`). -/
+def OptimalFor (adj : V → V → Prop) (l : V → Fin 3) (d : V) : Prop :=
+  ∃ P : Part adj, P.u = d ∧
+    (∀ z, P.P0 z ↔ (l z = 0 ∧ z ≠ d)) ∧
+    (∀ z, P.P1 z ↔ (l z = 1 ∧ z ≠ d)) ∧
+    (∀ z, P.Pb z ↔ (l z = 2 ∧ z ≠ d)) ∧ P.IsMin
 
-/-- The left-out vertex just fails to fit in its part: at most three other neighbours there if it
-is a 3-part, at most two if it is the bipartite part. -/
-def Seq.FitsAt (S : Seq adj) (t : Nat) : Prop :=
-  (S.loc t (S.des t) ≠ 2 → DegLe3At adj (S.loc t) (S.loc t (S.des t)) (S.des t)) ∧
-  (S.loc t (S.des t) = 2 → DegLe2At adj (S.loc t) (S.des t))
+/-- **Fits.**  The left-out vertex `d` just fails to fit in the part where `l` puts it: at most
+three other neighbours there if it is a 3-part, at most two if it is the bipartite part. -/
+def FitsFor (adj : V → V → Prop) (l : V → Fin 3) (d : V) : Prop :=
+  (l d ≠ 2 → DegLe3At adj l (l d) d) ∧ (l d = 2 → DegLe2At adj l d)
 
-/-! ### The rules -/
+def Seq.OptimalAt (S : Seq adj) (t : Nat) : Prop := OptimalFor adj (S.loc t) (S.des t)
+
+def Seq.FitsAt (S : Seq adj) (t : Nat) : Prop := FitsFor adj (S.loc t) (S.des t)
+
+/-! ### The rules
+
+The rules speak about one step: the parts `l`, the left-out vertex `d`, the set `F` of vertices
+that may still move, the vertex `y` that moves and the part `q` it moves to. -/
 
 /-- `z` is in the component of the bipartite part that `g` would enter. -/
-def Seq.Tgt (S : Seq adj) (t : Nat) (g z : V) : Prop :=
-  ∃ y, S.loc t y = 2 ∧ adj g y ∧ Reach adj (S.loc t) y z
+def Tgt (adj : V → V → Prop) (l : V → Fin 3) (g z : V) : Prop :=
+  ∃ y, l y = 2 ∧ adj g y ∧ Reach adj l y z
 
 /-- The entry of `g` would exhaust its target: no vertex there may still move. -/
-def Seq.ExhEntry (S : Seq adj) (t : Nat) (g : V) : Prop :=
-  ∀ z, S.Tgt t g z → ¬ S.Fresh t z
+def ExhEntry (adj : V → V → Prop) (l : V → Fin 3) (F : V → Prop) (g : V) : Prop :=
+  ∀ z, Tgt adj l g z → ¬ F z
 
 /-- The target of `g` is a K2 component. -/
-def Seq.K2Tgt (S : Seq adj) (t : Nat) (g : V) : Prop :=
-  ∃ y y', ∀ z, S.Tgt t g z → z = y ∨ z = y'
+def K2Tgt (adj : V → V → Prop) (l : V → Fin 3) (g : V) : Prop :=
+  ∃ y y', ∀ z, Tgt adj l g z → z = y ∨ z = y'
 
 /-- The active component has more than three vertices. -/
-def Seq.Long (S : Seq adj) (t : Nat) : Prop :=
-  ¬ ∃ a b c, ∀ w, S.act t w → w = a ∨ w = b ∨ w = c
+def Long (adj : V → V → Prop) (l : V → Fin 3) (d : V) : Prop :=
+  ¬ ∃ a b c, ∀ w, Reach adj l d w → w = a ∨ w = b ∨ w = c
 
 /-- Every neighbour of `c` in the part `q` is a neighbour of the left-out vertex: the club that
 `c` would join in `q` is joined to the latest entrant. -/
-def Seq.JoinedExit (S : Seq adj) (t : Nat) (c : V) (q : Fin 3) : Prop :=
-  ∀ z, S.loc t z = q → adj c z → adj (S.des t) z
+def JoinedExit (adj : V → V → Prop) (l : V → Fin 3) (d c : V) (q : Fin 3) : Prop :=
+  ∀ z, l z = q → adj c z → adj d z
 
-/-- **The rules for choosing the move.**
-* `s3f`: from a K4 of a 3-part, if a vertex that has not moved has at most three neighbours in
+/-- **The rules for one step.**
+* `s3f`: from a K4 of a 3-part, if a vertex that may still move has at most three neighbours in
   the other 3-part, the move goes to the other 3-part.
 * `fe`, `k2pref`: otherwise the move goes into the bipartite part; an entry that does not exhaust
   its target is chosen if there is one, and among those a K2 component before a longer path.
 * `canon`: canonical exit: from an active component of the bipartite part, a neighbour of the
-  latest entrant leaves.
+  latest entrant leaves, if one may still move.
 * `cprime`: rule C′: at a fresh long cycle, the exit is one whose club is not joined to the
   entrant, if there is one. -/
-structure Rules (S : Seq adj) : Prop where
-  s3f : ∀ t, t < S.N → ∀ p q : Fin 3, p ≠ 2 → q ≠ 2 → p ≠ q → S.loc t (S.mv t) = p →
-    (∃ g, S.act t g ∧ S.Fresh t g ∧ DegLe3At adj (S.loc t) q g) → S.loc (t + 1) (S.mv t) = q
-  fe : ∀ t, t < S.N → S.loc t (S.mv t) ≠ 2 → S.loc (t + 1) (S.mv t) = 2 →
-    (∃ g, S.act t g ∧ S.Fresh t g ∧ ¬ S.ExhEntry t g) → ¬ S.ExhEntry t (S.mv t)
-  k2pref : ∀ t, t < S.N → S.loc t (S.mv t) ≠ 2 → S.loc (t + 1) (S.mv t) = 2 →
-    (∃ g, S.act t g ∧ S.Fresh t g ∧ S.K2Tgt t g ∧ ¬ S.ExhEntry t g) → S.K2Tgt t (S.mv t)
-  canon : ∀ t, t < S.N → S.loc t (S.des t) = 2 → adj (S.des t) (S.mv t)
-  cprime : ∀ t, t < S.N → S.loc t (S.des t) = 2 → S.Long t →
-    (∀ z, S.act t z → z ≠ S.des t → S.Fresh t z) →
-    S.JoinedExit t (S.mv t) (S.loc (t + 1) (S.mv t)) →
-    ∀ c q, S.act t c → adj (S.des t) c → S.Fresh t c → q ≠ 2 → DegLe3At adj (S.loc t) q c →
-      S.JoinedExit t c q
+structure StepOK (adj : V → V → Prop) (l : V → Fin 3) (d : V) (F : V → Prop) (y : V) (q : Fin 3) :
+    Prop where
+  s3f : ∀ p q' : Fin 3, p ≠ 2 → q' ≠ 2 → p ≠ q' → l y = p →
+    (∃ g, Reach adj l d g ∧ F g ∧ DegLe3At adj l q' g) → q = q'
+  fe : l y ≠ 2 → q = 2 →
+    (∃ g, Reach adj l d g ∧ F g ∧ ¬ ExhEntry adj l F g) → ¬ ExhEntry adj l F y
+  k2pref : l y ≠ 2 → q = 2 →
+    (∃ g, Reach adj l d g ∧ F g ∧ K2Tgt adj l g ∧ ¬ ExhEntry adj l F g) → K2Tgt adj l y
+  canon : l d = 2 → (∃ c, Reach adj l d c ∧ adj d c ∧ F c) → adj d y
+  cprime : l d = 2 → Long adj l d → (∀ z, Reach adj l d z → z ≠ d → F z) →
+    JoinedExit adj l d y q →
+    ∀ c q', Reach adj l d c → adj d c → F c → q' ≠ 2 → DegLe3At adj l q' c →
+      JoinedExit adj l d c q'
+
+/-- Every step of the sequence follows the rules. -/
+def Rules (S : Seq adj) : Prop :=
+  ∀ t, t < S.N → StepOK adj (S.loc t) (S.des t) (S.Fresh t) (S.mv t) (S.loc (t + 1) (S.mv t))
 
 /-- **A walk**: a sequence of moves in which the vertex that moves is in the active component,
 every partition is optimal, the left-out vertex just fails to fit where it is, the start vertex is
@@ -231,6 +245,165 @@ structure Walk (adj : V → V → Prop) extends Seq adj where
   fits : ∀ t, t ≤ N → toSeq.FitsAt t
   start3 : loc 0 start ≠ 2
   rules : Rules toSeq
+
+/-- The parts after `y` has moved to `q`. -/
+noncomputable def nextLoc (l : V → Fin 3) (y : V) (q : Fin 3) (z : V) : Fin 3 :=
+  if z = y then q else l z
+
+/-- **A walk and one more legal move give a longer walk** (bookkeeping).  The move: a vertex `y`
+of the active component that may still move goes to the part `q`; the partition with `y` left
+out is optimal, `y` just fails to fit in `q`, and the step follows the rules. -/
+theorem Walk.extend (W : Walk adj) (y : V) (q : Fin 3)
+    (hact : W.toSeq.act W.N y) (hfresh : W.toSeq.Fresh W.N y) (hq : q ≠ W.loc W.N y)
+    (hopt : OptimalFor adj (nextLoc (W.loc W.N) y q) y)
+    (hfit : FitsFor adj (nextLoc (W.loc W.N) y q) y)
+    (hrule : StepOK adj (W.loc W.N) (W.toSeq.des W.N) (W.toSeq.Fresh W.N) y q) :
+    ∃ W' : Walk adj, W'.N = W.N + 1 := by
+  let S : Seq adj :=
+    { N := W.N + 1
+      loc := fun t => if t ≤ W.N then W.loc t else nextLoc (W.loc W.N) y q
+      mv := fun t => if t < W.N then W.mv t else y
+      start := W.start
+      mv_loc := by
+        intro t ht
+        by_cases h : t < W.N
+        · have h1 : t + 1 ≤ W.N := h
+          have h2 : t ≤ W.N := Nat.le_of_lt h
+          show (if t + 1 ≤ W.N then W.loc (t + 1) else nextLoc (W.loc W.N) y q)
+            (if t < W.N then W.mv t else y) ≠ (if t ≤ W.N then W.loc t else nextLoc (W.loc W.N) y q)
+            (if t < W.N then W.mv t else y)
+          rw [if_pos h1, if_pos h, if_pos h2]
+          exact W.mv_loc t h
+        · have ht' : t = W.N := by omega
+          subst ht'
+          show (if W.N + 1 ≤ W.N then W.loc (W.N + 1) else nextLoc (W.loc W.N) y q)
+            (if W.N < W.N then W.mv W.N else y) ≠
+            (if W.N ≤ W.N then W.loc W.N else nextLoc (W.loc W.N) y q)
+            (if W.N < W.N then W.mv W.N else y)
+          rw [if_neg (by omega), if_neg h, if_pos (Nat.le_refl _)]
+          show (if y = y then q else W.loc W.N y) ≠ W.loc W.N y
+          rw [if_pos rfl]
+          exact hq
+      frame := by
+        intro t ht z hz
+        by_cases h : t < W.N
+        · have h1 : t + 1 ≤ W.N := h
+          have h2 : t ≤ W.N := Nat.le_of_lt h
+          have hz' : z ≠ W.mv t := by
+            have e : (if t < W.N then W.mv t else y) = W.mv t := if_pos h
+            intro hh
+            exact hz (hh.trans e.symm)
+          show (if t + 1 ≤ W.N then W.loc (t + 1) else nextLoc (W.loc W.N) y q) z =
+            (if t ≤ W.N then W.loc t else nextLoc (W.loc W.N) y q) z
+          rw [if_pos h1, if_pos h2]
+          exact W.frame t h z hz'
+        · have ht' : t = W.N := by omega
+          subst ht'
+          have hz' : z ≠ y := by
+            have e : (if W.N < W.N then W.mv W.N else y) = y := if_neg h
+            intro hh
+            exact hz (hh.trans e.symm)
+          show (if W.N + 1 ≤ W.N then W.loc (W.N + 1) else nextLoc (W.loc W.N) y q) z =
+            (if W.N ≤ W.N then W.loc W.N else nextLoc (W.loc W.N) y q) z
+          rw [if_neg (by omega), if_pos (Nat.le_refl _)]
+          show (if z = y then q else W.loc W.N z) = W.loc W.N z
+          rw [if_neg hz']
+      once := by
+        intro s t hs ht e
+        have e' : (if s < W.N then W.mv s else y) = (if t < W.N then W.mv t else y) := e
+        by_cases h1 : s < W.N
+        · by_cases h2 : t < W.N
+          · rw [if_pos h1, if_pos h2] at e'
+            exact W.once s t h1 h2 e'
+          · rw [if_pos h1, if_neg h2] at e'
+            exact absurd e' (hfresh.2 s h1)
+        · by_cases h2 : t < W.N
+          · rw [if_neg h1, if_pos h2] at e'
+            exact absurd e'.symm (hfresh.2 t h2)
+          · omega
+      start_fixed := by
+        intro t ht
+        show (if t < W.N then W.mv t else y) ≠ W.start
+        by_cases h : t < W.N
+        · rw [if_pos h]
+          exact W.start_fixed t h
+        · rw [if_neg h]
+          exact hfresh.1 }
+  have hloc : ∀ t, t ≤ W.N → S.loc t = W.loc t := fun t h => if_pos h
+  have hlast : S.loc (W.N + 1) = nextLoc (W.loc W.N) y q := if_neg (by omega)
+  have hmv : ∀ t, t < W.N → S.mv t = W.mv t := fun t h => if_pos h
+  have hmvN : S.mv W.N = y := if_neg (Nat.lt_irrefl _)
+  have hdes : ∀ t, t ≤ W.N → S.des t = W.toSeq.des t := by
+    intro t ht
+    cases t with
+    | zero => rfl
+    | succ k => exact hmv k ht
+  have hdesN : S.des (W.N + 1) = y := hmvN
+  have hfr : ∀ t, t ≤ W.N → S.Fresh t = W.toSeq.Fresh t := by
+    intro t ht
+    funext x
+    apply propext
+    constructor
+    · intro ⟨h1, h2⟩
+      exact ⟨h1, fun s hs => by rw [← hmv s (by omega)]; exact h2 s hs⟩
+    · intro ⟨h1, h2⟩
+      exact ⟨h1, fun s hs => by rw [hmv s (by omega)]; exact h2 s hs⟩
+  have hac : ∀ t, t ≤ W.N → S.act t = W.toSeq.act t := by
+    intro t ht
+    funext x
+    show Reach adj (S.loc t) (S.des t) x = Reach adj (W.loc t) (W.toSeq.des t) x
+    rw [hloc t ht, hdes t ht]
+  refine ⟨{ toSeq := S, mv_act := ?_, opt := ?_, fits := ?_, start3 := ?_, rules := ?_ }, rfl⟩
+  · intro t ht
+    by_cases h : t < W.N
+    · rw [hac t (Nat.le_of_lt h), hmv t h]
+      exact W.mv_act t h
+    · have ht' : t = W.N := by
+        have : t < W.N + 1 := ht
+        omega
+      subst ht'
+      rw [hac W.N (Nat.le_refl _), hmvN]
+      exact hact
+  · intro t ht
+    by_cases h : t ≤ W.N
+    · show OptimalFor adj (S.loc t) (S.des t)
+      rw [hloc t h, hdes t h]
+      exact W.opt t h
+    · have ht' : t = W.N + 1 := by
+        have : t ≤ W.N + 1 := ht
+        omega
+      subst ht'
+      show OptimalFor adj (S.loc (W.N + 1)) (S.des (W.N + 1))
+      rw [hlast, hdesN]
+      exact hopt
+  · intro t ht
+    by_cases h : t ≤ W.N
+    · show FitsFor adj (S.loc t) (S.des t)
+      rw [hloc t h, hdes t h]
+      exact W.fits t h
+    · have ht' : t = W.N + 1 := by
+        have : t ≤ W.N + 1 := ht
+        omega
+      subst ht'
+      show FitsFor adj (S.loc (W.N + 1)) (S.des (W.N + 1))
+      rw [hlast, hdesN]
+      exact hfit
+  · show S.loc 0 W.start ≠ 2
+    rw [hloc 0 (Nat.zero_le _)]
+    exact W.start3
+  · intro t ht
+    by_cases h : t < W.N
+    · rw [hloc t (Nat.le_of_lt h), hdes t (Nat.le_of_lt h), hfr t (Nat.le_of_lt h), hmv t h,
+        hloc (t + 1) h]
+      exact W.rules t h
+    · have ht' : t = W.N := by
+        have : t < W.N + 1 := ht
+        omega
+      subst ht'
+      rw [hloc W.N (Nat.le_refl _), hdes W.N (Nat.le_refl _), hfr W.N (Nat.le_refl _), hmvN, hlast]
+      have e : nextLoc (W.loc W.N) y q y = q := if_pos rfl
+      rw [e]
+      exact hrule
 
 /-! ### The decorated sequence -/
 
@@ -305,9 +478,7 @@ theorem walk0 (p : Part adj) (hmin : p.IsMin) (q : Fin 3) (hq : q ≠ 2)
   · show locOf p q p.u ≠ 2
     rw [locOf_u]
     exact hq
-  · exact ⟨fun t h => absurd h (Nat.not_lt_zero t), fun t h => absurd h (Nat.not_lt_zero t),
-      fun t h => absurd h (Nat.not_lt_zero t), fun t h => absurd h (Nat.not_lt_zero t),
-      fun t h => absurd h (Nat.not_lt_zero t)⟩
+  · exact fun t h => absurd h (Nat.not_lt_zero t)
 
 /-- **Partition.**  A critical counterexample has an optimal (3,3,2) partition with one vertex left
 out, and that vertex can be put in a 3-part where it has at most three neighbours: a walk of
@@ -346,13 +517,27 @@ theorem structure_lemma {n : Nat} {G : Graph n} (hG : CritCounter G) (W : Walk G
     ∃ H : Hist G.adj, Agrees W H := by
   sorry
 
-/-- **Shuffle.**  If the active component has a vertex that has not moved, the rules name a move,
-and the partition after the move is again optimal: there is a walk one move longer.  (A move is
-never blocked: two consecutive active components that are joined give a K6 or a reducible
-subgraph.) -/
+/-- **A move exists.**  If the active component has a vertex that has not moved, the rules name
+a vertex `y` and a part `q`: `y` is in the active component and has not moved, the partition with
+`y` left out is again optimal (an exchange), `y` just fails to fit in `q` (degree 9: three
+neighbours in its K4, at most four in the other 3-part, so two in the bipartite part unless S3F
+applies; on a cycle two, so at most three in one of the 3-parts), and the step follows the
+rules. -/
+theorem move_exists {n : Nat} {G : Graph n} (hG : CritCounter G) (R : Run G.adj) (x : Fin n)
+    (hx : R.H.act R.H.N x) (hf : Fresh R.H R.H.N x) :
+    ∃ (y : Fin n) (q : Fin 3), R.W.toSeq.act R.W.N y ∧ R.W.toSeq.Fresh R.W.N y ∧
+      q ≠ R.W.loc R.W.N y ∧
+      OptimalFor G.adj (nextLoc (R.W.loc R.W.N) y q) y ∧
+      FitsFor G.adj (nextLoc (R.W.loc R.W.N) y q) y ∧
+      StepOK G.adj (R.W.loc R.W.N) (R.W.toSeq.des R.W.N) (R.W.toSeq.Fresh R.W.N) y q := by
+  sorry
+
+/-- **Shuffle.**  If the active component has a vertex that has not moved, there is a walk one
+move longer.  From `move_exists` and `Walk.extend`. -/
 theorem shuffle {n : Nat} {G : Graph n} (hG : CritCounter G) (R : Run G.adj) (x : Fin n)
     (hx : R.H.act R.H.N x) (hf : Fresh R.H R.H.N x) : ∃ W' : Walk G.adj, W'.N = R.W.N + 1 := by
-  sorry
+  obtain ⟨y, q, hact, hfresh, hq, hopt, hfit, hrule⟩ := move_exists hG R x hx hf
+  exact R.W.extend y q hact hfresh hq hopt hfit hrule
 
 /-- **No exhaustion, K4 of a 3-part** (Cranston–Rabern Lemma 9; Proposition L9). -/
 theorem no_exhaust_three {n : Nat} {G : Graph n} (hG : CritCounter G) (R : Run G.adj) (x : Fin n)

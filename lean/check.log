@@ -18,6 +18,13 @@ Exchange.lean: exit 0, errors 0, sorry 0
 'BK.nbr_le_one_b' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BK.pb_nbrs_two_0' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BK.pb_nbrs_two_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Partition.lean: exit 0, errors 0, sorry 0
+'BK.Enum.emb_of_cnt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Enum.cnt_le_of_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Enum.dfin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.exists_isMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.glue8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.start_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
 Witness.lean: exit 0, errors 0, sorry 0
 'BK.View.join' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BK.View.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
