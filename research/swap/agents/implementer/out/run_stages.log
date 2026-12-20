@@ -1,0 +1,228 @@
+stage 2  I-0      I j=1 a->0 b->0 -                             UNSAT   1.2s
+stage 2  I-1      I j=1 a->0 b->0 w1=a                          UNSAT   0.8s
+stage 2  I-2      I j=1 a->0 b->1 -                             UNSAT   1.5s
+stage 2  I-3      I j=1 a->0 b->1 b=S                           UNSAT   1.1s
+stage 2  I-4      I j=1 a->0 b->1 b=S w1=a                      SAT     1.0s
+stage 2  I-5      I j=1 a->0 b->1 w1=a                          SAT     1.5s
+stage 2  I-6      I j=1 a->1 b->0 -                             SAT     2.5s
+stage 2  I-7      I j=1 a->1 b->0 a=S                           UNSAT   1.2s
+stage 2  I-8      I j=1 a->1 b->1 -                             SAT     2.0s
+stage 2  I-9      I j=1 a->1 b->1 a=S                           UNSAT   0.9s
+stage 2  I-10     I j=1 a->1 b->1 a=S b=S                       UNSAT   0.8s
+stage 2  I-11     I j=1 a->1 b->1 b=S                           UNSAT   0.8s
+stage 2  I-12     I j=2 a->0 b->0 -                             UNSAT   2.1s
+stage 2  I-13     I j=2 a->0 b->0 g2=S                          UNSAT   1.4s
+stage 2  I-14     I j=2 a->0 b->0 g2=S w1=a                     UNSAT   0.8s
+stage 2  I-15     I j=2 a->0 b->0 w1=a                          UNSAT   1.1s
+stage 2  I-16     I j=2 a->0 b->1 -                             UNSAT   1.9s
+stage 2  I-17     I j=2 a->0 b->1 b=S                           UNSAT   1.9s
+stage 2  I-18     I j=2 a->0 b->1 b=S g2=S                      UNSAT   0.9s
+stage 2  I-19     I j=2 a->0 b->1 b=S g2=S w1=a                 UNSAT   0.7s
+stage 2  I-20     I j=2 a->0 b->1 b=S w1=a                      UNSAT   1.1s
+stage 2  I-21     I j=2 a->0 b->1 g2=S                          UNSAT   1.4s
+stage 2  I-22     I j=2 a->0 b->1 g2=S w1=a                     UNSAT   0.9s
+stage 2  I-23     I j=2 a->0 b->1 w1=a                          UNSAT   1.4s
+stage 2  I-24     I j=2 a->1 b->0 -                             UNSAT   2.3s
+stage 2  I-25     I j=2 a->1 b->0 a=S                           UNSAT   1.5s
+stage 2  I-26     I j=2 a->1 b->0 a=S g2=S                      UNSAT   0.9s
+stage 2  I-27     I j=2 a->1 b->0 g2=S                          UNSAT   1.5s
+stage 2  I-28     I j=2 a->1 b->1 -                             SAT     2.1s
+stage 2  I-29     I j=2 a->1 b->1 a=S                           UNSAT   1.1s
+stage 2  I-30     I j=2 a->1 b->1 a=S b=S                       UNSAT   1.0s
+stage 2  I-31     I j=2 a->1 b->1 a=S b=S g2=S                  UNSAT   0.7s
+stage 2  I-32     I j=2 a->1 b->1 a=S g2=S                      UNSAT   1.1s
+stage 2  I-33     I j=2 a->1 b->1 b=S                           UNSAT   1.4s
+stage 2  I-34     I j=2 a->1 b->1 b=S g2=S                      UNSAT   0.9s
+stage 2  I-35     I j=2 a->1 b->1 g2=S                          SAT     1.7s
+stage 2  II-36    II j=1 a->0 b->0 -                            UNSAT   1.2s
+stage 2  II-37    II j=1 a->0 b->0 w1=S                         UNSAT   0.9s
+stage 2  II-38    II j=1 a->0 b->0 w1=b                         UNSAT   0.9s
+stage 2  II-39    II j=1 a->0 b->1 -                            SAT     2.2s
+stage 2  II-40    II j=1 a->0 b->1 w1=S                         UNSAT   1.1s
+stage 2  II-41    II j=1 a->1 b->0 -                            SAT     1.9s
+stage 2  II-42    II j=1 a->1 b->0 a=S                          SAT     1.4s
+stage 2  II-43    II j=1 a->1 b->0 a=S w1=S                     UNSAT   0.8s
+stage 2  II-44    II j=1 a->1 b->0 a=S w1=b                     SAT     0.9s
+stage 2  II-45    II j=1 a->1 b->0 w1=S                         UNSAT   1.1s
+stage 2  II-46    II j=1 a->1 b->0 w1=b                         SAT     1.3s
+stage 2  II-47    II j=1 a->1 b->1 -                            SAT     1.8s
+stage 2  II-48    II j=1 a->1 b->1 a=S                          UNSAT   1.2s
+stage 2  II-49    II j=1 a->1 b->1 a=S w1=S                     UNSAT   0.7s
+stage 2  II-50    II j=1 a->1 b->1 w1=S                         UNSAT   1.1s
+stage 2  II-51    II j=2 a->0 b->0 -                            SAT     2.4s
+stage 2  II-52    II j=2 a->0 b->0 g2=S                         UNSAT   2.3s
+stage 2  II-53    II j=2 a->0 b->0 g2=S w1=a                    UNSAT   0.8s
+stage 2  II-54    II j=2 a->0 b->0 g2=S w1=a w2=S               UNSAT   0.6s
+stage 2  II-55    II j=2 a->0 b->0 g2=S w1=a w2=b               UNSAT   0.6s
+stage 2  II-56    II j=2 a->0 b->0 g2=S w2=S                    UNSAT   0.9s
+stage 2  II-57    II j=2 a->0 b->0 g2=S w2=b                    UNSAT   0.8s
+stage 2  II-58    II j=2 a->0 b->0 w1=S                         UNSAT   1.5s
+stage 2  II-59    II j=2 a->0 b->0 w1=S w2=S                    UNSAT   1.0s
+stage 2  II-60    II j=2 a->0 b->0 w1=a                         UNSAT   1.2s
+stage 2  II-61    II j=2 a->0 b->0 w1=a w2=S                    UNSAT   1.1s
+stage 2  II-62    II j=2 a->0 b->0 w1=a w2=b                    UNSAT   1.3s
+stage 2  II-63    II j=2 a->0 b->0 w1=b                         UNSAT   1.9s
+stage 2  II-64    II j=2 a->0 b->0 w1=b w2=S                    UNSAT   1.5s
+stage 2  II-65    II j=2 a->0 b->0 w2=S                         UNSAT   2.8s
+stage 2  II-66    II j=2 a->0 b->0 w2=b                         UNSAT   1.3s
+stage 2  II-67    II j=2 a->0 b->1 -                            UNSAT   3.5s
+stage 2  II-68    II j=2 a->0 b->1 g2=S                         UNSAT   1.4s
+stage 2  II-69    II j=2 a->0 b->1 g2=S w1=a                    UNSAT   1.4s
+stage 2  II-70    II j=2 a->0 b->1 g2=S w1=a w2=S               UNSAT   1.1s
+stage 2  II-71    II j=2 a->0 b->1 g2=S w2=S                    UNSAT   1.5s
+stage 2  II-72    II j=2 a->0 b->1 w1=S                         UNSAT   3.0s
+stage 2  II-73    II j=2 a->0 b->1 w1=S w2=S                    UNSAT   1.8s
+stage 2  II-74    II j=2 a->0 b->1 w1=a                         UNSAT   2.4s
+stage 2  II-75    II j=2 a->0 b->1 w1=a w2=S                    UNSAT   2.2s
+stage 2  II-76    II j=2 a->0 b->1 w2=S                         UNSAT   2.9s
+stage 2  II-77    II j=2 a->1 b->0 -                            UNSAT   7.6s
+stage 2  II-78    II j=2 a->1 b->0 a=S                          UNSAT   1.8s
+stage 2  II-79    II j=2 a->1 b->0 a=S g2=S                     UNSAT   0.9s
+stage 2  II-80    II j=2 a->1 b->0 a=S g2=S w2=S                UNSAT   0.8s
+stage 2  II-81    II j=2 a->1 b->0 a=S g2=S w2=b                UNSAT   0.7s
+stage 2  II-82    II j=2 a->1 b->0 a=S w1=S                     UNSAT   1.3s
+stage 2  II-83    II j=2 a->1 b->0 a=S w1=S w2=S                UNSAT   0.9s
+stage 2  II-84    II j=2 a->1 b->0 a=S w1=b                     UNSAT   1.2s
+stage 2  II-85    II j=2 a->1 b->0 a=S w1=b w2=S                UNSAT   0.7s
+stage 2  II-86    II j=2 a->1 b->0 a=S w2=S                     UNSAT   1.2s
+stage 2  II-87    II j=2 a->1 b->0 a=S w2=b                     UNSAT   1.1s
+stage 2  II-88    II j=2 a->1 b->0 g2=S                         UNSAT   1.6s
+stage 2  II-89    II j=2 a->1 b->0 g2=S w2=S                    UNSAT   1.0s
+stage 2  II-90    II j=2 a->1 b->0 g2=S w2=b                    UNSAT   1.0s
+stage 2  II-91    II j=2 a->1 b->0 w1=S                         UNSAT   1.8s
+stage 2  II-92    II j=2 a->1 b->0 w1=S w2=S                    UNSAT   1.1s
+stage 2  II-93    II j=2 a->1 b->0 w1=b                         UNSAT   1.5s
+stage 2  II-94    II j=2 a->1 b->0 w1=b w2=S                    UNSAT   0.9s
+stage 2  II-95    II j=2 a->1 b->0 w2=S                         UNSAT   1.6s
+stage 2  II-96    II j=2 a->1 b->0 w2=b                         UNSAT   1.8s
+stage 2  II-97    II j=2 a->1 b->1 -                            SAT     3.4s
+stage 2  II-98    II j=2 a->1 b->1 a=S                          UNSAT   1.5s
+stage 2  II-99    II j=2 a->1 b->1 a=S g2=S                     UNSAT   0.9s
+stage 2  II-100   II j=2 a->1 b->1 a=S g2=S w2=S                UNSAT   0.7s
+stage 2  II-101   II j=2 a->1 b->1 a=S w1=S                     UNSAT   1.4s
+stage 2  II-102   II j=2 a->1 b->1 a=S w1=S w2=S                UNSAT   1.1s
+stage 2  II-103   II j=2 a->1 b->1 a=S w2=S                     UNSAT   1.5s
+stage 2  II-104   II j=2 a->1 b->1 g2=S                         UNSAT   1.9s
+stage 2  II-105   II j=2 a->1 b->1 g2=S w2=S                    UNSAT   1.3s
+stage 2  II-106   II j=2 a->1 b->1 w1=S                         UNSAT   2.1s
+stage 2  II-107   II j=2 a->1 b->1 w1=S w2=S                    UNSAT   1.0s
+stage 2  II-108   II j=2 a->1 b->1 w2=S                         UNSAT   1.5s
+stage 2  III-109  III j=1 a->0 b->0 -                           UNSAT   1.7s
+stage 2  III-110  III j=1 a->0 b->0 g1=S                        UNSAT   0.9s
+stage 2  III-111  III j=1 a->0 b->0 g1=S g2=S                   UNSAT   0.7s
+stage 2  III-112  III j=1 a->0 b->0 g1=S w1=S                   UNSAT   0.6s
+stage 2  III-113  III j=1 a->0 b->0 g2=S                        UNSAT   1.0s
+stage 2  III-114  III j=1 a->0 b->0 g2=S w1=S                   UNSAT   0.7s
+stage 2  III-115  III j=1 a->0 b->0 w1=S                        UNSAT   1.1s
+stage 2  III-116  III j=1 a->0 b->1 -                           UNSAT   1.5s
+stage 2  III-117  III j=1 a->0 b->1 g1=S                        UNSAT   0.9s
+stage 2  III-118  III j=1 a->0 b->1 g1=S g2=S                   UNSAT   0.7s
+stage 2  III-119  III j=1 a->0 b->1 g1=S g2=S w1=b              UNSAT   0.5s
+stage 2  III-120  III j=1 a->0 b->1 g1=S w1=S                   UNSAT   0.7s
+stage 2  III-121  III j=1 a->0 b->1 g1=S w1=b                   UNSAT   0.7s
+stage 2  III-122  III j=1 a->0 b->1 g2=S                        UNSAT   0.9s
+stage 2  III-123  III j=1 a->0 b->1 g2=S w1=S                   UNSAT   0.8s
+stage 2  III-124  III j=1 a->0 b->1 g2=S w1=b                   UNSAT   0.7s
+stage 2  III-125  III j=1 a->0 b->1 w1=S                        UNSAT   1.1s
+stage 2  III-126  III j=1 a->0 b->1 w1=b                        UNSAT   1.4s
+stage 2  III-127  III j=1 a->1 b->0 -                           SAT     2.2s
+stage 2  III-128  III j=1 a->1 b->0 g1=S                        UNSAT   0.9s
+stage 2  III-129  III j=1 a->1 b->0 g1=S g2=S                   UNSAT   0.7s
+stage 2  III-130  III j=1 a->1 b->0 g1=S g2=a                   UNSAT   0.7s
+stage 2  III-131  III j=1 a->1 b->0 g1=S g2=a w1=S              UNSAT   0.6s
+stage 2  III-132  III j=1 a->1 b->0 g1=S w1=S                   UNSAT   0.8s
+stage 2  III-133  III j=1 a->1 b->0 g1=a                        UNSAT   1.0s
+stage 2  III-134  III j=1 a->1 b->0 g1=a w1=S                   UNSAT   1.0s
+stage 2  III-135  III j=1 a->1 b->0 g2=S                        UNSAT   1.0s
+stage 2  III-136  III j=1 a->1 b->0 g2=S w1=S                   UNSAT   0.6s
+stage 2  III-137  III j=1 a->1 b->0 g2=a                        UNSAT   0.9s
+stage 2  III-138  III j=1 a->1 b->0 g2=a w1=S                   UNSAT   0.6s
+stage 2  III-139  III j=1 a->1 b->0 w1=S                        UNSAT   1.1s
+stage 2  III-140  III j=1 a->1 b->1 -                           UNSAT   1.4s
+stage 2  III-141  III j=1 a->1 b->1 g1=S                        UNSAT   0.8s
+stage 2  III-142  III j=1 a->1 b->1 g1=S g2=S                   UNSAT   0.6s
+stage 2  III-143  III j=1 a->1 b->1 g1=S g2=S w1=b              UNSAT   0.4s
+stage 2  III-144  III j=1 a->1 b->1 g1=S g2=a                   UNSAT   0.7s
+stage 2  III-145  III j=1 a->1 b->1 g1=S g2=a w1=S              UNSAT   0.5s
+stage 2  III-146  III j=1 a->1 b->1 g1=S g2=a w1=b              UNSAT   0.5s
+stage 2  III-147  III j=1 a->1 b->1 g1=S w1=S                   UNSAT   0.6s
+stage 2  III-148  III j=1 a->1 b->1 g1=S w1=b                   UNSAT   0.7s
+stage 2  III-149  III j=1 a->1 b->1 g1=a                        UNSAT   0.8s
+stage 2  III-150  III j=1 a->1 b->1 g1=a w1=S                   UNSAT   0.6s
+stage 2  III-151  III j=1 a->1 b->1 g1=a w1=b                   UNSAT   0.6s
+stage 2  III-152  III j=1 a->1 b->1 g2=S                        UNSAT   0.9s
+stage 2  III-153  III j=1 a->1 b->1 g2=S w1=S                   UNSAT   1.3s
+stage 2  III-154  III j=1 a->1 b->1 g2=S w1=b                   UNSAT   0.6s
+stage 2  III-155  III j=1 a->1 b->1 g2=a                        UNSAT   0.9s
+stage 2  III-156  III j=1 a->1 b->1 g2=a w1=S                   UNSAT   0.6s
+stage 2  III-157  III j=1 a->1 b->1 g2=a w1=b                   UNSAT   0.6s
+stage 2  III-158  III j=1 a->1 b->1 w1=S                        UNSAT   1.0s
+stage 2  III-159  III j=1 a->1 b->1 w1=b                        UNSAT   0.8s
+stage 2  III-160  III j=2 a->0 b->0 -                           UNSAT   1.7s
+stage 2  III-161  III j=2 a->0 b->0 g1=S                        UNSAT   1.3s
+stage 2  III-162  III j=2 a->0 b->0 g1=S w1=S                   UNSAT   0.9s
+stage 2  III-163  III j=2 a->0 b->0 g1=S w2=S                   UNSAT   0.9s
+stage 2  III-164  III j=2 a->0 b->0 w1=S                        UNSAT   1.3s
+stage 2  III-165  III j=2 a->0 b->0 w1=S w2=S                   UNSAT   0.9s
+stage 2  III-166  III j=2 a->0 b->0 w2=S                        UNSAT   1.4s
+stage 2  III-167  III j=2 a->0 b->1 -                           UNSAT   2.4s
+stage 2  III-168  III j=2 a->0 b->1 g1=S                        UNSAT   1.9s
+stage 2  III-169  III j=2 a->0 b->1 g1=S w1=S                   UNSAT   1.3s
+stage 2  III-170  III j=2 a->0 b->1 g1=S w1=b                   UNSAT   0.9s
+stage 2  III-171  III j=2 a->0 b->1 g1=S w1=b w2=S              UNSAT   0.7s
+stage 2  III-172  III j=2 a->0 b->1 g1=S w2=S                   UNSAT   0.9s
+stage 2  III-173  III j=2 a->0 b->1 w1=S                        UNSAT   1.6s
+stage 2  III-174  III j=2 a->0 b->1 w1=S w2=S                   UNSAT   1.1s
+stage 2  III-175  III j=2 a->0 b->1 w1=b                        UNSAT   1.3s
+stage 2  III-176  III j=2 a->0 b->1 w1=b w2=S                   UNSAT   0.8s
+stage 2  III-177  III j=2 a->0 b->1 w2=S                        UNSAT   1.3s
+stage 2  III-178  III j=2 a->1 b->0 -                           UNSAT   1.6s
+stage 2  III-179  III j=2 a->1 b->0 g1=S                        UNSAT   1.4s
+stage 2  III-180  III j=2 a->1 b->0 g1=S w1=S                   UNSAT   0.9s
+stage 2  III-181  III j=2 a->1 b->0 g1=S w2=S                   UNSAT   0.9s
+stage 2  III-182  III j=2 a->1 b->0 g1=a                        UNSAT   1.4s
+stage 2  III-183  III j=2 a->1 b->0 g1=a w1=S                   UNSAT   0.9s
+stage 2  III-184  III j=2 a->1 b->0 g1=a w1=S w2=S              UNSAT   0.6s
+stage 2  III-185  III j=2 a->1 b->0 g1=a w2=S                   UNSAT   1.0s
+stage 2  III-186  III j=2 a->1 b->0 w1=S                        UNSAT   1.3s
+stage 2  III-187  III j=2 a->1 b->0 w1=S w2=S                   UNSAT   1.0s
+stage 2  III-188  III j=2 a->1 b->0 w2=S                        UNSAT   1.3s
+stage 2  III-189  III j=2 a->1 b->1 -                           UNSAT   1.7s
+stage 2  III-190  III j=2 a->1 b->1 g1=S                        UNSAT   1.3s
+stage 2  III-191  III j=2 a->1 b->1 g1=S w1=S                   UNSAT   0.9s
+stage 2  III-192  III j=2 a->1 b->1 g1=S w1=b                   UNSAT   0.9s
+stage 2  III-193  III j=2 a->1 b->1 g1=S w1=b w2=S              UNSAT   0.7s
+stage 2  III-194  III j=2 a->1 b->1 g1=S w2=S                   UNSAT   0.9s
+stage 2  III-195  III j=2 a->1 b->1 g1=a                        UNSAT   1.1s
+stage 2  III-196  III j=2 a->1 b->1 g1=a w1=S                   UNSAT   1.5s
+stage 2  III-197  III j=2 a->1 b->1 g1=a w1=S w2=S              UNSAT   0.6s
+stage 2  III-198  III j=2 a->1 b->1 g1=a w1=b                   UNSAT   0.8s
+stage 2  III-199  III j=2 a->1 b->1 g1=a w1=b w2=S              UNSAT   0.7s
+stage 2  III-200  III j=2 a->1 b->1 g1=a w2=S                   UNSAT   0.8s
+stage 2  III-201  III j=2 a->1 b->1 w1=S                        UNSAT   1.2s
+stage 2  III-202  III j=2 a->1 b->1 w1=S w2=S                   UNSAT   0.8s
+stage 2  III-203  III j=2 a->1 b->1 w1=b                        UNSAT   1.1s
+stage 2  III-204  III j=2 a->1 b->1 w1=b w2=S                   UNSAT   0.8s
+stage 2  III-205  III j=2 a->1 b->1 w2=S                        UNSAT   1.2s
+--- after stage 2: 15 cases not refuted (254s elapsed)
+stage 3a I-4      I j=1 a->0 b->1 b=S w1=a                      SAT     4.0s
+stage 3a I-5      I j=1 a->0 b->1 w1=a                          SAT     5.3s
+stage 3a I-6      I j=1 a->1 b->0 -                             UNSAT   8.0s
+stage 3a I-8      I j=1 a->1 b->1 -                             UNSAT   9.3s
+stage 3a I-28     I j=2 a->1 b->1 -                             UNSAT   10.1s
+stage 3a I-35     I j=2 a->1 b->1 g2=S                          UNSAT   8.0s
+stage 3a II-39    II j=1 a->0 b->1 -                            UNSAT   8.4s
+stage 3a II-41    II j=1 a->1 b->0 -                            UNSAT   9.2s
+stage 3a II-42    II j=1 a->1 b->0 a=S                          UNSAT   5.4s
+stage 3a II-44    II j=1 a->1 b->0 a=S w1=b                     SAT     4.1s
+stage 3a II-46    II j=1 a->1 b->0 w1=b                         SAT     6.0s
+stage 3a II-47    II j=1 a->1 b->1 -                            UNSAT   7.2s
+stage 3a II-51    II j=2 a->0 b->0 -                            UNSAT   9.2s
+stage 3a II-97    II j=2 a->1 b->1 -                            UNSAT   8.5s
+stage 3a III-127  III j=1 a->1 b->0 -                           UNSAT   9.2s
+--- after stage 3a: 4 cases not refuted (366s elapsed)
+stage 3b I-4      I j=1 a->0 b->1 b=S w1=a                      UNSAT   22.0s
+stage 3b I-5      I j=1 a->0 b->1 w1=a                          UNSAT   49.4s
+stage 3b II-44    II j=1 a->1 b->0 a=S w1=b                     UNSAT   22.4s
+stage 3b II-46    II j=1 a->1 b->0 w1=b                         UNSAT   44.6s
+--- after stage 3b: 0 cases not refuted (504s elapsed)

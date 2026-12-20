@@ -1298,5 +1298,83 @@
   ],
   "source": "this project, 2026-12-19; the facts are Cranston-Rabern's (arXiv 1305.3526, section 2) and Mozhan's, the injection form and the proofs are new",
   "notes": "Compiles with no error and no sorry in core Lean 4 built from source at v4.37.1 (bootstrap compiler); axioms propext, Classical.choice, Quot.sound. 2026-12-20 (UTC): the same text compiles with the pinned Lean 4.31.0 toolchain in the Konigsberg repository, first as a scratch file (CI on ea47e04), then as the library folder formal/Konigsberg/Areas/Coloring/Mozhan (CI on 48e3ed4: build of 1,511 jobs and the live axiom gate over 17 claims), together with the bridge from mathlib's Finite to DFin. What a reader still has to check is the statement: that IsMin by injections is the size-first minimum of the notes (for a finite graph it is: A injects into B iff |A| <= |B|; that equivalence is not formalised), and that Part is the partition of the notes (parts as predicates, colourings by Fin 3, Fin 3, Fin 2). Lemma 4 itself (K4 or odd cycle; needs Brooks' theorem for maximum degree 3) is not formalised. Nothing about move sequences is."
+ },
+ {
+  "slug": "k2-second-implementation",
+  "status": "computed",
+  "statement": "A second, separately written enumeration and CP-SAT model of the exhaustion of a K2 club (no catalogue, no exchange CEGAR, unnamed neighbours as trajectory counts) refutes every case of its own list (206 cases; 191 by static facts with omega <= 5, 11 more after naming later club members and departed originals, 4 with virtual moves). Its case list, compared by program, contains no case missing from k2x.py's 189.",
+  "depends": [
+   "k2-club-local-long-cycles"
+  ],
+  "files": [
+   "research/swap/agents/implementer/REPORT.md",
+   "research/swap/agents/implementer/model.py",
+   "research/swap/agents/implementer/stage1_enum.py",
+   "research/swap/agents/implementer/results.json",
+   "research/swap/hist/K2X.md"
+  ],
+  "source": "this project, 2026-12-19/20 (agent, given documents but not code)",
+  "notes": "Status detail: written by an agent of the same model family; not blind (it had read K2X.md); model read by nobody; an unsound constraint would also give 'all refuted'. The agreement of its intermediate survivor list with K2X.md section 4 is the main external evidence. Ablation queue cut short by a machine restart. The list comparison was made by the author of the first list."
+ },
+ {
+  "slug": "k2-anatomy",
+  "status": "computed",
+  "statement": "In the engine of K2X.md section 11, of the 189 club-local cases 151 are refuted by the static facts alone, 27 more with K6 cuts only, 4 more with K6 and catalogue cuts, and 7 (I 4, I 8, I 32, II 13, II 17, II 62, III 15) need exchange cuts or virtual moves. Without Lemma 6(a) the facts alone refute 129.",
+  "depends": [
+   "k2-club-local-long-cycles"
+  ],
+  "files": [
+   "research/swap/hist/K2X.md",
+   "research/swap/hist/ablate/noexch.py",
+   "research/swap/hist/ablate/round0.sh",
+   "research/swap/hist/ablate/out/base_I.log",
+   "research/swap/hist/ablate/out/red_I.log",
+   "research/swap/hist/ablate/out/k6_I.log"
+  ],
+  "source": "this project, 2026-12-19",
+  "notes": "One implementation, one run per setting, time limits 60-90 s per case."
+ },
+ {
+  "slug": "ping-pong-k6",
+  "status": "argued",
+  "statement": "A club of a 3-part cannot send two of its members into the same K2 component of P3 with the vertex that leaves the triangle in between returning to the club: G then has a K6. Uses Pairing/S3F, Lemma 4(2), 4(5), 5'(a), C1, the start convention and Lemma 6(a) three times, twice on a partition that is only colourable.",
+  "depends": [
+   "lemma6a-colouring"
+  ],
+  "files": [
+   "research/swap/agents/implementer/REPORT.md",
+   "docs/K2_HAND.md"
+  ],
+  "source": "this project, 2026-12-19 (implementer agent, appendix A of its report)",
+  "notes": "Found by ablating the agent's solver, then written by hand by the agent. Re-read line by line by the main author (same model family): no gap found. Read by no person."
+ },
+ {
+  "slug": "k2-pattern-I-by-hand",
+  "status": "argued",
+  "statement": "Proposition I: if the first two entrants of a K2 club are K4-mates (pattern I, 36 club-local cases), G contains a K6 or a view has five neighbours in a 3-part. Each K6 is the two entrants joined to a K4 of a 3-part (the K4 made by the arrival of a or b, or the sending K4 of e3). Proposition III (partial): if the last two entrants are mates and their club R is not active between the first triangle and its send of e2, then {e1, b} joined to R's K4 is a K6; with b moving to R's part the ping-pong lemma applies. Open by hand: pattern III with R active once in between and b to the other part; all of pattern II.",
+  "depends": [
+   "ping-pong-k6",
+   "lemma6a-colouring",
+   "lemma9-3part-all-partners"
+  ],
+  "files": [
+   "docs/K2_HAND.md"
+  ],
+  "source": "this project, 2026-12-19/20",
+  "notes": "Argued by the author in one sitting, read by nobody. Tools: views, Lemma 4(1),(2),(5), Lemma 6(a), Pairing, club dynamics, D4. Covers 100 of the 189 cases of k2x.py fully (I: 36; III: 64) and 16 conditionally; three of the seven cases that needed exchange cuts in the engine (I 4, I 8, I 32)."
+ },
+ {
+  "slug": "k4-three-common-neighbours",
+  "status": "argued",
+  "statement": "In a vertex-critical graph with chi = Delta = 9 and omega <= 5, a K4 has at most 3 common neighbours and they are pairwise non-adjacent (K4 v E4 is d1-choosable: Cranston-Rabern, arXiv 1203.5380, Lemma 3.3). Computed from the d1-AT catalogue: a triangle has at most 5 common neighbours, and five of them induce E5, K2+E3 or 2K2+K1.",
+  "depends": [],
+  "files": [
+   "docs/K2_HAND.md",
+   "research/swap/hist/ablate/joins.py",
+   "research/swap/hist/ablate/out/joins.log",
+   "research/swap/hist/ablate/out/joins2.log"
+  ],
+  "source": "Cranston-Rabern arXiv:1203.5380 Lemma 3.3 (statement seen in a search snippet, paper not re-read) + this project, 2026-12-19",
+  "notes": "The K4 part follows from the published lemma; the triangle part is computed with one implementation from the catalogue (graphs on at most 9 vertices) and not compared with the paper's classification of K3-joins. Not used in any proof here yet."
  }
 ]

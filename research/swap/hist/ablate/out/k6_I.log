@@ -1,0 +1,14 @@
+I 36 instances
+CLEAN (consistent candidate) 30s
+I 5 j 1 a> 0 b> 1 g ('own', 'own') w ('a',)  Sb -> CLEAN 31.2s
+round 2 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 3 | 12s
+I 11 j 1 a> 1 b> 1 g ('own', 'own') w ('own',) Sa Sb -> INFEASIBLE 13.5s
+round 1 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 3 | 17s
+I 18 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'a')   -> INFEASIBLE 20.5s
+round 1 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 1 | 2s
+I 23 j 2 a> 0 b> 1 g ('own', 's') w ('own', 'a')  Sb -> INFEASIBLE 3.6s
+round 2 INFEASIBLE | exchange nogoods 2 (virtual moves 0) | catalogue nogoods 2 | 30s
+I 28 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 32.6s
+round 1 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 1 | 3s
+I 35 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own') Sa Sb -> INFEASIBLE 5.3s
+Counter({('I', 'INFEASIBLE'): 5, ('I', 'CLEAN'): 1})

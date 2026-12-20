@@ -1,0 +1,5 @@
+I-4      I j=1 a->0 b->1 b=S w1=a                      SAT      build 3.2s solve 2.4s
+I-5      I j=1 a->0 b->1 w1=a                          SAT      build 3.7s solve 4.3s
+II-44    II j=1 a->1 b->0 a=S w1=b                     SAT      build 3.0s solve 2.2s
+II-46    II j=1 a->1 b->0 w1=b                         SAT      build 3.9s solve 4.6s
+{('I', 'SAT'): 2, ('II', 'SAT'): 2} total time 27s

@@ -1,0 +1,38 @@
+I 36 instances
+I 0 j 1 a> 0 b> 0 g ('own', 'own') w ('own',)   -> INFEASIBLE 12.7s
+I 1 j 1 a> 0 b> 0 g ('own', 'own') w ('a',)   -> INFEASIBLE 0.5s
+I 2 j 1 a> 0 b> 1 g ('own', 'own') w ('own',)   -> INFEASIBLE 7.7s
+I 3 j 1 a> 0 b> 1 g ('own', 'own') w ('own',)  Sb -> INFEASIBLE 1.1s
+I 4 j 1 a> 0 b> 1 g ('own', 'own') w ('a',)   -> SAT 5.2s
+I 5 j 1 a> 0 b> 1 g ('own', 'own') w ('a',)  Sb -> SAT 4.5s
+I 6 j 1 a> 1 b> 0 g ('own', 'own') w ('own',)   -> SAT 14.0s
+I 7 j 1 a> 1 b> 0 g ('own', 'own') w ('own',) Sa  -> INFEASIBLE 4.4s
+I 8 j 1 a> 1 b> 1 g ('own', 'own') w ('own',)   -> SAT 7.8s
+I 9 j 1 a> 1 b> 1 g ('own', 'own') w ('own',)  Sb -> INFEASIBLE 0.9s
+I 10 j 1 a> 1 b> 1 g ('own', 'own') w ('own',) Sa  -> INFEASIBLE 1.1s
+I 11 j 1 a> 1 b> 1 g ('own', 'own') w ('own',) Sa Sb -> SAT 4.1s
+I 12 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 7.0s
+I 13 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 'a')   -> INFEASIBLE 1.3s
+I 14 j 2 a> 0 b> 0 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 1.2s
+I 15 j 2 a> 0 b> 0 g ('own', 's') w ('own', 'a')   -> INFEASIBLE 0.5s
+I 16 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 11.3s
+I 17 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'own')  Sb -> INFEASIBLE 6.7s
+I 18 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'a')   -> SAT 9.9s
+I 19 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'a')  Sb -> INFEASIBLE 7.6s
+I 20 j 2 a> 0 b> 1 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 4.0s
+I 21 j 2 a> 0 b> 1 g ('own', 's') w ('own', 'own')  Sb -> INFEASIBLE 4.4s
+I 22 j 2 a> 0 b> 1 g ('own', 's') w ('own', 'a')   -> INFEASIBLE 3.1s
+I 23 j 2 a> 0 b> 1 g ('own', 's') w ('own', 'a')  Sb -> SAT 3.3s
+I 24 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 8.5s
+I 25 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'own') Sa  -> INFEASIBLE 7.9s
+I 26 j 2 a> 1 b> 0 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 5.7s
+I 27 j 2 a> 1 b> 0 g ('own', 's') w ('own', 'own') Sa  -> INFEASIBLE 1.3s
+I 28 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own')   -> SAT 11.5s
+I 29 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own')  Sb -> INFEASIBLE 1.4s
+I 30 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own') Sa  -> INFEASIBLE 1.1s
+I 31 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own') Sa Sb -> INFEASIBLE 1.8s
+I 32 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own')   -> SAT 6.5s
+I 33 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own')  Sb -> INFEASIBLE 0.9s
+I 34 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own') Sa  -> INFEASIBLE 1.0s
+I 35 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own') Sa Sb -> SAT 3.2s
+Counter({('I', 'INFEASIBLE'): 26, ('I', 'SAT'): 10})

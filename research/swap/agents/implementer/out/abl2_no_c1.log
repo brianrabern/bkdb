@@ -1,0 +1,109 @@
+I-0      I j=1 a->0 b->0 -                             UNSAT    build 1.0s solve 0.0s
+I-1      I j=1 a->0 b->0 w1=a                          UNSAT    build 0.7s solve 0.0s
+I-2      I j=1 a->0 b->1 -                             SAT      build 1.0s solve 0.9s
+I-3      I j=1 a->0 b->1 b=S                           SAT      build 0.7s solve 0.4s
+I-4      I j=1 a->0 b->1 b=S w1=a                      SAT      build 0.6s solve 0.3s
+I-5      I j=1 a->0 b->1 w1=a                          SAT      build 0.7s solve 0.4s
+I-6      I j=1 a->1 b->0 -                             SAT      build 1.0s solve 0.8s
+I-7      I j=1 a->1 b->0 a=S                           UNSAT    build 0.8s solve 0.3s
+I-8      I j=1 a->1 b->1 -                             SAT      build 1.0s solve 0.6s
+I-9      I j=1 a->1 b->1 a=S                           UNSAT    build 0.8s solve 0.0s
+I-10     I j=1 a->1 b->1 a=S b=S                       UNSAT    build 0.6s solve 0.2s
+I-11     I j=1 a->1 b->1 b=S                           UNSAT    build 0.8s solve 0.0s
+I-12     I j=2 a->0 b->0 -                             UNSAT    build 1.6s solve 0.5s
+I-13     I j=2 a->0 b->0 g2=S                          UNSAT    build 1.0s solve 0.3s
+I-14     I j=2 a->0 b->0 g2=S w1=a                     UNSAT    build 0.8s solve 0.0s
+I-15     I j=2 a->0 b->0 w1=a                          UNSAT    build 1.1s solve 0.0s
+I-16     I j=2 a->0 b->1 -                             UNSAT    build 1.3s solve 0.8s
+I-17     I j=2 a->0 b->1 b=S                           UNSAT    build 1.0s solve 0.4s
+I-18     I j=2 a->0 b->1 b=S g2=S                      UNSAT    build 0.8s solve 0.0s
+I-19     I j=2 a->0 b->1 b=S g2=S w1=a                 UNSAT    build 0.6s solve 0.0s
+I-20     I j=2 a->0 b->1 b=S w1=a                      UNSAT    build 0.8s solve 0.2s
+I-21     I j=2 a->0 b->1 g2=S                          UNSAT    build 1.1s solve 0.3s
+I-22     I j=2 a->0 b->1 g2=S w1=a                     UNSAT    build 0.8s solve 0.1s
+I-23     I j=2 a->0 b->1 w1=a                          UNSAT    build 1.0s solve 0.2s
+I-24     I j=2 a->1 b->0 -                             SAT      build 1.4s solve 1.1s
+I-25     I j=2 a->1 b->0 a=S                           UNSAT    build 1.1s solve 0.4s
+I-26     I j=2 a->1 b->0 a=S g2=S                      UNSAT    build 0.8s solve 0.1s
+I-27     I j=2 a->1 b->0 g2=S                          UNSAT    build 1.1s solve 0.3s
+I-28     I j=2 a->1 b->1 -                             SAT      build 1.3s solve 0.8s
+I-29     I j=2 a->1 b->1 a=S                           UNSAT    build 1.0s solve 0.0s
+I-30     I j=2 a->1 b->1 a=S b=S                       UNSAT    build 0.8s solve 0.2s
+I-31     I j=2 a->1 b->1 a=S b=S g2=S                  UNSAT    build 0.6s solve 0.0s
+I-32     I j=2 a->1 b->1 a=S g2=S                      UNSAT    build 0.8s solve 0.0s
+I-33     I j=2 a->1 b->1 b=S                           UNSAT    build 1.1s solve 0.1s
+I-34     I j=2 a->1 b->1 b=S g2=S                      UNSAT    build 0.8s solve 0.0s
+I-35     I j=2 a->1 b->1 g2=S                          SAT      build 1.0s solve 0.5s
+II-36    II j=1 a->0 b->0 -                            UNSAT    build 1.0s solve 0.1s
+II-37    II j=1 a->0 b->0 w1=S                         UNSAT    build 0.8s solve 0.1s
+II-38    II j=1 a->0 b->0 w1=b                         UNSAT    build 0.8s solve 0.0s
+II-39    II j=1 a->0 b->1 -                            SAT      build 1.1s solve 1.0s
+II-40    II j=1 a->0 b->1 w1=S                         UNSAT    build 0.8s solve 0.3s
+II-41    II j=1 a->1 b->0 -                            SAT      build 1.1s solve 0.8s
+II-42    II j=1 a->1 b->0 a=S                          SAT      build 0.8s solve 0.5s
+II-43    II j=1 a->1 b->0 a=S w1=S                     SAT      build 0.6s solve 0.3s
+II-44    II j=1 a->1 b->0 a=S w1=b                     SAT      build 0.6s solve 0.3s
+II-45    II j=1 a->1 b->0 w1=S                         SAT      build 0.8s solve 0.5s
+II-46    II j=1 a->1 b->0 w1=b                         SAT      build 0.8s solve 0.4s
+II-47    II j=1 a->1 b->1 -                            SAT      build 1.1s solve 0.6s
+II-48    II j=1 a->1 b->1 a=S                          SAT      build 0.8s solve 0.4s
+II-49    II j=1 a->1 b->1 a=S w1=S                     UNSAT    build 0.6s solve 0.1s
+II-50    II j=1 a->1 b->1 w1=S                         UNSAT    build 0.8s solve 0.2s
+II-51    II j=2 a->0 b->0 -                            SAT      build 1.4s solve 0.9s
+II-52    II j=2 a->0 b->0 g2=S                         UNSAT    build 1.0s solve 0.2s
+II-53    II j=2 a->0 b->0 g2=S w1=a                    UNSAT    build 1.5s solve 0.0s
+II-54    II j=2 a->0 b->0 g2=S w1=a w2=S               UNSAT    build 0.5s solve 0.0s
+II-55    II j=2 a->0 b->0 g2=S w1=a w2=b               UNSAT    build 0.5s solve 0.0s
+II-56    II j=2 a->0 b->0 g2=S w2=S                    UNSAT    build 0.7s solve 0.1s
+II-57    II j=2 a->0 b->0 g2=S w2=b                    UNSAT    build 0.7s solve 0.0s
+II-58    II j=2 a->0 b->0 w1=S                         SAT      build 1.0s solve 0.5s
+II-59    II j=2 a->0 b->0 w1=S w2=S                    UNSAT    build 0.8s solve 0.1s
+II-60    II j=2 a->0 b->0 w1=a                         UNSAT    build 1.0s solve 0.0s
+II-61    II j=2 a->0 b->0 w1=a w2=S                    UNSAT    build 0.8s solve 0.0s
+II-62    II j=2 a->0 b->0 w1=a w2=b                    UNSAT    build 0.8s solve 0.0s
+II-63    II j=2 a->0 b->0 w1=b                         UNSAT    build 1.0s solve 0.0s
+II-64    II j=2 a->0 b->0 w1=b w2=S                    UNSAT    build 0.8s solve 0.0s
+II-65    II j=2 a->0 b->0 w2=S                         SAT      build 1.0s solve 0.5s
+II-66    II j=2 a->0 b->0 w2=b                         UNSAT    build 0.9s solve 0.0s
+II-67    II j=2 a->0 b->1 -                            UNSAT    build 1.3s solve 2.4s
+II-68    II j=2 a->0 b->1 g2=S                         UNSAT    build 1.0s solve 0.3s
+II-69    II j=2 a->0 b->1 g2=S w1=a                    UNSAT    build 0.8s solve 0.2s
+II-70    II j=2 a->0 b->1 g2=S w1=a w2=S               UNSAT    build 0.6s solve 0.0s
+II-71    II j=2 a->0 b->1 g2=S w2=S                    UNSAT    build 0.8s solve 0.1s
+II-72    II j=2 a->0 b->1 w1=S                         UNSAT    build 1.1s solve 0.7s
+II-73    II j=2 a->0 b->1 w1=S w2=S                    UNSAT    build 0.8s solve 0.1s
+II-74    II j=2 a->0 b->1 w1=a                         UNSAT    build 1.1s solve 0.3s
+II-75    II j=2 a->0 b->1 w1=a w2=S                    UNSAT    build 0.8s solve 0.2s
+II-76    II j=2 a->0 b->1 w2=S                         UNSAT    build 1.1s solve 0.8s
+II-77    II j=2 a->1 b->0 -                            SAT      build 1.3s solve 1.4s
+II-78    II j=2 a->1 b->0 a=S                          SAT      build 1.0s solve 0.6s
+II-79    II j=2 a->1 b->0 a=S g2=S                     UNSAT    build 0.8s solve 0.1s
+II-80    II j=2 a->1 b->0 a=S g2=S w2=S                UNSAT    build 0.6s solve 0.1s
+II-81    II j=2 a->1 b->0 a=S g2=S w2=b                UNSAT    build 0.6s solve 0.1s
+II-82    II j=2 a->1 b->0 a=S w1=S                     UNSAT    build 0.8s solve 0.2s
+II-83    II j=2 a->1 b->0 a=S w1=S w2=S                UNSAT    build 0.6s solve 0.1s
+II-84    II j=2 a->1 b->0 a=S w1=b                     SAT      build 0.9s solve 0.4s
+II-85    II j=2 a->1 b->0 a=S w1=b w2=S                UNSAT    build 0.6s solve 0.0s
+II-86    II j=2 a->1 b->0 a=S w2=S                     UNSAT    build 0.8s solve 0.2s
+II-87    II j=2 a->1 b->0 a=S w2=b                     SAT      build 0.8s solve 0.4s
+II-88    II j=2 a->1 b->0 g2=S                         UNSAT    build 1.0s solve 0.3s
+II-89    II j=2 a->1 b->0 g2=S w2=S                    UNSAT    build 0.8s solve 0.1s
+II-90    II j=2 a->1 b->0 g2=S w2=b                    UNSAT    build 0.8s solve 0.1s
+II-91    II j=2 a->1 b->0 w1=S                         SAT      build 1.0s solve 0.6s
+II-92    II j=2 a->1 b->0 w1=S w2=S                    UNSAT    build 0.8s solve 0.1s
+II-93    II j=2 a->1 b->0 w1=b                         SAT      build 1.0s solve 0.6s
+II-94    II j=2 a->1 b->0 w1=b w2=S                    UNSAT    build 0.8s solve 0.0s
+II-95    II j=2 a->1 b->0 w2=S                         SAT      build 1.0s solve 0.7s
+II-96    II j=2 a->1 b->0 w2=b                         SAT      build 1.1s solve 0.5s
+II-97    II j=2 a->1 b->1 -                            SAT      build 2.1s solve 0.9s
+II-98    II j=2 a->1 b->1 a=S                          SAT      build 1.0s solve 0.5s
+II-99    II j=2 a->1 b->1 a=S g2=S                     UNSAT    build 0.7s solve 0.0s
+II-100   II j=2 a->1 b->1 a=S g2=S w2=S                UNSAT    build 0.6s solve 0.0s
+II-101   II j=2 a->1 b->1 a=S w1=S                     UNSAT    build 0.7s solve 0.1s
+II-102   II j=2 a->1 b->1 a=S w1=S w2=S                UNSAT    build 0.6s solve 0.1s
+II-103   II j=2 a->1 b->1 a=S w2=S                     UNSAT    build 0.7s solve 0.1s
+II-104   II j=2 a->1 b->1 g2=S                         SAT      build 1.0s solve 0.5s
+II-105   II j=2 a->1 b->1 g2=S w2=S                    UNSAT    build 0.7s solve 0.1s
+II-106   II j=2 a->1 b->1 w1=S                         UNSAT    build 1.0s solve 0.3s
+II-107   II j=2 a->1 b->1 w1=S w2=S                    UNSAT    build 0.7s solve 0.1s
+II-108   II j=2 a->1 b->1 w2=S                         UNSAT    build 1.0s solve 0.3s

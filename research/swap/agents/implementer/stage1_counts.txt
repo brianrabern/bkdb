@@ -1,0 +1,20 @@
+Stage 1 counts (written before any comparison with the numbers in K2X.md section 1;
+I had read K2X.md, including its numbers, as instructed, before deriving these, so
+"independent" means: derived by my own argument and my own enumerator stage1_enum.py,
+not: blind to the target numbers).
+
+Case = (pattern, j, exit of a, exit of b, set of role coincidences).
+Roles: R at m1 = {e, e', g1, g2}; R at m2 = {e', g1, g2, w1} (j=1) or {e', g1, w1, w2} (j=2);
+S at ms = {e'', s1, s2, s3} with s1, s2, s3 interchangeable.
+
+Convention A (g1 := the arrival that makes R active at m1; g2 := the other non-entrant member):
+  pattern I    36   (j=1: 12, j=2: 24)
+  pattern II   73   (j=1: 15, j=2: 58)
+  pattern III  97   (j=1: 51, j=2: 46)
+  total       206
+
+Convention B (as A, but for j=1 the two members g1, g2 are not told apart):
+  pattern I    36   (j=1: 12, j=2: 24)
+  pattern II   73   (j=1: 15, j=2: 58)
+  pattern III  82   (j=1: 36, j=2: 46)
+  total       191

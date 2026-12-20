@@ -1,0 +1,30 @@
+II 73 instances
+CLEAN (consistent candidate) 8s
+II 7 j 1 a> 1 b> 0 g ('own', 'own') w ('own',)   -> CLEAN 8.6s
+CLEAN (consistent candidate) 12s
+II 9 j 1 a> 1 b> 0 g ('own', 'own') w ('b',)   -> CLEAN 13.1s
+CLEAN (consistent candidate) 24s
+II 10 j 1 a> 1 b> 0 g ('own', 'own') w ('b',) Sa  -> CLEAN 25.9s
+round 4 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 5 | 9s
+II 16 j 1 a> 1 b> 1 g ('own', 'own') w ('s',) Sa  -> INFEASIBLE 11.1s
+round 1 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 3 | 5s
+II 21 j 2 a> 0 b> 0 g ('own', 'own') w ('a', 'b')   -> INFEASIBLE 7.6s
+round 1 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 1 | 4s
+II 29 j 2 a> 0 b> 0 g ('own', 's') w ('a', 'b')   -> INFEASIBLE 6.2s
+round 1 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 1 | 13s
+II 34 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'a')   -> INFEASIBLE 15.3s
+round 1 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 1 | 2s
+II 41 j 2 a> 0 b> 1 g ('own', 's') w ('a', 's')   -> INFEASIBLE 4.0s
+round 1 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 2 | 20s
+II 45 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'b')   -> INFEASIBLE 22.3s
+round 1 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 1 | 2s
+II 50 j 2 a> 1 b> 0 g ('own', 'own') w ('b', 's') Sa  -> INFEASIBLE 3.2s
+round 1 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 1 | 3s
+II 56 j 2 a> 1 b> 0 g ('own', 's') w ('own', 'b') Sa  -> INFEASIBLE 4.3s
+round 2 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 3 | 18s
+II 63 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own') Sa  -> INFEASIBLE 19.9s
+round 2 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 3 | 3s
+II 67 j 2 a> 1 b> 1 g ('own', 'own') w ('s', 's') Sa  -> INFEASIBLE 5.9s
+round 2 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 3 | 3s
+II 71 j 2 a> 1 b> 1 g ('own', 's') w ('own', 's') Sa  -> INFEASIBLE 4.6s
+Counter({('II', 'INFEASIBLE'): 11, ('II', 'CLEAN'): 3})

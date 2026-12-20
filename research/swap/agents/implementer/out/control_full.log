@@ -1,0 +1,5 @@
+I-4      I j=1 a->0 b->1 b=S w1=a                      UNSAT    build 3.8s solve 23.6s
+I-5      I j=1 a->0 b->1 w1=a                          UNSAT    build 4.3s solve 21.5s
+I-6      I j=1 a->1 b->0 -                             UNSAT    build 5.2s solve 142.1s
+I-8      I j=1 a->1 b->1 -                             UNSAT    build 5.8s solve 20.4s
+I-28     I j=2 a->1 b->1 -                             UNSAT    build 6.0s solve 9.3s

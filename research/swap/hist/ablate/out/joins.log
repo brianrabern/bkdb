@@ -1,0 +1,52 @@
+K2 v H, |H|=3, omega(H)<=3: 4 graphs, not reducible by catalogue: 4
+    edges 0 degseq [0, 0, 0] comps [1, 1, 1] []
+    edges 1 degseq [0, 1, 1] comps [1, 2] [(1, 2)]
+    edges 2 degseq [1, 1, 2] comps [3] [(0, 1), (0, 2)]
+    edges 3 degseq [2, 2, 2] comps [3] [(0, 1), (0, 2), (1, 2)]
+K2 v H, |H|=4, omega(H)<=3: 10 graphs, not reducible by catalogue: 9
+    edges 0 degseq [0, 0, 0, 0] comps [1, 1, 1, 1] []
+    edges 1 degseq [0, 0, 1, 1] comps [1, 1, 2] [(2, 3)]
+    edges 2 degseq [0, 1, 1, 2] comps [1, 3] [(1, 3), (2, 3)]
+    edges 2 degseq [1, 1, 1, 1] comps [2, 2] [(0, 1), (2, 3)]
+    edges 3 degseq [0, 2, 2, 2] comps [1, 3] [(1, 2), (1, 3), (2, 3)]
+    edges 3 degseq [1, 1, 1, 3] comps [4] [(0, 3), (1, 3), (2, 3)]
+    edges 3 degseq [1, 1, 2, 2] comps [4] [(0, 1), (0, 3), (1, 2)]
+    edges 4 degseq [1, 2, 2, 3] comps [4] [(0, 3), (1, 2), (1, 3), (2, 3)]
+    edges 5 degseq [2, 2, 3, 3] comps [4] [(0, 1), (0, 2), (0, 3), (1, 2), (2, 3)]
+K2 v H, |H|=5, omega(H)<=3: 29 graphs, not reducible by catalogue: 18
+K2 v H, |H|=6, omega(H)<=3: 120 graphs, not reducible by catalogue: 30
+K2 v H, |H|=7, omega(H)<=3: 685 graphs, not reducible by catalogue: 43
+K3 v H, |H|=3, omega(H)<=2: 3 graphs, not reducible by catalogue: 3
+    edges 0 degseq [0, 0, 0] comps [1, 1, 1] []
+    edges 1 degseq [0, 1, 1] comps [1, 2] [(1, 2)]
+    edges 2 degseq [1, 1, 2] comps [3] [(0, 1), (0, 2)]
+K3 v H, |H|=4, omega(H)<=2: 7 graphs, not reducible by catalogue: 4
+    edges 0 degseq [0, 0, 0, 0] comps [1, 1, 1, 1] []
+    edges 1 degseq [0, 0, 1, 1] comps [1, 1, 2] [(2, 3)]
+    edges 2 degseq [1, 1, 1, 1] comps [2, 2] [(0, 1), (2, 3)]
+    edges 3 degseq [1, 1, 1, 3] comps [4] [(0, 3), (1, 3), (2, 3)]
+K3 v H, |H|=5, omega(H)<=2: 14 graphs, not reducible by catalogue: 3
+    edges 0 degseq [0, 0, 0, 0, 0] comps [1, 1, 1, 1, 1] []
+    edges 1 degseq [0, 0, 0, 1, 1] comps [1, 1, 1, 2] [(3, 4)]
+    edges 2 degseq [0, 1, 1, 1, 1] comps [1, 2, 2] [(0, 2), (3, 4)]
+K3 v H, |H|=6, omega(H)<=2: 38 graphs, not reducible by catalogue: 0
+K1 v H, |H|=3, omega(H)<=4: 4 graphs, not reducible by catalogue: 4
+    edges 0 degseq [0, 0, 0] comps [1, 1, 1] []
+    edges 1 degseq [0, 1, 1] comps [1, 2] [(1, 2)]
+    edges 2 degseq [1, 1, 2] comps [3] [(0, 1), (0, 2)]
+    edges 3 degseq [2, 2, 2] comps [3] [(0, 1), (0, 2), (1, 2)]
+K1 v H, |H|=4, omega(H)<=4: 11 graphs, not reducible by catalogue: 11
+    edges 0 degseq [0, 0, 0, 0] comps [1, 1, 1, 1] []
+    edges 1 degseq [0, 0, 1, 1] comps [1, 1, 2] [(2, 3)]
+    edges 2 degseq [0, 1, 1, 2] comps [1, 3] [(1, 3), (2, 3)]
+    edges 2 degseq [1, 1, 1, 1] comps [2, 2] [(0, 1), (2, 3)]
+    edges 3 degseq [0, 2, 2, 2] comps [1, 3] [(1, 2), (1, 3), (2, 3)]
+    edges 3 degseq [1, 1, 1, 3] comps [4] [(0, 3), (1, 3), (2, 3)]
+    edges 3 degseq [1, 1, 2, 2] comps [4] [(0, 1), (0, 3), (1, 2)]
+    edges 4 degseq [1, 2, 2, 3] comps [4] [(0, 3), (1, 2), (1, 3), (2, 3)]
+    edges 4 degseq [2, 2, 2, 2] comps [4] [(0, 1), (0, 3), (1, 2), (2, 3)]
+    edges 5 degseq [2, 2, 3, 3] comps [4] [(0, 1), (0, 2), (0, 3), (1, 2), (2, 3)]
+    edges 6 degseq [3, 3, 3, 3] comps [4] [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+K1 v H, |H|=5, omega(H)<=4: 33 graphs, not reducible by catalogue: 32
+K1 v H, |H|=6, omega(H)<=4: 150 graphs, not reducible by catalogue: 121
+K1 v H, |H|=7, omega(H)<=4: 986 graphs, not reducible by catalogue: 493

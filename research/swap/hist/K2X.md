@@ -448,3 +448,45 @@ the hand inputs (report 6 L9); the model half of the engine (report 6 K2); the c
 by reading). Not covered by anyone: the catalogue of reducible configurations and its matcher (taken as given by
 report 7); a second implementation; anything with more than one moment in the clause test; and no person has read
 any of it.
+
+## 12. Second implementation, the case list compared, and what carries the refutations (19–20 December)
+
+**(a) Second implementation** (`../agents/implementer/`, report `REPORT.md`). An agent that was given the
+documents and not the code wrote its own case enumeration and its own CP-SAT model (unnamed neighbours as counts
+per trajectory instead of floats; no catalogue; no CEGAR on exchanges). Result in its model: **all cases
+refuted**, 191 of its 206 by the static facts with ω ≤ 5 imposed up front (each in under 3 s), 11 more after
+naming the later members of the clubs that a and b join and the departed originals, the last 4 with virtual
+moves. The 15 cases its facts leave open are 14 of the 20 that §4 lists after the first pass, plus one.
+It was not blind (it had read this note, numbers included), nobody has read its model, and an unsound line would
+also show up as "everything refuted". Its ablation queue was cut short by a restart of the machine; the table in
+its report says which runs exist.
+
+**(b) The case lists agree.** The agent counted 82 cases in pattern III (97 if g1 is by definition the arrival
+at m1) against 80 here. Compared by program on 20 December (`ablate/compare_lists.py`,
+`ablate/out/compare_lists.log`): every one of the agent's 191 cases (its convention B) is a case of `instances()`; this list
+does not order the two arrivals w1, w2 (the model is symmetric in them unless `mid` is set), which merges some of
+the agent's cases; and it contains 17 cases the agent's enumeration excludes (three members of S that all move,
+and similar), which are harmless. **No case is missing.** The comparison was made by the author of this list.
+
+**(c) What carries the refutations** (`ablate/`; engine of §11, default switches, `ROUNDS=0` = facts only).
+
+| | I | II | III | all |
+| --- | --- | --- | --- | --- |
+| cases | 36 | 73 | 80 | 189 |
+| refuted by the facts alone (no K6 clause, no catalogue, no exchange) | 27 | 56 | 68 | 151 |
+| … with Lemma 6(a) switched off | 24 | 40 | 65 | 129 |
+| … with Lemma 4 for components (`L4c`) switched off | 26 | 49 | 66 | 141 |
+| of the rest: refuted with K6 cuts only (no exchange cut, no catalogue) | 5 | 11 | 11 | 27 |
+| of the rest: refuted with K6 and catalogue cuts (no exchange cut) | 1 | 3 | 0 | 4 |
+| need exchange cuts or virtual moves | 3 | 3 | 1 | **7** |
+
+The seven are I 4, I 8, I 32, II 13, II 17, II 62, III 15. Switching off 5(a), F6, C1 or S changes at most one
+case at round 0. "No exchange cut" = `ablate/noexch.py`, which disables the three violation searches of the
+CEGAR loop and keeps the facts, the hidden-bipartite check, K6 and the catalogue.
+
+So the K2 lemma is, for 178 of the 189 cases, Lemma 4, Lemma 6(a), the counts 3 + 4 + 2 and ω ≤ 5; the
+catalogue matters for 4 cases here and for none in the second implementation.
+
+**(d) By hand.** `docs/K2_HAND.md`: pattern I completely and pattern III except one sub-family, each ending in
+an explicit K6 of the form (K2 component of P3) ∨ (K4 of a 3-part). Argued, unread. Three of the seven cases
+of (c) are among them.

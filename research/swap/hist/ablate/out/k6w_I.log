@@ -1,0 +1,12 @@
+I 36 instances
+round 2 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 3 | 10s
+I 11 j 1 a> 1 b> 1 g ('own', 'own') w ('own',) Sa Sb -> INFEASIBLE 11.5s
+round 1 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 3 | 17s
+I 18 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'a')   -> INFEASIBLE 18.7s
+round 1 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 1 | 2s
+I 23 j 2 a> 0 b> 1 g ('own', 's') w ('own', 'a')  Sb -> INFEASIBLE 3.5s
+round 2 INFEASIBLE | exchange nogoods 4 (virtual moves 0) | catalogue nogoods 2 | 31s
+I 28 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 33.5s
+round 1 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 1 | 4s
+I 35 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own') Sa Sb -> INFEASIBLE 5.1s
+Counter({('I', 'INFEASIBLE'): 5})

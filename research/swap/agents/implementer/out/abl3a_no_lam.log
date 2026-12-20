@@ -1,0 +1,12 @@
+I-6      I j=1 a->1 b->0 -                             UNSAT    build 3.9s solve 3.0s
+I-8      I j=1 a->1 b->1 -                             UNSAT    build 3.9s solve 3.0s
+I-28     I j=2 a->1 b->1 -                             UNSAT    build 4.9s solve 1.8s
+I-35     I j=2 a->1 b->1 g2=S                          UNSAT    build 3.9s solve 1.3s
+II-39    II j=1 a->0 b->1 -                            UNSAT    build 4.1s solve 3.8s
+II-41    II j=1 a->1 b->0 -                            UNSAT    build 4.0s solve 3.4s
+II-42    II j=1 a->1 b->0 a=S                          UNSAT    build 3.5s solve 1.4s
+II-47    II j=1 a->1 b->1 -                            UNSAT    build 4.2s solve 3.3s
+II-51    II j=2 a->0 b->0 -                            UNSAT    build 4.9s solve 3.9s
+II-97    II j=2 a->1 b->1 -                            UNSAT    build 5.0s solve 4.5s
+III-127  III j=1 a->1 b->0 -                           UNSAT    build 4.3s solve 6.0s
+{('I', 'UNSAT'): 4, ('II', 'UNSAT'): 6, ('III', 'UNSAT'): 1} total time 82s

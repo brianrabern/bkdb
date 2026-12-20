@@ -1,0 +1,16 @@
+I-4      I j=1 a->0 b->1 b=S w1=a                      SAT      build 1.8s solve 1.0s
+I-5      I j=1 a->0 b->1 w1=a                          SAT      build 2.4s solve 1.8s
+I-6      I j=1 a->1 b->0 -                             UNSAT    build 2.6s solve 2.0s
+I-8      I j=1 a->1 b->1 -                             UNSAT    build 2.5s solve 1.7s
+I-28     I j=2 a->1 b->1 -                             UNSAT    build 3.3s solve 1.2s
+I-35     I j=2 a->1 b->1 g2=S                          UNSAT    build 2.4s solve 0.9s
+II-39    II j=1 a->0 b->1 -                            SAT      build 2.5s solve 2.7s
+II-41    II j=1 a->1 b->0 -                            UNSAT    build 2.5s solve 1.9s
+II-42    II j=1 a->1 b->0 a=S                          SAT      build 2.9s solve 1.6s
+II-44    II j=1 a->1 b->0 a=S w1=b                     SAT      build 2.4s solve 0.8s
+II-46    II j=1 a->1 b->0 w1=b                         SAT      build 2.3s solve 1.6s
+II-47    II j=1 a->1 b->1 -                            UNSAT    build 2.7s solve 1.5s
+II-51    II j=2 a->0 b->0 -                            UNSAT    build 3.1s solve 1.8s
+II-97    II j=2 a->1 b->1 -                            UNSAT    build 3.4s solve 2.4s
+III-127  III j=1 a->1 b->0 -                           UNSAT    build 3.0s solve 4.9s
+{('I', 'SAT'): 2, ('I', 'UNSAT'): 4, ('II', 'SAT'): 4, ('II', 'UNSAT'): 4, ('III', 'UNSAT'): 1} total time 67s

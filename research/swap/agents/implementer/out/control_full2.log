@@ -1,0 +1,6 @@
+II-39    II j=1 a->0 b->1 -                            SAT      build 5.6s solve 11.8s
+II-46    II j=1 a->1 b->0 w1=b                         SAT      build 4.4s solve 12.3s
+II-47    II j=1 a->1 b->1 -                            SAT      build 5.6s solve 11.7s
+II-51    II j=2 a->0 b->0 -                            SAT      build 6.5s solve 10.8s
+III-127  III j=1 a->1 b->0 -                           SAT      build 5.1s solve 12.2s
+{('II', 'SAT'): 4, ('III', 'SAT'): 1} total time 86s

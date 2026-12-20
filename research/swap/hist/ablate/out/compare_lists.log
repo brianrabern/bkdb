@@ -1,0 +1,20 @@
+I: k2x.py 36 cases | agent 36 cases | agent cases not in k2x.py: 0 | k2x.py cases with no agent case: 0
+II: k2x.py 73 cases | agent 73 cases | agent cases not in k2x.py: 0 | k2x.py cases with no agent case: 9
+   k2x.py only (1, 0, 0, ('own', 'own'), ('a',), False, False)
+   k2x.py only (1, 0, 1, ('own', 'own'), ('a',), False, False)
+   k2x.py only (2, 0, 0, ('own', 's'), ('b', 's'), False, False)
+   k2x.py only (2, 0, 0, ('own', 's'), ('s', 's'), False, False)
+   k2x.py only (2, 0, 1, ('own', 's'), ('s', 's'), False, False)
+   k2x.py only (2, 1, 0, ('own', 's'), ('b', 's'), False, False)
+   k2x.py only (2, 1, 0, ('own', 's'), ('b', 's'), True, False)
+   k2x.py only (2, 1, 0, ('own', 's'), ('s', 's'), False, False)
+   k2x.py only (2, 1, 1, ('own', 's'), ('s', 's'), False, False)
+III: k2x.py 80 cases | agent 82 cases | agent cases not in k2x.py: 0 | k2x.py cases with no agent case: 8
+   k2x.py only (1, 0, 0, ('s', 's'), ('s',), False, False)
+   k2x.py only (1, 0, 1, ('s', 's'), ('s',), False, False)
+   k2x.py only (1, 1, 0, ('s', 's'), ('s',), False, False)
+   k2x.py only (1, 1, 1, ('s', 's'), ('s',), False, False)
+   k2x.py only (2, 0, 0, ('s', 'own'), ('s', 's'), False, False)
+   k2x.py only (2, 0, 1, ('s', 'own'), ('s', 's'), False, False)
+   k2x.py only (2, 1, 0, ('s', 'own'), ('s', 's'), False, False)
+   k2x.py only (2, 1, 1, ('s', 'own'), ('s', 's'), False, False)
