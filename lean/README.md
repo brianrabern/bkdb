@@ -3,7 +3,9 @@
 **Status on 19 December 2026: the three files in `BK/` compile with no error and no `sorry`** (`check.log`).
 Checker: Lean 4, core only (no Mathlib), built here from the source of `leanprover/lean4` at tag v4.37.1; the binary
 that checked them is that tree's bootstrap compiler ("stage0", reports version 4.37.0-pre) with the `Init` library
-it compiled. Not yet repeated with an official release binary: do that with
+it compiled. The same proofs compile with the official Lean 4.31.0 toolchain as the Konigsberg entry
+`Literature/Coloring/CranstonRabern_PartitionColoringLemmas` (that repository's CI on commit `b80874e`, 20 December
+2026 UTC: build and live axiom gate green). These files themselves have not been run through an official binary; to do so:
 
     sh lean/check.sh                 # any recent Lean 4 on PATH; core only, no lake project needed
 
