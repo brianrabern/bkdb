@@ -1,0 +1,6 @@
+exists_avoid                 unsat
+extend_colouring             unsat
+hypotheses satisfiable       sat
+without u !~ x3              sat
+assemble                     unsat
+ALL AS EXPECTED
