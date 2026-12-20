@@ -1660,5 +1660,30 @@
   ],
   "source": "argued 2026-12-20; Rabern's theorem quoted from the abstract of arXiv 1202.5855; Cranston-Rabern and Galindo-McDonald quoted from abstracts and a machine summary",
   "notes": "No rung beyond K6 is proved. (a) is a corollary of a quoted theorem, written once by hand; whether it is stated in the literature was not searched. (b) is a reading of where the argument uses r = 3, not a proof that no argument of that kind exists."
+ },
+ {
+  "slug": "hall-at-clique-lean",
+  "status": "proved",
+  "statement": "(Mathlib; proofs/k6-free-additions/Hall.lean.) Let G be a finite graph with no 8-colouring, Q a set of vertices and phi a colouring of the vertices outside Q with 8 colours that is proper on G - Q. (1) exists_hall_violator: some S contained in Q has fewer colours available (not seen on an outside neighbour of some member) than vertices. (2) k7_alternative: if |Q| = 7 and every vertex of Q has at most three neighbours outside Q, then two colours are each seen by all seven vertices of Q, or six vertices of Q see the same three colours. (3) k8_alternative: if |Q| = 8 and every vertex of Q has at most two neighbours outside Q, then one colour is seen by all eight, or seven vertices see the same two colours.",
+  "depends": [],
+  "files": [
+   "proofs/k6-free-additions/Hall.lean",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner: brianrabern/konigsberg, branch check-cvlessis-k6, commit eae7b52, run 50684412903; #print axioms: propext, Classical.choice, Quot.sound",
+  "notes": "Built inside the external project only because it has Mathlib at hand; the file imports Mathlib alone. Not compiled by lean/check.sh."
+ },
+ {
+  "slug": "k7-local-reducibility-census-2026-12-20",
+  "status": "computed",
+  "statement": "(scripts/k7_census.py, data/k7_census.json, docs/TOWARD_BK9.md section 9.) For a K7 Q of degree-9 vertices in a graph with maximum degree 9 that is not 8-colourable while every proper induced subgraph is: among the induced configurations Q + m outside vertices (each with 1, 2 or 3 neighbours in Q, any graph among them), those certified reducible by the Alon-Tarsi criterion with lists of size d_F(v) - 1, or containing one, number 0 of 3 (m = 1), 2 of 32 (m = 2), 252 of 602 (m = 3), 19653 of 24544 (m = 4). In particular: two adjacent outside vertices with three neighbours each in Q sharing one or two of them are reducible; of the 76 configurations of three outside vertices with three neighbours each, 4 survive; of the 1509 with four such vertices, none survives. With pairwise non-adjacent outside vertices, a complete search over families of up to ten outside vertices with two or three neighbours in Q finds no minimal reducible configuration other than twelve on three vertices.",
+  "depends": [],
+  "files": [
+   "scripts/k7_census.py",
+   "data/k7_census.json",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "computed 2026-12-20 (exact integer expansion of the graph polynomial; C program driven by Python). Two implementations agree on the 602 configurations with m = 3; four certificates re-derived by brute-force orientation counts.",
+  "notes": "A sufficient test only: surviving configurations are not shown to occur. The independent-outsider search and the brute-force checks were run in the session and are not part of the committed script. Not in Lean. The Alon-Tarsi theorem is used as a quoted theorem."
  }
 ]

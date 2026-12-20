@@ -195,3 +195,69 @@ G − Q. It is finite and local, and is the natural first thing to put in Lean.
    exhaustive Lean case split belongs.
 5. Only if 4 leaves a residue: bring in the second neighbourhood, where the vertices are again of degree 9
    outside a set of at most 28 (§6).
+
+## 9. The plan of §8 carried out as far as it goes (20 December, evening)
+
+**Step 1 (verify the reported K7 theorem): not done.** Its Lean is not in `cvlessis/bkdb` as of this writing
+(only `proofs/k6-free` is). Everything below is conditional on it only where it says so.
+
+**Step 2 (Lean): done.** `proofs/k6-free-additions/Hall.lean` (Mathlib only; built with Lean 4.37.0 and Mathlib
+v4.37.0 on a GitHub runner, Konigsberg branch `check-cvlessis-k6`, run 50684412903; axioms `propext`,
+`Classical.choice`, `Quot.sound`):
+* `exists_hall_violator`: if G has no 8-colouring and φ properly 8-colours G − Q, some S ⊆ Q has fewer
+  available colours than vertices;
+* `k7_alternative`: |Q| = 7 and every vertex of Q has at most three neighbours outside Q ⇒ two colours are each
+  seen by all seven vertices, or six vertices see the same three colours;
+* `k8_alternative`: |Q| = 8 and at most two outside neighbours each ⇒ one colour is seen by all eight, or
+  seven vertices see the same two colours.
+
+**Step 3 (is the minimal object K3 ∨ E6-free?): yes, as far as a machine reading of Cranston–Rabern
+arXiv 1203.5380 goes (quoted; to be confirmed against the PDF by a person).** A counterexample of minimum order
+and then maximum number of edges is a 9-mule in their sense: any "child" of it either has fewer vertices or
+the same vertices and more edges (argued). For 9-mules they prove: no K3 ∨ E6 (their Lemma 2.16); no K4 ∨ E5
+(Lemma 2.12); **a vertex outside a K8 has at most one neighbour in it** (Corollary 2.11, stronger than the
+"at most four" quoted in §6); and for non-adjacent x, y with |N(x) ∪ N(y)| ≤ 9 inside a proper induced subgraph
+H, some 8-colouring of H gives x and y the same colour (Lemma 2.14). Consequences at Q: no two outside vertices
+are adjacent to the same triangle of Q; in the K8 case all outside neighbours of the K8 are distinct.
+
+**Step 4 (the patterns): done for the local test, and the local test does not finish.**
+`scripts/k7_census.py` (computed; output in `data/k7_census.json`). A *configuration* is Q plus m outside
+vertices with 1, 2 or 3 neighbours in Q and a graph among them, standing for an induced subgraph F. It is
+*reducible* if the Alon–Tarsi criterion certifies that F can always be coloured after G − F (lists of size
+d_F(v) − 1). This is valid in every graph with Δ ≤ 9 that is not 8-colourable while G − F is; no minimality is
+needed.
+
+| outside vertices | configurations | excluded | surviving |
+| --- | --- | --- | --- |
+| 1 | 3 | 0 | 3 |
+| 2 | 32 | 2 | 30 |
+| 3 | 602 | 252 | 350 |
+| 4 | 24544 | 19653 | 4891 |
+
+What it says:
+* **Two adjacent outside vertices, each with three neighbours in Q, sharing one or two of them: reducible.**
+  These are the only reducible configurations on two outside vertices.
+* **Three outside vertices with three neighbours each: 4 of 76 configurations survive.** Three of the four have
+  all three adjacent to the same triangle of Q, which a mule excludes. The fourth: the three are pairwise
+  non-adjacent and their neighbourhoods are three triples through one vertex of Q, covering Q.
+* **Four outside vertices with three neighbours each: none of 1509 configurations survives.** So at most three
+  outside vertices have three neighbours in Q, and Q has at least nine outside neighbours.
+* **With pairwise non-adjacent outside vertices nothing else is reducible.** A complete search over all families
+  of "heavy" outside vertices (two or three neighbours in Q, each vertex of Q in at most three), up to ten of
+  them, found the twelve triple-of-triples configurations and no other minimal reducible one. Outside vertices
+  with two neighbours in Q, and all outside vertices with one, are invisible to this test unless there are
+  edges among them.
+* Four certificates (the two on two outside vertices and two on three) were re-derived by a brute-force count
+  of orientations; the counts agree with the expansion. The census as a whole rests on one program (two
+  implementations, Python and C, agree on all 602 configurations with three outside vertices). Not in Lean.
+
+* **The K8 case** (a K8 of degree-9 vertices, every outside vertex with exactly one neighbour in it, as in a
+  mule): no configuration with up to four outside vertices is reducible; with five, 49 of 3072 labelled
+  configurations are, all with at least 8 of the 10 possible edges among the five outside vertices. Run in the
+  session with the same program adapted to a clique of eight; not in the committed script. Six outside
+  vertices were not finished.
+
+**So the configuration of §8 is not locally reducible.** What survives is light and sparse: at most three
+outside vertices with three neighbours, the rest with one or two, and few edges among them. A contradiction has
+to use vertices at distance two from Q, or a global argument (Kempe chains, or the contraction lemma for
+mules). That is step 5, not started.
