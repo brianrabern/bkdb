@@ -1647,5 +1647,18 @@
   ],
   "source": "Lean 4.37.0, Mathlib v4.37.0, on a GitHub runner: brianrabern/konigsberg, branch check-cvlessis-k6, commit b039187, run 50675320174; #print axioms of (1)-(5): propext, Classical.choice, Quot.sound",
   "notes": "Compiled only there, on top of their commit fetched by hash; lean/check.sh of this repository has no Mathlib and does not compile it. The statements are about their definitions, which were read but are not ours. These lemmas do not shorten their proof; (1) says the degree hypothesis of their matching lemma holds at every vertex of J, (4) gives non-removable vertices of degree six a rigid triple in R."
+ },
+ {
+  "slug": "toward-bk9-after-k6-2026-12-20",
+  "status": "argued",
+  "statement": "(docs/TOWARD_BK9.md.) (a) Let G be vertex-critical with chromatic number and maximum degree 9 and no K9; peel maximal independent sets I_1, I_2, ... successively. After one step the rest contains K8 or a triangle of vertices of degree 9 with exactly one neighbour in I_1; after two steps K7 or a triangle of vertices of degree 9 with exactly one neighbour in each of I_1, I_2; after three steps K6 or an edge of such vertices. Derived from Rabern's theorem on vertex-critical graphs with small high-vertex cliques (arXiv 1202.5855, p = 1) and Brooks' theorem. (b) The reference-state argument of the external K6 proof needs r >= 3: its witness count is k + 2r - 1 against k + r + 1, and for r <= 2 the tracked object is not confined to a clique.",
+  "depends": [
+   "frame-k-r-reading-2026-12-20"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "argued 2026-12-20; Rabern's theorem quoted from the abstract of arXiv 1202.5855; Cranston-Rabern and Galindo-McDonald quoted from abstracts and a machine summary",
+  "notes": "No rung beyond K6 is proved. (a) is a corollary of a quoted theorem, written once by hand; whether it is stated in the literature was not searched. (b) is a reading of where the argument uses r = 3, not a proof that no argument of that kind exists."
  }
 ]
