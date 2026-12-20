@@ -279,12 +279,11 @@ take a critical subgraph F of G − T through v; there v has degree k − 2. His
 graph with χ ≥ Δ = 8 is regular. **So the conjecture at Δ = 9 follows from: no irregular critical graph with
 χ = Δ = 8.** We do not know whether that is easier, or even true; the only known critical graph with
 χ = Δ = 8 and no K8 was regular when he wrote.
-What it buys (argued): in F the vertex v is low, so every 7-colouring of F − v splits into (3,4) with v tight
-on both sides, and at an optimal split v lies in a K4 and a K5 that together are its whole neighbourhood in F.
-If the three vertices of the K4 other than v are low in F, the shuffle lemmas of Kostochka–Rabern–Stiebitz
-(equal neighbourhoods after swapping low vertices) join the two cliques into a K8 through v, which v was
-chosen to avoid. So some neighbour of v in F has degree 8 in F: degree 9 in G, exactly one neighbour in T.
-This is the same object as the "exact" vertices of §2, now with a distinguished low vertex next to them.
+What it buys, **corrected** (the first version of this paragraph claimed more than is true; see §11): in F
+the vertex v is low, so in every (3,4) split of a 7-colouring of F − v it has exactly three neighbours on one
+side and four on the other. That it then lies in a K4 and a K5 needs more: the partition with v as special
+vertex must have minimum weight among all partitions, with any special vertex (a *proper* partition in the
+sense of Kostochka–Rabern–Stiebitz). A low vertex does not give that by itself.
 
 **(b) Kernel magic instead of case analysis.** Kierstead–Rabern, "Extracting list colorings from large
 independent sets" (arXiv 1512.08130), with the Kernel Lemma and the orientation lemma of Rabern's short proof of
@@ -323,3 +322,56 @@ still produces a low vertex.
    vertex has one neighbour in T or two.
 3. Put the kernel inequality of (b) in Lean (it is short) and use it wherever a case split is tempting.
 4. Compare the fracture pieces with F, R1, S of (d).
+
+## 11. The drop carried out: what is checked, what was wrong, where it stops (20 December, late)
+
+**Lean (checked).** `proofs/k6-free-additions/Drop.lean`, theorem `exists_low_critical` (built on their commit
+`a55194f`; Konigsberg branch `check-cvlessis-k6`, run 50686696443; standard axioms). Let U be 8-critical in a
+graph with Δ ≤ 9 and v ∈ U. Then there are an independent set T ⊆ U − v such that every other vertex of U − T has
+a neighbour in T, and a set F ⊆ U − T containing v that is not 7-colourable while every F − u is, with every vertex
+of F having seven or eight neighbours in F and **v exactly seven**. T is the class of a colour that appears on
+d_U(v) − 7 neighbours of v, taken as large as possible. This is the construction of Rabern's Theorem 4.4 for an
+arbitrary v; no clique hypothesis is used.
+
+**Correction to §10(a).** The shuffle lemmas (Kostochka–Rabern–Stiebitz, quoted from a machine reading of the
+paper) are about partitions of minimum weight over *all* choices of the special vertex:
+* Lemma 2.1: in an optimal partition, a special vertex with exactly t_i neighbours in X_i lies in a K_{t_i+1}
+  component of G[X_i + x] (an odd cycle if t_i = 2).
+* Lemma 2.3: if the optimal partition is *proper* (its special vertex is low), the special vertex is tight in
+  every part, and swapping it with a low vertex of one of its cliques gives a proper partition again.
+* Lemma 2.4: in a proper partition, a low vertex of one clique that has a neighbour in another clique has the
+  same neighbours there as the special vertex.
+* Lemma 2.5: a proper partition exists when ω(H(G)) ≤ min t_i − 1, where H(G) is induced by the high vertices.
+For F with parts (3,4) Lemma 2.5 would need the high vertices of F to span no triangle, and by Rabern's theorem
+they span one unless F = K8. So in F either a proper partition happens to exist, or **every optimal (3,4)
+partition has a high special vertex whose tight clique (a K4 or a K5) consists of high vertices of F only**.
+High in F means: degree 9 in G, exactly one neighbour in T, all other neighbours in F. These "exact cliques" are
+the obstruction, in the same place where Galindo–McDonald's structure F (a K4 of high vertices) sits and where
+Cranston–Rabern's K4 of high vertices lives. The low vertex v is there, but nothing found here forces a swap
+sequence to reach it.
+
+**What the drop does give at the K7 (argued, then computed).** Take v in the K7 Q of §8 with Q in no K8. The
+colour on two neighbours of v is either on two of its three outside neighbours, or on one of them and one vertex
+of Q.
+* First case: T is disjoint from Q, the seven neighbours of v outside T all lie in F (v has degree exactly 7
+  there), so **Q ⊆ F and v is a low vertex of F inside a K7, with exactly one neighbour of F outside Q**; every
+  other vertex of Q has at most two.
+* Second case: F contains the K6 obtained by deleting one vertex of Q, and v has two neighbours of F outside it.
+  Not analysed.
+For the first case, `scripts/k7_census_low.py` repeats the census of §9 inside F, where a low vertex keeps one
+more colour (computed):
+
+| outside vertices | configurations | excluded | surviving |
+| --- | --- | --- | --- |
+| 1 | 6 | 0 | 6 |
+| 2 | 66 | 19 | 47 |
+| 3 | 1078 | 681 | 397 |
+
+Two outside vertices with three neighbours each in Q are now reducible whenever their neighbourhoods meet, and
+also when they are disjoint and one of them contains v (in G, only adjacent pairs were). But configurations in
+which the outside neighbour of v has one or two neighbours in Q survive, as do light, sparse ones in general.
+
+**Where it stops.** The drop is formal and strengthens every local test, but it does not finish: the same two
+things remain as in G. (1) Locally: light, sparse neighbourhoods are not reducible. (2) Globally: the cliques
+of exact vertices block the shuffle from reaching a low vertex. No argument found here removes either. The
+kernel inequality of §10(b) is not in Lean (the Kernel Lemma is not in Mathlib; it is longer than §10 said).

@@ -1659,7 +1659,7 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "argued 2026-12-20; Rabern's theorem quoted from the abstract of arXiv 1202.5855; Cranston-Rabern and Galindo-McDonald quoted from abstracts and a machine summary",
-  "notes": "No rung beyond K6 is proved. (a) is a corollary of a quoted theorem, written once by hand; whether it is stated in the literature was not searched. (b) is a reading of where the argument uses r = 3, not a proof that no argument of that kind exists."
+  "notes": "No rung beyond K6 is proved. (a) is a corollary of a quoted theorem, written once by hand; whether it is stated in the literature was not searched. (b) is a reading of where the argument uses r = 3, not a proof that no argument of that kind exists. Section 10(a) of docs/TOWARD_BK9.md first claimed that a low vertex of the dropped critical graph lies in a K4 and a K5; that needs a proper partition and was withdrawn in section 11."
  },
  {
   "slug": "hall-at-clique-lean",
@@ -1685,5 +1685,33 @@
   ],
   "source": "computed 2026-12-20 (exact integer expansion of the graph polynomial; C program driven by Python). Two implementations agree on the 602 configurations with m = 3; four certificates re-derived by brute-force orientation counts.",
   "notes": "A sufficient test only: surviving configurations are not shown to occur. The independent-outsider search and the brute-force checks were run in the session and are not part of the committed script. Not in Lean. The Alon-Tarsi theorem is used as a quoted theorem."
+ },
+ {
+  "slug": "drop-one-level-lean",
+  "status": "proved",
+  "statement": "(proofs/k6-free-additions/Drop.lean, exists_low_critical; their definitions ColOn, Crit, degIn.) Let all degrees of G be at most 9, U an 8-critical set and v in U. Then there are T contained in U - v with no two vertices of T adjacent, such that every vertex of U - v outside T has a neighbour in T, and F contained in U - T with v in F, such that F is 7-critical, v has exactly 7 neighbours in F, and every vertex of F has 7 or 8 neighbours in F.",
+  "depends": [
+   "k6-at-9-five-plus-three"
+  ],
+  "files": [
+   "proofs/k6-free-additions/Drop.lean",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner: brianrabern/konigsberg, branch check-cvlessis-k6, commit 497b8cf, run 50686696443; #print axioms: propext, Classical.choice, Quot.sound",
+  "notes": "The construction is that of Theorem 4.4 of Rabern, Coloring graphs with dense neighborhoods (arXiv 1209.3646), for an arbitrary vertex. It does not prove that paper's theorem (no statement about cliques or irregularity of a critical subgraph in Mathlib's sense is made)."
+ },
+ {
+  "slug": "k7-census-one-level-down-2026-12-20",
+  "status": "computed",
+  "statement": "(scripts/k7_census_low.py, docs/TOWARD_BK9.md section 11.) In a 7-critical set F with all degrees 7 or 8 containing a K7 Q one of whose vertices v has degree 7 in F: among the induced configurations Q + m outside vertices (each with 1, 2 or 3 neighbours in Q; the other clique vertices with at most two outside neighbours in F), those certified reducible by the Alon-Tarsi criterion, or containing one, number 0 of 6 (m = 1), 19 of 66 (m = 2), 681 of 1078 (m = 3).",
+  "depends": [
+   "k7-local-reducibility-census-2026-12-20"
+  ],
+  "files": [
+   "scripts/k7_census_low.py",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "computed 2026-12-20 with the program of scripts/k7_census.py and exponent bounds for lists of 7 colours",
+  "notes": "A sufficient test with worst-case list sizes (other clique vertices and all outside vertices taken of degree 8 in F). That the K7 lies in F is argued, not in Lean, and only in the case where the colour repeated at v is on two of its outside neighbours."
  }
 ]
