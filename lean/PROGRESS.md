@@ -5,16 +5,36 @@ Updated 20 December 2026. Rule (owner): the theorem is *proved* when `K6Statemen
 "Done" means: in `lean/BK/`, compiled with no `sorry`, standard axioms only (`lean/check.log`), and built in
 Konigsberg's CI.
 
+## The skeleton (top down)
+
+`lean/BK/Skeleton.lean` proves `k6_at_nine : K6Statement` from named lemmas; `sh lean/skeleton.sh` lists those
+that are still `sorry`. The proof in words is `lean/PROOF.md`.
+
+| Lemma of the main line | State | Items below |
+| --- | --- | --- |
+| `critical` | **proved** | A2 |
+| `start` | sorry | A3, A4 |
+| `progress` | sorry | A4, A5 |
+| `supply` | proved from the next three | |
+| `no_exhaust_three` | sorry | B2 |
+| `no_exhaust_edge` | sorry (witness case proved in `Sender.lean`) | B1 |
+| `no_exhaust_path` | sorry; needs the rules for the bipartite part added to `Rules` | B3 |
+| `step`, `runs` | proved | |
+| `too_long` | **proved** | |
+| `k6_at_nine` | proved from the above | C1 |
+
+**5 `sorry` left at this level.** Each will be split into its own lemmas before it is filled.
+
 ## A. Outside the move sequence
 
 | # | Item | State |
 | --- | --- | --- |
 | A1 | Target statement | done in core Lean (`K6Statement.lean`); the Mathlib form is not yet stated in Konigsberg |
-| A2 | Reduction: a counterexample gives a 9-critical graph with Δ = 9 and ω ≤ 5 | not started |
+| A2 | Reduction: a counterexample gives a critical counterexample | **done** (`Skeleton.lean`: `critical`) |
 | A3 | A size-first minimum (3,3,2) partition with one uncoloured vertex exists | not started |
 | A4 | Lemma 4 under the size-first potential (K4 or odd cycle; whole component; degrees) | exchange step and the degree bound next to u done (`Exchange.lean`); the rest needs Brooks' theorem for Δ ≤ 3, which Mathlib does not have |
 | A5 | The rules can be followed: a counterexample has a move sequence satisfying every field of `Hist`, as long as no club is exhausted | not started |
-| A6 | The end of the proof: from "no club is the first to be exhausted" to a K6 | not started |
+| A6 | The end of the proof: runs of every length against "each vertex moves at most once" | **done** (`Skeleton.lean`: `supply`, `step`, `runs`, `too_long`, from the lemmas above) |
 
 ## B. Inside the move sequence (`Hist`): no club is the first to be exhausted
 
@@ -35,7 +55,7 @@ Konigsberg's CI.
 
 | # | Item | State |
 | --- | --- | --- |
-| C1 | `K6Statement` from A and B | not started |
+| C1 | `K6Statement` from A and B | **done as a skeleton**: `k6_at_nine` is proved from five `sorry` lemmas |
 
 ## What the done items establish
 

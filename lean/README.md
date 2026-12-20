@@ -3,7 +3,8 @@
 **Status on 20 December 2026: the ten files in `BK/` compile with no error and no `sorry`** (`check.log`).
 **The theorem χ = Δ = 9 ⇒ K6 is not proved in Lean.** What is checked is listed below; what is missing is listed after it.
 
-**Progress list: `lean/PROGRESS.md`.**
+**The proof on one page: `lean/PROOF.md`. The skeleton: `lean/BK/Skeleton.lean` (contains `sorry`; `sh lean/skeleton.sh`
+lists what is left; not part of `check.sh`). Progress list: `lean/PROGRESS.md`.**
 
 **Rule (owner, 20 December 2026): a complete Lean proof is a proof; no human reading is required.** For K6 at Δ = 9
 that means: `K6Statement` (or its Mathlib form in Konigsberg) proved with no `sorry`, only the three standard

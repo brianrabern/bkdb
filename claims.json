@@ -1507,5 +1507,22 @@
   ],
   "source": "lean/check.sh (Lean built here, stage0 of v4.37.1); Konigsberg CI, see docs/STATUS.md",
   "notes": "Proved in Lean (owner's rule of 2026-12-20). A conditional statement: the fields of Hist are hypotheses, and that a counterexample to K6 at Delta = 9 has such a sequence is not formalised. This is the witness case only; the extremal cases of the K2 lemma, Proposition L9 and Theorem T' are not in Lean (lean/PROGRESS.md)."
+ },
+ {
+  "slug": "k6-lean-skeleton",
+  "status": "partial",
+  "statement": "In Lean (lean/BK/Skeleton.lean): K6Statement follows from five stated lemmas that are still sorry: start (a run of length 0 exists), progress (a vertex of the active component that has not moved can move), and no exhaustion for the three kinds of active component (K4 of a 3-part; triangle of the bipartite part; longer odd cycle). Proved in the file: a counterexample gives a critical one; supply, step and runs of every length from those lemmas; a run is no longer than the number of vertices.",
+  "depends": [
+   "lean-witness-case-k2"
+  ],
+  "files": [
+   "lean/BK/Skeleton.lean",
+   "lean/skeleton.sh",
+   "lean/skeleton.log",
+   "lean/PROOF.md",
+   "lean/PROGRESS.md"
+  ],
+  "source": "lean/skeleton.sh (Lean built here, stage0 of v4.37.1), 2026-12-20",
+  "notes": "Not a proof: #print axioms shows sorryAx. Rules in the skeleton states S3F only; the rules for the bipartite part are missing and no_exhaust_path is not provable as stated until they are added. Checked locally only; not yet in Konigsberg."
  }
 ]
