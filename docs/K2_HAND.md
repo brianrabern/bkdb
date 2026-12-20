@@ -334,17 +334,11 @@ homed at t0), and puts this note next to the path-club proof.
 Lemma S makes parts of §2 and §3 redundant (every case there in which the K4 at m2 has an unmoved member besides
 the mate); they are kept because they were written first and give different K6s.
 
-## 5. Two static lemmas of Landon Rabern's kind (not used above)
+## 5. Two static lemmas of Landon Rabern's kind (not used above; known)
 
-For a vertex-critical graph with χ = Δ an induced d1-choosable subgraph is impossible. With ω ≤ 5:
+For a vertex-critical graph with χ = Δ an induced d1-choosable subgraph is impossible. With ω ≤ 5, by the
+classification of d1-choosable joins in Cranston–Rabern, arXiv 1203.5380 (see `docs/LITERATURE.md` §3):
 
-* **A K4 has at most 3 common neighbours, and they are pairwise non-adjacent.** Two adjacent ones give a K6;
-  four independent ones give K4 ∨ E4, which is d1-choosable by Cranston–Rabern, arXiv 1203.5380, Lemma 3.3.
-  (Also found by the catalogue: `research/swap/hist/ablate/joins.py`.)
-* **A triangle has at most 5 common neighbours**, and five of them induce E5, K2 + E3 or 2K2 + K1.
-  *Computed* from the catalogue of d1-AT graphs on at most 9 vertices (all 38 triangle-free graphs H on 6
-  vertices: K3 ∨ H contains an induced catalogue graph); one implementation, not checked against the
-  classification in the paper.
-
-For K2 ∨ H the catalogue leaves 30 graphs H on 6 vertices and 43 on 7 with ω(H) ≤ 3, so an edge can have many
-common neighbours.
+* **A K4 has at most 3 common neighbours, and they are pairwise non-adjacent** (their Lemma 3.3).
+* **A triangle has at most 5 common neighbours** (their Lemma 3.10, which also restricts five of them further
+  than the catalogue computation in `research/swap/hist/ablate/joins.py` does).

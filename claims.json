@@ -145,10 +145,11 @@
   ],
   "proof": "Minimum (3,3,2)-partition + Cranston-Rabern move sequences; K6 follows from Lemma 9' (no club is ever exhausted). docs/STATUS.md section 2.",
   "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
-  "notes": "Status detail: conditional on lemma9p-path-club. Unconditional version open: path clubs. M2a (conditional on every P3 active component being a triangle) is argued.",
+  "notes": "Status detail: conditional on lemma9p-path-club. Unconditional version open: path clubs. M2a (conditional on every P3 active component being a triangle) is argued. 2026-12-20 literature check (docs/LITERATURE.md): this is the Delta = 9 case of Conjecture 1 of Cranston-Rabern arXiv 1305.3526 (K_{Delta-3} whenever chi >= Delta), which they say is open for Delta in {6, 8, 9, 11, 12}; K5 is the known bound at Delta = 9 (Borodin-Kostochka; Galindo-McDonald 2024 state it as current). No K6 at Delta = 9 found in about ten searches.",
   "files": [
    "docs/K6_REDUCTION.md",
-   "docs/STATUS.md"
+   "docs/STATUS.md",
+   "docs/LITERATURE.md"
   ]
  },
  {
@@ -1366,7 +1367,7 @@
  },
  {
   "slug": "k4-three-common-neighbours",
-  "status": "argued",
+  "status": "known",
   "statement": "In a vertex-critical graph with chi = Delta = 9 and omega <= 5, a K4 has at most 3 common neighbours and they are pairwise non-adjacent (K4 v E4 is d1-choosable: Cranston-Rabern, arXiv 1203.5380, Lemma 3.3). Computed from the d1-AT catalogue: a triangle has at most 5 common neighbours, and five of them induce E5, K2+E3 or 2K2+K1.",
   "depends": [],
   "files": [
@@ -1376,7 +1377,7 @@
    "research/swap/hist/ablate/out/joins2.log"
   ],
   "source": "Cranston-Rabern arXiv:1203.5380 Lemma 3.3 (statement seen in a search snippet, paper not re-read) + this project, 2026-12-19",
-  "notes": "The K4 part follows from the published lemma; the triangle part is computed with one implementation from the catalogue (graphs on at most 9 vertices) and not compared with the paper's classification of K3-joins. Not used in any proof here yet."
+  "notes": "Both parts follow from the published classification of d1-choosable joins (Cranston-Rabern arXiv 1203.5380, Lemmas 3.3 and 3.10, read through a machine summary, not line by line). The triangle statement computed here from the d1-AT catalogue is weaker than Lemma 3.10 (it leaves E5 as a possible common neighbourhood). Not new. Not used in any proof here."
  },
  {
   "slug": "k2-witness-lemma",
@@ -1434,5 +1435,16 @@
   ],
   "source": "this project, 2026-12-20",
   "notes": "Argued by the author, read by nobody. A single argument for the extremal step was looked for and NOT found: for paths the endings use that the two ends of a path are not adjacent and the K2 preference, for K2 clubs they are K6s involving the receiver's exits. Corollary U1 tested in the second implementation with virtual moves on and the K6 clause off: infeasible to violate in 256 tests, informative in 9 of 128 cases. Theorem T' is restated, not re-proved: Proposition D steps 3-8 are summarised and cited."
+ },
+ {
+  "slug": "literature-check-2026-12-20",
+  "status": "evidence",
+  "statement": "As of this check, chi >= Delta = 9 implies K6 is not in the literature; it is the Delta = 9 case of Cranston-Rabern's Conjecture 1. The framework (Mozhan partitions, moves, clubs, joined, Lemmas 4-9) is Cranston-Rabern's for r_i >= 3; a part with r = 2, the size-first potential, Pairing, Parity, canonical exit, the Witness Lemma, the homed/paired calculus and the sender statement were not found elsewhere. The static join lemmas are known.",
+  "depends": [],
+  "files": [
+   "docs/LITERATURE.md"
+  ],
+  "source": "arXiv abstracts, search extracts and machine summaries of PDFs, 2026-12-20",
+  "notes": "Weak evidence: about ten searches, summaries instead of readings. Open: Mozhan 1983 not seen; Rabern 1202.5855 Theorem 2.1 outcome (1) versus the K6 claimed for it in K6_REDUCTION.md section 3."
  }
 ]
