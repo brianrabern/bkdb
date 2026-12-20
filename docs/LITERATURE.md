@@ -81,10 +81,17 @@ must-fail tests in `docs/STATUS.md` were found to have no power against the path
    stops at 9 for the same reason (a part with r = 2).
 2. Read Cranston–Rabern §2 and §3 line by line against `LEMMA9_AUDIT.md` (done once by the author from the PDF,
    by no one else).
-3. Read Rabern 1202.5855 Theorem 2.1 against the sentence in `docs/K6_REDUCTION.md` §3 that its outcome (1)
-   already gives a K6: the summary obtained today says Q splits into cliques of sizes r_1 + 1, r_2, …, with only
-   some vertices universal, which is not obviously a K6.
+3. Done 2026-12-20 (from a second summary of the PDF): Rabern 1202.5855 Theorem 2.1 outcome (1) is as used in
+   `docs/K6_REDUCTION.md` §3: Q on d + 1 = 9 vertices splits into cliques of sizes 4, 3, 2; at least 2, 1, 1 of
+   their vertices are d-movable (degree d in G); every d-movable vertex is universal in Q. So F1 with two
+   universal vertices outside it is a K6. The step is correct as written, given the statement.
 4. Ask Dan Cranston whether the Δ = 9 case of their Conjecture 1 has been claimed.
 
 Sources: arXiv 1305.3526, 1203.5380, 1202.5855, 1102.1169, 2408.12693, 2603.16670; Waterloo theses
 hdl.handle.net/10012/17820 and uwspace bitstream bb360b51; sciencedirect S0012365X22003879 (Haxell–MacDonald).
+
+## 6. Cross-check by computation (2026-12-20)
+
+`research/litcheck/at.py` (Alon–Tarsi, all orientations): K3 ∨ P4 and K4 ∨ E4 are d1-AT, hence d1-choosable;
+K4 ∨ E3 and K3 ∨ K_{1,3} are not d1-AT. This agrees with the classification as summarised in §3 (the last two
+are among its exceptions), and confirms the two uses in `docs/K6_REDUCTION.md` §4(b), §5 (induced K3 ∨ P4).

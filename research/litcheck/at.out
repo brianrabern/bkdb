@@ -1,0 +1,4 @@
+K3 v P4 d1-AT: True
+K4 v E4 d1-AT: True
+K4 v E3 d1-AT (expected False, exception): False
+K3 v claw d1-AT (CR exception E3 v K1, |B|=4): False
