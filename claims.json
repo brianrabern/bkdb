@@ -1713,5 +1713,48 @@
   ],
   "source": "computed 2026-12-20 with the program of scripts/k7_census.py and exponent bounds for lists of 7 colours",
   "notes": "A sufficient test with worst-case list sizes (other clique vertices and all outside vertices taken of degree 8 in F). That the K7 lies in F is argued, not in Lean, and only in the case where the colour repeated at v is on two of its outside neighbours."
+ },
+ {
+  "slug": "dense-partition-haxell-2026-12-20",
+  "status": "argued",
+  "statement": "(docs/TOWARD_BK9.md section 12(a).) If the vertex set of a graph splits into sets of size at most 8 such that every vertex has at most three neighbours outside its own set, the graph is 8-colourable. Consequently, in a minimum-order counterexample to Borodin-Kostochka at 9 that is a 9-mule, some vertex lies in no K7; equivalently the conjecture at 9 follows from: every vertex of a minimum counterexample lies in a K7.",
+  "depends": [
+   "toward-bk9-after-k6-2026-12-20"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "scripts/dense_partition_check.py"
+  ],
+  "source": "argued 2026-12-20 from Haxell's theorem that a graph of maximum degree D is strongly (3D-1)-colourable (quoted, Combin. Probab. Comput. 13 (2004)), and from two lemmas of Cranston-Rabern arXiv 1203.5380 quoted in section 9 (no K3 v E6 in a 9-mule; a vertex outside a K8 has at most one neighbour in it)",
+  "notes": "Not in Lean (Haxell's theorem is not in Mathlib). The random check of scripts/dense_partition_check.py is weak: all 7500 graphs are 7-colourable too. The overlap analysis (cliques of size >= 7 group into disjoint K7, K8 and K8 minus an edge) is by hand. Rabern's Theorem 4.3 (arXiv 1209.3646) has K8 in place of K7 without the mule facts."
+ },
+ {
+  "slug": "boundary-forcing-and-its-limit-2026-12-20",
+  "status": "argued",
+  "statement": "(docs/TOWARD_BK9.md sections 12(b), 12(c).) In a minimum-order counterexample G at 9, for a non-empty vertex set H and a set M of new edges on the boundary of H with at most d_H(z) new edges at z, the graph G - H + M is 8-colourable unless it contains a K9; in a 9-mule a K9 is impossible when M has at most three edges. Limit: if the outside neighbours of a K8 (or of a K7 of degree-9 vertices) are private and pairwise non-adjacent, for every such M there is a colouring pattern of the outside neighbours, proper on M, that violates Hall's condition at the clique.",
+  "depends": [
+   "hall-at-clique-lean",
+   "toward-bk9-after-k6-2026-12-20"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "argued 2026-12-20; the forcing step is Claim 1 of Haxell and Naserasr, A note on Delta-critical graphs, Graphs and Combinatorics 2023 (machine reading), combined with the quoted lemma that a 9-mule has no K3 v E6",
+  "notes": "The limit is a statement about patterns on the outside neighbours only; it does not say such a pattern extends to a colouring of the rest of the graph. Nothing in Lean."
+ },
+ {
+  "slug": "k7-census-identification-2026-12-20",
+  "status": "computed",
+  "statement": "(scripts/k7_census_contract.py, docs/TOWARD_BK9.md section 12(d).) Configurations of a K7 of degree-9 vertices with m outside vertices in a minimum-order counterexample in which a vertex outside a K8 has at most one neighbour in it: excluded by the Alon-Tarsi list test or by one identification of a clique vertex with a non-adjacent outside vertex followed by the list test (or containing an excluded one): 0 of 3 (m = 1), 5 of 32 (m = 2), 344 of 602 (m = 3), 21834 of 24544 (m = 4). With four outside vertices of three clique neighbours each, 0 of 1509 survive; configurations with clique-neighbour counts 2,1,1,1 and 1,1,1,1 all survive.",
+  "depends": [
+   "k7-local-reducibility-census-2026-12-20"
+  ],
+  "files": [
+   "scripts/k7_census_contract.py",
+   "data/k7_census_contract.json",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "computed 2026-12-20; the list-only counts 0, 2, 252, 19653 reproduce scripts/k7_census.py with an independently written tester for a clique of any size",
+  "notes": "Validity of the identification step is argued in the script header (degree at most 9, no K9 by the quoted lemma on K8, fewer vertices). A sufficient test only."
  }
 ]

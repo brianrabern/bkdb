@@ -375,3 +375,120 @@ which the outside neighbour of v has one or two neighbours in Q survive, as do l
 things remain as in G. (1) Locally: light, sparse neighbourhoods are not reducible. (2) Globally: the cliques
 of exact vertices block the shuffle from reaching a low vertex. No argument found here removes either. The
 kernel inequality of §10(b) is not in Lean (the Kernel Lemma is not in Mathlib; it is longer than §10 said).
+
+## 12. A smaller target for the end, one more tool, and a limit on local arguments (20 December, later)
+
+Asked to keep pushing. No rung gained. Four things, each labelled.
+
+### 12(a). A partition into dense sets is enough; so "every vertex in a K7" is enough (argued, from one quoted theorem)
+
+**Quoted** (Haxell 2004, as cited in Rabern arXiv 1209.3646 §2 and elsewhere): a graph H of maximum degree D is
+strongly (3D − 1)-colourable. That is: add isolated vertices, split the vertex set in any way into sets of size
+3D − 1; then H has a proper colouring with 3D − 1 colours in which every set receives every colour.
+
+**Statement.** Let G be any graph whose vertex set splits into sets P_1, …, P_r of size at most 8 such that
+every vertex has at most three neighbours outside its own set. Then G is 8-colourable.
+
+*Proof.* Let H have the edges of G that join different sets; its maximum degree is at most 3, and 3·3 − 1 = 8.
+Fill each set up to size 8 with isolated vertices. A strong 8-colouring of H is proper on the edges between
+sets, and inside a set all colours differ. ∎
+
+A vertex of degree 9 qualifies exactly when it has six neighbours in its set: the set is a K7, or an 8-set in
+which it misses one vertex. A vertex of degree 8 needs five.
+
+**Consequence for a minimum counterexample** (using the two quoted mule facts of §9: no K3 ∨ E6, and a vertex
+outside a K8 has at most one neighbour in it). Two different maximal cliques of size ≥ 7 that meet share at
+least four vertices (count the degree of a common vertex). A K8 cannot be one of them. Two K7 sharing four or
+five vertices contain K3 ∨ E6. Two K7 sharing six vertices form a K8 minus an edge, which is an admissible
+8-set, and no third K7 meets it (it would give K3 ∨ E6). So the maximal cliques of size ≥ 7 group into
+pairwise disjoint admissible sets. Hence:
+
+> **In a minimum counterexample some vertex lies in no K7.** Equivalently, Borodin–Kostochka at 9 follows from:
+> every vertex of a minimum counterexample lies in a K7.
+
+Rabern's Theorem 4.3 (arXiv 1209.3646) needs every vertex in a K8 (⅔Δ + 2). The gain of one comes from the
+mule facts, which make the cliques disjoint, so Haxell's theorem can be used as it stands. There is no slack:
+3·3 − 1 is exactly 8. "Every vertex in a K6" would follow in the same way from the strong colouring conjecture
+(strong chromatic number ≤ 2D) at D = 4, which is open.
+
+`scripts/dense_partition_check.py` (computed): 7,500 random graphs made of 2 to 9 disjoint K7 with up to three
+edges per vertex between them are all 8-colourable. This is a weak check: they are all 7-colourable as well, so
+random graphs do not come near the threshold. The statement rests on the quoted theorem, not on the check.
+
+### 12(b). Forcing colours apart on the boundary (argued; the idea is Claim 1 of Haxell–Naserasr)
+
+Let G be a minimum-order counterexample, H a non-empty set of vertices, B the vertices outside H with a
+neighbour in H. Let M be a set of new edges on B, none of them an edge of G, with at most d_H(z) new edges at z.
+Then G − H + M has fewer vertices and maximum degree at most 9. **So G − H + M is 8-colourable unless it
+contains a K9**, and then G − H has an 8-colouring in which the two ends of every edge of M differ.
+
+When is a K9 impossible? If the new edges inside a 9-clique leave three of its vertices untouched, G contains
+K3 ∨ E6. So in a mule it is enough that **M has at most three edges**, or more generally that in the graph
+G[B] + M no clique has its new edges meeting seven or more vertices. (For one new edge this is: no K9 minus an
+edge, which is how Haxell and Naserasr use it.)
+
+This is stronger than the list test of §9, which lets an adversary choose any lists. It is the "add an edge"
+half of the child order of Cranston–Rabern, used at the boundary of a deleted set.
+
+### 12(c). What forcing cannot do (argued)
+
+Take a K8 in a mule, all of degree 9. Every outside vertex has exactly one neighbour in it, so capacity one:
+M is a matching. Suppose the sixteen outside neighbours are pairwise non-adjacent. The K8 cannot be coloured
+when one colour appears on a neighbour of each of the eight (seven colours remain for eight vertices; this is
+one of the two cases of `Hall.lean`). Such a choice (one of the two outside
+neighbours of each clique vertex, no two joined by M) always exists: the pairs and the edges of M form paths and
+even cycles in which they alternate, and taking every second vertex gives it. The same holds at a K7 whose 21
+outside neighbours are distinct and pairwise non-adjacent (an independent transversal exists for sets of size 3
+and a matching; a second one by the alternating argument).
+
+So **no choice of forced inequalities excludes a clique whose outside neighbours are private and pairwise
+non-adjacent.** Together with §9 (lists) and §12(d) (identification) this is the precise form of "the K7
+fractures": everything local dies on the light, sparse neighbourhood, and only an argument that looks further
+than distance one can touch it.
+
+### 12(d). The census with one identification (computed)
+
+`scripts/k7_census_contract.py`. In addition to the list test: delete the configuration except a clique vertex
+q and a non-adjacent outside vertex y with d_F(q) + d_F(y) ≥ 9, and identify q with y. The identified graph is
+smaller, has maximum degree ≤ 9 and no K9 (a K9 would be a K8 with q and y outside and adjacent to all of it),
+so q and y can be given one colour; the rest then has one more colour at every common neighbour.
+
+| outside vertices | configurations | excluded, lists only (§9) | excluded with identification | surviving |
+| --- | --- | --- | --- | --- |
+| 1 | 3 | 0 | 0 | 3 |
+| 2 | 32 | 2 | 5 | 27 |
+| 3 | 602 | 252 | 344 | 258 |
+| 4 | 24544 | 19653 | 21834 | 2710 |
+
+By numbers of neighbours in the K7, at four outside vertices: 3,3,3,3: 0 of 1509 survive; 3,3,3,2: 1 of 3820;
+3,3,3,1: 1 of 1808; 3,3,2,2: 21 of 4124. At the other end 2,1,1,1 and 1,1,1,1 survive entirely (280 of 280,
+78 of 78). Same picture as before, sharper at the heavy end: heavy outside vertices are nearly excluded, light
+ones are untouched. Survivors for up to three outside vertices are in `data/k7_census_contract.json`.
+
+### 12(e). The route one level down, stated exactly (quoted and argued)
+
+* Rabern (arXiv 1209.3646, Thm 4.4 and Conj. 4.5, quoted): a counterexample at 9 contains an irregular critical
+  graph with χ = Δ = 8, so **Borodin–Kostochka at 9 follows from: every 8-critical graph with maximum degree 8
+  is regular.** In Lean we have the drop (`Drop.lean`). As we reconstruct his proof, Thm 4.4 needs beyond it a
+  start vertex in no K8 (then F is not K8), which exists by Thm 4.3; neither step is in Lean.
+* Haxell–Naserasr (Graphs and Combinatorics 2023, quoted from a machine reading): the same conclusion from
+  "every 8-critical graph with Δ ≤ 8 is regular and, from lists of 7 colours out of 8 that are not all equal,
+  colourable". Their proof takes a maximal independent set I meeting every K8, an 8-critical F in G − I, and
+  ends with the forcing step of 12(b). The only 8-critical graph with Δ = 8 they know is C5[K3] (15 vertices,
+  8-regular); they ask whether there is another.
+* Argued here, from Gallai's theorem that a k-critical graph on at most 2k − 2 vertices is a join of two
+  critical graphs (quoted from memory, to be confirmed): an 8-critical graph with maximum degree ≤ 8 other than
+  K8 has **at least 15 vertices**. (In a join F1 ∨ F2 with F2 not complete, a vertex of F1 has degree at least
+  k1 − 1 + k2 + 2 = 9.) So C5[K3] has the least possible order, and an irregular one, if any, has ≥ 15 vertices.
+
+What F cannot be, from 12(b): for every admissible M on its boundary there is an 8-colouring of G − F, proper
+on M, from whose lists F is not colourable. For a regular F this says: not colourable from 7-lists that the
+boundary can be forced to make unequal. For the irregular F of the drop nothing more is known.
+
+### 12(f). Where this leaves the attack
+
+Two exact targets, either of which gives the conjecture, and neither of which is local:
+1. **Cover:** every vertex of a minimum counterexample lies in a K7 (12(a)). What exists is one K7 (reported,
+   not checked here). The K6 engine finds its clique where a global optimum sits; it gives no control over
+   where. A version of it that finds a clique at a prescribed vertex is what is missing.
+2. **Drop:** no irregular 8-critical graph with maximum degree 8 (12(e)).
