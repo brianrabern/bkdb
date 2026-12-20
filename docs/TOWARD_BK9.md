@@ -492,3 +492,56 @@ Two exact targets, either of which gives the conjecture, and neither of which is
    not checked here). The K6 engine finds its clique where a global optimum sits; it gives no control over
    where. A version of it that finds a clique at a prescribed vertex is what is missing.
 2. **Drop:** no irregular 8-critical graph with maximum degree 8 (12(e)).
+
+## 13. Experiment E1 done: where the K6 is, what is free, and why restricting the hole does not localise (20 December, evening)
+
+`docs/WAY_FORWARD.md` proposed to make the engine local by restricting the hole. Done on the public K6 proof.
+
+### 13(a). The K6 goes through the hole of an optimal state (Lean)
+
+Reading `proofs/k6-free`: the hypothesis `G.CliqueFree 6` is used in exactly three places
+(`Optimal.hole_degrees`, `Optimal.exists_high_two`, `next_mark`), and each time the 6-clique contains the hole
+of an optimal state: a K6 that is a component of G[A + h] when the hole has five neighbours in A; a K6 inside
+A + h at a reference state; the mark of an optimal state together with two adjacent common neighbours.
+
+`proofs/k6-free-additions/holefree_patch.py` replaces the hypothesis, in a copy of the proof, by "no hole of an
+optimal state lies in a 6-clique"; the proof rebuilds. Hence (`HoleK6.lean`, run 50694530915, standard axioms):
+
+> **`exists_optimal_hole_in_K6`.** If Δ ≤ 9 and G is not 8-colourable, some 8-critical set U has an optimal
+> state (h, A, R) whose hole h lies in a 6-clique.
+
+### 13(b). The term in |A| is free (Lean)
+
+§7 argued that the term −2|A| of the cost is never used. `pen_patch.py` replaces it by an arbitrary function
+of |A|; the proof rebuilds (`HolePen.lean`, same run):
+
+> **`exists_weighted_optimal_hole_in_K6`.** For every w : ℕ → ℤ, if Δ ≤ 9 and G is not 8-colourable, some
+> 8-critical set has a state minimising 2e(A) + 2e(R) + w(|A|) whose hole lies in a 6-clique.
+
+Consequence (argued): for every size a for which a state with |A| = a exists there is a state of minimum
+e(A) + e(R) among those with |A| = a whose hole lies in a K6 (take w large off a). In particular one with |R|
+maximum, where R + v is not 3-colourable for every v in A, and one with |A| maximum.
+
+### 13(c). Why restricting the hole does not give a clique at a prescribed vertex (argued)
+
+Let c(x) be the minimum cost of a state with hole x. At a state (x, A, R) attaining c(x), for v in A + x with
+(A + x) − v 5-colourable, the state with hole v has cost c(x) + 2 d_A(x) − 2 d_{A+x}(v), which is at least c(v):
+
+    d_{A+x}(v) ≤ d_A(x) + (c(x) − c(v)) / 2,
+
+and the same on the other side. The proof needs d_{A+x}(v) ≤ d_A(x) for every such v, at the first state and at
+every state reached by moves of equal cost. That holds when no vertex reached has smaller c, that is, on the
+global minimum of c, and it fails exactly at the neighbours with smaller c. If holes are restricted to a set S,
+the vertices left out that matter are those with smaller c, whatever their contact with a clique. So:
+
+* the frontier of E1 is not a short list and is not "heavy contact with a clique" (`WAY_FORWARD.md` said it
+  might be; corrected there);
+* **the engine finds its clique on the set of optimal holes and nowhere else.** That set is closed under the
+  two moves of the proof (to a removable vertex of A + h with six neighbours, and inside the mark).
+
+### 13(d). What this changes
+
+"Every vertex in a K7" (§12(a)) is still enough, but restriction does not get it. What the engine can give is:
+every vertex that is an optimal hole *for some admissible cost* lies in (or next to) a clique; §13(b) shows the
+admissible costs are a large family. Whether the optimal holes of that family, together, cover the graph is
+open, and is the form in which the cover question should now be put.

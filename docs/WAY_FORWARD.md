@@ -44,6 +44,23 @@ gives: does the K7 found contain the hole, or only lie near it?
 the two mule lemmas; the grouping of cliques of size ≥ 7 into disjoint K7, K8 and K8 minus an edge. Then
 Cover(7) ⇒ the conjecture at 9 is a Lean statement and only Cover(7) is open.
 
+## 2a. Experiment E1: done, 20 December evening (details: `TOWARD_BK9.md` §13)
+
+* **In Lean:** the K6 proof uses "no K6" only for cliques through the hole of an optimal state. So: if Δ ≤ 9
+  and G is not 8-colourable, some optimal state has its hole in a K6 (`exists_optimal_hole_in_K6`). And the
+  term in |A| of the cost can be any function of |A| (`exists_weighted_optimal_hole_in_K6`). Both by scripts
+  that edit a copy of the proof and rebuild it: `proofs/k6-free-additions/holefree_patch.py`, `pen_patch.py`.
+* **The readout of E1 is the third one: restricting the hole does not localise.** At a hole x the inequality
+  the proof needs holds against a vertex v only if the best state with hole v is no cheaper than the best with
+  hole x. The engine therefore runs on the optimal holes and nowhere else. The sentence above about a frontier
+  with heavy contact was too hopeful and is withdrawn.
+* **What to do with it.**
+  1. Run the two scripts, adapted, on the K7 proof (ten minutes if it has the same shape). Expected: a K7
+     through an optimal hole, for every term in |A|.
+  2. The cover question in its new form: is every vertex an optimal hole for some admissible cost? The
+     admissible costs are at least all 2e(A) + 2e(R) + w(|A|); other splits (4,4), (6,2), (3,3,2) give more.
+     For which costs does the proof still build is a mechanical question (edit `cost`, rebuild).
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

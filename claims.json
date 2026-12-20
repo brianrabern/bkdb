@@ -1756,5 +1756,51 @@
   ],
   "source": "computed 2026-12-20; the list-only counts 0, 2, 252, 19653 reproduce scripts/k7_census.py with an independently written tester for a clique of any size",
   "notes": "Validity of the identification step is argued in the script header (degree at most 9, no K9 by the quoted lemma on K8, fewer vertices). A sufficient test only."
+ },
+ {
+  "slug": "k6-through-optimal-hole-lean",
+  "status": "proved",
+  "statement": "(proofs/k6-free-additions/holefree_patch.py, HoleK6.lean.) Let G be a finite graph with all degrees at most 9 that is not 8-colourable. Then some 8-critical set U has an optimal state (h, A, R), in the sense of proofs/k6-free of github.com/cvlessis/bkdb at commit a55194f, whose hole h lies in a 6-clique of G. Lean: BK9.K6Free.exists_optimal_hole_in_K6, in a copy of that proof in which the hypothesis G.CliqueFree 6 is replaced by HoleFree G (no hole of an optimal state of an 8-critical set lies in a 6-clique).",
+  "depends": [
+   "k6-at-9-five-plus-three"
+  ],
+  "files": [
+   "proofs/k6-free-additions/holefree_patch.py",
+   "proofs/k6-free-additions/HoleK6.lean",
+   "proofs/k6-free-additions/README.md",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "GitHub runner, brianrabern/konigsberg branch check-cvlessis-k6, commit ceb9774, run 50694530915: their commit fetched by hash, patch applied by script (38 binders, three uses, two added lemmas), Lean 4.37.0, Mathlib v4.37.0, build succeeds, axioms propext, Classical.choice, Quot.sound",
+  "notes": "The proof that is patched is not ours and is not stored here; the script fails if the text it expects is absent. The three forms of the clique (component of G[A+h]; inside A+h at a reference state; a mark plus two adjacent common neighbours) are from reading the proof, not part of the Lean statement."
+ },
+ {
+  "slug": "k6-free-size-term-free-lean",
+  "status": "proved",
+  "statement": "(proofs/k6-free-additions/pen_patch.py, HolePen.lean.) For every function w from the natural numbers to the integers: if G is a finite graph with all degrees at most 9 that is not 8-colourable, then some 8-critical set U has a feasible state (h, A, R) that minimises 2e(A) + 2e(R) + w(|A|) over all feasible states of U and whose hole lies in a 6-clique. Lean: BK9.K6Free.exists_weighted_optimal_hole_in_K6.",
+  "depends": [
+   "k6-through-optimal-hole-lean"
+  ],
+  "files": [
+   "proofs/k6-free-additions/pen_patch.py",
+   "proofs/k6-free-additions/HolePen.lean",
+   "proofs/k6-free-additions/README.md",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "same run 50694530915; second script applied after the first; standard axioms",
+  "notes": "Replaces the argued claim of docs/TOWARD_BK9.md section 7 (the linear term is never used) by a Lean statement for the whole proof. The consequence for a fixed size of A (take w large elsewhere) is argued, not in Lean."
+ },
+ {
+  "slug": "engine-does-not-localise-by-restriction-2026-12-20",
+  "status": "argued",
+  "statement": "(docs/TOWARD_BK9.md section 13(c).) With c(x) the minimum cost of a state with hole x: at a state attaining c(x), a vertex v of A + x whose removal leaves A + x 5-colourable satisfies d_{A+x}(v) <= d_A(x) + (c(x) - c(v))/2, and likewise on the other side. The K6 proof needs the bound without the last term at every hole it reaches, so it runs on the global minimum of c and fails at neighbours of smaller c. Restricting the hole to a prescribed set therefore does not yield a clique at a prescribed vertex.",
+  "depends": [
+   "k6-through-optimal-hole-lean"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "docs/WAY_FORWARD.md"
+  ],
+  "source": "argued 2026-12-20 from the two cost identities of proofs/k6-free (cost_move_left, cost_move_right)",
+  "notes": "A statement about this method, not an impossibility theorem. It withdraws the expectation stated in docs/WAY_FORWARD.md section 2 that the frontier would consist of configurations with heavy contact to a clique."
  }
 ]
