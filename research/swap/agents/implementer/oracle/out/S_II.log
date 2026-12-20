@@ -1,0 +1,16 @@
+II-36 II j=1 a->0 b->0 - | with g2 unmoved at m2, no K6 clause: UNSAT
+II-37 II j=1 a->0 b->0 w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+II-38 II j=1 a->0 b->0 w1=b | with g2 unmoved at m2, no K6 clause: UNSAT
+II-39 II j=1 a->0 b->1 - | with g2 unmoved at m2, no K6 clause: UNSAT
+II-40 II j=1 a->0 b->1 w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+II-41 II j=1 a->1 b->0 - | with g2 unmoved at m2, no K6 clause: UNSAT
+II-42 II j=1 a->1 b->0 a=S | with g2 unmoved at m2, no K6 clause: UNSAT
+II-43 II j=1 a->1 b->0 a=S w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+II-44 II j=1 a->1 b->0 a=S w1=b | K6 on ['e1', 'e2', 'e3', 'g1', 'g2', 'b'] FORCED | 4s
+II-45 II j=1 a->1 b->0 w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+II-46 II j=1 a->1 b->0 w1=b | K6 on ['e1', 'e2', 'e3', 'g1', 'g2', 'b'] FORCED | 5s
+II-47 II j=1 a->1 b->1 - | with g2 unmoved at m2, no K6 clause: UNSAT
+II-48 II j=1 a->1 b->1 a=S | with g2 unmoved at m2, no K6 clause: UNSAT
+II-49 II j=1 a->1 b->1 a=S w1=S | K6 on ['e1', 'e2', 'e3', 'g1', 'g2', 'w1'] FORCED | 3s
+II-50 II j=1 a->1 b->1 w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+TOTAL ['II'] {'empty': 12, 'forced': 3, 'notforced': 0, 'unknown': 0}

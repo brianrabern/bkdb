@@ -1351,17 +1351,18 @@
  {
   "slug": "k2-pattern-I-by-hand",
   "status": "argued",
-  "statement": "Proposition I: if the first two entrants of a K2 club are K4-mates (pattern I, 36 club-local cases), G contains a K6 or the sending club is active again after its second send (against D4). Each K6 is the two entrants joined to a K4 of a 3-part (the K4 made by the arrival of a or b, or the sending K4 of e3). Proposition III (partial): if the last two entrants are mates and their club R is not active between the first triangle and its send of e2, then {e1, b} joined to R's K4 is a K6; with b moving to R's part the ping-pong lemma applies. Open by hand: pattern III with R active once in between and b to the other part; all of pattern II.",
+  "statement": "By hand, in the club-local setting of K2X.md (two of the three entrants of a K2 club are K4-mates sent by one club R): Proposition I (mates first and second), Proposition III with section 3a (mates second and third) and section 3b (mates first and third, R not active between its two sends) each end in an explicit K6 or a count contradiction. Open by hand: mates first and third with R active between its two sends (pattern II, j = 2).",
   "depends": [
    "ping-pong-k6",
    "lemma6a-colouring",
-   "lemma9-3part-all-partners"
+   "lemma9-3part-all-partners",
+   "k2-witness-lemma"
   ],
   "files": [
    "docs/K2_HAND.md"
   ],
   "source": "this project, 2026-12-19/20",
-  "notes": "Argued by the author in one sitting, read by nobody. Tools: views, Lemma 4(1),(2),(5), Lemma 6(a), Pairing, club dynamics, D4. Covers 103 of the 189 cases of k2x.py fully (I: 36; III: 64; II: 3 by the implementer's appendix A') and 16 conditionally; three of the seven cases that needed exchange cuts in the engine (I 4, I 8, I 32). Corrected the same day: a fifth case of the first version was empty by Binding (implementer's appendix B)."
+  "notes": "Argued by the author in two sittings, read by nobody. Tools: views, Lemma 4(1),(2),(5), Lemma 6(a), Pairing, club dynamics, D4, the ledger of e1, and the implementer's appendices A, A' (re-read). Covers 133 of the 189 cases of k2x.py (I: 36; III: 80; II with j = 1: 17); 56 open. Five of the seven cases that needed exchange cuts in the engine. First version had an empty case (corrected)."
  },
  {
   "slug": "k4-three-common-neighbours",
@@ -1376,5 +1377,24 @@
   ],
   "source": "Cranston-Rabern arXiv:1203.5380 Lemma 3.3 (statement seen in a search snippet, paper not re-read) + this project, 2026-12-19",
   "notes": "The K4 part follows from the published lemma; the triangle part is computed with one implementation from the catalogue (graphs on at most 9 vertices) and not compared with the paper's classification of K3-joins. Not used in any proof here yet."
+ },
+ {
+  "slug": "k2-witness-lemma",
+  "status": "argued",
+  "statement": "Lemma S: let a club R send two K4-mates e (first) and n (second) into the club of a K2 component of P3, n entering the K2 component {e, v}. If the K4 that sends n has a member g other than n that has never moved, then {e, v} joined to that K4 is a K6. Proof: Pairing at the second send gives g ~ v; Lemma 6(a) at a triangle containing v between the two sends and at the triangle {n, e, v}. Lemma X: if n is the only unmoved member (R at its third activation) with a departed original o before the first send, and o and the last arrival lie in one K3 component of the other 3-part at the first send, then K6.",
+  "depends": [
+   "lemma6a-colouring",
+   "pairing-lemma"
+  ],
+  "files": [
+   "docs/K2_HAND.md",
+   "research/swap/agents/implementer/oracle/lemmaS.py",
+   "research/swap/agents/implementer/oracle/out/S_I.log",
+   "research/swap/agents/implementer/oracle/out/S_II.log",
+   "research/swap/agents/implementer/oracle/out/S_III0.log",
+   "research/swap/agents/implementer/oracle/out/S_III1.log"
+  ],
+  "source": "this project, 2026-12-20",
+  "notes": "Argued by the author, read by nobody. No exit, coincidence or pattern is used. Consistency check in the second implementation (stage 2 facts, K6 clause removed, 'g2 unmoved at m2' added, 78 cases with j = 1): six-clique forced in 11, hypothesis infeasible in 57, g2 moved by the case in 10, never satisfiable with a non-edge. That check cannot confirm the proof."
  }
 ]

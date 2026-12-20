@@ -1,0 +1,4 @@
+II-39 II j=1 a->0 b->1 - | without K6: UNSAT | 12s
+II-41 II j=1 a->1 b->0 - | without K6: UNSAT | 10s
+II-42 II j=1 a->1 b->0 a=S | without K6: UNSAT | 7s
+III-127 III j=1 a->1 b->0 - | without K6: UNSAT | 13s

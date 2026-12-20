@@ -1,0 +1,13 @@
+I-0 I j=1 a->0 b->0 - | with g2 unmoved at m2, no K6 clause: UNSAT
+I-1 I j=1 a->0 b->0 w1=a | with g2 unmoved at m2, no K6 clause: UNSAT
+I-2 I j=1 a->0 b->1 - | with g2 unmoved at m2, no K6 clause: UNSAT
+I-3 I j=1 a->0 b->1 b=S | with g2 unmoved at m2, no K6 clause: UNSAT
+I-4 I j=1 a->0 b->1 b=S w1=a | K6 on ['e1', 'b', 'e2', 'g1', 'g2', 'a'] FORCED | 5s
+I-5 I j=1 a->0 b->1 w1=a | K6 on ['e1', 'b', 'e2', 'g1', 'g2', 'a'] FORCED | 6s
+I-6 I j=1 a->1 b->0 - | with g2 unmoved at m2, no K6 clause: UNSAT
+I-7 I j=1 a->1 b->0 a=S | with g2 unmoved at m2, no K6 clause: UNSAT
+I-8 I j=1 a->1 b->1 - | K6 on ['e1', 'b', 'e2', 'g1', 'g2', 'w1'] FORCED | 8s
+I-9 I j=1 a->1 b->1 a=S | with g2 unmoved at m2, no K6 clause: UNSAT
+I-10 I j=1 a->1 b->1 a=S b=S | K6 on ['e1', 'b', 'e2', 'g1', 'g2', 'w1'] FORCED | 3s
+I-11 I j=1 a->1 b->1 b=S | with g2 unmoved at m2, no K6 clause: UNSAT
+TOTAL ['I'] {'empty': 8, 'forced': 4, 'notforced': 0, 'unknown': 0}

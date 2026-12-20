@@ -1,0 +1,26 @@
+III-110 III j=1 a->0 b->0 g1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-112 III j=1 a->0 b->0 g1=S w1=S | K6 on ['e1', 'e2', 'e3', 'g1', 'g2', 'w1'] FORCED | 6s
+III-114 III j=1 a->0 b->0 g2=S w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-116 III j=1 a->0 b->1 - | with g2 unmoved at m2, no K6 clause: UNSAT
+III-118 III j=1 a->0 b->1 g1=S g2=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-120 III j=1 a->0 b->1 g1=S w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-122 III j=1 a->0 b->1 g2=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-124 III j=1 a->0 b->1 g2=S w1=b | with g2 unmoved at m2, no K6 clause: UNSAT
+III-126 III j=1 a->0 b->1 w1=b | with g2 unmoved at m2, no K6 clause: UNSAT
+III-128 III j=1 a->1 b->0 g1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-130 III j=1 a->1 b->0 g1=S g2=a | g2 is moved at m2 by the case: Lemma S does not apply
+III-132 III j=1 a->1 b->0 g1=S w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-134 III j=1 a->1 b->0 g1=a w1=S | K6 on ['e1', 'e2', 'e3', 'a', 'g2', 'w1'] FORCED | 5s
+III-136 III j=1 a->1 b->0 g2=S w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-138 III j=1 a->1 b->0 g2=a w1=S | g2 is moved at m2 by the case: Lemma S does not apply
+III-140 III j=1 a->1 b->1 - | with g2 unmoved at m2, no K6 clause: UNSAT
+III-142 III j=1 a->1 b->1 g1=S g2=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-144 III j=1 a->1 b->1 g1=S g2=a | g2 is moved at m2 by the case: Lemma S does not apply
+III-146 III j=1 a->1 b->1 g1=S g2=a w1=b | g2 is moved at m2 by the case: Lemma S does not apply
+III-148 III j=1 a->1 b->1 g1=S w1=b | with g2 unmoved at m2, no K6 clause: UNSAT
+III-150 III j=1 a->1 b->1 g1=a w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-152 III j=1 a->1 b->1 g2=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-154 III j=1 a->1 b->1 g2=S w1=b | with g2 unmoved at m2, no K6 clause: UNSAT
+III-156 III j=1 a->1 b->1 g2=a w1=S | g2 is moved at m2 by the case: Lemma S does not apply
+III-158 III j=1 a->1 b->1 w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+TOTAL ['III', '1/2'] {'empty': 23, 'forced': 2, 'notforced': 0, 'unknown': 0}

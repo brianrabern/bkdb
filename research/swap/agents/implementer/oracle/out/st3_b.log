@@ -1,0 +1,3 @@
+II-47 II j=1 a->1 b->1 - | without K6: UNSAT | 10s
+II-51 II j=2 a->0 b->0 - | without K6: UNSAT | 11s
+II-97 II j=2 a->1 b->1 - | without K6: UNSAT | 11s

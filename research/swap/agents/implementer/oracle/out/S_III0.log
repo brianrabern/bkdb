@@ -1,0 +1,27 @@
+III-109 III j=1 a->0 b->0 - | with g2 unmoved at m2, no K6 clause: UNSAT
+III-111 III j=1 a->0 b->0 g1=S g2=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-113 III j=1 a->0 b->0 g2=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-115 III j=1 a->0 b->0 w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-117 III j=1 a->0 b->1 g1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-119 III j=1 a->0 b->1 g1=S g2=S w1=b | with g2 unmoved at m2, no K6 clause: UNSAT
+III-121 III j=1 a->0 b->1 g1=S w1=b | K6 on ['e1', 'e2', 'e3', 'g1', 'g2', 'b'] FORCED | 4s
+III-123 III j=1 a->0 b->1 g2=S w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-125 III j=1 a->0 b->1 w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-127 III j=1 a->1 b->0 - | with g2 unmoved at m2, no K6 clause: UNSAT
+III-129 III j=1 a->1 b->0 g1=S g2=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-131 III j=1 a->1 b->0 g1=S g2=a w1=S | g2 is moved at m2 by the case: Lemma S does not apply
+III-133 III j=1 a->1 b->0 g1=a | with g2 unmoved at m2, no K6 clause: UNSAT
+III-135 III j=1 a->1 b->0 g2=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-137 III j=1 a->1 b->0 g2=a | g2 is moved at m2 by the case: Lemma S does not apply
+III-139 III j=1 a->1 b->0 w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-141 III j=1 a->1 b->1 g1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-143 III j=1 a->1 b->1 g1=S g2=S w1=b | with g2 unmoved at m2, no K6 clause: UNSAT
+III-145 III j=1 a->1 b->1 g1=S g2=a w1=S | g2 is moved at m2 by the case: Lemma S does not apply
+III-147 III j=1 a->1 b->1 g1=S w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-149 III j=1 a->1 b->1 g1=a | with g2 unmoved at m2, no K6 clause: UNSAT
+III-151 III j=1 a->1 b->1 g1=a w1=b | K6 on ['e1', 'e2', 'e3', 'a', 'g2', 'b'] FORCED | 3s
+III-153 III j=1 a->1 b->1 g2=S w1=S | with g2 unmoved at m2, no K6 clause: UNSAT
+III-155 III j=1 a->1 b->1 g2=a | g2 is moved at m2 by the case: Lemma S does not apply
+III-157 III j=1 a->1 b->1 g2=a w1=b | g2 is moved at m2 by the case: Lemma S does not apply
+III-159 III j=1 a->1 b->1 w1=b | with g2 unmoved at m2, no K6 clause: UNSAT
+TOTAL ['III', '0/2'] {'empty': 24, 'forced': 2, 'notforced': 0, 'unknown': 0}
