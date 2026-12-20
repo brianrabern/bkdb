@@ -1523,6 +1523,6 @@
    "lean/PROGRESS.md"
   ],
   "source": "lean/skeleton.sh (Lean built here, stage0 of v4.37.1), 2026-12-20",
-  "notes": "Not a proof: #print axioms shows sorryAx. Rules in the skeleton states S3F only; the rules for the bipartite part are missing and no_exhaust_path is not provable as stated until they are added. Checked locally only; not yet in Konigsberg."
+  "notes": "Not a proof: #print axioms shows sorryAx. Rules in the skeleton states S3F only; the rules for the bipartite part are missing and no_exhaust_path is not provable as stated until they are added. Also compiles in Konigsberg CI (bk/scratch/Skeleton.lean, Lean 4.31.0 with Mathlib, commit a67708b: 'ok (with sorry)')."
  }
 ]
