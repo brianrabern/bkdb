@@ -1,6 +1,6 @@
 # Lean
 
-**Status on 20 December 2026: the six files in `BK/` compile with no error and no `sorry`** (`check.log`).
+**Status on 20 December 2026: the eight files in `BK/` compile with no error and no `sorry`** (`check.log`).
 **The theorem χ = Δ = 9 ⇒ K6 is not proved in Lean.** What is checked is listed below; what is missing is listed after it.
 Checker: Lean 4, core only (no Mathlib), built here from the source of `leanprover/lean4` at tag v4.37.1; the binary
 that checked them is that tree's bootstrap compiler ("stage0", reports version 4.37.0-pre) with the `Init` library
@@ -32,6 +32,12 @@ Axioms used by the theorems: `propext`, `Classical.choice`, `Quot.sound` (the st
 | | `BK.lemma_S` | **Lemma S, the witness lemma**, snapshot form: static adjacencies of the two K4s and the entry, four views (g at m2; v between; v and e after the entry) ⇒ {e, v, n, g, r, w} is a K6 |
 | | `BK.lemma_S'`, `lemma_K`, `lemma_X`, `lemma_D4` | Lemma S′; Lemma K (also Proposition III and §2 (i), (iii) j = 2); Lemma X = Lemma X2 (also §3a); the K6 behind D4: same form |
 | | `BK.Graph.hasClique_of_isK6` | six pairwise adjacent vertices are a clique of size 6 in the sense of `K6Statement.lean` |
+| `BK/History.lean` | `BK.Hist` | **a move sequence as a structure**: parts and active component at each time, one vertex of the active component moves per step and nothing else does; fields for Lemma 4 (whole component; clique in a 3-part), (V), (C) and the profile (3,4,2). **The fields are assumptions** |
+| | `BK.Good.join`, `Good.pair` | (J) and (P) for parts given by a function |
+| | `BK.Hist.club_after`, `Hist.enter` | (D): a K4 without the vertex that moves is a K3 whole component at the next time; a vertex that enters the bipartite part next to e puts e in the new active component |
+| | `BK.Hist.lemma_S`, `Hist.lemma_S_consec` | **Lemma S from the move sequence**, no view among the hypotheses; for consecutive mates (patterns I, III) the hypotheses are the two K4s, the two moves, that g never moved, and the K2 component entered |
+| | `BK.Hist.lemma_S'`, `Hist.lemma_X`, `Hist.lemma_K`, `Hist.prop_III` | Lemma S′, Lemma X = X2, Lemma K, Proposition III (with its binding step) from the move sequence |
+| `BK/HistorySanity.lean` | `BK.hist9` | a three-move sequence in K9 that satisfies every field of `Hist` and the hypotheses of `Hist.lemma_S` and `Hist.lemma_S_consec`: the structure is consistent |
 | `BK/K6Statement.lean` | `BK.K6Statement`, `BK.BK9Statement` | the target statements for graphs on `Fin n`, as definitions. **Not proved.** `BK.k6_of_bk9` (the second implies the first) is a sanity lemma |
 
 In `Exchange.lean` sizes are compared by injections (`Emb A B`: A injects into B), so no counting and no Mathlib
@@ -41,7 +47,7 @@ formalised. Lemma 4 itself is an input to the virtual move, not proved. The same
 `formal/Konigsberg/Areas/Coloring/Mozhan` of the Konigsberg repository, where the pinned Lean 4.31.0 toolchain
 builds it and the axiom gate covers 17 of its theorems (CI on `48e3ed4`, 20 December 2026 UTC). `Witness.lean` is
 `Mozhan/Witness.lean` there, with a Mathlib form of Lemma S (`lemma_S_simpleGraph`: not 8-colourable and the four
-views ⇒ not `CliqueFree 6`); CI result: see `docs/STATUS.md`, last Lean entry.
+views ⇒ not `CliqueFree 6`); `History.lean` and both sanity files are there too. CI green on `faaf0b3` (20 December 2026 UTC), live axiom gate on 19 theorems of the two files.
 
 The first three files are the colouring facts that need no minimality. The proof of 6(a) is simpler than the one in
 `research/swap/hist/K2X.md` §9(f): the triangle keeps its colours, u takes the colour of x3, and everywhere else in
@@ -72,9 +78,13 @@ A Lean proof of χ = Δ = 9 ⇒ K6 would need all of this, and none of it exists
    the rules and that they can be followed together.
 4. Proposition L9 (3-part clubs) and Theorem T′ (path clubs): hand arguments of several pages each.
 5. The K2-club step. There is now a hand argument for every case (`docs/K2_HAND.md`); `Witness.lean` checks its
-   tools (J), (P), 6-S(b) and its K6 lemmas in snapshot form. Missing: the case analysis of §2–§3c (the ledgers of
-   e1 and b, which count neighbours part by part and use "exactly three neighbours in a 3-part form a K3 whole
-   component", Lemma 4(2)); appendices A, A′, B; and the link from a move sequence to the views.
+   tools (J), (P), 6-S(b) and its K6 lemmas in snapshot form, and `History.lean` derives Lemma S, S′, X = X2, K and
+   Proposition III from a move sequence. Missing, in `Hist`: the remaining fields (each vertex moves once; an
+   arrival in a 3-part joins a K3 whole component; "exactly three neighbours in a 3-part form a K3 whole
+   component", Lemma 4(2); the nine neighbours of a vertex of degree 9); the classification into patterns and
+   into witness / X1 / X2; the ledger cases of §2–§3c (about twenty, each longer than Proposition III);
+   appendices A, A′, B; D4 and 6-S(b) in history form. And, outside `Hist`: that a counterexample has such a
+   sequence (items 2 and 3).
 
 Steps 2–4 need finite sets and cardinalities, so Mathlib; it could not be fetched here (its cache host is not on
 the network allowlist). Konigsberg's CI does build with Mathlib (about three minutes a run), so Mathlib work is

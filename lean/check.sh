@@ -10,9 +10,11 @@ printf '\n#print axioms BK.k6_of_bk9\n' > "$tmp/ax_K6Statement"
 printf '\n#print axioms BK.virtual_move0\n#print axioms BK.virtual_move1\n#print axioms BK.triangle_exch_b\n#print axioms BK.nbr_le_two_0\n#print axioms BK.nbr_le_two_1\n#print axioms BK.nbr_le_one_b\n#print axioms BK.pb_nbrs_two_0\n#print axioms BK.pb_nbrs_two_1\n' > "$tmp/ax_Exchange"
 printf '\n#print axioms BK.View.join\n#print axioms BK.View.pair\n#print axioms BK.View.six_Sb\n#print axioms BK.lemma_S\n#print axioms BK.lemma_S'"'"'\n#print axioms BK.lemma_K\n#print axioms BK.lemma_X\n#print axioms BK.lemma_D4\n#print axioms BK.Graph.hasClique_of_isK6\n' > "$tmp/ax_Witness"
 printf '\n#print axioms BK.noCol9\n' > "$tmp/ax_WitnessSanity"
+printf '\n#print axioms BK.Hist.club_after\n#print axioms BK.Hist.lemma_S\n#print axioms BK.Hist.lemma_S_consec\n#print axioms BK.Hist.lemma_S'"'"'\n#print axioms BK.Hist.lemma_X\n#print axioms BK.Hist.lemma_K\n#print axioms BK.Hist.prop_III\n' > "$tmp/ax_History"
+printf '\n#print axioms BK.hist9\n' > "$tmp/ax_HistorySanity"
 "$LEAN" --version
 cd "$tmp" || exit 1
-for f in Lemma6a Static K6Statement Exchange Witness WitnessSanity; do        # later files import earlier ones: their .olean come first
+for f in Lemma6a Static K6Statement Exchange Witness WitnessSanity History HistorySanity; do        # later files import earlier ones: their .olean come first
   cat "ax_$f" >> "BK/$f.lean"
   LEAN_PATH="${LEAN_PATH:+$LEAN_PATH:}$tmp" "$LEAN" -o "BK/$f.olean" "BK/$f.lean" > "$f.out" 2>&1; e=$?
   n=$(grep -c "error" "$f.out"); s=$(grep -c "sorry" "$f.out")

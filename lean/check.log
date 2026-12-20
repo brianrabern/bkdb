@@ -30,4 +30,14 @@ Witness.lean: exit 0, errors 0, sorry 0
 'BK.Graph.hasClique_of_isK6' depends on axioms: [propext]
 WitnessSanity.lean: exit 0, errors 0, sorry 0
 'BK.noCol9' depends on axioms: [propext, Classical.choice, Quot.sound]
+History.lean: exit 0, errors 0, sorry 0
+'BK.Hist.club_after' depends on axioms: [propext]
+'BK.Hist.lemma_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Hist.lemma_S_consec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Hist.lemma_S'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Hist.lemma_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Hist.lemma_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Hist.prop_III' depends on axioms: [propext, Classical.choice, Quot.sound]
+HistorySanity.lean: exit 0, errors 0, sorry 0
+'BK.hist9' depends on axioms: [propext, Classical.choice, Quot.sound]
 ALL CHECKED
