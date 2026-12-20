@@ -1511,7 +1511,7 @@
  {
   "slug": "k6-lean-skeleton",
   "status": "partial",
-  "statement": "In Lean (lean/BK/Skeleton.lean): K6Statement follows from five stated lemmas that are still sorry: start (a run of length 0 exists), progress (a vertex of the active component that has not moved can move), and no exhaustion for the three kinds of active component (K4 of a 3-part; triangle of the bipartite part; longer odd cycle). Proved in the file: a counterexample gives a critical one; supply, step and runs of every length from those lemmas; a run is no longer than the number of vertices.",
+  "statement": "In Lean (lean/BK/Skeleton.lean): K6Statement follows from six stated lemmas that are still sorry: partition (an optimal (3,3,2) partition exists: a walk of length 0), structure_lemma (Lemma 4 for every partition of a walk: the walk has a Hist), shuffle (a vertex of the active component that has not moved can move and optimality is kept), and no exhaustion for the three kinds of active component (K4 of a 3-part; triangle of the bipartite part; longer odd cycle). Proved in the file: a counterexample gives a critical one; supply, step and walks of every length from those lemmas; a walk is no longer than the number of vertices. A Walk is the bare sequence (positions, moves, optimality, the full rule set); it carries no Lemma 4 fact.",
   "depends": [
    "lean-witness-case-k2"
   ],
@@ -1523,6 +1523,6 @@
    "lean/PROGRESS.md"
   ],
   "source": "lean/skeleton.sh (Lean built here, stage0 of v4.37.1), 2026-12-20",
-  "notes": "Not a proof: #print axioms shows sorryAx. Rules in the skeleton states S3F only; the rules for the bipartite part are missing and no_exhaust_path is not provable as stated until they are added. Also compiles in Konigsberg CI (bk/scratch/Skeleton.lean, Lean 4.31.0 with Mathlib, commit a67708b: 'ok (with sorry)')."
+  "notes": "Not a proof: #print axioms shows sorryAx. Version 2 of 2026-12-20 (the owner asked for the two weak spots of version 1 to be fixed): Rules now states S3F, the order of targets in the bipartite part, canonical exit and rule C'; Lemma 4 is a lemma of its own, so partition and shuffle no longer carry it. Not yet checked: that Walk is satisfiable (no model built), and that the rules as stated are those the hand proof of Theorem T' uses. Compiles locally and in Konigsberg CI (bk/scratch/Skeleton.lean); see docs/STATUS.md."
  }
 ]
