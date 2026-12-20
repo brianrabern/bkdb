@@ -1620,15 +1620,32 @@
  },
  {
   "slug": "sparse-highs-kostochka-yancey-2026-12-20",
-  "status": "argued",
-  "statement": "(docs/FRAME.md sections 5-8.) (a) At an optimal (k,3) state every vertex of J = A + h has at most k + 1 neighbours in J (k >= 4), by moving a vertex across the sides. (b) For k >= 5, a (k+1)-critical graph with maximum degree at most k + 1 in which every vertex of degree k + 1 has at most one neighbour of degree k + 1 is K_{k+1}; derived from Gallai's theorem on low vertices, the Kostochka-Yancey bound for critical graphs that are not Ore graphs, and the remark that a c-Ore graph other than K_c has a vertex of degree at least c + 1 for c >= 6. (c) A 9-critical graph with maximum degree 9 and no K9 in which every vertex of degree 9 has at most s neighbours of degree 9 has at most 35, 57, 209 vertices for s = 4, 5, 6.",
+  "status": "argued+computed",
+  "statement": "(docs/FOR_K6_FREE.md sections 3-5; docs/FRAME.md sections 5-8.) (a) At an optimal (k,r) state every vertex of J = A + h has at most k + 1 neighbours in J, by moving a vertex across the sides (Lean at k = 5, r = 3: claim k6-free-cross-moves-lean). (b) For k >= 5, a (k+1)-critical graph with maximum degree at most k + 1 in which every vertex of degree k + 1 has at most one neighbour of degree k + 1 is K_{k+1}; for k >= 7 the same with 'at most two'. Derived from Gallai's theorem on low vertices, the Kostochka-Yancey bound for critical graphs that are not Ore graphs, and the remark that a c-Ore graph other than K_c has a vertex of degree at least c + 1 for c >= 6. (c) A 9-critical graph with maximum degree 9 and no K9 in which every vertex of degree 9 has at most s neighbours of degree 9 has at most 18, 21, 25, 33, 57, 209 vertices for s = 1, ..., 6.",
   "depends": [
    "frame-k-r-reading-2026-12-20"
   ],
   "files": [
-   "docs/FRAME.md"
+   "docs/FRAME.md",
+   "docs/FOR_K6_FREE.md",
+   "scripts/frame_arith.py"
   ],
-  "source": "argued 2026-12-20; Kostochka-Yancey (JCTB 2014; Combinatorica 2018) and Rabern's theorems quoted from abstracts and search extracts",
-  "notes": "Argued only; arithmetic done once by hand; the quoted theorems not checked against the papers. (b) does not yet replace the five-colour lemma of the external proof: that lemma bounds high neighbours of removable vertices of J, (b) needs it for every vertex of a critical subgraph, and the two agree only if J has a single minimal obstruction (not proved). Whether (b) is already in the literature was not checked beyond noticing that the independent case is Kostochka-Rabern-Stiebitz."
+  "source": "argued 2026-12-20; arithmetic computed by scripts/frame_arith.py (exact fractions); Kostochka-Yancey (JCTB 2014; Combinatorica 2018) and Rabern's theorems quoted from abstracts and search extracts",
+  "notes": "The derivations are argued; only the arithmetic is computed, and it corrected two hand numbers (33, not 35, for s = 4; for 'at most two' only the order k + 2 survives, not 'n <= 12'). The quoted theorems were not checked against the papers. (b) does not replace the five-colour lemma of the external proof: that lemma bounds high neighbours of removable vertices of J only, (b) needs the bound at every vertex of a critical subgraph, and the two agree only if the vertices concerned are removable (open lemma, docs/FOR_K6_FREE.md section 4). (b) with 'at most one' is contained in published theorems of Rabern for k + 1 >= 7 and in the external five-colour lemma for k + 1 = 6; whether 'at most two' is in the literature was not searched."
+ },
+ {
+  "slug": "k6-free-cross-moves-lean",
+  "status": "proved",
+  "statement": "On top of the external Lean proof (github.com/cvlessis/bkdb, proofs/k6-free, commit a55194f; its definitions Crit, Feasible, Optimal, cost, degIn, ColOn): for a graph with all degrees at most 9, an 8-critical set U and an optimal state (h, A, R), with J = A + h: (1) Optimal.degIn_J_le_six: every vertex of J has at most six neighbours in J; (2) Optimal.degIn_R_of_six: a vertex of A with six neighbours in J has exactly three neighbours in R; (3) Optimal.exists_crit_five_six: J contains a set S that is not 5-colourable, every S - v is, and every vertex of S has five or six neighbours in S; (4) Optimal.not_colOn_cross_of_six: if moreover the graph has no K6, then for a vertex v of A with six neighbours in J the set R + v is not 3-colourable; (5) Optimal.swap_le: if v in A, u in R, A - v + u is 5-colourable and R - u + v is 3-colourable, then d_A(v) + d_R(u) + 2[u ~ v] <= d_A(u) + d_R(v).",
+  "depends": [
+   "k6-at-9-five-plus-three"
+  ],
+  "files": [
+   "proofs/k6-free-additions/Cross.lean",
+   "proofs/k6-free-additions/README.md",
+   "docs/FOR_K6_FREE.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, on a GitHub runner: brianrabern/konigsberg, branch check-cvlessis-k6, commit b039187, run 50675320174; #print axioms of (1)-(5): propext, Classical.choice, Quot.sound",
+  "notes": "Compiled only there, on top of their commit fetched by hash; lean/check.sh of this repository has no Mathlib and does not compile it. The statements are about their definitions, which were read but are not ours. These lemmas do not shorten their proof; (1) says the degree hypothesis of their matching lemma holds at every vertex of J, (4) gives non-removable vertices of degree six a rigid triple in R."
  }
 ]

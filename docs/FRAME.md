@@ -1,6 +1,9 @@
 # The (k, r) frame: reading the five-plus-three proof for other degrees (20 December 2026)
 
-**Status of everything here: read and argued by one reader in one sitting; nothing computed, nothing in Lean.**
+**Status: read and argued by one reader in one sitting, except where a line says otherwise. Since written:
+observation (a) of §6 is in Lean for k = 5 (`proofs/k6-free-additions/Cross.lean`), and the arithmetic of §§6–8 is
+computed (`scripts/frame_arith.py`), which corrected two numbers. The version to hand to someone else is
+`docs/FOR_K6_FREE.md`.**
 Source read: `six-cliques.tex` in `github.com/cvlessis/bkdb`, `proofs/k6-free`, commit `a55194f`
 (§§1–2 closely, §§3–4 once). That proof is not ours (`docs/EXTERNAL_K6.md`).
 
@@ -109,7 +112,7 @@ subgraph J* of G[J] with χ = k + 1 has Δ(J*) ≤ k + 1, so it is a critical gr
 Proof from: Gallai (the vertices of degree k induce a graph L whose blocks are complete graphs or odd cycles);
 Kostochka–Yancey (a c-critical graph that is not c-Ore has 2|E| ≥ ((c+1)(c−2)n − y_c)/(c−1), with
 y_c = c² − 5c + 2 for c ≥ 6); and the remark that a c-Ore graph other than K_c has a vertex of degree at least
-c + 1 when c ≥ 6 (in a composition the two merged vertices have degree sum at least 3c − 5; induction).
+c + 1 when c ≥ 6 (in the last composition the two merged vertices have degree sum at least 3c − 5 > 2c).
 With c = k + 1, H the highs, n_H, n_L the numbers of highs and lows:
 * χ(H) ≤ 2, so χ(L) ≥ k − 1 ≥ 4, so L contains K_{k−1} and e(L) ≥ (k−1)(k−2)/2;
 * counting the edges between H and L from both sides: k·n_H ≤ k·n_L − (k−1)(k−2);
@@ -125,9 +128,11 @@ i.e. if J has only one minimal obstruction. Not proved here. If it holds, §§3�
 three quarters of it) are replaced by the paragraph above, at the price of citing Kostochka–Yancey instead of
 being self-contained; their Lean proof would not get shorter, since those theorems are not formalised.
 
-The same computation with "at most two high neighbours, and they form a clique with the vertex" leaves only
-n ≤ 12 for k = 7 and k = 8, where Gallai's theorem on critical graphs of small order (they are joins) excludes
-everything with Δ ≤ k + 1. So D = 11 and D = 12 would follow from a repaired §2 (see §2 above) and the gap.
+The same computation with "at most two high neighbours" leaves, for every k ≥ 7, only the order n = k + 2
+(computed for k ≤ 30; by hand n ≤ k + 3 + (6k − 4)/(k² − 5k + 2) and n = k + 3 fails by integrality), and no
+(k + 1)-critical graph has k + 2 vertices. So D = 11 and D = 12 would follow from a repaired §2 (see §2 above)
+and the gap. (Corrected: an earlier version said "n ≤ 12" and appealed to Gallai's theorem on small critical
+graphs.)
 
 ## 7. Order bounds from sparse high vertices
 
@@ -137,9 +142,14 @@ n_H ≥ 0.75n − 4.75. If every vertex of degree 9 has at most s neighbours of 
 
 | s | n at most |
 | --- | --- |
-| 4 | 35 |
+| 1 | 18 |
+| 2 | 21 |
+| 3 | 25 |
+| 4 | 33 |
 | 5 | 57 |
 | 6 | 209 |
+
+(Computed. An earlier version had 35 for s = 4, a slip of the hand count.)
 
 So a counterexample on more than 209 vertices has a vertex of degree 9 with at most two neighbours of degree 8.
 For s ≥ 7 the count gives nothing. (Cranston–Rabern: ω(H(G)) ≥ Δ − 5 = 4, so s ≥ 3 always.)
@@ -149,7 +159,8 @@ For s ≥ 7 the count gives nothing. (Cranston–Rabern: ω(H(G)) ≥ Δ − 5 =
 For a split D − 1 = k + r the clique K_{k+1} follows from: (i) Δ(G[J]) ≤ k + 1 (as in (a), with k − r in place
 of k − 3); (ii) a bound on the high neighbours of a high, supplied by the small side; (iii) the count.
 At D = 9: r = 2 (k = 6) needs "at most one high neighbour" for an immediate contradiction (n ≤ 6) and leaves
-n ≤ 13 with "at most two"; r = 1 (k = 7) with "at most one" gives n ≤ 7. So **K7 and K8 at Δ = 9 are each
+the orders 10 and 13 with "at most two" (computed); r = 1 (k = 7) is immediate with "at most one" (n ≤ 7) and
+with "at most two". So **K7 and K8 at Δ = 9 are each
 equivalent, by this route, to a sparsity statement about one small side**, bipartite for K7 and independent
 for K8, plus the gap. At r = 2 the witness count of their Claim 2.1 is (k − 1) + 2 + 2 = D, one short of a
 contradiction, so the small-side argument does not transfer as it stands. The odd-cycle tools of this
@@ -157,7 +168,7 @@ repository are about that side.
 
 ## 9. An honest summary
 
-Nothing here is proved. What this reading adds: the frame; the two places where 9 is used as a number; the
+Of this file only observation (a) at k = 5 is proved (Lean). What this reading adds: the frame; the two places where 9 is used as a number; the
 reduction at D = 8; the identification of the pieces with Rabern's theorems; observation (a); the corollary (b)
 of Kostochka–Yancey with its gap; the order bounds of §7. (b) and §7 rest on theorems quoted from abstracts and
-extracts, and on arithmetic done once by hand.
+extracts; their arithmetic is computed.

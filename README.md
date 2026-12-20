@@ -15,6 +15,8 @@ lemmas are proved in Lean, some under explicit hypotheses; see `lean/README.md`)
 | --- | --- |
 | `docs/STATUS.md` | status, handoff and plan (start here) |
 | `docs/K6_REDUCTION.md` | the K6 reduction: Steps 1–3 and the statement of Lemma 9′ |
+| `docs/EXTERNAL_K6.md` | a complete Lean proof of K6 at Δ = 9 by another author (`cvlessis/bkdb`, `proofs/k6-free`): what it is, what was checked |
+| `docs/FOR_K6_FREE.md` | notes for that proof's author: Lean additions (`proofs/k6-free-additions/`), a reading for other degrees, an order bound, what is open |
 | `docs/K2_CLUB_LEMMA9P.md` | Lemma 9′ for K2 clubs: hand reduction + the 17,376-instance computation |
 | `docs/BK_K6_handoff_2026-11-08.md` | the Nov 8 step-by-step log of the K6 programme |
 | `research/README.md` | Oct–Nov research code and runs, and what is still missing from the repo |
