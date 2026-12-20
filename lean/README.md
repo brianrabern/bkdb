@@ -2,6 +2,12 @@
 
 **Status on 20 December 2026: the eight files in `BK/` compile with no error and no `sorry`** (`check.log`).
 **The theorem χ = Δ = 9 ⇒ K6 is not proved in Lean.** What is checked is listed below; what is missing is listed after it.
+
+**Rule (owner, 20 December 2026): a complete Lean proof is a proof; no human reading is required.** For K6 at Δ = 9
+that means: `K6Statement` (or its Mathlib form in Konigsberg) proved with no `sorry`, only the three standard
+axioms, and no hypothesis standing in for an unproved part. `Hist` with assumed fields, or views taken as given,
+are such hypotheses, so the theorems of `Witness.lean` and `History.lean` are proved as conditional statements
+and the target is not reached until the fields are derived for a counterexample.
 Checker: Lean 4, core only (no Mathlib), built here from the source of `leanprover/lean4` at tag v4.37.1; the binary
 that checked them is that tree's bootstrap compiler ("stage0", reports version 4.37.0-pre) with the `Init` library
 it compiled. The same proofs compile with the official Lean 4.31.0 toolchain as the Konigsberg entry

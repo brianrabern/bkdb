@@ -1266,7 +1266,7 @@
  },
  {
   "slug": "lemma6a-colouring",
-  "status": "computer-verified",
+  "status": "proved",
   "statement": "Lemma 6(a) in the form used by the history engine: let u be the uncoloured vertex of a partition of G - u into two 3-colourable parts and a bipartite part, G not 8-colourable, and T a K3 that is a whole component of a 3-part in which u has at most 4 neighbours; if u is adjacent to two vertices of T it is adjacent to the third. Proof by recolouring the other components of that part (K2X.md section 9(f)); no minimality.",
   "depends": [],
   "files": [
@@ -1282,11 +1282,11 @@
    "lean/check.log"
   ],
   "source": "Cranston and Rabern, arXiv 1305.3526, Lemmas 5(a), 6(a); this direct proof 2026-12-19",
-  "notes": "Argued by one author, read by nobody. Six lines. It is the model fact 6a, which decides the last sub-cases of the K2 computation at round 0. 2026-12-19: checked with Z3 as SMT queries over uninterpreted sorts (lean/lemma6a_z3.py: unsat, hypotheses satisfiable), in a simpler form with an arbitrary colour set. Later the same day: Lean-checked. lean/BK/Lemma6a.lean (BK.lemma_6a) and lean/BK/Static.lean (component form of Lemma 5(a), the degree bounds) compile with no error and no sorry in core Lean 4 built from source at v4.37.1 (bootstrap compiler, version string 4.37.0-pre); axioms propext, Classical.choice, Quot.sound; lean/check.log. Not yet repeated with an official release binary. This verifies these colouring lemmas only, not the K6 chain. 2026-12-20 (UTC): the same proofs, as the Konigsberg entry Literature/Coloring/CranstonRabern_PartitionColoringLemmas, compile with the official Lean 4.31.0 toolchain in that repository's CI (GitHub run 50567764190, commit b80874e: lake build of 1509 jobs and the live axiom gate, which compares #print axioms with the recorded three). The files in lean/ here have not themselves been run through an official binary."
+  "notes": "Argued by one author, read by nobody. Six lines. It is the model fact 6a, which decides the last sub-cases of the K2 computation at round 0. 2026-12-19: checked with Z3 as SMT queries over uninterpreted sorts (lean/lemma6a_z3.py: unsat, hypotheses satisfiable), in a simpler form with an arbitrary colour set. Later the same day: Lean-checked. lean/BK/Lemma6a.lean (BK.lemma_6a) and lean/BK/Static.lean (component form of Lemma 5(a), the degree bounds) compile with no error and no sorry in core Lean 4 built from source at v4.37.1 (bootstrap compiler, version string 4.37.0-pre); axioms propext, Classical.choice, Quot.sound; lean/check.log. Not yet repeated with an official release binary. This verifies these colouring lemmas only, not the K6 chain. 2026-12-20 (UTC): the same proofs, as the Konigsberg entry Literature/Coloring/CranstonRabern_PartitionColoringLemmas, compile with the official Lean 4.31.0 toolchain in that repository's CI (GitHub run 50567764190, commit b80874e: lake build of 1509 jobs and the live axiom gate, which compares #print axioms with the recorded three). The files in lean/ here have not themselves been run through an official binary. Relabelled computer-verified -> proved on 2026-12-20 under the owner's rule: a complete Lean proof is a proof, no human reading required. What is proved is the statement as given here, hypotheses included."
  },
  {
   "slug": "exchange-lemmas-lean",
-  "status": "computer-verified",
+  "status": "proved",
   "statement": "Exchanges in a size-first minimum (3,3,2) partition, in core Lean 4 with minimality stated by injections (Emb A B: A injects into B; IsMin: Pb injects into no smaller Pb, and among partitions whose Pb is as large the edges inside parts inject). (1) Exchanging the uncoloured vertex u with a vertex x of a part keeps a size-first minimum when the neighbours of u in the part other than x are matched injectively with neighbours of x in the part and the new part is colourable (exch0_isMin, exch1_isMin, exchb_isMin); the virtual move and the triangle exchange in the bipartite part are instances (virtual_move0, virtual_move1, triangle_exch_b). (2) With finiteness in the form DFin (an injective self-map of a subset is onto it): no such exchange leaves a neighbour of x unmatched (no_lower0, no_lower1, no_lowerb); hence a neighbour of u in a 3-part where u has at most three neighbours has at most two neighbours in that part, and in the bipartite part at most one (nbr_le_two_0, nbr_le_two_1, nbr_le_one_b: the first step of Lemma 4(1)); every vertex of a 3-part has two neighbours in the bipartite part (pb_nbrs_two_0, pb_nbrs_two_1).",
   "depends": [
    "lemma6a-colouring"
@@ -1298,7 +1298,7 @@
    "lean/README.md"
   ],
   "source": "this project, 2026-12-19; the facts are Cranston-Rabern's (arXiv 1305.3526, section 2) and Mozhan's, the injection form and the proofs are new",
-  "notes": "Compiles with no error and no sorry in core Lean 4 built from source at v4.37.1 (bootstrap compiler); axioms propext, Classical.choice, Quot.sound. 2026-12-20 (UTC): the same text compiles with the pinned Lean 4.31.0 toolchain in the Konigsberg repository, first as a scratch file (CI on ea47e04), then as the library folder formal/Konigsberg/Areas/Coloring/Mozhan (CI on 48e3ed4: build of 1,511 jobs and the live axiom gate over 17 claims), together with the bridge from mathlib's Finite to DFin. What a reader still has to check is the statement: that IsMin by injections is the size-first minimum of the notes (for a finite graph it is: A injects into B iff |A| <= |B|; that equivalence is not formalised), and that Part is the partition of the notes (parts as predicates, colourings by Fin 3, Fin 3, Fin 2). Lemma 4 itself (K4 or odd cycle; needs Brooks' theorem for maximum degree 3) is not formalised. Nothing about move sequences is."
+  "notes": "Compiles with no error and no sorry in core Lean 4 built from source at v4.37.1 (bootstrap compiler); axioms propext, Classical.choice, Quot.sound. 2026-12-20 (UTC): the same text compiles with the pinned Lean 4.31.0 toolchain in the Konigsberg repository, first as a scratch file (CI on ea47e04), then as the library folder formal/Konigsberg/Areas/Coloring/Mozhan (CI on 48e3ed4: build of 1,511 jobs and the live axiom gate over 17 claims), together with the bridge from mathlib's Finite to DFin. What a reader still has to check is the statement: that IsMin by injections is the size-first minimum of the notes (for a finite graph it is: A injects into B iff |A| <= |B|; that equivalence is not formalised), and that Part is the partition of the notes (parts as predicates, colourings by Fin 3, Fin 3, Fin 2). Lemma 4 itself (K4 or odd cycle; needs Brooks' theorem for maximum degree 3) is not formalised. Nothing about move sequences is. Relabelled computer-verified -> proved on 2026-12-20 under the owner's rule: a complete Lean proof is a proof, no human reading required. What is proved is the statement as given here, hypotheses included."
  },
  {
   "slug": "k2-second-implementation",
@@ -1463,7 +1463,7 @@
  },
  {
   "slug": "lean-witness-layer",
-  "status": "computer-verified",
+  "status": "proved",
   "statement": "Checked by the Lean kernel (core Lean, no Mathlib; lean/BK/Witness.lean, 20 December 2026): the tools (J) (Lemma 6(a) with the count), (P) Pairing and 6-S(b) (both colouring steps, the degree count as a hypothesis) for a view (one uncoloured vertex, three properly coloured sets); and, from static adjacencies plus views, the K6 of Lemma S, Lemma S', Lemma K, Lemma X = X2 and D4 of docs/K2_HAND.md. lean/BK/WitnessSanity.lean: the hypotheses of these five lemmas are jointly satisfiable (K9) and (J) fails without non-8-colourability.",
   "depends": [],
   "files": [
@@ -1473,11 +1473,11 @@
    "lean/README.md"
   ],
   "source": "lean/check.sh with the Lean built here from source (stage0 of v4.37.1); the same text builds in Konigsberg CI with Lean 4.31.0 and Mathlib (Mozhan/Witness.lean, lemma_S_simpleGraph), see docs/STATUS.md",
-  "notes": "This is NOT a Lean proof of the K2 lemma, still less of K6 at Delta = 9. The existence of the views with the stated properties (the move sequence, Lemma 4 under size-first, the case analysis of K2_HAND sections 2 to 3c, appendices A, A', B) is not formalised. Statements not read by a person."
+  "notes": "This is NOT a Lean proof of the K2 lemma, still less of K6 at Delta = 9. The existence of the views with the stated properties (the move sequence, Lemma 4 under size-first, the case analysis of K2_HAND sections 2 to 3c, appendices A, A', B) is not formalised. Statements not read by a person. Relabelled computer-verified -> proved on 2026-12-20 under the owner's rule: a complete Lean proof is a proof, no human reading required. What is proved is the statement as given here, hypotheses included."
  },
  {
   "slug": "lean-history-layer",
-  "status": "computer-verified",
+  "status": "proved",
   "statement": "Checked by the Lean kernel (core Lean; lean/BK/History.lean, 20 December 2026): for a move sequence given as a structure Hist (parts and active component at each time; one vertex of the active component moves per step and nothing else does; Lemma 4, (V), (C) and the profile (3,4,2) as fields), Lemma S of docs/K2_HAND.md holds with no view among its hypotheses; so do Lemma S for consecutive mates, Lemma S', Lemma X = X2, Lemma K and Proposition III. lean/BK/HistorySanity.lean: a three-move sequence in K9 satisfies all fields and the hypotheses of Lemma S.",
   "depends": [
    "lean-witness-layer"
@@ -1489,6 +1489,6 @@
    "lean/README.md"
   ],
   "source": "lean/check.sh (Lean built here, stage0 of v4.37.1); Konigsberg CI with Lean 4.31.0 and Mathlib, see docs/STATUS.md",
-  "notes": "The fields of Hist are assumptions: that a counterexample to K6 at Delta = 9 has a sequence with these properties (Lemma 4 under size-first, the rules) is not formalised. The K2 lemma is NOT proved in Lean: the ledger cases of K2_HAND sections 2 to 3c, the appendices, the pattern classification, D4 are not written in Hist; nor are Proposition L9 and Theorem T'. Statements not read by a person."
+  "notes": "The fields of Hist are assumptions: that a counterexample to K6 at Delta = 9 has a sequence with these properties (Lemma 4 under size-first, the rules) is not formalised. The K2 lemma is NOT proved in Lean: the ledger cases of K2_HAND sections 2 to 3c, the appendices, the pattern classification, D4 are not written in Hist; nor are Proposition L9 and Theorem T'. Statements not read by a person. Relabelled computer-verified -> proved on 2026-12-20 under the owner's rule: a complete Lean proof is a proof, no human reading required. What is proved is the statement as given here, hypotheses included."
  }
 ]

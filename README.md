@@ -5,7 +5,8 @@ Goal: every number we would put in a paper can be regenerated and re-checked fro
 **Start here:** `docs/STATUS.md` (findings, milestone ladder M0–M6, rules of evidence, known traps, plan) and
 `claims.json` (the ledger). Current headline (19 Dec 2026): for χ = Δ = 9 ⇒ K6 every link of the chain now has an
 argument or a computation (Lemma 9′ in three parts: 3-part clubs *argued*, path clubs *argued*, K2 clubs *computed*,
-189 club-local cases, one implementation), and **none of it has been read by a person**, so nothing is proved; the
+189 club-local cases, one implementation), and none of it is a complete Lean proof, so the chain is *argued*, not *proved* (20 December: several of its
+lemmas are proved in Lean, some under explicit hypotheses; see `lean/README.md`); the
 7-mules-with-α ≤ 3 result is *computed*; full BK has no viable route.
 
     bash scripts/verify.sh            # ledger integrity + rebuild + AT certificate sample + tests (~20 s)
@@ -27,8 +28,12 @@ duplicate it: its ledger entries for BK cite bkdb claim slugs and files, and new
 as data with certificates. The Lean statements of the milestones (M0–M6) belong in Konigsberg.
 
 ## Ledger rules (checked by `tests/test_claims.py`)
-* Status words: *proved* = written proof with an independent second reading; *argued* = hand argument not yet
-  checked; *computed* = machine result (say how many independent implementations in `notes`); *open*;
+* Status words: *proved* = a complete Lean proof (kernel-checked, no `sorry`, only the axioms `propext`,
+  `Classical.choice`, `Quot.sound`) of the statement as the claim gives it; a human reading is **not** required
+  (rule set by the owner on 20 December 2026; before that, *proved* meant a written proof with an independent second
+  reading, which also still counts). A Lean theorem with hypotheses proves exactly the conditional statement: a
+  structure whose fields are assumed, or a view taken as given, is a hypothesis and must appear in the claim.
+  *argued* = hand argument with no Lean proof; *computed* = machine result (say how many independent implementations in `notes`); *open*;
   *dead-end* = a route shown not to work. Older words (computer-verified, known, conjecture, ...) remain.
 * Claims from this project list the repo `files` that support them (paths are checked). Nothing *proved* may depend on a weaker claim.
 * A write-up may cite only ledger entries.
