@@ -476,3 +476,12 @@ the statement of T′), G2, G3 (one sentence each), G4 (FE against rule C′: th
 (the K5 paragraph of §11 needs the twin assumption and is outside the chain), N1–N6. It agrees with every verdict
 of REPORT5. Limits, in its words: no configuration of §8–§14 occurs in any test graph, the engine runs are L = 4
 skeletons, and all three readings (author, REPORT5, this one) are by agents. Status stays "argued".
+
+## 17. Engine results quoted in this note and the clause errors of 19 December
+
+Referee report 7 (`../agents/referee/REPORT7_NOGOODS.md`) found four unsound clause constructions in `hist.py`
+(and one of them in `../twinall/xch.py`); see `K2X.md` §11. Every "INFEASIBLE after cuts" quoted in this note
+(§4, §9, §11, §14: scenarios CAN, CLO, H2, LEFT, EXH, PURE4 and the like) was computed with the engine before the
+fix and **has not been re-run**; results "INFEASIBLE in round 0" do not involve clauses and are not affected;
+"consistent" results remain consistent candidates. By referee report 6 T no step of the chain to Theorem T′ rests
+on a solver run, so the theorem is not affected; the quoted runs are illustrations until re-run.

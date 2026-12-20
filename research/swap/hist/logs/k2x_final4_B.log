@@ -1,0 +1,104 @@
+II 0 j 1 a> 0 b> 0 g ('own', 'own') w ('own',)   -> INFEASIBLE 5.1s
+II 1 j 1 a> 0 b> 0 g ('own', 'own') w ('a',)   -> INFEASIBLE 0.9s
+II 2 j 1 a> 0 b> 0 g ('own', 'own') w ('b',)   -> INFEASIBLE 1.0s
+II 3 j 1 a> 0 b> 0 g ('own', 'own') w ('s',)   -> INFEASIBLE 1.3s
+II 4 j 1 a> 0 b> 1 g ('own', 'own') w ('own',)   -> INFEASIBLE 13.6s
+II 5 j 1 a> 0 b> 1 g ('own', 'own') w ('a',)   -> INFEASIBLE 1.7s
+II 6 j 1 a> 0 b> 1 g ('own', 'own') w ('s',)   -> INFEASIBLE 1.4s
+II 7 j 1 a> 1 b> 0 g ('own', 'own') w ('own',)   -> INFEASIBLE 20.4s
+II 8 j 1 a> 1 b> 0 g ('own', 'own') w ('own',) Sa  -> INFEASIBLE 5.4s
+II 9 j 1 a> 1 b> 0 g ('own', 'own') w ('b',)   -> INFEASIBLE 107.9s
+II 10 j 1 a> 1 b> 0 g ('own', 'own') w ('b',) Sa  -> INFEASIBLE 71.8s
+II 11 j 1 a> 1 b> 0 g ('own', 'own') w ('s',)   -> INFEASIBLE 1.3s
+II 12 j 1 a> 1 b> 0 g ('own', 'own') w ('s',) Sa  -> INFEASIBLE 1.1s
+II 14 j 1 a> 1 b> 1 g ('own', 'own') w ('own',) Sa  -> INFEASIBLE 3.5s
+II 15 j 1 a> 1 b> 1 g ('own', 'own') w ('s',)   -> INFEASIBLE 2.0s
+II 16 j 1 a> 1 b> 1 g ('own', 'own') w ('s',) Sa  -> INFEASIBLE 7.6s
+II 18 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 'a')   -> INFEASIBLE 1.4s
+II 19 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 'b')   -> INFEASIBLE 1.1s
+II 20 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 's')   -> INFEASIBLE 1.9s
+II 21 j 2 a> 0 b> 0 g ('own', 'own') w ('a', 'b')   -> INFEASIBLE 4.3s
+II 22 j 2 a> 0 b> 0 g ('own', 'own') w ('a', 's')   -> INFEASIBLE 0.9s
+II 23 j 2 a> 0 b> 0 g ('own', 'own') w ('b', 's')   -> INFEASIBLE 0.9s
+II 24 j 2 a> 0 b> 0 g ('own', 'own') w ('s', 's')   -> INFEASIBLE 1.1s
+II 25 j 2 a> 0 b> 0 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 1.7s
+II 26 j 2 a> 0 b> 0 g ('own', 's') w ('own', 'a')   -> INFEASIBLE 0.9s
+II 27 j 2 a> 0 b> 0 g ('own', 's') w ('own', 'b')   -> INFEASIBLE 0.9s
+II 28 j 2 a> 0 b> 0 g ('own', 's') w ('own', 's')   -> INFEASIBLE 1.3s
+II 29 j 2 a> 0 b> 0 g ('own', 's') w ('a', 'b')   -> INFEASIBLE 3.4s
+II 30 j 2 a> 0 b> 0 g ('own', 's') w ('a', 's')   -> INFEASIBLE 1.2s
+II 31 j 2 a> 0 b> 0 g ('own', 's') w ('b', 's')   -> INFEASIBLE 0.8s
+II 32 j 2 a> 0 b> 0 g ('own', 's') w ('s', 's')   -> INFEASIBLE 1.0s
+II 33 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 12.2s
+II 34 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 'a')   -> INFEASIBLE 7.4s
+II 35 j 2 a> 0 b> 1 g ('own', 'own') w ('own', 's')   -> INFEASIBLE 1.8s
+II 36 j 2 a> 0 b> 1 g ('own', 'own') w ('a', 's')   -> INFEASIBLE 1.4s
+II 37 j 2 a> 0 b> 1 g ('own', 'own') w ('s', 's')   -> INFEASIBLE 1.3s
+II 38 j 2 a> 0 b> 1 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 1.8s
+II 39 j 2 a> 0 b> 1 g ('own', 's') w ('own', 'a')   -> INFEASIBLE 1.4s
+II 40 j 2 a> 0 b> 1 g ('own', 's') w ('own', 's')   -> INFEASIBLE 1.3s
+II 41 j 2 a> 0 b> 1 g ('own', 's') w ('a', 's')   -> INFEASIBLE 3.6s
+II 42 j 2 a> 0 b> 1 g ('own', 's') w ('s', 's')   -> INFEASIBLE 1.3s
+II 43 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 10.5s
+II 44 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'own') Sa  -> INFEASIBLE 5.4s
+II 45 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'b')   -> INFEASIBLE 13.5s
+II 46 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 'b') Sa  -> INFEASIBLE 4.4s
+II 47 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 's')   -> INFEASIBLE 2.4s
+II 48 j 2 a> 1 b> 0 g ('own', 'own') w ('own', 's') Sa  -> INFEASIBLE 1.3s
+II 49 j 2 a> 1 b> 0 g ('own', 'own') w ('b', 's')   -> INFEASIBLE 1.3s
+II 50 j 2 a> 1 b> 0 g ('own', 'own') w ('b', 's') Sa  -> INFEASIBLE 2.9s
+II 51 j 2 a> 1 b> 0 g ('own', 'own') w ('s', 's')   -> INFEASIBLE 1.1s
+II 52 j 2 a> 1 b> 0 g ('own', 'own') w ('s', 's') Sa  -> INFEASIBLE 1.1s
+II 53 j 2 a> 1 b> 0 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 1.7s
+II 54 j 2 a> 1 b> 0 g ('own', 's') w ('own', 'own') Sa  -> INFEASIBLE 1.8s
+II 55 j 2 a> 1 b> 0 g ('own', 's') w ('own', 'b')   -> INFEASIBLE 1.3s
+II 56 j 2 a> 1 b> 0 g ('own', 's') w ('own', 'b') Sa  -> INFEASIBLE 3.0s
+II 57 j 2 a> 1 b> 0 g ('own', 's') w ('own', 's')   -> INFEASIBLE 1.3s
+II 58 j 2 a> 1 b> 0 g ('own', 's') w ('own', 's') Sa  -> INFEASIBLE 1.1s
+II 59 j 2 a> 1 b> 0 g ('own', 's') w ('b', 's')   -> INFEASIBLE 1.0s
+II 60 j 2 a> 1 b> 0 g ('own', 's') w ('b', 's') Sa  -> INFEASIBLE 0.9s
+II 61 j 2 a> 1 b> 0 g ('own', 's') w ('s', 's')   -> INFEASIBLE 0.8s
+II 63 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own') Sa  -> INFEASIBLE 8.1s
+II 64 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 's')   -> INFEASIBLE 1.6s
+II 65 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 's') Sa  -> INFEASIBLE 1.1s
+II 66 j 2 a> 1 b> 1 g ('own', 'own') w ('s', 's')   -> INFEASIBLE 1.0s
+II 67 j 2 a> 1 b> 1 g ('own', 'own') w ('s', 's') Sa  -> INFEASIBLE 4.3s
+II 68 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own')   -> INFEASIBLE 3.4s
+II 69 j 2 a> 1 b> 1 g ('own', 's') w ('own', 'own') Sa  -> INFEASIBLE 1.3s
+II 70 j 2 a> 1 b> 1 g ('own', 's') w ('own', 's')   -> INFEASIBLE 1.8s
+II 71 j 2 a> 1 b> 1 g ('own', 's') w ('own', 's') Sa  -> INFEASIBLE 1.8s
+II 72 j 2 a> 1 b> 1 g ('own', 's') w ('s', 's')   -> INFEASIBLE 0.8s
+Counter({('II', 'INFEASIBLE'): 70})
+II 17 j 2 a> 0 b> 0 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 2.2s
+II 62 j 2 a> 1 b> 1 g ('own', 'own') w ('own', 'own')   -> INFEASIBLE 11.2s
+Counter({('II', 'INFEASIBLE'): 2})
+II13 mid None {'var': 'i'} -> INFEASIBLE 251.6s
+II13 mid None {'var': 'i', 'ids': {'w1': 2}, 'chain': 3, 'kb': 'w1'} -> INFEASIBLE 1.8s
+II13 mid None {'var': 'ii'} -> INFEASIBLE 2.9s
+II13 mid None {'var': 'ii', 'ids': {'w1': 3}, 'chain': 3} -> INFEASIBLE 2.4s
+II13 mid None {'var': 'i', 'ids': {'w1': 2}} -> INFEASIBLE 2.7s
+II13C mid None {'var': 'i', 'noc3': True} -> INFEASIBLE 3.7s
+II13C mid None {'var': 'i', 'kc': 'pre'} -> INFEASIBLE 3.1s
+II62 mid 2 {'var': 'i'} -> INFEASIBLE 65.1s
+II62 mid 2 {'var': 'i', 'ids': {'w1': 2}, 'chain': 'd', 'kb': 'w1'} -> INFEASIBLE 2.5s
+II62 mid 2 {'var': 'i', 'ids': {'w2': 2}} -> INFEASIBLE 2.6s
+II62 mid 2 {'var': 'i', 'ids': {'w1': 2, 'w2': 3}, 'chain': 'd', 'kb': 'w1'} -> INFEASIBLE 2.1s
+II62 mid 2 {'var': 'ii'} -> INFEASIBLE 4.5s
+II62 mid 2 {'var': 'ii', 'ids': {'w1': 3}, 'chain': 'd'} -> INFEASIBLE 3.7s
+II62 mid 2 {'var': 'ii', 'ids': {'w2': 3}} -> INFEASIBLE 3.1s
+II62 mid 2 {'var': 'i', 'ids': {'w1': 2}} -> INFEASIBLE 2.6s
+II62 mid 2 {'var': 'i', 'ids': {'w1': 2, 'w2': 3}} -> INFEASIBLE 2.1s
+II62C mid 2 {'var': 'i', 'noc3': True} -> INFEASIBLE 5.0s
+II62C mid 2 {'var': 'i', 'kc': 'pre'} -> INFEASIBLE 4.0s
+II62C mid 2 {'var': 'i', 'kc': 'post'} -> INFEASIBLE 3.9s
+II62C mid 2 {'var': 'i', 'kc': 'post', 'xid': 'g2'} -> INFEASIBLE 5.1s
+II17 mid 2 {'var': 'i', 'ids': {'s1': 1}} -> INFEASIBLE 9.7s
+II17 mid 2 {'var': 'ii'} -> INFEASIBLE 3.8s
+II17 mid 2 {'var': 'ii', 'ids': {'s1': 1}} -> INFEASIBLE 3.2s
+II17 mid 2 {'var': 'ii', 'ids': {'s1': 2}} -> INFEASIBLE 3.2s
+II17 mid 2 {'var': 'ii', 'ids': {'s1': 1, 's2': 2}} -> INFEASIBLE 2.7s
+II17C mid 2 {'var': 'i', 'noc3': True} -> INFEASIBLE 3.1s
+II17C mid 2 {'var': 'i', 'kc': 'pre'} -> INFEASIBLE 10.8s
+II17C mid 2 {'var': 'i', 'kc': 'post'} -> INFEASIBLE 11.4s
+II17C mid 2 {'var': 'i', 'kc': 'pre', 'xid': 's1'} -> INFEASIBLE 4.8s
+II17C mid 2 {'var': 'i', 'kc': 'post', 'xid': 's1'} -> INFEASIBLE 5.2s

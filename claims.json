@@ -865,7 +865,7 @@
    "research/swap/twinall/logs/xch_pure_named_M40.log"
   ],
   "source": "this project, 2026-12-17",
-  "notes": "Self-test of the exchange finder on small random graphs: 0 false reports on 160 size-maximum partitions, an exchange found on all 7,304 partitions one below the maximum. The nogood generalisation (2-colouring argument) is not independently checked. One implementation, one solver. Single-moment only; the impure-twin run with a named K2 club did not converge."
+  "notes": "Self-test of the exchange finder on small random graphs: 0 false reports on 160 size-maximum partitions, an exchange found on all 7,304 partitions one below the maximum. The nogood generalisation (2-colouring argument) is not independently checked. One implementation, one solver. Single-moment only; the impure-twin run with a named K2 club did not converge. 2026-12-19: the clause construction in xch.py had the omission A' found by referee report 7 for hist.py (a pool vertex taken into P3 was not required to be used); patched, not re-tested, and no result computed with xch.py has been re-run."
  },
  {
   "slug": "trap-one-moment-exit-rule",
@@ -894,10 +894,11 @@
    "research/swap/hist/README.md",
    "research/swap/hist/hist.py",
    "research/swap/hist/scen.py",
-   "research/swap/hist/hist_selftest.py"
+   "research/swap/hist/hist_selftest.py",
+   "research/swap/agents/referee/REPORT7_NOGOODS.md"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Exchange finder self-tested on small random graphs (0 false reports on 5,349 size-maximum partitions; found on all 46,431 partitions one below). Two modelling errors (unnamed P3-neighbours of the uncoloured vertex of a K4; active K4 not forced to be a clique) were found and fixed; they had produced false INFEASIBLE results, which are not reported. Nogood generalisation not independently tested. One implementation."
+  "notes": "Exchange finder self-tested on small random graphs (0 false reports on 5,349 size-maximum partitions; found on all 46,431 partitions one below). Two modelling errors (unnamed P3-neighbours of the uncoloured vertex of a K4; active K4 not forced to be a clique) were found and fixed; they had produced false INFEASIBLE results, which are not reported. Nogood generalisation not independently tested. One implementation. 2026-12-19 evening: referee report 7 (research/swap/agents/referee/REPORT7_NOGOODS.md) found four unsound clause constructions in hist.py (absent ghost or pool vertex as a mover; edge between two re-homed hidden floats; non-edges inside P3 of a tie view; a cache key without the moment), each demonstrated on a true partition of a real graph. Fixed the same day; clause self-test research/swap/hist/clause_selftest (0 of about 130,000 clauses falsified after the fix, 3,979 of 18,756 before). Refutations that needed cuts and were computed before the fix must be re-run before they are cited."
  },
  {
   "slug": "impure-twin-simplest-history",
@@ -1063,10 +1064,11 @@
   "files": [
    "research/swap/hist/hist.py",
    "research/swap/hist/hist_selftest.py",
-   "research/swap/hist/logs/sigma_reruns.log"
+   "research/swap/hist/logs/sigma_reruns.log",
+   "research/swap/agents/referee/REPORT7_NOGOODS.md"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "The solver-side sigma expression is asserted equal to the witness count whenever a cut is added. Exchanges move at most two named P3 vertices out and named 3-part vertices in; 3-part to 3-part moves and two-step exchanges are not covered. Earlier CLEAN results (H0, CAN, W P4+P4) were not rerun with it. Later the same day: recolourings that colour every vertex (5,550 reports on random graphs, all verified proper) and the component form of Lemma 5(a) were added; self-test now 0 false reports on 9,521 size-maximum and 4,607 sigma-minimum partitions."
+  "notes": "The solver-side sigma expression is asserted equal to the witness count whenever a cut is added. Exchanges move at most two named P3 vertices out and named 3-part vertices in; 3-part to 3-part moves and two-step exchanges are not covered. Earlier CLEAN results (H0, CAN, W P4+P4) were not rerun with it. Later the same day: recolourings that colour every vertex (5,550 reports on random graphs, all verified proper) and the component form of Lemma 5(a) were added; self-test now 0 false reports on 9,521 size-maximum and 4,607 sigma-minimum partitions. 2026-12-19 evening: referee report 7 (research/swap/agents/referee/REPORT7_NOGOODS.md) found four unsound clause constructions in hist.py (absent ghost or pool vertex as a mover; edge between two re-homed hidden floats; non-edges inside P3 of a tie view; a cache key without the moment), each demonstrated on a true partition of a real graph. Fixed the same day; clause self-test research/swap/hist/clause_selftest (0 of about 130,000 clauses falsified after the fix, 3,979 of 18,756 before). Refutations that needed cuts and were computed before the fix must be re-run before they are cited."
  },
  {
   "slug": "mode-I-np-first-impossible",
@@ -1116,10 +1118,11 @@
    "research/swap/hist/CANONICAL.md",
    "research/swap/hist/logs/H2_M18.log",
    "docs/STOCKTAKE_2026-12-18.md",
-   "research/swap/agents/referee/REPORT5.md"
+   "research/swap/agents/referee/REPORT5.md",
+   "research/swap/agents/referee/REPORT6_T.md"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Argued by one author the same evening; then read by the referee agent (REPORT5.md, 'Section 14'): steps 1-5 correct, two wordings fixed; not a human reading. The engine refutes the two-moment scenario only through K6 cuts, so it does not confirm that the lemma is free of omega <= 5. Computed for the two-moment scenario of Lemma H': INFEASIBLE when both ends are joined to W, a consistent candidate when they are not, so the rule is needed. This would close Lemma 9' for path clubs; the K2-club lemma with long cycles present is still open (20 club-local cases left, k2-club-local-long-cycles)."
+  "notes": "Argued by one author the same evening; then read by the referee agent (REPORT5.md, 'Section 14'): steps 1-5 correct, two wordings fixed; not a human reading. The engine refutes the two-moment scenario only through K6 cuts, so it does not confirm that the lemma is free of omega <= 5. Computed for the two-moment scenario of Lemma H': INFEASIBLE when both ends are joined to W, a consistent candidate when they are not, so the rule is needed. This would close Lemma 9' for path clubs; the K2-club lemma with long cycles present is still open (20 club-local cases left, k2-club-local-long-cycles). 2026-12-19: read by a fresh referee agent (research/swap/agents/referee/REPORT6_T.md); not broken; corrections worked into the text. Read by no person."
  },
  {
   "slug": "lemma9-3part-all-partners",
@@ -1131,10 +1134,11 @@
    "canonical-exit"
   ],
   "files": [
-   "docs/LEMMA9_AUDIT.md"
+   "docs/LEMMA9_AUDIT.md",
+   "research/swap/agents/referee/REPORT6_L9.md"
   ],
   "source": "this project, 2026-12-18; Cranston-Rabern arXiv 1305.3526v3 read from the PDF",
-  "notes": "Argued by one author, read by nobody. First-hand reading of CR Definitions 1-8, Lemmas 4-9, Theorem 3: minimality enters only Lemma 4(1),(2), both size-preserving; every use of Lemma 6 in the proof of Lemma 9 is static and between the two clubs. Replaces the 'line-by-line rewrite pending' of lemma9p-3part and covers the path-club partner that had no version of Lemma 6."
+  "notes": "Argued by one author, read by nobody. First-hand reading of CR Definitions 1-8, Lemmas 4-9, Theorem 3: minimality enters only Lemma 4(1),(2), both size-preserving; every use of Lemma 6 in the proof of Lemma 9 is static and between the two clubs. Replaces the 'line-by-line rewrite pending' of lemma9p-3part and covers the path-club partner that had no version of Lemma 6. 2026-12-19: read by a fresh referee agent (research/swap/agents/referee/REPORT6_L9.md); not broken; corrections worked into the text. Read by no person."
  },
  {
   "slug": "rules-compatible",
@@ -1145,15 +1149,16 @@
   ],
   "files": [
    "docs/LEMMA9_AUDIT.md",
-   "research/swap/hist/CANONICAL.md"
+   "research/swap/hist/CANONICAL.md",
+   "research/swap/agents/referee/REPORT6_L9.md"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Argued by one author, read by nobody. Closes the referee's gap G1 as far as compatibility goes."
+  "notes": "Argued by one author, read by nobody. Closes the referee's gap G1 as far as compatibility goes. 2026-12-19: read by a fresh referee agent (research/swap/agents/referee/REPORT6_L9.md); not broken; corrections worked into the text. Read by no person."
  },
  {
   "slug": "k2-club-local-long-cycles",
   "status": "computed",
-  "statement": "Exhaustion of a K2 club of P3 with no assumption on the rest of P3 (long cycles allowed): every exhaustion falls into one of 189 club-local cases (which club sends which entrant, 1 or 2 arrivals in between, where the two exits go, which roles coincide). First pass (three listed partitions, floats): 169 refuted, 20 consistent. Second pass (tie closure, Lemma lambda, C1 and 'joined to the K3' in the model, hidden vertices in exchanges, departed originals, the last arrival's previous home, the activation in between, neighbours of the entrants named): 184 refuted, 5 consistent (I 4, I 8, II 13, and II 17, II 62 with the middle activation after the second entry). Third pass (2026-12-19 day: virtual moves; the club C that both exits join as listed partitions, split by hand into sub-cases by other arrivals, listed roles in C and a third activation of C): the last 5 refuted, so all 189 club-local cases are refuted. Hence, given the reduction to cases and the hand inputs, a K2 club is not the first club to be exhausted.",
+  "statement": "Exhaustion of a K2 club of P3 with no assumption on the rest of P3 (long cycles allowed): every exhaustion falls into one of 189 club-local cases (which club sends which entrant, 1 or 2 arrivals in between, where the two exits go, which roles coincide). First pass (three listed partitions, floats): 169 refuted, 20 consistent. Second pass (tie closure, Lemma lambda, C1 and 'joined to the K3' in the model, hidden vertices in exchanges, departed originals, the last arrival's previous home, the activation in between, neighbours of the entrants named): 184 refuted, 5 consistent (I 4, I 8, II 13, and II 17, II 62 with the middle activation after the second entry). Third pass (2026-12-19 day: virtual moves; the club C that both exits join as listed partitions, split by hand into sub-cases by other arrivals, listed roles in C and a third activation of C): the last 5 refuted, so all 189 club-local cases are refuted. Hence, given the reduction to cases and the hand inputs, a K2 club is not the first club to be exhausted. Re-run as a whole on 2026-12-19 with the engine corrected after referee reports 6 K2 and 7: 189 of 189 refuted (k2x_final4.sh).",
   "depends": [
    "lemma9-3part-all-partners",
    "sigma-exchange-engine",
@@ -1195,10 +1200,19 @@
    "research/swap/hist/logs/k2x_kd_I8.log",
    "research/swap/hist/logs/k2x_kd_II17.log",
    "research/swap/hist/logs/k2x_final3.log",
-   "research/swap/hist/logs/k2x_kc_trace.log"
+   "research/swap/hist/logs/k2x_kc_trace.log",
+   "research/swap/hist/k2x_final4.sh",
+   "research/swap/hist/logs/k2x_final4_A.log",
+   "research/swap/hist/logs/k2x_final4_B.log",
+   "research/swap/hist/logs/k2x_final4_I.json",
+   "research/swap/hist/logs/k2x_final4_II.json",
+   "research/swap/hist/logs/k2x_final4_III.json",
+   "research/swap/hist/logs/k2x_III15_name2.log",
+   "research/swap/agents/referee/REPORT6_K2.md",
+   "research/swap/agents/referee/REPORT7_NOGOODS.md"
   ],
   "source": "this project, 2026-12-18",
-  "notes": "Computed with one implementation (k2x.py on hist.py with floats), read by nobody; the reduction to cases is argued. Not a proof of the K2 lemma: the 20 cases need the history between the listed moments (arrival feeders, including out of a long cycle). Hand inputs: at most 3 activations of a 3-part club, corollary D4 in pattern I, start convention, S3F. Negative: consecutive links and two candidate rules for the exit from a triangle remove none of the 20. Float self-test: 0 disagreements on 16 placements. Independent of the lost code of lemma9p-K2-club. Second pass, 2026-12-19 early: one implementation, read by nobody; three of the quick refutations traced by hand. In four of the five cases left a and b join the same club, which is not modelled yet. Third pass, 2026-12-19 day: one implementation, read by nobody. The splits into sub-cases (K2X.md section 9(h), (j)) and the reduction to 189 cases are argued by hand; an omitted coincidence of roles would be a hole no computation shows. The decisive sub-case of I 8, II 13, II 62 also has a hand proof from Lemma 6(a) (K2X.md 9(j)); II 17 and one sub-case of II 62 are computation only. Not re-run as a whole with the final engine; no second implementation."
+  "notes": "Computed with one implementation (k2x.py on hist.py with floats), read by nobody; the reduction to cases is argued. Not a proof of the K2 lemma: the 20 cases need the history between the listed moments (arrival feeders, including out of a long cycle). Hand inputs: at most 3 activations of a 3-part club, corollary D4 in pattern I, start convention, S3F. Negative: consecutive links and two candidate rules for the exit from a triangle remove none of the 20. Float self-test: 0 disagreements on 16 placements. Independent of the lost code of lemma9p-K2-club. Second pass, 2026-12-19 early: one implementation, read by nobody; three of the quick refutations traced by hand. In four of the five cases left a and b join the same club, which is not modelled yet. Third pass, 2026-12-19 day: one implementation, read by nobody. The splits into sub-cases (K2X.md section 9(h), (j)) and the reduction to 189 cases are argued by hand; an omitted coincidence of roles would be a hole no computation shows. The decisive sub-case of I 8, II 13, II 62 also has a hand proof from Lemma 6(a) (K2X.md 9(j)); II 17 and one sub-case of II 62 are computation only. Not re-run as a whole with the final engine; no second implementation. Referees (agents, 2026-12-19): report 6 K2 found no missing case and one unsound symmetry constraint (ghosts of two kinds; III 15 only); report 7 found four unsound clause constructions in the engine. Both fixed; the logs before k2x_final4 come from the uncorrected engine and must not be cited for cases that needed cuts. The decisive sub-cases of I 8, II 13, II 17 have hand proofs (K2X.md 9(j)); II 62 too except x = g2."
  },
  {
   "slug": "tie-closure",
@@ -1211,10 +1225,11 @@
    "research/swap/hist/hist.py",
    "research/swap/hist/tie_selftest.py",
    "research/swap/hist/logs/tie_selftest.log",
-   "research/swap/hist/K2X.md"
+   "research/swap/hist/K2X.md",
+   "research/swap/agents/referee/REPORT7_NOGOODS.md"
   ],
   "source": "this project, 2026-12-19; the principle is the one used by hand in Proposition D of CANONICAL.md",
-  "notes": "Self-test on complements of sparse random graphs on 10-11 vertices that are not 8-colourable: no report on size-maximum sigma-minimum partitions, a report on every size-maximum partition that is not sigma-minimum (numbers in logs/tie_selftest.log). The test graphs are dense; no test on a graph with omega <= 5 (none is known)."
+  "notes": "Self-test on complements of sparse random graphs on 10-11 vertices that are not 8-colourable: no report on size-maximum sigma-minimum partitions, a report on every size-maximum partition that is not sigma-minimum (numbers in logs/tie_selftest.log). The test graphs are dense; no test on a graph with omega <= 5 (none is known). 2026-12-19 evening: referee report 7 (research/swap/agents/referee/REPORT7_NOGOODS.md) found four unsound clause constructions in hist.py (absent ghost or pool vertex as a mover; edge between two re-homed hidden floats; non-edges inside P3 of a tie view; a cache key without the moment), each demonstrated on a true partition of a real graph. Fixed the same day; clause self-test research/swap/hist/clause_selftest (0 of about 130,000 clauses falsified after the fix, 3,979 of 18,756 before). Refutations that needed cuts and were computed before the fix must be re-run before they are cited."
  },
  {
   "slug": "lemma-lambda",
@@ -1222,10 +1237,11 @@
   "statement": "Lemma lambda: if the starting partition has, among Pi-minimum partitions, the fewest degree-8 vertices in P3, then under S3F every vertex that leaves P3 during the move sequence has degree 9. (An entrant into P3 leaves a K4 at which S3F fails, so it has degree 9; hence the number of degree-8 vertices in P3 never increases and drops when one leaves.)",
   "depends": [],
   "files": [
-   "research/swap/hist/K2X.md"
+   "research/swap/hist/K2X.md",
+   "research/swap/agents/referee/REPORT6_L9.md"
   ],
   "source": "this project, 2026-12-19",
-  "notes": "Argued by one author, read by nobody. A free choice of the start, compatible with the other rules. Used in k2x.py for a, b and every named vertex seen both in P3 and in a 3-part."
+  "notes": "Argued by one author, read by nobody. A free choice of the start, compatible with the other rules. Used in k2x.py for a, b and every named vertex seen both in P3 and in a 3-part. 2026-12-19: read by a fresh referee agent (research/swap/agents/referee/REPORT6_L9.md); not broken; corrections worked into the text. Read by no person."
  },
  {
   "slug": "virtual-moves",
@@ -1240,10 +1256,11 @@
    "research/swap/hist/vm_selftest.py",
    "research/swap/hist/logs/vm_selftest.log",
    "research/swap/hist/logs/tie_selftest2.log",
-   "research/swap/hist/K2X.md"
+   "research/swap/hist/K2X.md",
+   "research/swap/agents/referee/REPORT7_NOGOODS.md"
   ],
   "source": "this project, 2026-12-19; it is a legal move of Cranston-Rabern's sequence that the rules did not choose",
-  "notes": "Argued by one author, read by nobody. Self-test at depth 2 on the 8 non-8-colourable test graphs: no report on 1,787 size-maximum sigma-minimum partitions, a report on each of 4,253 size-maximum partitions that are not sigma-minimum, 68,406 moves looked at. Lemma 6(a) after a move and F6 after a tie never fired in the test (dense graphs), so the test does not exercise them; they are the same statements as the model facts 6a and F6. Decides I 4 of the K2 computation, and II 13, II 62 a second way."
+  "notes": "Argued by one author, read by nobody. Self-test at depth 2 on the 8 non-8-colourable test graphs: no report on 1,787 size-maximum sigma-minimum partitions, a report on each of 4,253 size-maximum partitions that are not sigma-minimum, 68,406 moves looked at. Lemma 6(a) after a move and F6 after a tie never fired in the test (dense graphs), so the test does not exercise them; they are the same statements as the model facts 6a and F6. Decides I 4 of the K2 computation, and II 13, II 62 a second way. 2026-12-19 evening: referee report 7 (research/swap/agents/referee/REPORT7_NOGOODS.md) found four unsound clause constructions in hist.py (absent ghost or pool vertex as a mover; edge between two re-homed hidden floats; non-edges inside P3 of a tie view; a cache key without the moment), each demonstrated on a true partition of a real graph. Fixed the same day; clause self-test research/swap/hist/clause_selftest (0 of about 130,000 clauses falsified after the fix, 3,979 of 18,756 before). Refutations that needed cuts and were computed before the fix must be re-run before they are cited."
  },
  {
   "slug": "lemma6a-colouring",

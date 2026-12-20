@@ -1,0 +1,24 @@
+(0, 0, 0, 0) INFEASIBLE INFEASIBLE
+(0, 0, 0, 1) INFEASIBLE INFEASIBLE
+(0, 0, 1, 0) SAT SAT
+(0, 0, 1, 1) INFEASIBLE INFEASIBLE
+(0, 1, 0, 0) SAT SAT
+(0, 1, 0, 1) SAT SAT
+(0, 1, 1, 0) SAT SAT
+(0, 1, 1, 1) INFEASIBLE INFEASIBLE
+(1, 0, 0, 0) INFEASIBLE INFEASIBLE
+(1, 0, 0, 1) SAT SAT
+(1, 0, 1, 0) SAT SAT
+(1, 0, 1, 1) SAT SAT
+(1, 1, 0, 0) INFEASIBLE INFEASIBLE
+(1, 1, 0, 1) SAT SAT
+(1, 1, 1, 0) INFEASIBLE INFEASIBLE
+(1, 1, 1, 1) INFEASIBLE INFEASIBLE
+free SAT
+CLEAN (consistent candidate) 6s
+CLEAN (consistent candidate) 7s
+cegar (0, 0, 1, 0) CLEAN CLEAN
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 0s
+round 0 INFEASIBLE | exchange nogoods 0 (virtual moves 0) | catalogue nogoods 0 | 0s
+cegar (0, 1, 1, 1) INFEASIBLE INFEASIBLE
+DISAGREEMENTS 0

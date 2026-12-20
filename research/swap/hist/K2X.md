@@ -1,10 +1,11 @@
 # K2 clubs with long cycles allowed: a club-local recomputation (2026-12-18, night)
 
-Status: **computed with one implementation (`k2x.py` on `hist.py`), read by nobody**; the reduction to cases in §1
-and the splits into sub-cases in §9 are argued by hand. After the third pass (§9, 19 December) **all 189 cases are
-refuted** (20 were left after the first pass, §3; 5 after the second, §8). "CLEAN" means a candidate structure that
-satisfies every encoded fact; it is not a graph. "Refuted" means the constraint model has no solution; it is not a
-proof that a person has checked.
+Status: **computed with one implementation (`k2x.py` on `hist.py`), read by agents only, by no person**; the
+reduction to cases in §1 and the splits into sub-cases in §9 are argued by hand. **All 189 cases are refuted**, and
+the whole computation was re-run on 19 December with the engine as corrected after two referee reports (§11:
+`logs/k2x_final4_A.log`, `_B.log`). The earlier logs (§3, §8, §9) come from an engine with unsound clauses and must
+not be cited for a case that needed cuts. "CLEAN" means a candidate structure that satisfies every encoded fact; it
+is not a graph. "Refuted" means the constraint model has no solution; it is not a proof that a person has checked.
 
 Why: `docs/K2_CLUB_LEMMA9P.md` proves that no K2 club of P3 is exhausted only if every active component of P3 is a
 triangle, and its code is lost. Path clubs are now handled separately (`CANONICAL.md`, Theorem T′), so long cycles
@@ -378,7 +379,8 @@ been listed (the third activation of C), not a deeper search.
   `logs/float_selftest2.log` (0 disagreements), `logs/hist_selftest2.log` (no false report).
 * All 33 sub-cases of (h) and (j) other than the four "variant i, no listed role in C" runs were re-run with the
   final code in one go: 33 of 33 refuted (`logs/k2x_final3.log`).
-* The 189 cases have not been re-run as a whole with today's engine. The 184 earlier refutations do not use
+* The 189 cases were re-run as a whole with the corrected engine: §11.
+* (Superseded:) at the time of §9 the 189 cases had not been re-run as a whole. The 184 earlier refutations do not use
   virtual moves and stand as they were; more facts can only refute more.
 
 ## 10. Referee report (agent, 2026-12-19; `../agents/referee/REPORT6_K2.md`)
@@ -402,3 +404,47 @@ only partly), Lemma 6(a) and where it is applied, the hand proof of §9(j), or t
 (`nogood_lits`, `sigma_violations`, `tf_lits`, `vm_lits` in `hist.py`). I 4 and the 31 base cases that are not
 refuted at round 0 depend on it; 151 of the 182 base refutations of `logs/k2x_final2.log`, and all sub-cases of
 §9(j), are at round 0 and do not. Status stays "computed, case splits argued; read by one agent, by no person".
+
+## 11. The clauses were unsound in four places; corrected engine, full re-run (19 December, evening)
+
+**Referee report 7** (`../agents/referee/REPORT7_NOGOODS.md`) audited what nobody but the author had read: how a
+violation found in a witness is turned into a clause. It built a differential test (true partitions of graphs that
+are not 8-colourable; a witness is a true configuration after 1–4 random changes; every clause derived from the
+witness must hold on the true configuration) and found **four unsound constructions**, each shown on a real graph:
+
+| | What was wrong | Could affect |
+| --- | --- | --- |
+| A, A′ | a ghost or a pool vertex taken into P3 was not required to exist, so the clause asserted "this vertex exists" | every run with exchange clauses and ghosts or pool vertices |
+| B | two hidden floats taken out of P3 into the same 3-part: the edge between them was not in the clause | runs with floats |
+| C | after a tie exchange, the non-edges inside P3 of the new partition were treated as constants | runs with tie closure (§8(a)) |
+| D | a cache key without the moment (found by reading) | only `HIST_VM=2` and above |
+
+The author reproduced it: with the engine as it was, 3,979 of 18,756 clauses are falsified by a true configuration;
+with the corrected engine, 0 of 43,183, and 0 of 89,409 in two later runs (`clause_selftest/`,
+`logs/clause_selftest.log`). All five are fixed in `hist.py` (the same omission A′ in the older `twinall/xch.py`
+too). The fix is tested, not proved. The other self-tests are unchanged (`logs/tie_selftest3.log`,
+`logs/vm_selftest2.log`, `logs/float_selftest3.log`).
+
+**Full re-run with the corrected engine** (`k2x_final4.sh`; this engine also has the ghost fix of §10, F6 in every
+view and virtual moves):
+
+| What | Result | Log |
+| --- | --- | --- |
+| base model, all cases except the seven below (33 + 70 + 79 = 182) | 182 of 182 refuted | `logs/k2x_final4_I.json`, `_II.json`, `_III.json` |
+| I 4 (virtual moves) | refuted, 110 s | `logs/k2x_final4_A.log` |
+| I 32, II 17, II 62 with the activation in between before the second entry (`MID=1`) | refuted | `_A.log`, `_B.log` |
+| III 15 with all neighbours of the entrants named | refuted at round 0, 165 s | `_A.log` |
+| I 8: 3 sub-cases of §9(h), 2 of §9(j) | all refuted | `_A.log` |
+| II 13: 5 sub-cases of §9(h) (the first by virtual moves, 252 s), 2 of §9(j) | all refuted | `_B.log` |
+| II 62: 9 sub-cases of §9(h), 4 of §9(j) | all refuted | `_B.log` |
+| II 17: 5 sub-cases of §9(h), 5 of §9(j) | all refuted | `_B.log` |
+
+So **189 of 189**, now in one run with one engine. Note that with virtual moves in the engine the base model alone
+refutes 182 cases (it was 137 at round 0 and 32 after cuts in the first pass); how many of these now need a cut was
+not counted.
+
+What the referees have and have not covered, together: the reduction to 189 cases and the splits (report 6 K2);
+the hand inputs (report 6 L9); the model half of the engine (report 6 K2); the clause half (report 7, by test and
+by reading). Not covered by anyone: the catalogue of reducible configurations and its matcher (taken as given by
+report 7); a second implementation; anything with more than one moment in the clause test; and no person has read
+any of it.
