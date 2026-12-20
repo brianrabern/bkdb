@@ -1,6 +1,7 @@
 # Lean
 
-**Status on 19 December 2026: the four files in `BK/` compile with no error and no `sorry`** (`check.log`).
+**Status on 20 December 2026: the six files in `BK/` compile with no error and no `sorry`** (`check.log`).
+**The theorem χ = Δ = 9 ⇒ K6 is not proved in Lean.** What is checked is listed below; what is missing is listed after it.
 Checker: Lean 4, core only (no Mathlib), built here from the source of `leanprover/lean4` at tag v4.37.1; the binary
 that checked them is that tree's bootstrap compiler ("stage0", reports version 4.37.0-pre) with the `Init` library
 it compiled. The same proofs compile with the official Lean 4.31.0 toolchain as the Konigsberg entry
@@ -25,6 +26,12 @@ Axioms used by the theorems: `propext`, `Classical.choice`, `Quot.sound` (the st
 | | `BK.no_lower0`, `no_lower1`, `no_lowerb` | no exchange lowers the number of edges inside parts (finiteness as `DFin`) |
 | | `BK.nbr_le_two_0`, `nbr_le_two_1`, `nbr_le_one_b` | a neighbour of u in a 3-part where u has at most three neighbours has at most two neighbours in that part (bipartite part: two, one): the first step of Lemma 4(1) |
 | | `BK.pb_nbrs_two_0`, `pb_nbrs_two_1` | every vertex of a 3-part has two neighbours in the bipartite part |
+| `BK/Witness.lean` | `BK.View.join` | **(J)** of `docs/K2_HAND.md`: a view (one uncoloured vertex, three properly coloured sets) with at most four neighbours in a 3-part, two of them in a K3 that is a whole component, is adjacent to the third |
+| | `BK.View.pair`, `View.pair_of_adj` | **(P), Pairing**: a view whose neighbours in the bipartite part are among e, y, where {e, v} is a whole component of that part, is adjacent to v |
+| | `BK.View.six_Sb`, `View.six_Sb'` | **6-S(b)**, both colouring steps; the degree count of the note is a hypothesis (a disjunction) |
+| | `BK.lemma_S` | **Lemma S, the witness lemma**, snapshot form: static adjacencies of the two K4s and the entry, four views (g at m2; v between; v and e after the entry) ⇒ {e, v, n, g, r, w} is a K6 |
+| | `BK.lemma_S'`, `lemma_K`, `lemma_X`, `lemma_D4` | Lemma S′; Lemma K (also Proposition III and §2 (i), (iii) j = 2); Lemma X = Lemma X2 (also §3a); the K6 behind D4: same form |
+| | `BK.Graph.hasClique_of_isK6` | six pairwise adjacent vertices are a clique of size 6 in the sense of `K6Statement.lean` |
 | `BK/K6Statement.lean` | `BK.K6Statement`, `BK.BK9Statement` | the target statements for graphs on `Fin n`, as definitions. **Not proved.** `BK.k6_of_bk9` (the second implies the first) is a sanity lemma |
 
 In `Exchange.lean` sizes are compared by injections (`Emb A B`: A injects into B), so no counting and no Mathlib
@@ -32,13 +39,26 @@ is needed; `IsMin` is the size-first minimum in that form, and finiteness enters
 self-map of a subset is onto it). For a finite graph this is the minimum of the notes; that equivalence is not
 formalised. Lemma 4 itself is an input to the virtual move, not proved. The same text is the library folder
 `formal/Konigsberg/Areas/Coloring/Mozhan` of the Konigsberg repository, where the pinned Lean 4.31.0 toolchain
-builds it and the axiom gate covers 17 of its theorems (CI on `48e3ed4`, 20 December 2026 UTC).
+builds it and the axiom gate covers 17 of its theorems (CI on `48e3ed4`, 20 December 2026 UTC). `Witness.lean` is
+`Mozhan/Witness.lean` there, with a Mathlib form of Lemma S (`lemma_S_simpleGraph`: not 8-colourable and the four
+views ⇒ not `CliqueFree 6`); CI result: see `docs/STATUS.md`, last Lean entry.
 
 The first three files are the colouring facts that need no minimality. The proof of 6(a) is simpler than the one in
 `research/swap/hist/K2X.md` §9(f): the triangle keeps its colours, u takes the colour of x3, and everywhere else in
 P one pair of colours is exchanged; the number of colours is arbitrary.
 
 `lemma6a_z3.py` (Z3, log `lemma6a_z3.log`) checks the statements of `Lemma6a.lean` a second way, as SMT queries.
+
+**What "snapshot form" means.** Each K6 lemma of `Witness.lean` takes as hypotheses (a) the adjacencies that the
+history gives directly (K4-mates, an entry into a K2 component) and (b) a few *views*: for a named vertex, a
+partition of the other vertices into three properly coloured sets with a named K3 or K2 whole component and a
+degree bound. From these it derives the K6 with no further input. That the views exist with these properties at
+the moments the note names is **not** checked: it is the move sequence and Lemma 4. So these theorems check the
+last step of each K6 in `docs/K2_HAND.md` (which adjacencies follow from which views), not the K2 lemma.
+`BK/WitnessSanity.lean` checks that the hypotheses of `lemma_S`, `lemma_S'`, `lemma_K`, `lemma_X` and
+`lemma_D4` are jointly satisfiable (in K9, which has no colouring with 3 + 3 + 2 colours: `noCol9`), and that
+(J) fails without the hypothesis that the graph is not 8-colourable. So no lemma holds for lack of models; that
+is all it shows.
 
 ## What is NOT checked: everything else
 
@@ -51,9 +71,16 @@ A Lean proof of χ = Δ = 9 ⇒ K6 would need all of this, and none of it exists
 3. The move sequence: moves keep the potential, each vertex moves once, clubs, activations, the start convention,
    the rules and that they can be followed together.
 4. Proposition L9 (3-part clubs) and Theorem T′ (path clubs): hand arguments of several pages each.
-5. The K2-club step: a computation over 189 cases with hand case splits. In Lean it needs either a proof by hand of
-   every case, or the reduction to the constraint models proved correct plus a checked certificate of infeasibility
-   for each model (the present solver, CP-SAT, gives none).
+5. The K2-club step. There is now a hand argument for every case (`docs/K2_HAND.md`); `Witness.lean` checks its
+   tools (J), (P), 6-S(b) and its K6 lemmas in snapshot form. Missing: the case analysis of §2–§3c (the ledgers of
+   e1 and b, which count neighbours part by part and use "exactly three neighbours in a 3-part form a K3 whole
+   component", Lemma 4(2)); appendices A, A′, B; and the link from a move sequence to the views.
 
 Steps 2–4 need finite sets and cardinalities, so Mathlib; it could not be fetched here (its cache host is not on
-the network allowlist).
+the network allowlist). Konigsberg's CI does build with Mathlib (about three minutes a run), so Mathlib work is
+possible through that repository, one push at a time.
+
+Rough size of what is missing, as an estimate and not a plan with dates: the move sequence and its invariants
+(item 3) are a new development of a few thousand lines; Lemma 4 needs Brooks' theorem for Δ ≤ 3, which Mathlib
+does not have; Proposition L9, Theorem T′ and the K2 case analysis are about fifteen pages of dense hand
+argument. Nothing here suggests the Lean proof of the theorem can be finished in days.

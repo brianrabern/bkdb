@@ -1396,7 +1396,7 @@
    "research/swap/agents/implementer/oracle/out/S_III1.log"
   ],
   "source": "this project, 2026-12-20",
-  "notes": "Argued by the author, read by nobody. No exit, coincidence or pattern is used. Consistency check in the second implementation (stage 2 facts, K6 clause removed, 'g2 unmoved at m2' added, 78 cases with j = 1): six-clique forced in 11, hypothesis infeasible in 57, g2 moved by the case in 10, never satisfiable with a non-edge. That check cannot confirm the proof. 2026-12-20: read line by line by an independent agent (research/swap/agents/referee/REPORT8_K2HAND.md): no error and no missing case found; four wording errors and three presentation gaps, all repaired in the text. A model agent's reading, not a person's: status stays argued."
+  "notes": "Argued by the author, read by nobody. No exit, coincidence or pattern is used. Consistency check in the second implementation (stage 2 facts, K6 clause removed, 'g2 unmoved at m2' added, 78 cases with j = 1): six-clique forced in 11, hypothesis infeasible in 57, g2 moved by the case in 10, never satisfiable with a non-edge. That check cannot confirm the proof. 2026-12-20: read line by line by an independent agent (research/swap/agents/referee/REPORT8_K2HAND.md): no error and no missing case found; four wording errors and three presentation gaps, all repaired in the text. A model agent's reading, not a person's: status stays argued. 2026-12-20: the last step (which adjacencies follow from which views) is Lean-checked in snapshot form (lean-witness-layer); the existence of the views is not."
  },
  {
   "slug": "k2-lemma-by-hand",
@@ -1460,5 +1460,19 @@
   ],
   "source": "referee agent, 2026-12-20",
   "notes": "Not checked by it: Lemma 4 under size-first, existence of a rule-following sequence, Proposition L9, Theorem T', SENDER section 4 for L >= 4. The main session re-read sections 1a to 3c line by line the same day and also found no error (same author, weak evidence). No person has read any of it."
+ },
+ {
+  "slug": "lean-witness-layer",
+  "status": "computer-verified",
+  "statement": "Checked by the Lean kernel (core Lean, no Mathlib; lean/BK/Witness.lean, 20 December 2026): the tools (J) (Lemma 6(a) with the count), (P) Pairing and 6-S(b) (both colouring steps, the degree count as a hypothesis) for a view (one uncoloured vertex, three properly coloured sets); and, from static adjacencies plus views, the K6 of Lemma S, Lemma S', Lemma K, Lemma X = X2 and D4 of docs/K2_HAND.md. lean/BK/WitnessSanity.lean: the hypotheses of these five lemmas are jointly satisfiable (K9) and (J) fails without non-8-colourability.",
+  "depends": [],
+  "files": [
+   "lean/BK/Witness.lean",
+   "lean/BK/WitnessSanity.lean",
+   "lean/check.log",
+   "lean/README.md"
+  ],
+  "source": "lean/check.sh with the Lean built here from source (stage0 of v4.37.1); the same text builds in Konigsberg CI with Lean 4.31.0 and Mathlib (Mozhan/Witness.lean, lemma_S_simpleGraph), see docs/STATUS.md",
+  "notes": "This is NOT a Lean proof of the K2 lemma, still less of K6 at Delta = 9. The existence of the views with the stated properties (the move sequence, Lemma 4 under size-first, the case analysis of K2_HAND sections 2 to 3c, appendices A, A', B) is not formalised. Statements not read by a person."
  }
 ]
