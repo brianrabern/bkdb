@@ -261,3 +261,65 @@ What it says:
 outside vertices with three neighbours, the rest with one or two, and few edges among them. A contradiction has
 to use vertices at distance two from Q, or a global argument (Kempe chains, or the contraction lemma for
 mules). That is step 5, not started.
+
+## 10. Rabern's papers again: why the K7 fractures, and a different place to stand (20 December, evening)
+
+Sources are **quoted** from abstracts, extracts and machine readings of the PDFs; statements marked **argued** are
+ours. None of this is a proof of anything new.
+
+**Diagnosis.** §9 shows the first neighbourhood of the K7 cannot be reduced by lists, and a kernel count (below)
+shows the second neighbourhood must have at least about 3.5 vertices per outside neighbour. Around the K7 the
+graph branches. An argument that stays local keeps splitting into cases for that reason, and the maximum-edge
+normalisation removes the one thing the classical recolouring lemmas need: vertices of degree 8.
+
+**(a) Drop one level and get a low vertex for free.** Rabern, "Coloring graphs with dense neighborhoods"
+(arXiv 1209.3646), Theorem 4.4 (quoted): every graph with χ ≥ Δ = k ≥ 9 contains K_k or an **irregular** critical
+subgraph with χ = Δ = k − 1. The proof: take v in no (k − 1)-clique, colour G − v, delete a colour class T, and
+take a critical subgraph F of G − T through v; there v has degree k − 2. His Conjecture 4.5: every critical
+graph with χ ≥ Δ = 8 is regular. **So the conjecture at Δ = 9 follows from: no irregular critical graph with
+χ = Δ = 8.** We do not know whether that is easier, or even true; the only known critical graph with
+χ = Δ = 8 and no K8 was regular when he wrote.
+What it buys (argued): in F the vertex v is low, so every 7-colouring of F − v splits into (3,4) with v tight
+on both sides, and at an optimal split v lies in a K4 and a K5 that together are its whole neighbourhood in F.
+If the three vertices of the K4 other than v are low in F, the shuffle lemmas of Kostochka–Rabern–Stiebitz
+(equal neighbourhoods after swapping low vertices) join the two cliques into a K8 through v, which v was
+chosen to avoid. So some neighbour of v in F has degree 8 in F: degree 9 in G, exactly one neighbour in T.
+This is the same object as the "exact" vertices of §2, now with a distinguished low vertex next to them.
+
+**(b) Kernel magic instead of case analysis.** Kierstead–Rabern, "Extracting list colorings from large
+independent sets" (arXiv 1512.08130), with the Kernel Lemma and the orientation lemma of Rabern's short proof of
+Brooks' theorem (arXiv 1205.3253), all quoted. In the form needed here (argued from those two lemmas): if H is
+an induced subgraph, A ⊆ V(H) is independent and at least 2|H| edges of H have an end in A, then some
+non-empty induced subgraph of H can be coloured from lists of size d − 1. For a vertex-critical G with χ = 9 and
+Δ ≤ 9 this gives, with no cases:
+* for every independent set A and every set B disjoint from it, e(A, B) < 2|A| + 2|B|;
+* α(G) < 2n/9 (with the reported α ≥ n/8, the independence number is pinned between n/8 and 2n/9);
+* every independent set A of degree-9 vertices has more than 3.5|A| neighbours, and the vertices with three or
+  more neighbours in A carry fewer than 2|A| edges beyond two each.
+At the K7: if the outside neighbours N are pairwise non-adjacent, the second neighbourhood has more than
+3.5|N| − 7 ≥ 24 vertices.
+
+**(c) A stable set through every largest clique.** Rabern, "On hitting all maximum cliques with an independent
+set", and King's improvement (from memory; threshold ω > 2(Δ + 1)/3, which is ω ≥ 7 at Δ = 9). In the reported
+minimal counterexample ω is 7 or 8, so such a set exists; taking it as T in (a) gives F with clique number at
+most ω − 1.
+
+**(d) The pieces have names.** Galindo–McDonald (arXiv 2408.12693, quoted): a vertex-critical graph with
+χ = Δ = 9 containing none of their structures F, R1, S contains K3 ∨ E6. A 9-mule contains no K3 ∨ E6 (§9). **So
+every 9-mule contains F, R1 or S.** R1 and S need vertices of degree 8, of which a maximum-edge mule has at most
+eight, in a clique; F has six vertices of degree 9. Their figure was not readable by machine; the definitions
+should be compared with the pieces the K7 attack breaks into.
+
+**(e) Two toolkits that pull opposite ways.** The mule lemmas (add an edge, contract an independent set) want
+as many edges as possible. The shuffle lemmas (Mozhan, Kostochka–Rabern–Stiebitz, Cranston–Rabern,
+Galindo–McDonald) want vertices of degree 8. (a) is the one construction found here that keeps the mule and
+still produces a low vertex.
+
+**Proposed order of work.**
+1. State and check in Lean the reduction of (a) for the minimal counterexample: the vertex v, the class T
+   (through every largest clique if (c) is available), the critical graph F, and the K4 + K5 at v.
+2. In F, run the (3,4) shuffle from v using the reported facts about G (the K7, at most three outside
+   neighbours per K7 vertex, lows of G in a clique). The question at each swap is only whether the swapped
+   vertex has one neighbour in T or two.
+3. Put the kernel inequality of (b) in Lean (it is short) and use it wherever a case split is tempting.
+4. Compare the fracture pieces with F, R1, S of (d).
