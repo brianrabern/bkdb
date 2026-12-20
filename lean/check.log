@@ -1,0 +1,21 @@
+Lean (version 4.37.0-pre, commit 3d8d33beb365fc2f102e85d2bf969da0ff0fdb2d, Release)
+Lemma6a.lean: exit 0, errors 0, sorry 0
+'BK.lemma_6a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.extend_colouring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Static.lean: exit 0, errors 0, sorry 0
+'BK.extend_two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.extend_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.extend_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+K6Statement.lean: exit 0, errors 0, sorry 0
+'BK.k6_of_bk9' depends on axioms: [propext]
+Exchange.lean: exit 0, errors 0, sorry 0
+'BK.virtual_move0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.virtual_move1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.triangle_exch_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.nbr_le_two_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.nbr_le_two_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.nbr_le_one_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.pb_nbrs_two_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.pb_nbrs_two_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL CHECKED
