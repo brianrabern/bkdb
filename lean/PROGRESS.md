@@ -14,8 +14,8 @@ that are still `sorry`. The proof in words is `lean/PROOF.md`.
 | --- | --- | --- |
 | `critical` | **proved** | A2 |
 | `partition` | **proved** (`Partition.lean`: `exists_isMin`, `start_fits`; `Skeleton.lean`: `walk0`) | A3 |
-| `structure_lemma` | sorry | A4 |
-| `shuffle` | proved from `Walk.extend` (**proved**) and `move_exists` (sorry) | A5 |
+| `structure_lemma` | sorry (Lemma 4 proved: `shape_of`; assembly left) | A4 |
+| `shuffle` | **proved** (`Walk.extend`, `Run.move_exists`) | A5 |
 | `supply` | proved from the next three | |
 | `no_exhaust_three` | sorry | B2 |
 | `no_exhaust_edge` | sorry (witness case and the sender's structure proved in `Sender.lean`) | B1 |
@@ -24,8 +24,12 @@ that are still `sorry`. The proof in words is `lean/PROOF.md`.
 | `too_long` | **proved** | |
 | `k6_at_nine` | proved from the above | C1 |
 
-**5 `sorry` left at this level** (`structure_lemma`, `move_exists`, three `no_exhaust_*`). Each will be split into
-its own lemmas before it is filled.
+**4 `sorry` left at this level** (`structure_lemma`, three `no_exhaust_*`). `move_exists` is proved (`Move.lean`).
+Lemma 4 is proved (`Brooks.lean`, `Lemma4.lean`: `shape_of`); what `structure_lemma` still needs is the
+assembly: the fields `good`, `deg4`, `deg2`, `tri` of `Hist` from `shape_of`, `reg`, the degree bound and rule S3F.
+
+**20 December 2026: K6 at Δ = 9 has a complete Lean proof by another author and another route**
+(`docs/EXTERNAL_K6.md`). What follows is the state of the club argument only.
 
 Two kinds of object: a `Walk` is the bare sequence (positions, moves, optimality, rules); a `Hist` is the
 sequence decorated with Lemma 4. `structure_lemma` is the only bridge, so Lemma 4 is proved once. The rules are

@@ -14,12 +14,14 @@ printf '\n#print axioms BK.noCol9\n' > "$tmp/ax_WitnessSanity"
 printf '\n#print axioms BK.Hist.club_after\n#print axioms BK.Hist.lemma_S\n#print axioms BK.Hist.lemma_S_consec\n#print axioms BK.Hist.lemma_S'"'"'\n#print axioms BK.Hist.lemma_X\n#print axioms BK.Hist.lemma_K\n#print axioms BK.Hist.prop_III\n' > "$tmp/ax_History"
 printf '\n#print axioms BK.hist9\n' > "$tmp/ax_HistorySanity"
 printf '\n#print axioms BK.critical\n#print axioms BK.Walk.extend\n#print axioms BK.walk0\n#print axioms BK.too_long\n' > "$tmp/ax_Walk"
+printf '\n#print axioms BK.chain\n#print axioms BK.brooks3\n' > "$tmp/ax_Brooks"
+printf '\n#print axioms BK.reg\n#print axioms BK.crit_of\n#print axioms BK.k4\n#print axioms BK.shape_of\n' > "$tmp/ax_Lemma4"
 printf '\n#print axioms BK.rot\n#print axioms BK.fit_K4\n#print axioms BK.fit_cycle\n#print axioms BK.move_choice\n#print axioms BK.Run.move_exists\n' > "$tmp/ax_Move"
 printf '\n#print axioms BK.Hist.loc_after\n#print axioms BK.Hist.club_not_act\n#print axioms BK.Hist.club_before\n#print axioms BK.Hist.k4_of_send\n#print axioms BK.Hist.club_step\n#print axioms BK.Hist.club_absorb\n#print axioms BK.Hist.club_persist\n#print axioms BK.Hist.arrival\n' > "$tmp/ax_Dynamics"
 printf '\n#print axioms BK.Hist.witness_structure\n#print axioms BK.Hist.witness_K6\n#print axioms BK.Hist.witness_K6'"'"'\n#print axioms BK.Hist.sender_idle_or_once\n' > "$tmp/ax_Sender"
 "$LEAN" --version
 cd "$tmp" || exit 1
-for f in Lemma6a Static K6Statement Exchange Partition Witness WitnessSanity History Dynamics Sender HistorySanity Walk Move; do        # later files import earlier ones: their .olean come first
+for f in Lemma6a Static K6Statement Exchange Partition Witness WitnessSanity History Dynamics Sender HistorySanity Walk Move Brooks Lemma4; do        # later files import earlier ones: their .olean come first
   cat "ax_$f" >> "BK/$f.lean"
   LEAN_PATH="${LEAN_PATH:+$LEAN_PATH:}$tmp" "$LEAN" -o "BK/$f.olean" "BK/$f.lean" > "$f.out" 2>&1; e=$?
   n=$(grep -c "error" "$f.out"); s=$(grep -c "sorry" "$f.out")

@@ -61,4 +61,23 @@ Sender.lean: exit 0, errors 0, sorry 0
 'BK.Hist.sender_idle_or_once' depends on axioms: [propext, Classical.choice, Quot.sound]
 HistorySanity.lean: exit 0, errors 0, sorry 0
 'BK.hist9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Walk.lean: exit 0, errors 0, sorry 0
+'BK.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Walk.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.walk0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.too_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+Move.lean: exit 0, errors 0, sorry 0
+'BK.rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.fit_K4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.fit_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.move_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.Run.move_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Brooks.lean: exit 0, errors 0, sorry 0
+'BK.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.brooks3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemma4.lean: exit 0, errors 0, sorry 0
+'BK.reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.crit_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.k4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BK.shape_of' depends on axioms: [propext, Classical.choice, Quot.sound]
 ALL CHECKED
