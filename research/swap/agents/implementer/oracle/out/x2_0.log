@@ -1,0 +1,30 @@
+II-51 II j=2 a->0 b->0 - | F6a:ok F6b:ok S':hypothesis infeasible | 3s
+II-53 II j=2 a->0 b->0 g2=S w1=a | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-55 II j=2 a->0 b->0 g2=S w1=a w2=b | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-57 II j=2 a->0 b->0 g2=S w2=b | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-59 II j=2 a->0 b->0 w1=S w2=S | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-61 II j=2 a->0 b->0 w1=a w2=S | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-63 II j=2 a->0 b->0 w1=b | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-65 II j=2 a->0 b->0 w2=S | F6a:ok F6b:ok S':hypothesis infeasible | 2s
+II-67 II j=2 a->0 b->1 - | F6a:ok F6b:ok S':hypothesis infeasible | 5s
+II-69 II j=2 a->0 b->1 g2=S w1=a | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-71 II j=2 a->0 b->1 g2=S w2=S | F6a:ok F6b:ok S':hypothesis infeasible | 2s
+II-73 II j=2 a->0 b->1 w1=S w2=S | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-75 II j=2 a->0 b->1 w1=a w2=S | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-77 II j=2 a->1 b->0 - | F6a:ok F6b:ok S':hypothesis infeasible | 4s
+II-79 II j=2 a->1 b->0 a=S g2=S | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-81 II j=2 a->1 b->0 a=S g2=S w2=b | F6a:ok F6b:ok S':forced | 3s
+II-83 II j=2 a->1 b->0 a=S w1=S w2=S | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-85 II j=2 a->1 b->0 a=S w1=b w2=S | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-87 II j=2 a->1 b->0 a=S w2=b | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-89 II j=2 a->1 b->0 g2=S w2=S | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-91 II j=2 a->1 b->0 w1=S | F6a:ok F6b:ok S':hypothesis infeasible | 2s
+II-93 II j=2 a->1 b->0 w1=b | F6a:ok F6b:ok S':forced | 7s
+II-95 II j=2 a->1 b->0 w2=S | F6a:ok F6b:ok S':hypothesis infeasible | 2s
+II-97 II j=2 a->1 b->1 - | F6a:ok F6b:ok S':hypothesis infeasible | 3s
+II-99 II j=2 a->1 b->1 a=S g2=S | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-101 II j=2 a->1 b->1 a=S w1=S | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-103 II j=2 a->1 b->1 a=S w2=S | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-105 II j=2 a->1 b->1 g2=S w2=S | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+II-107 II j=2 a->1 b->1 w1=S w2=S | F6a:ok F6b:ok S':hypothesis infeasible | 1s
+TOTAL {'F6 ok': 58, "S' empty": 27, "S' forced": 2}

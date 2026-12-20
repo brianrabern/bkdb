@@ -490,8 +490,9 @@ CEGAR loop and keeps the facts, the hidden-bipartite check, K6 and the catalogue
 So the K2 lemma is, for 178 of the 189 cases, Lemma 4, Lemma 6(a), the counts 3 + 4 + 2 and ω ≤ 5; the
 catalogue matters for 4 cases here and for none in the second implementation.
 
-**(d) By hand.** `docs/K2_HAND.md` (argued, unread): patterns I and III completely and pattern II for j = 1,
-and part of pattern II for j = 2, 149 of the 189 cases, each ending in an explicit K6 or a count contradiction;
-open by hand are 40 cases of pattern II with j = 2. The organising lemma (Lemma S there): if the K4 that sends the second of two mates has another
-member that never moved, the K2 component it enters is joined to that K4. What is left after it is a club at
-its third activation. Five of the seven cases of (c) are covered.
+**(d) By hand.** `docs/K2_HAND.md` (argued by the author in one day, read by nobody): a hand argument for
+every case. The reduction: two of the three entrants are K4-mates sent by one club R. Lemma S: if the K4 that
+sends the second mate has another member that never moved, the K2 component it enters is joined to that K4 (K6);
+no exits, coincidences or patterns. Otherwise R is at its third activation, and the three patterns are done by
+the ledger of a vertex that sits in three triangles, each case ending in an explicit K6 or a count
+contradiction. If that note is right, this computation is a check of it and no longer an input to the K6 claim.

@@ -1351,7 +1351,7 @@
  {
   "slug": "k2-pattern-I-by-hand",
   "status": "argued",
-  "statement": "By hand, in the club-local setting of K2X.md (two of the three entrants of a K2 club are K4-mates sent by one club R): Proposition I (mates first and second), Proposition III with section 3a (mates second and third) and section 3b (mates first and third, R not active between its two sends) each end in an explicit K6 or a count contradiction. For mates first and third with R active between its two sends (pattern II, j = 2): exits (0,1), and every case in which a or b is the arrival in between (Lemma S': Z joined to R's first K4). Open by hand: pattern II, j = 2, exits (0,0) with a not that arrival, (1,0) with b not that arrival, (1,1).",
+  "statement": "By hand, for R at its third activation (the case Lemma S leaves): mates first and second (Proposition I), second and third (Proposition III, section 3a), first and third with R not active in between (section 3b) and with R active in between (section 3c: Lemma S', F6, 6-S(b), Lemma X2, the ledgers of e1 and b). Each case ends in an explicit K6 or a count contradiction.",
   "depends": [
    "ping-pong-k6",
    "lemma6a-colouring",
@@ -1362,7 +1362,7 @@
    "docs/K2_HAND.md"
   ],
   "source": "this project, 2026-12-19/20",
-  "notes": "Argued by the author in two sittings, read by nobody. Tools: views, Lemma 4(1),(2),(5), Lemma 6(a), Pairing, club dynamics, D4, the ledger of e1, and the implementer's appendices A, A' (re-read). Covers 149 of the 189 cases of k2x.py (I: 36; III: 80; II with j = 1: 17; II with j = 2: 16); 40 open. Five of the seven cases that needed exchange cuts in the engine. First version had an empty case (corrected)."
+  "notes": "Argued by the author in one day, read by nobody; a case analysis by exits with nested sub-cases; one empty case was found in a first version. Tools tested for consistency in the second implementation and not refuted (lemmaS.py, x2checks.py); no test checks completeness of the cases or a line of the proofs."
  },
  {
   "slug": "k4-three-common-neighbours",
@@ -1396,5 +1396,24 @@
   ],
   "source": "this project, 2026-12-20",
   "notes": "Argued by the author, read by nobody. No exit, coincidence or pattern is used. Consistency check in the second implementation (stage 2 facts, K6 clause removed, 'g2 unmoved at m2' added, 78 cases with j = 1): six-clique forced in 11, hypothesis infeasible in 57, g2 moved by the case in 10, never satisfiable with a non-edge. That check cannot confirm the proof."
+ },
+ {
+  "slug": "k2-lemma-by-hand",
+  "status": "argued",
+  "statement": "No K2 club is the first to be exhausted (size-first (3,3,2) partition of a 9-critical graph with Delta = 9 and omega <= 5, rule-following sequence): a hand argument with no computation. Two of the three entrants are K4-mates sent by one club R; Lemma S if R is at its second activation; the extremal analysis if at its third.",
+  "depends": [
+   "k2-witness-lemma",
+   "k2-pattern-I-by-hand",
+   "ping-pong-k6",
+   "lemma9-3part-all-partners",
+   "lemma6-transfer-K2",
+   "pairing-lemma",
+   "lemma6a-colouring"
+  ],
+  "files": [
+   "docs/K2_HAND.md"
+  ],
+  "source": "this project, 2026-12-20",
+  "notes": "A detailed claim, not a proof: one author, one day, unread. Inputs: Lemma 4 under size-first, Lemma 5(a), Lemma 6(a), Pairing, 6-S(b), D4 (from Proposition L9), the start convention, the reduction to mates (K2X.md section 1). The two computations (k2-club-local-long-cycles, k2-second-implementation) refute every case independently of this argument."
  }
 ]

@@ -5,10 +5,8 @@ read by nobody.** The two constraint engines (`research/swap/hist/k2x.py`, `rese
 refute the same cases, which is consistent with the arguments here and is not a check of them.
 Appendices A, A′ and B of the implementer's report are used; I re-read them line by line and found no gap.
 
-What this note does: it replaces most of the 189-case computation of `research/swap/hist/K2X.md` by short
-arguments that end in an explicit K6 or a count contradiction. **Patterns I and III are done completely, pattern II
-when the mates' club is not activated between its two sends (j = 1) and in part when it is (j = 2); 40 of the
-189 cases, all in pattern II with j = 2, are open by hand.**
+What this note does: it replaces the 189-case computation of `research/swap/hist/K2X.md` by short
+arguments that end in an explicit K6 or a count contradiction. **All three patterns are now argued by hand** (§4 says what that is worth).
 The organising statement is §1a: one lemma for all three patterns, and what is left after it.
 
 ## 1. Setting and tools
@@ -218,10 +216,16 @@ a joined {q2, c, c0} right after T1 and c0 left; at T1 the view e1 has q2, c in 
 * c = q1, c0 = q3: {q1, q2, q3} is a K3 whole component at m1; q1, q3 leave it unmoved, so in X1 o = q2, and
   w1 = q1 is in it too: Lemma X, **K6 = {e1, e3, g′} ∨ {q1, q2, q3}.** Otherwise Lemma S. ∎
 
-## 3c. Pattern II with j = 2 (X2): what is done
+## 3c. Pattern II with j = 2 (X2)
 
-R at m1 is {e1, e3, r, g2} with r the arrival and e3, g2 unmoved; w1 arrives at the activation A2 in between and
-g2 leaves, into P_1 (into P3 it would enter the component of e1 and be an entrant); w2 arrives at m2.
+R at m1 is {e1, e3, r, g2} with r the arrival and e3, g2 unmoved (both witnesses, each with its two P3-neighbours
+in one component). w1 arrives at the activation A2 in between and g2 leaves, into P_1, joining a club there. (Into P3 it would
+enter the component of e1. As second entrant: all three entrants come from R, excluded in `K2X.md` §1. As third:
+it is the second mate, sent at R's second activation with e3 as witness, Lemma S.) w2 arrives at m2. A2 is before or after T2.
+N(e1) = {e3, r, g2} ∪ {e2, q1, q2, q3} ∪ {a, b}; k is the number of q's that have moved to P_0 (never into P3).
+R′ = {r, w1, w2} at T3.
+
+Tools for this section.
 
 **Lemma S′ (two witnesses at the first send).** Let u, u′ be two members of R at m1 other than the mate e that is
 sent, both unmoved, and let D1 = {d, d′} be the K2 component e enters. If each of u, u′ has a neighbour in D1,
@@ -230,28 +234,98 @@ then D1 ∨ (R at m1) is a K6.
 for u′. In the triangle {e, d, d′} the views d, d′ have u, u′ in the K3 whole component left by e, so they are
 adjacent to its third vertex (J), and to e. ∎
 
-**Corollary.** In pattern II with j = 2, if a or b is the arrival w1, then **K6 = {a, b} ∨ {e1, e3, r, g2}**:
-w1 is adjacent to e3 and g2 in the K4 at A2.
+**(F6)** If a or b has two neighbours among e3, r, g2, then K6. (At T1 these three are a K3 whole component and
+a, b are views: two neighbours give all three (J); then e3 and g2 both have a neighbour in Z: Lemma S′.)
+In particular **a and b are not arrivals at R** (an arrival is adjacent to e3 and r), or K6.
 
-**(0,1).** a → P_0, b → P_1. If a = w1, the corollary. Otherwise a sits in P_0 outside R from T1 on, and we show
-g2 ~ b; then g2 ~ a (P), and at A2 the K4-member g2 has a and its three mates in P_0, four in its own part:
-impossible. Ledger of e1, with k the number of q's that have moved to P_0:
-* A2 after T2. At T2, e1 has e3, r, g2, a in P_0. At T3 it has r, a and k q's in P_0, k ∈ {1, 2}, and g2, b and
-  the other q's in P_1. k = 1 would make {r, a, q} a K3 whole component containing r, so a ∈ R: no. k = 2:
-  {g2, b, q} is a K3 whole component, g2 ~ b.
-* A2 before T2. At T2, P_0 has e3, r, a and k q's. k = 0 puts a in the component of e3: no. So k ≥ 1 and at T3,
-  as before, k = 2 and {g2, b, q} is a K3 whole component: g2 ~ b.
+**(G)** If g2 is adjacent to a or b, it is adjacent to both (P), and then neither may sit in P_0 outside R while
+g2 is still in R: at A2 the K4-member g2 has exactly its three mates as neighbours in P_0.
 
-**Open by hand:** (0,0) with a ≠ w1; (1,0) with b ≠ w1; (1,1). For (0,0) the ledger gives: b joins the club of
-a, exactly one q moves to P_0, into that same club, and g2 joins the club of the other two q's.
+**(6-S(b))** `docs/K2_CLUB_LEMMA9P.md` §4.2, a colouring argument: if u in the active K4 is adjacent to both
+vertices of a K2 component {v, v′} of P3 and v is adjacent to two other vertices of the K4, then v is adjacent
+to the fourth. **Arrivals for pattern II:** if A2 is after T2, take u = e3, {v, v′} = {e1, e2}: e1 ~ w1; then
+e1 ~ w2 at T3 (J).
+
+**Lemma X2.** If w1 and w2 lie in one K3 whole component C of P_1 at m1 and e1 is adjacent to both, then
+{e1, e3, r} ∨ C is a K6. (e3 ~ w1, w2 and r ~ w1, w2 from the K4s at A2 and m2; e1, e3, r are views at m1 with two
+neighbours in C: (J).)
+
+**(b-ledger)** b is a view at T1 and T2. At T1 it has e1, a in P3 and g2 in P_0, e2 in P_1.
+
+From now on a and b are not arrivals at R, by (F6).
+
+**(0,0).** b joins the club of a (it moves into P_0 next to a). At T3, e1 has r, a, b and k q's in P_0, k ≤ 1;
+k = 0 would make {r, a, b} a K3 whole component, so a ∈ R: no. So k = 1, and the component of a is {a, b, z′}
+with e1 ~ z′ (J), z′ ≠ r: z′ = q1, which has moved into the club of a.
+* A2 after T2: e1 ~ w1, w2 (Arrivals), so e1 has r, w1, w2, a, b in P_0: five. Impossible.
+* A2 before T2: at T2, e1 has e3, r, a and the q's that have moved; with none, {e3, r, a} is a K3 whole component,
+  a ∈ R: no. So q1 is already in the club of a at T2, which is then {a, q1, α} with α an original member.
+  The view e1 has a, q1 in it and e3, r outside: e1 ~ α (J). But α was in P_0 at m1 and is none of e3, r, g2.
+  Impossible.
+
+**(0,1).** a sits in P_0 outside R from T1 on. At T3, e1 has r, a and k q's in P_0, k ∈ {1, 2}, and g2, b and
+the other q's in P_1; k = 1 would make {r, a, q} a K3 whole component, a ∈ R: no. So k = 2 and {g2, b, q} is a
+K3 whole component: g2 ~ b, hence g2 ~ a, against (G).
+
+**(1,0).** At T3, e1 has r, b and k q's in P_0 and a, g2 and the others in P_1, k ∈ {1, 2}; k = 1 would make
+{r, b, q} a K3 whole component, b ∈ R: no. So k = 2 and {a, g2, q3} is a K3 whole component of P_1.
+g2 ~ a, so g2 ~ b (P); by (G), b moves after A2: A2 is before T2. Then {a, g2, q3} is already this component at
+T2 (g2 arrived right after A2, q3 never moved, a later arrival would still be there). The view b at T2 has a, g2
+in it: b ~ q3 (J). b moves to P_0, so at T2 it has exactly three neighbours there, y1, y2, y3, a K3 whole
+component, and a, g2, q3 and at most one more, β, in P_1.
+At T1 (b-ledger): the neighbours of b outside P3 are g2, e2, q3, β and the y's, with g2 in P_0 and e2, q3 in P_1,
+at most 4 on each side, and exactly 3 on a side means a K3 whole component. If P_0 gets exactly three, they are
+g2 and two more forming the component of g2, which is {e3, r, g2}: b ~ e3, r, K6 by (F6). Otherwise P_1 gets
+exactly three, e2, q3 and one more: **e2 and q3 are in one club at T1.** That club is the one a joins (q3 never
+moved and is in the component of a later). If e2 left it when a arrived, T2 would follow at once, before A2: no.
+So the other member left, then g2 arrived and e2 was sent: S is {g2, a, q3, e2}.
+**K6 = {e1, e2, b} ∨ {a, g2, q3}**: the triangle T2 joined to a K3 club.
+(e1 ~ a, g2, q3: its neighbours in P_1 at T3. e2 ~ a, g2, q3: the K4 S. b ~ a; b ~ g2; b ~ q3.)
+
+**(1,1).** b joins the club of a: K4 {b, a, z, c}, c leaves. At T3, e1 has r and k q's in P_0 and g2, a, b and the
+others in P_1, so k ∈ {2, 3}; if k = 2, {r, q1, q2} is a K3 whole component, so {q1, q2} = {w1, w2}. The component
+of a at T3 is {a, b, z′} and e1 ~ z′ (J): z′ is g2 or the q left in P_1.
+
+*z′ = q3* (so k = 2). q3 never moved, so z = q3. At T2 the view e1 has a, q3 in {a, q3, c}: e1 ~ c (J); c is
+unmoved, so c is q1 or q2, say c = q_c, and it goes to R when it leaves. a joined {q3, q_c, c0} and c0 left at
+once; at T1 the view e1 has q3, q_c in it: e1 ~ c0, so c0 is e2 or the other q.
+* c0 = e2: S = {a, q3, q_c, e2}. **K6 = {e1, e2} ∨ {b, a, q3, q_c}.**
+* c0 the other q: {q1, q2, q3} is a K3 whole component at m1 containing w1 and w2. Lemma X2:
+  **K6 = {e1, e3, r} ∨ {q1, q2, q3}.**
+
+*z′ = g2.* g2 ~ a, b. The club of a receives a, then g2 and b.
+* A2 before T2: at T2 the component of a is {a, g2, α}, α an original member; b joins it. The view e1 at T2
+  has a, g2 in it: e1 ~ α. b-ledger at T1: the neighbours of b outside P3 are g2 in P_0, e2 and α in P_1, and
+  those it has in P_0 at T2. Exactly three in P_0 means the component of g2: b ~ e3, r, K6 by (F6). Otherwise
+  exactly three in P_1: **e2 and α are in one club at T1**, the one a joins. As in (1,0), e2 cannot leave when
+  a arrives; g2 arrives next and e2 is sent: S = {g2, a, α, e2}. **K6 = {e1, e2} ∨ {b, a, g2, α}.**
+* A2 after T2: at T2 the component of a is {a, α, α′}, originals; b joins it, and b ~ g2, which is still in R.
+  b-ledger at T1: g2 in P_0; e2, α, α′ in P_1; three more that are in P_0 at T2. P_1 cannot take a fifth, so
+  either P_0 has exactly three, the component of g2, K6 by (F6); or P_1 is exactly {e2, α, α′}, a K3 whole
+  component: e2 is the member that left when a arrived, S = {a, α, α′, e2}.
+  If e1 is adjacent to α or α′, it is adjacent to both (J at T1, with e2):
+  **K6 = {e1, e2} ∨ {b, a, α, α′}.**
+  If not: at T2, e1 has e3, r, g2 in P_0 and a in P_1, and a is its only neighbour in the component of a; a q in
+  P_0 would leave exactly {a, q, q′} in P_1, a K3 whole component, which is not the component of a. So
+  q1, q2, q3 are in P_1, and three of the four neighbours a, q1, q2, q3 lie in one component (Lemma 5(a)): the
+  q's. By Arrivals w1, w2 are q's, so that component is a club: {q1, q2, q3}, containing w1 and w2. Lemma X2:
+  **K6 = {e1, e3, r} ∨ {q1, q2, q3}.** ∎
+
+Consistency tests in the second implementation (`oracle/x2checks.py`, 58 cases, K6 clause removed): (F6) never
+satisfiable against (116 tests); Lemma S′ forced in 6 cases, hypothesis infeasible in 52.
 
 ## 4. What is covered
 
-In the case list of `k2x.py` (189 cases): pattern I, all 36; pattern III, all 80; pattern II, the 17 cases with
-j = 1 and, for j = 2, the 10 cases with exits (0,1) and the 6 with exits (0,0) and a = w1: **149**. Open by hand:
-40 cases of pattern II with j = 2 (exits (0,0) with a ≠ w1: 10; (1,0): 19, of which those with b = w1 are done but
-not separated in that list; (1,1): 11). Of the seven cases that engine 1 could only refute with exchange cuts
-(§12 of `K2X.md`), I 4, I 8, I 32, II 13 and III 15 are covered here; II 17 and II 62 are among the open ones.
+Every case: patterns I, II, III, both for R at its second activation (Lemma S) and at its third (§2, §3, §3a
+to §3c). In the list of `k2x.py` that is all 189 cases. **So this note is a complete hand argument for
+"no K2 club is the first to be exhausted"**, given its inputs: Lemma 4 under size-first, Lemma 5(a), Lemma 6(a),
+Pairing, 6-S(b), D4 (which comes from Proposition L9), the start convention, and the reduction to mates.
+
+What it is worth. It was written in one day by one author, the same that wrote the engines, and nobody has read
+it. The extremal part is a case analysis by exits with nested sub-cases; one empty case has already been found
+in an earlier version. The two engines refute every case, the tools were tested against the second one and not
+refuted, but no test checks that the cases listed here are all the cases, and none checks a line of the proofs.
+It should be read as a detailed claim, not as a proof.
 
 Lemma S makes parts of §2 and §3 redundant (every case there in which the K4 at m2 has an unmoved member besides
 the mate); they are kept because they were written first and give different K6s.
