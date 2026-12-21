@@ -889,3 +889,44 @@ an optimal state with the same R; each lies on its own odd cycle of holes (`Opt.
 To prove: at some optimal state there is no such triangle. (O2) is closed. What is left is (O1) of §17(c): by
 the remark there it suffices that all movable exact vertices of one state lie in the bipartite side of a fixed
 optimal state.
+
+## 20. An attempt on (O1) that did not succeed, and what it shows (20 December, late evening PST)
+
+Nothing in this section is in Lean. No new theorem.
+
+### 20(a). Moves and degree counts alone cannot finish: the clique bundle (argued)
+
+Movable exact vertices that share a path in R are pairwise adjacent and adjacent to both ends of the path
+(§17(c)). If the path is a single edge r₁r₂, the heads together with r₁, r₂ form a clique. Take five vertices
+Q = {x, y, z, r₁, r₂} forming a K5, each with exactly five further neighbours, all in a set A₀ ⊆ A whose
+vertices never move. Then any two vertices of Q can be the pair in R, and in each of the ten states the other
+three are a triangle of movable exact vertices. Every lemma of §§14–19 about degrees and moves holds in this
+picture. So a proof of (O1) has to use colourings, as the K6 proof does with its witnesses, or it has to move
+the neighbours in A₀.
+
+What the colourings say (Hall's theorem on the lists left on Q by a colouring of A₀): for every 6-colouring of
+A₀, either the free colours of all five vertices of Q lie in a set of two colours, or four of the five have
+the same single free colour. Equivalently, in every 6-colouring of A₀ the five neighbourhoods N(q) ∩ A₀ share
+at least four colours. With a K4 joined to Q this is a K9; without a K7 it needs a gadget that forces four
+common colours non-locally. Blow-ups of the 5-cycle do not provide one (checked by hand: Q inside one or two
+parts forces a K7). Whether any K7-free gadget exists is not known here.
+
+### 20(b). The witness count misses by one (as in §14(b), now for the reduced target)
+
+In the K6 proof a witness that uniquely supplies a colour would need 4 + 3 + 3 = 10 neighbours. At 6 + 2 the
+same count is 5 + 2 + 2 = 9, which is allowed. So the claim "a witness supplies the repeated colour" is not
+available, even though after §19 only the first half of the reference-state argument is needed.
+
+### 20(c). Removable neighbours of a hole (argued)
+
+In a 6-colouring of J − x the seven neighbours of a movable exact x show all six colours, so five of them carry
+a colour no other neighbour has, and each of those five is removable in J (recolouring, as
+`colOn_erase_of_unique`). So the removable part of J is large around every hole.
+
+### 20(d). Sub-problems, in order
+
+1. Exclude the clique bundle of 20(a) in a K7-free graph with Δ ≤ 9, or find the gadget (a finite object:
+   a K7-free graph A₀ ∪ Q with the list property; a computer search is possible).
+2. The same for bundles on a path with four or more vertices (heads pairwise adjacent, both adjacent to the two
+   ends; moving one head into the path makes the others unremovable, §19 notes).
+3. Triangles whose three vertices have three different paths.

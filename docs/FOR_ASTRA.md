@@ -77,7 +77,11 @@ Notes: `docs/TOWARD_BK9.md` §§14–17. Call a vertex of J = A + h *exact* if i
    model for a proof is the five-colour lemma of `proofs/k6-free` (`six-cliques.tex`, Lemma "Five colours",
    proved there with hypergraphs). **A counterexample is as useful as a proof**: give the graph as an explicit
    edge list.
-4. **A finite local model.** A graph with Δ ≤ 9 and no K7 together with a family of (6,2) states closed under
+4. **The clique bundle** (`docs/TOWARD_BK9.md` §20(a)): prove it cannot occur in a K7-free graph with Δ ≤ 9, or exhibit
+   a K7-free graph A₀ ∪ Q, Q a K5 whose vertices have five neighbours in A₀ each, A₀ 6-colourable, A₀ plus any
+   two vertices of Q 6-colourable, A₀ plus any three not, every vertex of A₀ plus three of Q with at most seven
+   neighbours there. Give it as an edge list.
+5. **A finite local model.** A graph with Δ ≤ 9 and no K7 together with a family of (6,2) states closed under
    the moves, satisfying every lemma of §2, in which every state has a triangle of exact vertices. It need not
    be 9-chromatic. It shows which further constraint a proof must use.
 

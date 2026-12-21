@@ -1927,5 +1927,18 @@
   ],
   "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external K6 proof at a55194f: Konigsberg branch check-cvlessis-k6, commit 1f00cf1, run 50718030322; axioms propext, Classical.choice, Quot.sound; no sorry",
   "notes": "The removable form is the analogue at seven colours of the five-colour lemma of the external K6 proof; we do not know it from the literature and have not searched for it. It supersedes the frame of k7-or-movable-lean. K7 is not proved: the triangle is not excluded."
+ },
+ {
+  "slug": "k7-clique-bundle-2026-12-20",
+  "status": "argued",
+  "statement": "(docs/TOWARD_BK9.md section 20.) For the remaining target of the K7 rung (some optimal (6,2) state without a triangle of movable exact vertices), arguments by moves and degree counts alone cannot suffice: a K5 whose vertices each have exactly five further neighbours, all in a part of A that never moves, has ten states (any two of its vertices in R), each with a triangle of movable exact vertices, and satisfies every degree and move lemma proved so far. By Hall's theorem such a K5 requires that in every 6-colouring of the unmoved part the five outside neighbourhoods share at least four colours. Blow-ups of the 5-cycle give no K7-free example. Whether a K7-free example exists is open.",
+  "depends": [
+   "rabern-seven-removable-lean"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "argued here; the blow-up check is by hand (three inequalities on part sizes)",
+  "notes": "A negative result about a method, not about the conjecture. No Lean, no computation."
  }
 ]
