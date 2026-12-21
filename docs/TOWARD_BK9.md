@@ -747,3 +747,65 @@ A + h and the inner vertices seven. Three pairwise adjacent exact vertices come 
 1. The open statement, from 16(d): three exact vertices in a triangle and their paths in R.
 2. Cheap now, known result, not started: the same four steps for the split 4 + 4 give "a counterexample at
    Δ = 9 has four pairwise adjacent vertices of degree 9" in Lean.
+
+## 17. After the stock-take: a correction, two more Lean lemmas, and what an engine at 6 + 2 has to deliver (20 December, evening PST)
+
+### 17(a). Correction
+
+In the stock-take (chat, not in this repository) "K_{Δ−3} for Δ = 10, 11, 12 within days" was called likely.
+That is withdrawn. §14(b) already says why: the persistence step of the external K6 proof forbids a clique on
+r + 3 vertices, which is the target clique K_{k+1} only for the split 5 + 3. At Δ = 10, 11, 12 with r = 3 the
+step fails. With r chosen so that r + 3 ≥ k + 1 the method would give at best a clique on ⌊(Δ+1)/2⌋ + 1
+vertices (argued, not checked step by step). So the range 10–12 for K_{Δ−3} is open and not close.
+
+### 17(b). Lean (`Split.lean`, Konigsberg `check-cvlessis-k6`, commit `381208c`, run 50712379441, standard axioms)
+
+- `Opt.six_two_cycle_room` (K7-free): for every vertex v of the cycle of holes and every w ∈ A,
+  d_A(w) + [w ~ v] ≤ 7. So a vertex of A with seven neighbours in A is adjacent to no vertex of the cycle,
+  and the seven A-neighbours of a cycle vertex have at most six neighbours in A.
+- `Opt.six_two_heavy` (no assumption on cliques): a vertex y ∈ A with seven neighbours in A has exactly two
+  neighbours in R, and each of them has at least seven neighbours in A.
+
+### 17(c). The reference state at 6 + 2 needs only its first half (argued; read from §2 of the manuscript in `proofs/k6-free`)
+
+The K6 proof fixes a reference state (J₀, R₀) in a class of states closed under its moves, takes a state
+(J, R) of the class with |J ∩ R₀| largest, and shows (1) every high vertex of J lies in R₀, then (2), with the
+persistence of a triangle inside a 5-clique, that a high vertex has at most one high neighbour.
+
+At 6 + 2 the closing lemma is Rabern's theorem, which asks only for no three pairwise adjacent exact
+vertices. R₀ is 2-colourable, so it contains no triangle. Hence step (1) alone would do:
+
+> **K7 at Δ = 9 follows if, at some optimal (6,2) state, every vertex with exactly seven neighbours in A + h
+> lies in the bipartite side R₀ of one fixed optimal state.**
+
+Persistence, witnesses and permitted departures are not needed for this. Two things stand in the way.
+
+- **(O1) Tracking.** Moves: a vertex y ∈ J that can be made the hole and has seven neighbours in J is
+  exchanged with a vertex of its odd cycle. If (J, R) maximises |J ∩ R₀| and such a y is not in R₀, then no
+  vertex of its cycle is in R₀: the whole odd cycle lies in J₀. Nothing here excludes that.
+- **(O2) Vertices that cannot move.** Rabern's theorem (critical form) speaks of every vertex with seven
+  neighbours in A + h. Only those whose removal leaves A + h 6-colourable can be made the hole. The K6 proof
+  has its closing lemma in the removable form; ours is in the critical form. Either a removable form of
+  Rabern's theorem at seven colours is needed, or control of the vertices that cannot move
+  (`Opt.six_two_heavy` is a first fact about them).
+
+Small facts for (O1), argued from `Opt.six_two_degIn_J_le` and `Opt.six_two_cycle`:
+
+- If two movable exact vertices have the same path in R, they are adjacent; at most five share a path.
+- If a movable exact vertex w is adjacent to a vertex of the path of a movable exact vertex x, then w ~ x.
+- Leaf exchange: for y ∈ A with seven neighbours in A and a neighbour u ∈ R, either A − y + u is not
+  6-colourable, or u is a leaf of G[R] with eight neighbours in A and exchanging y and u gives another
+  optimal state with the same hole.
+
+### 17(d). A three-part frame (argued; not in Lean)
+
+For states with sides X₁, X₂ (3-colourable) and R (2-colourable) and cost the edges inside the three sides,
+a hole of degree 9 has profile (4,3,2), (3,4,2) or (3,3,3): it is tight on two sides. Rabern's steps 1 and 2
+run on X₁, X₂ with R fixed, "low" meaning three neighbours in R. The vertices of a tight 4-clique are then
+holes by themselves, so (O2) does not arise. But step 3 fails: after merging two vertices the low vertices
+keep degree 8, one too many. So this frame removes (O2) and loses the closing step.
+
+### 17(e). Where this leaves K7
+
+Proved (Lean): K7, or an exact triangle at every optimal (6,2) state. To prove: (O1) and (O2), or another
+way to exclude the triangle. This is the whole remaining content of the K7 rung as we see it.

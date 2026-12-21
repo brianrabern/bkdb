@@ -1869,5 +1869,33 @@
   ],
   "source": "Lean 4.37.0, Mathlib v4.37.0, built on a GitHub runner on top of the external K6 proof at commit a55194f (its general lemmas on colourings, critical sets and tight cliques are imported): Konigsberg branch check-cvlessis-k6, commit 5ed1d31, run 50706628665; axioms propext, Classical.choice, Quot.sound; no sorry. The mathematics is Rabern, Partitioning and coloring with degree constraints (arXiv 1202.5855), case chi = 7, proved along the lines of Kostochka, Rabern, Stiebitz, Graphs with chromatic number close to maximum degree.",
   "notes": "A published theorem, now machine-checked here; not a new result. Intermediate theorems: tight_k4, exists_low_double_k4, trail_step, low_joined, exists_low_joined, seven_clique_or_gap, gap_pair, gap_count. K7 at maximum degree 9 is not proved: the second alternative of k7_or_exact_triangle' is not excluded."
+ },
+ {
+  "slug": "six-two-room-and-heavy-lean",
+  "status": "proved",
+  "statement": "(proofs/k6-free-additions/Split.lean.) At an optimal (6,2) state of an 8-critical set, all degrees at most 9: (Opt.six_two_cycle_room, graph K7-free) for every vertex v of the odd cycle of holes and every w in A, the number of neighbours of w in A plus one if w is adjacent to v is at most seven; (Opt.six_two_heavy, no assumption on cliques) a vertex of A with seven neighbours in A has exactly two neighbours in R and each of them has at least seven neighbours in A.",
+  "depends": [
+   "split-six-two-first-step-lean"
+  ],
+  "files": [
+   "proofs/k6-free-additions/Split.lean",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external K6 proof at a55194f: Konigsberg branch check-cvlessis-k6, commit 381208c, run 50712379441; axioms propext, Classical.choice, Quot.sound",
+  "notes": "Two small lemmas about the obstruction to K7; they exclude nothing by themselves."
+ },
+ {
+  "slug": "k7-bipartite-reference-2026-12-20",
+  "status": "argued",
+  "statement": "(docs/TOWARD_BK9.md section 17(c).) K7 at maximum degree 9 follows if at some optimal (6,2) state every vertex with exactly seven neighbours in A + h lies in the 2-colourable side of one fixed optimal state: that side contains no triangle, and Rabern's theorem at seven colours (rabern-seven-lean) then gives a K7. So of the reference-state argument of the external K6 proof only the first half (every high vertex lies in R0) would be needed at 6 + 2; persistence is not. Two obstacles are named: (O1) a movable exact vertex outside R0 whose whole odd cycle lies outside R0; (O2) exact vertices that cannot be made the hole.",
+  "depends": [
+   "rabern-seven-lean",
+   "k7-reduces-to-exact-triangle-2026-12-20"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "argued here from section 2 of the manuscript in proofs/k6-free (read 20 Dec) and the Lean theorem k7_or_exact_triangle'",
+  "notes": "A reduction, not a proof. Neither (O1) nor (O2) is resolved. Also recorded in the same section: the claim made in conversation that K_{Delta-3} for Delta = 10, 11, 12 is close is withdrawn."
  }
 ]

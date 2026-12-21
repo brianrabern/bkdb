@@ -88,6 +88,14 @@ exactly seven neighbours in A + h.** One job is left for K7, job (b): exclude th
 state. Starting point: each such vertex, if it can be made the hole, has its two neighbours in R at the ends
 of an even path that is a whole component of G[R] (§16(d)).
 
+## 2e. Job (b), made precise (20 December, evening PST; `TOWARD_BK9.md` §17)
+
+At 6 + 2 the bipartite side has no triangle. So K7 follows if, at some optimal state, every vertex with exactly
+seven neighbours in A + h lies in the bipartite side R₀ of one fixed optimal state. This is the first half of
+the reference-state argument of the K6 proof; persistence is not needed. Open: (O1) a movable exact vertex
+outside R₀ whose whole odd cycle lies outside R₀; (O2) exact vertices that cannot be made the hole (a
+removable form of Rabern's theorem would settle this one). Not close: K_{Δ−3} for Δ = 10, 11, 12.
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum
