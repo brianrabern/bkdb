@@ -29,6 +29,7 @@ Each package includes its own Lean sources and pinned dependencies.
 | `docs/EXTERNAL_K6.md` | source and independent checks of the [K₆ proof](proofs/k6-free/) |
 | `docs/FOR_K6_FREE.md` | notes for that proof's author: Lean additions (`proofs/k6-free-additions/`), a reading for other degrees, an order bound, what is open |
 | `docs/TOWARD_BK9.md` | after K6: why that argument stops at K_{Δ−3}, what a published theorem gives for free, targets for K7 and K8 |
+| [Disjoint cliques](proofs/k8-disjoint-six/README.md) | Each eight-clique in a minimum-order BK9 counterexample has a vertex-disjoint six-clique |
 | `docs/WAY_FORWARD.md` | One page: the plan after the K6 theorem (make the engine local; Cover(7) ends the conjecture) |
 | `docs/FOR_ASTRA.md` | Brief for an outside prover: the open K7 target, what is proved, sub-targets O1 and O2, how output is checked |
 | `docs/K2_CLUB_LEMMA9P.md` | Lemma 9′ for K2 clubs: hand reduction + the 17,376-instance computation |

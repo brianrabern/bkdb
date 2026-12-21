@@ -349,6 +349,23 @@
   ]
  },
  {
+  "slug": "K8-disjoint-six-at-minimum",
+  "status": "proved",
+  "statement": "For each eight-clique Q in a globally minimum-order BK9 counterexample there is a six-clique S vertex-disjoint from Q.",
+  "depends": [],
+  "proof": "BK9.disjoint_six_of_minimum_order, via Moon.disjoint_six. Run bash proofs/k8-disjoint-six/verify.sh.",
+  "source": "A six-clique outside each eight-clique at minimum order",
+  "notes": "No maximum-edge tie break. This does not rule out an eight-clique or forbid edges between Q and S.",
+  "files": [
+   "proofs/k8-disjoint-six/README.md",
+   "proofs/k8-disjoint-six/k8-disjoint-six.tex",
+   "proofs/k8-disjoint-six/DisjointSix.lean",
+   "proofs/k8-disjoint-six/DisjointSix/",
+   "proofs/k8-disjoint-six/Audit.lean",
+   "proofs/k8-disjoint-six/verify.sh"
+  ]
+ },
+ {
   "slug": "k8-at-most-one-low",
   "status": "argued",
   "statement": "A K8 in a 9-mule has at most one degree-8 vertex.",

@@ -1,0 +1,212 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\definecolor{ink}{RGB}{23,73,102}
+\hypersetup{pdftitle={A six-clique outside each eight-clique at minimum order}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\del}{\setminus}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\checkin}[2]{\par\smallskip\noindent
+  {\small\raggedright\color{ink}\emph{Formal proof.} \code{#1.lean}, #2.\par}\medskip}
+\newcommand{\BK}{\mathrm{BK}_9}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\begin{document}
+
+\begin{center}{\Large\bfseries A six-clique outside each eight-clique at minimum order\par}\end{center}
+\begin{abstract}
+Let $G$ be a smallest counterexample to Borodin--Kostochka at degree
+nine. For every eight-clique $Q$, the exterior $G-Q$ contains a
+six-clique. We describe how exchanges of a vertex omitted from a
+colouring yield three successive choices of a partition. The first
+choice controls seven contact sets, the second controls all eight and
+the third forces the exterior clique. The accompanying Lean modules
+supply the detailed case analyses.
+\end{abstract}
+
+\begin{theorem}\label{main}
+Let $G$ be a finite simple graph with $\Delta(G)\le9$, no $K_9$
+and no proper eight-colouring. Suppose every graph of smaller order
+satisfying the same degree and clique restrictions is eight-colourable.
+For every $Q\subseteq V(G)$ inducing $K_8$, some $S\subseteq V(G)\setminus Q$
+induces $K_6$.
+\end{theorem}
+
+There is no second optimization on edges. Edges between $Q$ and $S$
+are allowed. The witness $S$ may depend on $Q$. In particular, the
+same six-clique might serve several choices of the eight-clique.
+
+\section{The exterior problem}
+Fix $Q$ and assume that $G-Q$ contains no six-clique. Minimality
+makes $G$ vertex-critical. Each member of $Q$ has at most two
+neighbours outside it. The eight-clique lemma at minimum order also
+gives at most one neighbour in $Q$ for each outside vertex. Thus the
+lists of exterior neighbours indexed by the members of $Q$ are
+pairwise disjoint.
+
+Omit a vertex $h$ outside $Q$ and partition the remaining vertices
+into a five-colourable part $A$ and a three-colourable part $R$.
+Such a partition exists by minimality. Choose $h,A,R$ minimizing
+$2|E(G[A])|+2|E(G[R])|-4|A|$. The eight-clique forces
+$|A\cap Q|=5$ and $|R\cap Q|=3$. Write
+\[
+ B=R\setminus Q,\qquad X=V(G)\setminus(Q\cup B).
+\]
+Then $h\in X$. The pair $B,X$ leaves open which particular members
+of $Q$ belong on each side. This freedom matters when the omission moves.
+\checkin{DisjointSix/Exterior}{\code{Setting}, \code{Setting.initial} and \code{Opt.sizes}}
+
+\subsection*{Rows and deletions}
+Each $i\in Q$ supplies the row $N_i=N_G(i)\cap X$. We shall also
+use a restricted family of rows. For a hypergraph with edge set $E$,
+a solution with $k$ colours consists of a proper colouring $c$ and an
+injection $f$ from the colours into the row indices, satisfying
+\[
+   v\in N_{f(a)}\ \Longrightarrow\ c(v)\ne a.
+\]
+A proper hypergraph colouring uses at least two colours on each edge.
+Initially the edges are the pairs of adjacent vertices of $X$.
+The injection assigns colours to distinct members of the clique.
+
+A vertex is removable if a solution exists after deleting its incident
+edges and removing it from every row. Its effective degree is the number
+of incident hyperedges plus one if it occurs in a row. This convention
+counts a contact even when its row is assigned a different colour in a
+later solution. Call a removable vertex high when this degree is $k+1$.
+Adjacency in the auxiliary assertions below always uses two-element edges.
+\checkin{DisjointSix/Exterior}{\code{Sol}, \code{Drop}, \code{Can} and \code{deg}}
+
+\section{Exchanges and projections}
+For a fixed $B$, let $L(B)$ be the vertices which can be omitted in
+some optimal partition with that exterior three-colour part.
+Different elements of $L(B)$ may have different allocations of the
+eight clique vertices. An exchange inserts an omission and removes
+a marked vertex, preserving optimality. A set of live vertices is
+\emph{paired} if it induces a matching together with isolated vertices.
+
+\begin{lemma}[Choice of reference]\label{pass}
+There is an initial terminal reference $R_0$ with a live vertex.
+From any such reference $R_0$ one can reach a new terminal set $B$
+for which $L(B)$ is nonempty, paired and contained in $R_0$.
+\end{lemma}
+A terminal reference is one to which every reachable state can return.
+Existence follows by taking a terminal class of the finite transition
+relation. Among reachable states minimize $|B\cap R_0|$.
+If $x\in L(B)\setminus R_0$, the release step produces a marked
+$p\in B\cap R_0$ that may be exchanged with $x$. The intersection
+then strictly decreases. The paired conclusion uses the corresponding
+two-neighbour obstruction in the same minimization. The exchange
+conditions and their verification on optimal partitions are in the
+following modules.
+\checkin{DisjointSix/Exterior}{\code{Law.terminal}, \code{Law.paired} and \code{Law.pass}}
+\checkin{DisjointSix/Reference}{\code{Live}, \code{Opt.mark} and \code{Opt.sparse}}
+
+Call a row full when it has exactly two contacts in the current $X$.
+Call a row protected if all its removable contacts have effective
+degree at most five in the five-colour problem.
+
+\begin{lemma}[Projection]\label{projection}
+A choice with nonempty paired $L(B)$ gives a five-colour problem on
+$X$ with at least seven full rows. It has no solution, has a removable
+vertex, and every removable vertex has effective degree at most six.
+The high vertices belong to $L(B)$.
+\end{lemma}
+The omission witnesses removability. The sparse-row estimate gives at
+most one row with fewer than two contacts. A solution, after choosing
+which clique members receive its colours, would combine with the
+three-colour part and contradict criticality. The changes in this
+assignment and the degree comparison after deleting a vertex are
+verified in \code{Opt.project}.
+\checkin{DisjointSix/Contacts}{\code{Opt.project} and \code{disjoint_of_inner}}
+
+When Lemma~\ref{pass} is applied again with $B$ as reference, each
+previously full row becomes protected. Indeed, both its exterior
+neighbours belonged to the old $X$, whereas every new high vertex
+belongs to the old $B$. Restricting to fewer rows preserves the
+corresponding conclusion whenever the restricted deletion problem has
+a solution. The precise monotonicity argument is \code{Projection.protect}.
+
+\section{The auxiliary colouring assertion}
+For five colours, impose the hypotheses of \code{Moon.Bound}. The
+rows are pairwise disjoint with at most two entries each, the
+hypergraph is well formed, there is no solution, at least one vertex is
+removable, the effective degree of each removable vertex is at most
+six, and high vertices are paired. The inner assertion gives a
+six-clique of ordinary pairs in each of the following situations.
+\begin{enumerate}
+\item There are seven protected rows, one of size at most one.
+\item There are eight protected rows.
+\item There are eight rows, all protected except possibly one whose
+size is at most one.
+\end{enumerate}
+In each case at most one high vertex occurs among the contacts.
+The proof uses the following stronger intermediate statements.
+
+\paragraph{Four colours.}
+With at least seven rows, now use the four-colour version of the
+deletion hypotheses, effective degree at most five, independent high
+vertices and no high contacts. The conclusion is an ordinary five-clique
+or a copy of the nine-vertex Ore configuration $O_5$ with every vertex
+removable. In the latter configuration two copies of $K_5$ are
+combined by deleting an edge in one and splitting a vertex in the
+other, using two neighbours on either side. The precise conditions
+on hyperedges appear in \code{IsO5}.
+
+The proof follows the omitted vertex through changes of the two colour
+classes on each side of an auxiliary split. It must handle interruptions
+to the return of a previous omission. In the nested case two protected
+sets $I,J$ admit another such obstruction $K,L$ with
+$|I|+|J|<|K|+|L|$. Since these sums are bounded by twice the order,
+no such obstruction occurs. The remaining endpoints are classified
+by \code{classify}. This supplies \code{Positions} to
+\code{four_of_positions}, whose conclusion is the four-colour assertion.
+\checkin{DisjointSix/NestedPaths}{\code{Stressed.grow} and \code{no_stress}}
+\checkin{DisjointSix/LastReturn}{\code{four_of_positions}}
+\checkin{DisjointSix/Assembly}{\code{classify}, \code{positions} and \code{four}}
+
+\paragraph{Five colours.}
+Select a fifth colour while retaining the rows for the four-colour
+problem. The outcome above leaves two cases. For a five-clique use
+\code{forceK6}, which permits induction on smaller edge supports.
+For $O_5$, the location and removability conditions permit reduction
+to a smaller instance. The six-clique obtained by induction lifts
+because its ordinary edges are present in the original hypergraph.
+The induction parameter is the number of vertices incident with an edge.
+\checkin{DisjointSix/RowReduction}{\code{five} and \code{inner_of_four}}
+
+\section{Three choices suffice}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Start from a terminal reference and use Lemma~\ref{pass} three times.
+Write $B_1,B_2,B_3$ for the resulting exterior three-colour parts.
+All three give projections by Lemma~\ref{projection}.
+At least seven rows are full at $B_1$, hence protected at $B_2$.
+If all eight are protected, the second case of the inner assertion
+already forces a six-clique outside $Q$.
+
+Otherwise let $u$ be the single remaining row. If this row has at
+most one contact at $B_2$, use the third case. If instead one of
+the seven protected rows has at most one contact, restrict to the
+seven protected rows. The sparse deletion lemma provides a removable
+vertex after restriction, so the first case applies. Every one of
+these outcomes contradicts the assumption on $G-Q$.
+
+Thus all eight rows are full at $B_2$. They are all protected at
+$B_3$, where the second case forces the required six-clique. The
+edges of the projected hypergraph are edges of $G[X]$, so the
+clique obtained is disjoint from $Q$.
+\end{proof}
+\checkin{DisjointSix/Exterior}{\code{Setting.allFull}, \code{Setting.ban}
+and \code{disjoint_of_parts}}
+\checkin{DisjointSix}{\code{BK9.disjoint_six_of_minimum_order}}
+\end{document}

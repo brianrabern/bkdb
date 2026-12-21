@@ -1,0 +1,12 @@
+name = "DisjointSix"
+version = "1.0.0"
+defaultTargets = ["DisjointSix"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "DisjointSix"
