@@ -1,6 +1,6 @@
 # Additions on top of `proofs/k7-minimum`
 
-`Eight.lean` (namespace `BK9.Reverse.Eight`, 1815 lines, no `sorry`) builds on the minimum-order package
+`Eight.lean` (namespace `BK9.Reverse.Eight`, 2871 lines, no `sorry`) builds on the minimum-order package
 (`BK9.Reverse.Minimum`, `BK9.ChildMinimal.colOn_of_le`) and on `proofs/k6-free-additions/Hall.lean`.
 `proofs/k7-minimum` itself is not edited.
 
@@ -15,13 +15,19 @@ For a counterexample to Borodin–Kostochka at Δ = 9 with the fewest vertices:
 | `le_three_of_eight` | A vertex outside an 8-clique is adjacent to at most three of its vertices. |
 | `eight_cliques_inter` | Two different 8-cliques share at most three vertices. |
 | `nine_two` | No nine vertices form a clique minus one or two edges (so every nine vertices miss at least three edges). `two_pairs` is the case of two disjoint missing edges (K₅ ∨ C₄). |
+| `le_one_of_eight` | **A vertex outside an 8-clique is adjacent to at most one of its vertices.** |
+| `eight_cliques_disjoint` | Two different 8-cliques are disjoint. |
+| `low_unique` | At most one vertex of an 8-clique has exactly one neighbour outside it. |
+| `nine_split` | No nine vertices consist of a 7-clique Z and two adjacent vertices x, w, each missing at most two vertices of Z, with x missing y and w missing a different y'. |
+| `two_stars` | G minus an 8-clique Q stays 8-colourable when x is joined to the outside neighbours of some q₁ ∈ Q and p to those of some q₂ ∈ Q, if x and p have at least as many neighbours in Q as they gain. |
+| `add_low_edge`, `exists_low_clique` | Adding an edge between two non-adjacent vertices of degree ≤ 8 gives another minimum-order counterexample; so one exists in which the vertices of degree ≤ 8 are pairwise adjacent. |
 | `two_low` , `two_low_same` | Two vertices of an 8-clique with exactly one outside neighbour each have the same outside neighbour. |
 
-`add_edge` and `no_two_over_seven` are Lemmas 2.3 and 2.5 (at k = 9) of Cranston and Rabern, *Coloring a graph
+`add_edge`, `no_two_over_seven` and `le_one_of_eight` are Lemmas 2.3 and 2.5 and Corollary 2.11 (at k = 9) of Cranston and Rabern, *Coloring a graph
 with Δ − 1 colors: conjectures equivalent to the Borodin–Kostochka conjecture that appear weaker*; the proofs
 here were written for this file (edges are added, nothing is contracted).
 
 To check: copy `proofs/k7-minimum` somewhere, copy `../k6-free-additions/Hall.lean` to `Seven/Hall.lean` and
 `Eight.lean` to `Seven/Eight.lean`, then `lake exe cache get && lake build Seven.Eight`. Checked on Konigsberg
-branch `check-cvlessis-k6`, commit `8b05ce1`, run 50862818707: build succeeds, axioms `propext`,
+branch `check-cvlessis-k6`, commit `adb15bb`, run 50874595556: build succeeds, axioms `propext`,
 `Classical.choice`, `Quot.sound`.

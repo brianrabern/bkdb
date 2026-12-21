@@ -1257,3 +1257,105 @@ costs up to two more. So the construction needs up to four added edges, and the 
 missing three or four edges of the shapes that arise*. `nine_two` is the first rung of that; the shape "three
 missing edges forming a triangle" (three pairwise non-adjacent vertices over a 6-clique) is Cranston and
 Rabern's Lemma 2.8 and is not excluded by list colouring alone. Two neighbours is the same with tighter counts.
+
+## 25. At most one neighbour in an 8-clique, and a normal form (21 December, midday PST)
+
+`Eight.lean`, 2871 lines (Konigsberg `check-cvlessis-k6`, commit `adb15bb`, run 50874595556; first built at
+`91b4d64`, run 50872569764; standard axioms, no `sorry`, 18 theorems audited). All statements are for a
+counterexample to BK at Δ = 9 with the fewest vertices (`BK9.Reverse.Minimum`).
+
+### 25(a). Lean: `le_one_of_eight`
+
+**A vertex outside an 8-clique Q is adjacent to at most one vertex of Q.** This is Corollary 2.11 of Cranston
+and Rabern at k = 9 (known mathematics; their statement is for mules, and a minimum-order counterexample is a
+mule by `Minimum.childMinimal`). The three-neighbour and two-neighbour cases that §24(e) left open are both
+covered. Consequences, also in Lean: `eight_cliques_disjoint` (two different 8-cliques are disjoint) and
+`low_unique` (at most one vertex of an 8-clique has exactly one neighbour outside it).
+
+### 25(b). The proof, as formalised
+
+Every 8-colouring of G − Q, with any admissible edges added, fails to extend to Q, so by `k8_alternative` it has
+(A) a colour seen by all eight vertices of Q, or (B) seven vertices of Q that see the same two colours.
+
+*Room.* A vertex outside Q with r neighbours in Q can gain r edges in G − Q. Let x see a, b ∈ Q. Then x has two
+places. Take q ∈ Q not adjacent to x and join x to the (at most two) outside neighbours of q. **The colour of x
+is then not seen by q.** Each of a, b has at most one outside neighbour besides x. Three cases:
+
+1. *a has no other outside neighbour* (`ext_one_free`). a sees only the colour of x, which q does not see: (A)
+   is impossible. In (B) a is not among the seven (it sees one colour), so b and q are; b sees the colour of x
+   and q does not.
+2. *a has a′, b has b′, a′ ≠ b′* (`ext_two_sep`). Choose q adjacent to neither x nor a′ and also join a′ to b′.
+   A colour seen by both a and b is the colour of x. (A) is impossible. In (B), if a and b are both among the
+   seven their common two colours would be one colour; otherwise q and one of a, b are among the seven.
+3. *A second vertex w sees both a and b* (`ext_twins`). x and w each see at most three vertices of Q
+   (`le_three_of_eight`), so two vertices q₁ ≠ q₂ of Q see neither. Join x to the outside neighbours of q₁ and w
+   to those of q₂. a sees only the colours of x and w. (A) is impossible; in (B) one of a, b and one of q₁, q₂
+   are among the seven.
+
+*The enlarged graph* (`two_stars`: centres x and p, joined to sets Y₁, Y₂ of outside neighbours of q₁, q₂).
+Degrees: every vertex gains at most as many edges as it has neighbours in Q (`degIn_gain_two` for a common
+outside neighbour of q₁ and q₂). No 9-clique K: the new edges are all at x or p.
+
+- Only one centre in K: K minus the centre is an 8-clique of G of which the centre sees at least six, against
+  `le_three_of_eight` (`nine_star_set`).
+- Both in K: Z = K − {x, p} is a 7-clique of G, x and p are adjacent, each misses at most two vertices of Z. If
+  one misses none, or both miss only the same vertex y, there is again an 8-clique with a vertex that sees six of
+  it. Otherwise x misses y and p misses y′ ≠ y: `nine_split`.
+
+*`nine_split`* (list colouring). Colour G − K. x and y take a common colour α (each has at most three
+neighbours outside K); p and y′ a common colour β ≠ α. Of the other five vertices of Z, those adjacent to both
+x and p have at most one neighbour outside K and keep five colours; the others, at most two of them, keep three.
+A set violating Hall's condition has at most five vertices, so contains none with five colours, so has at most
+two vertices, each with three colours: impossible.
+
+Compared with the plan of §24(e): no general "nine vertices missing three or four edges" lemma was needed. All
+shapes that arise are of the form "7-clique plus two adjacent vertices", and one list-colouring lemma covers
+them.
+
+### 25(c). Lean: a normal form
+
+- **`add_low_edge`.** If u ≠ v are non-adjacent and both have degree at most 8, then G + uv is again a
+  minimum-order counterexample: degrees stay at most nine, a 9-clique would be nine vertices of G missing one
+  edge (`nine_two`), a colouring of G + uv is one of G, and the vertex set is the same.
+- **`exists_low_clique`.** Hence there is a minimum-order counterexample G′ ⊇ G on the same vertices in which
+  any two vertices of degree at most 8 are adjacent (induction on the number of non-adjacent pairs).
+
+Argued from these, not in Lean: in the normal form the vertices of degree 8 form a clique, which has at most
+eight vertices, and eight would be an 8-clique whose vertices each have one outside neighbour, against
+`low_unique` (this uses minimum degree 8). So **at most seven vertices have degree 8, all others degree 9.**
+
+### 25(d). What is left for "no 8-clique", and why it is of a different kind (argued)
+
+After 25(a) an 8-clique Q looks like this: its vertices have pairwise disjoint sets O(q) of outside neighbours,
+of size two (at most one of size one). Write N for the union of the O(q) ("parts"). Every vertex of N has one
+place. So the edges that can be added at N form a matching M, and for each M the graph G − Q + M has a colouring
+with (A) or (B). (A) means: a transversal of the parts is monochromatic.
+
+1. **Where extra room exists the method of 25(b) continues.** If a vertex y ∈ O(a) is adjacent to both vertices
+   of another part O(q), in G or after an added edge, then q does not see the colour of y. That costs y one place
+   if y already has a neighbour in O(q), and nothing if it has two. A vertex of N of degree 8 has two places. So
+   configurations with edges of G between different parts, or with degree-8 vertices in N, are reducible in
+   patterns: (A) is excluded when both vertices of some part dominate other parts, (B) when in addition a third
+   domination avoids that part. Not formalised.
+2. **With no extra room the method cannot work.** Suppose N spans no edge between different parts and all its
+   vertices have degree 9. Let M be a matching on N. The pairs O(q) and M together form a graph of maximum
+   degree two whose cycles alternate between the two, so it is bipartite. Take a proper 2-colouring of it with
+   classes T and N − T. Then T is a transversal of the parts with no edge of M inside it, so nothing at N
+   prevents T from being monochromatic: that is (A). And "T in colour a, N − T in colour b" is proper on M and
+   is (B) on every seven parts. So no choice of M excludes (A) or (B). (Edges from N to vertices outside N ∪ Q
+   put no condition between parts.)
+3. **Replacing Q does not work either.** A graph on at most seven new vertices attached to N is 7-colourable, so
+   it accepts any colouring of G − Q in which N has one colour; an 8-chromatic attachment has at least eight
+   vertices, and then the graph is not smaller.
+
+So the remaining case is: **N independent between parts, all of degree 9.** There the obstruction is a property
+of all 8-colourings of G − Q (every one has a monochromatic transversal of the parts, linked by Kempe chains in
+every second colour), and nothing local at Q forces or forbids it. From memory, not checked against the paper: Reed's proof for very large Δ does not remove (Δ − 1)-cliques by
+a reduction either. I have not found this case treated for small Δ; that is not a literature search.
+
+### 25(e). Status of the chain
+
+- Lean: K6 always; K7 at minimum order; an outside vertex sees at most one vertex of an 8-clique; 8-cliques
+  are pairwise disjoint; normal form with the degree-8 vertices forming a clique.
+- Open: no 8-clique at minimum order (case of 25(d).2, plus the reducible patterns of 25(d).1 not written);
+  no minimum-order counterexample with largest clique 7 (no route).

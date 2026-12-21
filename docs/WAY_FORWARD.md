@@ -139,6 +139,19 @@ targets. Done in Lean: Lemma 2.3 (`add_edge`), Lemma 2.5 at k = 9 (`no_two_over_
 (identifications). Each is a stated lemma with a written proof: good work for parallel agents, each ending in
 one named theorem in `proofs/k7-minimum-additions/`. The open part after 2.11 is the sparse 8-clique.
 
+## 2l. Corollary 2.11 is done; what the 8-clique problem now is (21 December, midday PST; `TOWARD_BK9.md` §25)
+
+In Lean: an outside vertex sees at most one vertex of an 8-clique (`le_one_of_eight`), 8-cliques are disjoint,
+and a minimum counterexample can be taken with its degree-8 vertices forming a clique (`exists_low_clique`).
+The route was shorter than Lemma 2.10: give the vertex x two added edges to both outside neighbours of some q
+it does not see, so that q does not see the colour of x.
+
+For agents: **do not spend more time on reductions that delete an 8-clique and add edges at its neighbours when
+those neighbours span no edges between parts and all have degree 9.** §25(d) shows that no such reduction can
+work (parts + matching is bipartite). Worth doing, bounded: the reducible patterns of §25(d).1
+(edges between parts, or a degree-8 neighbour), each ending in one named theorem. Needing a new idea: the
+independent case, and largest clique 7.
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

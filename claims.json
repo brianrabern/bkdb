@@ -2075,5 +2075,47 @@
   ],
   "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external minimum-order package at 6a0f0b3: Konigsberg branch check-cvlessis-k6, commit 8b05ce1, workflow 'check external K7 proof (minimum order)', run 50862818707; axioms propext, Classical.choice, Quot.sound; no sorry",
   "notes": "The case of two disjoint missing edges (K5 join C4) uses only that proper induced subgraphs are 8-colourable. The cases of two and three neighbours of an outside vertex in an 8-clique are still open in Lean; the argued reason is in docs/TOWARD_BK9.md section 24(e)."
+ },
+ {
+  "slug": "minimum-eight-clique-at-most-one-lean",
+  "status": "proved",
+  "statement": "(proofs/k7-minimum-additions/Eight.lean.) In a counterexample to Borodin-Kostochka at maximum degree nine with the fewest vertices: le_one_of_eight: a vertex outside an 8-clique is adjacent to at most one of its vertices; eight_cliques_disjoint: two different 8-cliques are disjoint; low_unique: at most one vertex of an 8-clique has exactly one neighbour outside it. Supporting: nine_split (nine vertices consisting of a 7-clique Z and two adjacent vertices x, w, each missing at most two vertices of Z, with x missing y and w missing a different vertex y', do not occur) and two_stars (G minus an 8-clique Q, with x joined to a set Y1 and p joined to a set Y2 under the stated slot conditions, has an 8-colouring).",
+  "depends": [
+   "minimum-eight-clique-at-most-three-lean",
+   "minimum-nine-vertices-miss-three-lean"
+  ],
+  "files": [
+   "proofs/k7-minimum-additions/Eight.lean",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external minimum-order package at 6a0f0b3: Konigsberg branch check-cvlessis-k6, commit adb15bb, workflow 'check external K7 proof (minimum order)', run 50874595556 (first built at 91b4d64, run 50872569764); axioms propext, Classical.choice, Quot.sound; no sorry",
+  "notes": "This is Corollary 2.11 of Cranston and Rabern (mules paper) at k = 9, for minimum-order counterexamples; known mathematics. The proof here is by edge addition and Hall's condition at the clique (at most four added edges) and does not go through their Lemma 2.10 or the d1-choosability lemmas; we have not compared it line by line with their proof. It does not prove that there is no 8-clique."
+ },
+ {
+  "slug": "minimum-low-vertices-clique-lean",
+  "status": "proved",
+  "statement": "(proofs/k7-minimum-additions/Eight.lean.) add_low_edge: in a counterexample G to Borodin-Kostochka at maximum degree nine with the fewest vertices, if u, v are distinct non-adjacent vertices of degree at most 8 then G + uv is again such a counterexample (on the same vertex set). exists_low_clique: above G there is a minimum-order counterexample G' on the same vertices, containing G, in which any two distinct vertices of degree at most 8 are adjacent.",
+  "depends": [
+   "minimum-nine-vertices-miss-three-lean"
+  ],
+  "files": [
+   "proofs/k7-minimum-additions/Eight.lean",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external minimum-order package at 6a0f0b3: Konigsberg branch check-cvlessis-k6, commit adb15bb, workflow 'check external K7 proof (minimum order)', run 50874595556 (first built at 91b4d64, run 50872569764); axioms propext, Classical.choice, Quot.sound; no sorry",
+  "notes": "A normal form, not a property of every minimum counterexample. Argued consequence, not in Lean: in the normal form at most seven vertices have degree 8 (they form a clique; an 8-clique of degree-8 vertices contradicts low_unique, using minimum degree 8)."
+ },
+ {
+  "slug": "sparse-eight-clique-limits-2026-12-21",
+  "status": "argued",
+  "statement": "For an 8-clique Q of a minimum-order counterexample, after le_one_of_eight: write N for the outside neighbours of Q, in parts O(q). (1) If N spans no edge between different parts and every vertex of N has degree 9, then no matching M added inside N (one edge per vertex is the only room there) excludes the colourings of G - Q that fail to extend: parts and M together form a bipartite graph (maximum degree two, cycles alternate), and a proper 2-colouring of it gives a transversal T of the parts with no edge of M inside it, which nothing at N prevents from being monochromatic; and T in one colour with N - T in another is proper on M and is the 'seven parts see the same two colours' pattern. (2) Any replacement of Q by at most seven new vertices accepts a colouring of G - Q in which N is monochromatic. (3) Extra room exists exactly when N has an edge between two parts or a vertex of degree 8: a vertex of O(a) adjacent to both vertices of O(q) has a colour that q does not see.",
+  "depends": [
+   "minimum-eight-clique-at-most-one-lean"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Argued in docs/TOWARD_BK9.md section 25(d); not formalised, not checked by computation",
+  "notes": "Negative result about a method, not a theorem about counterexamples. It says the case 'N independent between parts, all of degree 9' cannot be closed by deleting Q and adding edges at N; it does not say the case is impossible to close."
  }
 ]
