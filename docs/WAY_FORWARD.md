@@ -125,6 +125,12 @@ patterns), or a proof from the three types of colouring.
 also empty, stop enumerating sizes and look for the proof: the search says the bundle fails for a reason that
 does not depend on size, and the three types of colouring (§21(b)(3)) are the place to look.
 
+## 2j. K7 at minimum order is checked; the target changes (21 December; `TOWARD_BK9.md` §23)
+
+The external K7 theorem (minimum order) is verified on our runner. Left for the conjecture: exclude largest
+clique 8, then largest clique 7, at a minimum-order counterexample. First: clique 8, with the Cranston–Rabern
+results on minimum counterexamples and `Hall.lean`. The bundle search is not continued past n = 12.
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

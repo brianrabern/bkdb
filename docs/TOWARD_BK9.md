@@ -1077,3 +1077,55 @@ Konigsberg `check-cvlessis-k6`, commit `20f6b17`, run 50796189732, same limit pe
 A clique bundle has at least twelve outside vertices. Two sizes beyond the first possible one are now excluded
 with nothing found, which is evidence that no bundle exists, not a proof: the sizes are unbounded. A proof would
 remove sub-problem 1 of §20(d) only; sub-problems 2 and 3 (heads on a longer path; three different paths) stand.
+
+## 23. An external K7 theorem at minimum order, checked on our runner (21 December, morning PST)
+
+### 23(a). What was checked (Lean, external; verified by us)
+
+Branch `k7-minimum` of this repository, commit `6a0f0b3` (author of the K6 proof; one commit on top of `42a11f0`;
+`proofs/k7-minimum/`, 19 new modules `Seven/*.lean`, 11,135 lines, plus a frozen copy of `proofs/k6-free/BK9/`
+that is byte-identical to the copy already checked).
+
+**Theorem (`BK9.Reverse.seven_of_minimum_order`).** If a finite graph has all degrees at most nine, no K9 and no
+8-colouring, and every graph with fewer vertices, degrees at most nine and no K9 is 8-colourable, then it
+contains a K7.
+
+Check: Konigsberg `check-cvlessis-k6`, commit `a59d8ef`, workflow "check external K7 proof (minimum order)", run
+50839409890. The commit is fetched by hash on a clean GitHub runner (read-only token, no secrets); Lean 4.37.0,
+Mathlib v4.37.0; the build succeeds (6798 jobs); the sources contain no `sorry`, `axiom`, `native_decide`,
+`unsafe`, `#eval` or elaborator code (one tactic macro in the frozen K6 copy, four local notations); their audit
+prints 45 theorems, all on `propext`, `Classical.choice`, `Quot.sound`; and **our own restatement in Mathlib
+terms only** (`ours_k7_minimum`, in the workflow file) is proved from it with the same three axioms. By the rule
+of this repository that is *proved*.
+
+Also checked there: `BK9.Reverse.remaining`: the conjecture at Δ = 9 is equivalent to excluding a minimum-order
+counterexample with largest clique 7 and one with largest clique 8.
+
+### 23(b). What it is and is not
+
+- It is about a counterexample with the **fewest vertices**. It is not the statement "Δ ≤ 9 and not 8-colourable
+  ⇒ K7" for every graph, which is what §§14–22 aim at; that stays open, with (O1) as stated.
+- For the conjecture itself the minimum-order form is all that is needed. So **on the road to BK at Δ = 9 the K7
+  rung is done**, by a different route from ours.
+- How minimum order is used (read from the manuscript, paraphrased): two 6-cliques that meet share five
+  vertices, proved by identifying two pairs of non-adjacent vertices and colouring the smaller graph; then a
+  split 5 + 3 with |H| maximal, marked 5-cliques with a credit, a density inequality, and a five-colour
+  induction. The identification is the step our arbitrary-order setting does not have.
+
+### 23(c). Consequences for the plan
+
+1. The clique bundle and (O1) are no longer on the critical path to the conjecture. They matter for the
+   arbitrary-order K7 statement only. The running n = 12 search is left to finish; no further sizes.
+2. What is left for the conjecture is exactly: no minimum-order counterexample has largest clique 8, and none has
+   largest clique 7. These are **exclusion** statements, a different kind from "find a bigger clique": the
+   partition engine that gave K6 and K7 produces cliques and has no evident way to produce a contradiction.
+3. The setting is now the one Cranston and Rabern studied (minimum counterexamples, "mules"): their results
+   forbid specific joins in a minimum counterexample, and the conjecture is equivalent to "every graph with
+   χ = Δ = 9 contains K3 ∨ E6". Around a K7 or K8 those results bite at once: a triangle of the clique with two
+   common neighbours outside a K7 (or one outside a K8) is a K3 ∨ E6. So in a minimum counterexample no vertex
+   outside a K8 sees three of its vertices, and no two vertices outside a K7 share three neighbours in it.
+   (Argued from the quoted statements; whether "contains K3 ∨ E6" is excluded for the same notion of minimum as
+   in 23(a) has to be checked against the paper before use.)
+4. First target: **exclude largest clique 8**. A K8 at Δ = 9 has at most two outside neighbours per vertex, and
+   by item 3 every outside vertex sees at most two of it; `Hall.lean` already handles colouring a clique from
+   such lists. This is finite, local and rigid.

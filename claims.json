@@ -1996,5 +1996,16 @@
   ],
   "source": "scripts/bundle_flat.py (pysat: CaDiCaL 1.5.3 main instance, Glucose 4 colouring checks; rows and columns of the Q-A0 matrix in lexicographic order; counterexample-guided exclusion of K7s and of 6-colourings). n = 11 whole problem: cloud session of 20 December 2026, `python3 scripts/bundle_flat.py 11 out.log 20000`, 1287 s. Cases k0 = 1, 2, 3, 5 at n = 11 and k0 = 3 at n = 12: GitHub runner, Konigsberg branch check-cvlessis-k6, commit c2f9e36, workflow 'bundle search', run 50738888614. Controls on every job: n = 10 refuted (1462 candidates); three clique vertices in place of five gives the C5 blow-up 3,2,3,2,3 (1401 candidates). Completed 21 December 2026: run 50738888614 finished; n = 11, k0 = 4 refuted (3342 candidates, 879 s); n = 12: k0 = 1 refuted (10452 candidates, 18004 s), k0 = 2 refuted (6725, 13760 s), k0 = 4 and k0 = 5 stopped at the time limit (9392 and 12471 candidates). The two undecided cases were split into 15 and restarted: commit 20f6b17, run 50796189732.",
   "notes": "Rests on the reductions (argued, with Gallai's theorem quoted): at most n - 10 outside vertices lie outside each critical part. The solver's refutations are not certified by an independent proof checker. Evidence for, not a proof of, the non-existence of bundles: sizes are unbounded. n = 12 is NOT settled: two of five cases are undecided."
+ },
+ {
+  "slug": "k7-minimum-order-external-verified-2026-12-21",
+  "status": "proved",
+  "statement": "(External proof, branch k7-minimum, commit 6a0f0b3, proofs/k7-minimum; checked by us.) BK9.Reverse.seven_of_minimum_order: if a finite graph has all degrees at most nine, no 9-clique and no proper 8-colouring, and every graph with fewer vertices, degrees at most nine and no 9-clique is 8-colourable, then it contains a 7-clique. Also BK9.Reverse.remaining: the Borodin-Kostochka conjecture at maximum degree nine is equivalent to: no minimum-order counterexample has largest clique 7, and none has largest clique 8.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, clean GitHub runner, commit fetched by hash 6a0f0b3c6b5dae5353c32441fbcb7e7a6ec3db81 from brianrabern/bkdb: Konigsberg branch check-cvlessis-k6, commit a59d8ef, workflow 'check external K7 proof (minimum order)', run 50839409890; build succeeds (6798 jobs); no sorry, axiom, native_decide, unsafe or #eval in the sources; their audit (45 theorems) and our own restatement in Mathlib terms only (ours_k7_minimum, in the workflow file) depend on propext, Classical.choice, Quot.sound only",
+  "notes": "Author: the author of the external K6 proof. The branch is not merged into main; proofs/k7-minimum is not on main. This is the minimum-order statement, not the statement for every graph (which k7-or-movable-lean and the sections on (O1) address and which stays open). Their own verify.sh (kernel replay with Lean4Lean and Nanoda) was not run by us."
  }
 ]
