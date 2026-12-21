@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Database checks. Run bash proofs/k6-free/verify.sh separately for the M2 Lean proof.
+# Database checks. Each Lean proof has its own verify.sh in proofs/k6-free or proofs/k7-minimum.
 #   bash scripts/verify.sh          ledger integrity, rebuild, AT certificates, unit tests
 #   bash scripts/verify.sh --full   also re-check every AT certificate (slower)
 # Long recomputations (7-mule search, path clubs, GR2 classes) are listed in research/README.md;

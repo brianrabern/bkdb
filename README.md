@@ -2,6 +2,11 @@
 
 Goal: every number we would put in a paper can be regenerated and re-checked from this repo with one command.
 
+**Every minimum-order counterexample to BK at degree nine contains a K₇.**
+The [K₇ proof](proofs/k7-minimum/README.md) compares a counterexample with every smaller
+graph of maximum degree at most nine with no K₉, including those with a K₇ or K₈.
+This leaves clique numbers seven and eight as the two possible cases at minimum order.
+
 **K₆ at degree nine (M2).** Every finite simple graph of maximum degree at most nine
 with no K₆ is eight-colourable. In particular, χ = Δ = 9 forces a K₆.
 The [Lean proof and manuscript](proofs/k6-free/README.md) by cvlessis use a (5,3) partition.
@@ -12,8 +17,10 @@ The 7-mule classification for α ≤ 3 has status *computed*. Full BK remains op
 
     bash scripts/verify.sh            # ledger, database, certificates and tests
     bash proofs/k6-free/verify.sh     # Lean build, axiom audit and three proof replays
+    bash proofs/k7-minimum/verify.sh  # minimum-order theorem, axiom audit and three proof replays
 
-For the first Lean build, follow the [dependency setup](proofs/k6-free/README.md#reproduce-the-checks).
+Before the first build, run `lake exe cache get` in the chosen proof directory.
+Each package includes its own Lean sources and pinned dependencies.
 
 | Doc | What |
 | --- | --- |

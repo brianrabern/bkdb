@@ -1,0 +1,15 @@
+name = "Seven"
+version = "1.0.0"
+defaultTargets = ["Seven"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "Seven"
+
+[[lean_lib]]
+name = "BK9"

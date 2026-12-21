@@ -2001,11 +2001,35 @@
   "slug": "k7-minimum-order-external-verified-2026-12-21",
   "status": "proved",
   "statement": "(External proof, branch k7-minimum, commit 6a0f0b3, proofs/k7-minimum; checked by us.) BK9.Reverse.seven_of_minimum_order: if a finite graph has all degrees at most nine, no 9-clique and no proper 8-colouring, and every graph with fewer vertices, degrees at most nine and no 9-clique is 8-colourable, then it contains a 7-clique. Also BK9.Reverse.remaining: the Borodin-Kostochka conjecture at maximum degree nine is equivalent to: no minimum-order counterexample has largest clique 7, and none has largest clique 8.",
-  "depends": [],
+  "depends": [
+   "K7-at-minimum"
+  ],
   "files": [
-   "docs/TOWARD_BK9.md"
+   "docs/TOWARD_BK9.md",
+   "proofs/k7-minimum/Seven.lean"
   ],
   "source": "Lean 4.37.0, Mathlib v4.37.0, clean GitHub runner, commit fetched by hash 6a0f0b3c6b5dae5353c32441fbcb7e7a6ec3db81 from brianrabern/bkdb: Konigsberg branch check-cvlessis-k6, commit a59d8ef, workflow 'check external K7 proof (minimum order)', run 50839409890; build succeeds (6798 jobs); no sorry, axiom, native_decide, unsafe or #eval in the sources; their audit (45 theorems) and our own restatement in Mathlib terms only (ours_k7_minimum, in the workflow file) depend on propext, Classical.choice, Quot.sound only",
-  "notes": "Author: the author of the external K6 proof. The branch is not merged into main; proofs/k7-minimum is not on main. This is the minimum-order statement, not the statement for every graph (which k7-or-movable-lean and the sections on (O1) address and which stays open). Their own verify.sh (kernel replay with Lean4Lean and Nanoda) was not run by us."
+  "notes": "Author: the author of the external K6 proof. The branch was merged into main on 21 December 2026 (proofs/k7-minimum); the author's own ledger entry is K7-at-minimum. This is the minimum-order statement, not the statement for every graph (which k7-or-movable-lean and the sections on (O1) address and which stays open). Their own verify.sh (kernel replay with Lean4Lean and Nanoda) was not run by us."
+ },
+ {
+  "slug": "K7-at-minimum",
+  "status": "proved",
+  "statement": "Every finite simple graph of maximum degree at most nine with no K9 and no eight-colouring, of minimum order among all such graphs, contains a K7.",
+  "depends": [
+   "k6-at-9-five-plus-three"
+  ],
+  "proof": "BK9.Reverse.seven_of_minimum_order. The proof uses the five-colour matching theorem from the K6 proof, a density optimisation on five-cliques and the stronger five-colour theorem BK9.Branch.five. Run bash proofs/k7-minimum/verify.sh.",
+  "source": "Seven-cliques in minimum counterexamples at degree nine",
+  "notes": "Global minimum order, with no edge-count tie break. Smaller graphs may contain K7 or K8. This rules out clique number six at a global minimum. It does not prove the K7-free theorem at all orders or exclude clique number seven. The written argument awaits independent review.",
+  "files": [
+   "proofs/k7-minimum/README.md",
+   "proofs/k7-minimum/seven-cliques.tex",
+   "proofs/k7-minimum/Seven.lean",
+   "proofs/k7-minimum/Seven/",
+   "proofs/k7-minimum/BK9.lean",
+   "proofs/k7-minimum/BK9/",
+   "proofs/k7-minimum/Audit.lean",
+   "proofs/k7-minimum/verify.sh"
+  ]
  }
 ]

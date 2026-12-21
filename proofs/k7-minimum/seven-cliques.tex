@@ -1,0 +1,1095 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\definecolor{ink}{RGB}{23,73,102}
+\hypersetup{pdftitle={Seven-cliques in minimum counterexamples at degree nine}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\del}{\setminus}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\checkin}[2]{\par\smallskip\noindent
+  {\small\color{ink}\emph{Formal proof.} \code{#1.lean}, #2.}\par\medskip}
+\newcommand{\BK}{\mathrm{BK}_9}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries Seven-cliques in minimum counterexamples\\[3pt] at degree nine\par}
+\end{center}
+\begin{abstract}
+Suppose that some finite simple graph of maximum degree at most nine
+contains no nine-clique and has no proper eight-colouring.
+We prove that every such graph of minimum order contains a seven-clique.
+The proof marks selected five-cliques in a partition with palettes of
+five and three colours. A shortest-entrance argument restricts the possible
+exchanges to a union of paths and triangles. We prove a five-colour
+obstruction theorem for this configuration by induction on finite
+hypergraphs. The accompanying Lean formalization checks the reduction,
+the auxiliary theorem and the equivalence with the two remaining cases.
+\end{abstract}
+
+\section{The minimum-order problem}
+All graphs are finite and simple. Write $\BK$ for the degree-nine case
+of the Borodin--Kostochka conjecture~\cite{BK}, in the form
+\[
+       \Delta(G)\le9,\quad K_9\not\subseteq G
+        \quad\Longrightarrow\quad \chi(G)\le8.
+\]
+Call a graph violating this implication a \emph{counterexample}.
+A \emph{minimum} has the least number of vertices among all counterexamples.
+
+\begin{theorem}\label{main}
+Every minimum contains a $K_7$.
+\end{theorem}
+
+The comparison includes smaller graphs with seven- and eight-cliques.
+We will identify vertices in a smaller graph, an operation which may
+create new cliques. Theorem~\ref{main} therefore leaves open the
+eight-colourability of arbitrary $K_7$-free graphs of maximum degree nine.
+There is no maximisation of the edge count among ties.
+
+\begin{corollary}\label{cases}
+Write $E_k$ for the assertion that no minimum has clique number $k$.
+Then $\BK$ is equivalent to $E_7\land E_8$.
+\end{corollary}
+\begin{proof}
+If $\BK$ holds there is no minimum. Otherwise choose a counterexample
+of least order. Its clique number is at least seven by Theorem~\ref{main}
+and at most eight by definition.
+\end{proof}
+
+\paragraph{The proof in outline.}
+Suppose $G$ is a minimum with no $K_7$. The six-clique theorem~\cite{six}
+gives a $K_6$. The difficulty is that the five-colour side of an optimal
+partition can now contain a six-clique when we add the omitted vertex.
+We allow two kinds of exchanges. Certain five-cliques can change one
+member at a time within fixed six-cliques. Away from these we have a
+set $E$ of replacements. We will force its edges to form paths and
+triangles, with no common neighbour of any such triangle on the
+five-colour side. This excludes the six-clique alternative directly.
+In the other alternative, $E$ is exactly the set of degree-six removable
+vertices of a smaller obstruction. The same shape forces a six-clique
+there, giving the opposite contradiction.
+
+The proof below uses the accompanying Lean lemmas for the longer local
+comparisons. We give their hypotheses, describe the reductions and
+identify the formal proofs by file and declaration. Files other than
+the root module \code{Seven.lean} and the six-clique library \code{BK9}
+are in the directory \code{Seven}.
+
+\paragraph{Notation.}
+We identify a vertex set with its induced graph, write $d_D(x)$ for
+the number of neighbours of $x$ in $D$, and write $\e(D)$ and $\e(D,F)$
+for internal edges and edges across disjoint sets, respectively.
+We write $D+x$ and $D-x$ for addition and deletion of one vertex.
+In a graph that cannot be coloured with $k$ colours, a vertex is
+\emph{removable} if deleting it permits such a colouring. Each colour
+then occurs at a neighbour of the omission. A neighbour supplying its
+colour uniquely is removable, by moving that colour to the omission.
+Thus at degree $k$ all neighbours are removable. At degree $k+1$ at
+most two fail to be removable, and if two fail they are nonadjacent.
+
+\section{Splits and the cost of five-cliques}\label{splits}
+\subsection{Where minimum order is used}
+Every proper induced subgraph of $G$ is eight-colourable. We need an
+additional consequence of minimality.
+
+\begin{lemma}\label{overlap}
+Distinct intersecting six-cliques of $G$ have five common vertices.
+\end{lemma}
+\begin{proof}
+Let $A,B$ be the cliques, $F=A\cap B$ and $U=A\cup B$. A vertex in
+$F$ sees all of $U$ except itself, so $\card{F}\ge2$. Suppose
+$\card{F}\le4$. Every member of $A\del B$ misses some member of
+$B\del A$, since otherwise we have a seven-clique. The converse holds
+as well. Thus there are two disjoint nonedges $pq,rs$ across the
+differences. Indeed the bipartite graph of missing edges has minimum
+degree one and both parts have size at least two, so it cannot be a star.
+
+Keep $V(G)\del U$ and these four vertices. Identify $p$ with $q$ and
+$r$ with $s$, suppressing duplicate edges. Each of the four has at most
+four neighbours outside $U$. Each merged vertex therefore has degree
+at most $4+4+1=9$. A nine-clique after the identifications would contain
+at least seven unchanged vertices forming a clique in $G$. We can now
+eight-colour this smaller graph. Pull back to give the two pairs equal
+colours within each pair. Greedily restore the other vertices of
+$U\del F$, each with at least two neighbours still uncoloured in $F$.
+Finally each vertex of $F$ sees both equal-colour pairs and thus at most
+seven colours. This colours $G$, a contradiction.
+\end{proof}
+\checkin{Overlap}{\code{merge_sharp}, \code{forbid}, \code{Minimum.overlap}}
+
+Intersection of six-cliques is consequently transitive. For a six-clique
+$Q$ call the vertices in every six-clique meeting it its \emph{core}.
+At most one vertex of $Q$ is outside its core. In fact if two cliques
+each replaced a different vertex, their new vertices would have to
+coincide by the overlap bound, giving a seven-clique.
+
+\subsection{Splits}
+Split the vertices into a five-colourable $D$ and a set $H$ which is
+three-colourable after one deletion. Such a split exists by colouring
+off a vertex. Maximise $\card H$. Fix any removable $y$ in $H$ for
+three colours and set
+\[
+                 U=H-y,\qquad J=D+y .
+\]
+Neither $H$ nor $J$ admits its indicated colouring. In any three-colouring
+of $U$, every vertex of $J$ sees all three colours. Otherwise we could
+add it to $U$, keeping a five-colourable complement after omitting $y$,
+or colour the entire graph. Hence $\Delta(J)\le6$.
+Also $3\le d_H(y)\le4$, since $y$ needs five neighbours in $D$.
+For every five-removable $z$ in $J$ the exchange
+\[
+             (D,H)\longmapsto (J-z,U+z)
+\]
+preserves the maximum. Our task is to find enough such exchanges
+preserving further choices.
+
+\subsection{Density}
+A \emph{node} of $D$ is a five-clique $P\subseteq D$ contained in some
+six-clique $Q$ of $G$ such that every six-clique meeting $Q$ meets $D$
+only inside $P$. Distinct nodes are disjoint. For a family $X$ of nodes
+write $M=D\del\bigcup X$ and define
+\[
+               \Phi(D)=\max_X \bigl(\e(M)+12\card X\bigr).
+\]
+For fixed $D$ take the largest optimal $M$. It exists since the edge
+count is supermodular, the credit is modular, and retained sets are
+closed under unions and intersections. The deleted nodes are
+\emph{marked}. Among maximum-size splits minimise $\Phi(D)$, then
+minimise the size of this largest $M$. We call the split optimal.
+The formal score doubles both the edge count and the credit.
+
+\begin{lemma}\label{sparse}
+For any $w>0$ marked nodes let $i$ count edges between these nodes
+and let $j$ count edges from their union to $M$. Then
+\[
+                             i+j\le 2w-1.
+\]
+Any five-colouring of $M$ extends over the marked nodes, even if two
+distinct vertices, at least one outside $M$, are required to differ.
+\end{lemma}
+\begin{proof}
+Restoring the nodes gains $10w+i+j$ edges and loses credit $12w$.
+Equality would contradict the choice of the largest retained set.
+Include the extra inequality as one edge. In every remaining subfamily
+the exterior incidences to the other remaining nodes and $M$ number at
+most $2i+j+2\le4w$. Remove a node with at most four such incidences,
+repeat and restore in reverse order. To colour a five-clique from a
+palette of five, a failure of Hall's condition~\cite{Hall} on $r$ vertices
+would require at least $r(6-r)\ge5$ forbidden incidences.
+\end{proof}
+\checkin{Minimum}{\code{MaxSplit.delta}, \code{Minimum.best}, \code{Marks.sparse} and the restoration lemmas}
+
+\section{Which vertices may replace the omission?}\label{exchange}
+All six-cliques in $J$ contain $y$. There are three cases.
+We give the details because the distinction between a removable vertex
+and an arbitrary vertex of large degree is essential.
+
+\subsection{No six-clique in \texorpdfstring{$J$}{J}}
+Choose a smallest induced $L\subseteq J$ requiring more than five
+colours such that every five-removable vertex in $L$ is removable
+in $J$. This is possible with $L=J$. Conversely any removable vertex
+in $J$ must lie in $L$ and is removable there by restriction.
+Thus $L$ has a removable vertex. It has minimum degree at least five,
+since a vertex of degree at most four could be deleted and restored
+greedily even after another omission.
+
+Write $E$ for the degree-six removable vertices of $L$. We use the
+following result of the six-clique proof~\cite{six}. If a graph requires
+more than five colours, has a removable vertex, all removable degrees
+are at most six and the degree-six removables induce a matching and
+isolated vertices, then it contains a six-clique. Applying the
+contrapositive here gives $\card E\ge3$ and
+\[
+                2\e(L)\ge5\card L+3.                   \tag{1}
+\]
+Each $z\in E$ retains all its neighbours from $J$ in $L$.
+Every proper nonempty cut of $L$ has at least five edges. Otherwise
+one side admits five colours by deleting a removable vertex on the
+opposite side. A colouring of the opposite side, even after another
+deletion, can be combined with this colouring by one of five cyclic
+shifts, since each crossing edge forbids one shift. Thus the opposite
+side is a smaller obstruction with the required lifting property.
+
+\begin{lemma}\label{miss}
+For $z\in L$, no marked node of $J-z$ meets $L$.
+\end{lemma}
+\begin{proof}
+Use the density rule on $J-z$ independently of the optimality of the
+split. Suppose $w>0$ marked nodes meet $L$. Write $A$ for the union
+of their intersections with $L$ and $N$ for the retained set.
+Each intersection has size $b\ge4$, since a vertex of the five-clique
+has at most two neighbours outside it in $J$. Let $i$ count edges
+between these nodes and $j$ their edges to $N$.
+If $C=L\del(A+z)$ is nonempty, sum the degree bound on $A$ and the
+cut bound for $A+z$ against $C$. Since $C\subseteq N$ and $d_L(z)\le6$,
+\[
+    5\card A+5\le2\e(A)+2\e(A,N)+6
+       \le \sum b(b-1)+2(i+j)+6 .
+\]
+Consequently $\sum b(6-b)\le4w-1$, whereas each summand is at least
+five. So $L=A+z$. Now (1) gives
+\[
+     5\card A+8\le 2\e(A)+12
+        \le \sum b(b-1)+4w+10 .
+\]
+It follows that $\sum b(6-b)\le4w+2$. Thus $w\le2$ and all the
+intersections are full. One node would give $\card L=6$, impossible
+by the minimum degree and the absence of a six-clique.
+
+There remain two five-cliques with at most three edges between them.
+In each take the non-neighbours of $z$. Both sets are nonempty and their
+sizes sum to at least four. If all edges across them existed, the exterior
+degree bound of two would force both sizes to equal two, requiring four
+edges. Choose a nonadjacent pair across the two sets and give its vertices
+and $z$ the fifth colour. The other two four-cliques can be coloured by
+a relative cyclic shift of four colours. This contradicts the choice of $L$.
+\end{proof}
+\checkin{Kernel}{\code{Kernel.high_fork}, \code{Kernel.cut_lower}, \code{Kernel.impossible_pair}, \code{Kernel.miss_marks}}
+
+For $z\in E$ let $X'$ be the marks of $J-z$. By Lemma~\ref{miss}
+they miss $y$ and have no neighbour at $z$. Each remains a node
+when we add $z$ and delete $y$, since any six-clique meeting its
+defining clique and containing $z$ would make $z$ adjacent to members
+of the node. Evaluate the same deletion on $D$. With
+$a=d_{\bigcup X'}(y)$ we obtain
+\[
+         \Phi(J-z)\le\Phi(D)+d_J(y)-a-6\le\Phi(D).
+\]
+The optimum forces equality, $d_J(y)=6$ and $a=0$. The retained set
+on $D$ for this deletion is contained in the largest optimal one and
+has size $\card{M(J-z)}$. The second minimisation forces equality of
+sizes. Thus $X'$ is exactly the original family of marks.
+
+\subsection{Exactly one six-clique \texorpdfstring{$Q$ in $J$}{Q in J}}
+Each member of $Q$ has at most one neighbour in $O=J\del Q$.
+After omitting $r\in Q$, one can either mark $Q-r$ or retain it.
+The nodes in $O$ are unaffected by this choice by Lemma~\ref{overlap}
+and uniqueness of $Q$ in $J$. For deletions $X$ in $O$ and corresponding
+retained sets $N$ put
+\[
+ \begin{split}
+ A&=\max_X\{\e(N)+12\card X+12\},\\
+ B&=\max_X\{\e(N)+12\card X+10+\e(Q,N)\}.
+ \end{split}
+\]
+Then $\Phi(J-r)=\max(A,B_r)$ where $B_r$ uses $\e(Q-r,N)$.
+Call a member essential if it meets the smallest $B$-optimal $N$.
+An essential member costs one unit on deletion, so $B_r=B-1$.
+For all others $B_r=B$. Evaluating $A$ on that smallest $N$ gives
+at least $B-A+2$ essential members.
+
+At most one member of $Q$ is nonremovable by unique colour supply at
+$y$. In fact if one is nonremovable then at least five edges go from
+$Q$ to the largest $A$-optimal set $N_0$. To see this, suppose there
+are fewer. Colour $N_0$ by restriction from $J-y$. For any omission
+$r$, a failure to extend from $O$ over $Q-r$ requires all five vertices
+to see one common colour in $O$, since each list has size at least four.
+If all five exterior contacts exist then at least one is in a deleted
+node, and there are at least two distinct contacts by uniqueness of $Q$.
+Lemma~\ref{sparse} lets us make two of them differ. This proves the
+claim and in particular implies $B-A\ge3$ if a member is nonremovable.
+
+If $B<A$, all six omissions work and all mark the remaining five.
+If $B=A$, the essential members work and include $y$. Indeed a
+nonessential omission ties with a retained solution and has strictly
+more vertices in its largest retained set. If $B>A$, the removable
+essential members work, and there are at least three of them by the two
+bounds above. These members include $y$ by minimisation of $\Phi$.
+Their largest retained sets consist of $Q-r$ and the largest $B$-optimal
+set on $O$. This candidate attains $B-1$ and any larger optimum would
+retain the contact of $r$, contradicting maximality after restoring
+that link. In this case the marks stay identical and every available
+replacement has degree six in $J$ and misses the marks.
+\checkin{SixClique}{\code{UniqueSix.nonremovable_bounds}, \code{Whole.moves}}
+
+\subsection{Several six-cliques in \texorpdfstring{$J$}{J}}
+Two such cliques share five vertices. These five have degree six in
+$J$, all their neighbours in the union, and are all removable.
+Indeed omission must hit both cliques, and the tip of either clique
+outside the other uses up its only possible nonremovable member.
+No node after any of the five omissions can meet this union, since it
+would have to contain the six remaining vertices. Consequently all five
+choices preserve the score and marks.
+
+\subsection{Keeping the same six-cliques}
+Among optimal splits minimise the number of marked nodes contained in
+more than one six-clique of $G$. Call this choice stable. A
+\emph{group} is a six-clique $Q$ with $Q-r$ marked for a core member $r$.
+Its sole member in $H$ is its representative. Distinct groups are disjoint.
+Call vertices in no group ordinary.
+
+\begin{lemma}\label{moves}
+The following alternatives hold for each removable $y$ in $H$ of a
+stable split.
+\begin{enumerate}
+\item If $y$ is a representative it may exchange with another member
+of its group, preserving stability and the groups.
+\item If $y$ is ordinary then $d_H(y)=3$, and it misses the marked nodes.
+There is a set $E\subseteq J$ of ordinary replacements, all with degree
+six in $J$ and missing the marks. Every exchange with $z\in E$ preserves
+stability and the groups. Either $E$ consists of at least three members
+of one six-clique of $J$, or $J$ is six-clique-free and $E$ is the full
+set of degree-six removable vertices in $L$ above.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Only the marked alternative of the unique-clique case changes a node.
+There are at least two choices including $y$ and at most one noncore
+member. Choosing a core member makes the changed node unambiguous.
+Minimality therefore forces $y$ itself to be in the core.
+In particular a removable vertex in $H$ seeing at least four members
+of a group's marked node must be that group's representative.
+Indeed ordinary removals miss every mark. A representative of a
+different group already has five neighbours in its own marked node
+and at least three in $H$, leaving at most one further neighbour.
+
+If the full clique is available, at least five core choices remain.
+Otherwise $d_J(y)=6$ and $d_H(y)=3$. If another six-clique meeting
+$Q$ had a vertex outside $Q$, that vertex would lie in $H$, see $y$
+and be removable by propagation. It sees four members of the marked
+node, contradicting the preceding observation. Thus every member is
+in the core in this case. Exchanging core members changes only the
+mark within $Q$. The ordinary exchanges preserve the entire marked
+family.
+\end{proof}
+\checkin{Exchanges}{\code{Best.moves}, \code{Marked.is_core}, \code{Marked.release}}
+
+\section{Keeping track of triangles}\label{support}
+If a four-clique $Q$ is a component of $H$ and all its members are
+ordinary, every removable vertex of $H$ belongs to $Q$ and every
+member of $Q$ is removable. Such a component will be called clean.
+Its members miss the marks and have no group neighbours in $H$, hence
+no group neighbours at all.
+
+For this section call a four-clique $Q$ \emph{active} if there is a
+split as above with $Q$ isolated on the three-colour side, with
+$d_D(v)=6$ and $D+v$ not five-colourable for every $v\in Q$. We
+require that the three-colour side off one member of $Q$ admit three
+colours. Every clean component of a stable split qualifies by
+Lemma~\ref{moves}. Activity is a property of the clique in $G$.
+Its witnessing split need not be the split in which we later use it.
+
+\subsection{Permitted departures}
+A witness against $p\in Q$ is a vertex outside $Q$ adjacent to exactly
+$Q-p$ on $Q$. Permit $p$ to depart if it has no witness. Also permit
+$p$ when there is a unique outside common neighbour $t$ of $Q$, there
+are witnesses $u,v$ against distinct $p,q$, and $u$ misses $t$.
+Define the support of $Q$ by
+\[
+               S(Q)=Q\cup\bigcap_{q\in Q}N_G(q).
+\]
+The support need not be a clique.
+
+\begin{lemma}\label{perm}
+Any three members of an active $Q$ contain a permitted departure.
+If $\card{S(Q)}=5$, any two members do. If $p$ is permitted and
+$Q-p\subseteq Q'$ for another active four-clique, then
+$S(Q')\subseteq S(Q)$.
+\end{lemma}
+\begin{proof}
+Write $F=H\del Q$ in the witnessing split. In a five-colouring of $D$
+each member of $Q$ sees all five colours, one twice. A witness $u$
+against $p$ can supply only repeated colours to its neighbours on $Q$.
+Otherwise, at a neighbour seeing its colour just once, $u$ needs four
+neighbours in $D$ to prevent a recolouring. It also needs three in
+$F$, since otherwise one can give $p$ and $u$ the same available
+three-side colour, the other two such colours to two members of $Q$
+and the old colour of $u$ to the remaining member. That requires
+$4+3+3>9$ neighbours. Counting the eight repeated-colour incidences
+on $Q$ gives at most two witnesses.
+
+Witnesses against distinct members share a neighbour in $Q$. They
+therefore have equal colours in every five-colouring of $D$, and are
+nonadjacent. Neither can change colour alone. Both have four neighbours
+in $D$ and two in $F$, since with fewer in $F$ one can assign distinct
+three-side colours to the witnesses, use the same two on the members
+they miss, and colour the remaining pair with the third colour and
+the released common colour. If both see $t$, freeze $D$ off the path
+$u,t,v$. Each path vertex has at least two available colours. For
+each choice at $t$ the two endpoints must have the same singleton left.
+The three lists are therefore the same pair. Interchanging the two
+colours along the path makes a witness a unique supplier at a member
+of $Q$ it sees and the other misses. This is impossible. This argument
+also proves that two witnesses against distinct members cannot both
+see \emph{any} common neighbour of $Q$.
+
+For a change $Q'=Q-p+z$, suppose $z$ misses $p$. Then $z$ witnesses
+against $p$, so the extra permission rule applies, and $z$ misses
+the unique $t$. But $p,t$ are adjacent witnesses against $z$ on $Q'$.
+Two distinct witnesses against the same member also supply equal
+colours at their common neighbours, a contradiction. Thus $p$ is
+a common neighbour of $Q'$. A further common neighbour $w$ of $Q'$
+missing $p$ would witness against $p$ on $Q$. The extra rule would
+then make $z$ the unique common neighbour of $Q$ and require $w$
+to miss $z$. Hence every such $w$ sees $p$, proving containment.
+\end{proof}
+\checkin{Witnesses}{\code{Face.common_not_both} and the two permission lemmas}
+\checkin{Support}{\code{Face.next_mark}, \code{Active.shrinks}}
+
+A triangle $T=Q-p$ left by a permitted departure from an active clique
+has \emph{label} $S(Q)$. By containment in both directions this set
+is independent of the description. Every member of $T$ sees every
+other vertex of its label. When the label has size at least six, every
+common neighbour of $T$ belongs to the label. Indeed a common neighbour
+outside would witness against $p$ and the extra permission requires
+label size five.
+
+\subsection{States and changes of designation}
+Designate a removable $y$ on the three-colour side. If there is a clean
+component insist on a permitted member. In $U=H-y$ consider all triangle
+components consisting of ordinary vertices with no group neighbours.
+Give each the size of its label, or $\card{V(G)}+1$ if unlabelled.
+Minimise the sum of these numbers over the stable splits and allowed
+designations. Call a minimiser ready.
+
+Here are the moves between ready states. We keep the set of groups and
+the set of labels present, without assigning partners to triangles.
+An exchange takes a removable vertex out of $H$ and brings in another
+of the same kind (ordinary or a group member). The arriving vertex is
+removable in the new $H$. A change of designation can keep $H$ fixed.
+We shall use three facts.
+\begin{enumerate}
+\item Any removable vertex belonging to or touching a group can be
+designated. The representatives of Lemma~\ref{moves} can be exchanged.
+\item For an ordinary designated vertex, each $z\in E$ of
+Lemma~\ref{moves} can enter $H$. If the arrival produces a clean $Q$,
+we can designate any permitted member of $Q$.
+\item In the latter event $Q-z$ has label $S(Q)$, even if $z$ was not
+known to be permitted.
+\end{enumerate}
+To see the first assertion, a removable vertex touching or belonging
+to a group rules out a clean component. A triangle counted already
+in $H$ has no removable member, since each has degree two there.
+Conversely suppose a new triangle $T$ is counted after hiding a
+removable neighbour $v$. Since $T$ has no group contacts, $v$ is
+ordinary and has degree three in $H$. Removability propagates from
+$v$ to its neighbour in $T$ and then around $T$, since all its members
+are ordinary. Each now needs three neighbours in $H$, so each sees
+$v$. This gives a clean component, a contradiction. The counted
+triangles are therefore independent of the designation in this case.
+For a group exchange $U$ is unchanged and the fixed groups are preserved.
+
+For an ordinary exchange we may keep the arrival designated if there
+is no clean component. Otherwise the old triangle $Q-z$ in $U$ is
+replaced by $Q-p$ for a permitted $p$. All other counted triangles
+remain the same. Lemma~\ref{perm} bounds the new weight by the old
+one. Minimality forces equality, so the old label exists and contains
+$S(Q)$ with equality of sizes. This proves all three assertions.
+\checkin{States}{\code{Ready.change}, \code{Ready.marked}, \code{Ready.off}, \code{Play.enter}}
+
+\subsection{A departure back into the reference triangle}
+We will use the following refinement. Suppose an ordinary exchange
+with arrival $z$ produces a clean $Q$, and $T$ is any triangle with
+label $S(Q)$ such that $z\notin T$. Then some $p\in T\cap Q$ is
+permitted on $Q$.
+
+Indeed $T\cap Q$ is nonempty since otherwise $T\cup Q$ is a seven-clique.
+If the intersection has size three, or $\card{S(Q)}=5$, use
+Lemma~\ref{perm}. In the remaining case the label has at least six
+members, and $T$ has a member outside $Q$. That member is universal
+in the label, so $Q$ extends to a six-clique $K$.
+
+In this case every $p\in Q-z$ is permitted. If a witness $w$ against
+$p$ existed, it would lie in $J-z$ and see $z$. Write $F$ for the
+three-colour side off $Q$ after arrival. Necessarily $d_F(w)\ge3$.
+Otherwise we can three-colour $F$ and $Q-z+w$ together, by permuting
+the three colours across at most two edges. This enlarges the
+three-colour side off the omission. The two neighbours on $Q-z$ now
+give $d_J(w)\le4$. In the case of $L$, all neighbours of $z$ in $J$
+belong to $L$, contradicting its minimum degree. In the other case
+$z$ belongs to a six-clique of $J$. Its intersection with $K$ has
+size at most three since $Q-z$ lies outside $J$, contradicting
+Lemma~\ref{overlap}.
+\checkin{Support}{\code{Block.witness_low}, \code{Block.allow}, \code{Label.return_original}}
+
+\section{The final set of replacements}\label{finalshape}
+For a vertex set $E\subseteq J$ say it has the required \emph{shape}
+if $G[E]$ consists of paths (including singletons) and triangles,
+and no triangle in $E$ has a common neighbour anywhere in $J$.
+We will use the following theorem, proved in Sections~\ref{induction}
+and~\ref{transfer}.
+
+\begin{theorem}[Five colours]\label{five}
+Let $\mathcal F$ be a finite family of distinct sets of size at least two,
+called edges. A colouring forbids monochromatic edges, and deletion
+discards incident edges. Suppose five colours fail but suffice after
+some vertex deletion. Suppose each removable vertex belongs to at most
+six edges. Call a removable vertex of degree six high. If the ordinary
+graph on the highs consists of paths and triangles and no high triangle
+has a common neighbour anywhere in $\mathcal F$, then $\mathcal F$
+contains an ordinary six-clique. Adjacency, triangles and cliques here
+use only edges of size two.
+\end{theorem}
+
+Consequently an ordinary exchange set $E$ cannot have the required
+shape. In the clique case three of its members have another member of
+the six-clique as common neighbour. In the other case restrict the
+shape to $L$ and apply Theorem~\ref{five} to the family of graph edges
+of $L$. Its high set is exactly $E$, giving a six-clique in $J$.
+\checkin{Reduction}{\code{Shape}, \code{Menu.impossible}}
+
+\subsection{A reference state}
+Fix a ready state with sides $D_0,H_0$ and deletion $y_0$. Write
+$U_0=H_0-y_0$. Use walks from this state with the moves of
+Section~\ref{support}. For each group member $p$ ever in $H$, its
+\emph{entrance time} is the least walk length placing it in $H$.
+At such an entrance consider a minimal induced subgraph $C$ of $H$
+needing more than three colours. It contains every removable vertex
+of $H$ and has minimum degree at least three. If $p\in D_0$ then the
+last step introduced $p$, so $p$ is removable there. Every other vertex
+of this $H$ was present one step earlier.
+
+Charge an ordinary vertex $x\in H_0$ if it is adjacent to a group
+member $p$ and belongs to some such $C$ at some shortest entrance of
+$p$. These existential choices fix a single set of charged vertices
+before any further optimisation. Among reachable states, in order,
+\begin{enumerate}
+\item maximise the number of group members in $H$ from $D_0$,
+\item maximise the number of ordinary vertices in $H$ from $D_0$
+that have a group neighbour,
+\item minimise the number of charged vertices in $H$.
+\end{enumerate}
+At the first optimum every removable representative comes from $D_0$.
+Otherwise another choice from the same group improves the first count,
+since only one group member was originally in $H_0$.
+
+\begin{lemma}\label{paths}
+At the first optimum the charged members of an ordinary replacement
+set $E$ induce a union of paths.
+\end{lemma}
+\begin{proof}
+Write $T$ for a subset of these members. Each group neighbour $p$ of
+$x\in T$ belongs to $D_0$ and has at most two neighbours in $T$.
+Indeed exchange $x$ into $H$. It misses the marks and has $H$-degree
+three, so $p$ is in $H$ and removable. It has five group mates on the
+opposite side and needs at least three neighbours in $H$, leaving room
+for at most one other member of $T$ on the opposite side.
+
+Take a shortest walk making any member of $T$ removable on the
+three-colour side. Such a walk exists because $T\subseteq H_0$ and the
+members can be exchanged. At this first occurrence all of $T$ remains
+in $H$. An ordinary removable member propagates removability to all
+its neighbours there. In particular a three-leaf star in $T$ is
+impossible. Apply this argument to its four vertices. The centre would
+be removable with three neighbours in the star and at least one group
+neighbour in $H$, exceeding three.
+
+Suppose now $T$ is a cycle. At the first occurrence each member is
+removable and has exactly one group neighbour. Let $i$ be the length
+of the walk. Among these group neighbours choose $p$, adjacent to $x$,
+with earliest entrance time $j\le i$. By uniqueness, the charge at $x$
+is witnessed at time $j$ for this very $p$. Both neighbours of $x$ on
+the cycle must also see $p$, as follows.
+
+If $j=i$, no different such group neighbour can occur there, since it
+would have been present earlier. If $j<i$, use a witnessing critical
+set $C$ containing $x$ at time $j$. On every walk of length less than
+$i$, the ordinary neighbours of $T$ in $H$ are exactly those in $H_0$.
+Indeed a departing ordinary neighbour propagates removability before
+the step, and an arriving one propagates it after the step. On the
+step reaching time $i$ an old ordinary neighbour still cannot depart.
+Thus for any cycle member in $C$ its ordinary neighbours in $C$ are
+still present at the first opportunity. Its group neighbours are also
+present then, since it is removable and misses the marks. Minimum
+degree three in $C$ and degree three in the later $H$ force all three
+later neighbours to lie in $C$.
+Apply this first to $x$ and then to its two cycle neighbours. A
+different group neighbour of either would belong to $C$ and hence
+have entered earlier than $p$. So $p$ sees three members of $T$,
+contradicting the first paragraph.
+\end{proof}
+\checkin{Entrances}{\code{First.intact}, \code{Ring.enclosed}, \code{Ring.sole}, \code{Play.paths}}
+
+At the threefold optimum no charged vertex is removable. If one were,
+designate it, which is possible since it touches a group. All its
+replacements must be charged by the second and third priorities.
+Lemma~\ref{paths} gives the forbidden shape.
+
+Nor can a representative be removable. Choose such a $p$ with earliest
+entrance among the current removable representatives. At its shortest
+entrance it has at least three neighbours in a critical set $C$.
+Currently it has at least two removable neighbours in $H$. These
+two sets of neighbours are disjoint. A common group member entered
+earlier. A common ordinary member $x$ must have started in $H_0$,
+since an ordinary neighbour entering $H$ from $D_0$ would already
+need $p$ there, by the rule about missing marked nodes. Then $x$ is
+charged, which we have just excluded. The same five group mates of
+$p$ are on the opposite side at both times. This gives
+$3+2+5=10$ distinct neighbours of $p$.
+
+Every removable vertex in $H$ now has degree three there. Propagation
+and Brooks' theorem~\cite{Br} give an isolated four-clique of ordinary
+vertices. Indeed the component of any omission consists entirely of
+removable vertices and is cubic. The rest is three-colourable by
+restriction, so the component is not. It is therefore clean.
+\checkin{Entrances}{\code{Displaced.no_group}, \code{Displaced.clean}}
+
+\subsection{The last priority}
+Call a vertex original if it belongs to a labelled triangle among the
+counted components in $U_0$. Subject to the three priorities minimise
+the number of original vertices in $U$. Consider the ordinary
+replacement set $E$ for the designated vertex $y$.
+
+Every uncharged $z\in E$ is original. Indeed the exchange bringing it
+in preserves all three priorities. The departing $y$ is ordinary and
+has no group contact, and we add no charged vertex. The new state has
+a clean four-clique $Q$ through $z$. By Section~\ref{support}, $Q-z$
+has label $S(Q)$, present also at the reference state on some triangle
+$T$. If $z$ is not original, choose a permitted $p\in Q\cap T$
+and designate it. The new three-colour side off the designation is
+$U+z-p$, improving the last priority.
+
+Each original triangle is isolated in $U_0$ and has no group contacts.
+It has no neighbour among charged replacements either. The only
+possible extra neighbour in $H_0$ would be $y_0$. If $y_0$ touched
+a group and met the triangle, the propagation argument for a change
+of designation in Section~\ref{support} would force a clean component
+containing $y_0$, impossible. Thus by Lemma~\ref{paths} only full
+original triangles can be cycles in $E$.
+
+For such a triangle $T$ with label $S$ there is a triangle $W\subseteq U$
+with the same label. The two are disjoint since $T\subseteq J$.
+All six members are universal in $S$, so any additional member would
+give a seven-clique. Thus $S=T\cup W$. Every common neighbour of $T$
+belongs to $S$, hence to $W$, outside $J$. This proves the required
+shape. The contradiction following Theorem~\ref{five} proves
+Theorem~\ref{main} once the five-colour result is established.
+\checkin{Reduction}{\code{Last.origin}, \code{Last.shape}, \code{minimum_seven_of_nested}}
+
+\section{The five-colour induction}\label{induction}
+We now work with the edge family of Theorem~\ref{five}.
+Only vertices occurring in edges count towards its order. We may ignore
+isolated vertices. For a vertex set $D$ the restriction keeps exactly
+the edges contained in $D$. The degree counts all incident edges.
+A colour is blocked at an omitted vertex when the other members of
+some incident edge all have that colour. If exactly one edge blocks
+a colour, each of its other members is removable, by assigning the
+colour and omitting that member. At a removable vertex with degree
+equal to the palette size this applies to every incident edge.
+
+Induct on the order, assuming no ordinary six-clique. In this section
+a low is a five-removable vertex of degree five. We first rule out
+two configurations, then force one of them. All reductions discard
+duplicate edges. In particular, a degree count after an identification
+is an upper bound until equality has been established.
+
+\subsection{Five removable vertices}
+Consider five removable vertices $Q$, at least three low and each low
+adjacent to the other four. This includes every ordinary five-clique
+of removable vertices, since a triangle of highs could have no common
+neighbour. Colour the exterior by restricting a colouring after one
+deletion in $Q$. Require distinct colours on $Q$. An edge meeting $Q$
+just at $u$ can forbid one colour there. Edges meeting it twice or
+more will take two colours. The lows thus have lists of size at least
+four and the others at least two. Every proper nonempty subset satisfies
+Hall's condition. The failure to extend forces a colour blocked at
+all five vertices.
+
+Each low has a single incidence beyond its four ordinary edges, meeting
+$Q$ only there. Let $S$ be the union of the exterior portions of these
+extra edges. The set is nonempty, consists of removable vertices by
+the blocking rule, and is monochromatic in every exterior colouring.
+
+\begin{lemma}\label{contact}
+Under the induction hypothesis $\card S=1$.
+\end{lemma}
+\begin{proof}
+For $\card S\ge2$ replace $Q$ by the one edge $S$ on the exterior.
+The smaller family cannot be five-coloured. Each vertex of $S$ is
+removable there. Every removable deletion lifts, since outside $S$
+the edge forbids a common blocked colour and inside $S$ some low
+has its entire palette available. No degree increases.
+
+If $S$ is a pair, one end loses at least two incidences before gaining
+one since there are at least three lows. Thus no high adjacency is
+created. A new common neighbour for a surviving high triangle via
+this pair would have to be the endpoint that dropped from high to
+low. It would already have been a high neighbour of another member of
+that triangle, impossible by the high degree bound of two. Larger $S$
+creates no ordinary edge. This checks the induction hypotheses.
+
+The resulting six-clique must therefore use a new pair $S=\{w,z\}$.
+All six vertices are removable in the smaller family. Omit $w$.
+Its five clique neighbours have distinct colours, and at least four
+are unique suppliers. At least one of these is low, so the blocking
+rule reaches the whole clique. All six lift to removable vertices
+in the original family.
+
+In the original family colour off these six by restriction. The pair
+$w,z$ has no ordinary edge and has at most four incidences in total
+besides the edges to the other four clique members. Choose a common
+colour avoiding their prohibitions. On the remaining four vertices
+there is at least one low, since four highs cannot form a clique.
+The list sizes from the other four colours are at least $4,3,3,3$.
+Hall's theorem gives a colouring, a contradiction.
+\end{proof}
+\checkin{FiveClique}{\code{clique_extend}, \code{b1_mhyp}, \code{b1_colour}, \code{tails_card_le_one}}
+
+\begin{lemma}\label{nofive}
+No ordinary five-clique consists of removable vertices.
+\end{lemma}
+\begin{proof}
+For an ordinary five-clique $Q$ as above write $S=\{w\}$. The vertex
+$w$ sees every low of $Q$ and misses some $a\in Q$, necessarily high.
+Fix a colouring off $Q+w$. At most three incidences at $w$ avoid $Q$,
+giving at least two choices for $w$. For each choice its colour must be
+blocked at $a$. The two extra edges of $a$ can account for at most one
+choice each, because each relevant edge contains a fixed exterior
+member other than $w$. Thus there are exactly two choices. This forces
+degree six at $w$, precisely three edges there to the three lows of
+$Q$, and three incidences avoiding $Q$. The other members $a,b$ are
+highs missing $w$.
+
+Delete $Q-a$ and identify $a$ with $w$. The merged vertex $v$ has
+at most five incidences. A colouring lifts by giving $a,w$ the same
+colour, choosing a different colour for $b$ avoiding at most two
+more prohibitions, then using the other three colours on the lows.
+The same lifting applies after a deletion off $v$. The vertex $v$ is
+removable by restriction and so has degree five. Other degrees cannot
+increase. No ordinary edge between surviving highs is new. The new
+low $v$ cannot see a surviving high triangle, since neither original
+high $a,w$ could see a member of such a triangle. The induction
+hypothesis supplies a six-clique through $v$.
+
+The five neighbours of $v$ are removable and lift. All five incidences
+must be ordinary with different ends. Thus the three exterior
+neighbours $Y$ of $w$ and the two $Z_a$ of $a$ form a five-clique.
+Repeating with $b$ gives $Y\cup Z_b$. At least one member of $Y$
+is low since $w$ is high. Its five incidences on $w$ and the other
+four members force $Z_a=Z_b$. Each member of this pair sees the
+other four in the five-clique and also $a,b$, so is high. Together
+with $a,b$ one of them forms a high triangle with the other as common
+neighbour.
+\end{proof}
+\checkin{Contact}{\code{b2_partA}, \code{b2_reduce}, \code{tails_single_false}, \code{no_five}}
+
+\subsection{Two high common neighbours}
+\begin{lemma}\label{fork}
+An ordinary triangle $T$ of removable vertices cannot have two distinct
+high common neighbours $x,y$.
+\end{lemma}
+\begin{proof}
+An edge $xy$ gives Lemma~\ref{nofive}. Suppose $x,y$ are nonadjacent.
+At most one member of $T$ is high, since two would form a high triangle
+with $x$ and have a common neighbour in $T$. If all are low,
+Lemma~\ref{contact} applied to $T+x+y$ gives a third removable common
+neighbour $w$. The three vertices $x,y,w$ are pairwise nonadjacent by
+Lemma~\ref{nofive}. Colour outside these six. For each of $x,y,w$
+at most three incidences avoid $T$. For each such edge with an exterior
+member forbid the colour of one fixed exterior member. Each list has
+at least two colours, so two lists intersect. Give those vertices a
+common colour and the third a different one. This also satisfies a
+possible edge $\{x,y,w\}$. The remaining three colours suffice for $T$.
+
+In the remaining case write $h$ for the high in $T$. Delete $T$ and
+identify $x,y$ to $v$. A colouring lifts with $x,y$ alike. Their common
+colour leaves four colours for $T$. The lows have at least three
+choices each and $h$ has at least two. The same extension works after
+a deletion away from $v$. Deleting $v$ itself permits five colours by
+restriction. Both old endpoints have at most three remaining incidences,
+so $v$ has degree at most six. Other removable degrees cannot increase.
+
+Here the shape check matters. The high path contains $x,h,y$ in this
+order. If $v$ is high, no incidence containing both $x$ and $y$ survived
+the deletion, since it would have been counted twice in the bound six.
+Its high neighbours are inherited from the two ends. Replacing the
+three-vertex segment by one vertex and possibly losing other vertices
+or edges preserves the path condition. In particular an alternative
+path between the two exterior ends would have given a forbidden cycle
+before identification. If $v$ is low the surviving high graph is a
+subgraph of the old one. In either case at most one surviving edge can
+contain both $x$ and $y$, since $v$ has degree at least five. Such an
+edge can produce at most one exceptional ordinary neighbour at $v$.
+All other neighbours came from $x$ or $y$, neither of which could see
+a high triangle disjoint from its path. Hence no new common neighbour
+of a high triangle is created.
+
+Induction gives a six-clique through $v$. The same unique-supplier
+argument as in Lemma~\ref{contact} makes all its members removable.
+The other five form a five-clique of removable vertices in the
+original family, contradicting Lemma~\ref{nofive}.
+\end{proof}
+\checkin{Identification}{\code{triple}, \code{Fork.high}, \code{Fork.chain}, \code{Fork.impossible}}
+
+\section{Forcing one of the two configurations}\label{transfer}
+\subsection{The independent set}
+Colour off a removable vertex and take one colour class. Thus there
+exists an independent set $X$ whose complement $V$ admits four colours
+after one deletion. Here independent means containing no whole edge.
+Maximise $\card X$, then maximise the number of highs in $X$, then
+minimise the number of \emph{active} edges, those of size at least
+three with exactly one member in $V$. Fix an optimum $X_0$, its
+active family and the union $R$ of that family.
+
+The restriction to $V$ cannot be four-coloured. Every four-removable
+$x$ in $V$ is five-removable in the original family and belongs to
+some edge $e$ with $e-x\subseteq X$. Otherwise add $x$ to $X$ and
+colour the rest. Its degree in $V$ is four or five. At degree five
+it is high in the original family and $e$ is unique. Call $e$ its
+binding. For any $t\in e-x$ we may trade $x$ into $X$ and $t$ out.
+This preserves independence and leaves a four-colouring off $t$.
+The members $t$ are removable by unique supply of the fifth colour
+and must be high by the second priority. The trade creates no active
+edge. An edge newly active by moving $x$ into $X$ would have met $V$
+at $x$ and one further vertex, an additional incidence beyond its
+five internal edges and its binding. Nor can an edge formerly contained
+in $X$ become active. Thus the last priority preserves the entire
+active family.
+
+A binding of size two lies outside $R$. Indeed $x$ has no room for
+another active edge and any active edge containing $t$ would be lost.
+A larger binding is an active edge disjoint from all other active
+edges by the same argument, allowing each of its members in turn
+as the sole member outside $X$.
+\checkin{Selection}{\code{exists_cl3}, \code{trade_cl3}, \code{Base.Good.eligible}}
+
+\subsection{Paths, positions and integer weights}
+We detail the extra choice needed when two highs may be adjacent.
+Call the ordinary graph on the highs $P$. Retain optima $X$ with
+the fixed active family for which there is an antisymmetric integer
+function $f$ on oriented edges of $P$, zero on edges incident to $R$,
+such that at every degree-two vertex $b\notin R$ with neighbours $a,c$
+\[
+       1_X(b)=1_{X_0}(b)+f(b,a)+f(b,c).             \tag{2}
+\]
+The original set is retained. Every binding trade stays in this class.
+For an ordinary trade change the flow by one unit on the exchanged
+edge. A larger binding changes only vertices in $R$. Subtracting
+flows gives (2) relative to any retained set.
+
+In this section a group means an active edge of highs disjoint from
+every other active edge, each of whose members occurs outside $X$
+for some retained $X$. These members are called positions. Each group
+has at least three positions, exactly one outside any given $X$.
+A high outside $X$ is \emph{eligible} if it is a position or has a
+neighbour in $X\del R$ in $P$. Every four-removable vertex of degree
+five in $V$ is eligible, by the binding rule.
+
+Join two positions by a link when a segment of $P$ connects them with
+no internal vertex in $R$, and no retained $X$ contains both. In
+particular distinct ends cannot be in the same group, since we can
+place a third position outside $X$. A position has at most two link
+neighbours, one per direction along its path or triangle.
+Successively remove any group having a position with no link to a
+remaining group. Give each removed group its removal index $i$, starting
+at one. Record a position witnessing its removal. Give all remaining
+groups the same final index $N$ larger than all removal indices.
+
+A link between two final groups cannot have both ends outside $X$.
+Indeed for $m$ final groups there are $m$ positions outside and at
+least $2m$ inside. Every inside position needs a link to an outside
+one and the latter have capacity at most $2m$ altogether.
+For a link with unequal indices orient its segment from the earlier
+end, of index $i$. Give the first edge weight $6^i$ and each other
+edge on it weight $2\cdot 6^i$. All other edges have weight one.
+These assignments are unambiguous since continuation through a vertex
+outside $R$ without backtracking is unique and the first encounter
+with $R$ ends a segment.
+\checkin{Weights}{\code{Base.order_exists}, \code{Base.Plan.tight}, \code{Base.Plan.Route.unique}}
+
+\subsection{Two colours on each side}
+For every retained $X$ split $V$ off a vertex $x$ into two
+two-colourable sets $A,B$. Minimise the total number of edges inside
+$A$ and inside $B$ over all these choices. Each side needs at least
+two incidences at the omission, which has degree at most five in $V$.
+Orient the split so the side $A+x$ is tight, with exactly two.
+The tight-component lemma of the six-clique proof~\cite{six} gives
+an isolated ordinary odd cycle through $x$ in $A+x$, the \emph{mark}.
+It applies also to hypergraphs. At an omission with two incidences
+on a side both colours are uniquely blocked. Moving the omission along
+either blocking edge preserves the optimum by the internal edge count.
+This produces a closed degree-two obstruction, whose critical core
+has only ordinary edges by the two-colour lemma in \code{BK9/Hypergraph.lean}.
+All members of the mark are four-removable, and any can become the
+omission on the same side.
+
+Finally minimise the sum of the weights of edges of $P$ between
+eligible vertices on the same side, counting the omission with $A$.
+Call the resulting oriented splits best. Moving the omission around
+the mark preserves this sum. Changing $X$ by a binding trade at the
+omission transports the two sides off it, since their internal edge
+families are unchanged. Vertices becoming isolated may be discarded.
+Either side may be tight at the new omission. We must compare the
+weight after a tight side has been chosen.
+
+\begin{lemma}[Transfer]\label{guide}
+In every best split there are two adjacent vertices on the mark of
+degree four in $V$, either of which can be made the omission and
+transferred to the opposite side with the resulting oriented split
+still best.
+\end{lemma}
+\begin{proof}
+We give the weight comparison, using the local exchange lemmas in
+\code{Weights.lean} and \code{Transfer.lean}. Call a pair $ab$ a hit
+when both ends are eligible and adjacent on the mark of a best split.
+Either endpoint may play the role of the omission. Write $w(ab)$ for
+the weight. In a comparison in which the set of counted edges off
+the omission can only shrink, the cost incident with the new omission
+must be at least the old incident cost. Equality preserves optimality.
+
+Suppose $b$ is not a position. It has a high neighbour $t\in X\del R$.
+It must have degree five in $V$, for at degree four it could switch
+sides, losing $ab$ with no new counted edge since its only other high
+neighbour is in $X$. Trade $b$ with $t$. Away from the omission the
+counted edge set can only shrink. A vertex becoming eligible through
+$b$ must be $a$ or $t$, and $a$ was already eligible.
+The possibility that $t$ also sees $a$ is excluded by the following
+triangle comparison. In this case both $a,b$ can be exchanged with
+$t$ by the same argument. The pair is the only possible charge at
+either endpoint. On trading $b$, the new omission $t$ must mark on
+the old side and see $a$ there, or the charge disappears. The path
+left by removing $b$ has its two ends forced as neighbours of $t$.
+Trading $a$ instead forces the corresponding two ends for $a$.
+Write $u,v$ for the cycle neighbours of $a,b$ respectively other
+than each other. Thus $t$ sees both $u$ and $v$. Both are still on
+the old side when $b$ is traded, since each retains an ordinary edge
+of the path. Tightness permits only two neighbours there, one of
+which is $a$. Hence $u=v$, giving a forbidden common neighbour of
+the high triangle $a,b,t$.
+
+Thus there is an advance along consecutive edges $ab,bt,tc$ of $P$
+without backtracking. The charge at the new omission requires
+$w(ab)\le w(tc)$, and equality gives a new hit $tc$. These statements
+are \code{Hit.ordinary}, \code{Hit.triangle} and \code{motion}.
+We record the two consequences of this rule.
+\begin{enumerate}
+\item A hit cannot have weight one. In the direction from $a$ to $b$,
+advance until a position $u$ is reached. The interior of each advance
+is outside $R$, so if the advanced edge had weight bigger than one
+the old one would belong to the same weighted segment. Thus the
+advances tie. They cannot continue indefinitely, since the components
+are paths or triangles and the triangle alternative was excluded.
+The endpoint is outside $X$. For any retained $Y$ and any flow from
+$X$ to $Y$, the endpoint satisfies
+\[
+                    1_Y(u)\le 1_Y(b)-f(b,a).
+\]
+At a position this follows from zero flow. To pull the inequality
+back one advance, subtract the unit trade flow, use (2) at $b,t$,
+and use $1_Y(t)+1_Y(c)\le1$. This is \code{Jump.pull}.
+Applying the inequality at both ends cancels the flow terms and
+forces the endpoints to form a link. Unequal indices give a weight
+larger than one. Equal indices force final groups, where both ends
+cannot be outside $X$.
+\item A hit on a weighted segment must be its first edge. Otherwise
+advance towards the earlier endpoint. Neither internal vertex of
+an advance is in $R$, so the advance cannot pass that endpoint.
+Landing on the first edge would strictly decrease the cost. Every
+other advance ties and continues the hit, which cannot happen
+indefinitely. This is \code{Motion.head}. For a hit on a first edge
+the starting position has degree four in $V$. At degree five its
+binding is the entire group and we could trade to the recorded
+position of its removal. Its incident weights are each at most
+$2\cdot6^{i-1}$, while the lost weight is $6^i$. There are at most
+two new charges. This is the strict comparison in \code{Hit.low}.
+\end{enumerate}
+
+Call a marked vertex transferable if it is ineligible, or if it has
+degree four in $V$ and has first edges directed out of it to eligible
+vertices on both sides. In the first case it has degree four by
+the binding rule and changing sides has zero cost. In the second
+the two weights agree. Every hit has such an endpoint. Indeed take
+the starting position from the second comparison. Switching sides
+cannot decrease cost, so there must be an opposite incident charge
+of at least the same size. Any incident edge other than an outgoing
+first edge has smaller weight there. Consequently every mark edge
+has a transferable endpoint. If no two transferable vertices were
+adjacent, this would two-colour the odd cycle. The adjacent pair
+gives the lemma.
+\end{proof}
+\checkin{Transfer}{\code{Hit.either}, \code{Best.flip}, \code{Best.pair}, \code{Base.Plan.guide}}
+
+\subsection{The first return}
+Keep $X$ fixed. Make one member of the pair in Lemma~\ref{guide}
+the omission and transfer it. The two tight cycles at this omission
+use all four incidences. Thus the move opens one odd cycle to a path
+and completes a path on the opposite side to an odd cycle. Each is
+a component on its side and other components are unchanged. Keep
+a component label through each change. At each move choose one of
+the adjacent transferable pair distinct from the latest arrival.
+The next split is best, so this rule continues up to a first repeated
+label.
+
+Write $C_i$ for the successive marked cycles and $x_i$ for the
+vertex leaving $C_i$. Suppose $C_{t+1}$ first repeats the label of
+$C_s$. Write $C=C_s$, $x=x_s$, $y=x_t$, $P=C_t-x_{t-1}$.
+The ends $z,z'$ of $C-x$ are still in place when $y$ closes it,
+and we may take $z$ of degree four in $V$ by the pair rule.
+The path $P$ was already a component at time $s$ and contains $y$.
+
+Instead send $z$ at time $s$. It sees $y$, so it completes $P$ and
+$y$ is an end of $P$. Now $y$, of degree four, can switch back and
+must complete $C-z$ since it sees $z'$. These alternate moves need
+only preserve the minimum internal edge count. If $r$ is the
+neighbour of $y$ along $P$, its original four neighbours are
+$z,z',r,x_{t-1}$. In the alternate walk its neighbours on $P+z$
+are $z,r$, leaving $z',x_{t-1}$ as the ends of $C-z$. One end is $x$.
+Hence $x_{t-1}=x$ and $C$ is a triangle. Since $x$ sees $y$, its
+original move already completed $P$, so $t=s+1$.
+
+Let $b$ be the other end of $P$. We have seen that $z$ sees $y,b,x,z'$.
+After the original return it can complete $(P+x)-y$ by its edge to
+$x$. The ends are $x,r$, so $b=r$ and $P$ is a single edge.
+The five vertices $x,z,y,z',b$ are four-removable and the first
+three are universal among the five. If $z'b$ is missing then both
+ends have degree five in $V$. Otherwise one of them, of degree four,
+could transfer across its incident edge to the other path and would
+have to see its other end as well.
+
+All five are removable in the original family. If the edge is present
+we contradict Lemma~\ref{nofive}. Otherwise both endpoints are high
+in the original family by their bindings, contradicting
+Lemma~\ref{fork}. This completes the induction for Theorem~\ref{five}
+and hence the proof of Theorem~\ref{main}.
+\hfill$\square$
+\checkin{Return}{\code{walk}, \code{k5minus_of_retInput}, \code{step}, \code{five}}
+
+\section*{Formal verification}
+The root module \code{Seven.lean} gives two formulations of
+Theorem~\ref{main} in the namespace \code{BK9.Reverse}. Both quantify
+over smaller graphs using Mathlib's graph definitions.
+The first, \code{seven_of_minimum_order}, bounds each vertex degree.
+The second, \code{seven_of_minimum_order_finite}, counts neighbours
+on an arbitrary finite vertex type without decidability assumptions.
+The theorem \code{minimum_cases} states the two possible clique numbers
+and \code{remaining} proves Corollary~\ref{cases}. The proof of
+\code{nested} applies the hypergraph theorem \code{BK9.Branch.five}
+to the family of ordinary edges of the induced obstruction.
+
+The package includes the six-clique library, the toolchain and
+dependency pins, independent statements of both formulations in
+\code{Audit.lean}, and the script \code{verify.sh}. The script checks
+the exported declarations and their dependencies with the Lean kernel,
+Lean4Lean and Nanoda. The allowed axioms are propositional extensionality,
+classical choice and quotient soundness. These checks concern the Lean
+proofs. The mathematical exposition is a separate object of review.
+
+\begin{thebibliography}{9}
+\bibitem{BK} O.~V. Borodin and A.~V. Kostochka.
+On an upper bound of a graph's chromatic number, depending on the
+graph's degree and density.
+\emph{J. Combin. Theory Ser. B} \textbf{23} (1977), 247--250.
+
+\bibitem{Br} R.~L. Brooks.
+\href{https://doi.org/10.1017/S030500410002168X}{On colouring the nodes of a network}.
+\emph{Proc. Cambridge Philos. Soc.} \textbf{37} (1941), 194--197.
+
+\bibitem{Hall} P. Hall.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives of subsets}.
+\emph{J. London Math. Soc.} \textbf{10} (1935), 26--30.
+
+\bibitem{six} \emph{Six-cliques in graphs of chromatic number and maximum
+degree nine}. Companion manuscript and Lean formalization, bkdb,
+revision \code{d1380a2}. The needed sources are included in
+\code{BK9.lean} and the directory \code{BK9}.
+\end{thebibliography}
+\end{document}
