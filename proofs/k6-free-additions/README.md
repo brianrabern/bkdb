@@ -1,6 +1,6 @@
 # Additions to `proofs/k6-free` (github.com/cvlessis/bkdb, commit `a55194f`)
 
-`proofs/k6-free` is not in this repository and is not ours. This folder holds Lean that is built on top of it.
+This folder contains additional Lean results built on [the K₆ proof by cvlessis](../k6-free/).
 
 * `Cross.lean` — moves of a vertex across the two sides of a (5,3) state. Copy it to `BK9/Cross.lean` in
   `proofs/k6-free`; it imports `BK9.Partition` only. Then `lake build BK9.Cross`.

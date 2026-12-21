@@ -1562,13 +1562,20 @@
  {
   "slug": "k6-at-9-five-plus-three",
   "status": "proved",
-  "statement": "Every finite simple graph with maximum degree at most 9 and no K6 is 8-colourable (K6 at Delta = 9), as the Lean theorem BK9.K6Free.colorable_of_cliqueFree_six in Mathlib's vocabulary (G.degree v <= 9 for all v, G.CliqueFree 6, G.Colorable 8). The proof is not this repository's: github.com/cvlessis/bkdb, proofs/k6-free, commit a55194fa06f1c2565f0b5aa75189381d5938d78d, by a (5,3) partition and a lemma on graphs with no 5-colouring.",
+  "statement": "Every finite simple graph with maximum degree at most 9 and no K6 is 8-colourable (K6 at Delta = 9), as the Lean theorem BK9.K6Free.colorable_of_cliqueFree_six in Mathlib's vocabulary (G.degree v <= 9 for all v, G.CliqueFree 6, G.Colorable 8). The proof by cvlessis uses a (5,3) partition and a lemma on graphs with no 5-colouring.",
   "depends": [],
   "files": [
-   "docs/EXTERNAL_K6.md"
+   "docs/EXTERNAL_K6.md",
+   "proofs/k6-free/README.md",
+   "proofs/k6-free/six-cliques.tex",
+   "proofs/k6-free/BK9.lean",
+   "proofs/k6-free/BK9/",
+   "proofs/k6-free/Audit.lean",
+   "proofs/k6-free/verify.sh"
   ],
   "source": "built and audited on a GitHub runner from the user's Konigsberg repository, branch check-cvlessis-k6, run 50669113540, 2026-12-20: Lean 4.37.0, Mathlib v4.37.0; #print axioms: propext, Classical.choice, Quot.sound; leanchecker, lean4lean and nanoda replays passed",
-  "notes": "Proved in Lean (owner's rule of 2026-12-20), by someone else. The statement was read and restated here; the 11 000 lines of proof and the manuscript were not read through. Sources scanned for sorry, axiom, native_decide, unsafe, extern, #eval, elab, initialize, IO: none. The Mathlib revision is the official tag v4.37.0. Priority and novelty not assessed beyond docs/LITERATURE.md."
+  "notes": "Proved in Lean (owner's rule of 2026-12-20), by someone else. The statement was read and restated here; the 11 000 lines of proof and the manuscript were not read through. Sources scanned for sorry, axiom, native_decide, unsafe, extern, #eval, elab, initialize, IO: none. The Mathlib revision is the official tag v4.37.0. Priority and novelty not assessed beyond docs/LITERATURE.md.",
+  "proof": "The sources match cvlessis/bkdb at a55194fa06f1c2565f0b5aa75189381d5938d78d. Run bash proofs/k6-free/verify.sh."
  },
  {
   "slug": "lean-lemma4",
