@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\definecolor{ink}{RGB}{23,73,102}
+\hypersetup{pdftitle={Branching among the vertices of degree six}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\del}{\setminus}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\checkin}[2]{\par\smallskip\noindent
+  {\small\raggedright\color{ink}\emph{Formal proof.} \code{#1.lean}, #2.\par}\medskip}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries Branching among the vertices of degree six\par}
+\end{center}
+\begin{abstract}
+In a six-chromatic graph of maximum degree six without a six-clique,
+some vertex of degree six has at least three neighbours of degree six.
+We use the density theorem of Kostochka and Yancey to bound the number
+of edges among the vertices of degree five in a critical subgraph.
+Two disjoint triangles then sharpen the bound enough for a recolouring
+argument. The Lean formalization proves the reduction with the published
+density bound as an explicit hypothesis.
+\end{abstract}
+
+\section{A density criterion}
+All graphs are finite and simple. For a set $S$ of vertices write
+$\e(S)$ for the number of edges it induces and $d_S(x)$ for the
+number of neighbours of $x$ in $S$. A graph is \emph{vertex-critical}
+for six colours if it needs six colours and deleting any one vertex
+makes it five-colourable. A \emph{six-critical} graph is one that
+needs six colours and whose every proper subgraph is five-colourable.
+
+\begin{theorem}\label{main}
+Let $G$ have maximum degree at most six, no $K_6$ and no proper
+five-colouring. Then $G$ has a vertex of degree six with at least
+three neighbours of degree six.
+\end{theorem}
+
+We first isolate a numerical condition sufficient for the conclusion
+on a vertex-critical graph. Its proof occupies this section and the
+next two. We use the published density theorem only in the final step
+from this criterion to Theorem~\ref{main}.
+
+\begin{theorem}\label{criterion}
+Let $C$ be vertex-critical for six colours with $\Delta(C)\le6$ and
+no $K_6$. If
+\begin{equation}\label{density}
+           10\card{E(C)}\ \ge\ 28\card{V(C)}-8,
+\end{equation}
+then some vertex of degree six in $C$ has at least three neighbours
+of degree six in $C$.
+\end{theorem}
+
+Every vertex of $C$ has degree at least five, since otherwise we could
+extend a five-colouring after deleting it. Also $n=\card{V(C)}\ge7$,
+since on six vertices the minimum degree condition forces a $K_6$.
+Write $H$ for the set of vertices of degree six and $D$ for the set
+of vertices of degree five. Let $h=\card H$ and $d=\e(D)$.
+
+Suppose the conclusion of Theorem~\ref{criterion} fails. Thus the
+graph on $H$ has maximum degree at most two. We claim
+\begin{equation}\label{budget}
+           d\le5,\qquad h\ge6\ \Longrightarrow\ d\le4.
+\end{equation}
+Indeed, $2\card{E(C)}=5n+h$, so \eqref{density} gives $5h\ge3n-8$.
+Every vertex of $H$ has at least four neighbours in $D$. Counting
+the edges between $H$ and $D$ gives
+\[
+       4h\le5(n-h)-2d,\qquad
+       10d\le25n-45h\le72-2n.
+\]
+The last expression is at most $58$, giving $d\le5$.
+If $d=5$ then $n\le11$ and $9h\le5n-10\le45$, proving the second
+assertion.
+\checkin{SixBranch/Branching}{\code{budgets}}
+
+\section{Two triangles}
+The graph on $H$ admits a greedy three-colouring. Consequently $D$
+cannot be bipartite, as two further colours would then suffice.
+Fix a shortest odd cycle $Z$ in $D$, identifying the cycle with its
+vertex set. It has no chord. Equivalently, one may choose a minimal
+non-bipartite vertex set, as in the formal proof.
+
+\begin{lemma}\label{forced}
+Each vertex of $D$ has at most two neighbours in $D$. For each
+$x\in Z$, its three neighbours in $H$ form a triangle $T_x$ that
+is an entire component of the graph on $H$.
+\end{lemma}
+\begin{proof}
+Suppose some $x\in D$ has at least three neighbours in $D$.
+Deleting $x$ leaves at most two edges in $D$, so $D-x$ is bipartite.
+The vertex $x$ has at most two neighbours in $H$ and can therefore
+be added to a three-colouring of $H$. Using two new colours on $D-x$
+gives a contradiction.
+
+In particular no vertex of $Z$ has a neighbour in $D\del Z$.
+At most two edges remain off the cycle. Thus $D-x$ is bipartite for
+each $x\in Z$. In every three-colouring of $H$ the three neighbours
+of $x$ in $H$ must use all three colours, or we can finish as above.
+If two of them were nonadjacent, we could give both the same colour
+and finish the three-colouring of $H$ greedily. Hence $T_x$ is a
+triangle. Its vertices already have two neighbours in $H$, so it is
+a component.
+\end{proof}
+\checkin{SixBranch/BranchCycle}{\code{Split.lowTwo}, \code{Split.triangle},
+\code{Split.triangleComponent}}
+
+\begin{lemma}\label{two}
+There are $x,y\in Z$ with $T_x\cap T_y=\varnothing$.
+The graph on $D\del Z$ has at most one edge.
+\end{lemma}
+\begin{proof}
+If all the triangles coincide, each vertex of the common triangle
+has two neighbours there and at least $\card Z$ further neighbours.
+Thus $\card Z\le4$, forcing $Z$ to be a triangle. Joining the two
+triangles gives a six-clique. Hence two of the triangles differ,
+and by Lemma~\ref{forced} they are disjoint. We have $h\ge6$.
+Now \eqref{budget} gives $d\le4$, of which at least three edges
+belong to $Z$.
+\end{proof}
+\checkin{SixBranch/BranchCycle}{\code{Split.distinctTriangles} and \code{Split.residual}}
+
+\section{One change of colour}
+Fix disjoint $T_x,T_y$ as in Lemma~\ref{two} and three-colour $H$
+with colours $1,2,3$. Put $R=D\del Z$. If $R$ has an edge, choose
+one endpoint $a$ and a vertex $u\in T_x\cup T_y$ missing $a$.
+Such a choice exists because $a$ has degree five while the union
+has six vertices. If $R$ is independent, take any $u$ in that union.
+
+Change the colour of $u$ to $4$. Give $a$ colour $4$ if there is
+an edge in $R$, and give all other vertices of $R$ colour $5$.
+This properly colours $H\cup R$. Each vertex $z$ of $Z$ now has
+a list of two available colours. Its three high neighbours are a
+triangle, and it has no neighbours in $R$. Colour $4$ is available
+exactly when $z$ misses $u$. Since $u$ belongs to exactly one of
+$T_x,T_y$, the lists at $x$ and $y$ differ.
+
+Some two adjacent vertices $p,q$ of the cycle therefore have
+different lists. Give $p$ a colour absent from the list at $q$.
+Following the longer path from $p$ to $q$, colour the remaining
+vertices in order, each time avoiding the preceding colour.
+At $q$ this also avoids the colour of $p$. The resulting five-colouring
+contradicts criticality and proves Theorem~\ref{criterion}.
+\hfill$\square$
+\checkin{SixBranch/BranchPaint}{\code{Split.chooseChange}, \code{Split.paintCore}
+and \code{Split.recolour}}
+\checkin{SixBranch/Branching}{\code{branchingOfDensity}}
+
+\section{The density input and the ambient graph}
+A \emph{6-Ore graph} is obtained recursively from copies of $K_6$
+by the following composition. Delete an edge $xy$ of the left factor.
+Split a vertex of the right factor into two nonadjacent vertices by
+partitioning its neighbourhood into two nonempty parts. Identify the
+split vertices with $x$ and $y$, respectively.
+
+\begin{lemma}\label{ore}
+No 6-Ore graph of maximum degree at most six is $K_6$-free.
+\end{lemma}
+\begin{proof}
+Every 6-Ore graph has minimum degree at least five, by induction.
+The degrees away from the identified vertices are preserved, and
+each identified vertex loses one neighbour on the left and gains
+at least one on the right. In a final composition the identified
+vertices have degree sum at least $4+4+5=13$, which exceeds twelve.
+Thus only the initial $K_6$ can satisfy the degree bound.
+\end{proof}
+\checkin{SixBranch}{\code{OreSix.minDegree}, \code{OreSplit.sumThirteen}
+and \code{notOre}}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose an edge-minimal spanning subgraph of $G$ with no five-colouring,
+then choose an induced subgraph $C$ of that subgraph minimal under
+vertex deletion with the same property. Giving a deleted vertex a
+fresh colour shows that $C$ is six-chromatic. Deleting any edge of
+$C$ permits a five-colouring by the first minimality choice, and
+deleting any vertex does so by the second. Thus $C$ is six-critical.
+
+Lemma~\ref{ore} shows that $C$ is not 6-Ore. The density clause of
+Kostochka and Yancey~\cite[Theorem~6 in the preprint]{KY} states that
+every six-critical graph outside this family satisfies
+\eqref{density}. Applying Theorem~\ref{criterion} now gives the
+required vertex in $C$. Every vertex of degree six in $C$ retains
+that degree in $G$ because $\Delta(G)\le6$, so the same vertex
+and its three neighbours witness the conclusion in $G$.
+\end{proof}
+\checkin{SixBranch/Branching}{\code{liftBranch} and \code{degreeSixBranching}}
+\checkin{SixBranch}{\code{densitySix_of_KY} and \code{degreeSixBranching_of_KY}}
+
+\section*{Formal verification}
+The root module is \code{SixBranch.lean}. Other files named above
+are in the directory \code{SixBranch}. All new declarations are in
+the namespace \code{BranchSix}. Theorem~\ref{criterion} uses the
+degree sum \code{vol}, twice the induced edge count. Its formal proof
+has no external theorem premise. For the cycle step, the proof uses
+\code{criticalTwo} from \code{BranchBasics.lean} to show that deleting
+any vertex of a critical set preserves connectivity. The list lemma
+\code{BK9.GallaiForest.lists_equal} then forces uniform lists on a
+two-connected set whenever the degree lists admit no colouring.
+
+The proof of Theorem~\ref{main} uses the Lean declaration
+\code{degreeSixBranching_of_KY}. Its argument
+\code{KostochkaYanceySix} supplies the density estimate. This is the non-Ore bound \eqref{density}
+for six-critical graphs. The published density theorem itself remains
+outside the formalization. The Lean axiom checks for both declarations
+report only propositional extensionality, classical choice and quotient
+soundness. The density premise remains visible in the theorem type.
+
+\begin{thebibliography}{9}
+\bibitem{KY} A.~Kostochka and M.~Yancey.
+\href{https://doi.org/10.1007/s00493-017-3068-3}{A Brooks-type result
+for sparse critical graphs}.
+\emph{Combinatorica} \textbf{38} (2018), 887--934.
+\href{https://arxiv.org/pdf/1408.0846#page=3}{Preprint, Theorem~6}.
+\end{thebibliography}
+\end{document}

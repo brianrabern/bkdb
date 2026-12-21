@@ -1,0 +1,14 @@
+name = "SixBranch"
+version = "1.0.0"
+defaultTargets = ["SixBranch"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "SixBranch"
+roots = ["SixBranch", "BK9"]
+globs = ["SixBranch", "BK9.+"]

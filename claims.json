@@ -2199,5 +2199,23 @@
    "proofs/linear-critical-count/Audit.lean",
    "proofs/linear-critical-count/verify.sh"
   ]
+ },
+ {
+  "slug": "degree-six-branching-from-density",
+  "status": "proved",
+  "statement": "Assuming the non-Ore density clause of Kostochka–Yancey Theorem 6 for k=6 (10|E| >= 28|V|-8), every finite K6-free graph of maximum degree at most six admitting no five-colouring has a degree-six vertex with at least three degree-six neighbours.",
+  "depends": [],
+  "proof": "BranchSix.degreeSixBranching_of_KY, including the Ore exclusion and recolouring. Run bash proofs/degree-six-branching/verify.sh.",
+  "source": "Branching among the vertices of degree six",
+  "notes": "Proved implication only. KostochkaYanceySix is an explicit premise. The proof of the published density theorem is outside the package.",
+  "files": [
+   "proofs/degree-six-branching/README.md",
+   "proofs/degree-six-branching/degree-six-branching.tex",
+   "proofs/degree-six-branching/SixBranch.lean",
+   "proofs/degree-six-branching/SixBranch/",
+   "proofs/degree-six-branching/BK9/",
+   "proofs/degree-six-branching/Audit.lean",
+   "proofs/degree-six-branching/verify.sh"
+  ]
  }
 ]

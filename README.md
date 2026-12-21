@@ -33,6 +33,7 @@ Each package includes its own Lean sources and pinned dependencies.
 | [Seven degree-nine vertices](proofs/k7-edge-maximum/README.md) | Strengthened seven-clique theorem after maximizing edges among minimum-order ties |
 | [Sharp independence](proofs/sharp-independence/README.md) | Exact bound for all D ≥ 9, with equality and the obstruction at D = 8 |
 | [Critical subgraphs](proofs/linear-critical-count/README.md) | Linear count for vertex-critical k-chromatic graphs of maximum degree at most k, for k ≥ 6 |
+| [Degree-six branching](proofs/degree-six-branching/README.md) | Recolouring proof conditional on the published non-Ore density theorem |
 | `docs/WAY_FORWARD.md` | One page: the plan after the K6 theorem (make the engine local; Cover(7) ends the conjecture) |
 | `docs/FOR_ASTRA.md` | Brief for an outside prover: the open K7 target, what is proved, sub-targets O1 and O2, how output is checked |
 | `docs/K2_CLUB_LEMMA9P.md` | Lemma 9′ for K2 clubs: hand reduction + the 17,376-instance computation |
