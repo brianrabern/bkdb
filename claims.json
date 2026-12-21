@@ -1980,5 +1980,21 @@
   ],
   "source": "pysat (CaDiCaL 1.5.3 for the main problem, Glucose 4 for the colouring checks), counterexample-guided: K7s and 6-colourings of A0 plus a triple are excluded by added clauses; cloud session of 20 December 2026; scripts/bundle_search.py (flat, n <= 8), scripts/bundle_n10_patterns.py (n = 10: `python3 scripts/bundle_n10_patterns.py out.log 600`, about 100 s), scripts/bundle_control.py (positive control); sanity check of the flat search with the K7 ban off finds the expected gadget at n = 5",
   "notes": "The n <= 9 results carry no information beyond a check of the encoding. The n = 10 run fixes each of the 182 patterns of edges between Q and A0 (up to permuting Q) allowed by the forced degree pattern and solves for the graph on A0. It covers minimal bundles with exactly ten outside vertices only. Positive control: with three clique vertices in place of five the same code finds the blow-up of C5 with parts 3,2,3,2,3 (292 candidates)."
+ },
+ {
+  "slug": "k7-clique-bundle-search-11-2026-12-20",
+  "status": "computed",
+  "statement": "There is no minimal clique bundle (k7-clique-bundle-2026-12-20, minimal form of k7-clique-bundle-reductions-2026-12-20) with exactly eleven outside vertices: the whole problem in one solver instance is refuted after 5617 candidates. Hence a clique bundle has at least twelve outside vertices. At twelve, the case k0 = 3 (first outside vertex sees exactly three clique vertices) is refuted; the other four cases were running when recorded.",
+  "depends": [
+   "k7-clique-bundle-search-2026-12-20",
+   "k7-clique-bundle-reductions-2026-12-20"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "scripts/bundle_flat.py",
+   "scripts/bundle_general.py"
+  ],
+  "source": "scripts/bundle_flat.py (pysat: CaDiCaL 1.5.3 main instance, Glucose 4 colouring checks; rows and columns of the Q-A0 matrix in lexicographic order; counterexample-guided exclusion of K7s and of 6-colourings). n = 11 whole problem: cloud session of 20 December 2026, `python3 scripts/bundle_flat.py 11 out.log 20000`, 1287 s. Cases k0 = 1, 2, 3, 5 at n = 11 and k0 = 3 at n = 12: GitHub runner, Konigsberg branch check-cvlessis-k6, commit c2f9e36, workflow 'bundle search', run 50738888614. Controls on every job: n = 10 refuted (1462 candidates); three clique vertices in place of five gives the C5 blow-up 3,2,3,2,3 (1401 candidates).",
+  "notes": "Rests on the reductions (argued, with Gallai's theorem quoted): at most n - 10 outside vertices lie outside each critical part. The solver's refutations are not certified by an independent proof checker. Evidence for, not a proof of, the non-existence of bundles: sizes are unbounded. Read the remaining n = 12 results from the job logs of the run."
  }
 ]

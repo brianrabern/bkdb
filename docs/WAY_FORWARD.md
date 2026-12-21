@@ -119,6 +119,12 @@ excluded nor constructed; ten outside vertices are excluded by computation. Next
 of A₀ may lie outside the critical part of each A₀ + T, so the degree pattern is looser and there are more
 patterns), or a proof from the three types of colouring.
 
+## 2i. Bundle: eleven excluded, twelve running (20 December, late night PST; `TOWARD_BK9.md` §22)
+
+`scripts/bundle_flat.py` refutes n = 10 and n = 11. Read n = 12 from Konigsberg run 50738888614. If twelve is
+also empty, stop enumerating sizes and look for the proof: the search says the bundle fails for a reason that
+does not depend on size, and the three types of colouring (§21(b)(3)) are the place to look.
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

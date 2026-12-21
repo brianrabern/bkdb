@@ -1019,3 +1019,48 @@ Unchanged as a statement. The bundle is now a finite question at each size; ten 
 (computed), so a bundle has at least eleven. Three structural facts (types, twins, order) are available for a
 proof. It is not excluded in general and not constructed.
 
+## 22. The clique bundle: eleven outside vertices excluded (20 December, late night PST)
+
+Everything here is computed. No new theorem.
+
+### 22(a). A better search
+
+`scripts/bundle_flat.py` (also `empirical/bundle/` in Konigsberg). One solver instance for a given number n of
+outside vertices, with three additions to §21(c):
+
+- **Symmetry.** The 5 × n matrix of edges between Q and A₀ is required to have its rows and its columns in
+  lexicographic order. Every matrix can be brought to this form by permuting rows and columns, so nothing is lost.
+- **The critical parts.** For each triple T the 7-critical graph F_T inside A₀ + T has at least 13 vertices
+  (§21(b)(2)), so at most n − 10 vertices of A₀ lie outside it. Variables say which; every vertex of F_T must have
+  six neighbours in F_T (each q four in A₀ ∩ F_T), every vertex of A₀ lies in some F_T, and A₀ + T minus the
+  excluded vertices must not be 6-colourable.
+- **Cases.** Optionally the first row is fixed (the first vertex of A₀ sees exactly the first k0 clique vertices,
+  k0 = 1, …, 5); the five cases cover everything.
+
+Checks of the program: at n = 10 it reports no bundle (1462 candidates, 16 s), in agreement with the 182
+patterns of §21(c), which were also re-run with a second per-pattern program (`scripts/bundle_general.py`; 182
+refuted, 116 s) and re-counted by a second enumeration (182). Positive control: with three clique vertices in
+place of five it finds the blow-up of C5 with parts 3, 2, 3, 2, 3 (1401 candidates). Both controls run again at
+the start of every job on the runner.
+
+### 22(b). n = 11: no bundle
+
+- Whole problem in one instance (cloud session): **no bundle**, 5617 candidates refuted, 1287 s.
+- The five cases on the GitHub runner (Konigsberg `check-cvlessis-k6`, commit `c2f9e36`, workflow "bundle
+  search", run 50738888614): k0 = 1, 2, 3, 5 **no bundle** (3962, 1688, 290, 3967 candidates; 161, 105, 3, 768 s);
+  k0 = 4 was still running when this was written (it is covered by the whole-problem run).
+
+For the record: at n = 11 there are 13,904 patterns of edges between Q and A₀ up to permuting Q that pass the
+type filters, against 182 at n = 10; the per-pattern method was not used there.
+
+### 22(c). n = 12: started
+
+Same run on the runner: k0 = 3 **no bundle** (2536 candidates, 389 s); k0 = 1, 2, 4, 5 running when this was
+written, with a limit of about five and a half hours each. The results are in the job logs of run 50738888614
+(lines beginning `RESULT`; a bundle, if found, is printed on a line beginning `EDGES`).
+
+### 22(d). What it means
+
+A clique bundle has at least twelve outside vertices. Two sizes beyond the first possible one are now excluded
+with nothing found, which is evidence that no bundle exists, not a proof: the sizes are unbounded. A proof would
+remove sub-problem 1 of §20(d) only; sub-problems 2 and 3 (heads on a longer path; three different paths) stand.
