@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\definecolor{ink}{RGB}{23,73,102}
+\hypersetup{pdftitle={A sharp independence bound above degree eight}}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}{Fact}
+\newtheorem{lemma}[fact]{Lemma}
+\newcommand{\del}{\setminus}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\checkin}[2]{\par\smallskip\noindent
+  {\small\raggedright\color{ink}\emph{Formal proof.} \code{#1.lean}, #2.\par}\medskip}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries A sharp independence bound above degree eight\par}
+\end{center}
+\begin{abstract}
+For every integer $D\ge9$, a graph of maximum degree at most $D$
+containing no $D$-clique has an independent set of size at least
+$\card{V(G)}/(D-1)$. Both the factor and the degree threshold are sharp.
+We choose a maximum independent set, remove a family of large cliques
+and study vertices dominated by just one remaining member of the set.
+An independent transversal argument bounds the cost of the exceptional
+vertices. The accompanying Lean formalization includes a proof of the
+transversal lemma.
+\end{abstract}
+
+\section{A minimum counterexample and its cliques}
+All graphs are finite and simple. Write $\alpha(G)$ for the maximum
+size of an independent set. We use $N(v)$ and $N[v]$ for the open
+and closed neighbourhoods of a vertex, and $N(X)=\bigcup_{x\in X}N(x)$
+for a set of vertices $X$.
+
+\begin{theorem}\label{main}
+Let $D\ge9$ be an integer. Every graph $G$ on $n$ vertices with
+$\Delta(G)\le D$ and no $K_D$ satisfies
+\[
+                        \alpha(G)\ge \frac{n}{D-1}.
+\]
+\end{theorem}
+
+Disjoint copies of $K_{D-1}$ give equality. At $D=8$, replace each
+vertex of a five-cycle by a triangle and join consecutive triangles
+completely. The resulting graph $C_5[K_3]$ has $15$ vertices and
+maximum degree eight. Its clique number is six and its independence
+number is two, which is less than $15/7$.
+
+\begin{corollary}\label{bk}
+Every counterexample $G$ to the degree-nine Borodin--Kostochka
+conjecture satisfies $\card{V(G)}\le8\alpha(G)$. In every
+eight-colouring of $G-v$, at least one colour class has fewer than
+$\alpha(G)$ vertices.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main} with $D=9$. The eight class sizes sum to
+$\card{V(G)}-1<8\alpha(G)$.
+\end{proof}
+
+Fix $D$ and suppose $G$ is a counterexample to Theorem~\ref{main}
+of least order. Put $a=\alpha(G)$. Deleting a vertex gives
+$n-1\le(D-1)a$, while $n>(D-1)a$. Hence
+\begin{equation}\label{order}
+                         n=(D-1)a+1.
+\end{equation}
+
+\begin{fact}\label{common}
+Distinct nonadjacent vertices have at most three common neighbours.
+\end{fact}
+\begin{proof}
+For such vertices $x,y$, put $F=V(G)\del(N[x]\cup N[y])$.
+We may add $x,y$ to an independent set in $F$. Minimality therefore
+gives $a\ge 2+\card F/(D-1)$. By \eqref{order},
+$\card{N[x]\cup N[y]}\ge2D-1$, whereas the sum of the two closed
+neighbourhood sizes is at most $2D+2$.
+\end{proof}
+
+Call a maximal clique \emph{big} if it has $D-2$ or $D-1$ vertices.
+A vertex of such a clique has at most three or two neighbours outside
+it, respectively.
+
+\begin{fact}\label{big}
+A vertex outside a maximal clique has at most three neighbours in it.
+Distinct big cliques are disjoint. Every clique of size at least $D-2$
+lies in a big clique.
+\end{fact}
+\begin{proof}
+A vertex outside a maximal clique misses a member of that clique.
+Apply Fact~\ref{common} to the pair. It follows that distinct big
+cliques intersect in at most three vertices, by considering a member
+of one outside the other. If they shared a vertex, its closed
+neighbourhood would have size at least $2(D-2)-3=2D-7>D+1$.
+The last assertion follows by extending to a maximal clique and
+using the absence of $K_D$.
+\end{proof}
+\checkin{BK9/BigCliques}{\code{MinFail.common_le}, \code{MinFail.big_disjoint}
+and \code{exists_big}}
+
+\section{Independent transversals}
+We use a form of the domination argument for independent transversals.
+For background see Haxell~\cite{H}, Szab\'o and Tardos~\cite{ST},
+and Haxell and Szab\'o~\cite{HS}. We include a proof that keeps track
+of which classes the dominating set meets.
+
+\begin{lemma}\label{trans}
+Let a graph have its vertices partitioned into classes, possibly
+empty, with edges only between classes. Suppose there is no independent
+transversal, that is, no independent set containing exactly one member
+of each class. Then some nonempty family $\Sfam$ of $s$ classes has a
+set $Y\subseteq\bigcup\Sfam$ of at most $2(s-1)$ vertices such that
+every vertex in $\bigcup\Sfam$ has a neighbour in $Y$. If $s\ge2$,
+the set $Y$ can be chosen to meet every class of $\Sfam$.
+\end{lemma}
+\begin{proof}
+Pass to an inclusion-minimal family without a transversal. We prove
+the following stronger inductive statement on $m$. If
+$V_1,\ldots,V_m$ have no transversal but $V_2,\ldots,V_m$ do,
+then we can choose $\Sfam$ containing $V_1$.
+
+Delete edges while preserving the absence of a transversal, until
+no further edge can be deleted. The other classes still have a
+transversal, and domination in this smaller graph suffices. If
+$V_1$ is empty take $\Sfam=\{V_1\}$ and $Y=\varnothing$.
+This covers $m=1$.
+
+Choose $v\in V_1$. It has a neighbour $w$ on a transversal of the
+other classes, say in $V_2$. Deleting $vw$ releases a transversal
+$T$ of all the classes, necessarily containing $v$ and $w$.
+In the graph before that deletion remove $N(v)\cup N(w)$, including
+$v,w$ themselves. Merge what remains of $V_1,V_2$ into one class
+$V_*$, discarding edges within that class.
+
+The new graph has no transversal. Otherwise its representative of
+$V_*$ came from $V_1$ or $V_2$, and adjoining $w$ or $v$, respectively,
+would give a transversal in the original graph. The classes other
+than $V_*$ have the transversal $T\del\{v,w\}$. Apply induction with
+$V_*$ distinguished, obtaining $\Sfam'$ and $Y'$.
+Replace $V_*$ in $\Sfam'$ by $V_1,V_2$ and lift the other classes to
+their original versions. Add $v,w$ to $Y'$. The number of classes
+increases by one and the size of the dominating set by two.
+All removed vertices see $v$ or $w$, and the surviving ones are
+dominated by $Y'$. Both original classes are met, and if there
+are other selected classes, induction ensures they are met as well.
+\end{proof}
+\checkin{BK9/Transversal}{\code{dominated_aux} and \code{exists_dominated}}
+
+\section{Choosing and extending an independent set}
+Let $B$ be the union of all big cliques, $U=V(G)\del B$, and
+$q(v)=\card{N(v)\cap B}$. Among maximum independent sets $A$ choose
+one maximising $\card{A\cap U}$, and subject to this maximising
+\[
+                         \Phi(A)=\sum_{v\in A\cap U}q(v).
+\]
+Now choose a family $\R$ of big cliques, each meeting $A$. Put
+\[
+   G'=G-\bigcup\R,\qquad A'=A\del\bigcup\R,\qquad
+   V_Z=Z\del N(A')\quad(Z\in\R).
+\]
+Choose $\R$ of maximum cardinality subject to
+\begin{equation}\label{adm}
+                  \card{V_Z}\ge D-2\qquad(Z\in\R).
+\end{equation}
+The empty family is allowed. Write $r=\card\R$ and $r^-,r^+$ for
+the numbers of its cliques of orders $D-2,D-1$, respectively.
+By Fact~\ref{big} each selected clique removes a distinct member
+of $A$, so $a'=\card{A'}=a-r$. Also $A'\cap U=A\cap U$.
+
+For $\Sfam\subseteq\R$ define $e_{\Sfam}(v)=\card{N(v)\cap\bigcup\Sfam}$.
+Use $e(v)$ for $e_{\R}(v)$. For $v\in B\cap V(G')$ the big clique
+containing $v$ is disjoint from $\bigcup\R$, giving $e(v)\le3$.
+
+\begin{lemma}\label{extend}
+Take $\Q\subseteq\R$ and a set $X$ of one or two vertices of $G'$.
+Suppose $A_0\subseteq A'$ is disjoint from $X$ and $A_0\cup X$ is
+independent. Either it extends to an independent set by taking one
+vertex from each clique of $\Q$, or some $\Sfam\subseteq\Q$ of size
+$s\ge2$ satisfies
+\begin{equation}\label{obstruction}
+      \sum_{x\in X}e_{\Sfam}(x)\ge (D-8)s+6+s^+,
+\end{equation}
+where $s^+$ counts its cliques of order $D-1$.
+\end{lemma}
+\begin{proof}
+Use the classes $V_Z\del N(X)$ for $Z\in\Q$, keeping only edges
+between classes. A transversal gives the extension. Otherwise take
+$\Sfam,Y$ from Lemma~\ref{trans}. Each vertex of every selected
+$V_Z$ sees $X$ or a vertex of $Y$ in a different clique. A vertex
+of $Y$ contributes at most three neighbours outside its clique,
+and at most two in the case of a clique of order $D-1$. For $s=1$,
+the set $Y$ is empty and the vertices of $X$ can cover at most six
+members of $V_Z$ by Fact~\ref{big}, contradicting \eqref{adm}.
+For $s\ge2$ each class meets $Y$, so
+\[
+      (D-2)s\le\sum_{x\in X} e_{\Sfam}(x)+3\card Y-s^+
+      \le\sum_{x\in X} e_{\Sfam}(x)+6(s-1)-s^+.
+\]
+Rearranging gives \eqref{obstruction}.
+\end{proof}
+
+\begin{lemma}\label{single}
+If \eqref{obstruction} holds for $X=\{x\}$, then $D=9$ and
+$x$ has nine neighbours, all in $\bigcup\Sfam$.
+\end{lemma}
+\begin{proof}
+Fact~\ref{big} gives $3s\ge e_{\Sfam}(x)\ge(D-8)s+6$.
+This excludes $D\ge11$. For $D=10$ it gives $s\ge6$ and
+$e_{\Sfam}(x)\ge18$. For $D=9$ it gives $s\ge3$ and
+$e_{\Sfam}(x)\ge9$.
+\end{proof}
+\checkin{BK9/BigCliques}{\code{MinFail.extension} and \code{MinFail.one_vertex}}
+
+\begin{lemma}\label{dom}
+Every vertex of $G'$ is in $A'$ or has a neighbour in $A'$.
+\end{lemma}
+\begin{proof}
+If $v$ violates this, use Lemma~\ref{extend} with $X=\{v\}$,
+$A_0=A'$ and $\Q=\R$. An extension would have size $a+1$.
+Thus all nine neighbours of $v$ lie in $\bigcup\R$ by
+Lemma~\ref{single}. In particular $v\in U$ since $e(v)>3$.
+Omit a clique containing one of these neighbours from $\Q$ and
+apply Lemma~\ref{extend} again. The omitted neighbour rules out
+the obstruction by Lemma~\ref{single}. The extension now has size
+$a'+1+r-1=a$ and gains $v$ in $U$ without losing any member
+of $A\cap U$, contrary to the first choice of $A$.
+\end{proof}
+\checkin{BK9/IndependenceBound}{\code{MinFail.exists_choice} and \code{Choice.dominates}}
+
+\section{Private sets}
+For $u\in A'$ let
+\[
+ P_u=\{w\in V(G') : N[w]\cap A'=\{u\}\},\qquad p_u=\card{P_u}.
+\]
+These sets are disjoint, and $u\in P_u\subseteq N[u]$.
+\begin{lemma}\label{private}
+For every $u\in A'$ the following assertions hold.
+\begin{enumerate}
+\item[(a)] For distinct nonadjacent $x,y\in P_u$, some $\Sfam\subseteq\R$
+of size $s\ge2$ satisfies
+\[
+              e_{\Sfam}(x)+e_{\Sfam}(y)\ge(D-8)s+6+s^+\ge2D-10.
+\]
+\item[(b)] If $z\in P_u\cap U$ and $z\ne u$, then $u\in U$
+and $q(z)\le q(u)$.
+\item[(c)] If $P_u$ is a clique, then $p_u\le D-3$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (a), replace $u$ in $A'$ by $x,y$. Neither is $u$, and
+the resulting set is independent. An extension over $\R$ would
+have size $a+1$, so Lemma~\ref{extend} gives the inequality.
+
+For (b), replace $u$ by $z$. Since $z$ sees $u$ outside $\bigcup\R$,
+Lemma~\ref{single} rules out the obstruction. The resulting extension
+has size $a$. The first choice of $A$ forces $u\in U$ and the second
+gives $q(z)\le q(u)$.
+
+For (c), a clique $P_u$ of size at least $D-2$ would lie in a big
+clique $Z$ by Fact~\ref{big}. This clique contains $u$ and is outside
+$\R$. Adding $Z$ to $\R$ deletes just $u$ from $A'$. Every vertex
+of $P_u$ avoids $N(A'\del\{u\})$, so \eqref{adm} holds for $Z$
+and remains true for the previous cliques. This contradicts our
+choice of $\R$.
+\end{proof}
+\checkin{BK9/IndependenceBound}{\code{Choice.pair}, \code{Choice.priv_small}
+and \code{Choice.priv_clique}}
+
+\begin{lemma}\label{exceptional}
+Suppose $p_u\ge D-2$. Then $D=9$, $p_u=7$ and at least $18$
+edges join $P_u$ to the cliques of order $D-2$ in $\R$.
+\end{lemma}
+\begin{proof}
+Write $P=P_u$ and $p=p_u$. By Lemma~\ref{private}(c), $P$ has a
+nonadjacent pair. By part (a), one member $x$ satisfies
+$e(x)\ge D-5\ge4$. Hence $x\in U$. Part (b) gives
+$u\in U$ and $q(u)\ge q(x)\ge D-5$.
+
+Put $W=P\cap B$. Both $P\del\{u\}$ and $N(u)\cap B$ are subsets
+of $N(u)$, with intersection $W$. Thus
+\begin{equation}\label{W}
+       \card W\ge q(u)+p-D-1\ge D-8\ge1.
+\end{equation}
+Fix $w\in W$ and let $Z_w$ be its big clique. This clique lies
+outside $\R$ and misses $u$. Put $Q_w=P\del(\{u\}\cup Z_w)$.
+Since $u$ sees at most three vertices of $Z_w$, we have
+$\card{Q_w}\ge p-4\ge3$. Of the at most three neighbours of $w$
+outside $Z_w$, one is $u$, so
+\begin{equation}\label{two}
+                  \card{N(w)\cap Q_w}+e(w)\le2.
+\end{equation}
+In particular $w$ misses some $z\in Q_w$. For any such $z$, apply
+Lemma~\ref{private}(a) to $z,w$. We obtain
+\[
+         3s+2\ge e_{\Sfam}(z)+e_{\Sfam}(w)
+               \ge (D-8)s+6+s^+.
+\]
+This excludes $D\ge11$. For $D=10$ we get $s\ge4$, whence
+$e_{\Sfam}(z)\ge2s+4\ge12$, again impossible. Thus $D=9$.
+
+Write $i=e_{\Sfam}(w)\le2$. We have $3s\ge e_{\Sfam}(z)\ge s+6-i$.
+If $i=0$ then $s\ge3$ and $e_{\Sfam}(z)\ge9$, impossible since
+$z$ also sees $u$. If $i=1$ then $s\ge3$ and $e_{\Sfam}(z)\ge8$.
+If $i=2$ then $e_{\Sfam}(z)\ge6$. In either remaining case $z\in U$
+and $q(u)\ge q(z)\ge e_{\Sfam}(z)$ by Lemma~\ref{private}(b).
+
+The set $W$ is a clique. Otherwise two of its members would have
+$e$-values summing to at least eight by Lemma~\ref{private}(a),
+although each has $e$-value at most two by \eqref{two}.
+If $i=1$, then $q(u)\ge8$ and \eqref{W} gives $\card W\ge5$.
+But at most three members lie in $Z_w$, and at most one lies
+outside it since all such members are neighbours of $w$ in $Q_w$
+and $e(w)\ge1$. This contradiction forces $i=2$.
+
+Now \eqref{two} shows that $w$ misses all of $Q_w$. Hence
+$W\subseteq Z_w$ and $\card W\le3$. Since $q(u)\ge6$,
+\eqref{W} gives $\card W\ge p-4\ge3$. We conclude that
+$\card W=3$, $p=7$ and $q(u)=6$.
+For every $z\in Q_w$ the argument applies anew and yields
+\[
+               6\le e_{\Sfam}(z)\le q(z)\le q(u)=6,\qquad
+               s+6+s^+\le6+2.
+\]
+Thus $s=2$ and $s^+=0$. Each of at least three distinct vertices
+$z$ has six neighbours in the selected cliques of order $D-2$,
+giving the required eighteen edges.
+\end{proof}
+\checkin{BK9/IndependenceBound}{\code{Choice.exceptional}}
+
+\section{Counting the private sets}
+Put $n'=\card{V(G')}$ and write $d'(u)$ for degree in $G'$.
+By Lemma~\ref{dom} every $w\in V(G')$ has
+$k_w=\card{N[w]\cap A'}\ge1$, with equality precisely on the
+disjoint private sets. Counting closed-neighbourhood incidences gives
+\[
+    \sum_{u\in A'}(d'(u)+1)=\sum_{w\in V(G')}k_w
+      \ge 2n'-\sum_{u\in A'}p_u .
+\]
+Let $t$ count the vertices $u\in A'$ for which $p_u\ge D-2$.
+For all others $p_u+d'(u)+1\le2(D-1)$. For each of the $t$
+exceptions Lemma~\ref{exceptional} gives $D=9$ and $p_u=7$, so
+the bound increases by at most one. Consequently
+\[
+             2n'\le2(D-1)a'+t.
+\]
+On the other hand, using \eqref{order} and $a'=a-r^- -r^+$ gives
+\[
+       n'=n-(D-2)r^--(D-1)r^+=(D-1)a'+1+r^-.
+\]
+Thus $t\ge2+2r^->0$, forcing $D=9$. The disjoint exceptional sets
+send at least $18t$ edges to the $r^-$ cliques of order seven.
+Each such clique has at most $3\cdot7=21$ edges leaving it, so
+$18t\le21r^-$, a contradiction. This proves Theorem~\ref{main}.
+\hfill$\square$
+\checkin{BK9/IndependenceBound}{\code{Choice.false} and \code{independence_bound}}
+
+\section*{Formal verification}
+The root module \code{Independence.lean} states Theorem~\ref{main}
+in the namespace \code{BK9}. The declaration \code{sharp_independence}
+uses Mathlib's independence number and the degree of each vertex.
+The version \code{independence_finite} counts neighbours on an arbitrary
+finite vertex type without decidability assumptions. Both follow from
+\code{independence_bound}, which supplies an independent set witnessing
+the inequality. The internal parameter is $m=D-1$.
+
+The declaration \code{Counterexample.card_le} gives the first assertion
+of Corollary~\ref{bk}. The formalization also checks equality for a single complete graph and
+failure at degree eight in \code{BK9.equality_example} and
+\code{BK9.degree_eight_example}. The observation about colour class
+sizes follows by summing their cardinalities.
+The theorem concerns the size of an independent set. It leaves open
+whether the vertices can always be partitioned into $D-1$ such sets.
+
+\begin{thebibliography}{9}
+\bibitem{H} P.~E. Haxell.
+A condition for matchability in hypergraphs.
+\emph{Graphs Combin.} \textbf{11} (1995), 245--248.
+
+\bibitem{ST} T.~Szab\'o and G.~Tardos.
+\href{https://doi.org/10.1007/s00493-006-0019-9}{Extremal problems
+for transversals in graphs with bounded degree}.
+\emph{Combinatorica} \textbf{26} (2006), 333--351.
+
+\bibitem{HS} P.~Haxell and T.~Szab\'o.
+\href{https://doi.org/10.1017/S0963548305007157}{Odd independent transversals are odd}.
+\emph{Combin. Probab. Comput.} \textbf{15} (2006), 193--211.
+\end{thebibliography}
+\end{document}

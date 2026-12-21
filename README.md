@@ -26,6 +26,7 @@ Each package includes its own Lean sources and pinned dependencies.
 | --- | --- |
 | `docs/STATUS.md` | status, handoff and plan (start here) |
 | `docs/K6_REDUCTION.md` | the K6 reduction: Steps 1–3 and the statement of Lemma 9′ |
+| [Sharp independence](proofs/sharp-independence/README.md) | Exact bound for all D ≥ 9, with equality and the obstruction at D = 8 |
 | `docs/EXTERNAL_K6.md` | source and independent checks of the [K₆ proof](proofs/k6-free/) |
 | `docs/FOR_K6_FREE.md` | notes for that proof's author: Lean additions (`proofs/k6-free-additions/`), a reading for other degrees, an order bound, what is open |
 | `docs/TOWARD_BK9.md` | after K6: why that argument stops at K_{Δ−3}, what a published theorem gives for free, targets for K7 and K8 |
