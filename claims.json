@@ -2164,5 +2164,22 @@
    "proofs/k7-edge-maximum/Audit.lean",
    "proofs/k7-edge-maximum/verify.sh"
   ]
+ },
+ {
+  "slug": "sharp-independence",
+  "status": "proved",
+  "statement": "For every integer D at least nine, every finite simple graph G with maximum degree at most D and no D-clique satisfies |V(G)| <= (D-1) alpha(G). The coefficient and threshold are sharp.",
+  "depends": [],
+  "proof": "BK9.sharp_independence and BK9.independence_finite. BK9.equality_example gives equality on K_(D-1). BK9.degree_eight_example demonstrates failure at eight. Run bash proofs/sharp-independence/verify.sh.",
+  "source": "A sharp independence bound above degree eight",
+  "notes": "An unweighted independence result. No colouring conclusion is assumed or inferred.",
+  "files": [
+   "proofs/sharp-independence/README.md",
+   "proofs/sharp-independence/sharp-independence.tex",
+   "proofs/sharp-independence/Independence.lean",
+   "proofs/sharp-independence/BK9/",
+   "proofs/sharp-independence/Audit.lean",
+   "proofs/sharp-independence/verify.sh"
+  ]
  }
 ]
