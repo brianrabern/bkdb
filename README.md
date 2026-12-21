@@ -23,6 +23,7 @@ For the first Lean build, follow the [dependency setup](proofs/k6-free/README.md
 | `docs/FOR_K6_FREE.md` | notes for that proof's author: Lean additions (`proofs/k6-free-additions/`), a reading for other degrees, an order bound, what is open |
 | `docs/TOWARD_BK9.md` | after K6: why that argument stops at K_{Δ−3}, what a published theorem gives for free, targets for K7 and K8 |
 | `docs/WAY_FORWARD.md` | One page: the plan after the K6 theorem (make the engine local; Cover(7) ends the conjecture) |
+| `docs/FOR_ASTRA.md` | Brief for an outside prover: the open K7 target, what is proved, sub-targets O1 and O2, how output is checked |
 | `docs/K2_CLUB_LEMMA9P.md` | Lemma 9′ for K2 clubs: hand reduction + the 17,376-instance computation |
 | `docs/BK_K6_handoff_2026-11-08.md` | the Nov 8 step-by-step log of the K6 programme |
 | `research/README.md` | Oct–Nov research code and runs, and what is still missing from the repo |
