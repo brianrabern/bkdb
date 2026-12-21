@@ -31,17 +31,40 @@ and the proof is then rebuilt. Run in `proofs/k6-free` at commit `a55194f`, in t
   optimal state of an 8-critical set lies in a 6-clique): 38 binders, three uses, two small added lemmas, and
   the `_finite` corollary removed. `HoleK6.lean` then has
   **`exists_optimal_hole_in_K6`: if Δ ≤ 9 and G is not 8-colourable, some 8-critical set has an optimal state
-  whose hole lies in a 6-clique**, and recovers the original theorem.
+  (h, A, R) whose hole lies in a 6-clique Q, in one of three ways (`HoleCfg`): h has exactly five neighbours
+  in A; or Q ⊆ A + h; or Q is h, its neighbours in R, and two more vertices**. It recovers the original theorem.
 * `pen_patch.py`: the term −4|A| of the cost enters only through two identities for moves that keep |A| fixed.
   The script replaces it by an arbitrary function of |A| (a type class, so no call site changes).
   `HolePen.lean` then has **`exists_weighted_optimal_hole_in_K6`: for every `w : ℕ → ℤ` some state minimising
   2e(A) + 2e(R) + w(|A|) has its hole in a 6-clique.**
 
-Checked on a GitHub runner (`brianrabern/konigsberg`, branch `check-cvlessis-k6`, commit `ceb9774`,
-run 50694530915): their commit fetched by hash, Lean 4.37.0, Mathlib v4.37.0, both builds succeed, and
+Checked on a GitHub runner (`brianrabern/konigsberg`, branch `check-cvlessis-k6`, commit `b700c7f`,
+run 50697899405; first versions: `ceb9774`, run 50694530915): their commit fetched by hash, Lean 4.37.0, Mathlib v4.37.0, both builds succeed, and
 
     'BK9.K6Free.exists_optimal_hole_in_K6' depends on axioms: [propext, Classical.choice, Quot.sound]
     'BK9.K6Free.exists_weighted_optimal_hole_in_K6' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 The same two scripts, adapted, should apply to any proof of the same shape (a K7 proof by a (6,2) split, say):
 replace "no K_t" by "no K_t through an optimal hole", rebuild, and read off the uses.
+
+## `Split.lean`: the first step for any split, and for 6 + 2 (20 December 2026)
+
+Ours; imports `BK9.Partition` of the unpatched proof and uses only its general lemmas. Copy to `BK9/Split.lean`,
+then `lake build BK9.Split`. Namespace `BK9.Split`; a state for the split a + r = 8 is `Feas G a r U h A R`,
+an optimal one `Opt G a r U h A R` (least number of edges inside the two sides).
+
+* `Opt.hole_left` (any split, a ≥ 3): the hole lies in a clique on a + 1 vertices inside A + h, or it has at
+  least a + 1 neighbours in A.
+* `k7_or_seven_two`: **if Δ ≤ 9 and G is not 8-colourable, then G contains a K7, or some 8-critical set has an
+  optimal (6,2) state whose hole has degree 9, seven neighbours in A and two in R.**
+* In a graph with no K7: `Opt.six_two` (hole of type (7,2)); `Opt.six_two_removable`, `Opt.six_two_of_high`
+  (a vertex that can be made the hole inside A + h has six or seven neighbours there, and with seven it is the
+  hole of an optimal state); `Opt.six_two_right` (every vertex that can be made the hole on the bipartite side
+  is again a hole of type (7,2), at an optimal state).
+* With no assumption on cliques: `Opt.cross_le`, `Opt.six_two_degIn_J_le` (every vertex of A + h has at most
+  seven neighbours in A + h), `Opt.six_two_exists_crit` (**A + h contains a 7-critical set through the hole
+  in which every vertex has six or seven neighbours**).
+
+Same run 50697899405: build succeeds, and for `hole_left`, `six_two_removable`, `six_two_of_high`,
+`k7_or_seven_two`, `six_two_right`, `six_two_degIn_J_le`, `six_two_exists_crit` the axioms are
+`[propext, Classical.choice, Quot.sound]`.

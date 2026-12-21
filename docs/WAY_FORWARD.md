@@ -61,6 +61,16 @@ Cover(7) ⇒ the conjecture at 9 is a Lean statement and only Cover(7) is open.
      admissible costs are at least all 2e(A) + 2e(R) + w(|A|); other splits (4,4), (6,2), (3,3,2) give more.
      For which costs does the proof still build is a mechanical question (edit `cost`, rebuild).
 
+## 2b. Without outside input: the next rung is K7, and it is past the literature (20 December, night; `TOWARD_BK9.md` §14)
+
+* Checked: `Split.lean` gives the first step of a proof by the split 6 + 2. Either G has a K7, or an optimal
+  state has a hole of degree 9 of type (7,2), and A + h contains a 7-critical set with degrees 6 or 7.
+* The K6 argument does not extend: it is specific to 5 + 3. Four named steps fail at 6 + 2.
+* Order of attack: (1) the tight side at two colours is an odd cycle, in Lean (short); (2) the witness with
+  exactly 5 + 2 + 2 neighbours: characterise it and try to exclude it in a minimum counterexample;
+  (3) marks that are triangles first, where the common-neighbour structure is a K5 at most; (4) the six-colour
+  closing lemma, by the method of the five-colour lemma. Each of (2) to (4) is open.
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

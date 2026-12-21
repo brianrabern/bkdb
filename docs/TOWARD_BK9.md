@@ -545,3 +545,66 @@ the vertices left out that matter are those with smaller c, whatever their conta
 every vertex that is an optimal hole *for some admissible cost* lies in (or next to) a clique; §13(b) shows the
 admissible costs are a large family. Whether the optimal holes of that family, together, cover the graph is
 open, and is the form in which the cover question should now be put.
+
+## 14. The K7 rung: where the K6 is, why the K6 proof cannot be pushed, the first step of a 6 + 2 proof in Lean (20 December, night)
+
+Asked to prove the rest without outside input. **K7 is not proved.** What is new is checked ground under it
+and an exact account of what is missing.
+
+### 14(a). The three forms of the K6 (Lean)
+
+`exists_optimal_hole_in_K6` now records how the proof meets its clique (`HoleCfg`; run 50697899405): if Δ ≤ 9 and
+G is not 8-colourable, some optimal state (h, A, R) has a 6-clique Q through h such that
+1. h has exactly five neighbours in A (then Q is a component of G[A + h], from the proof), or
+2. Q ⊆ A + h, or
+3. Q consists of h, its neighbours in R (the mark) and two more vertices.
+
+### 14(b). Why the 5 + 3 proof cannot give K7 (argued, from §2 of the manuscript of `proofs/k6-free`)
+
+Write 8 = k + r, tight side r, slack side k. The proof ends with a lemma that finds a clique on k + 1 vertices
+in the slack side. So K7 needs k = 6, r = 2. Its persistence step ("the new mark has a unique common
+neighbour") excludes a second common neighbour because that would give a clique on r + 3 vertices; this is a
+contradiction only if r + 3 ≥ k + 1. With k + r = 8 that forces (k, r) = (5, 3): **the argument is specific to
+the split 5 + 3 and to K6.** At 6 + 2 four things fail:
+1. a witness that alone supplies a colour needs 5 + 2 + 2 = 9 neighbours, which is allowed (at 5 + 3 it needs 10);
+2. a second common neighbour gives only a K5, which is allowed;
+3. the tight side gives an odd cycle through the hole, not a clique;
+4. there is no closing lemma for six colours (the five-colour lemma is about half of that proof).
+
+"No K7 and Δ ≤ 9 implies 8-colourable" is Reed's bound ⌈(ω + Δ + 1)/2⌉ at ω = 6, Δ = 9. To our knowledge
+(from memory, not searched) the published general method reaches Δ − 3 (Cranston–Rabern, Δ ≥ 13), and Δ − 2 is
+not in print for any small Δ. So this rung is past the literature, not a routine extension.
+
+The other orientation (track cliques on the 5-side, close on the 3-side) does not help: its closing lemma would
+say that a graph with no 3-colouring, removable vertices of degree at most 4 and pairwise non-adjacent
+removable vertices of degree 4 contains K4, and the Moser spindle refutes that.
+
+### 14(c). The first step of a 6 + 2 proof (Lean, ours: `proofs/k6-free-additions/Split.lean`)
+
+For every split a + r = 8 (a ≥ 3): at an optimal state the hole lies in a clique on a + 1 vertices inside
+A + h, or has at least a + 1 neighbours in A (`Opt.hole_left`). For 6 + 2 (run 50697899405, standard axioms):
+
+> **`k7_or_seven_two`.** If Δ ≤ 9 and G is not 8-colourable, then G contains a K7, or some 8-critical set has an
+> optimal (6,2) state whose hole has degree 9, with seven neighbours in the 6-colourable side A and two in
+> the bipartite side R.
+
+In a graph with no K7, at such a state: every vertex that can be made the hole, on either side, is again a
+hole of type (7,2) at an optimal state or has six neighbours in A + h (`six_two_removable`, `six_two_of_high`,
+`six_two_right`). With no assumption on cliques: every vertex of A + h has at most seven neighbours in A + h,
+and **A + h contains a 7-critical set F through the hole in which every vertex has six or seven neighbours**
+(`six_two_degIn_J_le`, `six_two_exists_crit`).
+
+### 14(d). What a proof of K7 needs from here (argued)
+
+A K7-free counterexample therefore contains an induced 7-critical graph F ≠ K7 with maximum degree 7, sitting
+in A + h with every vertex of degree 7 in F having exactly two further neighbours, both in the bipartite side.
+Three ways on:
+* **Engine at r = 2:** repair points 1 to 3 of 14(b) with what a minimum counterexample adds (no K3 ∨ E6,
+  forcing, identification), and prove a six-colour closing lemma. Point 4 is the long one.
+* **Classification:** Haxell and Naserasr list the known 7-critical graphs with maximum degree 7 (obtained
+  from K7 and from C5[K3] minus two vertices by splitting; orders up to 56) and ask whether there are others.
+  If F had to be on a finite list, the rung would be a finite check. The list is not known to be complete.
+* **Forcing on F**, as Haxell and Naserasr do one level down: F is not colourable from the lists left by any
+  colouring of the rest that §12(b) can force. For the lists "all of 8 colours except the two of the bipartite
+  side" this is clear (F needs seven colours). Whether other forced lists always colour F is the question;
+  nothing is known here.

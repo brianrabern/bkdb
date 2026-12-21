@@ -1760,7 +1760,7 @@
  {
   "slug": "k6-through-optimal-hole-lean",
   "status": "proved",
-  "statement": "(proofs/k6-free-additions/holefree_patch.py, HoleK6.lean.) Let G be a finite graph with all degrees at most 9 that is not 8-colourable. Then some 8-critical set U has an optimal state (h, A, R), in the sense of proofs/k6-free of github.com/cvlessis/bkdb at commit a55194f, whose hole h lies in a 6-clique of G. Lean: BK9.K6Free.exists_optimal_hole_in_K6, in a copy of that proof in which the hypothesis G.CliqueFree 6 is replaced by HoleFree G (no hole of an optimal state of an 8-critical set lies in a 6-clique).",
+  "statement": "(proofs/k6-free-additions/holefree_patch.py, HoleK6.lean.) Let G be a finite graph with all degrees at most 9 that is not 8-colourable. Then some 8-critical set U has an optimal state (h, A, R), in the sense of proofs/k6-free of github.com/cvlessis/bkdb at commit a55194f, and a 6-clique Q of G through h such that: h has exactly five neighbours in A; or Q lies inside A + h; or Q consists of h, its neighbours in R and two more vertices. Lean: BK9.K6Free.exists_optimal_hole_in_K6 (with HoleCfg), in a copy of that proof in which the hypothesis G.CliqueFree 6 is replaced by HoleFree G.",
   "depends": [
    "k6-at-9-five-plus-three"
   ],
@@ -1770,7 +1770,7 @@
    "proofs/k6-free-additions/README.md",
    "docs/TOWARD_BK9.md"
   ],
-  "source": "GitHub runner, brianrabern/konigsberg branch check-cvlessis-k6, commit ceb9774, run 50694530915: their commit fetched by hash, patch applied by script (38 binders, three uses, two added lemmas), Lean 4.37.0, Mathlib v4.37.0, build succeeds, axioms propext, Classical.choice, Quot.sound",
+  "source": "GitHub runner, brianrabern/konigsberg branch check-cvlessis-k6, commit b700c7f, run 50697899405 (first version without the three forms: ceb9774, run 50694530915): their commit fetched by hash, patch applied by script (38 binders, three uses, two added lemmas, one added definition), Lean 4.37.0, Mathlib v4.37.0, build succeeds, axioms propext, Classical.choice, Quot.sound",
   "notes": "The proof that is patched is not ours and is not stored here; the script fails if the text it expects is absent. The three forms of the clique (component of G[A+h]; inside A+h at a reference state; a mark plus two adjacent common neighbours) are from reading the proof, not part of the Lean statement."
  },
  {
@@ -1802,5 +1802,35 @@
   ],
   "source": "argued 2026-12-20 from the two cost identities of proofs/k6-free (cost_move_left, cost_move_right)",
   "notes": "A statement about this method, not an impossibility theorem. It withdraws the expectation stated in docs/WAY_FORWARD.md section 2 that the frontier would consist of configurations with heavy contact to a clique."
+ },
+ {
+  "slug": "split-six-two-first-step-lean",
+  "status": "proved",
+  "statement": "(proofs/k6-free-additions/Split.lean, ours.) For a + r = 8, a >= 3, and an 8-critical set U of a finite graph: at a state (h, A, R) with A a-colourable, R r-colourable and the least number of edges inside the two sides, the hole lies in a clique on a + 1 vertices inside A + h or has at least a + 1 neighbours in A (Opt.hole_left). For the split 6 + 2 and all degrees at most 9: if G is not 8-colourable, G contains a K7 or some 8-critical set has an optimal state whose hole has degree 9, seven neighbours in A and two in R (k7_or_seven_two); in a K7-free graph every vertex that can be made the hole inside A + h has six or seven neighbours there and with seven is the hole of an optimal state, and every vertex that can be made the hole on the bipartite side is the hole of an optimal state with seven neighbours in A (six_two_removable, six_two_of_high, six_two_right); with no assumption on cliques every vertex of A + h has at most seven neighbours in A + h, and A + h contains a set through the hole that is not 6-colourable, all of whose proper subsets are, with all degrees six or seven (six_two_degIn_J_le, six_two_exists_crit).",
+  "depends": [
+   "k6-at-9-five-plus-three"
+  ],
+  "files": [
+   "proofs/k6-free-additions/Split.lean",
+   "proofs/k6-free-additions/README.md",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "GitHub runner, brianrabern/konigsberg branch check-cvlessis-k6, commit b700c7f, run 50697899405: built on the unpatched files of cvlessis/bkdb a55194f (imports BK9.Partition; uses ColOn, Crit, degIn, e2, colOn_union_add, colOn_split, colOn_of_degIn_lt, tight_clique, exists_crit, Crit.le_degIn), Lean 4.37.0, Mathlib v4.37.0, axioms propext, Classical.choice, Quot.sound for the seven audited theorems",
+  "notes": "This is the first step of a proof of K7 by the split 6 + 2, not a proof of K7. The bipartite side is not shown to be an odd cycle here (Brooks for two colours is not in the file)."
+ },
+ {
+  "slug": "k7-rung-wall-2026-12-20",
+  "status": "argued",
+  "statement": "(docs/TOWARD_BK9.md section 14(b), 14(d).) The argument of proofs/k6-free is specific to the split 5 + 3: its closing lemma finds a clique on k + 1 vertices in the slack side and its uniqueness step needs a clique on r + 3 vertices to be forbidden, so r + 3 >= k + 1, which with k + r = 8 gives (5, 3). At 6 + 2 a uniquely supplying witness needs only 9 neighbours, a second common neighbour gives only a K5, the tight side gives an odd cycle, and no six-colour closing lemma is available. The reversed orientation fails because its closing lemma is refuted by the Moser spindle. A K7-free counterexample contains an induced 7-critical graph other than K7 with maximum degree 7.",
+  "depends": [
+   "split-six-two-first-step-lean",
+   "k6-through-optimal-hole-lean"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "docs/WAY_FORWARD.md"
+  ],
+  "source": "argued 2026-12-20 from section 2 of six-cliques.tex in proofs/k6-free (read, not copied); the last sentence is Lean (six_two_exists_crit) plus Brooks",
+  "notes": "That K7-freeness with maximum degree 9 implying 8-colourability is beyond the published results (Reed's bound at omega = 6, Delta = 9; Cranston-Rabern reach Delta - 3 for Delta >= 13) is stated from memory and was not searched. K7 is not proved."
  }
 ]
