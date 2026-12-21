@@ -102,3 +102,11 @@ Notes: `docs/TOWARD_BK9.md` §§14–17. Call a vertex of J = A + h *exact* if i
 - Clique size Δ − 3 for Δ = 10, 11, 12 by the method of `proofs/k6-free` (its persistence step is specific to
   the split 5 + 3; `docs/TOWARD_BK9.md` §17(a)).
 - Restricting the hole to a prescribed set (`docs/TOWARD_BK9.md` §13: it does not localise).
+
+## Added 20 December (night): what is known about item 4 (the clique bundle)
+
+`docs/TOWARD_BK9.md` §21(b),(c). A bundle needs at least ten vertices in A₀; at ten, every A₀ + T is 7-critical
+on 13 vertices and each vertex of A₀ is adjacent to 0, 1, 4 or 5 of the q's. In every 6-colouring of A₀ the
+lists of missing colours are of one of three types. Five equal outside neighbourhoods are impossible. A solver
+search finds no bundle with ten outside vertices (`scripts/bundle_n10_patterns.py`); eleven and more are open. Also new in `Split.lean`:
+`rabern_removable` and `rabern_critical` for every `tt ≥ 3`, usable at other splits.

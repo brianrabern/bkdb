@@ -930,3 +930,92 @@ a colour no other neighbour has, and each of those five is removable in J (recol
 2. The same for bundles on a path with four or more vertices (heads pairwise adjacent, both adjacent to the two
    ends; moving one head into the path makes the others unremovable, §19 notes).
 3. Triangles whose three vertices have three different paths.
+
+## 21. Rabern's theorem for every odd number of colours, in Lean; the clique bundle needs eleven outside vertices (20 December, night PST)
+
+### 21(a). Lean (`Split.lean`, 4750 lines; Konigsberg `check-cvlessis-k6`, commit `02fa7b6`, run 50734129377, standard axioms, no `sorry`)
+
+Let `tt ≥ 3` (in Lean: `[Fact (3 ≤ tt)]`, or an explicit hypothesis in the last theorem).
+
+- **`rabern_removable`.** F not 2tt-colourable, some vertex of F removable (F minus it is 2tt-colourable), every
+  vertex with at most 2tt + 1 neighbours in F. If no tt pairwise adjacent vertices of F have 2tt + 1 neighbours
+  in F each and are each removable, then F contains a clique on 2tt + 1 vertices.
+- **`rabern_critical`.** F is (2tt + 1)-critical (`Crit G (tt + tt) F`), degrees in F at most 2tt + 1, no tt
+  pairwise adjacent vertices of degree 2tt + 1 in F ⇒ F is a clique on 2tt + 1 vertices.
+- **`bk_odd_or_high_clique`.** Every degree at most 2tt + 1 and G not 2tt-colourable ⇒ G contains K_{2tt+1} or
+  tt pairwise adjacent vertices of degree 2tt + 1. This is the Borodin–Kostochka conjecture for odd maximum
+  degree Δ ≥ 7 restricted to graphs whose vertices of degree Δ contain no clique on (Δ − 1)/2 vertices.
+- **`k9_or_high_k4`** (the case tt = 4). Δ ≤ 9 and not 8-colourable ⇒ K9 or four pairwise adjacent vertices of
+  degree nine.
+
+Status of these statements as mathematics: `rabern_critical` and its two corollaries are the theorem of
+Kostochka, Rabern and Stiebitz (after Rabern) for t ≥ 3; they are **not new**. What is new here is that they are
+kernel-checked. The removable form we do not know from the literature and have not searched for it.
+
+How it was done. The section `General` (namespace `BK9.Split.Gen`) is produced by a script from the checked
+text of the proof at seven colours (§§16, 19): the numerals 3, 4, 6, 7 become tt, tt + 1, tt + tt, tt + tt + 1;
+the hypothesis on three vertices becomes a hypothesis on a clique (`G.IsNClique tt T`); four passages are
+rewritten by hand (where three adjacent vertices were picked from a 4-clique, the argument now takes the
+(tt + 1)-clique minus one vertex; the same in `block_false` and in the lift through the merged graph). The
+proof is word for word the proof of §16 and §19: low hole in two tight (tt + 1)-cliques, the walk, the merge of
+two non-adjacent low vertices, induction, the count. No step used that tt = 3 except through tt ≥ 3.
+
+What it gives at Δ = 9. In a counterexample, every 9-critical subgraph has four pairwise adjacent vertices
+with nine neighbours inside it. Together with §19 there are now two kernel-checked descriptions of what a
+counterexample must contain: a K4 of full-degree vertices (this section, split 8 + 0), and, if it has no K7, a
+triangle of movable exact vertices at every optimal (6,2) state (§19).
+
+### 21(b). The clique bundle of §20: three reductions (argued)
+
+Notation as in §20(a): Q a K5, A₀ the unmoved part, N_i = N(q_i) ∩ A₀, A₀ plus any two of Q 6-colourable, A₀
+plus any three not, degrees in A₀ + three of Q at most seven, all degrees at most nine, no K7.
+
+1. **Minimal form.** Remove from A₀ every vertex that lies in no 7-critical subgraph of any A₀ + T (T a triple
+   of Q). All conditions survive except that a q may be left with four neighbours in A₀ instead of five (it has
+   degree at least six in its critical subgraph, two of them in T). Conversely a pendant vertex restores five.
+   So a bundle exists if and only if a *minimal* one does: 4 ≤ |N_i| ≤ 5, and every a ∈ A₀ has at least six
+   neighbours in some A₀ + T.
+2. **At least ten outside vertices.** A 7-critical graph with maximum degree at most seven and no K7 has at least
+   13 vertices. (Gallai, quoted: a k-critical graph on at most 2k − 2 vertices is the join of two critical graphs.
+   In a join G₁ ∨ G₂ with χ₁ + χ₂ = 7 a vertex of G₁ has at least χ₁ − 1 + |G₂| neighbours, so |G₂| ≤ χ₂ + 1;
+   there is no k-critical graph on k + 1 vertices, so G₂ is complete; likewise G₁; the join is K7.) The blow-up of
+   C5 with parts 3, 2, 3, 2, 3 has 13 vertices, so the bound is attained. Each A₀ + T contains such a graph
+   through all of T, hence |A₀| ≥ 10; and if |A₀| = 10 then A₀ + T is itself 7-critical for every T, so every
+   vertex has six or seven neighbours in every A₀ + T. That forces, for a ∈ A₀ adjacent to k of the q's:
+   k ∈ {0, 1, 4, 5}, with 6–7, 6, 4, 3–4 neighbours in A₀ respectively.
+3. **The three types of colouring.** Let c be any 6-colouring of A₀ and L_i the set of colours not on N_i. No
+   three of the L_i have distinct representatives. Hence exactly one of: (I) all five lists lie in one 2-set
+   (every N_i shows the same four colours); (II) four lists are the same singleton and the fifth is larger;
+   (III) all five lists are the same singleton. So in every 6-colouring of A₀ at least four of the N_i carry
+   four common colours on at most five vertices: these sets are forced to be almost rainbow.
+4. **Five twins are impossible.** If N_1 = … = N_5 = N then N is independent (an edge of N with Q is a K7) and
+   each vertex of N has at most four neighbours in A₀, so in any 6-colouring of A₀ it has two admissible colours.
+   Five 2-sets on six colours have a cover by three colours (a graph with six vertices and five edges has three
+   independent vertices). Recolour N inside those three colours: all lists then contain the other three colours,
+   and A₀ plus three of Q is 6-colourable.
+
+### 21(c). A search for the gadget (computed)
+
+A solver search (`scripts/bundle_search.py`; needs `python-sat` and `networkx`) for a *minimal*
+bundle on |A₀| = n outside vertices: unknowns are the edges inside A₀ and between Q and A₀; conditions are those of
+21(b)(1), all degrees at most nine, degrees at most seven in every A₀ + T, a 6-colouring of A₀ plus each pair
+(encoded), no K7 and no 6-colouring of A₀ plus any triple (both added as clauses whenever a candidate violates
+them). Sanity check: with the K7 ban switched off the search finds the expected gadget at n = 5 (a K8-type
+configuration) and none at n = 6, 7.
+
+- **n = 4, …, 8: no bundle** (1, 30, 49, 98, 206 candidates refuted). By 21(b)(2) this is forced for every
+  n ≤ 9, so these runs confirm the encoding and add nothing.
+- **n = 10** (the first size theory allows; run with the exact degree conditions of 21(b)(2)): **no bundle.** Structured search (`scripts/bundle_n10_patterns.py`): the forced degree pattern leaves 182 patterns of edges between Q and A₀ up to permuting Q; for each, the graph on A₀ is searched and refuted (186 to 479 candidates in the patterns logged; about 100 s in all on one core). Positive control (`scripts/bundle_control.py`): with three clique vertices in place of five the same code finds the blow-up of C5 with parts 3, 2, 3, 2, 3 after 292 candidates. So a bundle has at least eleven outside vertices.
+
+Also argued for n = 10: if some A₀ + T has no three independent vertices, its complement is triangle-free with
+minimum degree at least 5 on 13 vertices, hence (Häggkvist, quoted: triangle-free with minimum degree above 3n/8
+is homomorphic to C5) A₀ + T contains a blow-up of C5 by cliques; the degree and K7 conditions leave only the
+parts 3, 3, 2, 3, 2 and no further edge. So at n = 10 every A₀ + T is that one graph or has three independent
+vertices. Not carried further by hand.
+
+### 21(d). Where this leaves (O1)
+
+Unchanged as a statement. The bundle is now a finite question at each size; ten outside vertices are excluded
+(computed), so a bundle has at least eleven. Three structural facts (types, twins, order) are available for a
+proof. It is not excluded in general and not constructed.
+

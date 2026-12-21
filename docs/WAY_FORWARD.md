@@ -110,6 +110,15 @@ triangle of exact vertices each of which is the hole of an optimal state. One st
 optimal state the movable exact vertices span no triangle; it suffices that they all lie in the bipartite side
 of one fixed optimal state (§17(c), (O1)).
 
+## 2h. Rabern's theorem for all odd colours; the bundle (20 December, night PST; `TOWARD_BK9.md` §21)
+
+`rabern_removable`, `rabern_critical`, `bk_odd_or_high_clique` are in Lean for every tt ≥ 3; at Δ = 9 a
+counterexample has four pairwise adjacent vertices of degree nine in every 9-critical subgraph. For (O1) the
+clique bundle has a first possible size (ten outside vertices) and a search that can be run at it; neither
+excluded nor constructed; ten outside vertices are excluded by computation. Next: n = 11 and 12 (there one vertex
+of A₀ may lie outside the critical part of each A₀ + T, so the degree pattern is looser and there are more
+patterns), or a proof from the three types of colouring.
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

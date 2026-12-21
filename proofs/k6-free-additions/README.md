@@ -90,3 +90,10 @@ proof after Kostochka, Rabern and Stiebitz). It uses only the general lemmas of 
 With it, `k7_or_exact_triangle'` has no hypothesis. Checked on Konigsberg branch `check-cvlessis-k6`,
 commit `5ed1d31`, run 50706628665: build succeeds, axioms `propext`, `Classical.choice`, `Quot.sound`.
 To check it yourself: copy `Split.lean` into a copy of `proofs/k6-free/BK9/` and run `lake build BK9.Split`.
+
+`Split.lean` continues (20 December, night): `rabernSeven_removable` and `k7_or_movable_triangle` (the same
+theorem for a set that is only not 6-colourable with a removable vertex; `docs/TOWARD_BK9.md` §19), and the
+section `General`: `rabern_removable`, `rabern_critical`, `bk_odd_or_high_clique` for every `tt ≥ 3`, and
+`k9_or_high_k4` (Δ ≤ 9 and not 8-colourable ⇒ K9 or four pairwise adjacent vertices of degree nine;
+`docs/TOWARD_BK9.md` §21). Checked on Konigsberg branch `check-cvlessis-k6`, commit `02fa7b6`, run 50734129377:
+build succeeds, axioms `propext`, `Classical.choice`, `Quot.sound`.
