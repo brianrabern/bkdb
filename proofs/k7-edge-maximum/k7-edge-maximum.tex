@@ -1,0 +1,391 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\definecolor{ink}{RGB}{23,73,102}
+\hypersetup{pdftitle={A seven-clique of degree-nine vertices in an extremal counterexample}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\del}{\setminus}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\checkin}[2]{\par\smallskip\noindent
+  {\small\raggedright\color{ink}\emph{Formal proof.} \code{#1.lean}, #2.\par}\medskip}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries A seven-clique of degree-nine vertices\\[3pt]
+in an extremal counterexample\par}
+\end{center}
+\begin{abstract}
+Suppose that a graph of maximum degree at most nine with no nine-clique
+fails to admit an eight-colouring. Among such graphs minimise the order,
+then maximise the number of edges. The resulting graph has a seven-clique
+consisting of degree-nine vertices. It can be chosen inside an eight-clique
+or so that every outside vertex has at most three neighbours in it.
+This guide follows the accompanying Lean proof. We explain the successive
+choices of cliques and the final contradiction, giving the precise interfaces
+to the longer exchange and colouring arguments.
+\end{abstract}
+
+\section{The choice of graph}
+All graphs are finite and simple. A \emph{counterexample} is a graph $G$
+with $\Delta(G)\le9$, no $K_9$ and no proper eight-colouring. Write
+$d_S(v)=\card{N(v)\cap S}$. Call a seven-clique $Q$ \emph{pure} if
+$d_Q(v)\le3$ for every $v\notin Q$.
+
+\begin{theorem}\label{main}
+Let $G$ have minimum order among all counterexamples and maximum edge
+count among those of that order. There is a seven-clique $Q$ in $G$
+such that every member of $Q$ has degree nine and either
+\begin{enumerate}
+\item $Q$ is contained in an eight-clique, or
+\item $Q$ is pure.
+\end{enumerate}
+\end{theorem}
+
+The minimum-order comparison is global. In particular it includes
+graphs containing eight-cliques. In the formal statement the edge
+comparison runs over graphs on the same vertex set, which is equivalent
+by relabelling. The result selects one seven-clique. It imposes no such
+condition on every seven-clique of $G$.
+
+Every proper induced subgraph admits an eight-colouring by minimality.
+Thus every vertex has degree eight or nine, since a vertex of degree
+at most seven could be restored greedily. Call these two types
+\emph{low} and \emph{high}, respectively. We always mean degree in $G$
+unless a vertex set is specified.
+
+\paragraph{The eight-clique case.}
+Let $K$ be an eight-clique. The minimum-order lemmas in
+\code{Minimality.lean} give two useful facts. Each vertex outside $K$
+has at most one neighbour in $K$. Also, in a proper induced subgraph
+any two distinct vertices of internal degree at most eight can be given
+different colours in some eight-colouring of that subgraph.
+
+If $a,b$ were distinct low vertices of $K$, each would have a unique
+neighbour outside $K$. These neighbours are distinct by the first fact
+and have degree at most eight in $G-K$. Colour $G-K$ with the two
+neighbours receiving different colours. Greedily restore the other six
+members of $K$, each of which still has $a,b$ uncoloured. Two colours
+are unused on those six. Each of $a,b$ forbids at most one of the two,
+and the external neighbours forbid different colours, so we can finish.
+This contradiction leaves at least seven high vertices in $K$.
+\checkin{InnerReduction}{\code{F.eight_unique_low} and \code{F.eight_high}}
+
+\section{What a failure would force}
+Henceforth suppose that there is no eight-clique and that no pure
+seven-clique consists entirely of high vertices. These two assumptions
+are precisely the negation of \code{BK9.F.Alternative}. Every pure
+seven-clique therefore contains a low vertex.
+
+\begin{lemma}\label{limit}
+The low vertices form a clique. A pure seven-clique is disjoint from
+every other seven-clique. There are at most three pure seven-cliques.
+\end{lemma}
+\begin{proof}
+If two low vertices were nonadjacent, adding the missing edge preserves
+the degree bound and the failure of eight-colourability. Any new
+nine-clique would contain an old eight-clique. This contradicts the
+edge comparison.
+
+If $P,Q$ are different seven-cliques and $P$ is pure, a vertex of
+$Q\del P$ sees all of $P\cap Q$, so $\card{P\cap Q}\le3$. A common
+vertex would then have at least $\card{P\cup Q}-1\ge10$ neighbours.
+
+Choose one low vertex from each pure seven-clique. Each chosen vertex
+already has six neighbours within its own clique, leaving only two
+neighbours outside it. All the other chosen vertices must be among them.
+\end{proof}
+\checkin{Minimality}{\code{Mule.low_adj}}
+\checkin{Six}{\code{F.pure_disjoint}, \code{F.low_of_pure} and \code{F.pure_limit}}
+
+The proof will force three disjoint pure seven-cliques, then force
+another one avoiding a specified member of each. The main difficulty
+is to obtain a new clique while retaining information about the
+previous ones.
+
+\paragraph{Pieces of six-cliques.}
+For a six-clique $A$ let $P(A)$ be the union of the six-cliques
+intersecting $A$. Call such a set a \emph{piece}. The minimum-order
+overlap lemmas give $P(B)=P(A)$ whenever the six-clique $B$ meets
+$P(A)$. In particular intersecting pieces coincide.
+
+If a piece $P$ itself induces a seven-clique, it is pure. Indeed,
+\code{F.two_misses} says that a vertex outside a seven-clique with
+at least four neighbours in it misses at most one member. It would
+therefore see a six-clique $B\subset P$. Together with any five
+vertices of $B$ it forms a six-clique meeting $B$, so it belongs
+to $P(B)=P$, a contradiction.
+\checkin{InnerReduction}{\code{Parts.Piece.six_eq} and \code{F.two_misses}}
+\checkin{Assembly}{\code{Briar.pure}}
+
+\section{The exchange argument}
+We describe the data used in the formal construction. All module
+references other than the root \code{HighSeven.lean} are relative to
+the directory \code{HighSeven}. In this and the next section we use
+the indicated Lean lemmas for the longer local comparisons.
+
+\paragraph{The split.}
+Call $v\in S$ \emph{removable for $k$ colours} if $S-v$ admits a
+$k$-colouring. Write $M_k(S)$ for this set. Choose a five-colourable
+$D$ with $H=V(G)\del D$ satisfying $M_3(H)\ne\varnothing$, and
+maximise $\card D$. Such a split can be obtained by grouping five
+and three colour classes after deleting one vertex. For $y\in M_3(H)$ put
+\[
+                       U=H-y,\qquad J=D+y.
+\]
+Neither $H$ nor $J$ admits its indicated colouring with three or five
+colours, respectively. In particular $3\le d_H(y)\le4$, since
+$y$ needs at least five neighbours in $D$.
+For $v\in M_3(H)$ of internal degree three, all three neighbours in
+$H$ belong to $M_3(H)$. For internal degree four at least two do.
+To see this, colour $H-v$ with three colours. Each colour appears on
+a neighbour, and a neighbour supplying a colour uniquely can be
+removed by transferring its colour to $v$.
+\checkin{Splits}{\code{Split}, \code{MaxSplit}, \code{Split.not_five}
+and \code{rem_neighbors}}
+
+\paragraph{Marking the split.}
+The eligible sets are five-cliques that arise as the entire trace
+$P\cap D$ of a piece $P$. Among families $X$ of these sets,
+maximise
+\[
+            2\e\bigl(D\del\textstyle\bigcup X\bigr)+26\card X,
+\]
+where $\e(S)$ counts edges within $S$. Break ties by taking as few
+marked sets as possible. Among maximum splits minimise the resulting
+score and then $\card{D\del\bigcup X}$. Another tie is resolved by
+minimising the number of marked sets consisting entirely of vertices
+universal within a piece. A piece containing a marked set is called
+a \emph{group}. A seven-clique group has exactly five members in $D$
+and two in $H$.
+
+A state $a$ records $(D,X,y)$. The formal condition \code{Credit.Ready}
+also restricts the choice of $y$ and minimises the total weight of
+certain labelled triangles of $U$. We write $H_a,D_a,U_a,J_a$ when
+the state matters. A step from $a$ to $b$ with departing and arriving
+vertices $p,x$ preserves the groups and the collection of labels.
+It has $p\in M_3(H_a)$ and $x\in M_3(H_b)$. In particular, for each
+vertex $w$ in a group or adjacent to a group,
+\begin{equation}\label{watch}
+        w\in H_a\del\{p\}\quad\Longleftrightarrow\quad
+        w\in H_b\del\{x\}.
+\end{equation}
+This restricted equality suffices for the final step. The definition
+allows simultaneous changes elsewhere.
+\checkin{Pivot}{\code{Credit.score}, \code{Credit.Best} and \code{Credit.Group.trace}}
+\checkin{Menus}{\code{Credit.Stable}, \code{Credit.ready_exists}
+and \code{Credit.Step}}
+\checkin{Rows}{\code{Credit.Group.old_count}}
+
+\paragraph{The first output.}
+The following statement is the part of the exchange argument that
+we use twice. Write $M=M_3(H_b)$.
+\begin{lemma}\label{first}
+From any ready state $a$ we can reach a ready state $b$ with a pure
+seven-clique group $P$ and a vertex $p\in P\cap M$ satisfying
+\[
+  P\cap H_b\subseteq M,\qquad d_{H_b}(p)=4,\qquad d_{M\del P}(p)\le1.
+\]
+Every low vertex of $P$ belongs to $H_a\cap D_b$.
+\end{lemma}
+
+Here are the main proof dependencies. The reachable states are compared
+by first maximising the number of vertices originally in groups in
+$D_a$ that are now in $H_b$. Among ties maximise the corresponding
+count for vertices of $D_a$ outside the groups but adjacent to one.
+Finally minimise a count of vertices of $H_b$ designated by
+\code{Credit.Charged}. The latter predicate uses vertices of $H_a$
+outside groups that see an original group vertex of $D_a$, with
+exemptions determined by earliest entries on circuits.
+
+At one of these optima a removable vertex in a group yields the
+configuration of Lemma~\ref{first} by the earliest-entry and degree
+comparisons in \code{Briar.earliest}, \code{Briar.pair} and
+\code{Briar.snag}. If there is no such vertex, the removable
+vertices all have internal degree three. The tight clique lemma
+then gives an isolated four-clique in $H_b$ missing the groups.
+Call this a \emph{clean} four-clique. The remaining case, that
+every optimum admits a clean four-clique, is excluded by the
+projection argument below.
+\checkin{Chains}{\code{Thicket.Snag} and \code{Thicket.Regular}}
+\checkin{Assembly}{\code{Briar.split}, \code{Willow.impossible}
+and \code{Willow.next}}
+
+\section{Excluding the clean case}
+This part of the proof recurs with additional restrictions on the
+reachable states. We give the common contradiction and the hypotheses
+needed each time.
+
+Among the optima take one minimising the number of vertices in $U_b$
+from labelled triangles of the initial state. The omission is outside
+the groups. The exchange lemmas give a set of possible replacements,
+which \code{Willow.narrow} reduces to a set $E$ of one of two forms.
+\begin{enumerate}
+\item There is an $L\subseteq J_b$ with no six-clique, no five-colouring,
+and $M_5(L)\ne\varnothing$. Each vertex of $L$ has at least five
+neighbours in $L$ and at most six neighbours in $J_b$. Also
+$M_5(L)\subseteq M_5(J_b)$ and
+\[
+                E=\{v\in M_5(L): d_L(v)=6\}.
+\]
+\item The set $E$ has at least four vertices and lies in a six-clique
+of $J_b$.
+\end{enumerate}
+The restriction to removable vertices in the first case is essential.
+
+The comparison of earliest entries and the final minimum gives a
+subset $C\subseteq E$ inducing disjoint paths, including possible
+isolated vertices. Every $x\in E\del C$ lies in a triangle $T$
+disjoint from $C$ and satisfying
+\[
+           i\in T,\quad j\in E,\quad ij\in E(G)
+                         \quad\Longrightarrow\quad j\in T .
+\]
+The triangle comes from a label of the initial state. In the second
+case above, $E$ is a clique too large to lie in the paths. A triangle
+through $x\in E\del C$ would have to contain all of $E$, which is
+impossible.
+
+In the first case, every triangle in $E$ is one of these labelled
+triangles. Indeed it has a vertex outside $C$, and the displayed
+closure condition puts all its vertices in the same triangle.
+The proof transfers its label to a triangle $W$ outside $L$.
+For clarity, a label of a triangle $T$ is a set $S$ obtained from
+a permitted deletion $T=Q-p$ of an active four-clique, with
+\[
+             S=\{z:\text{$z$ is adjacent to every member of }
+                           Q\del\{z\}\}.
+\]
+For the two triangles $T,W$ the set $S$ is the same.
+The lemma \code{Willow.settle} ensures that if a vertex $v\in M_5(L)$
+sees all of $T$, then $\card S\le7$. The label comparisons then give
+$S=T\cup W\cup\{v\}$, and \code{Settled.result} forces $v$ to be low
+in $G$. Thus each triangle in $E$ has at most one such common
+removable neighbour. Distinct vertices playing this role are
+adjacent by Lemma~\ref{limit}.
+
+These facts are exactly what the inner colouring argument needs.
+The graph on $E$ has maximum degree at most two, and each nonempty
+subset of minimum internal degree two contains a triangle. The lemma
+\code{Projected.stop} converts the edges of $L$ to a family of
+two-element sets. Under the uniqueness and adjacency conditions just
+proved, \code{Inner.graph} forces a six-clique, contradicting the
+choice of $L$.
+\checkin{InnerReduction}{\code{Inner.graph}, \code{Projected.stop},
+\code{Settled.result} and \code{Cover.alt}}
+\checkin{Assembly}{\code{Willow.narrow}, \code{Willow.origin},
+\code{Willow.settle} and \code{Willow.impossible}}
+
+\paragraph{Keeping specified vertices.}
+Let $I\subseteq H_a$ consist of group vertices. Restrict the comparison
+to reachable states $b$ with $I\subseteq H_b$. Two variants of the
+last minimisation occur. One also counts a specified removable vertex
+touching a group if it lies outside the groups. The other also counts
+the original neighbours in $H_a$ outside the groups of a specified
+removable group vertex $p$ of internal degree four having at most
+two removable neighbours. In each case call the choice \emph{safe}
+if none of $I$ is removable in any of the corresponding optimal states.
+
+Under either safety hypothesis there is a seven-clique group
+disjoint from $I$. Indeed, suppose every seven-clique group meets $I$.
+At a restricted optimum with a removable group vertex the earliest-entry
+argument again yields a seven-clique group whose two members on the
+$H$ side are removable. Since $I$ stays in $H$, this violates safety.
+Thus every restricted optimum has a clean four-clique. The two
+versions of the path and label argument above now exclude this case,
+using the modified count in place of the original one.
+\checkin{Assembly}{\code{Bough.soundLow}, \code{Bough.impossibleLow},
+\code{Bough.thirdLow}, \code{Bough.sound}, \code{Bough.impossible}
+and \code{Bough.third}}
+
+\section{The three cliques and the final contradiction}
+We give the assembly in detail. A useful propagation rule concerns
+a low vertex $x$ of a group $P$ that is removable in $H$. It sees
+five vertices of $P\cap D$, and needs at least three neighbours in
+$H$. Hence all its neighbours outside $P$ are in $H$, and $d_H(x)=3$.
+The three neighbours in $H$ are removable by the colouring observation
+in Section~3.
+\checkin{Triple}{\code{Triple.force}}
+
+Apply Lemma~\ref{first} twice in succession, giving states $a,b,c$
+and groups $P,Q$. Choose low vertices $x\in P$ and $y\in Q$. If the
+groups coincided, $x$ would have to be in both $D_b$ and $H_b$ by
+the final assertion of the lemma. Hence the groups are distinct,
+and disjoint by Lemma~\ref{limit}.
+
+Let $p$ be the removable vertex supplied with $P$ at $b$.
+Starting again at $b$, the exchange \code{Triple.reach} departs at
+$p$ and arrives at $x$, giving a ready state $w$ with $x$ removable
+in $H_w$. Since $y$ is low it sees $x$, so the propagation rule makes
+$y$ removable as well. Both groups persist along the exchanges.
+\checkin{Triple}{\code{Triple.reach} and \code{Triple.Pair}}
+
+\paragraph{A third group.}
+Use $I=\{x,y\}$ at $w$. There is a second neighbour $v$ of $x$
+outside $P$ besides $y$, since $x$ has degree eight. This $v$ is
+removable in $H_w$ and touches a group. It provides the specified
+vertex in the first restricted comparison. If either $x$ or $y$
+became removable at one of its optima, propagation would make $x$
+and then $v$ removable there. If $v$ belongs to a group, the
+optimality lemma \code{Glade.Best.new} would put it in the original
+$D_w$, whereas it was in $H_w$. Otherwise it is excluded from
+removability by \code{Glade.Best.no}. This proves safety.
+
+The first restricted argument yields a seven-clique group $R$ avoiding
+$x,y$. It is pure and disjoint from $P,Q$. Choose a low $z\in R$.
+It is adjacent to $x$, hence removable in $H_w$.
+\checkin{Assembly}{\code{Bough.safeLow}, \code{Bough.last}
+and \code{Bough.init}}
+
+\paragraph{Returning to the state before the exchange.}
+The three low vertices $x,y,z$ form a triangle. They exhaust the two
+exterior neighbours of each of its members relative to that member's
+own seven-clique. Every piece inducing a seven-clique must now equal
+$P,Q$ or $R$, by purity and Lemma~\ref{limit}.
+
+Return to $b$ and take $I=\{p,y,z\}$. All three are in $H_b$,
+by \eqref{watch} for $y,z$ and by the choice of $p$. They belong
+to groups. Also $p\ne x$ since $x\in D_b$, so neither $y$ nor $z$
+sees $p$. By Lemma~\ref{first} the vertex $p$ has internal degree
+four and at most two removable neighbours, at most one in $P$ and
+at most one outside. It can serve as the specified vertex in the
+second restricted comparison.
+
+To check safety, suppose $p$ were removable at a restricted optimum.
+It would have at least two removable neighbours there. At most one lies
+in $P$, so choose one outside $P$, say $v$. Since $p$ sees five
+vertices of $P\cap D_b$ and has degree four in $H_b$, every neighbour
+of $p$ outside $P$ was already in $H_b$. Also $v\notin I$, because
+$p$ misses $y,z$. A group member $v$ would have to belong to $D_b$
+by \code{Bough.Best.new}. A vertex $v$ outside the groups would
+be excluded by \code{Bough.Best.no} and the second modified count.
+Both cases are impossible.
+
+Finally, if $y$ or $z$ were removable at this optimum, propagation
+would make $x$ removable. Since $p$ stays in $H$ and sees $x$ in
+$P$, the degree-three rule at $x$ would make $p$ removable too.
+This proves safety. The second restricted argument yields a
+seven-clique group disjoint from $I$, although $I$ meets every
+possible such group. This contradiction proves Theorem~\ref{main}.
+\hfill$\square$
+\checkin{Assembly}{\code{Bough.only}, \code{Bough.charge},
+\code{Bough.Best.block} and \code{Bough.alternative}}
+
+\section*{Formal statement}
+The declaration \code{V5.B.Bough.alternative} proves the disjunction
+between an eight-clique and a pure seven-clique of high vertices.
+The root module \code{HighSeven.lean} applies \code{BK9.F.eight_high}
+in the first case. Its theorem \code{BK9.high_seven_of_max_edges}
+spells out the degree, clique, colouring, order and edge comparisons
+using Mathlib graph definitions. The proof uses the edge comparison
+in the original graph when it needs adjacency of low vertices. The
+vertices in the auxiliary five-colour argument are classified by
+their internal degrees and removability separately.
+\end{document}

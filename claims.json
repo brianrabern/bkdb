@@ -2012,6 +2012,23 @@
   "notes": "Author: the author of the external K6 proof. The branch was merged into main on 21 December 2026 (proofs/k7-minimum); the author's own ledger entry is K7-at-minimum. This is the minimum-order statement, not the statement for every graph (which k7-or-movable-lean and the sections on (O1) address and which stays open). Their own verify.sh (kernel replay with Lean4Lean and Nanoda) was not run by us."
  },
  {
+  "slug": "K7-high-at-maximum-edges",
+  "status": "proved",
+  "statement": "A minimum-order BK9 counterexample with the maximum number of edges among ties contains a seven-clique of degree-nine vertices either contained in an eight-clique or met by each outside vertex in at most three vertices.",
+  "depends": [],
+  "proof": "BK9.high_seven_of_max_edges assembles the eight-clique conclusion and the exchange alternative. Run bash proofs/k7-edge-maximum/verify.sh.",
+  "source": "Seven degree-nine vertices in an extremal counterexample",
+  "notes": "The conclusion is existential. The edge-count tie break is essential to the hypotheses of this proof.",
+  "files": [
+   "proofs/k7-edge-maximum/README.md",
+   "proofs/k7-edge-maximum/k7-edge-maximum.tex",
+   "proofs/k7-edge-maximum/HighSeven.lean",
+   "proofs/k7-edge-maximum/HighSeven/",
+   "proofs/k7-edge-maximum/Audit.lean",
+   "proofs/k7-edge-maximum/verify.sh"
+  ]
+ },
+ {
   "slug": "K7-at-minimum",
   "status": "proved",
   "statement": "Every finite simple graph of maximum degree at most nine with no K9 and no eight-colouring, of minimum order among all such graphs, contains a K7.",

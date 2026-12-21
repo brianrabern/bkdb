@@ -27,6 +27,7 @@ Each package includes its own Lean sources and pinned dependencies.
 | `docs/STATUS.md` | status, handoff and plan (start here) |
 | `docs/K6_REDUCTION.md` | the K6 reduction: Steps 1–3 and the statement of Lemma 9′ |
 | `docs/EXTERNAL_K6.md` | source and independent checks of the [K₆ proof](proofs/k6-free/) |
+| [Seven degree-nine vertices](proofs/k7-edge-maximum/README.md) | Strengthened seven-clique theorem after maximizing edges among minimum-order ties |
 | `docs/FOR_K6_FREE.md` | notes for that proof's author: Lean additions (`proofs/k6-free-additions/`), a reading for other degrees, an order bound, what is open |
 | `docs/TOWARD_BK9.md` | after K6: why that argument stops at K_{Δ−3}, what a published theorem gives for free, targets for K7 and K8 |
 | `docs/WAY_FORWARD.md` | One page: the plan after the K6 theorem (make the engine local; Cover(7) ends the conjecture) |
