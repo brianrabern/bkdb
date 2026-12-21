@@ -79,3 +79,14 @@ and for `hole_left`, `six_two_removable`, `six_two_of_high`, `k7_or_seven_two`, 
 `six_two_degIn_J_le`, `six_two_exists_crit`, `six_two_cycle`, `swap_le`, `six_two_exchange`,
 `k7_or_exact_triangle` the axioms are `[propext, Classical.choice, Quot.sound]`. `RabernSeven` is a
 hypothesis of the last theorem, not an axiom and not proved.
+
+## Rabern's theorem at seven colours (`Split.lean`, added 20 December, night)
+
+`Split.lean` now ends with a complete proof of `rabernSeven`: a 7-critical set with all degrees at most seven
+and no three pairwise adjacent vertices of degree seven is a `K₇` (Rabern, arXiv 1202.5855, case χ = 7;
+proof after Kostochka, Rabern and Stiebitz). It uses only the general lemmas of `proofs/k6-free`
+(`BK9/Brooks.lean`, `BK9/Partition.lean`). Main steps: `exists_low_double_k4`, `exists_low_joined`
+(the walk: `Trail`, `trail_step`), `seven_clique_or_gap`, `merge`, `gap_pair`, `gap_count`.
+With it, `k7_or_exact_triangle'` has no hypothesis. Checked on Konigsberg branch `check-cvlessis-k6`,
+commit `5ed1d31`, run 50706628665: build succeeds, axioms `propext`, `Classical.choice`, `Quot.sound`.
+To check it yourself: copy `Split.lean` into a copy of `proofs/k6-free/BK9/` and run `lake build BK9.Split`.

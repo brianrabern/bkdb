@@ -79,6 +79,15 @@ neighbours in A + h span no triangle.** In Lean this is `k7_or_exact_triangle`, 
 hypothesis. Jobs, in order: (a) Rabern's theorem at χ = 7 in Lean (a published proof; long but known);
 (b) the open statement, starting from the exchange lemma and the cycle of holes.
 
+## 2d. Job (a) is done (20 December, night; `TOWARD_BK9.md` §16)
+
+Rabern's theorem at seven colours is proved in Lean (`rabernSeven` in `proofs/k6-free-additions/Split.lean`,
+run 50706628665). So `k7_or_exact_triangle'` holds with no hypothesis: **Δ ≤ 9 and not 8-colourable gives a
+K7, or an 8-critical set in which every optimal (6,2) state has three pairwise adjacent vertices with
+exactly seven neighbours in A + h.** One job is left for K7, job (b): exclude that triangle at one optimal
+state. Starting point: each such vertex, if it can be made the hole, has its two neighbours in R at the ends
+of an even path that is a whole component of G[R] (§16(d)).
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

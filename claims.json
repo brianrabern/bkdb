@@ -1845,6 +1845,7 @@
   "status": "argued",
   "statement": "(docs/TOWARD_BK9.md section 15.) K7 at maximum degree 9 follows from: at some optimal (6,2) state, the vertices of A + h with exactly seven neighbours in A + h span no triangle. Conversely, in a K7-free counterexample every 7-critical set with all degrees at most 7 contains four pairwise adjacent vertices of degree 7. For every vertex v there is such a set through v in which v has degree 6.",
   "depends": [
+   "rabern-seven-lean",
    "split-six-two-first-step-lean"
   ],
   "files": [
@@ -1852,6 +1853,21 @@
    "proofs/k6-free-additions/Split.lean"
   ],
   "source": "the first sentence: Lean theorem k7_or_exact_triangle plus Rabern, Partitioning and coloring with degree constraints, arXiv 1202.5855 (abstract, p = 1, chi = 7), quoted; the second: Kostochka-Rabern-Stiebitz lemmas as read by machine in an earlier round (to be confirmed against the paper); the third: Rabern's construction of Theorem 4.4 of arXiv 1209.3646 applied twice, argued",
-  "notes": "Rabern's theorem is a hypothesis of the Lean theorem, not proved in Lean. K7 is not proved. The exclusion of a triangle (or K4) of such vertices is open."
+  "notes": "Updated 20 Dec (night): Rabern's theorem at seven colours is now proved in Lean (claim rabern-seven-lean), so the first sentence is the Lean theorem k7_or_exact_triangle' with no hypothesis; this entry stays 'argued' for its second and third sentences. K7 is not proved. The exclusion of a triangle of such vertices is open."
+ },
+ {
+  "slug": "rabern-seven-lean",
+  "status": "proved",
+  "statement": "(proofs/k6-free-additions/Split.lean, theorem rabernSeven.) For a finite graph G and a set F of vertices that is not 6-colourable while every proper subset is: if every vertex of F has at most seven neighbours in F and no three pairwise adjacent vertices of F have seven neighbours in F each, then F is a 7-clique. Consequence (k7_or_exact_triangle'): if every degree is at most 9 and G is not 8-colourable, then G contains a K7 or some 8-critical set has, at every optimal (6,2) state, three pairwise adjacent vertices of A + h with exactly seven neighbours in A + h each.",
+  "depends": [
+   "split-six-two-first-step-lean",
+   "k6-at-9-five-plus-three"
+  ],
+  "files": [
+   "proofs/k6-free-additions/Split.lean",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, built on a GitHub runner on top of the external K6 proof at commit a55194f (its general lemmas on colourings, critical sets and tight cliques are imported): Konigsberg branch check-cvlessis-k6, commit 5ed1d31, run 50706628665; axioms propext, Classical.choice, Quot.sound; no sorry. The mathematics is Rabern, Partitioning and coloring with degree constraints (arXiv 1202.5855), case chi = 7, proved along the lines of Kostochka, Rabern, Stiebitz, Graphs with chromatic number close to maximum degree.",
+  "notes": "A published theorem, now machine-checked here; not a new result. Intermediate theorems: tight_k4, exists_low_double_k4, trail_step, low_joined, exists_low_joined, seven_clique_or_gap, gap_pair, gap_count. K7 at maximum degree 9 is not proved: the second alternative of k7_or_exact_triangle' is not excluded."
  }
 ]

@@ -670,3 +670,80 @@ while it sees b and not p. So it has six: the exceptional witness is a removable
 
 Lean: the hole, the cycle of holes, the 7-critical set, the exchange. Quoted: the closing lemma. Open: that
 exact vertices span no triangle at some optimal state. Nothing found here excludes a K4 of exact vertices.
+
+## 16. Rabern's theorem at seven colours is in Lean; the K7 reduction has no hypothesis left (20 December, night)
+
+Asked to keep going after §15. Job (a) of §15(e) is done: the closing lemma is no longer quoted, it is proved.
+
+### 16(a). Lean (`proofs/k6-free-additions/Split.lean`, 1823 lines, no `sorry`; Konigsberg `check-cvlessis-k6`, commit `5ed1d31`, run 50706628665; axioms `propext`, `Classical.choice`, `Quot.sound`)
+
+- **`rabernSeven`**: for every finite graph G and every set F that is not 6-colourable while all its proper
+  subsets are: if every vertex of F has at most seven neighbours in F and no three pairwise adjacent
+  vertices of F have seven, then F is a 7-clique. This is the statement `RabernSeven G` that §15 used as a
+  hypothesis.
+- **`k7_or_exact_triangle'`**: if every degree is at most 9 and G is not 8-colourable, then G contains a K7,
+  or some 8-critical set has at every optimal (6,2) state three pairwise adjacent vertices of A + h with
+  exactly seven neighbours in A + h each. No hypothesis beyond the two stated.
+- On the way: `tight_k4`, `exists_low_double_k4` (run 50702633635), `trail_step`, `low_joined`,
+  `exists_low_joined` (run 50704939785), `seven_clique_or_gap`, `merge`, `gap_pair`, `gap_count`.
+
+Each of the three pushes built at the first attempt.
+
+### 16(b). The proof, as formalised (after Kostochka–Rabern–Stiebitz and Rabern; the Lean text is self-contained)
+
+F is 7-critical, degrees in F are 6 (*low*) or 7 (*high*), no triangle of highs. States are for the split
+3 + 3 of F: a hole, two 3-colourable sides, fewest edges inside the sides.
+
+1. **A low hole in two 4-cliques** (`exists_low_double_k4`). The hole has at least three neighbours on each
+   side. If it has exactly three on a side, they form with it a 4-clique that is closed on that side, and
+   each of its vertices is the hole of an optimal state (`tight_k4`). A 4-clique has a low vertex besides
+   any given one. Take a hole that is tight on one side, move to a low vertex of that clique: it is tight
+   on both sides.
+2. **Low vertices are joined across** (`low_joined`, `exists_low_joined`). Let y be the hole, T1 and T2 its
+   triangles, b ∈ T1 low. If b has no neighbour in T2, walk: from the current low hole step into its
+   triangle on the side ahead, take a low vertex there as the next hole, and turn to the other side. The
+   record `Trail` keeps the set S of visited vertices and the set P of earlier holes with: S is closed in
+   each side; every earlier hole has all its neighbours in S or at the current hole; every visited vertex
+   is in T2 or next to an earlier hole on its own side; the hole is not adjacent to an earlier hole on the
+   side ahead. Then the triangle ahead is disjoint from S (`trail_step`): if it met a visited triangle it
+   would contain an earlier hole not adjacent to the current one; if it met T2, a low vertex c of T2 made
+   the hole would have y in its triangle behind, hence a neighbour in T1, which the assumption on b
+   forbids. So S grows by three at each step inside a finite set. Hence b has a neighbour in T2, and then
+   its triangle on that side is T2.
+3. **Merge** (`merge`, `gap_pair`). The seven vertices Z = y + T1 + T2: lows are adjacent to all of Z. If
+   all pairs are adjacent, F = Z is a K7. Otherwise take non-adjacent u ∈ T1, w ∈ T2 (both high) and give
+   the neighbours of w to u. If F − w were 6-colourable in the merged graph, F would be in G. So the
+   merged graph has a 7-critical set F*. No list colouring is needed: in the merged graph a low vertex of Z
+   has at most five neighbours in F − w and another high vertex of Z at most five outside two lows, so F*
+   meets Z in u alone; u has at most 3 + 3 neighbours in F*, hence exactly six. F* has fewer vertices, its
+   degrees are at most seven, its highs are highs of G and u is low: by induction F* is a 7-clique. So the
+   outside neighbours of u and of w are three and three, disjoint, and together a 6-clique.
+4. **Count** (`gap_count`). Then u has exactly four neighbours in Z, so a second vertex u′ of T1 is also
+   non-adjacent to w, and step 3 applies to (u′, w). If u and u′ have the same three outside neighbours,
+   each of these has seven neighbours (u, u′, two, three); otherwise each outside neighbour of w has seven
+   (w, two, three, one more). Either way three pairwise adjacent highs.
+
+The induction is on |F| over all graphs on the vertex type (`rabern_seven_aux`).
+
+### 16(c). What this does and does not change
+
+- The reduction of §15 is now a theorem with no outside input: **K7 at Δ = 9 follows from excluding a
+  triangle of exact vertices at one optimal (6,2) state of each 8-critical set.**
+- The open statement is untouched. K7 is not proved.
+- Calibration (from memory, to be checked): the published clique bounds for χ = Δ at small Δ reach
+  K_{Δ−3} (Cranston–Rabern, Δ ≥ 13); the external K6 proof gives K_{Δ−3} at Δ = 9; K7 is K_{Δ−2}.
+
+### 16(d). Around an exact vertex (argued from the Lean lemmas `Opt.six_two_removable`, `Opt.six_two_cycle`)
+
+K7-free case. Let x ∈ A + h have exactly seven neighbours in A + h and let (A + h) − x be 6-colourable.
+Then x is the hole of an optimal state with the same R, and the component of x in G[R + x] is an odd
+cycle. So the two neighbours of x in R are the ends of a path that is a whole component of G[R], with an
+even number of vertices; every vertex of that path has degree 9, the two ends have eight neighbours in
+A + h and the inner vertices seven. Three pairwise adjacent exact vertices come with three such paths
+(possibly equal). This is where the next attempt starts.
+
+### 16(e). Next
+
+1. The open statement, from 16(d): three exact vertices in a triangle and their paths in R.
+2. Cheap now, known result, not started: the same four steps for the split 4 + 4 give "a counterexample at
+   Δ = 9 has four pairwise adjacent vertices of degree 9" in Lean.
