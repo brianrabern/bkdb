@@ -207,6 +207,16 @@ treated as one extra neighbour that never moves.
 Next Lean target: degree-choosability for lists of the form "palette, or palette minus one colour, forbidden
 colours proper" (Borodin; Erdős–Rubin–Taylor, special case). Everything else in this line needs it.
 
+## 2q. Two unconditional theorems on named colours (21 December, late evening PST; `TOWARD_BK9.md` §31)
+
+- `named_brooks` (Lean): Brooks' theorem for lists "palette, or palette minus one colour, adjacent removed
+  colours different", palettes of at least three colours. Same obstruction as Brooks.
+- `named_of_cliqueFree_five` (Lean): the named-colours statement holds for graphs with no 5-clique.
+
+The ladder for named colours now stands at K5 (proved), against K6 in general and K7 at minimum order for the
+plain conjecture. Next rung: redo `proofs/k6-free` or `Split.lean` with `named_brooks` in place of Brooks'
+theorem. For the matched variant a part of three colours is not safe (§31(d)).
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

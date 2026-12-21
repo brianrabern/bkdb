@@ -1699,3 +1699,66 @@ everywhere).
   later step needs; (2) "at most one neighbour in an 8-clique" for a minimum counterexample to NC;
   (3) decide between NC and the matched variant: the matched variant removes 8-cliques outright but has
   less evidence; (4) the exhaustive search at 12 and 13 vertices.
+
+## 31. Brooks' theorem with named forbidden colours, and named colours for K5-free graphs, in Lean (21 December, late evening PST)
+
+Two unconditional theorems. They are the first results about the named-colours statement itself, not about
+what it would imply.
+
+### 31(a). `named_brooks` (`proofs/k7-minimum-additions/NamedBrooks.lean`, 318 lines)
+
+Let B be a connected set of vertices, P a palette of at least three colours, and L a list assignment with
+L(v) = P − c(v) for v in a set D and L(v) = P otherwise, where adjacent vertices of D have different colours
+removed and every list is at least as long as the degree in B. Then B is colourable from the lists, or B is a
+clique on |P| + 1 vertices all of whose lists are P.
+
+This is §30(c)1, which was argued from the Borodin / Erdős–Rubin–Taylor characterisation. The Lean proof does
+not go through Gallai trees. It uses the greedy lemmas already in `BK9/Brooks.lean` and one new idea:
+
+1. If removing a vertex y leaves B connected, then L(y) ⊆ L(u) for every neighbour u (`listCol_of_diff`).
+2. Suppose B has a cut vertex. Take a separation (a union S of components of B − w, not all of them) with S
+   as small as possible. Then no vertex of S is a cut vertex of B. By step 1 and the shape of the lists, every
+   list on S ∪ {w} is the whole palette. Colour S ∪ {w} and B − S separately (both are possible greedily
+   because w has spare colours in each), then exchange two colours on S ∪ {w} so that the two colourings
+   agree at w. The exchange is legal because no list on that side has a colour removed
+   (`listCol_of_sep`, by induction on |S|).
+3. If B has no cut vertex, step 1 gives equal lists along every edge, so no list has a colour removed, and
+   Brooks' theorem (`brooks_set`) finishes.
+
+The general statement behind it (`listCol_or_full`) needs only: lists inside P, each of size at least 2 and
+at least the degree, and "if L(u) ≠ P and v is adjacent to u then L(v) is not contained in L(u)".
+
+### 31(b). `named_of_cliqueFree_five` (`NamedFive.lean`, 298 lines)
+
+If G has maximum degree at most 9 and no 5-clique, D is a set of vertices of degree at most 8 and c is a
+proper colouring of D with eight colours, then G has a proper 8-colouring that differs from c on D.
+
+Proof as in §30(c)2–3: split the colours into {0,…,3} and {4,…,7}; take a partition of the vertices
+minimising twice the edges inside the parts plus twice the number of vertices whose forbidden colour lies in
+the palette of their own part (`cost`, `cost_move`, `opt_le`); every vertex then has at most as many
+neighbours in its part as its list there is long (`lack_le`); each part is colourable from its lists by
+`named_brooks` applied to a smallest uncolourable subset (`listCol_named`), since the only obstruction is a
+5-clique.
+
+Konigsberg `check-cvlessis-k6` at `3561774`, run 50927959707: `Seven.NamedBrooks` (3 theorems audited) and
+`Seven.NamedFive` (2 theorems audited), axioms `propext`, `Classical.choice`, `Quot.sound`, no `sorry`. Both
+files built at the first attempt.
+
+### 31(c). What this is worth
+
+- It is the Borodin–Kostochka 1977 bound (a 5-clique) for the stronger statement. The plain conjecture is at a
+  6-clique in general and a 7-clique at minimum order, so this is two rungs behind on a harder ladder.
+- It shows the ladder can be climbed with the existing tools: nothing in the proof used that c is empty
+  except through `named_brooks`, which has the same obstruction as Brooks' theorem.
+- Next rung: a 6-clique. That is `proofs/k6-free` (10,693 lines) with `Crit.clique_of_degIn_le` replaced by
+  `named_brooks` and every degree count taken with the forbidden colour as a fixed neighbour, or Rabern's
+  theorem (`Split.lean`, 4,750 lines) the same way.
+
+### 31(d). A caution on the matched variant (argued, by hand)
+
+For lists in which two adjacent vertices may have the same colour removed, Brooks' theorem fails at palette
+size 3: take two triangles x u v and y u′ v′ joined by the edge x y, with colour 3 removed at u, v, u′, v′.
+Then x and y are both forced to colour 3. At palette size 4 or more the end-block argument of §30(c)1 still
+gives only the clique. So for the matched variant the partition must use parts of at least four colours:
+4 + 4 works, 5 + 3 (the split used for the 6-clique) does not without more care. `named_brooks` is proved
+only for the plain variant.

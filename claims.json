@@ -2342,6 +2342,34 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "docs/TOWARD_BK9.md section 30(c); computation on the owner's linked computer, 2026-12-21: 8055, 22156 and 27475 labelled connected graphs for r = 3, 4, 5, every admissible c, one obstruction each (the complete graph, no forbidden colour)",
-  "notes": "Not formalised. (1) is the next Lean target. The checking code for (1) was run in a notebook cell and is not in the repository."
+  "notes": "Parts (1) and (3) are now proved in Lean: claims named-brooks-lean and named-colours-k5-free-lean. Part (2) in general (any split into parts of at least three colours) is argued; the Lean proof does the 4 + 4 split."
+ },
+ {
+  "slug": "named-brooks-lean",
+  "status": "proved",
+  "statement": "(proofs/k7-minimum-additions/NamedBrooks.lean.) named_brooks: let B be a connected set of vertices, P a set of at least three colours, D a set of vertices and c a map to colours; let L v = P minus c v for v in D and L v = P otherwise on B; suppose adjacent vertices of D in B have different c, and every list on B is at least as long as the degree in B. Then B is colourable from the lists, or B is a clique on |P| + 1 vertices and every list on B is P. listCol_or_full is the general form: lists inside P of size at least 2 and at least the degree, such that L v is never contained in L u when u, v are adjacent and L u is not P; then B is colourable or all lists are P.",
+  "depends": [
+   "k7-minimum-order-external-verified-2026-12-21"
+  ],
+  "files": [
+   "proofs/k7-minimum-additions/NamedBrooks.lean",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on the BK9 library of the external minimum-order package at 6a0f0b3 (BK9/Brooks.lean: ListCol, ConnOn, listCol_of_surplus, listCol_of_diff, listCol_sdiff, brooks_set): Konigsberg branch check-cvlessis-k6, commit 3561774, run 50927959707, 3 theorems audited; axioms propext, Classical.choice, Quot.sound; no sorry",
+  "notes": "A special case of the degree-choosability theorem of Borodin and of Erdos, Rubin and Taylor. Proved for the plain variant only; for the matched variant the statement is false at palette size 3 (docs/TOWARD_BK9.md section 31(d))."
+ },
+ {
+  "slug": "named-colours-k5-free-lean",
+  "status": "proved",
+  "statement": "(proofs/k7-minimum-additions/NamedFive.lean.) named_of_cliqueFree_five: if G is a finite graph with maximum degree at most 9 and no 5-clique, D is a set of vertices of degree at most 8, and c : V -> Fin 8 gives adjacent vertices of D different values, then there is a proper colouring phi : V -> Fin 8 with phi v != c v for all v in D. That is, the named-colours statement holds for graphs with no 5-clique.",
+  "depends": [
+   "named-brooks-lean"
+  ],
+  "files": [
+   "proofs/k7-minimum-additions/NamedFive.lean",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner: Konigsberg branch check-cvlessis-k6, commit 3561774, run 50927959707, 2 theorems audited; axioms propext, Classical.choice, Quot.sound; no sorry",
+  "notes": "The 1977 Borodin-Kostochka bound for the stronger statement. Says nothing about graphs with a 5-clique, so nothing new about the plain conjecture, for which K6 is already excluded."
  }
 ]

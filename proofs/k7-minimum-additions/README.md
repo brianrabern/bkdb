@@ -47,6 +47,20 @@ Checked on Konigsberg branch `check-cvlessis-k6`, commit `13b882b`, run 50920860
 `Seven/Named.lean`, `lake build Seven.Named`): 7 theorems audited, axioms `propext`, `Classical.choice`,
 `Quot.sound`.
 
+## `NamedBrooks.lean` and `NamedFive.lean`: unconditional results on named colours
+
+Namespace `BK9.NamedBrooks`. `NamedBrooks.lean` imports `BK9`; `NamedFive.lean` imports it.
+
+| Theorem | Statement |
+| --- | --- |
+| `named_brooks` | A connected set is colourable from lists "palette P (at least three colours), or P minus one colour; adjacent removed colours different; each list at least the degree", unless it is a clique on \|P\| + 1 vertices with no colour removed. |
+| `listCol_or_full` | The general form: lists inside P, of size at least 2 and at least the degree, with L v ⊄ L u whenever u, v are adjacent and L u ≠ P. Then colourable, or all lists are P. |
+| `listCol_named` | The same lists on any set (not necessarily connected) with no clique on \|P\| + 1 vertices: colourable. |
+| `named_of_cliqueFree_five` | **Maximum degree ≤ 9, no 5-clique, c a proper partial 8-colouring of vertices of degree ≤ 8 ⇒ a proper 8-colouring that differs from c on its domain.** |
+
+Checked on Konigsberg branch `check-cvlessis-k6`, commit `3561774`, run 50927959707 (copy to `Seven/`,
+`lake build Seven.NamedFive`): 5 theorems audited, axioms `propext`, `Classical.choice`, `Quot.sound`.
+
 To check: copy `proofs/k7-minimum` somewhere, copy `../k6-free-additions/Hall.lean` to `Seven/Hall.lean` and
 `Eight.lean` to `Seven/Eight.lean`, then `lake exe cache get && lake build Seven.Eight`. Checked on Konigsberg
 branch `check-cvlessis-k6`, commit `b5af31d`, run 50903383497: build succeeds, axioms `propext`,

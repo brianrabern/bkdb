@@ -194,6 +194,14 @@ Facts (argued unless marked):
   Lovász partition gives NC for K5-free graphs. **Next Lean target, ahead of task B:** this list version of
   Brooks' theorem; `tight_clique` in `proofs/k6-free/BK9/Partition.lean` is the place it enters.
 
+**Update, late evening (`TOWARD_BK9.md` §31).** The list version of Brooks' theorem is in Lean
+(`BK9.NamedBrooks.named_brooks`, `proofs/k7-minimum-additions/NamedBrooks.lean`), and with it
+`named_of_cliqueFree_five`: **NC holds for graphs with no 5-clique**, unconditionally. Task B (NC for
+K6-free graphs) is now: rerun `proofs/k6-free` with `Crit.clique_of_degIn_le` replaced by `named_brooks`
+(its hypotheses are stated for a connected set with lists, see the file) and every degree count taken with
+the forbidden colour as a fixed neighbour. For the matched variant a three-colour part is not safe
+(§31(d)): Brooks fails there for two triangles joined by an edge.
+
 What NC does **not** give: a proof. It moves the difficulty from "an 8-clique with independent contacts"
 to "an 8-clique whose contacts already carry forbidden colours from an earlier absorption" (two 8-cliques
 sharing contacts in a pattern that is not a partial matching). Whether that is easier is open.
