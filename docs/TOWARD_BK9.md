@@ -1180,3 +1180,32 @@ eight neighbourhoods); identifications in the style of their Lemmas 2.14–2.15 
 
 Statements quoted from the paper were taken from a machine summary of the arXiv text and not compared with the
 PDF line by line.
+
+### 24(d). Added the same morning: at most three neighbours in an 8-clique (Lean)
+
+`Eight.lean` now has 1448 lines (Konigsberg `11effaf`, run 50850889753, standard axioms, no `sorry`).
+
+**`le_three_of_eight`.** In a minimum-order counterexample a vertex x outside an 8-clique Q is adjacent to at
+most three vertices of Q.
+
+Proof as formalised. Suppose x has at least four neighbours in Q; call them A, and B = Q − A (at least two
+vertices, by `not_seven_of_eight`). A vertex of A has at most one neighbour off Q + x.
+
+- *First form (`ext_sep`).* If two vertices a₁, a₂ of A never see a common colour off Q + x in some colouring of
+  the rest, pick b₀ ∈ B and a colour s for x that is neither on the at most five other neighbours of x nor on
+  the at most two outside neighbours of b₀. Then neither alternative of `k8_alternative` (Hall at Q) can hold.
+  Such a colouring exists if some vertex of A has no further neighbour, or two vertices of A have different
+  further neighbours u₁ ≠ u₂ (`add_edge`, and `no_two_over_seven` to rule out the 7-clique).
+- *Second form (`ext_twin`).* Otherwise one vertex o is the further neighbour of every vertex of A. Some b ∈ B is
+  adjacent to neither x nor o (else o with Q is a K9). Join o to the outside neighbours of b: o has at most
+  5 + 2 neighbours afterwards, so no K9 appears. In the resulting colouring the colour of o is not seen by b,
+  the colour s of x is not seen by a second vertex b' of B, and again neither alternative of Hall can hold.
+
+Where four is used: x has at most five other neighbours (so s exists), and o has at most five other neighbours
+(so joining it to two more vertices cannot create a K9). For three and two neighbours both counts fail by one
+or two; x would have to stay in the coloured part and receive edges itself, and the K9 check then has more
+cases. That is where Cranston and Rabern's proof of their Lemma 2.10 brings in their lemmas on d₁-choosable
+graphs.
+
+State of "no K8" at minimum order: an outside vertex sees at most three vertices of an 8-clique (Lean); the
+literature gives at most one (their Corollary 2.11, not in Lean); the sparse picture after that is open.

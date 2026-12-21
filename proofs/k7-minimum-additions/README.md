@@ -1,6 +1,6 @@
 # Additions on top of `proofs/k7-minimum`
 
-`Eight.lean` (namespace `BK9.Reverse.Eight`, 1008 lines, no `sorry`) builds on the minimum-order package
+`Eight.lean` (namespace `BK9.Reverse.Eight`, 1448 lines, no `sorry`) builds on the minimum-order package
 (`BK9.Reverse.Minimum`, `BK9.ChildMinimal.colOn_of_le`) and on `proofs/k6-free-additions/Hall.lean`.
 `proofs/k7-minimum` itself is not edited.
 
@@ -12,6 +12,7 @@ For a counterexample to Borodin–Kostochka at Δ = 9 with the fewest vertices:
 | `no_three_over_seven` | No three vertices are joined to the same 7-clique. |
 | `no_two_over_seven` | No two vertices are joined to the same 7-clique. |
 | `not_seven_of_eight` | No vertex outside an 8-clique is adjacent to seven of its vertices. |
+| `le_three_of_eight` | A vertex outside an 8-clique is adjacent to at most three of its vertices. |
 | `two_low` , `two_low_same` | Two vertices of an 8-clique with exactly one outside neighbour each have the same outside neighbour. |
 
 `add_edge` and `no_two_over_seven` are Lemmas 2.3 and 2.5 (at k = 9) of Cranston and Rabern, *Coloring a graph
@@ -20,5 +21,5 @@ here were written for this file (edges are added, nothing is contracted).
 
 To check: copy `proofs/k7-minimum` somewhere, copy `../k6-free-additions/Hall.lean` to `Seven/Hall.lean` and
 `Eight.lean` to `Seven/Eight.lean`, then `lake exe cache get && lake build Seven.Eight`. Checked on Konigsberg
-branch `check-cvlessis-k6`, commit `55cc26e`, run 50846648707: build succeeds, axioms `propext`,
+branch `check-cvlessis-k6`, commit `11effaf`, run 50850889753: build succeeds, axioms `propext`,
 `Classical.choice`, `Quot.sound`.
