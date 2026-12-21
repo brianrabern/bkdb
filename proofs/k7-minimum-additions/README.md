@@ -1,6 +1,6 @@
 # Additions on top of `proofs/k7-minimum`
 
-`Eight.lean` (namespace `BK9.Reverse.Eight`, 2947 lines, no `sorry`) builds on the minimum-order package
+`Eight.lean` (namespace `BK9.Reverse.Eight`, 2938 lines, no `sorry`) builds on the minimum-order package
 (`BK9.Reverse.Minimum`, `BK9.ChildMinimal.colOn_of_le`) and on `proofs/k6-free-additions/Hall.lean`.
 `proofs/k7-minimum` itself is not edited.
 
