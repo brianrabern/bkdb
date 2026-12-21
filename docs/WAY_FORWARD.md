@@ -152,6 +152,15 @@ work (parts + matching is bipartite). Worth doing, bounded: the reducible patter
 (edges between parts, or a degree-8 neighbour), each ending in one named theorem. Needing a new idea: the
 independent case, and largest clique 7.
 
+## 2m. After the six branches (21 December, afternoon PST; `TOWARD_BK9.md` §26–27)
+
+All six external packages are merged. "At most one neighbour in an 8-clique" exists twice (theirs for mules,
+ours for minimum order). Six further attacks on the two open boxes are written down in §27 with the reason each
+stops. Before any new round: fetch every remote branch first, and read §27.
+
+Open, unchanged: no 8-clique; no minimum counterexample with largest clique 7. Sufficient, new: a
+vertex-critical 9-chromatic graph with maximum degree 9 and no K9 has at least eight vertices of degree 8.
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

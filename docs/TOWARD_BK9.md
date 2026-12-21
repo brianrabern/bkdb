@@ -1367,7 +1367,8 @@ Pushed to `brianrabern/bkdb` at 08:42 PST by the collaborator, one commit each, 
 (Lean 4.37.0, Mathlib v4.37.0). Built at fixed commits on a clean runner: Konigsberg `5bf2bbf`, workflow
 `check external proofs (21 December branches)`, run 50877599363. **All six build; axioms `propext`,
 `Classical.choice`, `Quot.sound`; no `sorry`.** Source scans found tactic macros and local notations only. Their
-`verify.sh` was not run. The branches are not merged into `main`.
+`verify.sh` was not run. Merged into `main` later the same day (merge commits `d9b6fec` to `599786b`), each package
+identical to the checked commit.
 
 | Branch (commit) | Lean lines | Statement, as Lean has it | Conditional? |
 |---|---|---|---|
@@ -1398,3 +1399,54 @@ For (1), (2), (3) our own restatement in Mathlib terms is proved from their theo
 **Literature note (from a web search this session, not read).** arXiv 2611.05423 (L. Chen, 2026) claims the
 conjecture for all Δ ≥ 750 by a probabilistic argument with computer-checked numerical bounds; the earlier
 thresholds it cites are 10¹⁴ (Reed) and about 5.3 × 10⁶. It does not touch small Δ.
+
+### 26(a). Overlap found after merging: "at most one neighbour" was already there
+
+`proofs/k8-disjoint-six/DisjointSix/Minimality.lean` contains `degIn_eight_le_one` (a vertex outside an 8-clique
+has at most one neighbour in it) and `eight_disjoint`, for the child-minimal hypothesis, which is weaker than
+minimum order. That commit was pushed about two hours before §25 was proved here; the branch was only read
+afterwards. So `le_one_of_eight` of §25 is a second proof, not a new result for the project. It is shorter and
+goes by a different route (two stars and one list-colouring lemma). **Practice from now on: fetch all remote
+branches before starting a round.**
+
+## 27. Attacks tried on the two open boxes after the merge, and why each stops (21 December, argued)
+
+Nothing in this section is formalised. It is recorded so that these are not tried again blind.
+
+1. **Chris's exterior problem at eight colours.** His 8-clique proof reduces to a colouring problem on G − Q with
+   "rows" (the contact sets), solved for five colours because in an optimal (5,3)-partition every vertex is low
+   in its own part. The same problem with eight colours and all of G − Q has every hypothesis (no solution,
+   every vertex removable, effective degree at most nine) and would give a K9. But at eight colours every vertex
+   is high, and the statement is then the conjecture itself; C₅ with triangles is a counterexample to the
+   analogous statement at seven colours.
+2. **Graphs of the same order that violate a proved structure theorem are 8-colourable.** True and usable: for
+   example G minus an edge from each of two vertices of an 8-clique to its outside neighbours violates
+   `low_unique`, so it is 8-colourable. But every such graph differs from G by deleted edges, and the colouring may
+   be improper exactly there. What comes out is again "there is a colouring of G − Q that fails to extend, with
+   such-and-such extra property". Same kind of information as edge addition.
+3. **Re-pairing the contacts of an 8-clique.** For a different pairing π of the sixteen outside neighbours to
+   the clique, the graph G^π has the same order, degrees and no K9. Not all G^π can be counterexamples (that
+   would force fifteen of the sixteen outside neighbours into one colour in every colouring of G − Q, against
+   edge addition). So some re-paired graph is 8-colourable. That gives no contradiction: G itself is one fixed
+   pairing.
+4. **Kempe chains.** With a perfect matching M added so that pairs + M is one 16-cycle, a colouring that fails
+   to extend has one alternating class T of the cycle in a single colour α, and T lies in one (α, d)-component
+   for every other colour d. Each vertex has nine neighbours for seven other colours: one unit of slack, and no
+   contradiction. This is the usual reason Brooks-type chain arguments stop one colour short.
+5. **Largest clique 7.** The two-star method does not lower "at most three contacts" for a 7-clique of
+   degree-9 vertices: after x is joined to the three outside neighbours of a clique vertex it does not see, the
+   failing pattern needs two colours on three pairs of single-place vertices, and pairs + matching is bipartite.
+6. **Fractional colouring.** A fractional 8-colouring needs every independent set in its support to meet every
+   8-clique, so the same transversal obstruction appears with weights; the slack available at the outside
+   neighbours (2/15 − 1/8 each, from the local fractional bound) does not pay for it in the worst case. Edwards
+   and King's 8.869 and the 8.798 of `proofs/fractional-colouring` are what this trade gives.
+
+Common cause: with maximum degree nine and eight colours every vertex has exactly one unit of slack. Forcing two
+non-adjacent vertices apart costs that unit at both; forcing them together costs far more (identification needs
+about seven common neighbours). The partition method wins where a split of the colours makes most vertices low
+in their part; near an 8-clique or a 7-clique with sparse contacts it does not.
+
+One reformulation from §25(c), in Lean: **if the conjecture fails at Δ = 9, there is a vertex-critical
+counterexample of minimum order with at most seven vertices of degree 8, pairwise adjacent, and all other
+vertices of degree 9** (`exists_nearly_regular`). So it suffices to show that such a graph has at least eight
+vertices of degree 8.

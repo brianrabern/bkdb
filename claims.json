@@ -2089,7 +2089,7 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external minimum-order package at 6a0f0b3: Konigsberg branch check-cvlessis-k6, commit adb15bb, workflow 'check external K7 proof (minimum order)', run 50874595556 (first built at 91b4d64, run 50872569764); axioms propext, Classical.choice, Quot.sound; no sorry",
-  "notes": "This is Corollary 2.11 of Cranston and Rabern (mules paper) at k = 9, for minimum-order counterexamples; known mathematics. The proof here is by edge addition and Hall's condition at the clique (at most four added edges) and does not go through their Lemma 2.10 or the d1-choosability lemmas; we have not compared it line by line with their proof. It does not prove that there is no 8-clique."
+  "notes": "This is Corollary 2.11 of Cranston and Rabern (mules paper) at k = 9, for minimum-order counterexamples; known mathematics. The proof here is by edge addition and Hall's condition at the clique (at most four added edges) and does not go through their Lemma 2.10 or the d1-choosability lemmas; we have not compared it line by line with their proof. It does not prove that there is no 8-clique. ADDED 21 December, later: the external package k8-disjoint-six (commit ee194c6, pushed about two hours before this was proved, read only afterwards) already contains the same two statements for the weaker child-minimal hypothesis: degIn_eight_le_one and eight_disjoint in DisjointSix/Minimality.lean. So this result was not new to the project; it is a second, separate proof (shorter: about 1,000 lines against the roughly 1,800 of finish_eight and eight_clique)."
  },
  {
   "slug": "minimum-low-vertices-clique-lean",
@@ -2129,7 +2129,7 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner: Konigsberg branch check-cvlessis-k6, commit 5bf2bbf, workflow 'check external proofs (21 December branches)', run 50877599363, six jobs, all succeeded. Commits fetched by hash: ee194c6 (39,567 lines), cf5cd81 (62,471), 39fe3de (1,822), af8f898 (2,214), ab44ed0 (1,961), f500b6d (3,075). Source scans: no sorry, axiom, native_decide, unsafe, extern, eval or IO; tactic macros and local notations only. Their Audit.lean and our restatements of (1), (2), (3) in Mathlib terms: axioms propext, Classical.choice, Quot.sound. Their verify.sh was not run.",
-  "notes": "Verification of the Lean statements only. Not checked: that the two external hypotheses match the published statements they are named after; novelty. For (3) a quick web search found the bound alpha > n/Delta of Albertson, Bollobas and Tucker and no statement of n/(Delta-1); that is not a literature check. For (6), Edwards and King's own bound at Delta = 9 is about 8.869 (read from a machine summary of arXiv 1206.2384). None of the six excludes an 8-clique or largest clique 7. The branches are not merged into main."
+  "notes": "Verification of the Lean statements only. Not checked: that the two external hypotheses match the published statements they are named after; novelty. For (3) a quick web search found the bound alpha > n/Delta of Albertson, Bollobas and Tucker and no statement of n/(Delta-1); that is not a literature check. For (6), Edwards and King's own bound at Delta = 9 is about 8.869 (read from a machine summary of arXiv 1206.2384). None of the six excludes an 8-clique or largest clique 7. Merged into main on 21 December (six merge commits, d9b6fec to 599786b), each package byte-identical to the checked commit."
  },
  {
   "slug": "K8-disjoint-six-at-minimum",
