@@ -2061,5 +2061,19 @@
   ],
   "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external minimum-order package at 6a0f0b3: Konigsberg branch check-cvlessis-k6, commit 11effaf, workflow 'check external K7 proof (minimum order)', run 50850889753; axioms propext, Classical.choice, Quot.sound; no sorry",
   "notes": "Weaker than Corollary 2.11 of Cranston and Rabern (at most one neighbour, for mules), which is not formalised; stronger than the bound four attributed there to Reed (quoted from a machine summary of the paper, not checked). Proof by edge addition and Hall's theorem at the clique; the cases of two and three neighbours are open in Lean."
+ },
+ {
+  "slug": "minimum-nine-vertices-miss-three-lean",
+  "status": "proved",
+  "statement": "(proofs/k7-minimum-additions/Eight.lean.) In a counterexample to Borodin-Kostochka at maximum degree nine with the fewest vertices: nine_two: no set of nine vertices is a clique minus one or two edges; eight_cliques_inter: two different 8-cliques share at most three vertices.",
+  "depends": [
+   "minimum-eight-clique-at-most-three-lean"
+  ],
+  "files": [
+   "proofs/k7-minimum-additions/Eight.lean",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external minimum-order package at 6a0f0b3: Konigsberg branch check-cvlessis-k6, commit 8b05ce1, workflow 'check external K7 proof (minimum order)', run 50862818707; axioms propext, Classical.choice, Quot.sound; no sorry",
+  "notes": "The case of two disjoint missing edges (K5 join C4) uses only that proper induced subgraphs are 8-colourable. The cases of two and three neighbours of an outside vertex in an 8-clique are still open in Lean; the argued reason is in docs/TOWARD_BK9.md section 24(e)."
  }
 ]

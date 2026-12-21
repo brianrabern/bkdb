@@ -1209,3 +1209,28 @@ graphs.
 
 State of "no K8" at minimum order: an outside vertex sees at most three vertices of an 8-clique (Lean); the
 literature gives at most one (their Corollary 2.11, not in Lean); the sparse picture after that is open.
+
+### 24(e). Nine vertices miss at least three edges (Lean); why three neighbours is not yet done
+
+`Eight.lean`, 1815 lines (Konigsberg `8b05ce1`, run 50862818707, standard axioms, no `sorry`).
+
+- **`nine_two`.** In a minimum-order counterexample no set of nine vertices is a clique minus one or two edges.
+  Three cases: one missing edge is `no_two_over_seven`; two missing edges at a common vertex v leave an 8-clique
+  of which v sees six, against `le_three_of_eight` (`nine_star`); two disjoint missing edges are K₅ ∨ C₄
+  (`two_pairs`): colour the rest, give each non-adjacent pair one colour (their lists have at least five colours
+  each, so two different common colours exist), and the five remaining vertices keep at least five colours each.
+- **`eight_cliques_inter`.** Two different 8-cliques share at most three vertices.
+
+Use: a smaller graph obtained by deleting vertices and adding **at most two** edges has no K9, whatever the two
+edges are. With `add_edge` that covers one- and two-edge constructions without a case analysis each time.
+
+**Three neighbours (argued; not done).** For x with exactly three neighbours a₁, a₂, a₃ in the 8-clique Q, colour
+G − Q − x and extend. Two things are needed: (I) two of the aᵢ see no common colour (or the configuration with a
+common further neighbour o), and (II) a colour s for x, not on its six other neighbours, that some b ∈ Q − A
+does not see. (II) fails exactly when the six other neighbours of x get six different colours and every one of
+the five b's has two outside neighbours carrying precisely the two remaining colours. Preventing that costs up
+to two added edges (one if two b's share exactly one outside neighbour; a pair at one vertex otherwise), and (I)
+costs up to two more. So the construction needs up to four added edges, and the K9 check needs: *nine vertices
+missing three or four edges of the shapes that arise*. `nine_two` is the first rung of that; the shape "three
+missing edges forming a triangle" (three pairwise non-adjacent vertices over a 6-clique) is Cranston and
+Rabern's Lemma 2.8 and is not excluded by list colouring alone. Two neighbours is the same with tighter counts.
