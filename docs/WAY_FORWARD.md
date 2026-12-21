@@ -131,6 +131,14 @@ The external K7 theorem (minimum order) is verified on our runner. Left for the 
 clique 8, then largest clique 7, at a minimum-order counterexample. First: clique 8, with the Cranston–Rabern
 results on minimum counterexamples and `Hall.lean`. The bundle search is not continued past n = 12.
 
+## 2k. On top of the minimum-order package (21 December; `TOWARD_BK9.md` §24)
+
+`ChildMinimal` is the mule hypothesis of Cranston and Rabern, so their Section 2 is a list of ready-made
+targets. Done in Lean: Lemma 2.3 (`add_edge`), Lemma 2.5 at k = 9 (`no_two_over_seven`). Next, in order: 2.6,
+2.7, 2.8–2.10, Corollary 2.11 (needs part of their Section 3 on d₁-choosable graphs), then 2.14–2.15
+(identifications). Each is a stated lemma with a written proof: good work for parallel agents, each ending in
+one named theorem in `proofs/k7-minimum-additions/`. The open part after 2.11 is the sparse 8-clique.
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

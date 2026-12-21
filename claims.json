@@ -2031,5 +2031,21 @@
    "proofs/k7-minimum/Audit.lean",
    "proofs/k7-minimum/verify.sh"
   ]
+ },
+ {
+  "slug": "minimum-eight-clique-first-lemmas-lean",
+  "status": "proved",
+  "statement": "(proofs/k7-minimum-additions/Eight.lean, on top of proofs/k7-minimum.) In a counterexample to Borodin-Kostochka at maximum degree nine with the fewest vertices: no_two_over_seven: no two distinct vertices are each adjacent to all vertices of the same 7-clique; no_three_over_seven: the same for three; not_seven_of_eight: no vertex outside an 8-clique is adjacent to seven of its vertices; two_low_same: two vertices of an 8-clique with exactly one neighbour outside it each have the same outside neighbour; add_edge: two vertices of a set R with neighbours outside R are separated by some 8-colouring of R or are joined to a common 7-clique inside R.",
+  "depends": [
+   "K7-at-minimum",
+   "hall-at-clique-lean"
+  ],
+  "files": [
+   "proofs/k7-minimum-additions/Eight.lean",
+   "proofs/k7-minimum-additions/README.md",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external minimum-order package at 6a0f0b3 fetched by hash: Konigsberg branch check-cvlessis-k6, commit 55cc26e, workflow 'check external K7 proof (minimum order)', run 50846648707; axioms propext, Classical.choice, Quot.sound; no sorry",
+  "notes": "add_edge and no_two_over_seven are Lemmas 2.3 and 2.5 at k = 9 of Cranston and Rabern (mules paper); known mathematics for mules, new as kernel-checked statements for this notion of minimum. The proofs were written here and use edge addition only. This does not exclude an 8-clique; the next known step is their Corollary 2.11 (an outside vertex sees at most one vertex of an 8-clique), not formalised."
  }
 ]

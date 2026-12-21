@@ -1129,3 +1129,54 @@ counterexample with largest clique 7 and one with largest clique 8.
 4. First target: **exclude largest clique 8**. A K8 at Δ = 9 has at most two outside neighbours per vertex, and
    by item 3 every outside vertex sees at most two of it; `Hall.lean` already handles colouring a clique from
    such lists. This is finite, local and rigid.
+
+## 24. Building on the minimum-order theorem: first lemmas about 8-cliques, in Lean (21 December, morning PST)
+
+The branch `k7-minimum` is merged (`0c48e8a`). Its hypothesis `ChildMinimal` is exactly the minimality of
+Cranston and Rabern's "mules": every smaller homomorphic image of an induced subgraph with degrees at most nine
+and no K9 is 8-colourable (their Lemma 2.2). So their lemmas about mules can be proved on top of it.
+
+### 24(a). Lean (`proofs/k7-minimum-additions/Eight.lean`, 1008 lines; Konigsberg `check-cvlessis-k6`, commit `55cc26e`, run 50846648707; standard axioms, no `sorry`)
+
+For a minimum-order counterexample G:
+
+- **`add_edge`** (their Lemma 2.3 at k = 9). y ≠ y' in a set R, each with a neighbour outside R: either R has an
+  8-colouring with different colours on y and y', or y and y' are joined to a common 7-clique inside R.
+- **`no_three_over_seven`**. No three vertices are joined to the same 7-clique.
+- **`no_two_over_seven`** (their Lemma 2.5 at k = 9: no E₂ ∨ K₇). No two vertices are joined to the same
+  7-clique.
+- **`not_seven_of_eight`**. No vertex outside an 8-clique is adjacent to seven of its vertices. Equivalently, two
+  8-cliques share at most six vertices.
+- **`two_low`, `two_low_same`**. If two vertices of an 8-clique have exactly one neighbour outside it each, that
+  neighbour is the same vertex.
+
+### 24(b). The proofs, as formalised
+
+All by adding edges to G minus a set and colouring the result by minimality; nothing is contracted.
+
+- *Three over a 7-clique W.* Vertices of W have no neighbour besides W and the three. Delete W, x₁, x₂; join y
+  to the other neighbours of x₁ and x₂ (y then has at most six neighbours, so no K9 appears); colour; give x₁
+  and x₂ the colour of y; the seven vertices of W take the other seven colours.
+- *Two over W.* Each w ∈ W has at most one neighbour z(w) off F = W + x₁ + x₂. If two vertices of W never see
+  a common colour off F, a colouring of G − F extends (Hall on W, `extend_over`). So every w has such a
+  neighbour, and for w, w' with z(w) ≠ z(w') adding the edge z(w)z(w') must create a K9: z(w) and z(w') are
+  joined to a 7-clique off F. Hence each z(w) has at most two neighbours in W, so there are at least four
+  different z's; three of the 7-cliques sit among the at most eight neighbours of one z outside W and are
+  pairwise different (by "three over a 7-clique"), which makes those eight vertices a clique: a K9.
+
+### 24(c). Where this is on the road to "no K8"
+
+Cranston and Rabern go on (Lemmas 2.6–2.10, Corollary 2.11) to: **a vertex outside a (k − 1)-clique of a mule
+has at most one neighbour in it.** At k = 9 that is the next target; 24(a) gives the cases "seven neighbours" and
+part of the tools (2.3, 2.5). Their chain uses their classification of small d₁-choosable graphs (Section 3 of
+the paper), which is not in Lean.
+
+After Corollary 2.11 an 8-clique Q of a minimum counterexample looks like this: every vertex of Q has one or two
+outside neighbours, every outside neighbour sees exactly one vertex of Q, and (by `two_low_same`) at most one
+vertex of Q has a single outside neighbour. Excluding that picture is **not** in the paper as far as the
+statements we fetched go; it is the real content of "no K8". For it, edge addition alone cannot work (each
+outside neighbour has room for one new edge, and a matching does not prevent a colour class from meeting all
+eight neighbourhoods); identifications in the style of their Lemmas 2.14–2.15 are the tool to try.
+
+Statements quoted from the paper were taken from a machine summary of the arXiv text and not compared with the
+PDF line by line.
