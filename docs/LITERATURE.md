@@ -97,3 +97,48 @@ hdl.handle.net/10012/17820 and uwspace bitstream bb360b51; sciencedirect S001236
 `research/litcheck/at.py` (Alon–Tarsi, all orientations): K3 ∨ P4 and K4 ∨ E4 are d1-AT, hence d1-choosable;
 K4 ∨ E3 and K3 ∨ K_{1,3} are not d1-AT. This agrees with the classification as summarised in §3 (the last two
 are among its exceptions), and confirms the two uses in `docs/K6_REDUCTION.md` §4(b), §5 (induced K3 ∨ P4).
+
+## 7. Priority check for K6 at Δ = 9, second pass (2026-12-21)
+
+Method: the full PDFs were put to a reading model with pointed questions (not abstracts or search snippets
+this time), and each answer was cross-checked against a second source. The author of this note still has not
+read the papers line by line; item 4 of §5 (ask Cranston) remains the decisive step before submission.
+
+**The claim.** `proofs/k6-free`: every graph with maximum degree ≤ 9 and no K6 is 8-colourable; equivalently
+χ ≥ Δ = 9 forces a K6. Checked in Lean on our runner.
+
+**What each source says.**
+
+| Source | What it gives at Δ = 9 | How read |
+| --- | --- | --- |
+| Borodin–Kostochka 1977 | clique of size ⌊(Δ+1)/2⌋ = 5 | as quoted in Cranston–Rabern, Galindo–McDonald, Xie's thesis (three independent quotations agree) |
+| Mozhan 1983, *Metody Diskretn. Anal.* 39, 52–65 | ⌊(2Δ+1)/3⌋, **for Δ ≥ 10** | as quoted in Cranston–Rabern v3 and in Xie's Table 1.1. The formula would give 6 at Δ = 9, so the hypothesis Δ ≥ 10 is the whole question. Cranston–Rabern v1 (2013) quotes the bound without the hypothesis; v3 (2018) adds it. Mozhan's paper itself not seen. |
+| Cranston–Rabern, arXiv 1305.3526 (published 2015) | Theorem 3: Δ − 4 = 5 when Δ ≢ 1 (mod 3). Theorem 1 (Δ − 3) needs Δ ≥ 13. **Conjecture 1** (K_{Δ−3} whenever χ ≥ Δ) is stated as open exactly for Δ ∈ {6, 8, 9, 11, 12} | PDF, two separate queries, same answer |
+| Galindo–McDonald, arXiv 2408.12693; published as *Theory and Applications of Graphs* 13(2), 2026 | Introduction: a K5 is known (Borodin–Kostochka) and a K4 of degree-Δ vertices (Cranston–Rabern). K6 is not mentioned. Their theorems give K₃ ∨ E₆, or that graph minus 4 or 6 edges, under forbidden-substructure hypotheses | arXiv PDF and the journal page; the 2026 published version has the same sentence |
+| Xie, MMath thesis, Waterloo 2024, Table 1.1 | the rows applicable at Δ = 9 are Borodin–Kostochka (5) and Kostochka's Δ − 28 (vacuous) | PDF, first 100,000 characters |
+| Searches for a 2025–2026 claim of K6 at Δ = 9, of Conjecture 1 at Δ = 9, or of a Lean formalisation | nothing found. The 2026 papers found are about large Δ (5.3 × 10⁶; a preprint claiming 750) or about hereditary classes (P6-free, diamond-free) | four searches |
+
+**Conclusion (evidence, not proof of priority).** K6 at Δ = 9 is the Δ = 9 case of Cranston–Rabern's
+Conjecture 1, and it is the extension of Mozhan's ⌊(2Δ+1)/3⌋ bound from Δ ≥ 10 to Δ = 9. Three sources written
+between 2015 and 2026 by people working on exactly this case give K5 as the state of the art. No claim of K6
+was found.
+
+**Risks that remain.**
+
+1. Mozhan's 1983 paper and his thesis are in Russian and were not seen. If the 1983 theorem holds at Δ = 9,
+   the result is his. Against this: Cranston–Rabern added "Δ ≥ 10" between versions and listed Δ = 9 as open
+   in the same paper, which is built on Mozhan's partitions.
+2. Unpublished or very recent work. Ask Cranston, Kostochka, McDonald.
+3. A manuscript should say "to our knowledge", cite the three sources above for the state of the art, and
+   state the result as "the case Δ = 9 of [Cranston–Rabern, Conjecture 1]".
+
+**Side finding on `sharp-independence`** (Δ ≤ D, no K_D, D ≥ 9 ⇒ n ≤ (D − 1)·α). Hou and Wang, arXiv 2611.27126
+(November 2026), Theorem 4 as summarised: if ω < a and Δ < 6a/5 − 1 then α > n/a; equivalently
+α ≥ n / max{ω, 5(Δ+1)/6}. With ω ≤ D − 1 this gives α ≥ n/(D − 1) as soon as 5(D+1)/6 ≤ D − 1, that is for
+D ≥ 11. At D = 9 it gives n/8.33 and at D = 10 it gives n/9.17, both weaker than the Lean theorem. So the
+Lean result is new only for D ∈ {9, 10}, if that summary is right; those are also the cases closest to the
+conjecture. Their bound is tight on the 15-vertex graph (ω = 6, Δ = 8, α = 2), consistent with
+`BK9.degree_eight_example`. Earlier: Fajtlowicz, α ≥ 2n/(ω + Δ + 1), which gives n/D here.
+
+Sources for §7: arXiv 1305.3526 (v1 and v3), 2408.12693, 2611.27126, 2611.05423, 2603.16670, 2610.40279,
+2306.12062; digitalcommons.georgiasouthern.edu/tag/vol13/iss2/1; uwspace bitstream bb360b51 (Xie).

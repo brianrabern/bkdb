@@ -36,6 +36,8 @@ Each package includes its own Lean sources and pinned dependencies.
 | [Degree-six branching](proofs/degree-six-branching/README.md) | Recolouring proof conditional on the published non-Ore density theorem |
 | [Fractional colouring](proofs/fractional-colouring/README.md) | Bound of 9 − 22630/112121 conditional on the Edwards–King separation lemma |
 | `docs/WAY_FORWARD.md` | One page: the plan after the K6 theorem (make the engine local; Cover(7) ends the conjecture) |
+| `docs/BRIEF_FOR_AGENTS.md` | Brief for proof-search agents (21 December): open targets as Lean statements, lemmas by name, attempts that stop and why, the named-colours proposal |
+| `docs/LITERATURE.md` | What is known and what would be new; §7 is the priority check for K6 at Δ = 9 |
 | `docs/FOR_ASTRA.md` | Brief for an outside prover: the open K7 target, what is proved, sub-targets O1 and O2, how output is checked |
 | `docs/K2_CLUB_LEMMA9P.md` | Lemma 9′ for K2 clubs: hand reduction + the 17,376-instance computation |
 | `docs/BK_K6_handoff_2026-11-08.md` | the Nov 8 step-by-step log of the K6 programme |

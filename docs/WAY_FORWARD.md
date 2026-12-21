@@ -171,6 +171,25 @@ Tools added for anyone working on top of `proofs/k7-minimum`: `minimum_of_le` (u
 are again minimum counterexamples) and `clique_meets_eight` (cliques of four or more vertices are inside an
 8-clique or disjoint from it).
 
+## 2o. Brief, priority check, and one new proposal (21 December, late afternoon PST; `TOWARD_BK9.md` §29)
+
+- `docs/BRIEF_FOR_AGENTS.md`: the open targets as Lean statements, the lemmas available by name, eleven
+  attempts with the reason each stops, and the proposal below.
+- `docs/LITERATURE.md` §7: K6 at Δ = 9 is the Δ = 9 case of Cranston–Rabern's Conjecture 1; three sources
+  from 2015–2026 give K5 as the state of the art; no claim of K6 found. Mozhan 1983 not seen.
+  `sharp-independence` is covered for D ≥ 11 by a November 2026 preprint and is new for D = 9, 10.
+- **Proposal: prove a stronger statement.** Named colours (NC): for Δ ≤ 9 and no K9, any proper partial
+  8-colouring c of vertices of degree ≤ 8 can be avoided everywhere by a proper 8-colouring. With c empty
+  this is the conjecture. Under NC as induction hypothesis an 8-clique with non-adjacent contact pairs is
+  removed in one step (give its vertices named colours and forbid each name at the two contacts), which is
+  the case where every earlier reduction stops. d₁-reducibility carries over unchanged. Cost: NC has to be
+  proved with c present. Evidence: no counterexample among about 200 small tight graphs, every c checked;
+  two neighbouring statements are false (several forbidden colours per vertex; non-independent classes).
+  Status: conjecture.
+
+First tests: refute NC with designed graphs; rerun the 6-clique exchange proof with a forbidden colour
+treated as one extra neighbour that never moves.
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

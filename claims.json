@@ -2249,5 +2249,57 @@
   ],
   "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external minimum-order package at 6a0f0b3: Konigsberg branch check-cvlessis-k6, commit b5af31d, workflow 'check external K7 proof (minimum order)', run 50903383497, 23 theorems audited; axioms propext, Classical.choice, Quot.sound; no sorry",
   "notes": "Small lemmas. The last one does not prove that a 7-clique outside Q exists: in an edge-critical counterexample its second alternative always holds."
+ },
+ {
+  "slug": "priority-check-k6-2026-12-21",
+  "status": "evidence",
+  "statement": "Second pass on priority for 'chi >= Delta = 9 implies K6'. Cranston-Rabern (arXiv 1305.3526) state as Conjecture 1 that chi >= Delta implies K_(Delta-3) and list it as open exactly for Delta in {6, 8, 9, 11, 12}; their Theorem 3 gives K5 at Delta = 9. Mozhan's bound floor((2 Delta + 1)/3) is quoted with the hypothesis Delta >= 10. Galindo-McDonald (arXiv 2408.12693; Theory and Applications of Graphs 13(2), 2026) and Xie (MMath thesis, Waterloo 2024) give K5 as the known clique at Delta = 9. No claim of K6 at Delta = 9 was found in searches for 2025-2026 work. Side finding: Hou-Wang (arXiv 2611.27126) Theorem 4, alpha >= n / max(omega, 5(Delta+1)/6), implies the bound of the claim sharp-independence for D >= 11 and is weaker than it at D = 9 and 10.",
+  "depends": [
+   "literature-check-2026-12-20"
+  ],
+  "files": [
+   "docs/LITERATURE.md"
+  ],
+  "source": "Full PDFs put to a reading model with pointed questions, answers cross-checked between sources, 2026-12-21; four web searches",
+  "notes": "Evidence, not proof of priority. Mozhan 1983 and Mozhan's thesis not seen. Papers not read line by line by a person. Before submission: ask Cranston, Kostochka or McDonald."
+ },
+ {
+  "slug": "named-colours-conjecture",
+  "status": "conjecture",
+  "statement": "NC: let G have maximum degree at most 9 and no K9, and let c be a proper partial 8-colouring whose domain consists of vertices of degree at most 8. Then G has a proper 8-colouring phi with phi(v) != c(v) on the domain of c. With c empty this is BK at degree nine.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "docs/BRIEF_FOR_AGENTS.md"
+  ],
+  "source": "docs/TOWARD_BK9.md section 29",
+  "notes": "Proposed as a stronger induction hypothesis. Possibly false. Two neighbouring statements are false: several forbidden colours per vertex within the slack 9 - d(v) (a centre with eight leaves), and non-independent classes (colour 1 forbidden on the 15-vertex 8-regular graph of chromatic number 8)."
+ },
+ {
+  "slug": "named-colours-absorption",
+  "status": "argued",
+  "statement": "For NC instances (G, c): (1) if c extends to a proper 8-colouring of G, composing with a fixed-point-free permutation solves (G, c). (2) If H is an induced d1-choosable subgraph, a solution of (G - H, c restricted) extends to H; so a minimum counterexample to NC has no induced d1-choosable subgraph. (3) Absorption: if S has a proper colouring psi avoiding c, every outside vertex with a neighbour in S sees one psi-colour k(x) there with c(x) undefined or equal to k(x), and for each k the outside vertices with c = k or k(x) = k are pairwise non-adjacent, then (G - S, c extended by x -> k(x)) is an instance and its solutions extend by psi. (4) Hence an 8-clique in which every outside vertex has at most one neighbour, whose contact pairs are non-adjacent and outside the domain of c, is absorbed by any bijection onto the colours.",
+  "depends": [
+   "named-colours-conjecture"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "docs/TOWARD_BK9.md section 29(c)",
+  "notes": "Short arguments, not formalised. They show what NC would give as an induction hypothesis; they prove nothing about BK without NC."
+ },
+ {
+  "slug": "named-colours-search-2026-12-21",
+  "status": "computed",
+  "statement": "For each graph tested, every admissible c of NC has a solution (decided exactly by a counterexample-guided loop of two SAT solvers), or the 30-second limit was reached. Run 1 (necklaces of two to five 8-cliques, mixes with K9 minus an edge, two blow-ups of C5; orders 15 to 40): 125 graphs hold, 7 undecided. Run 2 (mixes of K8, K9 minus an edge and K7 join E3; orders 17 to 27): 125 hold, 1 undecided. About 45 graphs are in both runs. No counterexample. Variant with classes inducing a matching: 99 hold, 31 undecided, no counterexample. Controls, exact: the 15-vertex 8-regular graph with one colour forbidden everywhere has no colouring; a centre with eight leaves, leaf j allowed only colour j, has no colouring.",
+  "depends": [
+   "named-colours-conjecture"
+  ],
+  "files": [
+   "research/named_colours/nc_search.py",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "python-sat (Cadical 1.5.3 inner, Glucose 4 outer), 2026-12-21, on the owner's linked computer; run 2 used research/named_colours/nc_search.py (sha256 9dd85992...), run 1 an earlier version with the same generator and loop, stopped 12 jobs before the end of its list",
+  "notes": "Weak evidence: small random graphs. Result files were not committed; the script regenerates the graphs from fixed seeds. No independent checker was run on the UNSAT answers."
  }
 ]

@@ -1506,3 +1506,108 @@ it fails `exists_nearly_regular` gives one with at most seven. So it is a normal
 
 Unchanged: "no 8-clique" and "largest clique 7 is impossible" are open, and both directions tried here reduce
 to one of them or to the conjecture. New in Lean: three small lemmas. No route found.
+
+## 29. A stronger induction hypothesis: named colours (21 December, afternoon PST; conjecture, argued, computed)
+
+Nothing in this section is proved in Lean. It is a proposal, with the evidence for and against.
+
+### 29(a). Why change the hypothesis
+
+Every reduction in §25(d) and §27 deletes part of G, colours the rest by minimality, and extends. The
+hypothesis available for the rest is "Δ ≤ 9 and no K9". It lets a boundary vertex take one new *edge* and
+nothing else, and an edge can only say "these two differ". The failing patterns at an 8-clique are about
+which *named* colour appears where: pattern (A) is "colour a appears in every contact pair". An edge cannot
+express "this vertex is not colour a". A stronger hypothesis can.
+
+### 29(b). The statement
+
+**Named-colours conjecture (NC).** Let G be a graph with maximum degree at most 9 and no K9. Let c be a
+proper partial 8-colouring whose domain consists of vertices of degree at most 8. Then G has a proper
+8-colouring φ with φ(v) ≠ c(v) for all v in the domain of c.
+
+- c empty: the conjecture at Δ = 9. So NC implies it.
+- Equivalent picture: add an 8-clique w₁ … w₈ and join w_k to every vertex with c = k. NC says the result is
+  8-colourable. In it every old vertex has degree ≤ 9 and at most one neighbour among the w's, the old
+  neighbours of each w_k are independent, and the w's may have any degree. So NC is the conjecture with one
+  8-clique exempted from the degree bound.
+- List form: L(v) = {1..8}, or {1..8} − c(v) at a vertex of degree ≤ 8. Always |L(v)| ≥ d(v) − 1: these are
+  d₁-list assignments in the sense of Cranston–Rabern, of a special shape.
+- NC is probably strictly stronger than the conjecture: tying a vertex to a named colour by a gadget of
+  maximum degree 9 costs seven edges at the vertex (it must sit in a K9 minus an edge or a K7 ∨ E₃ with the
+  palette), so an 8-clique can name colours for at most two vertices, not for arbitrarily many.
+
+### 29(c). What is easy (argued)
+
+1. **If c extends to a proper 8-colouring ĉ of G, NC holds for (G, c):** take φ = σ ∘ ĉ with σ a permutation
+   of the colours without fixed points. NC has content only when c does not extend.
+2. **d₁-reducibility is inherited.** If H is an induced subgraph of G that is d₁-choosable, a solution on
+   G − H (c restricted) extends to H: a vertex v of H has a list of size ≥ d_G(v) − 1 and loses at most
+   d_G(v) − d_H(v) colours. So a minimum counterexample to NC has no induced d₁-choosable subgraph. The
+   Cranston–Rabern catalogue of excluded joins applies unchanged.
+3. **Absorption.** Let S be a set of vertices and ψ a proper colouring of G[S] with ψ ≠ c on S. Suppose
+   (i) every x outside S with a neighbour in S has all its S-neighbours of one ψ-colour k(x), and c(x) is
+   undefined or equals k(x); (ii) for each colour k, the outside vertices with c = k or k(x) = k are pairwise
+   non-adjacent. Put c′ = c on G − S, extended by x ↦ k(x). Then (G − S, c′) is an instance (each such x has
+   degree ≤ 8 in G − S), and a solution of it together with ψ is a solution of (G, c).
+4. **An 8-clique with non-adjacent contact pairs is absorbed.** Take S = Q with every outside vertex having
+   at most one neighbour in Q, and ψ any bijection Q → {1..8}. Condition (i) holds automatically if no contact
+   is in the domain of c. Condition (ii) asks only that the two contacts of each q are non-adjacent. Cross
+   edges between different pairs are allowed. This is exactly the case in which §25(d) shows that no added
+   matching works.
+5. Applied to S = {v}: in a minimum counterexample to NC with c empty near v, the neighbourhood of v is not
+   independent. (Known for the conjecture; shown only to illustrate that absorption generalises
+   "identify non-adjacent vertices".)
+
+### 29(d). Where it is sharp (computed, exact; `research/named_colours/nc_search.py`)
+
+- **More than one forbidden colour fails**, even within the slack 9 − d(v): a centre joined to eight leaves,
+  leaf j allowed only colour j. Maximum degree 8, each leaf has degree 1 and seven forbidden colours, the
+  forbidden classes are independent, and there is no colouring.
+- **Non-independent classes fail**: forbid colour 1 at every vertex of the 15-vertex 8-regular graph
+  (5-cycle of triangles, χ = 8). That asks for a 7-colouring.
+
+So "one named colour per low vertex, classes independent" is the limit of this shape.
+
+### 29(e). Search for a counterexample (computed)
+
+For a fixed graph, "every admissible c has a solution" is decided exactly by a two-solver loop (one proposes
+c, the other answers with φ; each φ becomes a clause on c). Graphs: disjoint units (K8; K9 minus an edge,
+whose two ends are forced equal; K7 ∨ E₃, whose three outer vertices are forced equal) joined by random edges
+up to degree 9, with and without the restriction "at most one edge from a vertex to another unit"; and two
+blow-ups of C₅. Time limit 30 s per graph.
+
+| Run | Graphs | Orders | Holds for every c | Undecided in time | Counterexample |
+| --- | --- | --- | --- | --- | --- |
+| necklaces of 2–5 K8, K9 − e mixes, C₅ blow-ups | 132 | 15–40 | 125 | 7 | 0 |
+| gadget mixes with K7 ∨ E₃ and K9 − e | 126 | 17–27 | 125 | 1 | 0 |
+
+About 45 graphs are in both runs. A first test of 7 hand-made graphs (K9 − e, C₅ of triangles, two and three
+8-cliques joined by matchings) also holds.
+
+Variant "classes of c induce a matching" (it would absorb every 8-clique, also those with adjacent contact
+pairs): 99 of 130 graphs hold, 31 undecided, no counterexample.
+
+Weight of this evidence: low. The graphs are small and random; a counterexample, if one exists, is likely a
+designed graph.
+
+Provenance: the first run used an earlier version of the script with the same graph generator and the same
+loop (I stopped it 12 jobs short of its list); the second run used the committed file (sha256 `9dd85992…`).
+
+### 29(f). What it costs
+
+NC must be proved for all (G, c), not only for c empty. After one 8-clique has been absorbed its contacts
+carry forbidden colours, and the next 8-clique Q′ is absorbable only if the contacts it shares with the
+palette are consistent: each q′ sees at most one forbidden colour among its contacts, and different q′ see
+different ones. So the hard case becomes two 8-cliques that share contacts in a pattern that is not a partial
+matching, or a contact pair that is adjacent. That is a different wall from §27's, and it is a statement
+about pairs of 8-cliques, where §24–25 already have tools (`eight_cliques_disjoint`, the clique-bundle
+search). Whether it is lower is not known.
+
+### 29(g). Tests proposed, in order
+
+1. Try to refute NC with designed graphs (many forced equalities, χ = 8, Δ = 9).
+2. Prove NC for K6-free graphs by rerunning the exchange proof of `proofs/k6-free` with the forbidden colour
+   of a vertex treated as an extra neighbour that never moves. A low vertex has degree ≤ 8, so with the
+   extra neighbour every degree count in that proof has the same bound 9. If the proof does not survive,
+   that says where NC is false or where the method needs the plain hypothesis.
+3. Under NC for smaller graphs, list the 8-cliques of a minimum counterexample that are not absorbable.
