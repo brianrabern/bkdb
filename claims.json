@@ -1778,7 +1778,7 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "GitHub runner, brianrabern/konigsberg branch check-cvlessis-k6, commit b700c7f, run 50697899405 (first version without the three forms: ceb9774, run 50694530915): their commit fetched by hash, patch applied by script (38 binders, three uses, two added lemmas, one added definition), Lean 4.37.0, Mathlib v4.37.0, build succeeds, axioms propext, Classical.choice, Quot.sound",
-  "notes": "The proof that is patched is not ours and is not stored here; the script fails if the text it expects is absent. The three forms of the clique (component of G[A+h]; inside A+h at a reference state; a mark plus two adjacent common neighbours) are from reading the proof, not part of the Lean statement."
+  "notes": "The proof that is patched is not ours; since 20 December its author keeps a copy in proofs/k6-free of this repository, and the script is to be run on a copy of that folder, not on the folder itself. The script fails if the text it expects is absent. The three forms of the clique (component of G[A+h]; inside A+h at a reference state; a mark plus two adjacent common neighbours) are from reading the proof, not part of the Lean statement."
  },
  {
   "slug": "k6-free-size-term-free-lean",

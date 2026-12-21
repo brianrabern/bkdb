@@ -21,7 +21,8 @@ It is not compiled by `lean/check.sh` of this repository, which has no Mathlib.
 ## Two patches that weaken the hypotheses of the proof, and what follows (20 December 2026)
 
 These do not add a file next to the proof; they change the proof's own text in a checked-out copy, by script,
-and the proof is then rebuilt. Run in `proofs/k6-free` at commit `a55194f`, in this order:
+and the proof is then rebuilt. Run in a **copy** of `proofs/k6-free` (commit `a55194f`; do not patch the
+committed folder), in this order:
 
     python3 holefree_patch.py .      # then copy HoleK6.lean to BK9/ and: lake build BK9.HoleK6
     python3 pen_patch.py .           # then copy HolePen.lean to BK9/ and: lake build BK9.HolePen
