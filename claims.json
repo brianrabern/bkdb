@@ -2181,5 +2181,23 @@
    "proofs/sharp-independence/Audit.lean",
    "proofs/sharp-independence/verify.sh"
   ]
+ },
+ {
+  "slug": "linear-critical-count",
+  "status": "proved",
+  "statement": "For k >= 6, a vertex-critical k-chromatic graph on n vertices with maximum degree at most k has at least (k-4)n/[3(3k-1)((k-4)+k(k-2))] distinct induced vertex-critical (k-1)-chromatic vertex sets.",
+  "depends": [],
+  "proof": "BK9.Linear.count_family, linear_count and linear_count_nine. The proof counts batches selected by independent transversal domination and telescopes the boundary. Run bash proofs/linear-critical-count/verify.sh.",
+  "source": "Counting critical induced subgraphs under a degree bound",
+  "notes": "At k=9, 5n <= 5304m. The count includes cliques and permits overlapping sets.",
+  "files": [
+   "proofs/linear-critical-count/README.md",
+   "proofs/linear-critical-count/linear-critical-count.tex",
+   "proofs/linear-critical-count/CriticalCount.lean",
+   "proofs/linear-critical-count/CriticalCount/",
+   "proofs/linear-critical-count/BK9/",
+   "proofs/linear-critical-count/Audit.lean",
+   "proofs/linear-critical-count/verify.sh"
+  ]
  }
 ]

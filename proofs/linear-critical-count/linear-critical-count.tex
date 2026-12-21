@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{23,73,102}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Counting critical induced subgraphs under a degree bound}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\checkin}[2]{\par\smallskip\noindent
+  {\small\raggedright\color{ink}\emph{Formal proof.} \code{#1.lean}, #2.\par}\medskip}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries Counting critical induced subgraphs\\[3pt] under a degree bound\par}
+\end{center}
+\begin{abstract}
+Let $G$ be a vertex-critical $k$-chromatic graph of maximum degree at
+most $k$, where $k\ge6$. We give a linear lower bound on the number
+of vertex sets inducing vertex-critical $(k-1)$-chromatic subgraphs.
+The same bound holds for any subfamily that no independent set meets
+in full. We measure the growth of the union of a subfamily by keeping
+track of the edges leaving it.
+\end{abstract}
+
+\section{The bound}
+
+All graphs are finite and simple. A graph is \emph{vertex-critical
+$q$-chromatic} if it requires $q$ colours and deleting any vertex
+permits a colouring with $q-1$ colours. We identify a vertex set with
+the graph it induces. Write $n=|V(G)|$.
+
+\begin{theorem}\label{main}
+Suppose $G$ is vertex-critical $k$-chromatic, $\Delta(G)\le k$ and
+$k\ge6$. Let $\F$ be a family of vertex sets in $G$, each
+vertex-critical $(k-1)$-chromatic. If no independent set meets every
+member of $\F$, then
+\[
+    (k-4)n\ \le\ 3(3k-1)\bigl((k-4)+k(k-2)\bigr)|\F|.
+\]
+\end{theorem}
+
+\begin{corollary}
+The bound holds for the family of all such vertex sets. In particular,
+a vertex-critical nine-chromatic graph of maximum degree at most nine
+contains at least $5n/5304$ distinct induced vertex-critical
+eight-chromatic subgraphs.
+\end{corollary}
+\begin{proof}
+For every independent set $I$, the graph $G-I$ requires at least $k-1$
+colours, since one more colour suffices for $I$. An inclusion-minimal
+vertex set in $G-I$ requiring at least $k-1$ colours is vertex-critical
+$(k-1)$-chromatic and misses $I$. Apply Theorem~\ref{main}.
+\end{proof}
+
+The count permits overlapping vertex sets and includes cliques. The
+degree-nine conclusion therefore allows eight-cliques to account for the
+entire lower bound.
+
+\checkin{CriticalCount}{\code{count_family}, \code{linear_count} and
+\code{linear_count_nine} in \code{BK9.Linear}}
+
+\section{Edges leaving low vertices}
+
+Put $d=k-2$ throughout. For disjoint sets $X,Y$ write $e(X,Y)$ for
+the number of edges between them. Write $e(X)$ for the number of
+internal edges and $d_X(v)$ for the number of neighbours of $v$ in $X$.
+Every $H\in\F$ has minimum internal degree at least $d$, by extending
+a $d$-colouring after deleting a vertex of smaller degree.
+
+\begin{lemma}\label{low}
+Suppose $H\in\F$ has more than $d+1$ vertices. If $L\subseteq H$
+and $d_H(x)=d$ for every $x\in L$, then
+\[
+     (d-2)|L|\ \le\ d\,e(L,H\setminus L).
+\]
+\end{lemma}
+\begin{proof}
+By Gallai's low-vertex theorem the graph on $L$ is a Gallai forest,
+so each block is a clique or an odd cycle. No clique in $L$ has more
+than $d$ vertices, since a $(d+1)$-clique would be a proper induced
+subgraph of $H$ requiring $d+1$ colours. We show
+\[
+     2e(L)\ \le\ \left(d-1+\frac{2}{d}\right)|L|
+\]
+by induction on $|L|$. The empty set and the removal of an isolated
+vertex are immediate. Otherwise take an end block $B$ of size $b$
+and choose $z\in B$ so that no vertex of $B-\{z\}$ has a neighbour
+in $L\setminus B$.
+
+If $B$ is a $d$-clique, remove all of $B$. Only $z$ can have an edge
+to the remaining vertices, and it has at most one such edge. Thus
+$2e(L)$ decreases by at most $d(d-1)+2$ for $d$ deleted vertices.
+In every other case remove $B-\{z\}$. For a clique the decrease is
+$b(b-1)\le(d-1)(b-1)$. For an odd cycle it is
+$2b\le3(b-1)\le(d-1)(b-1)$ since $b\ge3$ and $d\ge4$.
+Induction proves the internal edge bound. Now use
+$d|L|=2e(L)+e(L,H\setminus L)$.
+\end{proof}
+
+\checkin{CriticalCount/Low}{\code{low_edges}, using \code{BK9.lowGallai}
+from \code{BK9/GallaiForest.lean}}
+
+\section{Selecting several members at once}
+
+For $\A\subseteq\F$ write $U(\A)=\bigcup_{H\in\A} H$.
+
+\begin{lemma}\label{batch}
+If $U=U(\A)$ is a proper subset of $V(G)$, there is a nonempty
+$\B\subseteq\F\setminus\A$ and a vertex set $Y$ with
+$|Y|\le 2k|\B|$ such that for every $H\in\B$ each vertex of
+$H\setminus(U\cup Y)$ has a neighbour in $U\setminus H$.
+\end{lemma}
+\begin{proof}
+Colour $U$ with $k-1$ colours by vertex criticality of $G$. Each member
+of $\A$ requires all these colours. Let $T$ be a single colour class.
+For each $H\in\F$ missed by $T$ put
+\[
+       Y_H=\{x\in H\setminus U : d_T(x)=0\}.
+\]
+No independent set can meet all the $Y_H$. Otherwise intersect that
+set with their union and add $T$, obtaining an independent set meeting
+all members of $\F$.
+
+Make a separate class of copies $(H,x)$ for $x\in Y_H$. Join copies
+in different classes when their originals are adjacent. An independent
+transversal would give an independent set meeting every $Y_H$. The
+independent-transversal domination lemma therefore gives a nonempty
+set $\B$ of classes whose union is totally dominated by at most
+$2(|\B|-1)$ copies. This includes the case of one empty class. The
+domination lemma is proved in the accompanying library by deleting
+edges until the obstruction is edge-minimal and contracting two classes
+at an essential edge.
+
+Project the dominating copies to original vertices. Their open
+neighbourhoods cover $Y=\bigcup_{H\in\B}Y_H$, so $|Y|\le2k|\B|$.
+For $H\in\B$ every $x\in H\setminus(U\cup Y)$ has a neighbour in
+$T\subseteq U\setminus H$. Since $T$ meets every member of $\A$,
+we have $\A\cap\B=\varnothing$.
+\end{proof}
+
+\checkin{CriticalCount/Batch}{\code{small_union}, \code{hit_covered}
+and \code{batch}, using \code{BK9.exists_dominated} from
+\code{BK9/Transversal.lean}}
+
+\section{The change in the cut}
+
+Write $b(P)=e(P,V(G)\setminus P)$ and set
+\[
+      M=(d-2)+dk,\qquad \Phi(P)=(d-2)|P|+M b(P).
+\]
+Take $\B,Y$ as in Lemma~\ref{batch}. Start with $P=U$ and add the
+members of $\B$ one at a time. For a member $H$ put $D=H\setminus P$,
+$R=V(G)\setminus(P\cup H)$ and
+\[
+   E=\begin{cases}
+       D &\text{if }|H|\le d+1,\\
+       D\cap Y &\text{otherwise}.
+     \end{cases}
+\]
+
+\begin{lemma}\label{increment}
+At this step $\Phi(P\cup H)\le\Phi(P)+3M|E|$.
+\end{lemma}
+\begin{proof}
+For $x\in D$ put $p(x)=d_P(x)-d_R(x)$. Counting the edges removed
+from and added to the cut gives
+\[
+     \sum_{x\in D}p(x)=b(P)-b(P\cup H).
+\]
+Every $x\in D$ has at least $d$ neighbours in $H$, hence at most two
+in $R$. Thus $p(x)\ge-2$. A vertex of $D\setminus E$ also has a
+neighbour in $U\setminus H\subseteq P\setminus H$. Consequently
+$d_P(x)\ge1$ and $d_R(x)\le1$, so $p(x)\ge0$. Equality forces
+$d_P(x)=d_R(x)=1$, $d_H(x)=d$ and $d_{P\cap H}(x)=0$.
+
+Let $L$ be the vertices of $D\setminus E$ with $p(x)=0$, and put
+$W=D\setminus L$. The remaining nonexceptional vertices each
+contribute at least one, giving
+\[
+    |W|\le b(P)-b(P\cup H)+3|E|.
+\]
+If $L$ is nonempty then $|H|>d+1$ and all edges from $L$ to
+$H\setminus L$ go to $W$. Lemma~\ref{low} yields
+$(d-2)|L|\le dk|W|$, which also holds for $L=\varnothing$.
+Hence $(d-2)|D|\le M|W|$. Substituting the bound on $|W|$ gives
+the desired inequality.
+\end{proof}
+
+\checkin{CriticalCount/Boundary}{\code{boundary_delta} and
+\code{add_member}}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose $\A\subseteq\F$ of largest cardinality satisfying
+\[
+      \Phi(U(\A))\le 3M(3k-1)|\A|.
+\]
+The empty family satisfies this inequality. If the chosen union is
+proper, take $\B,Y$ from Lemma~\ref{batch}. The sets of newly added
+vertices $D$ are disjoint, so the exceptional sets over all these
+steps have total size at most
+\[
+     (d+1)|\B|+|Y|\le(3k-1)|\B|.
+\]
+Summing Lemma~\ref{increment} shows that $\A\cup\B$ satisfies the
+same inequality, contradicting maximality. Thus $U(\A)=V(G)$ and
+$b(U(\A))=0$. We get $(d-2)n\le3M(3k-1)|\F|$. Substituting $d=k-2$
+proves the theorem.
+\end{proof}
+
+\checkin{CriticalCount}{\code{add_batch}, \code{extend_family}
+and \code{count_family}}
+
+\end{document}
