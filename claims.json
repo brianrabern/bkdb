@@ -2094,7 +2094,7 @@
  {
   "slug": "minimum-low-vertices-clique-lean",
   "status": "proved",
-  "statement": "(proofs/k7-minimum-additions/Eight.lean.) add_low_edge: in a counterexample G to Borodin-Kostochka at maximum degree nine with the fewest vertices, if u, v are distinct non-adjacent vertices of degree at most 8 then G + uv is again such a counterexample (on the same vertex set). exists_low_clique: above G there is a minimum-order counterexample G' on the same vertices, containing G, in which any two distinct vertices of degree at most 8 are adjacent.",
+  "statement": "(proofs/k7-minimum-additions/Eight.lean.) add_low_edge: in a counterexample G to Borodin-Kostochka at maximum degree nine with the fewest vertices, if u, v are distinct non-adjacent vertices of degree at most 8 then G + uv is again such a counterexample (on the same vertex set). exists_low_clique: above G there is a minimum-order counterexample G' on the same vertices, containing G, in which any two distinct vertices of degree at most 8 are adjacent. low_card_le_seven: if the vertices of degree at most 8 of a minimum-order counterexample are pairwise adjacent, there are at most seven of them. exists_nearly_regular: above any minimum-order counterexample on the same vertices there is one in which the vertices of degree at most 8 are pairwise adjacent and number at most seven. eight_le_degree: every vertex has degree at least 8.",
   "depends": [
    "minimum-nine-vertices-miss-three-lean"
   ],
@@ -2102,8 +2102,8 @@
    "proofs/k7-minimum-additions/Eight.lean",
    "docs/TOWARD_BK9.md"
   ],
-  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external minimum-order package at 6a0f0b3: Konigsberg branch check-cvlessis-k6, commit adb15bb, workflow 'check external K7 proof (minimum order)', run 50874595556 (first built at 91b4d64, run 50872569764); axioms propext, Classical.choice, Quot.sound; no sorry",
-  "notes": "A normal form, not a property of every minimum counterexample. Argued consequence, not in Lean: in the normal form at most seven vertices have degree 8 (they form a clique; an 8-clique of degree-8 vertices contradicts low_unique, using minimum degree 8)."
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external minimum-order package at 6a0f0b3: Konigsberg branch check-cvlessis-k6, commit 4bd752c, workflow 'check external K7 proof (minimum order)', run 50879234364 (first built at 91b4d64, run 50872569764); axioms propext, Classical.choice, Quot.sound; no sorry",
+  "notes": "A normal form, not a property of every minimum counterexample. The external package k7-edge-maximum (commit cf5cd81) has the corresponding facts under its maximum-edge hypothesis (Mule.low_adj) and for minimum order (eight_unique_low); ours were written separately on top of k7-minimum."
  },
  {
   "slug": "sparse-eight-clique-limits-2026-12-21",
@@ -2117,5 +2117,18 @@
   ],
   "source": "Argued in docs/TOWARD_BK9.md section 25(d); not formalised, not checked by computation",
   "notes": "Negative result about a method, not a theorem about counterexamples. It says the case 'N independent between parts, all of degree 9' cannot be closed by deleting Q and adding edges at N; it does not say the case is impossible to close."
+ },
+ {
+  "slug": "external-dec21-branches-verified-2026-12-21",
+  "status": "proved",
+  "statement": "Six external Lean packages (branches of brianrabern/bkdb pushed 21 December by the collaborator) build on our runner with standard axioms. As stated in Lean: (1) k8-disjoint-six, BK9.disjoint_six_of_minimum_order: in a counterexample to BK at degree nine with the fewest vertices, every 8-clique Q has a 6-clique disjoint from Q. (2) k7-edge-maximum, BK9.high_seven_of_max_edges: with the fewest vertices and then the most edges on that vertex set, there is a 7-clique Q of degree-9 vertices such that Q lies in an 8-clique or every vertex outside Q has at most three neighbours in Q. (3) sharp-independence, BK9.sharp_independence: for D >= 9, a finite graph with maximum degree at most D and no D-clique has |V| <= (D-1) * independence number. (4) linear-critical-count, BK9.Linear.linear_count_nine: a vertex-critical 9-chromatic graph with maximum degree at most 9 has a family F of vertex sets inducing vertex-critical 8-chromatic subgraphs with 5|V| <= 5304|F|. (5) degree-six-branching, BranchSix.degreeSixBranching_of_KY: CONDITIONAL on the hypothesis KostochkaYanceySix (a density inequality for 6-critical non-Ore graphs, taken from the literature and not proved in the package), every K6-free graph of maximum degree at most 6 with no 5-colouring has a degree-6 vertex with at least three degree-6 neighbours. (6) fractional-colouring, FractionalNine.fractional_nine: CONDITIONAL on the hypothesis MinimalSeparation (the conclusion of Edwards-King Lemma 7 for a minimum counterexample, not proved in the package), every K9-free graph of maximum degree at most 9 has a fractional colouring of total weight at most 9 - 22630/112121; fractional_separated proves the same bound unconditionally for graphs in which every vertex outside an 8-clique has at most one neighbour in it.",
+  "depends": [
+   "k7-minimum-order-external-verified-2026-12-21"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner: Konigsberg branch check-cvlessis-k6, commit 5bf2bbf, workflow 'check external proofs (21 December branches)', run 50877599363, six jobs, all succeeded. Commits fetched by hash: ee194c6 (39,567 lines), cf5cd81 (62,471), 39fe3de (1,822), af8f898 (2,214), ab44ed0 (1,961), f500b6d (3,075). Source scans: no sorry, axiom, native_decide, unsafe, extern, eval or IO; tactic macros and local notations only. Their Audit.lean and our restatements of (1), (2), (3) in Mathlib terms: axioms propext, Classical.choice, Quot.sound. Their verify.sh was not run.",
+  "notes": "Verification of the Lean statements only. Not checked: that the two external hypotheses match the published statements they are named after; novelty. For (3) a quick web search found the bound alpha > n/Delta of Albertson, Bollobas and Tucker and no statement of n/(Delta-1); that is not a literature check. For (6), Edwards and King's own bound at Delta = 9 is about 8.869 (read from a machine summary of arXiv 1206.2384). None of the six excludes an 8-clique or largest clique 7. The branches are not merged into main."
  }
 ]

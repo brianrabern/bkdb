@@ -1320,9 +1320,10 @@ them.
 - **`exists_low_clique`.** Hence there is a minimum-order counterexample G′ ⊇ G on the same vertices in which
   any two vertices of degree at most 8 are adjacent (induction on the number of non-adjacent pairs).
 
-Argued from these, not in Lean: in the normal form the vertices of degree 8 form a clique, which has at most
-eight vertices, and eight would be an 8-clique whose vertices each have one outside neighbour, against
-`low_unique` (this uses minimum degree 8). So **at most seven vertices have degree 8, all others degree 9.**
+- **`low_card_le_seven`, `exists_nearly_regular`** (added at `4bd752c`, run 50879234364). In the normal form the
+  vertices of degree 8 form a clique; eight of them would be an 8-clique whose vertices each have one outside
+  neighbour, against `low_unique`. So **at most seven vertices have degree 8 and all others have degree 9**
+  (`eight_le_degree`: every degree is at least 8).
 
 ### 25(d). What is left for "no 8-clique", and why it is of a different kind (argued)
 
@@ -1359,3 +1360,41 @@ a reduction either. I have not found this case treated for small Δ; that is not
   are pairwise disjoint; normal form with the degree-8 vertices forming a clique.
 - Open: no 8-clique at minimum order (case of 25(d).2, plus the reducible patterns of 25(d).1 not written);
   no minimum-order counterexample with largest clique 7 (no route).
+
+## 26. Six external branches of 21 December, checked on our runner
+
+Pushed to `brianrabern/bkdb` at 08:42 PST by the collaborator, one commit each, each an independent Lean package
+(Lean 4.37.0, Mathlib v4.37.0). Built at fixed commits on a clean runner: Konigsberg `5bf2bbf`, workflow
+`check external proofs (21 December branches)`, run 50877599363. **All six build; axioms `propext`,
+`Classical.choice`, `Quot.sound`; no `sorry`.** Source scans found tactic macros and local notations only. Their
+`verify.sh` was not run. The branches are not merged into `main`.
+
+| Branch (commit) | Lean lines | Statement, as Lean has it | Conditional? |
+|---|---|---|---|
+| `k8-disjoint-six` (`ee194c6`) | 39,567 | Fewest vertices: every 8-clique Q has a 6-clique disjoint from Q. | no |
+| `k7-edge-maximum` (`cf5cd81`) | 62,471 | Fewest vertices, then most edges: a 7-clique Q of degree-9 vertices, inside an 8-clique or with every outside vertex adjacent to at most three of Q. | no |
+| `sharp-independence` (`39fe3de`) | 1,822 | D ≥ 9, maximum degree ≤ D, no K_D: n ≤ (D − 1)·α. Sharp (K_{D−1}); fails at D = 8 (C₅ with triangles). | no |
+| `linear-critical-count` (`af8f898`) | 2,214 | Vertex-critical 9-chromatic, maximum degree ≤ 9: at least 5n/5304 vertex sets induce vertex-critical 8-chromatic subgraphs. | no |
+| `degree-six-branching` (`ab44ed0`) | 1,961 | K₆-free, maximum degree ≤ 6, no 5-colouring: a degree-6 vertex with three degree-6 neighbours. | **yes**: a density inequality of Kostochka–Yancey is a hypothesis |
+| `fractional-colouring` (`f500b6d`) | 3,075 | K₉-free, maximum degree ≤ 9: fractional chromatic number ≤ 9 − 22630/112121 ≈ 8.798. | **yes**: the conclusion of Edwards–King Lemma 7 is a hypothesis; unconditional when every vertex outside an 8-clique has at most one neighbour in it |
+
+For (1), (2), (3) our own restatement in Mathlib terms is proved from their theorem in the same run. For (5) and
+(6) the external hypothesis was printed and read; whether it matches the published statement was not checked.
+
+**Where they sit.**
+
+- *On the two open boxes.* `k8-disjoint-six` is a constraint on a minimum counterexample with an 8-clique, not
+  an exclusion. `k7-edge-maximum` is the first structural result for largest clique 7: a 7-clique of degree-9
+  vertices with at most three contacts from any outside vertex. Its normal form (most edges) contains ours
+  (§25(c)); its `eight_unique_low` is our `low_unique`. Neither excludes anything yet.
+- *Off the critical path, of independent interest.* The independence bound is the independence-number form of
+  the conjecture for every Δ ≥ 9, unconditional. A quick web search found α > n/Δ (Albertson, Bollobás, Tucker)
+  and no statement of n/(Δ − 1); that is not a literature check. The fractional bound would improve Edwards and
+  King's ≈ 8.869 at Δ = 9 (their value read from a machine summary of arXiv 1206.2384).
+- *Use for us.* `le_one_of_eight` (§25) is the 8-clique hypothesis of their `fractional_separated`, for a
+  minimum BK9 counterexample. The 8-clique proof works with "contact sets" of the clique; with "at most one
+  neighbour" these are disjoint pairs, which may shorten or extend it. Not examined.
+
+**Literature note (from a web search this session, not read).** arXiv 2611.05423 (L. Chen, 2026) claims the
+conjecture for all Δ ≥ 750 by a probabilistic argument with computer-checked numerical bounds; the earlier
+thresholds it cites are 10¹⁴ (Reed) and about 5.3 × 10⁶. It does not touch small Δ.
