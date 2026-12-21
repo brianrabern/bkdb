@@ -1049,15 +1049,28 @@ the start of every job on the runner.
 - The five cases on the GitHub runner (Konigsberg `check-cvlessis-k6`, commit `c2f9e36`, workflow "bundle
   search", run 50738888614): k0 = 1, 2, 3, 5 **no bundle** (3962, 1688, 290, 3967 candidates; 161, 105, 3, 768 s);
   k0 = 4 was still running when this was written (it is covered by the whole-problem run).
+  *Added 21 December:* k0 = 4 finished, **no bundle** (3342 candidates, 879 s). All five cases are refuted on the
+  runner, independently of the whole-problem run.
 
 For the record: at n = 11 there are 13,904 patterns of edges between Q and A₀ up to permuting Q that pass the
 type filters, against 182 at n = 10; the per-pattern method was not used there.
 
-### 22(c). n = 12: started
+### 22(c). n = 12: three of five cases refuted, two undecided
 
-Same run on the runner: k0 = 3 **no bundle** (2536 candidates, 389 s); k0 = 1, 2, 4, 5 running when this was
-written, with a limit of about five and a half hours each. The results are in the job logs of run 50738888614
-(lines beginning `RESULT`; a bundle, if found, is printed on a line beginning `EDGES`).
+Run 50738888614 (finished 21 December, 11:21 UTC):
+
+| case | outcome | candidates | time |
+|---|---|---|---|
+| k0 = 1 | **no bundle** | 10,452 | 18,004 s |
+| k0 = 2 | **no bundle** | 6,725 | 13,760 s |
+| k0 = 3 | **no bundle** | 2,536 | 389 s |
+| k0 = 4 | **not decided** (time limit) | 9,392 | 19,504 s |
+| k0 = 5 | **not decided** (time limit) | 12,471 | 19,507 s |
+
+No job printed a bundle. The two undecided cases are the ones in which some outside vertex sees four or all five
+clique vertices; they say nothing either way. They have been split by the second row of the Q–A₀ matrix into 15
+smaller cases (6 for k0 = 5, 9 for k0 = 4; `scripts/bundle_flat.py n - tlimit k0 r1`) and started again:
+Konigsberg `check-cvlessis-k6`, commit `20f6b17`, run 50796189732, same limit per case.
 
 ### 22(d). What it means
 
