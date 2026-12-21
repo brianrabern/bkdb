@@ -1,0 +1,692 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\definecolor{ink}{RGB}{23,73,102}
+\hypersetup{pdftitle={Six-cliques in graphs of chromatic number and maximum degree nine}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}{Claim}[section]
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\del}{\setminus}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\refpaper}[2]{\href{#1}{#2}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries Six-cliques in graphs of chromatic number\\[3pt] and maximum degree nine\par}
+\end{center}
+\begin{abstract}
+Every finite simple graph of maximum degree at most nine with no six-clique
+admits a proper eight-colouring. We split the graph into two parts with
+palettes of five and three colours, leaving one vertex uncoloured. Exchanges
+on the three-colour side produce a five-colour obstruction whose removable vertices have degree at
+most six and whose removable vertices of degree six induce a matching and
+isolated vertices.
+We prove that every such obstruction contains a six-clique by allowing
+hyperedges during induction. The accompanying Lean formalization proves
+the graph theorem for arbitrary finite vertex sets.
+\end{abstract}
+
+\section{The degree-nine bound}
+
+Write $\chi$, $\Delta$ and $\omega$ for chromatic number, maximum degree and
+clique number. All graphs are finite and simple.
+
+\begin{theorem}\label{thm:main}
+If $\Delta(G)\le 9$ and $G$ contains no $K_6$, then $\chi(G)\le 8$.
+In particular, $\chi(G)=\Delta(G)=9$ forces $\omega(G)\ge6$.
+\end{theorem}
+
+Borodin and Kostochka~\cite{BK} conjectured that $\chi=\Delta\ge9$
+forces a clique of order $\Delta$. At $\chi=\Delta=9$ their general bound
+gives a five-clique. Galindo and McDonald~\cite{GM}
+record this bound and study larger configurations under additional hypotheses. The bound $\omega\ge\Delta-3$ of Cranston and Rabern~\cite[Theorem~1]{CR}
+assumes $\chi\ge\Delta\ge13$. At nine their Theorem~3 gives $\Delta-4$,
+which Theorem~\ref{thm:main} improves by one. The cases
+$\omega=6,7,8$ of the degree-nine conjecture remain outside this theorem.
+
+\paragraph{Conventions.}
+It will be useful to allow a finite hypergraph $J$ with distinct edges of
+size at least two. A colouring gives every edge at least two colours.
+$J[U]$ keeps exactly the edges contained in $U$, so deleting a vertex
+discards all its incident edges. If a reduction produces duplicate edges, we keep one copy. Degree counts all incident edges. Adjacency,
+neighbourhoods and cliques use only \emph{ordinary} edges, those of size
+two. We write $X+v$ and $X-v$ for adjoining and removing a vertex.
+A set is independent if it contains no edge. We say that one vertex sees another if they are adjacent.
+
+Suppose $J$ has no $k$-colouring. A vertex $v$ is \emph{removable} if
+$J-v$ has one. In any such colouring each colour must be blocked at $v$
+by an edge whose other members all have that colour. Hence $d_J(v)\ge k$.
+We call a removable vertex \emph{low} at degree $k$ and \emph{high} at
+degree $k+1$, always relative to the current palette and hypergraph.
+
+\begin{lemma}[Changing the omitted vertex]\label{lem:low}
+Every other member of every edge through a low vertex is removable.
+More generally, if only one edge blocks a given colour at a removable
+vertex, each other member of that edge is removable.
+\end{lemma}
+\begin{proof}
+Give the omitted vertex the indicated colour and omit any other member
+of the unique blocking edge. This removes the only possible monochromatic
+edge. At a low vertex the $k$ blocking edges exhaust its degree.
+\end{proof}
+
+\begin{lemma}[Five colours]\label{lem:five}
+Let $J$ have no five-colouring and at least one removable vertex.
+Suppose every removable vertex has degree at most six, and every high
+vertex has at most one high neighbour. Then $J$ contains an ordinary $K_6$.
+\end{lemma}
+
+We first deduce Theorem~\ref{thm:main} from Lemma~\ref{lem:five}.
+Section~\ref{sec:four} proves the four-colour lemma needed for the
+induction in Section~\ref{sec:five}. Hyperedges arise when a deleted
+subgraph can be replaced by the single condition that its exterior
+contacts receive at least two colours.
+
+\section{From eight colours to five}\label{sec:graph}
+
+\subsection{An optimal partition}
+Assume the theorem fails. Replace $G$ by an induced subgraph minimal
+under vertex deletion with no eight-colouring. A \emph{hole} $h$ is an
+omitted vertex. Partition the other vertices into a five-colourable set
+$A$ and a three-colourable set $R$, using disjoint palettes. Such a
+partition exists by minimality. Among all choices of $h,A,R$ minimise
+\[
+             \e(A)+\e(R)-2\card{A},
+\]
+where $\e(X)$ counts edges induced by $X$.
+
+Let $X$ be either part and $k$ its palette size. The hole sees all $k$
+colours in every colouring of $X$. If it has exactly $k$ neighbours in
+$X$, any one of them, say $u$, can become the hole by giving its colour
+to $h$. The change in cost is $k-1-d_X(u)$. Optimality makes this
+nonnegative, while the new hole needs $d_X(u)+1\ge k$ neighbours on
+that side. Equality propagates through the component of $h$ in $G[X+h]$.
+This component is $k$-regular and has no $k$-colouring, since all other
+components can be coloured by restriction. By Brooks' theorem~\cite{Br}
+it is $K_{k+1}$, as $k\ge3$.
+
+Equality on $A$ would give a six-clique. The degree bound therefore forces
+\[
+                   d_A(h)=6,\qquad d_R(h)=3 .
+\]
+A \emph{state} is the ordered pair $(J,R)$ obtained from an optimum by
+putting $J=A+h$. We identify vertex sets with their induced graphs where
+convenient. The graph on $J$ has no five-colouring, and $h$ is removable.
+For any removable $y$ of $J$, the partition with hole $y$ and sides
+$J-y,R$ changes the cost by $6-d_J(y)$. Thus $5\le d_J(y)\le6$, and
+every high $y$ can serve as the hole at the same optimum.
+
+For such a $y$, write $A=J-y$. Its neighbours in $R$ form a triangle
+component $P$ of $R$. The \emph{mark} $Q=P+y$ is a four-clique with no
+edges to $T=R\del P$. Every $p\in Q$ can be the hole with $A$ fixed,
+since $Q-p$ replaces $P$ at the same cost. In particular every member
+of $Q$ has six neighbours in $A$. A departure by $p$ gives the state
+\[
+                  (A+p,\ T\cup(Q-p)).
+\]
+We next restrict departures so that the successive triangles remain
+inside a small clique.
+
+\subsection{Witnesses and permitted departures}
+A \emph{witness against $p$} is a vertex outside $Q$ adjacent to exactly
+$Q-p$ on $Q$. Every witness is in $A$. In a five-colouring of $A$ the
+six neighbours there of each $z\in Q$ use all five colours, one twice.
+
+\begin{claim}\label{cl:wit}
+At each of its neighbours in $Q$, a witness supplies the repeated colour.
+There are at most two witnesses.
+\end{claim}
+\begin{proof}
+Suppose a witness $u$ against $p$ uniquely supplies its colour at $z$.
+Then $d_A(u)\ge4$, since otherwise one could recolour $u$ and use its
+former colour at $z$. Also $d_T(u)\ge3$. Indeed, if some colour of the
+three-colour palette is absent from its neighbourhood in $T$, give that
+colour to $u$ and $p$, the other two colours to $Q\del\{z,p\}$, and the
+old colour of $u$ to $z$. This works since $u$ misses $p$ and $Q$ has
+no edges to $T$. The inequalities would give $d_G(u)\ge4+3+3=10$.
+Finally, the four members of $Q$ have eight incidences with suppliers
+of a repeated colour. Each witness accounts for three.
+\end{proof}
+
+Permit a departure by any $p$ having no witness against it. In addition,
+suppose $Q$ has a unique common neighbour $t$ outside $Q$ and there are
+witnesses $u,v$ against distinct $p,q$, respectively. Permit $p$ if $u$
+misses $t$, and permit $q$ if $v$ misses $t$.
+
+\begin{claim}\label{cl:permission}
+At least two departures are permitted. If $Q$ has a unique common
+neighbour, at least three are permitted.
+\end{claim}
+\begin{proof}
+Only the additional rule needs justification. In every five-colouring of
+$A$, the witnesses $u,v$ have a common colour $c$ by
+Claim~\ref{cl:wit} at a shared neighbour on $Q$. In particular they are
+nonadjacent. Neither can change colour alone. Each therefore has at
+least four neighbours in $A$ and at most two in $T$.
+
+If either has fewer than two neighbours in $T$, fix a three-colouring
+of $T$. We can give $u,v$ distinct available colours from this palette,
+since one has at least two choices and the other has at least one.
+Give these same colours to $p,q$, respectively, and the third colour to
+one more member of $Q$. The last member can take $c$ since $u,v$ were
+its only suppliers. This is impossible. Thus both witnesses have exactly
+four neighbours in $A$ and two in $T$.
+
+If $t$ sees both, fix the colouring of $A$ off the path $u,t,v$.
+Before imposing the two path edges each vertex has at least two
+available colours. For $t$ this follows from its four neighbours in $Q$
+and two on the path. Each choice at $t$ must leave identical singleton
+lists at the ends, as every extension gives equal colours there.
+Taking two choices at $t$ shows that all three lists are the same pair.
+Swap these two colours along the path. Among the neighbours of $p$ only
+$v,t$ have changed colours. The repeated colour at $p$ was supplied by
+$v$, so the former colour of $t$ was unique. Now $v$ supplies this unique
+colour, contradicting Claim~\ref{cl:wit}.
+\end{proof}
+
+\subsection{Persistence of a triangle}
+Follow the triangle $Q-p$ after a permitted departure, replacing it by
+the new triangle whenever it participates in a move. Other moves leave
+it intact. At the next visit let the mark be $Q'=(Q-p)+z$.
+
+\begin{claim}\label{cl:persist}
+If $z\ne p$, then $Q\cup Q'$ is a five-clique and $p$ is the unique
+common neighbour of $Q'$.
+\end{claim}
+\begin{proof}
+If $z$ misses $p$, then $z$ witnesses against $p$. The additional
+rule must have applied, and $z=u$ in its notation. Now $p,t$ are
+adjacent witnesses against $u$ on $Q'$. Two witnesses have equal colours
+in every colouring of the five-colour side, a contradiction.
+
+Thus $zp$ is an edge. A second common neighbour of $Q'$ would have to
+miss $p$ to avoid a six-clique. It would witness against $p$ on $Q$.
+In that case the additional rule applied and $z=t$ by uniqueness for
+$Q$. The sole witness against $p$ misses $t$, so cannot see all of $Q'$.
+\end{proof}
+
+After the first change of mark, every subsequent change uses the unique
+common neighbour of the current mark. All marks on this walk therefore
+stay in the same five-clique.
+
+\subsection{The reference state}
+Form the finite directed graph of states and permitted moves. Fix
+$(J_0,R_0)$ in a terminal strongly connected component. In that component
+choose $(J,R)$ maximising $\card{J\cap R_0}$. Take any high $y$ in $J$
+and its mark $Q$. Make a permitted move there, travel to the reference
+state, and return to $(J,R)$. Such paths exist since the component is
+terminal and strongly connected.
+
+Track the triangle from the first move. At the reference state it is
+a triangle component $D$ of $R_0$. Either $D\subset Q$, in which case
+put $S=Q$, or all the marks lie in a five-clique $S$ containing $Q\cup D$.
+In the second case $Q$ itself has a unique common neighbour. Indeed,
+on returning, the tracked triangle and $Q-y$ intersect since they are
+three-subsets of $S$. They are components of $R$ and so coincide.
+Visit the original mark $Q$ once more using $y$. Uniqueness now follows
+from Claim~\ref{cl:persist} at the last change, which exists since
+$D\not\subset Q$.
+
+If $y\notin R_0$, in the first case $Q$ contains three members of $R_0$
+and has at least two permitted departures. In the second it contains
+at least two members of $R_0$ and has at least three permitted departures.
+Either way some permitted $p\in R_0$ could replace $y$ in $J$, improving
+the maximum. Hence every high lies in $R_0$.
+
+Since $S$ is a clique containing the component $D$, we have
+$S\cap R_0=D$. Thus $y\in D$ and all its high neighbours are also in
+$D$. But $S$ contains $Q-y\subset R$, leaving at most two members of
+$S$ in $J$. Every high therefore has at most one high neighbour in $J$.
+Lemma~\ref{lem:five} gives the forbidden six-clique. This proves
+Theorem~\ref{thm:main} subject to that lemma.
+
+\section{The four-colour obstruction}\label{sec:four}
+
+Let $O_5$ consist of a triangle $T$, a four-clique $F$ and two
+nonadjacent vertices $x,y$. Both see all of $T$. Partition $F$ into two
+pairs, joining $x$ to the first and $y$ to the second. These are all
+its edges. In any putative four-colouring the triangle forces $x,y$ to have the
+same colour, leaving only three colours for $F$. Deletion of any vertex
+permits four colours. If a vertex of $T$ is deleted, use distinct colours
+at $x,y$ and put each colour on the opposite pair of $F$ once. If a
+vertex of $F$ is deleted, give $x,y$ a common colour. If $x$ or $y$ is
+deleted, give the survivor the colour of a non-neighbour in $F$.
+
+\begin{lemma}[Four colours]\label{lem:four}
+Let $L$ have no four-colouring and at least one removable vertex.
+Suppose its removable vertices have degree at most five and no two
+highs are adjacent. Then $L$ contains an ordinary $K_5$ or has an
+$O_5$ component consisting solely of ordinary edges.
+\end{lemma}
+
+The ordinary vertex-critical case belongs to the theory of Kostochka,
+Rabern and Stiebitz~\cite{KRS}. We give the argument for hypergraphs,
+where the degree condition is imposed only at removable vertices.
+The return to a component below adapts the partition argument of
+Rabern~\cite[Section~2]{R}.
+
+\subsection{Tight sides are odd cycles}
+Take a counterexample of minimum order. Leave a hole $h$ and choose
+two two-colourable sides $A,B$ minimising the total number of edges
+contained in the sides. This is possible by splitting a four-colouring
+after a removable deletion. For each side $U$, at least two edges
+through $h$ have all other members in $U$, or we could extend a
+two-colouring to $U+h$. The hole is removable and has degree at most
+five, so at least one side is \emph{tight}, with exactly two such edges.
+
+For a tight side $U$, the two edges through $h$ in $L[U+h]$ have
+nonempty disjoint remainders. In every two-colouring of $U$ they block
+different colours. Any member $u$ of either remainder can become the
+hole. The cost changes by $1-d_{L[U]}(u)$, since exactly one of the
+two edges survives the exchange. The new hole needs two incidences
+in $U+h$, giving $d_{L[U]}(u)\ge1$. Optimality forces equality. Thus
+the component through $h$ is 2-regular and remains tight with any of
+its vertices omitted. It has no two-colouring, since the rest of
+$L[U+h]$ has one.
+
+To see that the component is an ordinary odd cycle, form the dual
+multigraph with one vertex per hyperedge and one edge per original
+vertex joining its two incident hyperedges. It is connected, loopless
+and of minimum degree at least two. We seek an edge-colouring with two
+colours, both present at every vertex. If there are odd degrees, join
+one new vertex to all odd-degree vertices and alternate colours around
+an Euler tour starting at the new vertex. At every old vertex the visits
+pair the edges into opposite colours. A vertex losing an added edge had
+at least two such pairs, so both colours remain. If all degrees are even
+and some degree is at least four, start the alternating tour there.
+Even when its first and last edges have the same colour, an internal
+visit supplies both. Either construction two-colours the original
+component. Consequently all dual degrees are two, so all original
+edges are ordinary and the component is an odd cycle.
+
+\subsection{The first return}
+Call this cycle the mark. Its vertices are removable with respect to
+four colours, since each can serve as the hole. Every mark has adjacent
+lows, as no two highs are adjacent and the cycle is odd. Making a low
+the hole leaves exactly two incidences available on the opposite side,
+so that side too is tight. Both marks at this hole are ordinary cycles,
+accounting for all four of its incident edges.
+
+View the hole as part of the current marked component. A move transfers
+a low vertex from this cycle to the other side, leaving a path and
+completing a path on the other side to an odd cycle. Indeed, make that
+low vertex the hole as above, then view it as belonging to the opposite
+mark. Each path is a whole component on its side. Keep the component
+labels attached to the sides, unchanged when a path becomes a cycle or
+vice versa. Components elsewhere are unchanged because each transfer
+uses only the four ordinary edges just described.
+
+At every step choose a low vertex with a low neighbour on the mark,
+different from the vertex that just arrived. The ends of an edge joining two
+lows provide a choice. Write $C_i$ for the successive marked cycles
+and $x_i$ for the vertex leaving $C_i$. Stop when $C_{t+1}$ first
+repeats a label, say that of $C_s$. Put
+\[
+            C=C_s,\qquad x=x_s,\qquad y=x_t,\qquad P=C_t-x_{t-1}.
+\]
+The path $C-x$ stays unchanged until $y$ closes it. Its ends $z,z'$
+are the neighbours of $x$ on $C$, with $z$ chosen low. The path $P$
+was already a component on the opposite side at time $s$, since its
+label is first visited at $t$. We have $y\in P$ by the rule against sending the arrival straight back, and $y$ sees $z,z'$.
+
+Instead send $z$ at time $s$. Since it sees $y$, it must complete $P$.
+Thus $y$ is an end of $P$. Now $y$ can be sent back, and must complete
+$C-z$ since it sees $z'$ there. For clarity, let $r$ be the neighbour
+of $y$ along $P$. In the original walk the four neighbours of $y$ were
+\[
+                     z,\quad z',\quad r,\quad x_{t-1}.
+\]
+In the alternative walk $z,r$ are its neighbours on $P+z$. The remaining
+two, $z',x_{t-1}$, must be the ends of $C-z$. One end is $x$, so
+$x_{t-1}=x$ and $z'$ is the other neighbour of $z$ on $C$. Hence $C$
+is a triangle. As $x$ sees $y$, the original move of $x$ already
+completed $P$. No label had repeated before $t+1$, so $t=s+1$.
+
+Let $b$ be the other end of $P$. The alternative move showed that
+$z$ sees $y,b$, as well as $x,z'$. In the original walk just after
+$y$ returns, $z$ lies on the triangle $z,z',y$. It can therefore move
+to close the path $(P+x)-y$, since it sees $x$. The ends of that path
+are $x,r$, so $b=r$. Thus $P$ is the single edge $yb$.
+
+On the five vertices $x,z,z',y,b$, the three lows $x,z,y$ see all the
+others. If $z'b$ is present we have a five-clique. Otherwise $z',b$
+must both be high. Indeed, a low $z'$ could have completed $P$ by its
+edge to $y$, forcing adjacency to $b$. A low $b$ on $P+x$ could
+complete $C-x$ by its edge to $z$, forcing adjacency to $z'$.
+This gives precisely a five-clique with one missing edge.
+
+\subsection{Identifying the nonadjacent pair}
+Denote the nonadjacent highs by $p,q$ and the three universal lows by
+$T$. Each low has its four incidences accounted for. The exterior of
+these five vertices has a four-colouring by restriction after a removable
+deletion in $T$. Each of $p,q$ has two incidences left. If an edge
+contains both, there are at most three distinct constraints on a common
+colour for $p,q$. Each forbids at most one colour, since there is no
+ordinary edge $pq$. A common colour then leaves three for $T$, a
+contradiction.
+
+Remove $T$ and identify $p,q$ to a vertex $v$. A four-colouring would
+lift by giving $p,q$ the colour of $v$ and completing $T$. The new
+vertex is removable by exterior colourability and has degree at most
+four, hence exactly four. Every other removable deletion lifts by the
+same extension. Degrees have not increased, and any new ordinary
+adjacency involves $v$, a low. The smaller hypergraph satisfies
+Lemma~\ref{lem:four}'s hypotheses.
+
+Every ordinary neighbour of $v$ is removable by Lemma~\ref{lem:low}.
+It is low, since its original neighbour $p$ or $q$ was high.
+An $O_5$ component cannot contain $v$, as every degree-four vertex
+in $O_5$ has a degree-five neighbour. An obstruction avoiding $v$
+would already occur in the colourable exterior. By minimality a
+five-clique therefore contains $v$. All four other members are low,
+also in $L$, and the four incidences at $v$ come from distinct ordinary
+edges, two at each of $p,q$. Undoing the identification gives exactly
+an $O_5$ component with no incidence left over. This proves
+Lemma~\ref{lem:four}.
+
+\section{Proof of the five-colour lemma}\label{sec:five}
+
+Suppose $J$ is a counterexample to Lemma~\ref{lem:five} of minimum
+order. Thus $J$ has no ordinary six-clique. Unless a four-colour
+palette is specified, low and high in this section refer to removability
+in $J$ for five colours.
+
+\subsection{Choosing the fifth colour}
+Choose an independent set $X$ such that, with $U=V(J)\del X$, the
+hypergraph $L=J[U]$ admits four colours after a single deletion.
+Such a set exists by taking one colour class after a removable deletion
+in $J$. The hypergraph $L$ itself has no four-colouring. Call an edge
+\emph{active} if its size is at least three and exactly one of its
+members lies in $U$. Optimise in the following order.
+\begin{enumerate}
+\item Maximise $\card X$.
+\item Maximise the number of highs in $X$.
+\item Minimise the number of active edges.
+\end{enumerate}
+Fix an optimum $X_0$. Among optima with exactly the same family of
+active edges as $X_0$, maximise $\card{U\cap X_0}$.
+
+If $v$ is removable for four colours in $L$, it is removable in $J$ by
+giving $X$ the fifth colour. Some edge $e$ through $v$ has
+$e-v\subseteq X$, since otherwise $v$ could join $X$ for a five-colouring.
+Consequently $d_L(v)\le5$. At equality $v$ is high in $J$, the edge $e$
+is unique and the other five incidences are in $L$.
+
+For any $w\in e-v$, exchange $v$ and $w$. The new set $(X-w)+v$ is
+independent because $e$ was the unique obstruction. The new complement
+can omit $w$ and use the four-colouring of $L-v$. This shows $w$ is
+removable in $J$ and, by the second maximum, high in $J$.
+If $e$ is a pair, $v$ has used its only possible high neighbour on $w$.
+If $e$ is larger, it stays active and no new edge can become active.
+Indeed, an edge other than $e$ gaining $v$ on the independent side
+was entirely in $U$, and an edge losing $w$ would have had to lie
+entirely in $X$ to become active. Thus the third priority preserves the
+whole active family. If $v\notin X_0$, activity of $e$ at $X_0$ places
+every $w\in e-v$ in $X_0$, contradicting the final maximum after the
+exchange.
+
+It follows that the four-removable vertices of degree five in $L$
+are pairwise nonadjacent. Those with a contact pair have no remaining
+high neighbour in $U$, and the others all belong to $X_0$.
+Lemma~\ref{lem:four} applies to $L$.
+
+\subsection{Replacing an \texorpdfstring{$O_5$}{O5} component}
+Suppose $L$ has an $O_5$ component $W$, with notation $T,F,x,y$ as
+in Section~\ref{sec:four}. A deletion making $L$ four-colourable must
+hit $W$. Since deleting any one vertex suffices within $W$, every
+member of $W$ is removable in $L$ and hence in $J$. The vertices $x,y$
+are high in $J$. Each has one further edge whose remaining members lie
+in $X$ and are high, by Section~4.1.
+
+Every member of $T$ is low in $J$, since it sees both $x$ and $y$.
+At most one member of $F$ can be high, since each sees one of $x,y$
+and all the other members of $F$. For each low of $T\cup F$, its
+unique incidence beyond the four ordinary edges in $W$ is an edge
+with all other members in $X$. Call these lows and $x,y$ the
+\emph{specified vertices}. Each has a unique exterior edge. Let
+$S\subseteq X$ be the union of the sets of other members of these
+edges. Each of the at least eight specified vertices contributes at
+least one incidence to $S$. We have $\card S\ge2$, since a sole contact
+would be a high neighbour of both $x$ and $y$.
+
+\begin{claim}\label{cl:extend}
+A five-colouring of the exterior $J-W$ extends across $W$ if $S$
+receives at least two colours. It also extends if any one vertex of
+$S$ has been deleted, without a condition on the remaining colours.
+\end{claim}
+\begin{proof}
+At each specified vertex the exterior edge forbids at most one colour.
+An edge lost to deletion forbids none. A possible exceptional vertex
+of $F$ has at most two further constraints. Neither can meet another
+member of $W$, since the incidences at every other member are fully
+accounted for.
+
+Suppose no extension works. First give $x,y$ a common available colour
+$c$. The triangle can take three distinct colours since each of its
+lists has size at least three. In $F$ the specified vertices have
+lists of size at least three and the exceptional one has size at least
+two. By Hall's theorem~\cite{Hall}, failure requires the union of all
+four lists to have size at most three. Thus all specified vertices of
+$F$ have the same three-list, and all forbid one exterior colour
+$d\ne c$. If $d$ were available at both $x,y$, we could use $d$
+instead of $c$, giving a specified vertex of $F$ four choices. Hence
+at least one of $x,y$ forbids $d$.
+
+Next give $x,y$ distinct available colours $a,b$. In $F$ each pair
+has a specified vertex. Their lists together contain all colours
+except possibly $d$, since the two pairs lose different colours
+$a,b$. Hall's condition holds, including for every proper subset by
+the list sizes. The triangle can fail only if its three lists coincide
+in a two-set. All three exterior edges at $T$ must then forbid a
+common colour $f\notin\{a,b\}$. If $f$ were available at either $x$
+or $y$, give it that colour and give the other a different available
+colour. The same argument colours $F$ and the triangle now has three
+choices at each vertex.
+
+Thus both $x,y$ forbid $f$, forcing $f=d$. Every specified vertex
+has an intact exterior edge with all other members coloured $d$.
+This contradicts either hypothesis of the claim.
+\end{proof}
+
+Replace $W$ by the single edge $S$ on the exterior, meaning that we
+add $S$ to $J-W$. By Claim~\ref{cl:extend} the resulting hypergraph
+$J'$ has no five-colouring. The exterior itself is colourable by
+restriction, so each member of $S$ is removable in $J'$. Every
+removable deletion in $J'$ lifts to one in $J$. For a deletion outside
+$S$ the edge $S$ is still present, and for a deletion in $S$ the
+second part of the claim applies. No degree increases, since each
+member of $S$ lost at least one incident edge.
+
+If $\card S=2$, each member had degree at most six in $J$ by lifting,
+and has degree at least five in $J'$. Thus each could have lost at
+most two incidences before gaining one. This contradicts the eight
+incidences just counted. Consequently no ordinary edge was added.
+Highs in $J'$ were high in $J$, so minimality yields a six-clique
+already present in $J$, a contradiction.
+
+\subsection{Replacing a five-clique with several contacts}
+We may now take an ordinary five-clique $Q$ in $L$. A deletion permitting
+four colours in $L$ must omit a vertex in $Q$. The other four members
+receive four distinct colours, and at most one further incident edge
+can block any of these colours a second time. By Lemma~\ref{lem:low}
+at least three of the four are removable in $L$. Among them one has
+degree four in $L$ by independence of its highs. Applying the lemma
+there shows that all five vertices are removable in $L$, and hence
+in $J$. At least three are low in $J$, since a clique has at most two
+highs under the matching hypothesis.
+
+Put $D=J-Q$. A five-colouring of $D$ exists by restriction. In any
+such colouring an edge meeting $Q$ in at least two vertices will be
+satisfied by distinct colours on $Q$. Edges meeting $Q$ in a single
+vertex each forbid at most one colour there. The five list sizes are
+therefore bounded below, in a suitable order, by
+\[
+                              4,\ 4,\ 4,\ 3,\ 3 .
+\]
+Hall's condition holds on every proper subset. As no colouring extends,
+some colour must be forbidden at every vertex of $Q$. In particular
+each low has exactly one edge beyond the clique edges, meeting $Q$
+only there. Let $S$ now be the union of their nonempty exterior parts.
+Every colouring of $D$ makes $S$ monochromatic.
+
+For $\card S\ge2$, form $J'$ by adding the edge $S$ to $D$. Again
+$J'$ has no five-colouring, each member of $S$ is removable, and
+degrees do not increase. Every removable deletion lifts. Outside $S$
+the new edge precludes a common forbidden colour. Inside $S$ at least
+one low gets all five colours, which also suffices by Hall's theorem.
+If $\card S\ge3$, the smaller hypergraph thus satisfies all hypotheses
+and has no six-clique, a contradiction.
+
+Let $S=\{w,z\}$. At least one of $w,z$ loses two or more incidences
+before gaining at most one, since at least three lows contribute.
+Hence the pair does not join two highs of $J'$. By minimality there
+is a six-clique in $J'$, necessarily using the new pair $wz$ which
+was absent in $J$. Write $F$ for the other four vertices. All six
+are removable in $J'$. Indeed, omit $w$. The other five members of
+the clique use distinct colours, and at least four can be omitted
+in turn by Lemma~\ref{lem:low}. Among them there is a low in $J'$,
+so the lemma reaches the entire clique. All six lift to removable
+vertices of $J$.
+
+Colour $J$ outside these six by restriction after omitting $w$.
+Besides their edges to $F$, the vertices $w,z$ together have at most
+four incidences. Since $wz$ was absent, each further edge through $w$ or $z$ avoiding
+$F$ forbids at most one common colour. Choose a common colour for $w,z$.
+Each member of $F$ already has five neighbours among the six vertices,
+leaving at most one further incidence. An edge meeting $F$ only there
+can forbid at most one of the remaining colours. At least one member is low
+in $J$ and has no further incidence. Thus among the remaining four
+colours the list sizes are at least $4,3,3,3$. Hall's theorem completes
+the colouring. Here and below, any additional edge containing two
+members of a clique is automatically satisfied by the distinct
+colours on that clique.
+
+\clearpage
+\subsection{The single contact}
+Finally let $S=\{w\}$. The vertex $w$ is adjacent to every low of
+$Q$ and is removable in $J$ by Lemma~\ref{lem:low}. Some $a\in Q$
+misses $w$ since there is no six-clique. This $a$ is high.
+Fix a five-colouring of $D-w$. At least three incidences of $w$ go
+to lows of $Q$, so at most three remain in $D$. There are at least
+two choices for $w$ in $D$.
+
+For each choice $c$ the common forbidden colour on $Q$ must be $c$,
+since the lows see $w$. Each of the two remaining edges at $a$ can
+forbid this matching colour for at most one choice. Indeed, an edge
+meeting $Q$ twice is irrelevant, and any other such edge has a fixed
+exterior member different from $w$, as $aw$ is absent. Thus there
+are exactly two choices. This forces three incidences at $w$ in $D$,
+degree six in $J$ and precisely three incidences meeting $Q$. Those
+are its three ordinary edges to the lows. Write $T$ for these lows
+and $a,b$ for the other two members of $Q$, both high and both
+nonadjacent to $w$.
+
+Remove $Q$ and replace $w$ by a vertex $v$ representing $w$ and $a$
+together. Keep the exterior edges, substituting $v$ for $w$. Also
+keep the edges at $a$ avoiding $T$ and $b$, substituting $v$ for $a$.
+No edge retained this way contains both $w$ and $a$. There are at
+most five incidences at $v$, three from $w$ and two from $a$.
+
+A colouring lifts by giving $w,a$ the colour of $v$, choosing for $b$
+a different colour avoiding at most two further prohibitions, and
+using the remaining three colours on $T$. Edges meeting both $a,b$
+are satisfied automatically. This also lifts each removable deletion
+other than $v$. The new vertex is removable by restriction to $D-w$,
+so has degree exactly five. All other degrees have not increased and
+every new ordinary adjacency involves this low vertex. By minimality
+there is a six-clique through $v$. Its five neighbours are removable
+by Lemma~\ref{lem:low}, hence removable also in $J$.
+
+All five retained incidences are therefore ordinary with distinct
+ends. In particular no two coalesced in the identification, and no
+edge from $a$ outside its four clique edges was discarded. Let $Y$ be the three exterior neighbours of $w$ and $Z_a$ the
+two of $a$. The set $Y\cup Z_a$ is a five-clique of $J$. Repeating
+with $b$ gives a five-clique $Y\cup Z_b$. At least two members of $Y$
+are low in $J$, since $w$ is high and the members of $Y$ are removable.
+A low in $Y$ already uses all five incidences on $w$ and the other
+members of $Y\cup Z_a$, so $Z_b=Z_a$. Each vertex of this common
+pair sees four vertices of the five-clique and also $a,b$. It is
+therefore high and has two high neighbours, a contradiction.
+This finishes Lemma~\ref{lem:five} and Theorem~\ref{thm:main}.
+\hfill$\square$
+
+\clearpage
+\section*{Formal verification}
+The accompanying Lean sources use Mathlib's \texttt{SimpleGraph},
+\texttt{CliqueFree} and \texttt{Colorable}. The declaration
+\texttt{BK9.K6Free.colorable\_of\_cliqueFree\_six} proves
+Theorem~\ref{thm:main} with the degree bound at each vertex. Its
+finite-set variant uses cardinalities of neighbourhoods.
+The four-colour and five-colour lemmas correspond to
+\texttt{BK9.Hyper.four\_colour} and \texttt{BK9.Hyper.hyperMatching}.
+The formal proof characterises the two-colour obstruction by its
+incidences and criticality, dispensing with the Euler-tour description
+in Section~3.1. Both arguments discard incident edges on deletion and
+merge duplicate edges after a reduction.
+
+\medskip
+\noindent
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\hline
+\textbf{Argument} & \textbf{Lean modules under \texttt{BK9}}\\[3pt]
+\hline
+\rule{0pt}{14pt}Optimal partition, Section~2.1 & \texttt{Brooks}, \texttt{Partition}\\
+Permitted moves, Sections~2.2--2.3 & \texttt{Witnesses}\\
+Choice of state, Section~2.4 & \texttt{Reference}\\
+Two-colour components, Section~3.1 & \texttt{Hypergraph}\\
+First return and identification, Sections~3.2--3.3 & \texttt{Return}, \texttt{FourColours}\\
+Fifth colour, Section~4.1 & \texttt{Selection}\\
+The $O_5$ reduction, Section~4.2 & \texttt{OreGraph}\\
+Exterior contacts, Sections~4.3--4.4 & \texttt{Contacts}, \texttt{FiveColours}\\
+\hline
+\end{tabular*}
+
+\medskip
+\noindent
+The root module specialises the five-colour lemma to ordinary graphs
+and combines it with the reference state. The verification script
+exports both forms of Theorem~\ref{thm:main} with their dependencies and
+checks them using Lean's kernel, Lean4Lean and Nanoda. The permitted
+axioms are propositional extensionality, classical choice and quotient
+soundness. These checks concern the formal declarations. The written
+proof can be read independently of the formalization.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BK} O.~V. Borodin and A.~V. Kostochka.
+\refpaper{https://landon.github.io/graphdata/Papers/borodin-kostochka.pdf}{On an upper bound of a graph's chromatic number, depending on the graph's degree and density}.
+\emph{J. Combin. Theory Ser. B} \textbf{23} (1977), 247--250.
+
+\bibitem{Br} R.~L. Brooks.
+\refpaper{https://doi.org/10.1017/S030500410002168X}{On colouring the nodes of a network}.
+\emph{Proc. Cambridge Philos. Soc.} \textbf{37} (1941), 194--197.
+
+\bibitem{CR} D.~W. Cranston and L. Rabern.
+\refpaper{https://doi.org/10.1137/130929515}{Graphs with $\chi=\Delta$ have big cliques}.
+\emph{SIAM J. Discrete Math.} \textbf{29} (2015), 1792--1814.
+\href{https://arxiv.org/abs/1305.3526}{arXiv:1305.3526}.
+
+\bibitem{GM} R. Galindo and J. McDonald.
+On graphs with chromatic number and maximum degree both equal to nine.
+\href{https://arxiv.org/abs/2408.12693}{arXiv:2408.12693} (2024).
+
+\bibitem{Hall} P. Hall.
+\refpaper{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives of subsets}.
+\emph{J. London Math. Soc.} \textbf{10} (1935), 26--30.
+
+\bibitem{KRS} A.~V. Kostochka, L. Rabern and M. Stiebitz.
+\refpaper{https://doi.org/10.1016/j.disc.2011.12.014}{Graphs with chromatic number close to maximum degree}.
+\emph{Discrete Math.} \textbf{312} (2012), 1273--1281.
+
+\bibitem{R} L. Rabern.
+\refpaper{https://doi.org/10.1016/j.disc.2013.01.007}{Partitioning and coloring graphs with degree constraints}.
+\emph{Discrete Math.} \textbf{313} (2013), 1028--1034.
+\href{https://arxiv.org/abs/1202.5855}{arXiv:1202.5855}.
+\end{thebibliography}
+\end{document}

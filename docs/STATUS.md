@@ -1,5 +1,9 @@
 # Borodin–Kostochka at Δ = 9: findings and status
 
+> **K₆ at every order.** The [Lean proof of M2](../proofs/k6-free/README.md) shows that
+> χ = Δ = 9 forces a six-clique. The [ledger](../claims.json) records the (5,3) proof
+> under `k6-at-9-five-plus-three` and the separate club argument under `K6-at-9`.
+
 > Snapshot of the Claude Doc "Borodin–Kostochka at Δ = 9: findings and status" (doc rev 30, last edited 2026-12-09), exported to Markdown on 2026-12-10. The live doc is <https://claude.ai/artifact/AQNWS5mDnpqd3K4PMfVfQt> (private to Brian). The proof-dependency diagram is only in the live doc. Statuses here are as of Dec 8; `claims.json` is the ledger.
 
 2026-12-08 · Brian Rabern

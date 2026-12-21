@@ -2,20 +2,24 @@
 
 Goal: every number we would put in a paper can be regenerated and re-checked from this repo with one command.
 
-**Start here:** `docs/STATUS.md` (findings, milestone ladder M0–M6, rules of evidence, known traps, plan) and
-`claims.json` (the ledger). Current headline (19 Dec 2026): for χ = Δ = 9 ⇒ K6 every link of the chain now has an
-argument or a computation (Lemma 9′ in three parts: 3-part clubs *argued*, path clubs *argued*, K2 clubs *computed*,
-189 club-local cases, one implementation), and none of it is a complete Lean proof, so the chain is *argued*, not *proved* (20 December: several of its
-lemmas are proved in Lean, some under explicit hypotheses; see `lean/README.md`); the
-7-mules-with-α ≤ 3 result is *computed*; full BK has no viable route.
+**K₆ at degree nine (M2).** Every finite simple graph of maximum degree at most nine
+with no K₆ is eight-colourable. In particular, χ = Δ = 9 forces a K₆.
+The [Lean proof and manuscript](proofs/k6-free/README.md) by cvlessis use a (5,3) partition.
+The [club argument](lean/README.md) uses a (3,3,2) partition and is still incomplete in Lean.
 
-    bash scripts/verify.sh            # ledger integrity + rebuild + AT certificate sample + tests (~20 s)
+See [the status and plan](docs/STATUS.md) and [the claims ledger](claims.json).
+The 7-mule classification for α ≤ 3 has status *computed*. Full BK remains open.
+
+    bash scripts/verify.sh            # ledger, database, certificates and tests
+    bash proofs/k6-free/verify.sh     # Lean build, axiom audit and three proof replays
+
+For the first Lean build, follow the [dependency setup](proofs/k6-free/README.md#reproduce-the-checks).
 
 | Doc | What |
 | --- | --- |
 | `docs/STATUS.md` | status, handoff and plan (start here) |
 | `docs/K6_REDUCTION.md` | the K6 reduction: Steps 1–3 and the statement of Lemma 9′ |
-| `docs/EXTERNAL_K6.md` | a complete Lean proof of K6 at Δ = 9 by another author (`cvlessis/bkdb`, `proofs/k6-free`): what it is, what was checked |
+| `docs/EXTERNAL_K6.md` | source and independent checks of the [K₆ proof](proofs/k6-free/) |
 | `docs/FOR_K6_FREE.md` | notes for that proof's author: Lean additions (`proofs/k6-free-additions/`), a reading for other degrees, an order bound, what is open |
 | `docs/TOWARD_BK9.md` | after K6: why that argument stops at K_{Δ−3}, what a published theorem gives for free, targets for K7 and K8 |
 | `docs/WAY_FORWARD.md` | One page: the plan after the K6 theorem (make the engine local; Cover(7) ends the conjecture) |

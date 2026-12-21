@@ -2,8 +2,7 @@
 
 **Source.** `github.com/cvlessis/bkdb`, folder `proofs/k6-free`, commit
 `a55194fa06f1c2565f0b5aa75189381d5938d78d` (author "Cheeto Fingers"; author date 19 December 2026,
-commit date 20 December 2026). The repository is a copy of this one with that folder added.
-It is not our work and is not copied here.
+commit date 20 December 2026). This repository now includes the author's [original proof package](../proofs/k6-free/) unchanged.
 
 **Statement** (`BK9.lean`, Mathlib's own vocabulary):
 

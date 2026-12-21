@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One command for everything the repo can currently re-check by itself (a few minutes).
+# Database checks. Run bash proofs/k6-free/verify.sh separately for the M2 Lean proof.
 #   bash scripts/verify.sh          ledger integrity, rebuild, AT certificates, unit tests
 #   bash scripts/verify.sh --full   also re-check every AT certificate (slower)
 # Long recomputations (7-mule search, path clubs, GR2 classes) are listed in research/README.md;
