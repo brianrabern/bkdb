@@ -33,6 +33,7 @@ Each package includes its own Lean sources and pinned dependencies.
 | `docs/FOR_ASTRA.md` | Brief for an outside prover: the open K7 target, what is proved, sub-targets O1 and O2, how output is checked |
 | `docs/K2_CLUB_LEMMA9P.md` | Lemma 9′ for K2 clubs: hand reduction + the 17,376-instance computation |
 | `docs/BK_K6_handoff_2026-11-08.md` | the Nov 8 step-by-step log of the K6 programme |
+| [Critical subgraphs](proofs/linear-critical-count/README.md) | Linear count for vertex-critical k-chromatic graphs of maximum degree at most k, for k ≥ 6 |
 | `research/README.md` | Oct–Nov research code and runs, and what is still missing from the repo |
 
 ## bkdb and Konigsberg
