@@ -17,6 +17,14 @@ which is the split a proof of `K₇` needs.
   6-colourable has six or seven neighbours in `A + h`, and with seven it is the hole of an optimal state.
 * `Opt.six_two_right`: there, every vertex that can be made the hole on the bipartite side is again a hole
   with seven neighbours in `A` and two on the bipartite side.
+* `tight_cycle`, `Opt.six_two_cycle`: there, the hole lies on an odd cycle inside `R + h` that is a
+  component of `G[R + h]`, and every vertex of the cycle is the hole of an optimal state with the same `A`.
+* `Opt.swap_le`, `Opt.six_two_exchange`: exchanging a vertex of `A` with a vertex of `R`; for a vertex `v`
+  with seven neighbours in `A` and a neighbour `u` in `R`, either `A - v + u` is not 6-colourable or `u`
+  has at least seven more neighbours in `A` than in `R`.
+* `k7_or_exact_triangle`: with Rabern's theorem at seven colours as a hypothesis (`RabernSeven`, not proved
+  here), `G` contains a `K₇` or every optimal `(6, 2)` state has three pairwise adjacent vertices of `A + h`
+  with exactly seven neighbours in `A + h` each.
 * `Opt.six_two_degIn_J_le`, `Opt.six_two_exists_crit` (no assumption on cliques): at an optimal `(6, 2)`
   state every vertex of `A + h` has at most seven neighbours there, and `A + h` contains a 7-critical set
   through the hole with all degrees six or seven.
@@ -242,7 +250,7 @@ theorem Opt.cross_le (ho : Opt G a r U h A R) {v : V} (hv : v ∈ A)
   have h2 := e2_insert (G := G) hvR
   omega
 
-theorem Feas.disjoint_left (hf : Feas G a r U h A R) : Disjoint (insert h A) R :=
+theorem Feas.disj_left (hf : Feas G a r U h A R) : Disjoint (insert h A) R :=
   disjoint_insert_left.mpr ⟨hf.notMem_right, hf.2.2.1⟩
 
 /-- **At an optimal `(6, 2)` state every vertex of `A + h` has at most seven neighbours in `A + h`**,
@@ -250,7 +258,7 @@ whether or not it can be made the hole.  (No assumption on cliques.) -/
 theorem Opt.six_two_degIn_J_le (hU : Crit G 8 U) (hΔ : ∀ v, G.degree v ≤ 9)
     (ho : Opt G 6 2 U h A R) {v : V} (hv : v ∈ insert h A) : degIn G (insert h A) v ≤ 7 := by
   have hsum : degIn G (insert h A) v + degIn G R v ≤ G.degree v := by
-    rw [← degIn_union ho.1.disjoint_left]
+    rw [← degIn_union ho.1.disj_left]
     exact degIn_le_degree _ _
   have h9 := hΔ v
   rcases mem_insert.mp hv with rfl | hvA
@@ -310,6 +318,172 @@ theorem Opt.six_two_right (hU : Crit G 8 U) (hΔ : ∀ v, G.degree v ≤ 9) (hK 
     omega
   exact ⟨heq, ho', (ho'.six_two hU hΔ hK).1⟩
 
+/-- **A tight side at two colours is an odd cycle.**  Suppose `J` is not 2-colourable, `J - h` is, and
+every `v` with `J - v` 2-colourable has at most two neighbours in `J`.  Then the vertices `v` with `J - v` 2-colourable form an odd cycle through `h`,
+all of whose vertices have exactly two neighbours in `J` (so it is a component of `G[J]`).
+(The argument is the one of `tight_clique` in `proofs/k6-free`, with Brooks' theorem at two colours.) -/
+theorem tight_cycle {J : Finset V} {h : V} (hh : h ∈ J) (hJ : ¬ ColOn G J 2)
+    (hrem : ColOn G (J.erase h) 2)
+    (hopt : ∀ v ∈ J, ColOn G (J.erase v) 2 → degIn G J v ≤ 2) :
+    ∃ C ⊆ J, h ∈ C ∧ OddCycleOn G C ∧ (∀ v ∈ C, degIn G J v = 2) ∧
+      ∀ v ∈ C, ColOn G (J.erase v) 2 := by
+  classical
+  let C : Finset V := J.filter fun v => ColOn G (J.erase v) 2
+  have hCJ : C ⊆ J := filter_subset _ _
+  have hmem : ∀ v, v ∈ C ↔ v ∈ J ∧ ColOn G (J.erase v) 2 := fun v => mem_filter
+  have hdeg2 : ∀ v ∈ C, degIn G J v = 2 := by
+    intro v hv
+    obtain ⟨hvJ, hvc⟩ := (hmem v).mp hv
+    refine le_antisymm (hopt v hvJ hvc) ?_
+    by_contra hlt
+    exact hJ (colOn_of_degIn_lt hvc (not_le.mp hlt))
+  have hclosed : ∀ v ∈ C, ∀ u ∈ J, G.Adj v u → u ∈ C := by
+    intro v hv u hu hvu
+    exact (hmem u).mpr ⟨hu, colOn_erase_of_adj hJ ((hmem v).mp hv).2 (hdeg2 v hv).le hu hvu⟩
+  have hCnot : ¬ ColOn G C 2 := by
+    intro hC
+    have hrest : ColOn G (J \ C) 2 := by
+      refine hrem.mono ?_
+      intro x hx
+      obtain ⟨hxJ, hxC⟩ := mem_sdiff.mp hx
+      refine mem_erase.mpr ⟨fun e => hxC ?_, hxJ⟩
+      rw [e]
+      exact (hmem h).mpr ⟨hh, hrem⟩
+    have hall := colOn_union_of_no_edges hC hrest
+      (fun u hu v hv hvC huv => hvC (hclosed u hu v (mem_sdiff.mp hv).1 huv))
+    rw [union_sdiff_of_subset hCJ] at hall
+    exact hJ hall
+  have hcrit : Crit G 2 C :=
+    ⟨hCnot, fun v hv => ((hmem v).mp hv).2.mono (erase_subset_erase v hCJ)⟩
+  have hle : ∀ v ∈ C, degIn G C v ≤ 2 := fun v hv => (degIn_mono hCJ v).trans (hdeg2 v hv).le
+  have hge : ∀ v ∈ C, 2 ≤ degIn G C v := fun v hv => hcrit.le_degIn hv
+  have hodd : OddCycleOn G C := by
+    by_contra hO
+    by_cases hK : CliqueOn G C
+    · obtain ⟨v, hv⟩ := hcrit.nonempty
+      have h1 := hK.degIn_add_one hv
+      have h2 := hle v hv
+      have h3 := hge v hv
+      exact hO ⟨⟨1, by omega⟩, by omega, hcrit.connOn,
+        fun w hw => le_antisymm (hle w hw) (hge w hw)⟩
+    · obtain ⟨c, hc1, hc2⟩ := brooks_set hcrit.connOn (S := range 2) (by simpa using hle) hK hO
+      exact hcrit.1 ⟨c, fun v hv => mem_range.mp (hc1 v hv), hc2⟩
+  exact ⟨C, hCJ, (hmem h).mpr ⟨hh, hrem⟩, hodd, hdeg2, fun v hv => ((hmem v).mp hv).2⟩
+
+/-- **In a graph with no `K₇` the hole lies on an odd cycle of holes.**  At an optimal `(6, 2)`
+state there is an odd cycle `C` through the hole inside `R + h`, a component of `G[R + h]`, and
+every vertex of `C` is the hole of an optimal state with the same `A` and has seven neighbours in
+`A`. -/
+theorem Opt.six_two_cycle (hU : Crit G 8 U) (hΔ : ∀ v, G.degree v ≤ 9) (hK : G.CliqueFree 7)
+    (ho : Opt G 6 2 U h A R) :
+    ∃ C ⊆ insert h R, h ∈ C ∧ OddCycleOn G C ∧ (∀ v ∈ C, degIn G (insert h R) v = 2) ∧
+      ∀ v ∈ C, Opt G 6 2 U v A ((insert h R).erase v) ∧ degIn G A v = 7 := by
+  have hd := (ho.six_two hU hΔ hK).2.1
+  obtain ⟨C, hCJ, hhC, hodd, hdeg, hrem⟩ := tight_cycle (mem_insert_self h R)
+    (ho.1.not_colOn_right hU rfl)
+    (by rw [erase_insert ho.1.notMem_right]; exact ho.1.2.2.2.2)
+    (fun v hv hc => hd ▸ ho.degIn_right_le hv hc)
+  exact ⟨C, hCJ, hhC, hodd, hdeg, fun v hv =>
+    (ho.six_two_right hU hΔ hK (hCJ hv) (hrem v hv)).2⟩
+
+/-- Exchanging a vertex `v` of `A` with a vertex `u` of `R`. -/
+theorem Feas.swap (hf : Feas G a r U h A R) {v u : V} (hv : v ∈ A) (hu : u ∈ R)
+    (hA : ColOn G (insert u (A.erase v)) a) (hR : ColOn G (insert v (R.erase u)) r) :
+    Feas G a r U h (insert u (A.erase v)) (insert v (R.erase u)) := by
+  have huA : u ∉ A := fun h' => disjoint_left.mp hf.2.2.1 h' hu
+  refine ⟨hf.1, ?_, ?_, hA, hR⟩
+  · rw [← hf.2.1]
+    ext x
+    simp only [mem_union, mem_insert, mem_erase]
+    constructor
+    · rintro ((rfl | ⟨-, hx⟩) | (rfl | ⟨-, hx⟩))
+      · exact Or.inr hu
+      · exact Or.inl hx
+      · exact Or.inl hv
+      · exact Or.inr hx
+    · rintro (hx | hx)
+      · by_cases hxv : x = v
+        · exact Or.inr (Or.inl hxv)
+        · exact Or.inl (Or.inr ⟨hxv, hx⟩)
+      · by_cases hxu : x = u
+        · exact Or.inl (Or.inl hxu)
+        · exact Or.inr (Or.inr ⟨hxu, hx⟩)
+  · rw [disjoint_left]
+    intro x hx hx'
+    rcases mem_insert.mp hx with rfl | hxA
+    · rcases mem_insert.mp hx' with rfl | hxR
+      · exact huA hv
+      · exact (mem_erase.mp hxR).1 rfl
+    · rcases mem_insert.mp hx' with rfl | hxR
+      · exact (mem_erase.mp hxA).1 rfl
+      · exact disjoint_left.mp hf.2.2.1 (mem_erase.mp hxA).2 (mem_erase.mp hxR).2
+
+/-- The edges inside the two sides after exchanging `v ∈ A` with `u ∈ R`. -/
+theorem e2_swap {A R : Finset V} {v u : V} (hv : v ∈ A) (hu : u ∈ R) (hvR : v ∉ R) (huA : u ∉ A) :
+    (e2 G (insert u (A.erase v)) : ℤ) + (e2 G (insert v (R.erase u)) : ℤ)
+        + 2 * (degIn G A v : ℤ) + 2 * (degIn G R u : ℤ) + (if G.Adj u v then 4 else 0)
+      = (e2 G A : ℤ) + (e2 G R : ℤ) + 2 * (degIn G A u : ℤ) + 2 * (degIn G R v : ℤ) := by
+  have huA' : u ∉ A.erase v := fun h => huA (mem_erase.mp h).2
+  have hvR' : v ∉ R.erase u := fun h => hvR (mem_erase.mp h).2
+  have a1 := e2_insert (G := G) huA'
+  have a2 := e2_erase (G := G) hv
+  have a3 : degIn G (insert v (A.erase v)) u
+      = degIn G (A.erase v) u + if G.Adj u v then 1 else 0 :=
+    degIn_insert_of_notMem (notMem_erase v A)
+  rw [insert_erase hv] at a3
+  have r1 := e2_insert (G := G) hvR'
+  have r2 := e2_erase (G := G) hu
+  have r3 : degIn G (insert u (R.erase u)) v
+      = degIn G (R.erase u) v + if G.Adj v u then 1 else 0 :=
+    degIn_insert_of_notMem (notMem_erase u R)
+  rw [insert_erase hu] at r3
+  by_cases hadj : G.Adj u v
+  · have hadj' : G.Adj v u := hadj.symm
+    simp only [hadj, ↓reduceIte] at a3 ⊢
+    simp only [hadj', ↓reduceIte] at r3
+    omega
+  · have hadj' : ¬ G.Adj v u := fun h => hadj h.symm
+    simp only [hadj, ↓reduceIte] at a3 ⊢
+    simp only [hadj', ↓reduceIte] at r3
+    omega
+
+/-- At an optimum, an exchange that keeps both sides colourable does not lower the cost. -/
+theorem Opt.swap_le (ho : Opt G a r U h A R) {v u : V} (hv : v ∈ A) (hu : u ∈ R)
+    (hA : ColOn G (insert u (A.erase v)) a) (hR : ColOn G (insert v (R.erase u)) r) :
+    degIn G A v + degIn G R u + (if G.Adj u v then 2 else 0) ≤ degIn G A u + degIn G R v := by
+  have hvR : v ∉ R := disjoint_left.mp ho.1.2.2.1 hv
+  have huA : u ∉ A := fun h' => disjoint_left.mp ho.1.2.2.1 h' hu
+  have h1 := ho.2 _ _ _ (ho.1.swap hv hu hA hR)
+  have h2 := e2_swap (G := G) hv hu hvR huA
+  by_cases hadj : G.Adj u v
+  · simp only [hadj, ↓reduceIte] at h2 ⊢
+    omega
+  · simp only [hadj, ↓reduceIte] at h2 ⊢
+    omega
+
+/-- **The neighbours in `R` of a vertex with seven neighbours in `A`.**  At an optimal `(6, 2)`
+state let `v ∈ A` have seven neighbours in `A` and two in `R`, and let `u ∈ R` be one of the two.
+If `A - v + u` is 6-colourable, then `u` has at least seven more neighbours in `A` than in `R`. -/
+theorem Opt.six_two_exchange (ho : Opt G 6 2 U h A R) {v u : V} (hv : v ∈ A) (hu : u ∈ R)
+    (hadj : G.Adj u v) (h7 : degIn G A v = 7) (h2 : degIn G R v = 2)
+    (hA : ColOn G (insert u (A.erase v)) 6) : 7 + degIn G R u ≤ degIn G A u := by
+  have hvR : v ∉ R := disjoint_left.mp ho.1.2.2.1 hv
+  have hR : ColOn G (insert v (R.erase u)) 2 := by
+    have hlt : degIn G (insert v (R.erase u)) v < 2 := by
+      rw [degIn_insert_self]
+      have h3 : degIn G (insert u (R.erase u)) v
+          = degIn G (R.erase u) v + if G.Adj v u then 1 else 0 :=
+        degIn_insert_of_notMem (notMem_erase u R)
+      rw [insert_erase hu] at h3
+      simp only [hadj.symm, ↓reduceIte] at h3
+      omega
+    refine colOn_of_degIn_lt (v := v) ?_ hlt
+    rw [erase_insert (fun hm => hvR (mem_erase.mp hm).2)]
+    exact ho.1.2.2.2.2.mono (erase_subset u R)
+  have h := ho.swap_le hv hu hA hR
+  simp only [hadj, ↓reduceIte] at h
+  omega
+
 /-- **`K₇`, or a hole of type (7, 2).**  If every degree is at most nine and `G` is not
 8-colourable, then `G` contains a clique on seven vertices, or some 8-critical set has an optimal
 `(6, 2)` state whose hole has degree nine, seven neighbours in `A` and two in `R`. -/
@@ -325,5 +499,41 @@ theorem k7_or_seven_two (hΔ : ∀ v, G.degree v ≤ 9) (hno : ¬ G.Colorable 8)
     obtain ⟨U, -, hU⟩ := exists_crit univ hno
     obtain ⟨h, A, R, ho⟩ := exists_opt (a := 6) (r := 2) hU rfl
     exact ⟨U, h, A, R, hU, ho, ho.six_two hU hΔ hK⟩
+
+/-- **Rabern's theorem at seven colours, as a hypothesis.**  L. Rabern, *Partitioning and coloring
+with degree constraints* (arXiv 1202.5855, abstract, case `p = 1`): a vertex-critical graph with
+`χ ≥ Δ ≥ 4` in which the vertices of degree at least `χ` span no clique on more than `(χ + 1)/2 - 2`
+vertices is complete (or `O₅`).  At `χ = 7` the bound is 2: a 7-critical set with all degrees at most
+seven and no three pairwise adjacent vertices of degree seven is a `K₇`.  It is not proved here. -/
+def RabernSeven (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
+  ∀ F : Finset V, Crit G 6 F → (∀ u ∈ F, degIn G F u ≤ 7) →
+    (∀ x ∈ F, ∀ y ∈ F, ∀ z ∈ F, G.Adj x y → G.Adj y z → G.Adj x z →
+      degIn G F x = 7 → degIn G F y = 7 → degIn G F z = 7 → False) →
+    G.IsNClique 7 F
+
+/-- **`K₇`, or three pairwise adjacent vertices with seven neighbours in `A + h`** (given Rabern's
+theorem).  If every degree is at most nine and `G` is not 8-colourable, then `G` contains a `K₇`, or
+at every optimal `(6, 2)` state of some 8-critical set there are three pairwise adjacent vertices of
+`A + h` each with exactly seven neighbours in `A + h`. -/
+theorem k7_or_exact_triangle (hRab : RabernSeven G) (hΔ : ∀ v, G.degree v ≤ 9)
+    (hno : ¬ G.Colorable 8) :
+    (∃ Q : Finset V, G.IsNClique 7 Q) ∨
+      ∃ U : Finset V, Crit G 8 U ∧ ∀ (h : V) (A R : Finset V), Opt G 6 2 U h A R →
+        ∃ x ∈ insert h A, ∃ y ∈ insert h A, ∃ z ∈ insert h A,
+          G.Adj x y ∧ G.Adj y z ∧ G.Adj x z ∧ degIn G (insert h A) x = 7 ∧
+            degIn G (insert h A) y = 7 ∧ degIn G (insert h A) z = 7 := by
+  rcases Classical.em (∃ Q : Finset V, G.IsNClique 7 Q) with hQ | hQ
+  · exact Or.inl hQ
+  · right
+    rw [← colOn_univ_iff] at hno
+    obtain ⟨U, -, hU⟩ := exists_crit univ hno
+    refine ⟨U, hU, fun h A R ho => ?_⟩
+    obtain ⟨F, hFJ, -, hF, hdeg⟩ := ho.six_two_exists_crit hU hΔ
+    by_contra hcon
+    refine hQ ⟨F, hRab F hF (fun u hu => (hdeg u hu).2) ?_⟩
+    intro x hx y hy z hz hxy hyz hxz dx dy dz
+    have up : ∀ w ∈ F, degIn G F w = 7 → degIn G (insert h A) w = 7 := fun w hw dw =>
+      le_antisymm (ho.six_two_degIn_J_le hU hΔ (hFJ hw)) (dw ▸ degIn_mono hFJ w)
+    exact hcon ⟨x, hFJ hx, y, hFJ hy, z, hFJ hz, hxy, hyz, hxz, up x hx dx, up y hy dy, up z hz dz⟩
 
 end BK9.Split

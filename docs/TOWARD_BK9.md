@@ -608,3 +608,65 @@ Three ways on:
   colouring of the rest that §12(b) can force. For the lists "all of 8 colours except the two of the bipartite
   side" this is clear (F needs seven colours). Whether other forced lists always colour F is the question;
   nothing is known here.
+
+## 15. On Rabern's shoulders: his theorem is the closing lemma; the hole sits on a cycle of holes; the obstruction is a clique of exact vertices (20 December, night)
+
+K7 is still not proved. Step 1 of §14 is done in Lean, step 4 is replaced by a published theorem, and what is
+left has one form.
+
+### 15(a). Lean (`Split.lean`, run 50700474449, standard axioms)
+
+At an optimal (6,2) state (h, A, R) of an 8-critical set, Δ ≤ 9:
+* **No K7 ⇒ the hole lies on an odd cycle C inside R + h which is a component of G[R + h], and every vertex
+  of C is the hole of an optimal state with the same A and has seven neighbours in A** (`six_two_cycle`).
+* **Exchange** (`six_two_exchange`): let v ∈ A have seven neighbours in A and two in R, and let u be one of
+  the two. Then A − v + u is not 6-colourable, or u has at least seven more neighbours in A than in R (so u is
+  an end vertex of G[R] with eight neighbours in A, if it has a neighbour in R at all).
+* **With Rabern's theorem as a hypothesis** (`k7_or_exact_triangle`): G contains a K7, or at every optimal
+  (6,2) state three pairwise adjacent vertices of A + h have exactly seven neighbours in A + h each.
+
+### 15(b). The closing lemma is Rabern's theorem (quoted)
+
+L. Rabern, *Partitioning and coloring with degree constraints* (arXiv 1202.5855, abstract): a vertex-critical
+graph with χ ≥ Δ + 1 − p ≥ 4 in which the vertices of degree at least χ span no clique on more than
+(χ + 1)/(p + 1) − 2 vertices is K_χ or O5. For the 7-critical set F of §14(c) (χ = 7, all degrees ≤ 7, p = 1)
+the bound is 2: **if no three pairwise adjacent vertices of F have degree 7 in F, then F is a K7.** So the
+six-colour closing lemma of §14(b), point 4, is not needed. A vertex of A with seven neighbours in A + h has
+exactly two neighbours in R and degree 9; call it *exact*. Hence:
+
+> **K7 at Δ = 9 follows from: at some optimal (6,2) state, the exact vertices span no triangle.**
+
+Compared with the five-colour lemma of the K6 proof this asks less (no triangle, instead of at most one
+neighbour) but of more vertices (all exact vertices, not only those that can be made the hole).
+Rabern's theorem itself is not in Lean.
+
+### 15(c). The converse, and the single form of the obstruction (quoted and argued)
+
+Kostochka–Rabern–Stiebitz: in an optimal (3,3) partition of F, a low special vertex gives K7; otherwise the
+special vertex has degree 7 and its tight clique is a K4 all of whose vertices have degree 7 in F. So **in a
+K7-free counterexample every such F contains four pairwise adjacent exact vertices**, and K7 is equivalent to
+excluding them at one optimal state. This is the obstruction of §11 one level down. At 8 colours, at 7, and in
+the cover question of §13, what blocks is always the same thing: a clique of vertices each with exactly one
+neighbour in each deleted colour class.
+
+By Rabern's construction applied twice (argued; §11 has one application in Lean): for every vertex v and every
+8-colouring of G − v there are two colour classes, one containing two neighbours of v and one containing one,
+whose deletion leaves a 7-critical F through v with all degrees 6 or 7 and v of degree 6. So **every vertex
+lies in a K7 or in such an F containing a K4 of exact vertices.**
+
+### 15(d). What is known about an exact vertex (Lean and argued)
+
+Let v ∈ A be exact. Its two neighbours in R lie in one component of G[R], at odd distance (else v could join
+R, against `cross_le`). For each of them, u: A − v + u is not 6-colourable, or u is an end vertex of G[R]
+with eight neighbours in A (`six_two_exchange`). If v can be made the hole, its two neighbours in R are the
+two ends of a path component of G[R] with an even number of vertices (`six_two_cycle` at the state with hole v).
+
+The witness of §14(b), point 1, when the cycle is a triangle {p, a, b} (argued): a vertex adjacent to a and b
+but not p that alone supplies its colour at a can be made the hole at a; it cannot have seven neighbours in
+A + a, because then its two neighbours on the bipartite side would be the two ends of one path component,
+while it sees b and not p. So it has six: the exceptional witness is a removable vertex of degree six.
+
+### 15(e). Where it stands
+
+Lean: the hole, the cycle of holes, the 7-critical set, the exchange. Quoted: the closing lemma. Open: that
+exact vertices span no triangle at some optimal state. Nothing found here excludes a K4 of exact vertices.

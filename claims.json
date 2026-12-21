@@ -1806,7 +1806,7 @@
  {
   "slug": "split-six-two-first-step-lean",
   "status": "proved",
-  "statement": "(proofs/k6-free-additions/Split.lean, ours.) For a + r = 8, a >= 3, and an 8-critical set U of a finite graph: at a state (h, A, R) with A a-colourable, R r-colourable and the least number of edges inside the two sides, the hole lies in a clique on a + 1 vertices inside A + h or has at least a + 1 neighbours in A (Opt.hole_left). For the split 6 + 2 and all degrees at most 9: if G is not 8-colourable, G contains a K7 or some 8-critical set has an optimal state whose hole has degree 9, seven neighbours in A and two in R (k7_or_seven_two); in a K7-free graph every vertex that can be made the hole inside A + h has six or seven neighbours there and with seven is the hole of an optimal state, and every vertex that can be made the hole on the bipartite side is the hole of an optimal state with seven neighbours in A (six_two_removable, six_two_of_high, six_two_right); with no assumption on cliques every vertex of A + h has at most seven neighbours in A + h, and A + h contains a set through the hole that is not 6-colourable, all of whose proper subsets are, with all degrees six or seven (six_two_degIn_J_le, six_two_exists_crit).",
+  "statement": "(proofs/k6-free-additions/Split.lean, ours.) For a + r = 8, a >= 3, and an 8-critical set U of a finite graph: at a state (h, A, R) with A a-colourable, R r-colourable and the least number of edges inside the two sides, the hole lies in a clique on a + 1 vertices inside A + h or has at least a + 1 neighbours in A (Opt.hole_left). For the split 6 + 2 and all degrees at most 9: if G is not 8-colourable, G contains a K7 or some 8-critical set has an optimal state whose hole has degree 9, seven neighbours in A and two in R (k7_or_seven_two); in a K7-free graph every vertex that can be made the hole inside A + h has six or seven neighbours there and with seven is the hole of an optimal state, and every vertex that can be made the hole on the bipartite side is the hole of an optimal state with seven neighbours in A (six_two_removable, six_two_of_high, six_two_right); with no assumption on cliques every vertex of A + h has at most seven neighbours in A + h, and A + h contains a set through the hole that is not 6-colourable, all of whose proper subsets are, with all degrees six or seven (six_two_degIn_J_le, six_two_exists_crit). Added: in a K7-free graph the hole lies on an odd cycle inside R + h that is a component of G[R + h], every vertex of which is the hole of an optimal state with the same A and has seven neighbours in A (tight_cycle, six_two_cycle); the exchange inequality for a vertex of A and a vertex of R (swap_le) and its consequence for a vertex with seven neighbours in A and two in R (six_two_exchange); and, with Rabern's theorem at seven colours as an explicit hypothesis RabernSeven (not proved), G contains a K7 or every optimal (6,2) state has three pairwise adjacent vertices of A + h with exactly seven neighbours in A + h (k7_or_exact_triangle).",
   "depends": [
    "k6-at-9-five-plus-three"
   ],
@@ -1815,7 +1815,7 @@
    "proofs/k6-free-additions/README.md",
    "docs/TOWARD_BK9.md"
   ],
-  "source": "GitHub runner, brianrabern/konigsberg branch check-cvlessis-k6, commit b700c7f, run 50697899405: built on the unpatched files of cvlessis/bkdb a55194f (imports BK9.Partition; uses ColOn, Crit, degIn, e2, colOn_union_add, colOn_split, colOn_of_degIn_lt, tight_clique, exists_crit, Crit.le_degIn), Lean 4.37.0, Mathlib v4.37.0, axioms propext, Classical.choice, Quot.sound for the seven audited theorems",
+  "source": "GitHub runner, brianrabern/konigsberg branch check-cvlessis-k6, commit 66a7e51, run 50700474449 (first part: b700c7f, run 50697899405): built on the unpatched files of cvlessis/bkdb a55194f (imports BK9.Partition; uses ColOn, Crit, degIn, e2, colOn_union_add, colOn_split, colOn_of_degIn_lt, tight_clique, exists_crit, Crit.le_degIn), Lean 4.37.0, Mathlib v4.37.0, axioms propext, Classical.choice, Quot.sound for the eleven audited theorems",
   "notes": "This is the first step of a proof of K7 by the split 6 + 2, not a proof of K7. The bipartite side is not shown to be an odd cycle here (Brooks for two colours is not in the file)."
  },
  {
@@ -1832,5 +1832,19 @@
   ],
   "source": "argued 2026-12-20 from section 2 of six-cliques.tex in proofs/k6-free (read, not copied); the last sentence is Lean (six_two_exists_crit) plus Brooks",
   "notes": "That K7-freeness with maximum degree 9 implying 8-colourability is beyond the published results (Reed's bound at omega = 6, Delta = 9; Cranston-Rabern reach Delta - 3 for Delta >= 13) is stated from memory and was not searched. K7 is not proved."
+ },
+ {
+  "slug": "k7-reduces-to-exact-triangle-2026-12-20",
+  "status": "argued",
+  "statement": "(docs/TOWARD_BK9.md section 15.) K7 at maximum degree 9 follows from: at some optimal (6,2) state, the vertices of A + h with exactly seven neighbours in A + h span no triangle. Conversely, in a K7-free counterexample every 7-critical set with all degrees at most 7 contains four pairwise adjacent vertices of degree 7. For every vertex v there is such a set through v in which v has degree 6.",
+  "depends": [
+   "split-six-two-first-step-lean"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "proofs/k6-free-additions/Split.lean"
+  ],
+  "source": "the first sentence: Lean theorem k7_or_exact_triangle plus Rabern, Partitioning and coloring with degree constraints, arXiv 1202.5855 (abstract, p = 1, chi = 7), quoted; the second: Kostochka-Rabern-Stiebitz lemmas as read by machine in an earlier round (to be confirmed against the paper); the third: Rabern's construction of Theorem 4.4 of arXiv 1209.3646 applied twice, argued",
+  "notes": "Rabern's theorem is a hypothesis of the Lean theorem, not proved in Lean. K7 is not proved. The exclusion of a triangle (or K4) of such vertices is open."
  }
 ]

@@ -65,6 +65,16 @@ an optimal one `Opt G a r U h A R` (least number of edges inside the two sides).
   seven neighbours in A + h), `Opt.six_two_exists_crit` (**A + h contains a 7-critical set through the hole
   in which every vertex has six or seven neighbours**).
 
-Same run 50697899405: build succeeds, and for `hole_left`, `six_two_removable`, `six_two_of_high`,
-`k7_or_seven_two`, `six_two_right`, `six_two_degIn_J_le`, `six_two_exists_crit` the axioms are
-`[propext, Classical.choice, Quot.sound]`.
+* Added later the same day: `tight_cycle`, `Opt.six_two_cycle` (**in a graph with no K7 the hole lies on an
+  odd cycle inside R + h that is a component of G[R + h], and every vertex of the cycle is the hole of an
+  optimal state with the same A, with seven neighbours in A**); `Opt.swap_le`, `Opt.six_two_exchange` (for
+  v in A with seven neighbours in A and two in R, and u one of the two: A − v + u is not 6-colourable, or u
+  has at least seven more neighbours in A than in R); `k7_or_exact_triangle` (**with Rabern's theorem at
+  seven colours as a hypothesis, `RabernSeven`: G contains a K7, or every optimal (6,2) state has three
+  pairwise adjacent vertices of A + h with exactly seven neighbours in A + h**).
+
+Run 50700961504 (commit `bd95997`; first: 50700474449, `66a7e51`): build succeeds,
+and for `hole_left`, `six_two_removable`, `six_two_of_high`, `k7_or_seven_two`, `six_two_right`,
+`six_two_degIn_J_le`, `six_two_exists_crit`, `six_two_cycle`, `swap_le`, `six_two_exchange`,
+`k7_or_exact_triangle` the axioms are `[propext, Classical.choice, Quot.sound]`. `RabernSeven` is a
+hypothesis of the last theorem, not an axiom and not proved.

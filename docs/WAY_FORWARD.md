@@ -71,6 +71,14 @@ Cover(7) ⇒ the conjecture at 9 is a Lean statement and only Cover(7) is open.
   (3) marks that are triangles first, where the common-neighbour structure is a K5 at most; (4) the six-colour
   closing lemma, by the method of the five-colour lemma. Each of (2) to (4) is open.
 
+## 2c. After the next pass (20 December, night; `TOWARD_BK9.md` §15)
+
+Step (1) of 2b is done in Lean. Step (4) is not needed: Rabern's theorem (arXiv 1202.5855) is the closing
+lemma. **What is left for K7 is one statement: at some optimal (6,2) state, the vertices with exactly seven
+neighbours in A + h span no triangle.** In Lean this is `k7_or_exact_triangle`, with Rabern's theorem as a
+hypothesis. Jobs, in order: (a) Rabern's theorem at χ = 7 in Lean (a published proof; long but known);
+(b) the open statement, starting from the exchange lemma and the cycle of holes.
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum
