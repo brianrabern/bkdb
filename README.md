@@ -34,6 +34,7 @@ Each package includes its own Lean sources and pinned dependencies.
 | `docs/K2_CLUB_LEMMA9P.md` | Lemma 9′ for K2 clubs: hand reduction + the 17,376-instance computation |
 | `docs/BK_K6_handoff_2026-11-08.md` | the Nov 8 step-by-step log of the K6 programme |
 | `research/README.md` | Oct–Nov research code and runs, and what is still missing from the repo |
+| [Fractional colouring](proofs/fractional-colouring/README.md) | Bound of 9 − 22630/112121 conditional on the Edwards–King separation lemma |
 
 ## bkdb and Konigsberg
 
