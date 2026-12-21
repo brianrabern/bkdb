@@ -848,3 +848,44 @@ are movable exact vertices.
 Exclude, at one optimal (6,2) state, both shapes. Every vertex involved is the hole of an optimal state or can
 be removed, so the moves of §17(c) apply to all of them. (O1) is unchanged and is now the whole problem,
 together with the frame.
+
+## 19. The frame is excluded: Rabern's theorem at seven colours holds for removable vertices; the obstruction to K7 is a triangle of movable vertices (20 December, evening PST)
+
+### 19(a). Lean (`Split.lean`; Konigsberg `check-cvlessis-k6`, commit `1f00cf1`, run 50718030322, standard axioms, no `sorry`)
+
+- **`rabernSeven_removable`**: let F be not 6-colourable, with a vertex whose removal leaves it 6-colourable,
+  and every vertex with at most seven neighbours in F. If no three pairwise adjacent vertices have seven
+  neighbours in F each *and can each be removed leaving F 6-colourable*, then F contains a K7. (This is the
+  candidate statement of `docs/FOR_ASTRA.md` §3; it is true.)
+- **`Opt.six_two_movable_triangle`** (K7-free, optimal (6,2) state): three pairwise adjacent vertices of
+  A + h with exactly seven neighbours in A + h, each removable, hence each the hole of an optimal state.
+- **`k7_or_movable_triangle`**: Δ ≤ 9 and not 8-colourable ⇒ K7, or some 8-critical set has such a triangle at
+  every optimal (6,2) state.
+
+The second shape of §18 (the frame) is gone.
+
+### 19(b). How the frame is excluded (as formalised)
+
+Frame: lows universal in the seven vertices Z, non-adjacent u ∈ Q₁, w ∈ Q₂. Induction on |F| over all graphs.
+
+1. Merge w into u and keep only J* = (F − Z) + u. A 6-colouring of J* in the merged graph extends to F in G:
+   in the merged graph a critical subset of F − w meets Z in u at most (`frame_drop`, the degree count of
+   §16(b)), so nothing of Z − u obstructs (`frame_lift`). Hence J* is not 6-colourable in the merged graph.
+2. J* satisfies the hypotheses again: u is removable in it and has at most 3 + 3 neighbours; the other degrees
+   do not grow; and a vertex removable in J* is removable in F, by the same lift applied to F minus that
+   vertex. So a triangle of removable vertices of degree seven in J* would be one in F.
+3. By induction J* contains a K7 of the merged graph. If it avoids u it is a K7 of G. Otherwise the outside
+   neighbours of u and of w are three and three, disjoint, and form a 6-clique (`gap_pairR`).
+4. As in §16(b) a second pair (u′, w) gives a second 6-clique, and a triangle O of outside vertices each with
+   seven known neighbours. New here: these are removable. One of them is, because the removable vertex u (or
+   w) has only four neighbours in Z, so some outside neighbour has a colour no other neighbour of u has
+   (`exists_removable_outside`); the other two follow by recolouring, since every other neighbour of the first
+   is adjacent to them (`removable_of_twin`, `block_false`).
+
+### 19(c). Where K7 stands
+
+Proved: K7, or at every optimal (6,2) state a triangle x, y, z of exact vertices each of which is the hole of
+an optimal state with the same R; each lies on its own odd cycle of holes (`Opt.six_two_cycle`).
+To prove: at some optimal state there is no such triangle. (O2) is closed. What is left is (O1) of §17(c): by
+the remark there it suffices that all movable exact vertices of one state lie in the bipartite side of a fixed
+optimal state.

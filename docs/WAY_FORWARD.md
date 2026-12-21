@@ -103,6 +103,13 @@ vertices that can each be made the hole, or a frame (a triangle of degree-six ve
 edges of exact vertices, all removable). What is left: exclude both at one optimal state. All vertices involved
 can be moved.
 
+## 2g. The frame is gone (20 December, evening PST; `TOWARD_BK9.md` §19)
+
+`k7_or_movable_triangle` (Lean, run 50718030322): the only obstruction to K7 at an optimal (6,2) state is a
+triangle of exact vertices each of which is the hole of an optimal state. One statement is left: at some
+optimal state the movable exact vertices span no triangle; it suffices that they all lie in the bipartite side
+of one fixed optimal state (§17(c), (O1)).
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

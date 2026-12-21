@@ -41,7 +41,9 @@ Theorems (all in `Split.lean`):
   (`Opt.six_two_heavy`); exchange inequalities (`Opt.cross_le`, `Opt.swap_le`, `Opt.six_two_exchange`).
 
 So the target follows from: **in a K7-free graph with Δ ≤ 9 and an 8-critical U, some optimal (6,2) state has
-no three pairwise adjacent vertices with exactly seven neighbours in A + h.**
+no three pairwise adjacent vertices with exactly seven neighbours in A + h.** Sharper, since 20 December (late
+evening), by `k7_or_movable_triangle`: it is enough to exclude three such vertices *each of which can be removed
+leaving A + h 6-colourable* (each is then the hole of an optimal state).
 
 ## 3. Sub-targets, in order of preference
 
@@ -53,7 +55,9 @@ Notes: `docs/TOWARD_BK9.md` §§14–17. Call a vertex of J = A + h *exact* if i
    (J₀, R₀) and take a state (J, R) reachable by moves with |J ∩ R₀| largest. Show every exact vertex of J lies
    in R₀. Since R₀ is 2-colourable this gives no triangle of exact vertices, hence the target. Known difficulty:
    a movable exact vertex outside R₀ has its whole cycle outside R₀.
-3. **(O2), superseded on 20 December (evening):** `k7_or_movable` in `Split.lean` now gives the obstruction as one of
+3. **Done on 20 December (late evening): the candidate statement below is proved** (`rabernSeven_removable`), and
+   `k7_or_movable_triangle` gives the obstruction as a triangle of movable exact vertices only. Skip this item;
+   the open target is item 2. Earlier text, kept for the record: **(O2), superseded on 20 December (evening):** `k7_or_movable` in `Split.lean` now gives the obstruction as one of
    two shapes made of movable vertices (`docs/TOWARD_BK9.md` §18); the target is to exclude both shapes at one
    optimal state. The abstract question below is kept only as a side question.
    Exact vertices that are not movable cannot be exchanged. Wanted: a form of `rabernSeven` that only

@@ -1896,7 +1896,7 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "argued here from section 2 of the manuscript in proofs/k6-free (read 20 Dec) and the Lean theorem k7_or_exact_triangle'",
-  "notes": "A reduction, not a proof. Neither (O1) nor (O2) is resolved. Also recorded in the same section: the claim made in conversation that K_{Delta-3} for Delta = 10, 11, 12 is close is withdrawn. Update (same evening): (O2) is superseded by the Lean theorem k7_or_movable (claim k7-or-movable-lean); (O1) and the frame of that theorem remain."
+  "notes": "A reduction, not a proof. Neither (O1) nor (O2) is resolved. Also recorded in the same section: the claim made in conversation that K_{Delta-3} for Delta = 10, 11, 12 is close is withdrawn. Update (same evening): (O2) is superseded by the Lean theorem k7_or_movable (claim k7-or-movable-lean); (O1) and the frame of that theorem remain. Second update: (O2) is closed by rabern-seven-removable-lean; only (O1) remains."
  },
  {
   "slug": "k7-or-movable-lean",
@@ -1911,6 +1911,21 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external K6 proof at a55194f: Konigsberg branch check-cvlessis-k6, commit 40d56a9, run 50715625432; axioms propext, Classical.choice, Quot.sound; no sorry",
-  "notes": "This replaces obstacle (O2) of section 17: all vertices of the obstruction can be moved. K7 is not proved: neither shape is excluded."
+  "notes": "This replaces obstacle (O2) of section 17: all vertices of the obstruction can be moved. K7 is not proved: neither shape is excluded. Superseded the same evening by rabern-seven-removable-lean: the second shape (the frame) is excluded."
+ },
+ {
+  "slug": "rabern-seven-removable-lean",
+  "status": "proved",
+  "statement": "(proofs/k6-free-additions/Split.lean.) rabernSeven_removable: for a finite graph G and a vertex set F that is not 6-colourable, has a vertex whose removal leaves it 6-colourable, and in which every vertex has at most seven neighbours: if no three pairwise adjacent vertices of F have seven neighbours in F each and can each be removed leaving F 6-colourable, then F contains a 7-clique. Consequence (Opt.six_two_movable_triangle, k7_or_movable_triangle): if every degree is at most 9 and G is not 8-colourable, then G contains a K7 or some 8-critical set has, at every optimal (6,2) state, three pairwise adjacent vertices of A + h with exactly seven neighbours in A + h, each of which can be removed leaving A + h 6-colourable (so each is the hole of an optimal state).",
+  "depends": [
+   "rabern-seven-lean",
+   "k7-or-movable-lean"
+  ],
+  "files": [
+   "proofs/k6-free-additions/Split.lean",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external K6 proof at a55194f: Konigsberg branch check-cvlessis-k6, commit 1f00cf1, run 50718030322; axioms propext, Classical.choice, Quot.sound; no sorry",
+  "notes": "The removable form is the analogue at seven colours of the five-colour lemma of the external K6 proof; we do not know it from the literature and have not searched for it. It supersedes the frame of k7-or-movable-lean. K7 is not proved: the triangle is not excluded."
  }
 ]
