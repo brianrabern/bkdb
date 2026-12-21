@@ -32,6 +32,7 @@ Each package includes its own Lean sources and pinned dependencies.
 | `docs/WAY_FORWARD.md` | One page: the plan after the K6 theorem (make the engine local; Cover(7) ends the conjecture) |
 | `docs/FOR_ASTRA.md` | Brief for an outside prover: the open K7 target, what is proved, sub-targets O1 and O2, how output is checked |
 | `docs/K2_CLUB_LEMMA9P.md` | Lemma 9′ for K2 clubs: hand reduction + the 17,376-instance computation |
+| [Degree-six branching](proofs/degree-six-branching/README.md) | Recolouring proof conditional on the published non-Ore density theorem |
 | `docs/BK_K6_handoff_2026-11-08.md` | the Nov 8 step-by-step log of the K6 programme |
 | `research/README.md` | Oct–Nov research code and runs, and what is still missing from the repo |
 
