@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\definecolor{ink}{RGB}{23,73,102}
+\hypersetup{pdftitle={A fractional colouring bound at degree nine}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\del}{\setminus}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\checkin}[2]{\par\smallskip\noindent
+  {\small\color{ink}\emph{Formal proof.} \code{#1.lean}, #2.}\par\medskip}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries A fractional colouring bound at degree nine\par}
+\end{center}
+\begin{abstract}
+For graphs of maximum degree at most nine without a nine-clique we obtain
+a fractional chromatic bound of $9-22630/112121<8.7982$. We select
+vertices outside the eight-cliques first, leaving at least four available
+vertices per eight-clique. A common selection rate at vertices touching
+an eight-clique permits a single initial allocation followed by a weighted
+fractional colouring. The accompanying Lean proof establishes the
+bound directly for graphs in which every vertex outside an eight-clique
+has at most one neighbour in it. The general theorem takes the
+separation lemma of Edwards and King as its sole external hypothesis.
+\end{abstract}
+
+\section{Statement and scope}
+
+All graphs are finite and simple. Write $N[v]$ for the closed neighbourhood
+of $v$, and $w(S)=\sum_{v\in S}w(v)$. A fractional colouring of demand
+$w\ge0$ assigns nonnegative weights to independent sets. At each vertex
+the total weight of sets containing it must be at least its demand. The
+cost is the sum of the assigned weights. For unit demands the least cost
+is $\chi_f(G)$. We use rational demands and rational weights throughout.
+This agrees with the usual real optimum, since the finite covering linear
+program has rational coefficients and attains a rational optimum. One can
+restrict to a compact polytope by imposing the cost of the singleton
+colouring as an upper bound, then choose an optimal extreme point.
+
+\begin{theorem}\label{main}
+Assume the separation lemma below. If $\Delta(G)\le9$ and $G$ contains no $K_9$,
+then
+\[
+                   \chi_f(G)\le 9-\frac{22630}{112121}.
+\]
+\end{theorem}
+
+An eight-clique is called a \emph{block}. Put $\eps=22630/112121$.
+The single external hypothesis is the following.
+
+\paragraph{Separation.}
+If $G$ is a counterexample to the bound of least order among graphs
+satisfying the degree and clique restrictions, then each vertex outside
+any block has at most one neighbour in that block.
+This is the relevant conclusion of Edwards and King~\cite[Lemma~7]{EK}.
+Indeed $0<\eps<1/2$. In any failure there is a degree-nine vertex
+on an eight-clique. Otherwise every vertex $v$ and clique $C$ through it
+satisfy $\card{N[v]}+\card C\le17$. Lemma~\ref{reed} for unit demands
+then gives cost at most $17/2$. In particular a smallest failure has
+maximum degree nine and clique number eight, as required for separation.
+
+We prove all other ingredients, including the weighted local bound,
+the fractional transversal theorem for four-cliques and the rank
+estimates. The conclusion concerns fractional colouring and leaves
+ordinary eight-colourability open.
+\checkin{Fractional}{\code{witness_block}, \code{MinimalSeparation}}
+
+\section{The weighted local bound}
+
+\begin{lemma}\label{reed}
+Let $c\ge0$. If, for every vertex $v$ and every clique $C$ containing $v$,
+\[
+                         w(N[v])+w(C)\le2c,
+\]
+then $G$ has a fractional colouring of demand $w$ and cost at most $c$.
+\end{lemma}
+
+\begin{proof}
+We give a finite proof of the weighted bound in \cite[Theorem~6]{EK}.
+For $w(v)>0$ put $a_v=(2c-w(N[v]))/w(v)$, so $a_v\ge0$ and
+$w(C)\le a_v w(v)$ for all cliques through $v$. Keep $a_v$ and the
+original weights $w$ fixed. With remaining demand $r$ and remaining
+budget $b$, initially $w$ and $c$, maintain
+\begin{equation}\label{invariant}
+                 r(N[v])+a_vr(v)\le2b
+                   \qquad\text{whenever }r(v)>0.
+\end{equation}
+
+Let $A$ consist of the vertices with positive remaining demand.
+If $A$ is empty we are done. Take all independent sets $S$ of maximum
+cardinality in $G[A]$, giving each mass $m(S)=\prod_{x\in S}w(x)$.
+Write $M=\sum_S m(S)$ and $p(x)=\sum_{S\ni x}m(S)$. We claim
+\begin{equation}\label{decrease}
+                       p(N[v])+a_vp(v)\ge2M
+                         \qquad(v\in A).
+\end{equation}
+Group the sets by $X=S\del N[v]$. In each group at least one vertex
+of $S$ lies in $N[v]$, since $X$ could otherwise be enlarged by $v$.
+Groups with at least two such vertices pay twice their mass in
+$p(N[v])$ alone. In a group with exactly one, the allowable completions
+of $X$ form a clique $C$ containing $v$. Two nonadjacent completions
+would enlarge a maximum independent set. This group's mass is
+$m(X)w(C)\le a_vm(X)w(v)$. Its contribution to $a_vp(v)$ therefore
+covers its whole mass in addition to the one copy in $p(N[v])$.
+This proves~\eqref{decrease}.
+
+Choose $t=\min_{p(x)>0}r(x)/p(x)>0$ and spend $t\,m(S)$ on each $S$.
+At least one vertex becomes satisfied. Subtract $tp$ from $r$ and $tM$
+from $b$. By~\eqref{decrease} the updated inequality~\eqref{invariant}
+holds at every previously active vertex, including the one just satisfied.
+In particular the new budget is nonnegative. Induction on $\card A$
+finishes the proof.
+\end{proof}
+\checkin{Fractional/Weighted}{\code{Reed.fibre}, \code{Reed.cover}, \code{weightedReed}}
+
+\section{Uniform marginals on four-cliques}
+
+\begin{lemma}\label{trans}
+Suppose the vertices are partitioned into four-cliques and each vertex
+has at most two neighbours outside its class. There is a rational
+distribution on independent sets under which every vertex is included
+with probability $1/4$.
+\end{lemma}
+
+\begin{proof}
+This is the case of Aharoni, Berger and Ziv~\cite{ABZ} used in
+\cite[Theorem~8]{EK}. Keep only edges joining distinct classes, obtaining
+a graph $H$. An independent transversal is an independent set in $H$
+meeting each class exactly once. We adapt the weight reduction of Graf,
+Harris and Haxell~\cite[Section~2]{GHH} to an exact obstruction.
+
+\paragraph{Obstruction.}
+Temporarily restrict each class to a nonempty subset. If there is no
+independent transversal, choose a minimal failing family, a root class
+in it and an independent transversal $T$ of the other classes in the
+family. We seek a subfamily $\mathcal B$ and sets $Y\subseteq D$ in its
+union such that
+\begin{itemize}
+\item every vertex in these restricted classes has a neighbour in $D$,
+\item $\card D\le 2\card Y$ and $\card{\mathcal B}>\card Y$,
+\item $Y$ is an independent partial transversal and each $y\in Y$
+      has exactly one neighbour in $D$.
+\end{itemize}
+Begin with $X=Y=\varnothing$. Keep $Y=N_H(X)\cap T$ inclusion-minimal
+over all choices of $T$ for fixed $X$. Each centre in $X$ has a
+neighbour in $Y$, and each leaf in $Y$ has exactly one neighbour in $X$.
+Use the root and the classes represented by $Y$ as $\mathcal B$.
+If $D=X\cup Y$ dominates their union, the conditions follow.
+
+Otherwise take an undominated vertex $x$ in this union. Among
+transversals with the current $Y$ choose one minimizing the number
+of neighbours of $x$ in $T$. There must be at least one.
+Indeed, if $x$ is in the root we could otherwise add it. In a represented
+class we could replace its leaf by $x$, strictly shrinking $Y$.
+The new neighbours are disjoint from $Y$. Add $x$ to $X$ and the new
+neighbours to $Y$. Any strictly smaller set of leaves contained in the
+new one must retain every old leaf by the previous minimality, since
+none of the new leaves touches an old centre. This contradicts the
+minimizing choice for $x$. The other conditions persist as well.
+Each step increases $\card Y$, so this process terminates.
+
+\paragraph{Integer objective.}
+Give the vertices arbitrary integer weights $w$. For each class $A$
+write $m_A=\max_{v\in A}w(v)$. We seek an independent transversal $T$
+with $4w(T)\ge w(V(H))$. Induct on the nonnegative integer
+\[
+                   4\sum_A m_A-w(V(H)).
+\]
+Restrict each class to its maximizers. A transversal in the restriction
+suffices. Otherwise use the obstruction above and put
+$d(v)=\card{N_H(v)\cap D}$ and $w'(v)=w(v)-d(v)$. Then
+$\sum_v d(v)\le2\card D\le4\card Y$, whereas the maximum drops by at
+least one in every class of $\mathcal B$. Thus the induction parameter
+strictly decreases.
+
+Among transversals satisfying $4w'(T)\ge w'(V(H))$, choose one maximizing
+$\card{T\cap Y}$. Each leaf still maximizes $w'$ in its class, having
+lost exactly one. Each leaf outside $T$ must have a neighbour in $T$,
+since otherwise it can replace the representative of its class. This
+neighbour is outside $Y$ by independence of $Y$. Thus the terms
+$d(v)$ for $v\in T\del Y$ count at least $\card{Y\del T}$ incidences,
+and those in $T\cap Y$ count one each. So
+\[
+       4w(T)\ge w'(V(H))+4\card Y\ge w(V(H)).
+\]
+
+\paragraph{Rational distribution.}
+For each independent transversal $T$ take the vector
+$\mathbf1-4\mathbf1_T$. Their rational convex hull contains zero.
+Otherwise a rational linear functional strictly positive on all these
+vectors, scaled to integer coefficients, contradicts the integer
+objective. To see that a rational separator suffices, eliminate one
+coordinate by retaining vectors zero there and mixing each opposite-sign
+pair to make that coordinate zero. A convex combination giving zero in
+the reduced system lifts by expanding the mixtures. A strict separator
+of the reduced system extends by choosing a rational coefficient in
+the eliminated coordinate. Each positive entry imposes a strict lower
+bound and each negative entry a strict upper bound. Positivity on the
+pair mixtures puts every lower bound below every upper bound. In zero
+dimensions any row is zero and an empty system has a vacuous separator.
+The coefficients of the resulting convex combination are the desired
+probabilities, since a transversal is independent in the original graph.
+\end{proof}
+\checkin{Fractional/Star}{\code{IT.starLemma}}
+\checkin{Fractional/WeightedIT}{\code{IT.weightedIT}}
+\checkin{Fractional/Separation}{\code{law_of_weight}}
+\checkin{Fractional/FourClique}{\code{fourCliqueLaw}}
+
+\section{Selecting vertices outside the blocks}
+
+Assume from now on that $G$ satisfies separation, $\Delta(G)\le9$
+and $\omega(G)\le8$. A block vertex has at most two neighbours outside
+its block. A clique of size at least four meeting a block $B$ lies in $B$.
+Indeed, if it had a vertex outside $B$, it could have only one member in
+$B$ by separation, and that member would have at least three neighbours
+outside $B$. In particular distinct blocks are disjoint.
+Let $O$ be the set of vertices in no block. For $v\in O$ write
+\[
+     D_v=N(v)\cap O,\qquad X_v=N(v)\del O,\qquad d_v=\card{X_v}.
+\]
+The members of $X_v$ lie in distinct blocks.
+
+Choose a uniform random permutation of all vertices. A vertex $v\in O$
+is selected if both of the following conditions hold.
+\begin{enumerate}
+\item No vertex of $D_v$ precedes $v$.
+\item For each $x\in X_v$, let $B$ be its block. At most three vertices
+of $B\del\{x\}$ have a neighbour in $O$ preceding $v$.
+\end{enumerate}
+Write $T$ for the set of all selected vertices. Call a block vertex
+\emph{available} if it has no neighbour in $T$.
+
+\begin{lemma}\label{selection}
+The set $T$ is independent and at least four vertices of each block
+are available.
+\end{lemma}
+\begin{proof}
+Of two adjacent vertices in $O$ the later cannot be selected.
+If a block $B$ has a neighbour in $T$, take the last such vertex $v$.
+It sees a unique $x\in B$. Every unavailable member of $B\del\{x\}$
+has a neighbour in $T$ preceding $v$. The second condition allows at
+most three of these members. Together with $x$ at most four are
+unavailable.
+\end{proof}
+\checkin{Fractional/Rank}{\code{Ranks.stable}, \code{Ranks.space}, \code{select}}
+
+\subsection{The distribution of predecessors}
+
+For $0\le s\le1$ let $U_s$ be a random subset of $V(G)\del\{v\}$,
+including each vertex independently with probability $1-s$. Write
+$P_v$ for the set of predecessors of $v$ in the permutation.
+
+\begin{lemma}\label{mixture}
+For every event $E$ on subsets of $V(G)\del\{v\}$,
+\[
+                   \Prb(E(P_v))=\int_0^1 \Prb(E(U_s))\,ds .
+\]
+\end{lemma}
+\begin{proof}
+For a fixed $A\subseteq V(G)\del\{v\}$ take the event that the subset
+avoids $A$. The left side is $1/(\card A+1)$ by symmetry of the first
+vertex in $A\cup\{v\}$. The right side is $\int_0^1s^{\card A}\,ds$.
+Avoidance indicators span all functions on this finite set of subsets.
+Indeed the indicator of a specific subset is the product of the
+absence indicators at the excluded vertices and one minus each absence
+indicator at the included vertices. Expand the product and use linearity.
+\end{proof}
+\checkin{Fractional/Order}{\code{ordering}}
+\checkin{Fractional/Mixture}{\code{mixture}}
+
+We also need positive correlation for decreasing events. For two
+decreasing functions $f,g$ on subsets,
+$\Ex[f(U_s)g(U_s)]\ge\Ex[f(U_s)]\Ex[g(U_s)]$.
+To see this, condition on the inclusion of one vertex. Induction applies
+to the remaining variables. Write $f_0,f_1$ for the conditional means
+when that vertex is absent and present, respectively, and likewise for
+$g$. The difference between the mean of the two conditional products
+and the product of the two unconditional means is
+$s(1-s)(f_0-f_1)(g_0-g_1)\ge0$.
+The assertion for finitely many decreasing events follows by intersecting
+them one at a time. For functions of disjoint sets of variables, the same
+induction gives independence.
+\checkin{Fractional/Bernoulli}{\code{ber_avoid}, \code{ber_indep}}
+\checkin{Fractional/Mixture}{\code{harris}}
+
+\subsection{The seven other vertices of a block}
+
+Define
+\begin{align*}
+g(s)&=\sum_{j=0}^3\binom7j(1-s^2)^j(s^2)^{7-j}
+       =35s^8-84s^{10}+70s^{12}-20s^{14},\\
+A_d&=\int_0^1 s^{9-d}g(s)^d\,ds\qquad(0\le d\le9).
+\end{align*}
+
+\begin{lemma}\label{ratelemma}
+For every $v\in O$ we have $\Prb(v\in T)\ge A_{d_v}$.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{mixture} and test the selection conditions with $U_s$
+in place of the predecessors. The first condition has probability
+$s^{\card{D_v}}\ge s^{9-d_v}$. For a given $x\in X_v$ and its block
+$B$, consider the seven sets $N(z)\cap O$ for $z\in B\del\{x\}$.
+Each has at most two members. By separation they are pairwise disjoint
+and none contains $v$. Their events of being hit by $U_s$ are therefore
+independent, each with probability at most $1-s^2$. The probability
+that at most three are hit is at least $g(s)$. This follows by raising
+each hit probability to $1-s^2$ in turn, which can only decrease the
+probability of at most three hits.
+
+Different blocks may share competitors. Nevertheless, all these tests
+and the first condition are decreasing events in $U_s$. Positive
+correlation gives the product lower bound $s^{9-d_v}g(s)^{d_v}$.
+Integration proves the lemma.
+\end{proof}
+\checkin{Fractional/Tail}{\code{tail_lower}}
+\checkin{Fractional/RankLaw}{\code{event_lower}, \code{rankLaw}}
+
+Put $a=2263/22287$. The exact estimates we use are
+\[
+                  A_0=1/10,\qquad A_1=a,\qquad A_d\ge a\ (1\le d\le9).
+\]
+They can be checked by expanding and integrating each monomial.
+Explicitly, if $c_{d,j}$ is the coefficient of $z^j$ in
+$(35-84z+70z^2-20z^3)^d$, then
+\[
+                       A_d=\sum_{j=0}^{3d}\frac{c_{d,j}}{10+7d+2j}.
+\]
+For a short check of the lower bounds, the tangent inequality
+$x^d\ge1+d(x-1)$ for $x\ge0$ and integer $d\ge1$ gives, on taking
+$x=g(s)/s$ for $s>0$ and multiplying by $s^9$,
+$A_d\ge A_0+d(A_1-A_0)$. The formal proof instead verifies the ten
+integrals individually in exact arithmetic.
+\checkin{Fractional/Certificate}{\code{integral_table}, \code{rate_le_integral}}
+
+\section{Completion and a single initial allocation}
+
+For $v\in O$ set $q_v=1/10$ if $d_v=0$, and $q_v=a$ otherwise.
+Delete selected vertices randomly so that $v$ remains with probability
+$q_v$. This is possible by Lemma~\ref{ratelemma}. When $v$ was selected,
+retain it with probability $q_v/\Prb(v\in T)$ independently of previous
+deletions. Splitting a finite distribution this way keeps all probabilities
+rational. Write $T'$ for the resulting independent set. Deletions can
+only increase availability.
+
+Fix a realisation of $T'$. In each block $B$ write $K_B$ for the
+vertices having no neighbour in $T'$, so $4\le\card{K_B}\le8$.
+There exists a distribution on independent sets in $\bigcup_B K_B$
+with each $x\in K_B$ included with probability $1/\card{K_B}$.
+Indeed, when all classes have size four this follows from Lemma~\ref{trans}, since each vertex has at most two neighbours outside its original
+block. For a larger class of size $m$ delete a uniformly chosen vertex
+from that class, then apply induction on the total excess over four.
+A given member is included with probability
+$((m-1)/m)(1/(m-1))=1/m$, and other classes retain their prescribed
+marginals. This gives the required distribution.
+
+Adjoin $T'$ to the resulting independent set and average over $T'$.
+Write $p(v)$ for the probability of including $v$. This distribution
+is a fractional colouring of cost one and demands $p$. Define
+\[
+                 b=\frac{1-2a}{8}
+                   =\frac1{10}-\frac{a-1/10}{4}.
+\]
+\begin{lemma}\label{rates}
+The following bounds hold.
+\begin{enumerate}
+\item For $v\in O$, $p(v)=q_v$.
+\item For every block $B$, $p(B)=1$. For all vertices $v$,
+      $b\le p(v)\le1/4$.
+\item For $v\in B$ and $u\in N(v)\del B$, $p(u)\ge a$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first assertion follows from the construction. The conditional
+marginals in each block sum to one and are at most $1/4$. A block vertex
+$x$ with $m$ neighbours in $O$ is available with probability at least
+$1-ma$, by the union bound. When available its conditional marginal
+is at least $1/8$. Since $m\le2$, this gives $p(x)\ge b$.
+
+For the last assertion, if $u\in O$ it has $d_u\ge1$ and therefore
+$p(u)=a$. Otherwise $u$ lies in another block. One of its two external
+neighbour positions is used by $v$, so $m\le1$. Now
+$p(u)\ge(1-a)/8\ge a$, as $9a\le1$.
+\end{proof}
+\checkin{Fractional/Transversal}{\code{Transversal.vary}, \code{complete}}
+\checkin{Fractional/Thin}{\code{thin}, \code{rates_of_selection}}
+
+\section{The residual demands}
+
+Multiply all weights in this initial colouring by $y$, where
+\[
+       y=\frac{222870}{112121},\qquad
+       ya=\eps,\qquad y(3/10+2a)=1 .
+\]
+The remaining demands $w(v)=1-yp(v)$ are nonnegative because
+$y<4$ and $p(v)\le1/4$. Write $c=9-y-\eps$.
+
+\begin{lemma}\label{residual}
+For every vertex $v$ and every clique $C$ through it,
+$w(N[v])+w(C)\le2c$.
+\end{lemma}
+\begin{proof}
+If $\card C\le6$, the sum is at most $16(1-yb)\le2c$ by
+Lemma~\ref{rates} and the displayed rational values. We may therefore
+assume $\card C\ge7$.
+
+If $C$ meets a block $B$, then $C\subseteq B$. Since $p(B)=1$,
+we have $w(C)\le8-y$. At most two neighbours of $v$ lie outside $B$,
+both with $p(u)\ge a$. Consequently
+\[
+         w(N[v])+w(C)\le 2(8-y)+2(1-ya)=2c.
+\]
+
+Otherwise $C$ consists of seven vertices in $O$. Hence
+$w(C)\le7(1-y/10)$. We claim $w(N[v])\le10-y$.
+If all neighbours are in $O$, every vertex in $N[v]$ has marginal
+at least $1/10$ and the claim follows. If $v$ has a block neighbour,
+then $p(v)=a$. The six other members of $C$ have marginal at least
+$1/10$, and there are at most three remaining neighbours, each with
+marginal at least $b$. Therefore
+\[
+       w(N[v])\le(1-ya)+6(1-y/10)+3(1-yb)\le10-y .
+\]
+The last inequality follows from
+$a+6/10+3b=1+(a-1/10)/4\ge1$.
+This is the reason for using the same rate $a$ at every outside
+vertex touching a block. Finally,
+\[
+             10-y+7(1-y/10)=2c
+\]
+by $y(3/10+2a)=1$, proving the lemma.
+\end{proof}
+\checkin{Fractional/Reed}{\code{reed_inequality}, \code{assemble}, \code{fractional_of_rates}}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take a counterexample of minimum order. Separation holds by hypothesis.
+Apply the construction above. Lemmas
+\ref{reed} and~\ref{residual} give a fractional colouring of the remaining
+demands of cost at most $c$. Its union with the initial allocation
+satisfies every unit demand at total cost at most $y+c=9-\eps$, a
+contradiction.
+\end{proof}
+
+\section*{Formal verification}
+
+In the namespace \code{FractionalNine}, \code{Covers} records a finite
+indexed family of independent sets, rational colour weights and a
+cost bound. The declaration \code{fractional_separated} uses the
+separation property of the graph itself. The declaration
+\code{fractional_nine} in \code{Fractional.lean} performs the
+minimum-order induction and states the exact final cost.
+Its single external argument \code{MinimalSeparation} supplies
+the outside-neighbour conclusion of Edwards and King.
+The weighted local bound, four-clique distribution and rank law
+are proved independently of that argument.
+
+\begin{thebibliography}{9}
+\bibitem{ABZ} R.~Aharoni, E.~Berger and R.~Ziv.
+\href{https://doi.org/10.1007/s00493-007-2086-y}
+{Independent systems of representatives in weighted graphs}.
+\emph{Combinatorica} \textbf{27} (2007), 253--267.
+
+\bibitem{EK} K.~Edwards and A.~D. King.
+\href{https://doi.org/10.1137/120882068}
+{Bounding the fractional chromatic number of $K_\Delta$-free graphs}.
+\emph{SIAM J. Discrete Math.} \textbf{27} (2013), 1184--1208.
+Numbering follows \href{https://arxiv.org/pdf/1206.2384}{arXiv:1206.2384}.
+
+\bibitem{GHH} A.~Graf, D.~G. Harris and P.~Haxell.
+\href{https://arxiv.org/abs/1907.00033}{Algorithms for weighted independent
+transversals and strong colouring}. arXiv:1907.00033.
+\end{thebibliography}
+\end{document}

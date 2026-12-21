@@ -2217,5 +2217,22 @@
    "proofs/degree-six-branching/Audit.lean",
    "proofs/degree-six-branching/verify.sh"
   ]
+ },
+ {
+  "slug": "fractional-nine-from-separation",
+  "status": "proved",
+  "statement": "Assuming the separation conclusion of Edwards–King Lemma 7 for a minimum counterexample at epsilon = 22630/112121, every K9-free graph of maximum degree at most nine has fractional chromatic number at most 9 - 22630/112121.",
+  "depends": [],
+  "proof": "FractionalNine.fractional_nine. The package proves the rank estimate, exact integrals, four-clique fractional transversal theorem, weighted Reed bound and final combination. Run bash proofs/fractional-colouring/verify.sh.",
+  "source": "A fractional colouring bound at degree nine",
+  "notes": "MinimalSeparation is the sole external input. FractionalNine.fractional_separated proves the bound directly if every vertex outside an eight-clique has at most one neighbour in it. No integral colouring conclusion.",
+  "files": [
+   "proofs/fractional-colouring/README.md",
+   "proofs/fractional-colouring/fractional-colouring.tex",
+   "proofs/fractional-colouring/Fractional.lean",
+   "proofs/fractional-colouring/Fractional/",
+   "proofs/fractional-colouring/Audit.lean",
+   "proofs/fractional-colouring/verify.sh"
+  ]
  }
 ]
