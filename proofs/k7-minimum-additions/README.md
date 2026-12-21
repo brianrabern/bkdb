@@ -31,6 +31,22 @@ For a counterexample to Borodin–Kostochka at Δ = 9 with the fewest vertices:
 with Δ − 1 colors: conjectures equivalent to the Borodin–Kostochka conjecture that appear weaker*; the proofs
 here were written for this file (edges are added, nothing is contracted).
 
+## `Named.lean`: what a stronger induction hypothesis gives (conditional)
+
+Namespace `BK9.Reverse.Named`, imports `Seven.Eight`. `NamedBelow n` (the named-colours statement below order
+n; `docs/TOWARD_BK9.md` §29) and `MatchedBelow n` are hypotheses, not theorems.
+
+| Theorem | Statement |
+| --- | --- |
+| `absorb_eight` | Under `NamedBelow (card V)`: a graph with Δ ≤ 9, no K9 and an 8-clique Q in which every outside vertex has at most one neighbour and no vertex of Q has two adjacent outside neighbours is 8-colourable. |
+| `adjacent_contacts` | Under `NamedBelow (card V)`: every 8-clique of a minimum-order counterexample has a vertex whose two outside neighbours are adjacent. |
+| `no_eight_of_matched` | Under `MatchedBelow (card V)`: a minimum-order counterexample has no 8-clique. |
+| `statement_of_named`, `named_of_matched` | The hypothesis for all n gives the conjecture at Δ = 9; the matched variant implies the named one. |
+
+Checked on Konigsberg branch `check-cvlessis-k6`, commit `13b882b`, run 50920860160 (copy to
+`Seven/Named.lean`, `lake build Seven.Named`): 7 theorems audited, axioms `propext`, `Classical.choice`,
+`Quot.sound`.
+
 To check: copy `proofs/k7-minimum` somewhere, copy `../k6-free-additions/Hall.lean` to `Seven/Hall.lean` and
 `Eight.lean` to `Seven/Eight.lean`, then `lake exe cache get && lake build Seven.Eight`. Checked on Konigsberg
 branch `check-cvlessis-k6`, commit `b5af31d`, run 50903383497: build succeeds, axioms `propext`,

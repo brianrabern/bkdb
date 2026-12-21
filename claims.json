@@ -2301,5 +2301,47 @@
   ],
   "source": "python-sat (Cadical 1.5.3 inner, Glucose 4 outer), 2026-12-21, on the owner's linked computer; run 2 used research/named_colours/nc_search.py (sha256 9dd85992...), run 1 an earlier version with the same generator and loop, stopped 12 jobs before the end of its list",
   "notes": "Weak evidence: small random graphs. Result files were not committed; the script regenerates the graphs from fixed seeds. No independent checker was run on the UNSAT answers."
+ },
+ {
+  "slug": "named-colours-absorption-lean",
+  "status": "proved",
+  "statement": "(proofs/k7-minimum-additions/Named.lean; all statements are conditional on a hypothesis that is not proved.) NamedBelow n: every graph on fewer than n vertices with maximum degree at most 9 and no 9-clique, with a proper partial 8-colouring c of vertices of degree at most 8, has a proper 8-colouring that differs from c on the domain of c. MatchedBelow n: the same when adjacent vertices may share a forbidden colour but no vertex has two neighbours with its own forbidden colour. Proved: absorb_eight: under NamedBelow (card V), a graph with maximum degree at most 9, no 9-clique and an 8-clique Q such that every outside vertex has at most one neighbour in Q and no vertex of Q has two adjacent outside neighbours is 8-colourable. adjacent_contacts: under NamedBelow (card V), every 8-clique of a counterexample to BK at degree nine with the fewest vertices has a vertex with two adjacent outside neighbours. no_eight_of_matched: under MatchedBelow (card V), such a counterexample has no 8-clique. statement_of_named: NamedBelow for all n implies BK at degree nine. named_of_matched: MatchedBelow n implies NamedBelow n.",
+  "depends": [
+   "minimum-eight-clique-at-most-one-lean",
+   "k7-minimum-order-external-verified-2026-12-21"
+  ],
+  "files": [
+   "proofs/k7-minimum-additions/Named.lean",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external minimum-order package at 6a0f0b3 and Eight.lean: Konigsberg branch check-cvlessis-k6, commit 13b882b, workflow 'check external K7 proof (minimum order)', run 50920860160, 7 theorems audited; axioms propext, Classical.choice, Quot.sound; no sorry",
+  "notes": "The theorems are proved; their hypotheses NamedBelow and MatchedBelow are conjectures (claim named-colours-conjecture). Nothing unconditional about BK follows. The hypothesis of adjacent_contacts mixes two minimalities (a first failure of BK with NC true below it); an induction proving NC would also have to treat instances that already carry forbidden colours."
+ },
+ {
+  "slug": "named-colours-small-orders-2026-12-21",
+  "status": "computed",
+  "statement": "Exhaustive search over all instances (G, c) on n vertices with d(v) + [c(v) defined] >= 8 at every vertex, which every counterexample with the fewest vertices satisfies: the named-colours statement has no counterexample with at most 11 vertices; the matched variant has none with at most 10 vertices. The runs for n = 12 (named) and n = 11 (matched) did not finish in 30 minutes and were stopped.",
+  "depends": [
+   "named-colours-conjecture"
+  ],
+  "files": [
+   "research/named_colours/nc_small.py",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "python-sat (Cadical 1.5.3), research/named_colours/nc_small.py (sha256 f8d8d90d...), 2026-12-21, on the owner's linked computer; iterations: n = 9: 183, n = 10: 2107, n = 11: 6399 (90 s); matched n = 9: 423, n = 10: 3005",
+  "notes": "Small orders. No independent checker was run on the unsatisfiability answers. Control: with the class condition removed the script finds K8 and K9 minus an edge with one colour forbidden everywhere."
+ },
+ {
+  "slug": "named-colours-brooks-and-partition",
+  "status": "argued+computed",
+  "statement": "(1) Let H be connected, P a palette of r >= 3 colours, L(v) = P or P minus one colour c(v) with c a proper partial colouring, and |L(v)| >= d(v) for all v. Then H is L-colourable unless H is the complete graph on r + 1 vertices with all lists equal to P. Argued from the Borodin / Erdos-Rubin-Taylor characterisation of degree-choosability; computed for all connected graphs on at most 6 vertices and r = 3, 4, 5. For r = 2 there are further obstructions. (2) Hence the Lovasz partition argument runs for named colours when each part has at least three colours, with a forbidden colour of a vertex's own part counted as a neighbour, and the obstructions are complete graphs without forbidden colours of their part. (3) In particular the named-colours statement holds for K5-free graphs (parts of four colours each).",
+  "depends": [
+   "named-colours-conjecture"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "docs/TOWARD_BK9.md section 30(c); computation on the owner's linked computer, 2026-12-21: 8055, 22156 and 27475 labelled connected graphs for r = 3, 4, 5, every admissible c, one obstruction each (the complete graph, no forbidden colour)",
+  "notes": "Not formalised. (1) is the next Lean target. The checking code for (1) was run in a notebook cell and is not in the repository."
  }
 ]

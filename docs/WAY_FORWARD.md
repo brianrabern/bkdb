@@ -190,6 +190,23 @@ are again minimum counterexamples) and `clique_meets_eight` (cliques of four or 
 First tests: refute NC with designed graphs; rerun the 6-clique exchange proof with a forbidden colour
 treated as one extra neighbour that never moves.
 
+## 2p. Named colours: the absorption step is in Lean; Rabern's tools apply (21 December, evening PST; `TOWARD_BK9.md` §30)
+
+- **Lean, conditional** (`proofs/k7-minimum-additions/Named.lean`): if the named-colours statement holds
+  below the order of a minimum counterexample, every 8-clique has a vertex whose two outside neighbours are
+  adjacent (`adjacent_contacts`). Under the matched variant there is no 8-clique at all
+  (`no_eight_of_matched`). The hypotheses are not proved.
+- **No small counterexample** (computed, exhaustive): none to NC on at most 11 vertices, none to the matched
+  variant on at most 10.
+- **Rabern's tools** (argued, with a computed check): Brooks' theorem holds for these lists with the same
+  obstruction (a complete graph with no forbidden colour), so the partition method runs unchanged for parts
+  of at least three colours; in particular NC holds for K5-free graphs. d₁-reducibility is inherited.
+- **Not done:** NC for K6-free graphs (needs `Split.lean` or `proofs/k6-free` redone with a forbidden colour
+  counted as a fixed neighbour); "at most one neighbour in an 8-clique" for a minimum counterexample to NC.
+
+Next Lean target: degree-choosability for lists of the form "palette, or palette minus one colour, forbidden
+colours proper" (Borodin; Erdős–Rubin–Taylor, special case). Everything else in this line needs it.
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

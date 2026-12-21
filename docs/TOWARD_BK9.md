@@ -1611,3 +1611,91 @@ search). Whether it is lower is not known.
    extra neighbour every degree count in that proof has the same bound 9. If the proof does not survive,
    that says where NC is false or where the method needs the plain hypothesis.
 3. Under NC for smaller graphs, list the 8-cliques of a minimum counterexample that are not absorbable.
+
+## 30. Named colours, second round: absorption in Lean, small orders, Rabern's tools (21 December, evening PST)
+
+### 30(a). Proved in Lean (conditional on the hypothesis; `proofs/k7-minimum-additions/Named.lean`)
+
+`NamedBelow n` is the statement of §29(b) for graphs with fewer than n vertices. `MatchedBelow n` is the
+variant in which two adjacent vertices may have the same forbidden colour, as long as no vertex has two
+neighbours with its own forbidden colour. Neither is proved. Proved from them:
+
+| Theorem | Statement |
+| --- | --- |
+| `statement_of_named` | `(∀ n, NamedBelow n) → Statement` (no forbidden colours). |
+| `named_of_matched` | `MatchedBelow n → NamedBelow n`. |
+| `absorb_eight` | `NamedBelow (card V)`, Δ ≤ 9, no K9, an 8-clique Q such that every outside vertex has at most one neighbour in Q and no vertex of Q has two adjacent outside neighbours ⇒ G is 8-colourable. |
+| `adjacent_contacts` | `Minimum G` and `NamedBelow (card V)` ⇒ every 8-clique has a vertex whose two outside neighbours are adjacent. |
+| `absorb_eight_matched` | as `absorb_eight` with `MatchedBelow` and without the condition on adjacent outside neighbours. |
+| `no_eight_of_matched` | `Minimum G` and `MatchedBelow (card V)` ⇒ `G.CliqueFree 8`. |
+
+Konigsberg `check-cvlessis-k6` at `13b882b`, run 50920860160: builds on `proofs/k7-minimum` with `Eight.lean`;
+7 theorems audited, axioms `propext`, `Classical.choice`, `Quot.sound`, no `sorry`.
+
+What this is and is not. It is the step of §29(c)4 with every detail checked: the instance left after
+removing Q (names on Q, each name forbidden at the outside neighbours of its vertex) is a legal instance one
+order down, and its solutions extend. `adjacent_contacts` uses `le_one_of_eight` for the first condition. It is
+not a proof that a minimum counterexample to the conjecture has no 8-clique: the hypothesis is unproved, and
+an induction proving it would have to treat instances that already carry forbidden colours.
+
+The case left by `adjacent_contacts` is a triangle q, x, y with q in Q and x, y outside. A forbidden colour
+cannot be put on both x and y under NC because they are adjacent, and each of them has only one unit of
+slack. The matched variant is exactly the weakening that allows it, and under it the 8-clique case
+disappears (`no_eight_of_matched`).
+
+### 30(b). No counterexample on few vertices (computed, exhaustive; `research/named_colours/nc_small.py`)
+
+A counterexample with the fewest vertices has d(v) + [c(v) defined] ≥ 8 at every vertex (delete v, solve,
+colour v last). All instances with that property on n vertices were searched: one SAT solver holds the unknown
+graph and forbidden colours, a second colours each candidate, and each colouring becomes a clause. The search
+ending with the first solver unsatisfiable means that no such instance exists.
+
+| Statement | n = 8 | 9 | 10 | 11 | 12 |
+| --- | --- | --- | --- | --- | --- |
+| NC (independent classes) | none | none | none | none (6,399 colourings, 90 s) | not finished (stopped after 30 min) |
+| matched variant | none | none | none | not finished (stopped after 30 min) | not run |
+
+So NC has no counterexample with at most 11 vertices, and the matched variant none with at most 10.
+These orders are small: with the palette clique added the graphs have at most 20 vertices. No independent
+checker was run on the unsatisfiability answers. Control: with the condition on classes removed the same
+script finds the expected counterexamples at once (K8, and K9 minus an edge, with one colour forbidden
+everywhere).
+
+### 30(c). Rabern's tools on named colours
+
+1. **Brooks' theorem with named colours (argued; checked by computation on small graphs).** Let H be
+   connected, P a palette of r ≥ 3 colours, lists L(v) = P or P − c(v) with c a proper partial colouring, and
+   |L(v)| ≥ d(v) for all v. Then H is L-colourable unless H is K_{r+1} with all lists equal to P. Argument: by
+   the theorem of Borodin and of Erdős–Rubin–Taylor a non-colourable such H is a Gallai tree with |L(v)| = d(v)
+   and lists that are disjoint unions of one colour set per block. In an end block the vertices that are not
+   cut vertices all have the same list. If that list is P the block is K_{r+1} and is all of H. If it is
+   P − k, two adjacent such vertices would both have k forbidden, so the block has one such vertex, is a K2,
+   and r − 1 = 1. Computed: all connected graphs on at most 6 vertices, r = 3, 4, 5 (8,055, 22,156 and 27,475
+   labelled graphs), every admissible c: the only obstruction is K_{r+1} with no forbidden colour. For r = 2
+   there are others (paths whose ends are forced to different colours), as the argument predicts.
+2. **The partition method survives for parts of at least three colours (argued).** Split the eight names into
+   C₁ ∪ C₂ and choose a partition V = V₁ ∪ V₂ minimising the number of edges inside the parts plus the number
+   of vertices v with c(v) in the colour set of their own part. Then every v has at most |Cᵢ| neighbours in
+   its part, counting a forbidden colour of that part as a neighbour, because d(v) + [c(v) defined] ≤ 9. By
+   item 1 each part is colourable from its names unless it has a K_{|Cᵢ|+1} component without forbidden
+   colours of that part: the same obstructions as without c, or fewer.
+3. **Consequence: NC holds for K5-free graphs (argued).** Take |C₁| = |C₂| = 4. This is Borodin and
+   Kostochka's 1977 bound carried over. The steps from K5 to K6 are Mozhan's and Rabern's refinements of the
+   same partition, which is where `Split.lean` (4,750 lines) and `proofs/k6-free` (10,693 lines) would have
+   to be redone with a vertex's forbidden colour counted as a neighbour that never moves.
+4. **d₁-reducibility** is inherited (§29(c)2).
+5. **What does not carry over without new work.** (i) The mule lemmas proved by adding edges, among them "at
+   most one neighbour in an 8-clique" for a minimum counterexample to NC itself: an added edge may join two
+   vertices with the same forbidden colour. (ii) In `proofs/k6-free`, `tight_clique` is Brooks' theorem and
+   needs item 1 in Lean; the matching theorem (`MatchingTheorem`) constrains only removable vertices, so
+   palette vertices of high degree are allowed there as long as they are not removable.
+
+### 30(d). Where this stands
+
+- The idea has passed its first tests: the absorption step is checked in Lean, there is no small
+  counterexample, and Rabern's partition method and d₁-reducibility apply to it.
+- It has not produced a proof of anything unconditional. The two open boxes of §28 are unchanged.
+- Next targets, in order: (1) item 1 of §30(c) in Lean (degree-choosability for these lists), which every
+  later step needs; (2) "at most one neighbour in an 8-clique" for a minimum counterexample to NC;
+  (3) decide between NC and the matched variant: the matched variant removes 8-cliques outright but has
+  less evidence; (4) the exhaustive search at 12 and 13 vertices.

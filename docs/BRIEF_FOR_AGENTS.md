@@ -181,6 +181,19 @@ Facts (argued unless marked):
    limit). No counterexample; counts in `TOWARD_BK9.md` §29(e).
    This is weak evidence: the graphs are small.
 
+**Update, same evening (`TOWARD_BK9.md` §30).**
+
+* Fact 4 is now Lean, as conditional theorems in `proofs/k7-minimum-additions/Named.lean`
+  (`BK9.Reverse.Named`): `absorb_eight`, `adjacent_contacts`
+  (`Minimum G → NamedBelow (card V) → ∀ 8-clique Q, ∃ q ∈ Q with two adjacent outside neighbours`), and for the
+  matched variant of task D `no_eight_of_matched` (`Minimum G → MatchedBelow (card V) → G.CliqueFree 8`).
+* Exhaustive search (`research/named_colours/nc_small.py`): no counterexample to NC on at most 11 vertices,
+  none to the matched variant on at most 10.
+* Brooks' theorem for these lists has the same obstruction (complete graph, no forbidden colour) for palettes
+  of at least three colours: argued, and checked on all connected graphs with at most 6 vertices. So the
+  Lovász partition gives NC for K5-free graphs. **Next Lean target, ahead of task B:** this list version of
+  Brooks' theorem; `tight_clique` in `proofs/k6-free/BK9/Partition.lean` is the place it enters.
+
 What NC does **not** give: a proof. It moves the difficulty from "an 8-clique with independent contacts"
 to "an 8-clique whose contacts already carry forbidden colours from an earlier absorption" (two 8-cliques
 sharing contacts in a pattern that is not a partial matching). Whether that is easier is open.
