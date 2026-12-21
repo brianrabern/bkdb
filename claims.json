@@ -1896,6 +1896,21 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "argued here from section 2 of the manuscript in proofs/k6-free (read 20 Dec) and the Lean theorem k7_or_exact_triangle'",
-  "notes": "A reduction, not a proof. Neither (O1) nor (O2) is resolved. Also recorded in the same section: the claim made in conversation that K_{Delta-3} for Delta = 10, 11, 12 is close is withdrawn."
+  "notes": "A reduction, not a proof. Neither (O1) nor (O2) is resolved. Also recorded in the same section: the claim made in conversation that K_{Delta-3} for Delta = 10, 11, 12 is close is withdrawn. Update (same evening): (O2) is superseded by the Lean theorem k7_or_movable (claim k7-or-movable-lean); (O1) and the frame of that theorem remain."
+ },
+ {
+  "slug": "k7-or-movable-lean",
+  "status": "proved",
+  "statement": "(proofs/k6-free-additions/Split.lean, theorems Opt.six_two_shapes and k7_or_movable.) If every degree is at most 9 and G is not 8-colourable, then G contains a K7, or some 8-critical set U has at every optimal (6,2) state, with J = A + h, one of two shapes: (1) three pairwise adjacent vertices of J with exactly seven neighbours in J, each of which can be removed leaving J 6-colourable; (2) two 4-cliques of J meeting in a single vertex of degree six in J, every vertex of which can be removed leaving J 6-colourable, whose vertices of degree six are adjacent to all the other vertices of the two cliques, with two non-adjacent vertices of degree seven in J, one in each clique. Underlying lemma (exists_low_joinedR): the main lemma of Kostochka, Rabern and Stiebitz for the split 3 + 3 for a set that is not 6-colourable and has a removable vertex, with the triangle condition asked of removable vertices only.",
+  "depends": [
+   "rabern-seven-lean",
+   "split-six-two-first-step-lean"
+  ],
+  "files": [
+   "proofs/k6-free-additions/Split.lean",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external K6 proof at a55194f: Konigsberg branch check-cvlessis-k6, commit 40d56a9, run 50715625432; axioms propext, Classical.choice, Quot.sound; no sorry",
+  "notes": "This replaces obstacle (O2) of section 17: all vertices of the obstruction can be moved. K7 is not proved: neither shape is excluded."
  }
 ]

@@ -96,6 +96,13 @@ the reference-state argument of the K6 proof; persistence is not needed. Open: (
 outside R₀ whose whole odd cycle lies outside R₀; (O2) exact vertices that cannot be made the hole (a
 removable form of Rabern's theorem would settle this one). Not close: K_{Δ−3} for Δ = 10, 11, 12.
 
+## 2f. (O2) is done (20 December, evening PST; `TOWARD_BK9.md` §18)
+
+`k7_or_movable` (Lean, run 50715625432): the obstruction to K7 at an optimal (6,2) state is a triangle of exact
+vertices that can each be made the hole, or a frame (a triangle of degree-six vertices joined to two disjoint
+edges of exact vertices, all removable). What is left: exclude both at one optimal state. All vertices involved
+can be moved.
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

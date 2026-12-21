@@ -809,3 +809,42 @@ keep degree 8, one too many. So this frame removes (O2) and loses the closing st
 
 Proved (Lean): K7, or an exact triangle at every optimal (6,2) state. To prove: (O1) and (O2), or another
 way to exclude the triangle. This is the whole remaining content of the K7 rung as we see it.
+
+## 18. (O2) is settled: the obstruction to K7 consists of movable vertices, in one of two shapes (20 December, evening PST)
+
+### 18(a). Lean (`Split.lean`, 2598 lines; Konigsberg `check-cvlessis-k6`, commit `40d56a9`, run 50715625432, standard axioms)
+
+Steps 1 and 2 of the proof of Rabern's theorem (§16(b)) use criticality only to make vertices into holes. They
+were repeated for a set F that is only *not 6-colourable* and has one vertex whose removal leaves it
+6-colourable (theorems with names ending in `R`, produced from the checked text by a script; the build
+confirmed them). Holes are then exactly vertices that can be removed, and the triangle condition is asked only
+of such vertices.
+
+- `exists_low_joinedR`: if no three pairwise adjacent removable vertices have seven neighbours, there are a
+  vertex y of degree six and two 4-cliques meeting in y alone, all vertices of which are removable, whose
+  vertices of degree six are adjacent to all the others.
+- **`Opt.six_two_shapes`** (K7-free, optimal (6,2) state, J = A + h). One of:
+  1. **a movable triangle:** three pairwise adjacent vertices of J with seven neighbours in J, each removable
+     (J minus it is 6-colourable), hence each the hole of an optimal state (`Opt.six_two_of_high`);
+  2. **a frame:** two 4-cliques Q₁, Q₂ ⊆ J meeting in a vertex y of degree six, every vertex of Q₁ ∪ Q₂
+     removable, the vertices of degree six adjacent to all of Q₁ ∪ Q₂, and non-adjacent u ∈ Q₁, w ∈ Q₂ with
+     seven neighbours in J each.
+- **`k7_or_movable`**: Δ ≤ 9 and not 8-colourable ⇒ K7, or some 8-critical set has one of the two shapes at
+  every optimal (6,2) state.
+
+### 18(b). What this changes
+
+(O2) of §17(c) asked for a removable form of Rabern's theorem, or control of vertices that cannot move.
+Neither is needed in that form: every vertex of either shape can be moved. What the merge step of §16(b) did
+for a critical set is not available here, so the frame stays as a second shape instead of being excluded.
+
+About the frame (argued, by the degree count of `gap_pair` or by list colouring): u and w have exactly four
+neighbours in Q₁ ∪ Q₂ and three in J outside it; so the seven vertices are a triangle of degree-six vertices
+joined to two disjoint edges {u, u′}, {w, w′} with no edge between the two edges, and all four of u, u′, w, w′
+are movable exact vertices.
+
+### 18(c). What is left for K7
+
+Exclude, at one optimal (6,2) state, both shapes. Every vertex involved is the hole of an optimal state or can
+be removed, so the moves of §17(c) apply to all of them. (O1) is unchanged and is now the whole problem,
+together with the frame.
