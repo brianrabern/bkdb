@@ -161,6 +161,16 @@ stops. Before any new round: fetch every remote branch first, and read §27.
 Open, unchanged: no 8-clique; no minimum counterexample with largest clique 7. Sufficient, new: a
 vertex-critical 9-chromatic graph with maximum degree 9 and no K9 has at least eight vertices of degree 8.
 
+## 2n. Two directions closed as routes (21 December, afternoon PST; `TOWARD_BK9.md` §28)
+
+- The ladder "a k-clique outside every 8-clique" finishes at k = 9, but its rung k = 8 is the exterior form of
+  "largest clique 7 is impossible". It does not avoid the other open box.
+- "At least eight vertices of degree 8" is equivalent to the conjecture at Δ = 9.
+
+Tools added for anyone working on top of `proofs/k7-minimum`: `minimum_of_le` (uncolourable spanning subgraphs
+are again minimum counterexamples) and `clique_meets_eight` (cliques of four or more vertices are inside an
+8-clique or disjoint from it).
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

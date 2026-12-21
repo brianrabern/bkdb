@@ -2234,5 +2234,20 @@
    "proofs/fractional-colouring/Audit.lean",
    "proofs/fractional-colouring/verify.sh"
   ]
+ },
+ {
+  "slug": "minimum-subgraph-and-clique-location-lean",
+  "status": "proved",
+  "statement": "(proofs/k7-minimum-additions/Eight.lean.) For a counterexample G to BK at degree nine with the fewest vertices: minimum_of_le: every spanning subgraph of G that is not 8-colourable is again such a counterexample. clique_meets_eight: a clique that contains a vertex of an 8-clique Q and a vertex outside Q has at most three vertices. seven_inside_or_disjoint: a 7-clique is contained in Q or disjoint from Q. exterior_seven_or_colorable: if q1q2 and q3q4 are disjoint edges of Q and G' is a spanning subgraph of G in which neither is an edge, then G has a 7-clique disjoint from Q or G' is 8-colourable.",
+  "depends": [
+   "minimum-eight-clique-at-most-one-lean",
+   "k7-minimum-order-external-verified-2026-12-21"
+  ],
+  "files": [
+   "proofs/k7-minimum-additions/Eight.lean",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner, on top of the external minimum-order package at 6a0f0b3: Konigsberg branch check-cvlessis-k6, commit b5af31d, workflow 'check external K7 proof (minimum order)', run 50903383497, 23 theorems audited; axioms propext, Classical.choice, Quot.sound; no sorry",
+  "notes": "Small lemmas. The last one does not prove that a 7-clique outside Q exists: in an edge-critical counterexample its second alternative always holds."
  }
 ]

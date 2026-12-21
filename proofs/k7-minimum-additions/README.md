@@ -1,6 +1,6 @@
 # Additions on top of `proofs/k7-minimum`
 
-`Eight.lean` (namespace `BK9.Reverse.Eight`, 2938 lines, no `sorry`) builds on the minimum-order package
+`Eight.lean` (namespace `BK9.Reverse.Eight`, 3056 lines, no `sorry`) builds on the minimum-order package
 (`BK9.Reverse.Minimum`, `BK9.ChildMinimal.colOn_of_le`) and on `proofs/k6-free-additions/Hall.lean`.
 `proofs/k7-minimum` itself is not edited.
 
@@ -22,6 +22,9 @@ For a counterexample to Borodin–Kostochka at Δ = 9 with the fewest vertices:
 | `two_stars` | G minus an 8-clique Q stays 8-colourable when x is joined to the outside neighbours of some q₁ ∈ Q and p to those of some q₂ ∈ Q, if x and p have at least as many neighbours in Q as they gain. |
 | `add_low_edge`, `exists_low_clique` | Adding an edge between two non-adjacent vertices of degree ≤ 8 gives another minimum-order counterexample; so one exists in which the vertices of degree ≤ 8 are pairwise adjacent. |
 | `low_card_le_seven`, `exists_nearly_regular` | In that normal form at most seven vertices have degree ≤ 8; every vertex has degree ≥ 8 (`eight_le_degree`). |
+| `minimum_of_le` | A spanning subgraph that is not 8-colourable is again a minimum-order counterexample. |
+| `clique_meets_eight`, `seven_inside_or_disjoint` | A clique meeting an 8-clique Q and not inside it has at most three vertices; a 7-clique is inside Q or disjoint from it. |
+| `exterior_seven_or_colorable` | For two disjoint edges of Q: a 7-clique disjoint from Q exists, or G without the two edges is 8-colourable. |
 | `two_low` , `two_low_same` | Two vertices of an 8-clique with exactly one outside neighbour each have the same outside neighbour. |
 
 `add_edge`, `no_two_over_seven` and `le_one_of_eight` are Lemmas 2.3 and 2.5 and Corollary 2.11 (at k = 9) of Cranston and Rabern, *Coloring a graph
@@ -30,5 +33,5 @@ here were written for this file (edges are added, nothing is contracted).
 
 To check: copy `proofs/k7-minimum` somewhere, copy `../k6-free-additions/Hall.lean` to `Seven/Hall.lean` and
 `Eight.lean` to `Seven/Eight.lean`, then `lake exe cache get && lake build Seven.Eight`. Checked on Konigsberg
-branch `check-cvlessis-k6`, commit `4bd752c`, run 50879234364: build succeeds, axioms `propext`,
+branch `check-cvlessis-k6`, commit `b5af31d`, run 50903383497: build succeeds, axioms `propext`,
 `Classical.choice`, `Quot.sound`.

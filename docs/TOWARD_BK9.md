@@ -1450,3 +1450,59 @@ One reformulation from §25(c), in Lean: **if the conjecture fails at Δ = 9, th
 counterexample of minimum order with at most seven vertices of degree 8, pairwise adjacent, and all other
 vertices of degree 9** (`exists_nearly_regular`). So it suffices to show that such a graph has at least eight
 vertices of degree 8.
+
+## 28. Both directions tried: the ladder outside an 8-clique, and the degree-8 count (21 December, afternoon PST)
+
+### 28(a). Lean (ours, `b5af31d`, run 50903383497, 23 theorems audited)
+
+- **`minimum_of_le`.** A spanning subgraph of a minimum-order counterexample that is not 8-colourable is again
+  one. With `add_low_edge` this gives a closure rule: if G − ab − cd is not 8-colourable and a, c (and b, d) are
+  non-adjacent, then G − ab − cd + ac + bd is again a minimum-order counterexample, and every structure theorem
+  applies to it. Read backwards: a switch that produces a violation shows that the two deleted edges are jointly
+  critical (the last two sentences are argued, two lines from the Lean lemmas).
+- **`clique_meets_eight`, `seven_inside_or_disjoint`.** A clique that meets an 8-clique Q and is not inside it
+  has at most three vertices. So every 4-, 5-, 6- and 7-clique is inside Q or disjoint from it.
+- **`exterior_seven_or_colorable`.** For disjoint edges q₁q₂, q₃q₄ of Q: G has a 7-clique disjoint from Q, or
+  G − q₁q₂ − q₃q₄ is 8-colourable. (Without a 7-clique outside Q that graph has no 7-clique at all, and a
+  minimum-order counterexample has one.)
+
+### 28(b). Direction one: the ladder outside an 8-clique (argued)
+
+The external result is "G − Q contains a 6-clique". The rungs above it are 7, 8 and 9, and **9 would finish**:
+G has no 9-clique, so "G − Q contains a 9-clique for every 8-clique Q" says there is no 8-clique.
+
+- Each rung is the exterior form of a general statement of the same height: K6 always, K7 at minimum order,
+  K8 (that is, "largest clique 7 is impossible"), K9 (the conjecture). The exterior proofs follow the general
+  ones with the omitted vertex kept outside Q. So the rung "K8 outside Q" is not easier than the open box
+  "largest clique 7", and the route does not avoid it.
+- The machinery for the 7-rung is the external 7-clique proof (pieces of 6-cliques, marked splits, exchanges
+  between states; about 11,000 lines at minimum order, 62,000 with the edge tie-break). Rerunning it with Q
+  fixed is work for the agents that wrote it; nothing short was found here. What we can hand over: by
+  `clique_meets_eight` the pieces of 6-cliques are either Q itself or disjoint from Q, so Q never mixes with
+  the exterior pieces.
+- No shortcut through a modified graph: any graph on the same or fewer vertices that forces "Q extends" has
+  an 8-chromatic part on at most eight vertices, hence an 8-clique (§25(d).3); and a graph on eight vertices
+  without a 7-clique is 6-colourable or is K8 minus a star, which contains K7.
+
+### 28(c). Direction two: the degree-8 count (argued; literature from a web search)
+
+"A vertex-critical 9-chromatic graph with maximum degree 9 and no K9 has at least eight vertices of degree 8"
+is **equivalent to the conjecture at Δ = 9**, not weaker: if the conjecture holds there is no such graph, and if
+it fails `exists_nearly_regular` gives one with at most seven. So it is a normal form, not a target.
+
+- No counting lever exists in general: for eight colours the 8-regular graph C₅ with triangles is 8-critical
+  with no low vertex at all. Any argument must use the number nine.
+- In the normal form every local statement must be consistent with 9-regularity, so no local structure can
+  force low vertices. The known global bounds point the wrong way (they bound the number of edges from below).
+- Literature found: Galindo and McDonald (arXiv 2408.12693, 2024) study exactly χ = Δ = 9; their introduction
+  lists as known a K5 and a K4 of degree-9 vertices, which supports (does not prove) that K6 at Δ = 9 was not in
+  print then. Their results give K₃ ∨ E₆ minus four or six edges under extra hypotheses; a 7-clique gives
+  K₃ ∨ E₆ minus four edges directly (a triangle through a clique vertex, the other four clique vertices and
+  two outside neighbours of that vertex). Cranston and Rabern (arXiv 1305.3526) have ω(H(G)) ≥ Δ − 5 for the
+  subgraph on degree-Δ vertices, which is the K4 of high vertices. The Δ ≥ 750 preprint uses the same normal
+  form (minimum order, then most edges). All read from search results or machine summaries.
+
+### 28(d). Where this leaves the chain
+
+Unchanged: "no 8-clique" and "largest clique 7 is impossible" are open, and both directions tried here reduce
+to one of them or to the conjecture. New in Lean: three small lemmas. No route found.
