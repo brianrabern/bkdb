@@ -1072,6 +1072,29 @@ clique vertices; they say nothing either way. They have been split by the second
 smaller cases (6 for k0 = 5, 9 for k0 = 4; `scripts/bundle_flat.py n - tlimit k0 r1`) and started again:
 Konigsberg `check-cvlessis-k6`, commit `20f6b17`, run 50796189732, same limit per case.
 
+Run 50796189732 (finished 21 December, 17:30 UTC), the two undecided cases split into 15 by the second row r1:
+
+| k0 | r1 | outcome | candidates | time |
+|---|---|---|---|---|
+| 5 | 11111 | **no bundle** | 12,418 | 10,326 s |
+| 5 | 11110 | **not decided** (time limit) | 8,778 | 19,509 s |
+| 5 | 11100 | **no bundle** | 3,082 | 1,168 s |
+| 5 | 11000 | **not decided** (time limit) | 6,658 | 19,523 s |
+| 5 | 10000 | **not decided** (time limit) | 9,777 | 19,521 s |
+| 5 | 00000 | no bundle (trivially) | 0 | 0 s |
+| 4 | 11110 | **not decided** (time limit) | 8,515 | 19,510 s |
+| 4 | 11101 | **not decided** (time limit) | 6,383 | 19,613 s |
+| 4 | 11100 | **no bundle** | 2,390 | 431 s |
+| 4 | 11001 | **no bundle** | 2,326 | 201 s |
+| 4 | 11000 | **no bundle** | 5,462 | 15,260 s |
+| 4 | 10001 | **no bundle** | 5,578 | 2,230 s |
+| 4 | 10000 | **not decided** (time limit) | 7,516 | 19,539 s |
+| 4 | 00001, 00000 | no bundle (trivially) | 0 | 0 s |
+
+Nine of the 15 are refuted, six hit the time limit. No job printed a bundle. **n = 12 is not settled.** No
+further runs were started: since §23 the bundle is off the road to the conjecture (it concerns only the
+statement for graphs of arbitrary order).
+
 ### 22(d). What it means
 
 A clique bundle has at least twelve outside vertices. Two sizes beyond the first possible one are now excluded
