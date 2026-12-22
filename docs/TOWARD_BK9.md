@@ -1952,9 +1952,16 @@ What our methods are, by this test. Partitions into parts coloured by Brooks' th
 at degree 8: 7 = 4 + 3) work the same at 8 and 9. They give a clique of size degree − 3 at every order and
 degree − 2 at minimum order (K6, K7 here), which is also what C5[K3] has at degree 8, and what Reed's
 conjectured bound ⌈(ω + Δ + 1)/2⌉ gives at degree 9 (it yields 9 for ω = 7 and 8, so it says nothing about
-the two boxes). Exchange and absorption at an 8-clique, named colours, and the descent are uniform in the same
-sense. That agrees with the record of Chris's agents: K6 in hour 3, K7 in hour 10, nothing in the 48 hours
-after.
+the two boxes). Named colours and the descent are uniform in the same sense. That agrees with the record of
+Chris's agents: K6 in hour 3, K7 in hour 10, nothing in the 48 hours after.
+
+*Correction (21 December, 19:20 PST).* As first written this paragraph also called exchange and absorption at
+an 8-clique uniform. That is wrong. `le_one_of_eight` is false one level down: in the 13-vertex graph of
+degree 7 above, a vertex outside the 6-clique has three neighbours in it. Its proof uses the size of the clique
+against the number of contacts (two vertices of Q that see neither x nor w), which is a count that holds at 9
+and fails at 7. So counts at a clique can be degree-specific; what they have not done is finish. After
+`le_one_of_eight`, no lower-degree example with a clique of size degree − 1 **and at most one contact per
+outside vertex** is known to me, so `Excludes 8` in that normal form is not refuted by the test.
 
 **(c) Where 9 does enter.** In blow-ups of C5 the degree bound gives at most ⌊5(Δ + 1)/3⌋ vertices and a
 colour covers 2, so Δ colours are needed only if ⌈⌊5(Δ + 1)/3⌋/2⌉ ≥ Δ, that is Δ ≤ 8. For independence
@@ -1974,3 +1981,65 @@ and independence number ≥ n/8 (known: > n/9).
 
 Not claimed: that item 1 exists in a form we can state. This section is a diagnosis and a filter, not progress
 on the boxes.
+
+## 35. Order 16 settled; orders 17 and 18 reduced to one case; the clique box tested at lower degree (21 December, 19:40 PST)
+
+"Mule": an 8-critical graph with maximum degree ≤ 8 other than K8. Computation on the linked computer
+(python-sat); scripts in `research/eight_mules/`.
+
+### (a) Order 16: C5[K3] is still the only mule (argued + computed)
+
+Let G be a mule on 16 vertices. Independence number 2 is impossible (complement triangle-free with minimum
+degree ≥ 7 > 2·16/5, so bipartite, so an 8-clique). Three cases:
+
+| Case | Result | How |
+| --- | --- | --- |
+| G contains C5 ∨ K4 | none | §33(d), computed |
+| G contains K7 | none | computed, `mule8_cases.py 16 out` (an independent triple outside the K7; 2,966 colourings) and `16 in` (the triple has one vertex in the K7; 1,930 colourings), a few seconds each. The run of §33 without a fixed triple did not finish and was stopped. |
+| neither | impossible | argued. Independence number is then 3 (a 4-set leaves 12 vertices needing 7 colours, hence K7 or C5 ∨ K4 by Gallai). For an independent triple T, G − T has 13 vertices of degree ≤ 7 and a 7-critical subgraph that is not K7, so it is a 7-mule on 13 vertices with independence number ≤ 3: that is C5[K3] minus two non-adjacent vertices (claim `mules7-alpha-le-3`, computed earlier). It has ten vertices of degree 7 and three of degree 6, so it can take at most 16 edges from T, and T needs at least 21. |
+
+Controls: the same script at 15 vertices reproduces "none" (391 colourings); with the no-8-clique clauses
+removed it finds graphs at 16 vertices at once (50 found, each with an 8-clique).
+
+### (b) Orders 17 and 18
+
+The case "neither K7 nor C5 ∨ K4" is impossible at both orders (argued, same count; uses `mules7-alpha-le-3`
+on 13 to 15 vertices and Brooks' theorem):
+
+- 17: a maximum independent set T has 3 or 4 vertices. With 4: the 13 remaining vertices give T at most
+  104 − 2e(F) ≤ 26 edges (F 7-critical on 13 vertices has minimum degree 6), and T needs 28. With 3: F is one
+  of the two known 7-mules; capacities 20 (the 14-vertex one) and 16 + 3 against 21 needed.
+- 18: T has 3, 4 or 5 vertices; in each case 2e(G − T) ≤ 8(18 − |T|) − 7|T| is below what a 7-mule plus the
+  remaining vertices needs (5: 69 < 78; 4: 84, which would force a 6-regular 7-critical graph; 3: 99 < 100).
+
+Computed so far: 17 with C5 ∨ K4: none. Still running when this was written (stopped by timers after 40
+minutes): 17 with K7 (both placements), 18 with K7 (both), 18 with C5 ∨ K4.
+
+### (c) The clique box at lower degree (computed)
+
+`normal_form.py K N`: is there a K-critical graph on N vertices with maximum degree ≤ K, no K-clique, and a
+(K−1)-clique Q such that **every vertex outside Q has at most one neighbour in Q**? At K = 9 this is the
+situation of an 8-clique in a minimum counterexample (`le_one_of_eight`).
+
+| K | Result |
+| --- | --- |
+| 4 | exists on 8 vertices |
+| 5 | none on 7 to 13 vertices; **exists on 14** (31 edges; checked by a separate backtracking colourer: not 4-colourable, every vertex- and edge-deleted subgraph is, no K5, independence number 4) |
+| 6 | none on 8 to 14 vertices; 15 and above running |
+| 7, 8 | queued; for 8 with a 7-clique in any position, (a) and (b) give none up to 16 |
+
+The K = 5 graph: a 4-clique Q with one contact per vertex; three of the contacts are the independent side of a
+K3 ∨ E3, which forces them into one colour c; they also block c on three vertices of a second 4-clique, whose
+fourth vertex is then c and is the fourth contact of Q. So c is seen by all of Q. The first version of the
+script did not ask for criticality and reported a 13-vertex graph that is not critical; corrected.
+
+Reading. (i) Criticality and the degree bound alone do not exclude a clique in this normal form at K = 5, so
+a proof at 9 must use more than those two, or the number 9. (ii) The forcing piece K_{K−2} ∨ E3 is excluded
+from a minimum counterexample (identify the three vertices: the smaller graph has no 9-clique, and its
+colouring extends), so the K = 5 graph is not an analogue of a minimum counterexample. (iii) The example's
+economy does not scale: a vertex forced to a colour costs K − 2 forced neighbours and can block only two
+vertices. That is the "one unit of slack" of §27 seen from the other side. Whether a critical example exists
+for K = 6, 7, 8 is open here.
+
+Not checked: UNSAT answers have no independent proof check. `mules7-alpha-le-3` is a computed claim of this
+project with its own caveats.

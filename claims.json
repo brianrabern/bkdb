@@ -2436,7 +2436,7 @@
    "research/eight_mules/mule8_fixed.py"
   ],
   "source": "this project, 2026-12-21; linked computer (python-sat)",
-  "notes": "Gallai's theorem (k-critical on at most 2k-2 vertices is a join), the classification of k-critical graphs on k+2 vertices, and the equality case of Andrasfai-Erdos-Sos are quoted from memory, not checked against the papers. UNSAT answers have no independent proof check."
+  "notes": "Gallai's theorem (k-critical on at most 2k-2 vertices is a join), the classification of k-critical graphs on k+2 vertices, and the equality case of Andrasfai-Erdos-Sos are quoted from memory, not checked against the papers. UNSAT answers have no independent proof check. Extended to order 16 on 2026-12-21, see mules8-order-16."
  },
  {
   "slug": "circulants-degree-8-2026-12-21",
@@ -2472,5 +2472,33 @@
   ],
   "source": "this project, 2026-12-21; examples from Cranston-Rabern",
   "notes": "A diagnosis and a filter for proposed arguments, not a theorem about the conjecture. 'Uniform' is informal."
+ },
+ {
+  "slug": "mules8-order-16",
+  "status": "argued+computed",
+  "statement": "(docs/TOWARD_BK9.md section 35(a),(b).) There is no 8-critical graph with maximum degree at most 8 on 16 vertices. Cases: containing C5 v K4 (computed, none); containing K7 (computed with an independent triple fixed in two placements, none); neither (impossible by an edge count using the 13-vertex 7-mule). At orders 17 and 18 the case 'neither' is impossible by the same count, and at 17 the case C5 v K4 gives none (computed); the K7 cases at 17 and 18 and C5 v K4 at 18 were not finished.",
+  "depends": [
+   "mules8-order-at-most-15",
+   "mules7-alpha-le-3"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "research/eight_mules/mule8_cases.py",
+   "research/eight_mules/mule8_fixed.py"
+  ],
+  "source": "this project, 2026-12-21; linked computer (python-sat); positive control: with the no-8-clique clauses removed the script finds graphs at 16 vertices",
+  "notes": "Rests on Gallai's join theorem and Andrasfai-Erdos-Sos (quoted from memory) and on the computed claim mules7-alpha-le-3. No independent proof check of UNSAT."
+ },
+ {
+  "slug": "normal-form-clique-lower-degree-2026-12-21",
+  "status": "computed",
+  "statement": "(docs/TOWARD_BK9.md section 35(c).) For K = 5 there is a 5-critical graph with maximum degree 5 on 14 vertices (31 edges) containing a 4-clique such that every outside vertex has at most one neighbour in it; none on 7 to 13 vertices. For K = 4 one exists on 8 vertices. For K = 6 none on 8 to 14 vertices.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "research/eight_mules/normal_form.py"
+  ],
+  "source": "this project, 2026-12-21; linked computer (python-sat); the K = 5 graph re-checked by a separate backtracking colourer (not 4-colourable, vertex- and edge-critical, no K5)",
+  "notes": "The K = 5 graph uses K3 v E3 as a forcing piece; K7 v E3 is excluded from a minimum counterexample at 9 by identification, so the graph is not an analogue of a minimum counterexample. The edge list is printed by the script (normal_form.py 5 14 14 60 out.json)."
  }
 ]
