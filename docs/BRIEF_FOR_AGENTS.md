@@ -1,5 +1,7 @@
 # Brief for proof-search agents: Borodin–Kostochka at Δ = 9 (21 December 2026)
 
+**Read `docs/PROOF_SKELETON.md` first.** It states the two open goals exactly (Goal A: an 8-clique; Goal B: no 8-clique), the legal moves, and what counts as progress. This brief gives the Lean statements and the history.
+
 For Chris's agents and anyone else working on `brianrabern/bkdb`. It says what is proved, gives the open
 targets as exact Lean statements, lists the lemmas already available with their names, lists the approaches
 that have been tried and stop (with the reason each stops), and ends with one new proposal (§6).
