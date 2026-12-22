@@ -2541,5 +2541,30 @@
   ],
   "source": "this project, 2026-12-21; cloud machine (python-sat), GLOBAL=1 CLOSURE=1",
   "notes": "Evidence for small gadgets only (section 37(c)). The restriction to at most one single-contact vertex is justified by edge addition (section 37(a)), which the search also imposes. No independent proof check of UNSAT."
+ },
+ {
+  "slug": "lemma-U7-outside-eight-clique",
+  "status": "argued",
+  "statement": "(docs/TOWARD_BK9.md section 38(a),(b).) G a minimum-order counterexample, Q an 8-clique. (a) For q* in Q and an 8-colouring of G - q* with m the colour missing on Q - q*, the contacts of colour m form an independent set containing a contact of every vertex of Q except possibly one. (b) If T is an independent set of contacts, at most one per vertex of Q, covering at least seven vertices of Q, then G - Q - T is not 6-colourable; so it contains a 7-critical subgraph.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "this project, 2026-12-22; hand proof in section 38",
+  "notes": "Not Lean. Uses le_one_of_eight (Lean), degree at most 9, and Hall's theorem for the 8-clique."
+ },
+ {
+  "slug": "eight-clique-order-at-least-27",
+  "status": "argued+computed",
+  "statement": "(docs/TOWARD_BK9.md section 38(c).) A minimum-order counterexample containing an 8-clique has at least 27 vertices, and at least 29 unless every 8-colouring of every G - q, q in the clique, is of the exceptional kind of section 38(a). Argued from lemma-U7, the normal form exists_nearly_regular and an edge count. Computed independently of the lemma: none on 23, 24, 25 vertices when one clique vertex has a single contact; none on 24, 25 when all have two and the colouring is not exceptional.",
+  "depends": [
+   "lemma-U7-outside-eight-clique"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "research/eight_mules/level9.py"
+  ],
+  "source": "this project, 2026-12-22; cloud machine (python-sat)",
+  "notes": "The search model assumed the non-exceptional case for cliques whose vertices all have two contacts. No positive control for the search. Gallai's facts on small 7-critical graphs quoted from memory."
  }
 ]

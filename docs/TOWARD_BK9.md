@@ -2140,3 +2140,74 @@ The faithful statement adds "no proper part of the graph, after admissible edge 
 **(d) Cost.** The search time is governed by the number of outside vertices (10: seconds; 11: minutes; 13 or
 more: not finished in the time given). Level 9 needs at least 15 outside vertices. An exhaustive ladder at
 levels 8 and 9 needs a different method (generation up to isomorphism, or structure fixed by lemmas).
+
+## 38. A lemma at an 8-clique: remove one contact per clique vertex and seven colours are still needed (22 December, 02:10 PST)
+
+G a minimum counterexample, Q an 8-clique, R = G − Q. Known (Lean): an outside vertex has at most one
+neighbour in Q, so the *contacts* (outside neighbours) of different vertices of Q are different; a vertex of Q
+has one or two contacts; at most one vertex of Q has one contact (`low_unique`).
+
+### (a) A set T always exists (argued)
+
+Take q* ∈ Q and an 8-colouring ψ of G − q*. The seven other vertices of Q have seven colours; let m be the
+eighth. Then q* has a contact of colour m (else colour q* with m). For q ≠ q*, move the colour of q to q* and
+uncolour q; if that is proper, q must have a contact of colour m. It is proper unless the colour of q is the
+colour of the second contact of q*. So **the m-coloured contacts form an independent set T containing a
+contact of every vertex of Q, except possibly one vertex** (and of every vertex if q* has a single contact, or
+if the second contact of q* has colour m).
+
+*Correction of the search model.* `level9.py` assumed a contact of colour m at all eight vertices also when
+every vertex of Q has two contacts (t = 8). That misses the exceptional case above, so its "none" at t = 8 covers
+only colourings without the exception. The t = 7 runs remove the single-contact vertex and are not affected.
+
+### (b) Lemma U7 (argued)
+
+**Let T be an independent set of contacts, at most one for each vertex of Q, covering at least seven vertices
+of Q. Then G − Q − T is not 6-colourable.**
+
+Proof. Let U = R − T and γ a colouring of U with colours 3,…,8. Split T into two parts of sizes at most 4,
+coloured 1 and 2. This colours R properly. A vertex of Q then has at least 6 free colours, so by Hall's theorem
+the colouring extends to Q unless (A) one colour is seen by all eight vertices of Q, or (B) seven of them see
+the same two colours. (B) is impossible: the seven would include at least six vertices with a contact in T,
+all of the same colour 1 or 2, and each colour is on at most four. In (A) the colour is not 1 or 2 (a vertex
+without contact in T, or the other half of T). So it is some b ≥ 3, and every second contact y of the vertices
+covered by T has γ(y) = b. If some such y can be given another of the colours 3,…,8, do it; (A) is gone.
+Otherwise every such y has neighbours in U of all five other colours, so at most three neighbours in T (a
+contact has at most 8 neighbours in R). Pick one, y₀; choose the part of colour 1 inside T − N(y₀), three or
+four vertices; recolour y₀ with 1. Now b is not seen by the vertex of Q above y₀, colour 1 is seen by at most
+five vertices, colour 2 by at most four, and (B) is impossible as before. The colouring extends: G is
+8-colourable. ∎
+
+So **G − Q − T contains a 7-critical subgraph**: a 7-clique, or a graph on at least 9 vertices with at least
+31 edges (Gallai: no 7-critical graph on 8 vertices; on 9 it is C5 ∨ K4). Compare `disjoint_six_of_minimum_order`
+(a 6-clique disjoint from Q, 39,567 lines of Lean): this is a statement about colours, not cliques, one step
+higher, with a ten-line proof. It is not rung 7 of §25 (a 7-clique outside Q), but it is its chromatic form,
+and it survives the removal of T.
+
+### (c) Order (argued; computed in part)
+
+Use the normal form (`exists_nearly_regular`: all degrees 9 except at most seven pairwise adjacent vertices of
+degree 8; adding edges keeps Q). T is independent, so at most one vertex of T has degree 8; every vertex of T
+has all its neighbours outside Q in U. With |T| = 8 that is at least 63 edges from T to U, and
+
+    2 e(U) ≤ 8 · (contacts in U) + 9 · (other vertices of U) − 63,
+
+which must be at least 42 for a 7-critical subgraph. If one vertex of Q has a single contact (take it as q*,
+so |T| = 8): 7 contacts in U, hence at least 6 other vertices, n ≥ 29. If all have two contacts and |T| = 8:
+8 contacts in U, at least 5 others, n ≥ 29. If all have two contacts and only |T| = 7 is available: 9 contacts
+in U, at least 55 edges from T, at least 3 others, n ≥ 27.
+
+**A minimum counterexample that contains an 8-clique has at least 27 vertices, and at least 29 unless every
+8-colouring of every G − q (q ∈ Q) is of the exceptional kind in (a).**
+
+Computed (`research/eight_mules/level9.py`, cloud machine, python-sat; the lemma is not used, only (a), the
+normal form, criticality and le_one): t = 7: none on 23, 24, 25 vertices (seconds); t = 8 without the exception:
+none on 24, 25. The 26-vertex runs did not finish in 4 to 6 minutes; with an explicit "at least 21 edges in U"
+clause the solver did no better (counting arguments are hard for it), so 26 to 28 rest on the count above.
+No positive control exists for this search (nothing satisfies its constraints as far as it got).
+
+### (d) What it does not give
+
+No contradiction: ψ itself 7-colours R minus the whole colour class of m, and that class may be larger than T
+or U may need exactly 7. The lemma says what the outside of an 8-clique must look like (a 7-chromatic piece
+that avoids a full set of contacts), not that it cannot exist. Not in Lean.

@@ -253,6 +253,15 @@ four-colour statement about a 4-clique with at most eight contacts; no counterex
 (`research/eight_mules/ladder.py`, `CLOSURE=1`). **Job:** extend the search at K = 5 and 6; try to prove T(5)
 by an argument that does not use the number 5.
 
+### Update, 22 December 02:10 PST: a short lemma to formalise and to build on
+
+`TOWARD_BK9.md` §38. Minimum G, 8-clique Q. If T is an independent set of contacts, at most one per vertex of
+Q, covering at least seven vertices of Q, then G − Q − T is not 6-colourable (colour T with two colours, the
+rest with six, apply `k8_alternative`). Such a T exists (the contacts of the colour missing on Q − q in a
+colouring of G − q). **Jobs:** (1) Lean for the lemma, statement as in §38(b). (2) Use it: the outside of an
+8-clique holds a 7-critical graph that avoids T; show it is a 7-clique, or that it cannot coexist with the
+contacts' degrees.
+
 ## 7. Priority and literature (see `docs/LITERATURE.md` §7)
 
 * K6 at Δ = 9 is the Δ = 9 case of Cranston–Rabern's Conjecture 1 (K_{Δ−3}), which that paper lists as open
