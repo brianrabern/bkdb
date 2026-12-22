@@ -2280,3 +2280,103 @@ the neighbours of the contacts, one step away from the clique, not at the clique
 **Verdict.** Case B is not easier. One more Lean lemma, parallel to Case A; no step that separates 9 from 8.
 The obstacle is the same in both cases: the rest of the graph must force a colour pattern on the contacts in
 every colouring, and the proof has to count what that forcing costs.
+
+## 41. An attempt to finish Case A: what it gave (22 December, 11:10 PST)
+
+Asked to finish the proof from the refereed skeleton. **It is not finished.** Goal A and Goal B are open as
+before. This section records what the attempt produced and where it stopped. Notation: G a minimum
+counterexample, Q an 8-clique, R = G − Q; the *contacts* are the outside neighbours of Q (16 distinct vertices
+when all of Q has degree 9, by `le_one_of_eight`), in 8 *groups* of two; s(c) is the number of vertices of Q
+that see colour c.
+
+### (a) Lean
+
+- `not_seven_of_full_mark`, `outside_minus_mark_not_seven` (`Outside.lean`; Konigsberg `958a1ef`, run
+  51132171483, 9 theorems audited). Z independent outside Q, containing every contact of some q₀, a contact of
+  some q₁ ≠ q₀, and no contact of some p: then R − Z is not 7-colourable. Proof: colour Z with one new colour;
+  q₀ then sees only that colour, so neither failure pattern can occur. This is the 7-colour statement of
+  section 38 ("argued") in machine-checked form, and it is one colour stronger than section 39. Caveat: R may
+  contain other 8-cliques, and then the statement is true for a trivial reason; it has content when Z meets
+  every 8-clique of R.
+- `goodEight_of_spread`, `goodSeven_of_spread`, `goalA_of_spread`, `goalB_of_spread` (`Skeleton.lean`;
+  Konigsberg `26d0ea5`, run 51134297482, 9 theorems audited). If every colour is seen by at most 6 vertices of
+  an 8-clique (5 of a 7-clique), the colouring is good. Both failure patterns need a colour with s ≥ 7
+  (s ≥ 6). Budget: the sum of s(c) over colours is at most 16, so at most two colours can have s ≥ 7.
+
+### (b) Matchings are free (argued)
+
+Adding to G a set M of pairwise disjoint new edges creates no 9-clique. A 9-clique using k ≥ 1 edges of M
+means G contains K9 minus k disjoint edges on a set W. k = 1: W contains an 8-clique and a further vertex
+adjacent to 7 of it, against `le_one_of_eight`. k ≥ 2: colour G − W by minimality; the two ends of each
+missing edge have at most 2 neighbours outside W each, so their lists (≥ 6 of 8 colours) share at least 4
+colours, and the k pairs can take k different shared colours; the remaining 9 − 2k vertices form a clique
+with lists of size ≥ 7 − k ≥ 9 − 2k for k ≥ 2, so they can be coloured. Contradiction.
+
+### (c) The pattern lemma (argued; the combinatorial step computed)
+
+Assume all of Q has degree 9. Let T = {x₁,…,x₈} be one contact per group and T′ = {y₁,…,y₈} the others. For a
+cyclic permutation σ of the groups let M = {yᵢ x_σ(i)}. R + M has maximum degree ≤ 9 (each contact has degree
+≤ 8 in R and lies in one edge of M) and no 9-clique by (b), and fewer vertices than G, so it has an
+8-colouring φ. As a colouring of R it has a failure pattern. The groups and M together form one 16-cycle.
+A colour class hitting all 8 groups and containing no edge of M has exactly one vertex on each group and on
+each edge of M, so it is T or T′. A pair of classes giving seven groups the same two colours 2-colours a
+14-vertex path of that cycle, so it is T and T′ minus one group. Hence: **φ has T as a whole colour class on
+the contacts, or T′, or seven of T in one colour and the matching seven of T′ in another.** Consequences:
+(1) for every such T: T is independent, or T′ is, or both become independent after deleting one group;
+(2) the set of contact patterns realised by colourings of R is large: one pattern of this kind for each of
+the 128 pairs {T, T′}. Check of the combinatorial step by enumeration (linked computer): for 200 random
+8-cycles σ, the classes of the first kind are exactly T and T′ and the colourings of the second kind exactly
+the two alternating ones for each omitted group; a control with two 4-cycles gives 4 and 32, as it should.
+
+Consequence (1) restricts edges among contacts: two disjoint edges inside T together with two disjoint edges
+inside T′ are impossible unless one group meets all four. So the contacts are close to independent, which is
+the case in which adding edges gives nothing further (see (e)).
+
+### (d) Locking and linking (argued)
+
+Let φ be an 8-colouring of R in which the seven vertices of S = Q − q* see exactly {a, b} and q* does not
+see b. Let x be an a-coloured contact of q ∈ S.
+- If some colour c ≠ a is absent from the neighbours of x in R, recolour x with c. Then q does not see a, so
+  no colour is seen by all of Q except possibly b, which q* does not see; and seven vertices seeing the same
+  pair would have to be S − q together with q*, which does not see b. The colouring is good: contradiction.
+  So x has all seven other colours on its (at most 8) neighbours in R.
+- For c ∉ {a, b} exchange a and c on the component K of x in the subgraph induced by these colours. If k of
+  the seven a-coloured contacts of S lie in K, the result is bad only if k = 7. So all seven lie in K.
+The same holds with a and b exchanged when q* does not see a. For the pattern "all of Q sees exactly {a, b}"
+recolouring one a-contact and one b-contact of different groups gives a good colouring, so, apart from an
+adjacency exception, seven of the a-contacts are locked or seven of the b-contacts are. For the pattern "one
+colour a seen by all, not the other pattern" every a-contact whose partner is not a is locked.
+
+So in every case some colour sits on locked contacts of at least seven vertices of Q, and in the main cases
+these are joined pairwise by two-colour components for six other colours. This is the situation at the start
+of the classical proof of Brooks' theorem. The classical continuation needs the two-colour components to be
+paths, which holds when the number of colours equals the degree. Here the degree is one more than the number
+of colours, an inner vertex of a component can have three neighbours in the other colour and still see all
+seven other colours (3 + 6 = 9), and the argument has no next step. **This is where the attempt stopped.**
+
+### (e) One reduction is not enough (argued)
+
+Suppose G is 9-regular and the 16 contacts are pairwise non-adjacent. Replace Q by any gadget: at most 7 new
+vertices and added edges. Only contacts have a spare degree, one each, so each contact receives at most one
+new edge. Then some bad pattern on the contacts extends to the gadget, so the reduced graph has a colouring
+that is bad for Q. Reason: the added edges among contacts form a matching M, and some T with one contact per
+group contains no edge of M. Give T colour 1 and the other eight contacts colours 2 and 3, four each, with
+the edges of M inside them two-coloured. Every gadget vertex keeps colours 4,…,8. A gadget H on at most 7
+vertices that is 5-colourable accepts. Otherwise H contains a 6-clique. If H is a 7-clique, a failure needs
+two colours seen by all seven vertices, or three colours seen by six; colours 2 and 3 sit on 4 contacts each
+and reach at most 4 gadget vertices. If H is a 6-clique plus a vertex w, give w and a non-neighbour of it
+colour 4; the other five need a common list of four colours to fail, that is all five seeing 1, 2 and 3,
+which again colour 2 cannot do. So the gadget accepts a bad pattern, and line 3c applied once cannot prove
+Goal A in this case. Arithmetic behind it: to exclude by added edges alone a colour on all 8 groups, every
+independent set of contacts must have at most 7 vertices, which needs at least 11 edges among the contacts,
+22 spare degrees; removing Q frees 16. Sixteen is exactly enough for 8 edges, which leaves the patterns of (c).
+
+### (f) Where this leaves the proof
+
+Open: Goal A, Goal B. New in Lean: the 7-colour marking lemma and the spread criterion. New on paper: (b)–(e).
+What a proof of Goal A now has to do, in the case (c) and (e) leave: take one of the 128 colourings of (c),
+with eight (or seven) locked contacts of one colour joined by two-colour components, and reach a colouring
+with s(c) ≤ 6 for all c by exchanges. The obstacle is the one named in (d), and it is the standard obstacle
+for this conjecture, not one special to our set-up. Not checked: (b)–(e) against Chris's library of
+statements, which may contain some of them.
+

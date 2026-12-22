@@ -2614,5 +2614,74 @@
   ],
   "source": "Konigsberg branch check-cvlessis-k6, commit 25cb255, workflow run 51127519832: build succeeds, 5 theorems audited, axioms propext, Classical.choice, Quot.sound, no sorry",
   "notes": "The direction from the statement to the goals is trivial (no counterexample exists). Under the assumption of a counterexample the negation of each goal is itself a theorem (k8_alternative, k7_alternative); the goals are the two open lines of the reductio, not statements expected to hold in some model."
+ },
+ {
+  "slug": "outside-minus-mark-not-seven-lean",
+  "status": "proved",
+  "statement": "(Lean, Outside.lean.) outside_minus_mark_not_seven: G a minimum-order counterexample, Q an 8-clique, Z a set of pairwise non-adjacent vertices containing every outside neighbour of some q0 in Q and an outside neighbour of some q1 != q0 in Q, and no neighbour of some p in Q. Then no 7-colouring is proper on the vertices outside Q and Z. not_seven_of_full_mark is the same without minimality (8 vertices with at most two outside neighbours each, graph not 8-colourable). Caveat: trivially true when G - Q - Z contains another 8-clique.",
+  "depends": [],
+  "files": [
+   "proofs/k7-minimum-additions/Outside.lean"
+  ],
+  "source": "Konigsberg branch check-cvlessis-k6, commit 958a1ef, workflow run 51132171483: OUTSIDE: 9 theorems audited, axioms propext, Classical.choice, Quot.sound.",
+  "notes": ""
+ },
+ {
+  "slug": "spread-criterion-lean",
+  "status": "proved",
+  "statement": "(Lean, Skeleton.lean.) goodEight_of_spread: a colouring proper outside an 8-set Q in which every colour is seen by at most 6 vertices of Q is GoodEight. goodSeven_of_spread: the same for a 7-set with 5. goalA_of_spread, goalB_of_spread: the corresponding statements for minimum-order counterexamples imply GoalA and GoalB.",
+  "depends": [],
+  "files": [
+   "proofs/k7-minimum-additions/Skeleton.lean",
+   "docs/PROOF_SKELETON.md"
+  ],
+  "source": "Konigsberg branch check-cvlessis-k6, commit 26d0ea5, workflow run 51134297482: SKELETON: 9 theorems audited, axioms propext, Classical.choice, Quot.sound.",
+  "notes": ""
+ },
+ {
+  "slug": "matchings-create-no-nine-clique",
+  "status": "argued",
+  "statement": "In a minimum-order counterexample G, adding any set of pairwise disjoint new edges creates no 9-clique. One new edge: le_one_of_eight. Two or more: colour G minus the 9 vertices by minimality and extend (ends of each missing edge share at least 4 list colours; the remaining clique has lists of size at least its order).",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 41 of docs/TOWARD_BK9.md, 2026-12-22.",
+  "notes": ""
+ },
+ {
+  "slug": "pattern-lemma-eight-clique",
+  "status": "argued+computed",
+  "statement": "Case A, all of Q of degree 9. For T one contact per vertex of Q, T' the other eight, and any cyclic permutation sigma of Q, G - Q plus the edges y_i x_sigma(i) is 8-colourable by minimality, and every such colouring has T as a whole colour class on the contacts, or T', or seven of T in one colour and the matching seven of T' in another. Hence T is independent, or T' is, or both are after deleting one group. Computed: the enumeration step, 200 random 8-cycles and a control with two 4-cycles.",
+  "depends": [
+   "matchings-create-no-nine-clique"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 41 of docs/TOWARD_BK9.md, 2026-12-22. Enumeration run on the linked computer, 4.4 s.",
+  "notes": ""
+ },
+ {
+  "slug": "locking-and-linking-eight-clique",
+  "status": "argued",
+  "statement": "Case A. In an 8-colouring of G - Q where seven vertices of Q see exactly {a,b} and the eighth does not see b, every a-coloured contact of the seven has all seven other colours among its neighbours outside Q, and for each colour c other than a, b the seven a-coloured contacts lie in one component of the subgraph induced by colours a and c. Analogous locking in the other bad patterns. The continuation of Brooks' proof fails because two-colour components need not be paths when the degree exceeds the number of colours.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 41 of docs/TOWARD_BK9.md, 2026-12-22.",
+  "notes": ""
+ },
+ {
+  "slug": "single-gadget-insufficient-2026-12-22",
+  "status": "dead-end",
+  "statement": "If G is 9-regular and the 16 contacts of an 8-clique Q are pairwise non-adjacent, no single application of minimality to G - Q with added edges and at most 7 new vertices yields only good colourings: some contact pattern that is bad for Q always extends to the gadget. Spare degrees freed by removing Q: 16; needed to exclude by added edges alone a colour on all 8 groups: 22 (11 edges).",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 41 of docs/TOWARD_BK9.md, 2026-12-22.",
+  "notes": ""
  }
 ]

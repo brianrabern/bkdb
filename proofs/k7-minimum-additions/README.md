@@ -79,6 +79,11 @@ vertex x with at least two neighbours and two non-neighbours in it, and G − Q 
 of `docs/TOWARD_BK9.md`). 487 lines; imports `Seven.Eight` only. Checked at Konigsberg `a511a2f`, run
 51118412724 (7 theorems audited, axioms `propext`, `Classical.choice`, `Quot.sound`).
 
+Added 22 December: `not_seven_of_full_mark` and `outside_minus_mark_not_seven`: for an independent set Z outside
+Q containing every outside neighbour of some q₀ ∈ Q and an outside neighbour of a second vertex of Q, and no
+neighbour of a third, G − Q − Z is not 7-colourable. Checked at Konigsberg `958a1ef`, run 51132171483 (9
+theorems audited, same axioms).
+
 ## `Skeleton.lean`: the proof skeleton as one theorem
 
 `BK9.Reverse.Eight.statement_iff_goals : Statement ↔ GoalA ∧ GoalB`. `GoalA`: a minimum-order counterexample
@@ -89,6 +94,10 @@ same three colours. Also `statement_of_goals`, `excludes_eight_of_goalA`, `exclu
 `goalB_of_forall`, `colorable_of_goodEight`, `colorable_of_goodSeven`, `out_card_le_seven`. 131 lines. Checked
 at Konigsberg `25cb255`, run 51127519832 (5 theorems audited, axioms `propext`, `Classical.choice`,
 `Quot.sound`). The English version is `docs/PROOF_SKELETON.md`.
+
+Added 22 December, the spread criterion: `goodEight_of_spread` (every colour seen by at most 6 vertices of Q
+implies `GoodEight`), `goodSeven_of_spread` (at most 5, `GoodSeven`), `goalA_of_spread`, `goalB_of_spread`.
+Checked at Konigsberg `26d0ea5`, run 51134297482 (9 theorems audited, same axioms).
 
 To check: copy `proofs/k7-minimum` somewhere, copy `../k6-free-additions/Hall.lean` to `Seven/Hall.lean` and
 `Eight.lean` to `Seven/Eight.lean`, then `lake exe cache get && lake build Seven.Eight`. Checked on Konigsberg

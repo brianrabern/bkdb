@@ -65,6 +65,19 @@ Logic: classical. Lean: Lean 4 with Mathlib; every checked theorem depends only 
   of Q seeing the same two colours. To prove Goal A is to show that the rest of G cannot force this.
 - The goals ask for nothing beyond the claim: `statement_iff_goals` is an equivalence.
 
+## Sharper targets (each implies its goal; Lean)
+
+Both failure patterns need one colour seen by many vertices of Q. So it is enough to spread the colours:
+
+- **Goal A′.** Some 8-clique Q and some 8-colouring of G − Q in which every colour is seen by at most 6
+  vertices of Q. Goal A′ implies Goal A (`goalA_of_spread`, from `goodEight_of_spread`).
+- **Goal B′.** Some 7-clique Q and some 8-colouring of G − Q in which every colour is seen by at most 5
+  vertices of Q. Goal B′ implies Goal B (`goalB_of_spread`, from `goodSeven_of_spread`).
+
+Under line 3b these are refutable like the goals; they are targets for a derivation of a contradiction,
+not weaker statements. Their use: an agent can aim at "no colour on the contacts of seven vertices of Q"
+and stop reasoning about the two patterns separately.
+
 ## Legal moves for producing a colouring of G − Q
 
 1. **Line 3c on a smaller graph.** Apply 3c to any graph that has fewer vertices than G and satisfies H. This
@@ -86,9 +99,30 @@ They say what G must look like if a goal fails. Unless said otherwise, G is as i
 | A | Two different 8-cliques are disjoint | `eight_cliques_disjoint` |
 | A | At most one vertex of Q has only one neighbour outside Q | `low_unique` |
 | A | G − Q contains a 6-clique | `disjoint_six_of_minimum_order` |
+| A | Let Z be a set of pairwise non-adjacent vertices outside Q that contains every outside neighbour of some q₀ ∈ Q, an outside neighbour of a second vertex of Q, and no neighbour of a third vertex of Q. Then G − Q − Z is not 7-colourable | `outside_minus_mark_not_seven` (without minimality: `not_seven_of_full_mark`) |
 | A | G − Q is not 6-colourable; and for some non-adjacent x₀, x₁ outside Q, G − Q − {x₀, x₁} is not 6-colourable | `outside_not_six`, `outside_minus_two_not_six` |
 | both | There is a graph G′ on the same vertices, containing G, that also satisfies line 3 and has all degrees 9 except on at most 7 pairwise adjacent vertices. Use it at line 2, before the split in line 5: G′ may have an 8-clique where G has none | `exists_nearly_regular` |
 | B | For any graph that is not 8-colourable and any 7 vertices Q with at most 3 outside neighbours each: if an outside vertex x has two neighbours and two non-neighbours in Q, and some neighbour q₀ of x in Q has another outside neighbour y₀ that is not adjacent to all of Q, then G − Q − x is not 6-colourable | `not_six_of_shared_contact` |
+
+## Argued, not in Lean (section 41 of `TOWARD_BK9.md`)
+
+These are arguments on paper. By the rule of evidence they are not *proved*; a Lean proof of any of them is
+progress.
+
+- **Matchings are free.** Adding to G any set of pairwise disjoint new edges creates no 9-clique. So legal
+  move 1 may add any matching between vertices that have a spare degree, with no clique check.
+- **Pattern lemma (Case A, all of Q of degree 9).** Let T consist of one outside neighbour of each vertex of
+  Q, and T′ of the other eight. Then T is independent, or T′ is, or for some q ∈ Q both T and T′ become
+  independent after removing the neighbour of q from each. Moreover there is an 8-colouring of G − Q in which
+  T (or T′) is one whole colour class on the contacts, or 7 vertices of T have one colour and the matching 7
+  of T′ another.
+- **Locking (Case A).** In an 8-colouring of G − Q where seven vertices of Q see exactly {a, b} and the
+  eighth does not see b: each of the seven a-coloured contacts has all seven other colours among its
+  neighbours in G − Q, and for every colour c other than a, b all seven lie in one component of the subgraph
+  induced by colours a and c.
+- **One reduction is not enough.** If G is 9-regular and the 16 contacts are pairwise non-adjacent, no single
+  application of line 3c to "G − Q plus added edges and at most 7 new vertices" yields only good colourings.
+  A proof of Goal A must combine 3c with recolouring, or use more of G.
 
 ## What counts as progress
 
