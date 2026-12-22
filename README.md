@@ -2,6 +2,10 @@
 
 Goal: every number we would put in a paper can be regenerated and re-checked from this repo with one command.
 
+**Full proof candidate for review.** [The Borodin–Kostochka conjecture at maximum degree nine](proofs/bk9-candidates/A353-v2.pdf)
+(A353 v2, 22 December 2026, 61-page PDF) proposes a proof for all finite simple graphs.
+The [claims ledger](claims.json) still lists BK9 as a conjecture.
+
 **Every minimum-order counterexample to BK at degree nine contains a K₇.**
 The [K₇ proof](proofs/k7-minimum/README.md) compares a counterexample with every smaller
 graph of maximum degree at most nine with no K₉, including those with a K₇ or K₈.
