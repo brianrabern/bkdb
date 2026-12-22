@@ -2500,5 +2500,32 @@
   ],
   "source": "this project, 2026-12-21; linked computer (python-sat); the K = 5 graph re-checked by a separate backtracking colourer (not 4-colourable, vertex- and edge-critical, no K5)",
   "notes": "The K = 5 graph uses K3 v E3 as a forcing piece; K7 v E3 is excluded from a minimum counterexample at 9 by identification, so the graph is not an analogue of a minimum counterexample. The edge list is printed by the script (normal_form.py 5 14 14 60 out.json)."
+ },
+ {
+  "slug": "gadget-ladder-2026-12-21",
+  "status": "computed",
+  "statement": "(docs/TOWARD_BK9.md section 36.) Vertex-critical graphs of maximum degree at most K, not (K-1)-colourable, without K-clique, with a (K-1)-clique in which every outside vertex has at most one neighbour: at K = 5 none on up to 13 vertices and examples on 14; with the additional edge-addition condition (for every matching M of non-adjacent contacts, G - Q + M is (K-1)-colourable unless M creates a K-clique) none on up to 14 vertices for any number of double contacts, and none on 15 vertices when at most one clique vertex has two contacts. At K = 4 examples exist with the condition (8 to 11 vertices).",
+  "depends": [
+   "normal-form-clique-lower-degree-2026-12-21"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "research/eight_mules/ladder.py"
+  ],
+  "source": "this project, 2026-12-21; cloud machine (python-sat); agrees with normal_form.py at K = 5",
+  "notes": "15 vertices with two or more double contacts not finished. No independent proof check of UNSAT."
+ },
+ {
+  "slug": "T-K-normal-form-conjecture",
+  "status": "conjecture",
+  "statement": "(docs/TOWARD_BK9.md section 36.) T(K), K at least 5: no vertex-critical graph of maximum degree at most K that satisfies the edge-addition condition has a (K-1)-clique in which every outside vertex has at most one neighbour. T(9) implies Excludes 8 (via le_one_of_eight and section 12(b)). T(4) is false.",
+  "depends": [
+   "gadget-ladder-2026-12-21"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "this project, 2026-12-21",
+  "notes": "Evidence: no example at K = 5 up to 14 vertices. Stated as a question to test, not as something believed proved or likely provable soon."
  }
 ]

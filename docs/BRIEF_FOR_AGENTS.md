@@ -245,6 +245,14 @@ and run it on the blow-up of C5 with clique sizes 3, 2, 3, 2, 3. Those graphs ex
 goes through, the argument has a hole. Partition, exchange and absorption arguments pass through unchanged,
 which is why they stop at K7. Wanted: a step that counts over more than the boundary of a clique.
 
+### Update, 21 December 20:00 PST: a toy case of the 8-clique box
+
+`TOWARD_BK9.md` §36. T(K): a vertex-critical graph of maximum degree ≤ K with the edge-addition condition has
+no (K−1)-clique whose outside vertices each see at most one clique vertex. T(9) gives `Excludes 8`. T(5) is a
+four-colour statement about a 4-clique with at most eight contacts; no counterexample on up to 14 vertices
+(`research/eight_mules/ladder.py`, `CLOSURE=1`). **Job:** extend the search at K = 5 and 6; try to prove T(5)
+by an argument that does not use the number 5.
+
 ## 7. Priority and literature (see `docs/LITERATURE.md` §7)
 
 * K6 at Δ = 9 is the Δ = 9 case of Cranston–Rabern's Conjecture 1 (K_{Δ−3}), which that paper lists as open

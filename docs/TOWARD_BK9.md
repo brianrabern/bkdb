@@ -2043,3 +2043,47 @@ for K = 6, 7, 8 is open here.
 
 Not checked: UNSAT answers have no independent proof check. `mules7-alpha-le-3` is a computed claim of this
 project with its own caveats.
+
+## 36. The forcing-gadget ladder, with and without the edge-addition condition (21 December, 20:00 PST)
+
+Computation on the cloud machine this time (the linked computer's tools were not reachable; the searches of
+§35 left running there could not be read). Script `research/eight_mules/ladder.py`; python-sat.
+
+**Set-up.** K colours' worth of degree: a (K−1)-clique Q, K − 1 colours, maximum degree K, every outside
+vertex with at most one neighbour in Q, t vertices of Q with two contacts and the rest with one. The graph is
+vertex-critical. A colouring of G − Q fails to extend exactly when (A) one colour is seen by every vertex of Q,
+or (B) K − 2 vertices of Q see the same two colours. The "gadget" is G − Q; its size is n − (K − 1).
+The script fixes the contacts and searches the edges among the outside vertices. It agrees with
+`normal_form.py` of §35(c) at K = 5 (none on 8 to 13 vertices, graphs on 14).
+
+**The edge-addition condition.** A minimum counterexample satisfies more than criticality: for every set M of
+new edges between non-adjacent contacts, one per contact, G − Q + M is still colourable (it is smaller, and a
+K-clique cannot appear; §12(b)). `CLOSURE=1` imposes this for every matching M of non-adjacent contacts, except
+matchings that create a K-clique. Any pair of contacts forced to share a colour in every colouring violates
+it. Rejected graphs give a monotone clause (no graph containing the critical core of G − Q + M, minus M, is
+admissible), so the search stays exhaustive.
+
+| K | Without the condition | With the condition |
+| --- | --- | --- |
+| 4 | gadget on 5 vertices (n = 8) | gadgets on 5 to 8 vertices (n = 8, 9, 10, 11) |
+| 5 | none for n ≤ 13; gadgets at n = 14 for t = 0, 1, 2, 3; none for t = 4 | **none for n ≤ 14, every t**; n = 15: none for t = 0, 1; t = 2 not finished in 100 s, t = 3 and 4 not finished in 240 s |
+| 6 | none for n ≤ 15 (§35(c)) | none for n ≤ 15 (follows) |
+
+So every 14-vertex example at K = 5 works by forcing a fixed pair of contacts into one colour, which a
+minimum counterexample cannot do. With the condition, no example is known at any K ≥ 5.
+
+**Reading (argued).** The step in the 8-clique box that depends on the degree may already be done:
+`le_one_of_eight` fails at degree 7, and it is in Lean at 9. What is left of the box is the statement
+
+> T(K): no vertex-critical graph of maximum degree ≤ K has a (K−1)-clique in which every outside vertex has at
+> most one neighbour, if it also satisfies the edge-addition condition.
+
+T(9), with the condition as a minimum counterexample has it, is `Excludes 8`. T(4) is false. No counterexample
+to T(5) on up to 14 vertices. T(5) is a four-colour problem about a 4-clique with at most eight contacts, small
+enough to search and to argue by hand; a proof of T(5) that does not use the number 5 would be a proof of
+`Excludes 8`. The filter of §34 does not refute T(K) for K ≥ 5: the known graphs at degrees 5 to 8 with a
+clique of size degree − 1 all have an outside vertex with two or more neighbours in it.
+
+Caveats. The condition used here (matchings of contacts only) is weaker than what a minimum counterexample
+satisfies, so "none" here is stronger than needed and "found" would not be conclusive. Small orders only.
+No independent proof check of UNSAT.
