@@ -132,6 +132,11 @@ progress.
   1209.3646, Thm 4.3 at Δ = 9; also Haxell's bound 3Δ − 1 on the strong chromatic number). So some vertex
   lies in no 8-clique. Proposed ladder: no minimum counterexample in which the vertices outside 8-cliques
   are one vertex / an independent set / … (section 42(d)).
+- **Transversal theorems (Case A; section 43).** Let W be the vertices in no 8-clique. *Theorem T:* if W is
+  the union of three independent sets with shadows at most 4, 3, 2 on every 8-clique, G is 8-colourable; so
+  |W| ≥ 4. *Theorem S:* if G[W] has an 8-colouring in which every colour sits on the W-neighbours of at most
+  2 vertices of each 8-clique, G is 8-colourable. Both rest on quoted theorems of Haxell. They colour the
+  cliques without two-colour exchanges; what is left is to find the colouring of G[W].
 - **One reduction is not enough.** If G is 9-regular and the 16 contacts are pairwise non-adjacent, no single
   application of line 3c to "G − Q plus added edges and at most 7 new vertices" yields only good colourings.
   A proof of Goal A must combine 3c with recolouring, or use more of G.

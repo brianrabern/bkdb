@@ -2743,6 +2743,32 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "Section 42 of docs/TOWARD_BK9.md, 2026-12-22.",
+  "notes": "2026-12-22, section 43: rungs |W| <= 3 are done (argued, Theorem T). Next: |W| = 4 (then W is a 4-clique), W independent."
+ },
+ {
+  "slug": "theorem-T-three-classes",
+  "status": "argued",
+  "statement": "G a minimum-order counterexample with an 8-clique, W the set of vertices in no 8-clique. If W is the union of three independent sets whose shadows on every 8-clique (number of clique vertices with a neighbour in the set) are at most 4, 3 and 2, then G is 8-colourable. Proof from two quoted theorems of Haxell: independent transversals for parts of size at least twice the maximum degree, and strong chromatic number at most 3*Delta - 1. Corollaries: |W| >= 4; if |W| = 4 then W is a 4-clique. Not in Lean.",
+  "depends": [
+   "W-nonempty-rabern-haxell"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 43 of docs/TOWARD_BK9.md, 2026-12-22. Sanity test of the conclusion: 60 random instances, all 8-colourable, control K9 not (linked computer, 0.4 s).",
+  "notes": ""
+ },
+ {
+  "slug": "theorem-S-spread-on-W",
+  "status": "argued",
+  "statement": "Same setting. If G[W] has an 8-colouring in which for every 8-clique Q and every colour c at most 2 vertices of Q have a neighbour in W of colour c, then G is 8-colourable. Proof: per-clique Hall, then the Aharoni-Berger-Ziv repair along independent transversals, with lists. Corollary: some 8-clique has at least 3 vertices with a neighbour in W. Consequence: Goal A follows from a spread-colouring statement about K8-free graphs of maximum degree 9, whose truth is not known. Not in Lean.",
+  "depends": [
+   "W-nonempty-rabern-haxell"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 43 of docs/TOWARD_BK9.md, 2026-12-22.",
   "notes": ""
  }
 ]

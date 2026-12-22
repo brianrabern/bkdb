@@ -2472,3 +2472,73 @@ derivation; (e) outline only. Not in Lean. Next step proposed: the first rung ab
 single vertex", by Rabern's technique, where the only vertex without a clique has nine neighbours in nine
 different 8-cliques.
 
+## 43. The first rungs of the W-ladder: independent transversals do the work (22 December, 11:00 PST)
+
+Setting: G a minimum-order counterexample with an 8-clique. 𝒬 is the set of all 8-cliques; they are pairwise
+disjoint (`eight_cliques_disjoint`) and each of their vertices has at most 2 neighbours outside its clique
+(`out_card_le`). W is the set of vertices in no 8-clique. The edges between different cliques form a graph H
+of maximum degree at most 2. For S ⊆ W and Q ∈ 𝒬 the *shadow* of S on Q is the number of vertices of Q with
+a neighbour in S; a single vertex has shadow at most 1 (`le_one_of_eight`).
+
+Two quoted theorems of P. Haxell. **(IT)** If a graph has maximum degree Δ and its vertices are partitioned
+into parts of size at least 2Δ, there is an independent set with one vertex in each part, and one containing
+any prescribed vertex. **(SC)** A graph of maximum degree Δ is strongly k-colourable for every k ≥ 3Δ − 1:
+for every partition into parts of size k there is a proper k-colouring using every colour once in each part
+(*On the strong chromatic number*, 2004; monotone in k by Fellows). For Δ = 2: parts of size 4 for (IT),
+k ≥ 5 for (SC).
+
+### Theorem T (argued from IT and SC)
+
+*If W is the union of three independent sets W₁, W₂, W₃ whose shadows on every 8-clique are at most 4, 3 and
+2, then G is 8-colourable.* So no minimum counterexample has such a W.
+
+Proof. The sets Q ∖ N(W₁) have at least 4 vertices; by (IT) in H choose one vertex of each, forming an
+independent set I₁; give W₁ ∪ I₁ colour 1. The sets Q ∖ (N(W₂) ∪ I₁) have at least 8 − 3 − 1 = 4 vertices;
+choose I₂; colour 2 on W₂ ∪ I₂. The sets Q ∖ (N(W₃) ∪ I₁ ∪ I₂) have at least 8 − 2 − 2 = 4; choose I₃; colour
+3 on W₃ ∪ I₃. Five vertices of every clique remain; by (SC) with Δ = 2, k = 5 they receive colours 4,…,8,
+each once per clique, properly on H. Every edge is proper: inside W by independence of the Wⱼ; between W and
+a clique because Iⱼ avoids N(Wⱼ); inside a clique because its 8 vertices get 8 different colours; between
+cliques by independence of the Iⱼ and by (SC). ∎
+
+**Corollaries.** (1) |W| ≥ 4: three or fewer vertices are three singletons with shadows at most 1. This is
+the rung "W is not a single vertex", and two more. (2) If |W| = 4 then W is a 4-clique. (3) More generally W
+is not 3-colourable with classes of at most 4, 3 and 2 vertices.
+
+### Theorem S (argued; the repair step is the Aharoni–Berger–Ziv argument with lists)
+
+*If G[W] has an 8-colouring in which, for every 8-clique Q and every colour c, at most 2 vertices of Q have a
+neighbour in W of colour c, then G is 8-colourable.* G[W] always has an 8-colouring (minimality), so the
+content is the spread condition.
+
+Proof. A vertex v of a clique is forbidden the colours F(v) of its neighbours in W; its degree in H plus
+|F(v)| is at most 2. First colour each clique alone, bijectively, avoiding F: possible by Hall's theorem,
+because a failure needs a colour forbidden at 7 or 8 vertices of the clique. Now insert the edges of H one
+at a time. If the new edge xy has both ends of colour c, keep x. In every other clique let z be its vertex
+of colour c and let its admissible set consist of the vertices v with c ∉ F(v) whose colour is neither in
+F(z) nor on a neighbour of z in H: at least 8 − 2 − 2 = 4 vertices. By (IT) there is an independent set
+containing x and one admissible vertex v of every other clique. In each clique exchange the colours of v
+and z. The new class of colour c is that independent set; each z takes a colour absent from F(z) and from
+its H-neighbours (two old c-vertices are adjacent only if they are x and y, and x does not move); lists are
+respected. The colouring is proper on the enlarged H. ∎
+
+**Corollary.** (4) Some 8-clique has at least 3 vertices with a neighbour in W (otherwise every colouring of
+G[W] is spread enough).
+
+### What this is and is not
+
+- Not in Lean; both proofs rest on quoted theorems of Haxell. Sanity test of the conclusion of Theorem T on
+  the linked computer: 60 random graphs made of 9–16 disjoint 8-cliques, 1–3 extra mutually adjacent vertices
+  of degree 9, and random edges between cliques; all 8-colourable; control K9 not.
+- The margins: (IT) needs 4 of 8, (SC) needs 5 of 8. Theorem T spends 4 + 3 + 2 = 9 units of shadow per
+  clique, Theorem S 16. A clique can have up to 16 contacts in W, so Theorem S is exactly at the average: it
+  needs a colouring of G[W] that puts every colour on the contacts of at most two vertices of each clique.
+- **The reduction this gives.** Case A (Goal A) follows from a statement about graphs without 8-clique:
+  *every 8-colourable K8-free graph of maximum degree 9, with any system of attachment sets as above, has an
+  8-colouring that is spread in the sense of Theorem S.* Whether that statement is true is not known to us.
+  It replaces "one clique, threshold 6, colour everything else" (Goal A′) by "all cliques, threshold 2,
+  colour only W". The clique part of the graph is then handled entirely by transversal theorems, with no
+  two-colour exchanges.
+- Next rungs: |W| = 4 (W a 4-clique), W independent. For W independent the colouring of G[W] is free, and
+  the question becomes a pure assignment problem: colour W so that all shadows are at most 2 (Theorem S), or
+  split it in three with shadows 4, 3, 2 (Theorem T).
+
