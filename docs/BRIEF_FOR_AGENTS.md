@@ -202,6 +202,15 @@ K6-free graphs) is now: rerun `proofs/k6-free` with `Crit.clique_of_degIn_le` re
 the forbidden colour as a fixed neighbour. For the matched variant a three-colour part is not safe
 (§31(d)): Brooks fails there for two triangles joined by an edge.
 
+**Verdict, night of 21 December (`TOWARD_BK9.md` §32). Read this before spending time on task B.**
+Task B is withdrawn. The deep lemma `MatchingTheorem` cannot take a forbidden colour as a neighbour (three
+encodings tried; each breaks "removable vertices have degree at most 6" or "at most one high neighbour"), so
+NC for K6-free graphs needs a list version of the hypergraph lemma, not a port of the top level. On the
+instances an 8-clique produces, the named-colours ladder is the exterior ladder of §3 (T7, T8, T9), and
+absorption fails for 8-cliques linked through common outside neighbours. What is proved and reusable:
+`named_brooks`, `named_of_cliqueFree_five`, `exterior_five` (a 5-clique outside an 8-clique at every order).
+The only open rung below the two boxes is T7.
+
 What NC does **not** give: a proof. It moves the difficulty from "an 8-clique with independent contacts"
 to "an 8-clique whose contacts already carry forbidden colours from an earlier absorption" (two 8-cliques
 sharing contacts in a pattern that is not a partial matching). Whether that is easier is open.

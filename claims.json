@@ -2371,5 +2371,46 @@
   ],
   "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner: Konigsberg branch check-cvlessis-k6, commit 3561774, run 50927959707, 2 theorems audited; axioms propext, Classical.choice, Quot.sound; no sorry",
   "notes": "The 1977 Borodin-Kostochka bound for the stronger statement. Says nothing about graphs with a 5-clique, so nothing new about the plain conjecture, for which K6 is already excluded."
+ },
+ {
+  "slug": "exterior-five-lean",
+  "status": "proved",
+  "statement": "(proofs/k7-minimum-additions/NamedExterior.lean.) exterior_five: if G is a finite graph with maximum degree at most 9 that is not 8-colourable, and Q is an 8-clique such that every vertex outside Q has at most one neighbour in Q and no vertex of Q has two adjacent neighbours outside Q, then G has a 5-clique disjoint from Q. exterior_five_minimum: for a counterexample to BK at degree nine with the fewest vertices the first condition holds by itself.",
+  "depends": [
+   "named-colours-k5-free-lean",
+   "named-colours-absorption-lean"
+  ],
+  "files": [
+   "proofs/k7-minimum-additions/NamedExterior.lean",
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner: Konigsberg branch check-cvlessis-k6, commit cacd121, run 50930716486, 2 theorems audited; axioms propext, Classical.choice, Quot.sound; no sorry",
+  "notes": "Weaker than disjoint_six_of_minimum_order where both apply. No minimality is used in exterior_five."
+ },
+ {
+  "slug": "named-ladder-is-exterior-ladder",
+  "status": "argued",
+  "statement": "If the named-colours statement holds for graphs with no k-clique, then in every graph with maximum degree at most 9 that is not 8-colourable, every 8-clique whose outside vertices have at most one neighbour in it and whose vertices have no two adjacent outside neighbours has a k-clique outside it (the proof of exterior_five with 5 replaced by k). On the instance produced by such an 8-clique the palette is the clique itself, so the named-colours ladder restricted to these instances is the exterior ladder: rung 8 contains 'largest clique 7 is impossible' and rung 9 is 'no 8-clique'.",
+  "depends": [
+   "exterior-five-lean"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "docs/TOWARD_BK9.md section 32(b)",
+  "notes": "Shows the named-colours line does not go around the two open boxes."
+ },
+ {
+  "slug": "named-rung-six-not-a-port",
+  "status": "dead-end",
+  "statement": "The named-colours statement for graphs with no 6-clique cannot be obtained by redoing only the top level (Partition.lean, Reference.lean) of proofs/k6-free. Its deep lemma (MatchingTheorem: a set that is not 5-colourable, whose removable vertices have at most 6 neighbours in it and whose removable vertices with exactly 6 have at most one such neighbour, contains a 6-clique) cannot take a forbidden colour as a neighbour: one vertex per name may be removable with unbounded degree; twin vertices per name give every forbidden vertex two extra neighbours; a single enforcing neighbour is removable or its removal relaxes the constraint. Also: in a minimum counterexample to the named-colours statement, an 8-clique one of whose vertices has two outside neighbours with different forbidden colours cannot be absorbed, so absorption does not reduce the statement to graphs with no 8-clique.",
+  "depends": [
+   "named-colours-conjecture"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "docs/TOWARD_BK9.md section 32(c), (d); statement of MatchingTheorem read in proofs/k6-free/BK9/Partition.lean",
+  "notes": "Negative result of an attempt, not a proof that no port exists: a list version of the deep lemma (about 8,000 lines redone) would do it."
  }
 ]

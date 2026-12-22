@@ -61,6 +61,12 @@ Namespace `BK9.NamedBrooks`. `NamedBrooks.lean` imports `BK9`; `NamedFive.lean` 
 Checked on Konigsberg branch `check-cvlessis-k6`, commit `3561774`, run 50927959707 (copy to `Seven/`,
 `lake build Seven.NamedFive`): 5 theorems audited, axioms `propext`, `Classical.choice`, `Quot.sound`.
 
+## `NamedExterior.lean`: a 5-clique outside an 8-clique
+
+`BK9.Reverse.Named.exterior_five`: maximum degree ≤ 9, not 8-colourable, Q an 8-clique whose outside vertices
+have at most one neighbour in Q and whose vertices have no two adjacent outside neighbours ⇒ a 5-clique
+disjoint from Q. No minimality. Checked at Konigsberg `cacd121`, run 50930716486 (2 theorems audited).
+
 To check: copy `proofs/k7-minimum` somewhere, copy `../k6-free-additions/Hall.lean` to `Seven/Hall.lean` and
 `Eight.lean` to `Seven/Eight.lean`, then `lake exe cache get && lake build Seven.Eight`. Checked on Konigsberg
 branch `check-cvlessis-k6`, commit `b5af31d`, run 50903383497: build succeeds, axioms `propext`,

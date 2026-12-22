@@ -217,6 +217,20 @@ The ladder for named colours now stands at K5 (proved), against K6 in general an
 plain conjecture. Next rung: redo `proofs/k6-free` or `Split.lean` with `named_brooks` in place of Brooks'
 theorem. For the matched variant a part of three colours is not safe (§31(d)).
 
+## 2r. The named-colours line stops here (21 December, night PST; `TOWARD_BK9.md` §32)
+
+- Added in Lean: `exterior_five`, a 5-clique outside an 8-clique at every order (under two conditions on the
+  outside neighbours).
+- The named-colours ladder is the "clique outside an 8-clique" ladder on the instances that matter. Its
+  rungs 8 and 9 are the two open boxes.
+- Rung 6 in general is not a short port: the deep lemma of the 6-clique proof cannot take a forbidden colour
+  as a neighbour (three encodings tried, each breaks its degree hypothesis).
+- Absorption cannot remove 8-cliques that are linked through common outside neighbours.
+
+Verdict: correct and reusable results, no route to the conjecture. Do not put agent time into porting the
+6-clique proof to lists. The remaining honest options are T7 with the exchange machinery (rung 7 of 9), a
+write-up of what is proved, or a new idea for the two boxes.
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum

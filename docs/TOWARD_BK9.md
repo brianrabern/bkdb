@@ -1762,3 +1762,71 @@ Then x and y are both forced to colour 3. At palette size 4 or more the end-bloc
 gives only the clique. So for the matched variant the partition must use parts of at least four colours:
 4 + 4 works, 5 + 3 (the split used for the 6-clique) does not without more care. `named_brooks` is proved
 only for the plain variant.
+
+## 32. Where the named-colours line leads, and where it stops (21 December, night PST)
+
+### 32(a). One more theorem: a 5-clique outside an 8-clique, at every order (Lean)
+
+`exterior_five` (`proofs/k7-minimum-additions/NamedExterior.lean`): let G have maximum degree at most 9 and
+not be 8-colourable, and let Q be an 8-clique such that every outside vertex has at most one neighbour in Q
+and no vertex of Q has two adjacent outside neighbours. Then G has a 5-clique disjoint from Q. No minimality.
+`exterior_five_minimum` drops the first condition for a minimum counterexample. Konigsberg `cacd121`, run
+50930716486, 2 theorems audited, standard axioms.
+
+It is weaker than `disjoint_six_of_minimum_order` where both apply (that theorem gives a 6-clique, at minimum
+order, with no condition on the outside neighbours). Its use is to make the next point exact.
+
+### 32(b). The named-colours ladder is the exterior ladder (argued; the step is `exterior_five`'s proof)
+
+"The named-colours statement holds for graphs with no k-clique" implies, by the proof of `exterior_five` with 5
+replaced by k: every 8-clique Q as above has a k-clique outside it. And for the instance that an 8-clique
+produces (the rest of the graph, each name forbidden at the two outside neighbours of its vertex), the palette
+is Q itself and the instance is G. So on the instances that matter for an 8-clique, the named-colours ladder
+*is* the ladder of §28(b):
+
+| Rung k | Named colours for graphs with no k-clique | Outside every 8-clique |
+| --- | --- | --- |
+| 5 | Lean (`named_of_cliqueFree_five`) | Lean, every order (`exterior_five`) |
+| 6 | open in general | Lean at minimum order (`disjoint_six_of_minimum_order`, 39,567 lines) |
+| 7 | open | open (target T7 of the brief) |
+| 8 | contains "largest clique 7 is impossible" | the exterior form of the same |
+| 9 | the whole statement | "no 8-clique" |
+
+The top two rungs are the two open boxes. Named colours do not go around them.
+
+### 32(c). Why rung 6 is not a port of the top level only (checked against the source; negative)
+
+The 6-clique proof has a top level (`Partition.lean`, `Reference.lean`, 1,229 lines) and a deep lemma
+(`MatchingTheorem`, from about 8,000 lines on hypergraph families): a set J that is not 5-colourable, in which
+every removable vertex has at most 6 neighbours in J and the removable vertices with exactly 6 have at most
+one such neighbour each, contains a 6-clique. For named colours a forbidden colour has to count as one
+neighbour of its vertex. I tried to feed the deep lemma an auxiliary graph in which the names are vertices:
+
+- one vertex per name: it may itself be removable, and its degree is 4 plus the number of vertices of J
+  forbidden that name, which is unbounded;
+- two twin vertices per name (a complete 5-partite palette with parts of size 2, so that no palette vertex is
+  removable): every vertex with a forbidden colour gains two neighbours, and the bound 6 fails;
+- any other encoding gives a vertex with a forbidden colour exactly one enforcing neighbour, and that
+  neighbour is removable with large degree or its removal must not relax the constraint, which redundancy
+  (two enforcers) would need.
+
+So the deep lemma cannot be used as it stands. The general rung 6 needs a list version of it. When each name
+is forbidden at most twice (the 8-clique case) the name vertices have degree at most 6, but four of them are
+mutually adjacent and may all be removable with degree 6, which breaks the "at most one such neighbour"
+hypothesis; that is consistent with the length of `k8-disjoint-six`.
+
+### 32(d). Why absorption does not remove the 8-clique box (argued)
+
+In a minimum counterexample to the named-colours statement, an 8-clique Q of G can be absorbed (§29(c)3) only
+if no vertex of Q has two outside neighbours that already carry two different forbidden colours. After one
+8-clique has been absorbed, a second one that shares outside neighbours with it in such a pattern cannot be.
+So the statement "named colours reduce to graphs with no 8-clique" is not available by absorption, and the
+8-clique difficulty returns as pairs of 8-cliques linked through common outside neighbours.
+
+### 32(e). Verdict
+
+- Kept: `named_brooks`, `named_of_cliqueFree_five`, `exterior_five`, the conditional absorption theorems, the
+  exhaustive search. They are correct and reusable.
+- The line does not lead to a proof of the conjecture. Its ceiling is rung 7 (T7), by the exchange machinery
+  with an 8-clique held fixed, and after that the same two boxes.
+- It should stop here unless someone wants T7 for its own sake.
