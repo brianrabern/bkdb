@@ -2637,7 +2637,7 @@ argument.
 ## 45. First-pass check of a candidate proof from Chris (22 December, 12:10 PST)
 
 Document: "The Borodin–Kostochka conjecture at maximum degree nine. Candidate proof for scrutiny · A353 v2 ·
-22 December 2026", 61 pages, prose, received as a PDF (not in this repository; no branch pushed). Strategy:
+22 December 2026", 61 pages, prose, received as a PDF; Chris published it at `proofs/bk9-candidates/A353-v2.pdf` (commit `de240fb`) while this check was being written. Strategy:
 split V into two sides without 5-clique and show each is 4-colourable; minimise a cost on partial
 partitions; a recurrence argument on exchanges forces a 5-critical "witness" of maximum degree 5 on one
 side; Kostochka–Yancey then gives two cases, non-Ore (excluded by a "static theorem", chapters IX–XI) and
