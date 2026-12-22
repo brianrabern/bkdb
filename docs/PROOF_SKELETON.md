@@ -4,6 +4,10 @@ This page is the single statement of what is proved, what is open, and what coun
 Every line is either justified by the lines it cites, or machine-checked in Lean, or marked **open**.
 There are exactly two open lines: 6.4 and 7.4.
 
+The skeleton itself is a Lean theorem: `statement_iff_goals : Statement ↔ GoalA ∧ GoalB`
+(`proofs/k7-minimum-additions/Skeleton.lean`; Konigsberg `25cb255`, run 51127519832; 5 theorems audited).
+It was read by an independent referee on 22 December 2026; the wording below includes the referee's fixes.
+
 ## Definitions
 
 - *Graph*: finite, simple, undirected.
@@ -17,48 +21,49 @@ Heredity: if H(G) holds and G′ is obtained from G by deleting vertices, then H
 
 ## Claim
 
-For every graph G: if H(G), then G has an 8-colouring.
+For every graph G: if H(G), then G has an 8-colouring. *(Lean: `Statement`)*
 
 ## Proof
 
 1. Suppose not. Then some graph satisfies H and has no 8-colouring.
 2. Choose such a graph G with the least number of vertices. *(least number principle)*
 3. So: (a) H(G); (b) G has no 8-colouring; (c) every graph with fewer vertices than G that satisfies H has an
-   8-colouring. *(by 2)*
-4. G has a 7-clique. *(Lean: `minimum_seven`; uses 3)*
+   8-colouring. *(by 2; Lean: `Minimum G`)*
+4. G has a 7-clique. *(Lean: `minimum_seven` in `proofs/k7-minimum`; uses 3)*
 5. G has an 8-clique, or G has no 8-clique.
-6. **Case A: G has an 8-clique.** Let Q be one.
+6. **Case A: G has an 8-clique.** Fix an 8-clique Q of G. Lines 6.1 to 6.3 hold for every 8-clique; whoever
+   proves 6.4 may choose which one.
    - 6.1 G − Q has an 8-colouring. *(heredity, 3c)*
-   - 6.2 Every vertex of Q has at most 2 neighbours outside Q *(3a)*, and every vertex outside Q has at most
-     1 neighbour in Q *(Lean: `le_one_of_eight`; uses 3)*.
-   - 6.3 Extension. Let c be an 8-colouring of G − Q. If (i) no colour is seen by all 8 vertices of Q, and
-     (ii) no 7 vertices of Q see exactly the same set of 2 colours, then c extends to an 8-colouring of G.
-     *(Lean: `k8_alternative`; Hall's theorem and 6.2)*
-   - 6.4 **Goal A (open).** Some 8-colouring of G − Q satisfies (i) and (ii).
+   - 6.2 Every vertex of Q has at most 2 neighbours outside Q. *(3a; Lean: `out_card_le`)*
+   - 6.3 Let c be an 8-colouring of G − Q. If (i) no colour is seen by all 8 vertices of Q, and (ii) no 7
+     vertices of Q see exactly the same set of 2 colours, then G has an 8-colouring.
+     *(Lean: `k8_alternative`, `colorable_of_goodEight`; Hall's theorem and 6.2)*
+   - 6.4 **Goal A (open).** Some 8-colouring of G − Q satisfies (i) and (ii). *(Lean statement: `GoalA`)*
    - 6.5 G has an 8-colouring. *(6.3, 6.4)* This contradicts 3b.
-7. **Case B: G has no 8-clique.** Let Q be a 7-clique. *(by 4)*
+7. **Case B: G has no 8-clique.** Fix a 7-clique Q of G *(one exists by 4)*. Lines 7.1 to 7.3 hold for every
+   7-clique; whoever proves 7.4 may choose which one.
    - 7.1 G − Q has an 8-colouring. *(heredity, 3c)*
-   - 7.2 Every vertex of Q has at most 3 neighbours outside Q *(3a)*, and no vertex outside Q is adjacent to
-     all of Q *(case assumption)*.
-   - 7.3 Extension. Let c be an 8-colouring of G − Q. If (i) there are no 2 colours each seen by all 7 vertices
-     of Q, and (ii) no 6 vertices of Q see exactly the same set of 3 colours, then c extends to an 8-colouring
-     of G. *(Lean: `k7_alternative`; Hall's theorem and 7.2)*
-   - 7.4 **Goal B (open).** Some 8-colouring of G − Q satisfies (i) and (ii).
+   - 7.2 Every vertex of Q has at most 3 neighbours outside Q. *(3a; Lean: `out_card_le_seven`)*
+   - 7.3 Let c be an 8-colouring of G − Q. If (i) there are no 2 distinct colours each seen by all 7 vertices
+     of Q, and (ii) no 6 vertices of Q see exactly the same set of 3 colours, then G has an 8-colouring.
+     *(Lean: `k7_alternative`, `colorable_of_goodSeven`; Hall's theorem and 7.2)*
+   - 7.4 **Goal B (open).** Some 8-colouring of G − Q satisfies (i) and (ii). *(Lean statement: `GoalB`)*
    - 7.5 G has an 8-colouring. *(7.3, 7.4)* This contradicts 3b.
 8. Both cases of 5 lead to a contradiction. So the supposition in 1 is false. ∎
 
 Logic: classical. Lean: Lean 4 with Mathlib; every checked theorem depends only on `propext`,
-`Classical.choice`, `Quot.sound`. The equivalence of the whole claim with "Case A and Case B are impossible"
-is itself checked (`remaining`).
+`Classical.choice`, `Quot.sound`.
 
 ## Reading the two goals
 
-- Each goal is existential: one good colouring is enough. It is enough to prove Goal A for one 8-clique of G
-  and Goal B for one 7-clique of G; the prover may choose Q.
-- Given 6.3 (resp. 7.3), Goal A (resp. B) is exactly what its case needs: nothing weaker closes the case by
-  this route, and nothing stronger is required.
-- The negation of Goal A reads: *every* 8-colouring of G − Q has a colour seen by all of Q, or seven vertices
-  of Q seeing the same two colours. A proof of Goal A must show that the rest of G cannot force this.
+- Each goal is existential: one good colouring of G − Q, for one clique Q of the prover's choice.
+- For a clique Q, each goal is equivalent to "G has an 8-colouring" (the converse of 6.3 and 7.3 is the
+  pigeonhole principle). So under line 3b the *negation* of each goal is a theorem: `k8_alternative` and
+  `k7_alternative` say that every 8-colouring of G − Q violates (i) or (ii). A proof of a goal is therefore
+  a derivation of a contradiction from line 3 and the case assumption, and it must use 3c.
+- In words, the negation of Goal A: every 8-colouring of G − Q has a colour seen by all of Q, or seven vertices
+  of Q seeing the same two colours. To prove Goal A is to show that the rest of G cannot force this.
+- The goals ask for nothing beyond the claim: `statement_iff_goals` is an equivalence.
 
 ## Legal moves for producing a colouring of G − Q
 
@@ -67,35 +72,44 @@ is itself checked (`remaining`).
    appears; both conditions must be proved each time. The colouring obtained is a colouring of G − Q with
    the added edges' inequalities built in.
 2. **Recolouring.** Change a given colouring of G − Q: recolour a vertex with a colour none of its neighbours
-   has, or exchange two colours on a connected component of the vertices carrying them.
+   has, or exchange two colours on a connected component of the subgraph of G − Q induced by the two colour
+   classes.
 3. **Any proved property of G** (below), and any choice of Q.
 
 ## Side lemmas (Lean), not on the proof line
 
-They say what G must look like if a goal fails. All are for G as in line 3.
+They say what G must look like if a goal fails. Unless said otherwise, G is as in line 3.
 
 | Case | Statement | Lean name |
 | --- | --- | --- |
+| A | Every vertex outside an 8-clique Q has at most one neighbour in Q | `le_one_of_eight` |
 | A | Two different 8-cliques are disjoint | `eight_cliques_disjoint` |
 | A | At most one vertex of Q has only one neighbour outside Q | `low_unique` |
 | A | G − Q contains a 6-clique | `disjoint_six_of_minimum_order` |
-| A | G − Q is not 6-colourable, also after removing two suitable vertices | `outside_not_six`, `outside_minus_two_not_six` |
-| both | One may assume all vertices have degree 9 except at most 7 pairwise adjacent ones | `exists_nearly_regular` |
-| B | If an outside vertex x has two neighbours and two non-neighbours in Q, G − Q − x is not 6-colourable | `not_six_of_shared_contact` (stated for any such 7-set) |
+| A | G − Q is not 6-colourable; and for some non-adjacent x₀, x₁ outside Q, G − Q − {x₀, x₁} is not 6-colourable | `outside_not_six`, `outside_minus_two_not_six` |
+| both | There is a graph G′ on the same vertices, containing G, that also satisfies line 3 and has all degrees 9 except on at most 7 pairwise adjacent vertices. Use it at line 2, before the split in line 5: G′ may have an 8-clique where G has none | `exists_nearly_regular` |
+| B | For any graph that is not 8-colourable and any 7 vertices Q with at most 3 outside neighbours each: if an outside vertex x has two neighbours and two non-neighbours in Q, and some neighbour q₀ of x in Q has another outside neighbour y₀ that is not adjacent to all of Q, then G − Q − x is not 6-colourable | `not_six_of_shared_contact` |
 
 ## What counts as progress
 
-- A Lean proof of Goal A or of Goal B.
-- A statement L with a Lean proof of L and a Lean proof that L implies Goal A or Goal B.
-- A statement L with a Lean proof that L implies a goal, where L is strictly weaker than the goal in a way
-  that can be said in one sentence.
+- A Lean proof of `GoalA` or of `GoalB`.
+- A statement L with a Lean proof of L and a Lean proof that L implies a goal.
+- A statement L about G − Q or about smaller graphs, not mentioning extension to Q, with a Lean proof that
+  line 3, the case assumption and L together imply a goal. L is then the new open line.
 
 Not progress: further properties of G that do not come with a proved implication to a goal.
 
-## A test every proposed argument must pass
+## A test every proposed argument for Goal B must pass
 
-Replace 9 by 8 and 8 colours by 7 throughout. The claim is then false: the 5-cycle with each vertex replaced
-by a triangle, C5[K3], has maximum degree 8, no 8-clique, and no 7-colouring. Its largest clique has 6
-vertices, so it is a counterexample of the Case B shape. An argument for Goal B (or for Goal A) whose every
-step survives this replacement proves a false statement, so it has a gap. Run the argument on C5[K3] and
-find the step that fails; that step is where the number 9 is used. Details: `docs/TOWARD_BK9.md` §34, §40.
+Lower every clique size, the degree bound and the number of colours by 1. The claim is then false: the
+5-cycle with each vertex replaced by a triangle, C5[K3], has maximum degree 8, no 8-clique, largest clique 6,
+and no 7-colouring (15 vertices, at most 2 per colour). It is a minimum-order counterexample at 8 (argued:
+an 8-critical graph on at most 14 vertices is a join, which forces a degree above 8). Its largest clique is
+two below the degree, so it has the Case B shape. An argument for Goal B whose every step survives the
+lowering proves a false statement. Run the argument on C5[K3] and find the step that fails; that step is
+where the number 9 is used.
+
+For Goal A the same graph is not a test, since it has no 7-clique. The nearest example is at degree 7: the
+blow-up of the 5-cycle with clique sizes 3, 2, 3, 2, 3 has a 6-clique, but there an outside vertex has three
+neighbours in it, so `le_one_of_eight` already fails. That is a heuristic, not a test.
+Details: `docs/TOWARD_BK9.md` §34, §40.

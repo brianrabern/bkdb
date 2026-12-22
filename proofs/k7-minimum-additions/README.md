@@ -79,6 +79,17 @@ vertex x with at least two neighbours and two non-neighbours in it, and G − Q 
 of `docs/TOWARD_BK9.md`). 487 lines; imports `Seven.Eight` only. Checked at Konigsberg `a511a2f`, run
 51118412724 (7 theorems audited, axioms `propext`, `Classical.choice`, `Quot.sound`).
 
+## `Skeleton.lean`: the proof skeleton as one theorem
+
+`BK9.Reverse.Eight.statement_iff_goals : Statement ↔ GoalA ∧ GoalB`. `GoalA`: a minimum-order counterexample
+with an 8-clique has an 8-clique Q and a colouring of the outside with no colour seen by all of Q and no seven
+vertices of Q seeing exactly the same two colours. `GoalB`: one without 8-clique has a 7-clique Q and a
+colouring of the outside with no two colours each seen by all of Q and no six vertices of Q seeing exactly the
+same three colours. Also `statement_of_goals`, `excludes_eight_of_goalA`, `excludes_seven_of_goalB`,
+`goalB_of_forall`, `colorable_of_goodEight`, `colorable_of_goodSeven`, `out_card_le_seven`. 131 lines. Checked
+at Konigsberg `25cb255`, run 51127519832 (5 theorems audited, axioms `propext`, `Classical.choice`,
+`Quot.sound`). The English version is `docs/PROOF_SKELETON.md`.
+
 To check: copy `proofs/k7-minimum` somewhere, copy `../k6-free-additions/Hall.lean` to `Seven/Hall.lean` and
 `Eight.lean` to `Seven/Eight.lean`, then `lake exe cache get && lake build Seven.Eight`. Checked on Konigsberg
 branch `check-cvlessis-k6`, commit `b5af31d`, run 50903383497: build succeeds, axioms `propext`,

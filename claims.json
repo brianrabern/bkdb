@@ -2602,5 +2602,17 @@
   ],
   "source": "this project, 2026-12-22",
   "notes": "The case is not easier than the 8-clique case; the obstacle is the same (the rest of the graph must force a colour pattern in every colouring)."
+ },
+ {
+  "slug": "skeleton-iff-goals-lean",
+  "status": "proved",
+  "statement": "(Lean, proofs/k7-minimum-additions/Skeleton.lean.) statement_iff_goals: the Borodin-Kostochka statement at maximum degree 9 (Statement) holds if and only if GoalA and GoalB hold. GoalA: every minimum-order counterexample with an 8-clique has an 8-clique Q and an 8-colouring of the outside of Q in which no colour is seen by all of Q and no seven vertices of Q see exactly the same two colours. GoalB: every minimum-order counterexample without 8-clique has a 7-clique Q and an 8-colouring of the outside in which no two distinct colours are each seen by all of Q and no six vertices of Q see exactly the same three colours.",
+  "depends": [],
+  "files": [
+   "proofs/k7-minimum-additions/Skeleton.lean",
+   "docs/PROOF_SKELETON.md"
+  ],
+  "source": "Konigsberg branch check-cvlessis-k6, commit 25cb255, workflow run 51127519832: build succeeds, 5 theorems audited, axioms propext, Classical.choice, Quot.sound, no sorry",
+  "notes": "The direction from the statement to the goals is trivial (no counterexample exists). Under the assumption of a counterexample the negation of each goal is itself a theorem (k8_alternative, k7_alternative); the goals are the two open lines of the reductio, not statements expected to hold in some model."
  }
 ]
