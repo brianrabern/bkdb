@@ -2246,3 +2246,37 @@ admissible choice of q₀, x₀, q₁, x₁.
 21 December all ended at their time limits without a decision: order 17 with a K7 (both placements, 30
 minutes each), order 18 with a K7 (both) and with C5 ∨ K4. `normal_form.py`: K = 6 none up to 15 vertices,
 16 undecided; K = 7 none on 9 to 15, 16 undecided. So the classification of §35 stands at order 16.
+
+## 40. One round on Case B (largest clique 7) (22 December, 09:40 PST)
+
+Setting: G a minimum counterexample with no 8-clique, Q a 7-clique. A vertex of Q has 2 or 3 outside
+neighbours; an outside vertex has at most 6 neighbours in Q.
+
+**(a) When a colouring of G − Q fails to extend** (`k7_alternative`, Lean): two colours are each seen by all
+seven vertices of Q, or six vertices of Q see the same three colours. Seven vertices, eight colours: failure
+is harder to force than at an 8-clique.
+
+**(b) The marking argument carries over (Lean).** `not_six_of_shared_contact` in `Outside.lean` (Konigsberg
+`a511a2f`, run 51118412724, 7 theorems audited in the file, standard axioms; first build). If x is outside Q
+with at least two neighbours and at least two non-neighbours in Q, then G − Q − x is not 6-colourable. Proof:
+x gets colour 0, another outside neighbour y₀ of a neighbour q₀ of x gets colour 7, the rest 1,…,6. Colour 0
+is seen exactly by the neighbours of x, so six vertices cannot see the same colours; q₀ sees 0, 7 and at most
+one more colour, so two colours seen by all seven would include 7, and y₀ is not adjacent to all of Q.
+Stated without minimality; for a 7-clique of G the hypotheses hold (argued: degree ≤ 9, no 8-clique).
+
+**(c) With seven colours outside (argued).** Colour x with 0 and G − Q − x with 1,…,7. Extension fails only if
+two colours a, b are each seen by all seven vertices; then every neighbour of x in Q has exactly two further
+outside neighbours, coloured a and b. So if x has a neighbour of degree 8 in Q, G − Q − x is not 7-colourable.
+If every outside vertex has at most one neighbour in Q, the two-contact argument of §39 applies unchanged.
+
+**(d) The test of §34 on these statements.** All of (a) to (c) hold in C5[K3] at degree 8 with Q a 6-clique
+and one colour fewer (there G − Q − x contains a 6-clique). In C5[K3] the failure pattern is forced like this:
+the two outside triples are both joined to a third triple, which uses 3 of the 7 colours, so the two triples
+share at least 3 + 3 − 4 = 2 colours. The same shape at degree 9 has a 7-clique split 4 + 3, outside cliques
+of sizes a₅, a₃ ≤ 3 and a middle clique of size a₄ with a₅ + a₄ ≤ 6 and a₃ + a₄ ≤ 7, hence a shared count of
+at most a₃ + a₄ + a₅ − 8 ≤ 1 < 2. So in this family the number 9 enters as a count of the colours consumed by
+the neighbours of the contacts, one step away from the clique, not at the clique.
+
+**Verdict.** Case B is not easier. One more Lean lemma, parallel to Case A; no step that separates 9 from 8.
+The obstacle is the same in both cases: the rest of the graph must force a colour pattern on the contacts in
+every colouring, and the proof has to count what that forcing costs.

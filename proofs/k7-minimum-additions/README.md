@@ -74,8 +74,10 @@ adjacent vertices outside Q have the same colour under γ. Stronger, `outside_mi
 non-adjacent outside vertices x₀, x₁ such that the same holds after removing them. `exists_far_contacts`: two
 vertices of Q have non-adjacent outside neighbours. `not_six_of_two_contacts` is the statement without
 minimality (hypotheses: 8 vertices with at most two outside neighbours each, no outside vertex with two
-neighbours among them, not 8-colourable). 321 lines; imports `Seven.Eight` only. Checked at Konigsberg
-`2c488cf`, run 51108592958 (6 theorems audited, axioms `propext`, `Classical.choice`, `Quot.sound`).
+neighbours among them, not 8-colourable). `not_six_of_shared_contact` is the analogue for a 7-set: an outside
+vertex x with at least two neighbours and two non-neighbours in it, and G − Q − x is not 6-colourable (section 40
+of `docs/TOWARD_BK9.md`). 484 lines; imports `Seven.Eight` only. Checked at Konigsberg `a511a2f`, run
+51118412724 (7 theorems audited, axioms `propext`, `Classical.choice`, `Quot.sound`).
 
 To check: copy `proofs/k7-minimum` somewhere, copy `../k6-free-additions/Hall.lean` to `Seven/Hall.lean` and
 `Eight.lean` to `Seven/Eight.lean`, then `lake exe cache get && lake build Seven.Eight`. Checked on Konigsberg

@@ -2577,5 +2577,30 @@
   ],
   "source": "Konigsberg branch check-cvlessis-k6, commit 2c488cf, workflow run 51108592958: build succeeds, 6 theorems audited, axioms propext, Classical.choice, Quot.sound, no sorry",
   "notes": "Uses le_one_of_eight, out_card_le, out_card_pos, low_unique and Attach.k8_alternative. The 6-colourings are stated as functions V -> Fin 6 that are proper on the stated part."
+ },
+ {
+  "slug": "outside-seven-clique-not-six-lean",
+  "status": "proved",
+  "statement": "(Lean, proofs/k7-minimum-additions/Outside.lean, not_six_of_shared_contact.) No minimality. G not 8-colourable; Q a set of 7 vertices each with at most three outside neighbours; x outside Q with two neighbours q0, q0' and two non-neighbours in Q; y0 another outside neighbour of q0 that is not adjacent to some vertex of Q. Then G - Q - x has no proper 6-colouring.",
+  "depends": [],
+  "files": [
+   "proofs/k7-minimum-additions/Outside.lean"
+  ],
+  "source": "Konigsberg branch check-cvlessis-k6, commit a511a2f, workflow run 51118412724: build succeeds, 7 theorems audited in Outside.lean, axioms propext, Classical.choice, Quot.sound, no sorry",
+  "notes": "For a 7-clique of a counterexample with no 8-clique the hypotheses on Q hold (degree at most 9; no vertex adjacent to all of Q). That specialisation is argued, not a separate Lean theorem. Uses Attach.k7_alternative."
+ },
+ {
+  "slug": "case-B-probe-2026-12-22",
+  "status": "dead-end",
+  "statement": "(docs/TOWARD_BK9.md section 40.) One round on the case 'largest clique 7'. The marking argument of Outside.lean carries over to a 7-clique (Lean: outside-seven-clique-not-six-lean; argued: with seven colours outside, failure forces two colours seen by all seven clique vertices, and G - Q - x is not 7-colourable if x has a neighbour of degree 8 in Q). No step that distinguishes degree 9 from 8 was found: every statement obtained also holds in C5[K3] with a 6-clique at degree 8. In blow-ups of C5 the number 9 enters as a count of colours used by the neighbours of the contacts, not at the clique.",
+  "depends": [
+   "outside-seven-clique-not-six-lean",
+   "uniformity-test-2026-12-21"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "this project, 2026-12-22",
+  "notes": "The case is not easier than the 8-clique case; the obstacle is the same (the rest of the graph must force a colour pattern in every colouring)."
  }
 ]
