@@ -173,9 +173,9 @@ Source: `docs/TOWARD_BK9.md` §47. Tags as above; *argued* = short proof written
 | S | Line | By | Tag |
 |---|---|---|---|
 | S1 | Let (B, H) be a division of V with fewest edges inside the sides. | choice | — |
-| S2 | Every vertex has at most 4 neighbours on its own side. | move one vertex | argued |
+| S2 | Every vertex has at most 4 neighbours on its own side. | move one vertex | **Lean** (`BK9.Cut.own_le`) |
 | S3 | Some side has a component that is a 5-clique (a *block*). | S2, Brooks, line 4 | argued (Brooks quoted) |
-| S4 | If v has 4 neighbours on its side and degree 9, its neighbours across with 4 neighbours on their side have degree 9 and are pairwise adjacent. | three flips | argued + computed |
+| S4 | If v has 4 neighbours on its side and degree 9, its neighbours across with 4 neighbours on their side have degree 9 and are pairwise adjacent. | three flips | **Lean** (`BK9.Cut.cross_adj`, `cross_degree`) |
 | S5 | A connected graph with degrees ≤ 4 except a clique of degree-5 vertices is 4-colourable, or contains K5, or is C5[K2] minus a vertex, or is Γ. | Kostochka–Yancey; search | quoted + computed |
 | S6 | **Assume exactly one block K.** Then each v ∈ K lies in a second 5-clique across the division, or the component of v in G[B + v] is one of the two graphs of S5. | S4, S5, line 4 | argued |
 | S7 | In the second case the four degree-5 vertices each own a 4-clique component on the other side, and these are not all the same. | exchange; `le_one_of_eight` | argued (last step Lean) |
@@ -186,6 +186,10 @@ What S1–S7 replace: the cost and the hole-free division (lines 6–7), the cho
 the degree bound, charge identity and Kostochka–Yancey count for the witness (11.1–11.3), and the split into
 Ore and non-Ore witnesses (11.4–11.5), for which S5 leaves two graphs. What they do not replace: line 10
 onward for several blocks, and the final contradiction.
+
+Added 13:45 PST: S2 and S4 are in Lean (`proofs/k7-minimum-additions/Cut.lean`, for every pair of budgets with
+sum 8). For 7 + 1 colours the statement corresponding to S5 has no exceptional graph: the only blocking graph
+is K8 (`docs/TOWARD_BK9.md` §48(b)); and without an 8-clique a single block is impossible there (§48(c)).
 
 The same lemma S4 holds for the divisions with (7, 1) colours, where the blocks are 8-cliques and single
 edges; that is route 1's setting. So the two skeletons are two members of one family

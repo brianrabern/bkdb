@@ -112,3 +112,16 @@ counterexample every division has a side that is not 4-colourable), `GoalSplit`,
 `docs/PROOF_SKELETON_SPLIT.md`. Checked at Konigsberg `5253546`, run 51156977986 (4 theorems audited, axioms
 `propext`, `Classical.choice`, `Quot.sound`), then renamed from `Split.lean` at `7c24115` without change.
 
+## `Cut.lean`: least divisions, the own-degree bound and the clique lemma
+
+Mathlib only (`import Mathlib`), namespace `BK9.Cut`; it does not use the rest of the package. For a division
+`s : V → Bool` with budgets `r : Bool → ℕ`: `cost_swap` (the exact change of the cost when one vertex changes
+sides), `own_le` (in a least division with budgets summing to 8 and degrees at most 9, every vertex has at
+most `r (s u)` neighbours on its own side), `cross_degree` (two adjacent vertices on different sides with full
+own sides have degree 9) and `cross_adj` (the clique lemma: two neighbours across of a vertex with a full own
+side, themselves with full own sides, are adjacent). These are S2 and S4 of `docs/PROOF_SKELETON_SPLIT.md`
+and hold for 4 + 4 and for 7 + 1 colours alike (`docs/TOWARD_BK9.md` §47(c), §48(a)).
+
+To check: in a copy of `proofs/k7-minimum` (for its toolchain and Mathlib version), `lake exe cache get` and
+`lake env lean Cut.lean`. Checked at Konigsberg `865c394`, workflow "check Cut.lean", run 51176129589
+(4 theorems audited, axioms `propext`, `Classical.choice`, `Quot.sound`).

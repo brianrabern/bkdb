@@ -112,6 +112,23 @@ They say what G must look like if a goal fails. Unless said otherwise, G is as i
 | both | There is a graph G′ on the same vertices, containing G, that also satisfies line 3 and has all degrees 9 except on at most 7 pairwise adjacent vertices. Use it at line 2, before the split in line 5: G′ may have an 8-clique where G has none | `exists_nearly_regular` |
 | B | For any graph that is not 8-colourable and any 7 vertices Q with at most 3 outside neighbours each: if an outside vertex x has two neighbours and two non-neighbours in Q, and some neighbour q₀ of x in Q has another outside neighbour y₀ that is not adjacent to all of Q, then G − Q − x is not 6-colourable | `not_six_of_shared_contact` |
 
+## Case B in the frame with 7 + 1 colours (22 December, 13:45 PST; partly open)
+
+Source: `docs/TOWARD_BK9.md` §47–48. Take a division (V_1, V_2) minimising e(V_1) + e(V_2) + 6·|V_2|.
+
+| B | Line | By | Tag |
+|---|---|---|---|
+| B1 | V_2 induces a matching and G[V_1] has maximum degree ≤ 7. | `BK9.Cut.own_le` | Lean |
+| B2 | With largest clique 7, G[V_1] is 7-colourable. | Brooks | quoted |
+| B3 | For every end u of an edge inside V_2, G[V_1 + u] is 7-colourable. | `BK9.Cut.cross_adj`, Proposition 8 | Lean + computed + quoted |
+| B4 | So there are at least two edges inside V_2; and for every choice U of one end per edge, each 8-critical subgraph of G[V_1 ∪ U] contains at least two vertices of U. | B2, B3 | argued |
+| B5 | For some least division and some choice U, G[V_1 ∪ U] has no 8-critical subgraph. | | **open** (P2 and beyond) |
+| B6 | Then G is 8-colourable: contradiction. | V_2 − U is independent | argued |
+
+One degree down, with 6 + 1 colours, C5[K3] satisfies B1–B4 and fails B5 with exactly two edges inside V_2
+(computed). So B5 is where a proof has to use that the degree is 9. B5 is a different open statement from
+Goal B′ above; neither is known to imply the other.
+
 ## Argued, not in Lean (section 41 of `TOWARD_BK9.md`)
 
 These are arguments on paper. By the rule of evidence they are not *proved*; a Lean proof of any of them is

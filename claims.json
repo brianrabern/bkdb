@@ -2872,17 +2872,16 @@
  },
  {
   "slug": "least-division-clique-lemma",
-  "status": "argued+computed",
-  "statement": "In a least division as in frames-family-r1-r2 (all degrees at most 9), let v have exactly r_i neighbours on its own side and degree 9. Then the neighbours of v on the other side that have exactly r_j neighbours on their own side all have degree 9 and are pairwise adjacent; exchanging v with one of them gives a least division again.",
-  "depends": [
-   "frames-family-r1-r2"
-  ],
+  "status": "proved",
+  "statement": "Lean (BK9.Cut, Mathlib only). For a division s of the vertices with budgets r, r true + r false = 8, all degrees at most 9, and s least for the cost Sum_u (own(u) + 2 r(other side of u)): own_le, every vertex has at most r(its side) neighbours on its own side; cross_degree, two adjacent vertices on different sides each with a full own side have degree 9; cross_adj (the clique lemma), if v has a full own side then two neighbours of v on the other side that also have a full own side are adjacent. cost_swap gives the exact change of the cost when one vertex changes sides.",
+  "depends": [],
   "files": [
+   "proofs/k7-minimum-additions/Cut.lean",
    "docs/TOWARD_BK9.md",
    "research/blockers/cut_clique_lemma_check.py"
   ],
-  "source": "Section 47(c), 2026-12-22. Proof by three flips. Test for (4,4): 77 random graphs on 14-16 vertices, 220 least divisions by exhaustion, 830 full vertices, 150 pairs, 0 violations (linked computer, 2.4 s).",
-  "notes": "Not in Lean. The flip identity needed for a Lean proof is recorded in the section."
+  "source": "Sections 47(c) and 48(a), 2026-12-22. Konigsberg 865c394, workflow 'check Cut.lean', run 51176129589: 4 theorems audited, axioms propext, Classical.choice, Quot.sound. Earlier test for (4,4): 220 least divisions, 0 violations.",
+  "notes": "The statement that an exchange gives a least division again is argued (it follows from cost_swap applied twice), not a separate Lean theorem."
  },
  {
   "slug": "clique-highs-classification-k5",
@@ -2924,5 +2923,58 @@
   ],
   "source": "Section 47(f)3, 2026-12-22.",
   "notes": ""
+ },
+ {
+  "slug": "clique-highs-classification-k8",
+  "status": "computed",
+  "statement": "An 8-critical graph of maximum degree 8 whose degree-8 vertices are pairwise adjacent is K8. Hence a connected graph with all degrees at most 7 except a clique of degree-8 vertices is 7-colourable unless it contains K8.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "research/blockers/clique_blockers_k.py"
+  ],
+  "source": "Section 48(b), 2026-12-22. Kostochka-Yancey bounds (quoted) leave ten (order, highs) cases up to order 15; exhaustive SAT search in each finds none (linked computer, 128 s); 8-Ore graphs on 15 vertices excluded by a degree count; six further cases allowed by the basic bound alone also exhaustive with none. Controls: K8 and, at k = 5, C5[K2] minus a vertex are found.",
+  "notes": "Also follows from mules8-order-at-most-15. Unsatisfiability answers have no independent proof check."
+ },
+ {
+  "slug": "seven-one-edge-block-lemma",
+  "status": "argued",
+  "statement": "In a least division (V1,V2) with 7 + 1 colours of a graph with degrees at most 9 that is not 8-colourable: V2 induces a matching, V1 has maximum degree at most 7, and if u in V2 has a neighbour in V2, G[V1 + u] is not 7-colourable and the component of u in it contains no 8-clique component of V1, then u lies in an 8-clique whose other seven vertices are in V1. In a minimum counterexample without 8-clique: G[V1 + u] is 7-colourable for every such u, every least division has at least two edges inside V2, exchanges do not change their number, and for every choice U of one end per edge every 8-critical subgraph of G[V1 + U] contains at least two vertices of U and has at most 12.6k + 8 vertices if it contains k of them.",
+  "depends": [
+   "least-division-clique-lemma",
+   "clique-highs-classification-k8"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "docs/PROOF_SKELETON.md"
+  ],
+  "source": "Section 48(c), 2026-12-22. Uses Brooks' theorem and Kostochka-Yancey (quoted).",
+  "notes": "Leaves open statement B5 / (P2)."
+ },
+ {
+  "slug": "c5k3-least-divisions-2026-12-22",
+  "status": "computed",
+  "statement": "C5[K3] with budgets 6 + 1 has 180 least divisions; each has exactly two edges inside V2 and V1 of maximum degree 6, 6-colourable. In a sample division each single end can be added to V1 keeping it 6-colourable, the clique lemma holds, and for every choice of one end per edge V1 plus the two ends is not 6-colourable (the 13-vertex blow-up of C5 with parts 2,3,2,3,3).",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "research/blockers/c5k3_least_divisions.py"
+  ],
+  "source": "Section 48(d), 2026-12-22. Exhaustion over 2^15 divisions on the linked computer.",
+  "notes": "Locates the degree-8 counterexample in the frame: two blocks that block each other."
+ },
+ {
+  "slug": "case-B-two-blocks-P2",
+  "status": "open",
+  "statement": "(P2 and beyond.) In a minimum counterexample without 8-clique, for some least division with 7 + 1 colours and some choice U of one end per edge inside V2, the graph G[V1 + U] has no 8-critical subgraph. For two ends this concerns 8-critical graphs of maximum degree 8 on at most 30 vertices whose degree-8 vertices lie in two clusters.",
+  "depends": [
+   "seven-one-edge-block-lemma"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "docs/PROOF_SKELETON.md"
+  ],
+  "source": "Section 48(d),(e), 2026-12-22.",
+  "notes": "Implies the conjecture in Case B (largest clique 7). The analogue one degree down is false (C5[K3])."
  }
 ]

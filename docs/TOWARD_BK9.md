@@ -2927,3 +2927,126 @@ one of two explicit graphs on 9 and 10 vertices. The 5-Ore members listed in §4
    configuration on few vertices, or a least division in which every block vertex is of type K with X(v)
    empty".
 4. One block: a finite analysis of type K against the Lean facts about cliques.
+
+## 48. The clique lemma in Lean; the frame with 7 + 1 colours; where the degree-8 counterexample sits (22 December, 13:45 PST, clock checked)
+
+Asked to keep pushing after §47. **No proof of the conjecture.** Three things: the clique lemma and the
+own-degree bound are now in Lean; in the frame with 7 + 1 colours the classification behind the one-block
+lemma has no exceptional graph at all; and the degree-8 counterexample C5[K3] turns out to sit at one precise
+place in that frame, *two blocks that block each other*, which says what a proof at 9 has to exclude.
+
+### (a) Lean: least divisions (proved)
+
+`proofs/k7-minimum-additions/Cut.lean`, Mathlib only, namespace `BK9.Cut`. A division is `s : V → Bool`, the
+budgets are `r : Bool → ℕ`, `own G s u` and `oth G s u` count the neighbours of u on its own and on the other
+side, `cost G r s = Σ_u (own G s u + 2·r(!s u))` (twice Rabern's quantity plus a constant), and
+`Least G r s` says no division has smaller cost.
+
+* `cost_swap`: the exact change of the cost when one vertex changes sides (any graph, any budgets).
+* `own_le`: if r true + r false = 8 and all degrees are ≤ 9, then in a least division `own G s u ≤ r (s u)`.
+  (S2 of the route 2 page.)
+* `cross_degree`: two adjacent vertices on different sides, each with a full own side, have degree 9.
+* `cross_adj`, **the clique lemma**: if v has a full own side, two neighbours of v on the other side that
+  also have a full own side are adjacent. (S4. No assumption on the degree of v is needed.)
+
+Konigsberg `865c394`, workflow "check Cut.lean", run 51176129589: compiles, 4 theorems audited, axioms
+`propext`, `Classical.choice`, `Quot.sound`, no `sorry`. The statements hold for every pair of budgets with
+sum 8, so for 4 + 4 and for 7 + 1 alike.
+
+### (b) The classification for 7 + 1 colours has no exception (computed + quoted)
+
+**Proposition 8.** An 8-critical graph of maximum degree 8 whose degree-8 vertices are pairwise adjacent is K8.
+Hence: a connected graph with all degrees ≤ 7, except for a clique of degree-8 vertices, is 7-colourable
+unless it contains K8.
+
+*Proof.* Let M ≠ K8 be such a graph with h vertices of degree 8; they form a clique, so h ≤ 7. 2e = 7n + h.
+Kostochka–Yancey (quoted): e ≥ (54n − 40)/14, and e ≥ (54n − 26)/14 if M is not 8-Ore. 8-Ore graphs other
+than K8 have 15, 22, … vertices; the basic bound gives n ≤ (7h + 40)/5 < 22, and the 8-Ore graphs on 15
+vertices are compositions of two copies of K8, in which the two ends of the deleted edge get degrees 6 + a
+and 13 − a for some 1 ≤ a ≤ 6, so one of them exceeds 8. So M is not 8-Ore, n ≤ (7h + 26)/5 ≤ 15, and
+7n + h is even. That leaves
+(n, h) ∈ {(15,7), (13,7), (11,7), (9,7), (12,6), (10,6), (11,5), (9,5), (10,4), (9,3)}. Exhaustive search in
+each case: no graph (the largest case, (15,7), took 123 s and 15,268 candidates). ∎
+
+Checks: the same code finds K8 at (8,0) and, with k = 5, C5[K2] minus a vertex at (9,4). Independent of the
+refined bound, the cases (9,1), (10,2), (11,3), (12,4), (13,5), (14,6) allowed by the basic bound alone are
+also exhaustive with no graph. The proposition also follows from §33(d) (the only 8-critical graphs of maximum
+degree 8 on at most 15 vertices are K8 and C5[K3], and C5[K3] is 8-regular). Script
+`research/blockers/clique_blockers_k.py`.
+
+So the family of §47(b) now reads: for 4 + 4 colours the blocking graphs are K5 and two exceptions; for
+7 + 1 colours there is only K8.
+
+### (c) The frame with 7 + 1 colours (argued, on (a), (b), Brooks)
+
+Let (V_1, V_2) be least for the budgets 7 + 1. By `own_le`, V_2 induces a matching and G[V_1] has maximum
+degree ≤ 7. Blocks are the 8-clique components of G[V_1] and the edges inside V_2.
+
+**Edge-block lemma.** Let u ∈ V_2 have a neighbour u′ in V_2. If G[V_1 + u] is not 7-colourable and the
+component of u in it contains no block of V_1, then u lies in an 8-clique whose other seven vertices are in V_1.
+
+*Proof.* Let F be that component. A vertex w ≠ u of F has degree ≤ 7 in F unless it is a neighbour of u with
+7 neighbours in V_1. If d(u) = 9, u has a full own side (one neighbour, u′), so by `cross_adj` those
+neighbours are pairwise adjacent, and with u they form a clique of degree-8 vertices; Proposition 8 gives a
+K8 in F. If d(u) = 8, `cross_degree` shows no neighbour of u has 7 neighbours in V_1, so F has maximum degree
+7 and Brooks gives K8. The K8 contains u, since F contains no block of V_1. ∎
+
+Consequences.
+
+1. *One block.* If a least division has exactly one block and it is an edge uu′ in V_2, both ends lie in
+   8-cliques. These are different and so disjoint (`eight_cliques_disjoint`): two 8-cliques joined by the
+   edge uu′, the setting of §42–44.
+2. *Case B (no 8-clique).* G[V_1] is 7-colourable in every least division, the blocks are exactly the edges
+   inside V_2, and **G[V_1 + u] is 7-colourable for every end u of such an edge.** So one block is impossible:
+   every least division has at least two edges inside V_2. More: choose one end from each edge, U the set of
+   chosen ends. V_2 − U is independent, so G[V_1 ∪ U] is not 7-colourable, and every 8-critical subgraph M of
+   it contains at least two vertices of U.
+3. *Size of such an M.* If M contains k vertices of U, then |M| ≤ 12.6·k + 8: Kostochka–Yancey gives
+   Σ(deg_M − 7) ≥ (5|M| − 40)/7, each chosen end contributes at most 1, and a vertex of V_1 contributes at
+   most its number of neighbours in U, in all at most 8k. A vertex of V_1 with 7 neighbours in V_1 has at
+   most one neighbour in U (its two neighbours in V_2, if both are ends of edges, are the two ends of one
+   edge, by `cross_adj`). For k = 2 all degrees in M are ≤ 8 and |M| ≤ 30.
+4. *Exchanges do not change the number of blocks in Case B*: after exchanging u with a neighbour p ∈ V_1 that
+   has 7 neighbours in V_1, the edge uu′ is replaced by one edge at p. So the blocks move but are neither
+   created nor destroyed, and a least division with fewest blocks has all block ends of degree 9.
+
+### (d) Where the degree-8 counterexample sits (computed)
+
+C5[K3] (8-regular, not 7-colourable, largest clique 6) with the budgets 6 + 1. By exhaustion over all 2^15
+divisions: 180 least divisions; **every one has exactly two edges inside V_2**, V_1 of maximum degree 6 and
+6-colourable. In a sample division: each single end can be added to V_1 and the result is 6-colourable; the
+full neighbours across of each end are pairwise adjacent (the clique lemma, as it must be); and for each of
+the four choices of one end per edge, V_1 plus the two ends is **not** 6-colourable (it is the 13-vertex blow-up
+of C5 with parts 2, 3, 2, 3, 3). Script `research/blockers/c5k3_least_divisions.py`.
+
+So one degree down, everything in (c) holds and the obstruction is exactly: two blocks, each harmless alone,
+that block each other. The same experiment with the budgets 4 + 3 (script
+`research/blockers/c5k3_least_divisions_43.py`): 75 least divisions, 45 with exactly one block (a 4-clique on
+the 3-colour side) and 30 with two; in the one-block divisions every block vertex is of type K of §47(e) (it
+lies in a 5-clique across), and the exceptional graphs of §47(d) do not occur. So for 4 + 4 colours the
+pattern to exclude at degree 9 is: one block, all of whose vertices lie in a second clique across. By the uniformity test (§34), the step that separates 9 from 8 has to be here:
+
+> **(P2 and beyond)** In a minimum counterexample without 8-clique, for some least division with 7 + 1
+> colours and some choice of one end per edge inside V_2, the graph G[V_1 ∪ U] has no 8-critical subgraph.
+
+For two ends this is a statement about 8-critical graphs M of maximum degree 8 on at most 30 vertices whose
+degree-8 vertices lie in two clusters (an end with its full neighbours, a clique; plus common neighbours of
+the two ends). One degree down the 13-vertex blow-up is such a graph; at degree 8 a blow-up of C5 with
+maximum degree 8 that needs 8 colours has all parts equal to 3 (any three consecutive parts sum to at most
+9, and the five parts to at least 15), so the analogue does not exist among blow-ups. Not proved in general.
+
+### (e) Not done
+
+* (P2) and its versions for more ends. This is the open content of Case B in this frame; it is a restricted
+  form of the open classification of 8-critical graphs of maximum degree 8 (§33), restricted to graphs
+  whose high vertices are confined to the neighbourhoods of few independent vertices.
+* Case A in this frame beyond consequence 1.
+* The one-block case for 4 + 4 colours (§47(e)) is still open, and so are several blocks there.
+
+### (f) Next jobs
+
+1. (P2) by search at orders 17 to about 22 with the cluster structure imposed; and by hand, using that
+   M minus the two ends has maximum degree 7.
+2. Lean: the edge-block lemma needs Brooks' theorem and Proposition 8; neither is in Mathlib. Proposition 8
+   could enter as a hypothesis first.
+3. For 4 + 4 colours: exclude at degree 9 the pattern found in (d), one block with every vertex of type K.
