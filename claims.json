@@ -2743,7 +2743,7 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "Section 42 of docs/TOWARD_BK9.md, 2026-12-22.",
-  "notes": "2026-12-22, section 43: rungs |W| <= 3 are done (argued, Theorem T). Next: |W| = 4 (then W is a 4-clique), W independent."
+  "notes": "2026-12-22, section 43: rungs |W| <= 3 are done (argued, Theorem T). Next: |W| = 4 (then W is a 4-clique), W independent. Section 44: a second ladder for 7-cliques with bottom rung Theorem U; in the 8-clique ladder, W independent with all neighbours in cliques forces |W| >= 15 (R1)."
  },
  {
   "slug": "theorem-T-three-classes",
@@ -2769,6 +2769,43 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "Section 43 of docs/TOWARD_BK9.md, 2026-12-22.",
+  "notes": ""
+ },
+ {
+  "slug": "theorem-H-dense-partition",
+  "status": "argued",
+  "statement": "A graph whose vertex set can be partitioned into parts of at most 8 vertices such that every vertex has at most 3 neighbours outside its part is 8-colourable. Immediate from Haxell's theorem that a graph of maximum degree D is strongly k-colourable for k >= 3D - 1 (quoted), with D = 3. No minimality.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 44 of docs/TOWARD_BK9.md, 2026-12-22.",
+  "notes": ""
+ },
+ {
+  "slug": "theorem-U-seven-cliques-do-not-cover",
+  "status": "argued",
+  "statement": "In a minimum-order counterexample at maximum degree 9, some vertex lies in no clique on 7 vertices. Proof: Rabern's Lemma 4.1 (arXiv 1209.3646, quoted from a text extraction) with t = 7 partitions the union of the cliques of size at least 7 into parts that are a clique or a 7-clique plus a vertex with 6 neighbours in it; le_one_of_eight excludes an extra vertex at an 8-clique; then Theorem H. One degree down the analogous statement is false (C5[K3]); the arithmetic is 3*3 - 1 = 8. Novelty not checked.",
+  "depends": [
+   "theorem-H-dense-partition"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 44 of docs/TOWARD_BK9.md, 2026-12-22.",
+  "notes": ""
+ },
+ {
+  "slug": "theorem-R-one-colour-class",
+  "status": "argued+computed",
+  "statement": "x in an 8-clique Q0, w a neighbour of x outside Q0, pi an 8-colouring of G - xw, S the set of vertices outside all 8-cliques with the colour of x. If every 8-clique has at most 2 vertices with a neighbour in S (Q0: among vertices other than x), G is 8-colourable. Proof: independent transversal repair of the colour class of x (Rabern's method, Haxell's transversal theorem quoted). Corollaries R1 (in every colouring of G - w, w outside the 8-cliques, each colour occurring once on N(w) at a clique vertex is used on two more vertices outside the cliques; |W| >= 15 if all neighbours of w are in 8-cliques) and R2. Computed: the recolouring rules tested on 400 random instances (332 with the hypothesis; transversal found and result proper in all).",
+  "depends": [
+   "W-nonempty-rabern-haxell"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 44 of docs/TOWARD_BK9.md, 2026-12-22. Test on the linked computer, 1.0 s.",
   "notes": ""
  }
 ]

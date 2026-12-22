@@ -137,6 +137,14 @@ progress.
   |W| ≥ 4. *Theorem S:* if G[W] has an 8-colouring in which every colour sits on the W-neighbours of at most
   2 vertices of each 8-clique, G is 8-colourable. Both rest on quoted theorems of Haxell. They colour the
   cliques without two-colour exchanges; what is left is to find the colouring of G[W].
+- **One colour class is enough (Case A; section 44(c)).** *Theorem R:* take x in an 8-clique, a neighbour w
+  of x outside it, and an 8-colouring of G − xw. If the vertices outside all 8-cliques that have the colour
+  of x touch at most 2 vertices of every 8-clique, G is 8-colourable. So Goal A follows from: *some x in an
+  8-clique and some colouring of G − x in which the colour missing at x's clique is light, in this sense,
+  outside the 8-cliques.*
+- **7-cliques do not cover G (both cases; section 44(b)).** *Theorem H:* parts of at most 8 vertices, every
+  vertex with at most 3 neighbours outside its part, give an 8-colouring. *Theorem U:* hence some vertex of
+  G lies in no 7-clique. True at degree 9, false one degree down.
 - **One reduction is not enough.** If G is 9-regular and the 16 contacts are pairwise non-adjacent, no single
   application of line 3c to "G − Q plus added edges and at most 7 new vertices" yields only good colourings.
   A proof of Goal A must combine 3c with recolouring, or use more of G.

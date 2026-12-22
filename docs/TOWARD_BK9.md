@@ -2542,3 +2542,92 @@ G[W] is spread enough).
   the question becomes a pure assignment problem: colour W so that all shadows are at most 2 (Theorem S), or
   split it in three with shadows 4, 3, 2 (Theorem T).
 
+## 44. On Landon Rabern's method: one colour class is enough, and a theorem about 7-cliques (22 December, 11:40 PST, clock checked)
+
+**Not finished.** Goal A and Goal B are open. Source for this section: L. Rabern, *Coloring graphs with dense
+neighborhoods*, arXiv 1209.3646, sections 2–4, read through a text extraction (statements below marked
+"quoted" were not checked line by line against the PDF). Notation of section 43.
+
+### (a) What the paper proves at our parameters (quoted)
+
+ω(v) is the size of a largest clique containing v and ρ(G) the maximum of d(v) − ω(v). *Lemma 4.2:* for
+k ≥ 9, a graph with Δ ≤ k, ω < k and ρ ≤ k/3 − 2 is (k − 1)-colourable. At k = 9 this is ρ ≤ 1: every vertex
+of degree 9 in an 8-clique and every vertex of degree 8 in a 7-clique. *Theorem 4.3* is the corollary "every
+vertex in a clique on 2Δ/3 + 2 vertices". *Lemma 4.1:* if G has no induced d₁-choosable subgraph, Δ ≥ 8, no
+K_Δ, and (Δ + 5)/2 ≤ t ≤ Δ − 1, the union of the maximal cliques with at least t vertices is partitioned into
+sets Dᵢ, each a clique Cᵢ or Cᵢ plus one vertex with at least t − 1 neighbours in Cᵢ. The proof of Lemma 4.2
+takes a critical edge xw, a colouring of G − xw, and repairs the colour class of x by an independent
+transversal of the cliques (his Lemma 2.3, a lopsided transversal lemma, with t = Δ/3 − 1).
+
+### (b) Theorem H and Theorem U (argued; one quoted theorem each)
+
+**Theorem H.** *A graph whose vertices can be partitioned into parts of at most 8 vertices so that every
+vertex has at most 3 neighbours outside its part is 8-colourable.* Proof: the edges between parts form a
+graph of maximum degree 3; by Haxell's theorem it is strongly k-colourable for k ≥ 3·3 − 1 = 8; a strong
+8-colouring uses 8 different colours inside each part, so it is proper inside parts whatever edges they
+have, and proper between parts. ∎ No minimality is used.
+
+**Theorem U.** *If every vertex of a minimum counterexample lay in a clique on 7 vertices, G would be
+8-colourable. So some vertex lies in no 7-clique.* Proof: a minimum counterexample is vertex-critical with
+χ = Δ = 9, so it has no induced d₁-choosable subgraph; Lemma 4.1 with t = 7 partitions V into parts that are
+cliques of 7 or 8 vertices, or a 7-clique plus one vertex with at least 6 neighbours in it (an 8-clique plus
+a vertex with 7 neighbours in it is excluded by `le_one_of_eight`). In every part each vertex has at least 6
+neighbours inside, so at most 3 outside. Apply Theorem H. ∎
+
+This goes one step beyond Lemma 4.2 at k = 9, which needs the vertices of degree 9 in 8-cliques. The step
+comes from using Haxell's bound 3Δ − 1 where the paper uses the 3Δ argument. I have not checked whether
+this is in the later literature.
+
+**It passes the test of section 34 and shows where 9 enters.** One degree down the statement is "every vertex
+in a 6-clique, hence 7-colourable", and C5[K3] refutes it. The arithmetic: a vertex in a clique two short of
+the degree has 3 neighbours outside, and 3·3 − 1 = 8 is the number of colours at degree 9 and one more than
+the number at degree 8. It is the first statement about 7-cliques in this record with that property, and it
+concerns both cases: in Case B it says that the 7-cliques do not cover the graph.
+
+### (c) Theorem R: one colour class is enough (argued; the construction tested)
+
+*Let x lie in an 8-clique Q₀, let w be a neighbour of x outside Q₀, and let π be an 8-colouring of G − xw
+(necessarily π(x) = π(w)). Let S be the set of vertices of W with the colour of x. If every 8-clique has at
+most 2 vertices with a neighbour in S (for Q₀: among its vertices other than x), then G is 8-colourable.*
+
+Proof, case w ∈ W. Let 1 be the colour of x and zᵢ the vertex of colour 1 in the clique Qᵢ. Let Aᵢ consist of
+the vertices v of Qᵢ with no neighbour in S whose colour is not on a neighbour of zᵢ outside Qᵢ (zᵢ itself
+included), and remove x from A₀. Each Aᵢ has at least 8 − 2 − 2 = 4 vertices (A₀: 7 − 1 − 2). By Haxell's
+transversal theorem choose vᵢ ∈ Aᵢ pairwise non-adjacent. Give vᵢ colour 1 and zᵢ the old colour of vᵢ. The
+new class of colour 1 is S together with the vᵢ, which is independent; each zᵢ receives a colour absent from
+its neighbours; x no longer has colour 1 and w keeps it. Case w in another 8-clique: keep x and take a
+transversal through x, as in the paper. ∎
+
+Members of S that have a free colour can be recoloured first, so only the *locked* vertices of S count.
+Compared with Theorem S: there every colour had to be spread on W; here a single colour class has to be
+light on W, because the starting colouring is already proper except on one edge.
+
+Test (linked computer): 400 random graphs made of 9–12 disjoint 8-cliques and 2–12 further vertices, with a
+colouring of G − xw from a solver. The hypothesis held in 332; in all 332 a transversal was found and the
+recoloured graph was properly coloured; in the other 68 a transversal also existed and the result was
+proper. This tests the recolouring rules, not the quoted transversal theorem.
+
+**Corollaries** (G a minimum counterexample with an 8-clique).
+- (R1) Let w ∈ W. In every 8-colouring of G − w, every colour that occurs exactly once on the neighbours of
+  w, at a vertex of an 8-clique, is used on at least two further vertices of W (indeed two that, with w or a
+  third, have neighbours at three vertices of one 8-clique). If all neighbours of w lie in 8-cliques, at
+  least 7 colours are of this kind, so |W| ≥ 15.
+- (R2) Let x be in an 8-clique. In every 8-colouring of G − x, the colour missing on the rest of its clique
+  is carried by at least three vertices of W with neighbours at three different vertices of one 8-clique.
+
+### (d) What a proof of Case A now needs
+
+A vertex x of an 8-clique and an 8-colouring of G − x in which the colour missing at x's clique is light on
+W in the sense of (c). Every 8-clique is then repaired by transversals; no two-colour exchange is used. What
+resists is the rigidity of the vertices of W: a locked vertex of W has 9 neighbours showing 7 colours and no
+transversal theorem moves it. Rotations (section 42(c)) can move up to three such vertices into cliques in
+one step (the lopsided lemma lets a transversal avoid up to 3 prescribed vertices); beyond that I have no
+argument.
+
+### (e) Ladders, restated
+
+- 8-cliques: W = ∅ (theorem) → |W| ≤ 3 (Theorem T) → W independent with all neighbours in cliques (then
+  |W| ≥ 15 by R1; open) → general.
+- 7-cliques: every vertex in a 7-clique (Theorem U) → one vertex outside (open; the margin in Theorem H is
+  zero, so the transversal repair of (c) is not available for parts of 7) → general (Goal B).
+
