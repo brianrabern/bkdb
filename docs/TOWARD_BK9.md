@@ -1925,3 +1925,52 @@ the known mule is excluded from G with a short proof; orders ≤ 15 are settled;
 and one open case away. The step that would matter is a reason why a mule K inside G − I, every vertex of
 which has a neighbour in the independent set I, must be regular or must not exist. Not checked: UNSAT answers
 have no independent proof check; Gallai's and Andrásfai–Erdős–Sós's theorems are quoted from memory.
+
+## 34. Why no argument by contradiction has closed, and a test every new argument must pass (21 December, 17:10 PST)
+
+Asked: we believe the statement, so a contradiction exists; why can it not be found; what would unlock it.
+
+**(a) Status of the premise.** The statement is a conjecture (1977). It is proved for maximum degree ≥ 10^14
+(Reed) and for some classes (claw-free). "A contradiction exists" would follow from its truth, but gives no
+bound on the length or the kind of the derivation. Every attempt in this file is already an argument by
+contradiction from a minimum counterexample.
+
+**(b) The test (argued).** At lower degree the same hypotheses are satisfiable:
+
+| Degree | Graph needing as many colours as its maximum degree | Largest clique |
+| --- | --- | --- |
+| 8 | C5[K3], 15 vertices | 6 = degree − 2 |
+| 7 | C5 with cliques of sizes 3, 2, 3, 2, 3, 13 vertices | 6 = degree − 1 |
+| 5 | C5[K2], 10 vertices | 4 = degree − 1 |
+
+So the analogue of `Excludes 7` ("no clique of size degree − 2 unless one of size degree − 1") is false at
+degree 8, and the analogue of `Excludes 8` ("no clique of size degree − 1") is false at degrees 7 and 5.
+**Any proof of either box must use a step that is true at 9 and false at 8 or 7.** An argument whose steps
+all go through with 9 replaced by 8 (colours 8 by 7) has a hole. Test: run it on the graphs in the table.
+
+What our methods are, by this test. Partitions into parts coloured by Brooks' theorem (8 = 4 + 4 or 5 + 3;
+at degree 8: 7 = 4 + 3) work the same at 8 and 9. They give a clique of size degree − 3 at every order and
+degree − 2 at minimum order (K6, K7 here), which is also what C5[K3] has at degree 8, and what Reed's
+conjectured bound ⌈(ω + Δ + 1)/2⌉ gives at degree 9 (it yields 9 for ω = 7 and 8, so it says nothing about
+the two boxes). Exchange and absorption at an 8-clique, named colours, and the descent are uniform in the same
+sense. That agrees with the record of Chris's agents: K6 in hour 3, K7 in hour 10, nothing in the 48 hours
+after.
+
+**(c) Where 9 does enter.** In blow-ups of C5 the degree bound gives at most ⌊5(Δ + 1)/3⌋ vertices and a
+colour covers 2, so Δ colours are needed only if ⌈⌊5(Δ + 1)/3⌋/2⌉ ≥ Δ, that is Δ ≤ 8. For independence
+number 2 in general it is the Andrásfai–Erdős–Sós threshold 2n/5 for the complement. Both are counts over the
+whole graph. The global consequences of the conjecture are themselves open: fractional chromatic number ≤ 8
+(known: Δ − 1/8 in general, 8.869 by Edwards–King at 9, 8.798 conditionally in `proofs/fractional-colouring`)
+and independence number ≥ n/8 (known: > n/9).
+
+**(d) What would unlock it: candidates, each a statement that fails the uniformity above.**
+
+1. A count at an 8-clique or 7-clique that uses the order of a larger piece (the analogue of "15 < 17"),
+   not only the colours on its boundary.
+2. Independence number ≥ n/8, or fractional chromatic number ≤ 8, for a minimum counterexample. Necessary;
+   not sufficient; a different toolbox (weights, duality).
+3. Regularity of 8-critical graphs with maximum degree 8 (§33). Order 16 is the next case.
+4. A bound on the order of a minimum counterexample, which would make the problem a finite search. None known.
+
+Not claimed: that item 1 exists in a form we can state. This section is a diagnosis and a filter, not progress
+on the boxes.

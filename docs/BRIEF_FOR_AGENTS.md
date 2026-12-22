@@ -238,6 +238,13 @@ such graph anyone knows is C5[K3], which is regular, and which is now excluded f
 case with neither K7 nor C5 ∨ K4 is open), then 17. An irregular example would be a new graph and would end
 this line; none found is evidence, not proof. Scripts: `research/eight_mules/`.
 
+### Update, 21 December 17:10 PST: a test to run on every proposed argument
+
+`TOWARD_BK9.md` §34. Replace 9 by 8 (and 8 colours by 7) in the argument and run it on C5[K3]; replace 9 by 7
+and run it on the blow-up of C5 with clique sizes 3, 2, 3, 2, 3. Those graphs exist, so if every step still
+goes through, the argument has a hole. Partition, exchange and absorption arguments pass through unchanged,
+which is why they stop at K7. Wanted: a step that counts over more than the boundary of a clique.
+
 ## 7. Priority and literature (see `docs/LITERATURE.md` §7)
 
 * K6 at Δ = 9 is the Δ = 9 case of Cranston–Rabern's Conjecture 1 (K_{Δ−3}), which that paper lists as open

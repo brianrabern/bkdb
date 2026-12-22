@@ -2461,5 +2461,16 @@
   ],
   "source": "Rabern, arXiv 1209.3646, Thm 4.4 and Conj. 4.5; Haxell-Naserasr 2023; already in sections 12-14 of docs/TOWARD_BK9.md",
   "notes": "Rederived on 2026-12-21 without noticing it was already recorded; entered so that it is not rederived again. The route remains a trap in the sense of trap-D8star: it needs an open classification."
+ },
+ {
+  "slug": "uniformity-test-2026-12-21",
+  "status": "argued",
+  "statement": "(docs/TOWARD_BK9.md section 34.) The analogue of Excludes 7 is false at maximum degree 8 (C5[K3] has a 6-clique and no 7-clique) and the analogue of Excludes 8 is false at degrees 7 and 5 (the C5 blow-up with clique sizes 3,2,3,2,3 has a 6-clique at degree 7; C5[K2] has a 4-clique at degree 5). Hence a proof of either box must contain a step that is true at 9 and false at 8 or 7; partition arguments (8 = 4+4 or 5+3 against 7 = 4+3), exchange at a clique, named colours and the descent are uniform in the degree and by themselves cannot go beyond a clique of size degree minus 2.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "this project, 2026-12-21; examples from Cranston-Rabern",
+  "notes": "A diagnosis and a filter for proposed arguments, not a theorem about the conjecture. 'Uniform' is informal."
  }
 ]
