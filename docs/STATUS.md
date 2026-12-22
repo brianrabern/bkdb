@@ -1,5 +1,10 @@
 # Borodin–Kostochka at Δ = 9: findings and status
 
+> **BK9 in Lean.** [The formal proof](../proofs/bk9/README.md) establishes eight-colourability
+> for every finite simple graph with maximum degree at most nine and no nine-clique.
+> See `BK9` in the [ledger](../claims.json). The earlier milestones and research notes
+> below describe the project at the time they were written.
+>
 > **K₇ at minimum order.** The [Lean proof](../proofs/k7-minimum/README.md) establishes
 > that every globally smallest BK9 counterexample contains a seven-clique. The comparison
 > includes smaller graphs with seven- or eight-cliques. No edge-count tie break is needed.

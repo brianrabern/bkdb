@@ -2,14 +2,16 @@
 
 Goal: every number we would put in a paper can be regenerated and re-checked from this repo with one command.
 
-**Full proof candidate for review.** [The Borodin–Kostochka conjecture at maximum degree nine](proofs/bk9-candidates/A353-v2.pdf)
-(A353 v2, 22 December 2026, 61-page PDF) proposes a proof for all finite simple graphs.
-The [claims ledger](claims.json) still lists BK9 as a conjecture.
+**Borodin–Kostochka at maximum degree nine.** Every finite simple graph of maximum
+degree at most nine without a nine-clique has a proper eight-colouring.
+The [Lean proof](proofs/bk9/README.md) includes an independent statement audit and
+three proof replays. See the [A353 v2 manuscript](proofs/bk9-candidates/A353-v2.pdf)
+and the [guide to the formal argument](proofs/bk9/README.md#review-the-argument).
 
 **Every minimum-order counterexample to BK at degree nine contains a K₇.**
 The [K₇ proof](proofs/k7-minimum/README.md) compares a counterexample with every smaller
 graph of maximum degree at most nine with no K₉, including those with a K₇ or K₈.
-This leaves clique numbers seven and eight as the two possible cases at minimum order.
+The K₇ reduction narrows the minimum-order argument to clique numbers seven and eight.
 
 **K₆ at degree nine (M2).** Every finite simple graph of maximum degree at most nine
 with no K₆ is eight-colourable. In particular, χ = Δ = 9 forces a K₆.
@@ -17,9 +19,10 @@ The [Lean proof and manuscript](proofs/k6-free/README.md) by cvlessis use a (5,3
 The [club argument](lean/README.md) uses a (3,3,2) partition and is still incomplete in Lean.
 
 See [the status and plan](docs/STATUS.md) and [the claims ledger](claims.json).
-The 7-mule classification for α ≤ 3 has status *computed*. Full BK remains open.
+The 7-mule classification for α ≤ 3 has status *computed*.
 
     bash scripts/verify.sh            # ledger, database, certificates and tests
+    bash proofs/bk9/verify.sh         # degree-nine theorem, axiom audit and three proof replays
     bash proofs/k6-free/verify.sh     # Lean build, axiom audit and three proof replays
     bash proofs/k7-minimum/verify.sh  # minimum-order theorem, axiom audit and three proof replays
 

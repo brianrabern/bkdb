@@ -2,8 +2,24 @@
  {
   "slug": "BK9",
   "statement": "Borodin-Kostochka at Delta=9: chi(G)>=9=Delta(G) implies K9 subset G.",
-  "status": "conjecture",
-  "source": "Borodin-Kostochka 1977"
+  "status": "proved",
+  "source": "Borodin-Kostochka 1977",
+  "depends": [],
+  "proof": "BK9.borodin_kostochka_nine proves BK9.Statement. Every finite simple graph of maximum degree at most nine with no K9 admits an eight-colouring. BK9.nine_clique_of_chromaticNumber gives the ledger statement directly. Run bash proofs/bk9/verify.sh.",
+  "notes": "The public statements use Mathlib. The Lean kernel, Lean4Lean and Nanoda replayed the exported terms. The only axioms are propext, Classical.choice and Quot.sound. The written argument is tracked separately from these checks.",
+  "files": [
+   "proofs/bk9/README.md",
+   "proofs/bk9/Proof/BK9/Basic.lean",
+   "proofs/bk9/Proof/BK9Proof.lean",
+   "proofs/bk9/Proof/",
+   "proofs/bk9/BorodinKostochka.lean",
+   "proofs/bk9/Audit.lean",
+   "proofs/bk9/verify.sh",
+   "proofs/bk9/lean-toolchain",
+   "proofs/bk9/lakefile.toml",
+   "proofs/bk9/lake-manifest.json",
+   "proofs/bk9/borodin-kostochka-nine.tex"
+  ]
  },
  {
   "slug": "mule-reducibility",
