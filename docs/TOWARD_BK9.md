@@ -2710,8 +2710,7 @@ The 5-Ore members of 𝓛 (computed from the enumeration of section 45, orders 5
 9-vertex graph with centre on its low triangle; one of the five 13-vertex graphs, with a low centre all of
 whose four neighbours are high; none at 17. In each, four neighbours of v are pairwise adjacent or forced to
 differ: a 4-clique in the first case, and in the second a set {x, z, s, s′} in which x, z are non-adjacent
-but forced apart by a 4-clique {a, b, c, d} with x ~ a, b and z ~ c, d. (Search for members that are not
-5-Ore: see (d).)
+but forced apart by a 4-clique {a, b, c, d} with x ~ a, b and z ~ c, d. (Members that are not 5-Ore: see (d).)
 
 ### (c) The regress (argued)
 
@@ -2724,7 +2723,21 @@ the opposite side. This is Mozhan's sequence of moves written as recolourings; a
 step of it. In the simplest branch every vertex reached lies in two 5-cliques meeting only in it, split 4 + 1
 across the division.
 
-### (d) What this is and is not
+### (d) Members of 𝓛 that are not 5-Ore (computed; incomplete above order 11)
+
+Search by a solver over graphs with exact degrees, centre fixed, edge-criticality imposed, on the linked
+computer (309 s in all). Four highs: with a low centre, none on 7–10 vertices (exhaustive); with a high
+centre, exactly one on 9 vertices, which is **C5[K2] minus a vertex**, and at least one on 10. Six highs
+(centre and its five neighbours): none on 7, 8, 10, 11 (exhaustive); at least two on 9; none found on 12, at
+least one on 13 and on 14 (time limit 100 s each, so 12–14 are not settled).
+
+So 𝓛 is finite but not small, and it contains the graph that refutes the conjecture one level down
+(C5[K2] is 5-regular with no 5-clique and needs 5 colours). In a two-sides frame the failure of the
+statement at degree 5 comes back as a local blocker. Any proof in such a frame must exclude it by what G
+looks like around it; this is what A353's chapters IX–XI ("static theorem" plus the grouping conditions) are
+for, and they cannot be dropped.
+
+### (e) What this is and is not
 
 - Shorter than A353's frame: three lines to the obstruction, and the blocking structures are bounded by one
   application of Kostochka–Yancey, where A353 reaches a bound of 17 only at its last chapter.

@@ -2846,5 +2846,16 @@
   ],
   "source": "2026-12-22.",
   "notes": ""
+ },
+ {
+  "slug": "unconstrained-two-sides-frame",
+  "status": "argued+computed",
+  "statement": "For a minimum counterexample, divide V into two sides with fewest edges inside the sides (no condition on 5-cliques). Then each vertex has at most 4 neighbours on its side, and some side has a component that is a 5-clique (Lovasz partition, Brooks). If there is exactly one such component K, on side H, then for every v in K the graph B + v is not 4-colourable; a 5-critical subgraph M_v has all its degree-5 vertices in the closed neighbourhood of v, hence at most 17 vertices by Kostochka-Yancey. Computed: the 5-Ore members of this finite list are K5, the 9-vertex graph centred on its low triangle, and one 13-vertex graph; members that are not 5-Ore exist, among them C5[K2] minus a vertex (exhaustive for 4 highs up to order 10 and for 6 highs at orders 7, 8, 10, 11; orders 12-14 not settled). No quantity decreasing under one exchange was found; the blocking propagates level by level (Mozhan's sequence).",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 46 of docs/TOWARD_BK9.md, 2026-12-22. Searches on the linked computer, 309 s.",
+  "notes": "Negative result on the question asked (a decreasing quantity)."
  }
 ]
