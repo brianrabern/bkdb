@@ -2970,7 +2970,8 @@ each case: no graph (the largest case, (15,7), took 123 s and 15,268 candidates)
 
 Checks: the same code finds K8 at (8,0) and, with k = 5, C5[K2] minus a vertex at (9,4). Independent of the
 refined bound, the cases (9,1), (10,2), (11,3), (12,4), (13,5), (14,6) allowed by the basic bound alone are
-also exhaustive with no graph. The proposition also follows from §33(d) (the only 8-critical graphs of maximum
+also exhaustive with no graph; the three remaining such cases (15,5), (16,6), (17,7) were started and stopped
+unfinished (the first is the 8-Ore case excluded above by hand). The proposition also follows from §33(d) (the only 8-critical graphs of maximum
 degree 8 on at most 15 vertices are K8 and C5[K3], and C5[K3] is 8-regular). Script
 `research/blockers/clique_blockers_k.py`.
 
@@ -3005,7 +3006,9 @@ Consequences.
    Σ(deg_M − 7) ≥ (5|M| − 40)/7, each chosen end contributes at most 1, and a vertex of V_1 contributes at
    most its number of neighbours in U, in all at most 8k. A vertex of V_1 with 7 neighbours in V_1 has at
    most one neighbour in U (its two neighbours in V_2, if both are ends of edges, are the two ends of one
-   edge, by `cross_adj`). For k = 2 all degrees in M are ≤ 8 and |M| ≤ 30.
+   edge, by `cross_adj`). For k = 2 all degrees in M are ≤ 8, M has at most 16 vertices of degree 8, and
+   |M| ≤ 30; with the refined bound |M| ≤ 27 (M is not 8-Ore: by induction on the composition every 8-Ore
+   graph other than K8 has a vertex of degree ≥ 9), and |M| ≥ 17 by §35 and §33(c).
 4. *Exchanges do not change the number of blocks in Case B*: after exchanging u with a neighbour p ∈ V_1 that
    has 7 neighbours in V_1, the edge uu′ is replaced by one edge at p. So the blocks move but are neither
    created nor destroyed, and a least division with fewest blocks has all block ends of degree 9.
@@ -3029,7 +3032,7 @@ pattern to exclude at degree 9 is: one block, all of whose vertices lie in a sec
 > **(P2 and beyond)** In a minimum counterexample without 8-clique, for some least division with 7 + 1
 > colours and some choice of one end per edge inside V_2, the graph G[V_1 ∪ U] has no 8-critical subgraph.
 
-For two ends this is a statement about 8-critical graphs M of maximum degree 8 on at most 30 vertices whose
+For two ends this is a statement about 8-critical graphs M of maximum degree 8 on 17 to 27 vertices whose
 degree-8 vertices lie in two clusters (an end with its full neighbours, a clique; plus common neighbours of
 the two ends). One degree down the 13-vertex blow-up is such a graph; at degree 8 a blow-up of C5 with
 maximum degree 8 that needs 8 colours has all parts equal to 3 (any three consecutive parts sum to at most

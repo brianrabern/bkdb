@@ -2966,7 +2966,7 @@
  {
   "slug": "case-B-two-blocks-P2",
   "status": "open",
-  "statement": "(P2 and beyond.) In a minimum counterexample without 8-clique, for some least division with 7 + 1 colours and some choice U of one end per edge inside V2, the graph G[V1 + U] has no 8-critical subgraph. For two ends this concerns 8-critical graphs of maximum degree 8 on at most 30 vertices whose degree-8 vertices lie in two clusters.",
+  "statement": "(P2 and beyond.) In a minimum counterexample without 8-clique, for some least division with 7 + 1 colours and some choice U of one end per edge inside V2, the graph G[V1 + U] has no 8-critical subgraph. For two ends this concerns 8-critical graphs of maximum degree 8 on 17 to 27 vertices (30 with the basic Kostochka-Yancey bound only) whose degree-8 vertices lie in two clusters.",
   "depends": [
    "seven-one-edge-block-lemma"
   ],
