@@ -6,7 +6,7 @@
   "source": "Borodin-Kostochka 1977",
   "depends": [],
   "proof": "BK9.borodin_kostochka_nine proves BK9.Statement. Every finite simple graph of maximum degree at most nine with no K9 admits an eight-colouring. BK9.nine_clique_of_chromaticNumber gives the ledger statement directly. Run bash proofs/bk9/verify.sh.",
-  "notes": "The public statements use Mathlib. The Lean kernel, Lean4Lean and Nanoda replayed the exported terms. The only axioms are propext, Classical.choice and Quot.sound. The written argument is tracked separately from these checks.",
+  "notes": "The public statements use Mathlib. The Lean kernel, Lean4Lean and Nanoda replayed the exported terms. The only axioms are propext, Classical.choice and Quot.sound. The written argument is tracked separately from these checks. Independent check by this project, 2026-12-22: Konigsberg 6f2afff, workflow 'check external BK9 proof (full statement)', run 51186527803 fetched bkdb 14282775d9fd543876f60144c2921e6cb6237d28 by hash on a clean runner; lake build succeeded (8156 jobs, 7 minutes); the package's Audit.lean and our own restatement (degree bound written with core Nat.le and raw numerals) both report only propext, Classical.choice, Quot.sound; no sorry, axiom or native_decide in the sources. The package's verify.sh (three external replays) was not run by us.",
   "files": [
    "proofs/bk9/README.md",
    "proofs/bk9/Proof/BK9/Basic.lean",
