@@ -2281,7 +2281,7 @@ the neighbours of the contacts, one step away from the clique, not at the clique
 The obstacle is the same in both cases: the rest of the graph must force a colour pattern on the contacts in
 every colouring, and the proof has to count what that forcing costs.
 
-## 41. An attempt to finish Case A: what it gave (22 December, 11:10 PST)
+## 41. An attempt to finish Case A: what it gave (22 December, about 10:25 PST; first stamped 11:10 by estimate, corrected against the clock)
 
 Asked to finish the proof from the refereed skeleton. **It is not finished.** Goal A and Goal B are open as
 before. This section records what the attempt produced and where it stopped. Notation: G a minimum
@@ -2379,4 +2379,96 @@ with eight (or seven) locked contacts of one colour joined by two-colour compone
 with s(c) ≤ 6 for all c by exchanges. The obstacle is the one named in (d), and it is the standard obstacle
 for this conjecture, not one special to our set-up. Not checked: (b)–(e) against Chris's library of
 statements, which may contain some of them.
+
+## 42. Second attempt: the Brooks position exactly, a move that replaces two-colour paths, and a known base case (22 December, 10:45 PST, clock checked)
+
+**Not finished.** Goal A and Goal B are open. Notation as in section 41.
+
+### (a) The colourings of the pattern lemma are in the position of Brooks' proof (argued)
+
+Take a colouring φ from 41(c) of the first shape: T = {x₁,…,x₈} is the whole class of colour a on the contacts,
+and suppose no seven of the other contacts y₁,…,y₈ share a colour. Such a φ is proper for R + M_σ′ for *every*
+cyclic σ′, because every edge of M_σ′ joins T to its complement.
+- Each xᵢ has all seven other colours on its neighbours in R. (Else recolour xᵢ inside a graph R + M_σ′ in
+  which its new neighbour does not have the free colour; the result is proper there, T is no longer a class,
+  so by 41(c) seven of the y's share a colour.)
+- For every colour c ≠ a, all eight xᵢ lie in one component of the subgraph of R + M_σ′ induced by a and c, for
+  every σ′; hence in one component in R itself, apart from one explicit exception (xⱼ alone with yⱼ, when yⱼ
+  has colour c).
+- If c and d each occur once on the neighbours of xᵢ, at u and w, then u and w lie in one component of the
+  subgraph induced by c and d. (Else exchange c and d on the component of u; colour c is then free at xᵢ.)
+An xᵢ has at most 8 neighbours in R and 7 colours to show, so at least six colours occur once. So the
+neighbours of each xᵢ are pairwise joined by two-colour components, as in Brooks' proof.
+
+**The count that separates the two situations.** Call *excess* the number of neighbours of a vertex minus the
+number of colours other than its own that they must show to lock it. In Brooks' theorem (Δ colours) the
+special vertex has excess 0 and every other vertex excess 1, and excess 1 forces inner vertices of two-colour
+components to have degree 2 there. Here (Δ − 1 colours) a contact has excess 1 and every other vertex excess
+2; an inner vertex can have three neighbours of the other colour. Every statement above is what Brooks' proof
+derives; the step from "joined" to "joined by a path" is what excess 2 removes.
+
+### (b) Edges between contacts (argued; the deduction computed)
+
+By 41(c), for every T: T is independent, or its complement T′ is, or for one group g every edge inside T
+passes through the contact of g in T and every edge inside T′ through the contact of g in T′. Consequence:
+**any two disjoint edges of G between contacts of different groups contain the two contacts of one group**,
+and there are at most 3 pairwise disjoint such edges. Checked by enumeration on the linked computer: of the
+4,760 pairs of disjoint cross edges, the condition holds exactly for those that split a group (0
+disagreements); the largest compatible matching has 3 edges; a star from one contact to seven others is
+compatible, so this does not bound the number of edges.
+
+### (c) A move that does not need paths: rotation (argued; the technique is Rabern's)
+
+Let φ be a proper colouring, A the class of colour a, A₀ ⊆ A, and for each z ∈ A₀ a neighbour v_z such that
+(1) the colour of v_z occurs on no other neighbour of z, (2) the v_z are distinct and pairwise non-adjacent,
+(3) every a-coloured neighbour of every v_z lies in A₀. Give each v_z colour a and each z the old colour of
+v_z. The result is proper: two v's are non-adjacent; a v_z has no a-coloured neighbour left, by (3); z has no
+neighbour of its new colour, by (1), and two members of A are never adjacent. A member of A₀ with a free
+colour may simply take it. A two-colour exchange is the special case where all the v_z have one colour.
+Rotation lets every z choose its own colour, so it can avoid a vertex that every two-colour component is
+forced through. It is the recolouring technique of L. Rabern, *Coloring graphs with dense neighborhoods*
+(arXiv 1209.3646, section 3), where the sets of uniquely coloured neighbours are the parts of an independent
+transversal problem. Existence of a rotation is guaranteed there by Haxell-type lemmas (parts of size at
+least twice the maximum degree between parts), which need dense neighbourhoods. In our case each locked
+contact offers at least six choices and each locked vertex of degree 9 at least five, against degrees up to
+8 between parts, so those lemmas do not apply directly. **Open sub-question:** in a colouring as in (a), is
+there a rotation with x₁ ∈ A₀ that changes the colour of no other contact? If yes, Goal A follows in that
+case (the group of x₁ no longer sees a, so no colour is seen by all of Q, and no seven vertices see the same
+pair). Two-colour components cannot do this by (a); rotations are not excluded by (a).
+
+### (d) A base case that is already a theorem (quoted, and derived)
+
+Rabern, same paper, Theorem 4.3 (as reported by a reading of the arXiv text, not checked line by line): a
+graph with χ ≥ Δ ≥ 9 in which every vertex lies in a clique on 2Δ/3 + 2 vertices contains K_Δ. At Δ = 9 the
+clique size is 8. In a minimum counterexample this also follows from Haxell's bound: 8-cliques are pairwise
+disjoint (`eight_cliques_disjoint`) and every vertex of one has at most 2 neighbours outside it, so if every
+vertex lay in an 8-clique the edges between cliques would form a graph of maximum degree 2, whose strong
+chromatic number is at most 3·2 − 1 = 5 ≤ 8 (Haxell 2004; strong k-colourability is monotone in k, Fellows),
+giving an 8-colouring. **So the set W of vertices in no 8-clique is non-empty.** The margin is real: 5
+against 8.
+
+This suggests a ladder on W with a proved bottom rung, which the earlier ladders did not have:
+W = ∅ (theorem) → W one vertex → W independent → G[W] of maximum degree 1 → … → Goal A in general.
+It also suggests a different choice of smallest counterexample: fewest vertices outside 8-cliques first,
+then fewest vertices. Under that choice a graph with fewer vertices outside 8-cliques is 8-colourable even
+if it is larger. Costs: G − q for q in an 8-clique is no longer "smaller", so the side lemmas proved by
+deleting a clique vertex (`le_one_of_eight` among them) must be re-proved or dropped; the proof line of Case
+A itself (delete all of Q) survives.
+
+### (e) Why 8-cliques cannot be the source of a failure (argued in outline; not a proof)
+
+An 8-clique fails when the colours on its contacts are concentrated (one colour at all eight vertices, or
+two at seven). An ordinary vertex fails when its neighbours are spread (all eight colours present). A gadget
+made of 8-cliques rejects only concentrated patterns and, by the margin in (d), plausibly only when one of
+its cliques alone fails; so replacing Q by any structure of 8-cliques cannot force a good colouring (it
+would need, for each of the 256 choices of T, a clique attached to exactly T, and each contact has one spare
+degree). In a counterexample the concentration must therefore be produced by W. This is the content of the
+conjecture for graphs without 8-clique, which is why Case A has not been easier than Case B.
+
+### (f) Status
+
+Open: Goal A, Goal B. New: (a)–(c) argued; (b) with a computed check; (d) a quoted theorem and a short
+derivation; (e) outline only. Not in Lean. Next step proposed: the first rung above the bottom, "W is not a
+single vertex", by Rabern's technique, where the only vertex without a clique has nine neighbours in nine
+different 8-cliques.
 

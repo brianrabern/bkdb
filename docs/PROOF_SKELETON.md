@@ -87,6 +87,11 @@ and stop reasoning about the two patterns separately.
 2. **Recolouring.** Change a given colouring of G − Q: recolour a vertex with a colour none of its neighbours
    has, or exchange two colours on a connected component of the subgraph of G − Q induced by the two colour
    classes.
+   **Rotation** (generalises the exchange; argued, section 42(c) of `TOWARD_BK9.md`; Rabern, arXiv
+   1209.3646 §3): for a colour a, a set A₀ of a-coloured vertices and for each z ∈ A₀ a neighbour v_z whose
+   colour occurs on no other neighbour of z, with the v_z distinct, pairwise non-adjacent, and all their
+   a-coloured neighbours in A₀: give each v_z colour a and each z the old colour of v_z. Unlike an exchange,
+   each z chooses its own colour, so a rotation can avoid a vertex that every two-colour component contains.
 3. **Any proved property of G** (below), and any choice of Q.
 
 ## Side lemmas (Lean), not on the proof line
@@ -120,6 +125,13 @@ progress.
   eighth does not see b: each of the seven a-coloured contacts has all seven other colours among its
   neighbours in G − Q, and for every colour c other than a, b all seven lie in one component of the subgraph
   induced by colours a and c.
+- **The Brooks position (Case A).** In the colourings of the pattern lemma the eight (or seven) contacts of
+  one colour are locked, lie in one two-colour component for each other colour, and have their singly
+  coloured neighbours pairwise joined. Two-colour exchanges alone cannot finish from here; see section 42(a).
+- **Known base case.** If every vertex of G lay in an 8-clique, G would be 8-colourable (Rabern, arXiv
+  1209.3646, Thm 4.3 at Δ = 9; also Haxell's bound 3Δ − 1 on the strong chromatic number). So some vertex
+  lies in no 8-clique. Proposed ladder: no minimum counterexample in which the vertices outside 8-cliques
+  are one vertex / an independent set / … (section 42(d)).
 - **One reduction is not enough.** If G is 9-regular and the 16 contacts are pairwise non-adjacent, no single
   application of line 3c to "G − Q plus added edges and at most 7 new vertices" yields only good colourings.
   A proof of Goal A must combine 3c with recolouring, or use more of G.

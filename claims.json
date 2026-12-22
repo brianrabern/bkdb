@@ -2683,5 +2683,66 @@
   ],
   "source": "Section 41 of docs/TOWARD_BK9.md, 2026-12-22.",
   "notes": ""
+ },
+ {
+  "slug": "brooks-position-eight-clique",
+  "status": "argued",
+  "statement": "Case A, all of Q of degree 9. In a colouring from the pattern lemma in which T (one contact per vertex of Q) is the whole class of colour a on the contacts and no seven of the other contacts share a colour: every vertex of T has all seven other colours on its neighbours outside Q; for each colour c all of T lies in one two-colour component (a,c), with one explicit exception; and the singly occurring colours on the neighbours of a vertex of T are pairwise joined by two-colour components. Excess count: Brooks 0 and 1, here 1 and 2.",
+  "depends": [
+   "pattern-lemma-eight-clique"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 42 of docs/TOWARD_BK9.md, 2026-12-22.",
+  "notes": ""
+ },
+ {
+  "slug": "contact-cross-edges-2026-12-22",
+  "status": "argued+computed",
+  "statement": "Case A, all of Q of degree 9. Any two disjoint edges of G between contacts of different vertices of Q contain the two contacts of one vertex of Q; at most 3 pairwise disjoint such edges exist. Deduction from the pattern lemma; the deduction checked by enumeration (4,760 pairs, 0 disagreements; largest compatible matching 3).",
+  "depends": [
+   "pattern-lemma-eight-clique"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 42 of docs/TOWARD_BK9.md, 2026-12-22. Enumeration on the linked computer, 0.4 s.",
+  "notes": ""
+ },
+ {
+  "slug": "rotation-move",
+  "status": "argued",
+  "statement": "Rotation: for a colour class A, a subset A0 and for each z in A0 a neighbour v_z whose colour occurs on no other neighbour of z, the v_z distinct and pairwise non-adjacent, every a-coloured neighbour of each v_z in A0: giving each v_z colour a and each z the old colour of v_z is a proper colouring. Generalises the two-colour exchange. The technique is that of L. Rabern, arXiv 1209.3646, section 3. Open sub-question: a rotation moving one locked contact and no other contact.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 42 of docs/TOWARD_BK9.md, 2026-12-22.",
+  "notes": ""
+ },
+ {
+  "slug": "W-nonempty-rabern-haxell",
+  "status": "known",
+  "statement": "A graph with maximum degree 9 and no 9-clique in which every vertex lies in an 8-clique is 8-colourable: Rabern, arXiv 1209.3646, Theorem 4.3 at Delta = 9 (statement taken from a reading of the arXiv text, not checked line by line). In a minimum-order counterexample it also follows from eight_cliques_disjoint and Haxell's bound s-chi <= 3 Delta - 1 (2004) with Fellows' monotonicity. So the set W of vertices in no 8-clique is non-empty.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 42 of docs/TOWARD_BK9.md, 2026-12-22.",
+  "notes": ""
+ },
+ {
+  "slug": "W-ladder-2026-12-22",
+  "status": "conjecture",
+  "statement": "Ladder on the set W of vertices in no 8-clique, for Case A: W empty (theorem) -> W a single vertex -> W independent -> G[W] of maximum degree 1 -> general. Each rung: no minimum counterexample (in the order: fewest vertices outside 8-cliques, then fewest vertices) has W of that kind. No rung above the bottom is proved.",
+  "depends": [
+   "W-nonempty-rabern-haxell"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 42 of docs/TOWARD_BK9.md, 2026-12-22.",
+  "notes": ""
  }
 ]
