@@ -2211,3 +2211,33 @@ No positive control exists for this search (nothing satisfies its constraints as
 No contradiction: ψ itself 7-colours R minus the whole colour class of m, and that class may be larger than T
 or U may need exactly 7. The lemma says what the outside of an 8-clique must look like (a 7-chromatic piece
 that avoids a full set of contacts), not that it cannot exist. Not in Lean.
+
+## 39. In Lean: the outside of an 8-clique is not 6-colourable (22 December, 08:50 PST)
+
+`proofs/k7-minimum-additions/Outside.lean` (321 lines; Konigsberg `2c488cf`, run 51108592958, 6 theorems
+audited, axioms `propext`, `Classical.choice`, `Quot.sound`; both builds passed at the first attempt).
+
+| Theorem | Statement |
+| --- | --- |
+| `not_six_of_two_contacts` | No minimality. G not 8-colourable; Q eight vertices, each with at most two outside neighbours; no outside vertex with two neighbours in Q; x₀, x₁ non-adjacent outside neighbours of two different vertices of Q. Then G − Q − {x₀, x₁} has no proper 6-colouring. |
+| `exists_far_contacts` | Minimum G, Q an 8-clique: such x₀, x₁ exist. |
+| `outside_minus_two_not_six` | Minimum G, Q an 8-clique: for some non-adjacent x₀, x₁ outside Q, G − Q − {x₀, x₁} is not 6-colourable. |
+| `outside_not_six` | Minimum G, Q an 8-clique: G − Q is not 6-colourable. |
+
+**The proof found while formalising is simpler than §38(b)** and needs only two contacts. Give x₀ and x₁
+colour 0, the other outside neighbour of q₀ colour 7, everything else its colour among 1,…,6. Then q₀ sees only
+0 and 7, q₁ sees 0 and not 7, and no other vertex of Q sees 0. No colour is seen by all eight, and seven
+vertices with the same two colours would include one of q₀, q₁ and one other vertex, which differ on colour 0.
+`k8_alternative` extends the colouring. Existence: if all contacts of different vertices of Q were adjacent,
+one contact of each vertex would form a second 8-clique, and a second contact (`low_unique` gives one) would
+have seven neighbours in it, against `le_one_of_eight`.
+
+Relation to §38: §38(b) removes a whole independent set T of contacts and is argued only; the count in §38(c)
+uses that form. What is in Lean is the two-contact form. Relation to the ladder of §25: `disjoint_six` gives a
+6-clique outside Q; this gives chromatic number at least 7 outside Q, hence a 7-critical subgraph there. It is
+the chromatic form of rung 7. It is not rung 7 (a 7-clique outside Q), and it does not touch the two boxes.
+
+What a 7-colouring of the outside must look like (argued, same colouring with seven colours 1,…,7 outside):
+it fails to extend only if one colour is on the second contacts of both q₀ and q₁ and on a contact of every
+other vertex of Q. So if G − Q − {x₀, x₁} is 7-colourable, each of its 7-colourings has such a class, for every
+admissible choice of q₀, x₀, q₁, x₁.

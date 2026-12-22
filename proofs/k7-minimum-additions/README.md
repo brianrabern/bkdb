@@ -67,6 +67,16 @@ Checked on Konigsberg branch `check-cvlessis-k6`, commit `3561774`, run 50927959
 have at most one neighbour in Q and whose vertices have no two adjacent outside neighbours ⇒ a 5-clique
 disjoint from Q. No minimality. Checked at Konigsberg `cacd121`, run 50930716486 (2 theorems audited).
 
+## `Outside.lean`: the outside of an 8-clique is not 6-colourable
+
+`BK9.Reverse.Eight.outside_not_six`: G a minimum-order counterexample, Q an 8-clique, γ : V → Fin 6. Then two
+adjacent vertices outside Q have the same colour under γ. Stronger, `outside_minus_two_not_six`: there are two
+non-adjacent outside vertices x₀, x₁ such that the same holds after removing them. `exists_far_contacts`: two
+vertices of Q have non-adjacent outside neighbours. `not_six_of_two_contacts` is the statement without
+minimality (hypotheses: 8 vertices with at most two outside neighbours each, no outside vertex with two
+neighbours among them, not 8-colourable). 321 lines; imports `Seven.Eight` only. Checked at Konigsberg
+`2c488cf`, run 51108592958 (6 theorems audited, axioms `propext`, `Classical.choice`, `Quot.sound`).
+
 To check: copy `proofs/k7-minimum` somewhere, copy `../k6-free-additions/Hall.lean` to `Seven/Hall.lean` and
 `Eight.lean` to `Seven/Eight.lean`, then `lake exe cache get && lake build Seven.Eight`. Checked on Konigsberg
 branch `check-cvlessis-k6`, commit `b5af31d`, run 50903383497: build succeeds, axioms `propext`,

@@ -2551,7 +2551,7 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "this project, 2026-12-22; hand proof in section 38",
-  "notes": "Not Lean. Uses le_one_of_eight (Lean), degree at most 9, and Hall's theorem for the 8-clique."
+  "notes": "Not Lean. Uses le_one_of_eight (Lean), degree at most 9, and Hall's theorem for the 8-clique. 2026-12-22: a simpler and partly stronger form is in Lean (outside-eight-clique-not-six-lean): only two non-adjacent contacts of different clique vertices need to be removed. The version here, removing a whole independent set T of contacts, stays argued."
  },
  {
   "slug": "eight-clique-order-at-least-27",
@@ -2566,5 +2566,16 @@
   ],
   "source": "this project, 2026-12-22; cloud machine (python-sat)",
   "notes": "The search model assumed the non-exceptional case for cliques whose vertices all have two contacts. No positive control for the search. Gallai's facts on small 7-critical graphs quoted from memory."
+ },
+ {
+  "slug": "outside-eight-clique-not-six-lean",
+  "status": "proved",
+  "statement": "(Lean, proofs/k7-minimum-additions/Outside.lean.) outside_not_six: G a minimum-order counterexample at 9, Q an 8-clique; then G - Q is not 6-colourable. outside_minus_two_not_six: there are two non-adjacent vertices x0, x1 outside Q such that G - Q - {x0, x1} is not 6-colourable. not_six_of_two_contacts: without minimality, for a graph that is not 8-colourable and a set Q of 8 vertices with at most two outside neighbours each such that no outside vertex has two neighbours in Q: if x0, x1 are non-adjacent outside neighbours of two different vertices of Q, then G - Q - {x0, x1} is not 6-colourable. exists_far_contacts: in a minimum-order counterexample two vertices of an 8-clique have non-adjacent outside neighbours.",
+  "depends": [],
+  "files": [
+   "proofs/k7-minimum-additions/Outside.lean"
+  ],
+  "source": "Konigsberg branch check-cvlessis-k6, commit 2c488cf, workflow run 51108592958: build succeeds, 6 theorems audited, axioms propext, Classical.choice, Quot.sound, no sorry",
+  "notes": "Uses le_one_of_eight, out_card_le, out_card_pos, low_unique and Attach.k8_alternative. The 6-colourings are stated as functions V -> Fin 6 that are proper on the stated part."
  }
 ]

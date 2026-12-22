@@ -258,7 +258,7 @@ by an argument that does not use the number 5.
 `TOWARD_BK9.md` §38. Minimum G, 8-clique Q. If T is an independent set of contacts, at most one per vertex of
 Q, covering at least seven vertices of Q, then G − Q − T is not 6-colourable (colour T with two colours, the
 rest with six, apply `k8_alternative`). Such a T exists (the contacts of the colour missing on Q − q in a
-colouring of G − q). **Jobs:** (1) Lean for the lemma, statement as in §38(b). (2) Use it: the outside of an
+colouring of G − q). **Done in Lean (two-contact form):** `outside_not_six`, `outside_minus_two_not_six` in `proofs/k7-minimum-additions/Outside.lean` (§39). **Jobs:** (1) Lean for the form of §38(b) that removes a whole independent set of contacts. (2) Use it: the outside of an
 8-clique holds a 7-critical graph that avoids T; show it is a 7-clique, or that it cannot coexist with the
 contacts' degrees.
 
