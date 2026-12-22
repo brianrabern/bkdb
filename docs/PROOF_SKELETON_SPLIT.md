@@ -116,6 +116,54 @@ evidence is the owner's decision; as the rule stands it does not.
   replaces "one clique against the rest" by "two sides, each almost a union of 4-cliques", and replaces
   two-colour exchanges by exchanges between the sides.
 
+## What the two routes have in common, and a possible synthesis (22 December; a proposal, nothing proved)
+
+**The same mechanism under both.** A clique of G is flexible: its colours can be permuted. A vertex outside
+the cliques is rigid. Both routes save a rigid vertex by borrowing a colour through a neighbouring clique.
+- Route 1, sections 43–44: exchange two colours inside an 8-clique along an independent transversal
+  (Theorem R).
+- Route 2, line 9.4 and the exchanges of line 8: a high x on side H has four neighbours on side B forming a
+  4-clique P; a member p of P with no other neighbour on B can take a colour of H's palette and hand its own
+  to x. Swapping x and p between the sides is this recolouring.
+
+**What route 2 has that route 1 lacks.**
+- *The split lowers every vertex's excess by one.* In route 1 a vertex has 9 neighbours and 8 colours: it is
+  locked when 7 colours show, with 2 neighbours to spare, and two-colour components are not paths (section
+  42). After a least-cost split a vertex has at most 5 neighbours on its side and 4 colours. Those with 4 are
+  in the position of Brooks' theorem and are handled by the Gallai-forest argument. Those with 5 have their
+  other four neighbours forming a 4-clique across the split, so they are clique vertices. The rigid vertices
+  of route 1 become easy, and the hard ones become clique vertices.
+- *The split spreads colours by itself.* Goal A′ asks for a colouring in which no colour is seen by seven
+  vertices of an 8-clique. With two palettes, a vertex of Q on side H only meets H's colours on its
+  neighbours in H.
+- *A global count for free.* Kostochka–Yancey bounds lows minus highs by 5, so highs, which are clique
+  vertices, are at least nearly half of any witness. Route 1 has no counting step.
+
+**What route 1 has that route 2 lacks.**
+- Transversal theorems with the exact arithmetic of degree 9 (Theorem H: 3·3 − 1 = 8). Route 2 colours its
+  groups by Kőnig's edge-colouring theorem and case analysis (IX–XI).
+- A statement of what is left in one line (Goal A, Goal B, or "one colour class is light").
+
+**A synthesised outline.**
+1. Least counterexample G.
+2. Least-cost division into two sides. Every vertex has at most 5 neighbours on its side; one with 5 has its
+   four neighbours on the other side forming a 4-clique.
+3. Some side has a 5-critical witness M of maximum degree 5 (frame, in Lean, plus line 2).
+4. Kostochka–Yancey: lows minus highs is at most 5.
+5. *Colouring theorem wanted:* a graph of maximum degree 5 whose highs are grouped into cliques as in line 2,
+   and whose lows form a Gallai forest, is 4-colourable after at most one exchange across the split.
+6. Contradiction.
+
+Lines 1–4 are short. Line 5 is where A353 spends about 45 pages. Its non-Ore half is a static theorem. Its Ore
+half cannot be static: the low-split graphs are 5-critical graphs of maximum degree 5 that satisfy the
+grouping, so they must be removed by moving across the split, and A353 does this by following exchanges
+around a finite graph of states until a counting contradiction appears.
+
+**The missing idea for a short proof.** A quantity on divisions that strictly decreases under one well-chosen
+exchange at an Ore witness. A353 uses recurrence (terminal components of the state graph) precisely because
+it has no such quantity. With one, lines 7–9 and 12–15 of the derivation above would collapse into the
+choice of a division minimising it.
+
 ## Order of work
 
 1. Close lines 14–15 on paper: list the three graphs at each order and treat each. Small, and it is the known
