@@ -1,5 +1,8 @@
 # The proof skeleton for Borodin–Kostochka at maximum degree 9
 
+**Route 2** (two 4-colourable sides, from Chris's candidate A353 v2) is in `docs/PROOF_SKELETON_SPLIT.md`.
+This page is route 1: split on the largest clique.
+
 This page is the single statement of what is proved, what is open, and what counts as progress.
 Every line is either justified by the lines it cites, or machine-checked in Lean, or marked **open**.
 There are exactly two open lines: 6.4 and 7.4.

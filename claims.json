@@ -2819,5 +2819,32 @@
   ],
   "source": "Section 45 of docs/TOWARD_BK9.md, 2026-12-22. Enumerations on the linked computer.",
   "notes": "The document is at proofs/bk9-candidates/A353-v2.pdf (commit de240fb by Chris)."
+ },
+ {
+  "slug": "two-sides-frame-lean",
+  "status": "proved",
+  "statement": "(Lean, proofs/k7-minimum-additions/TwoSides.lean.) statement_iff_split: the Borodin-Kostochka statement at maximum degree 9 holds if and only if every minimum-order counterexample has a division of its vertices into two sets each inducing a 4-colourable graph (GoalSplit). Also colorable_eight_of_split and exists_bad_side. This is the top frame of the route of Chris's candidate A353 v2; it proves nothing about the candidate's chapters.",
+  "depends": [],
+  "files": [
+   "proofs/k7-minimum-additions/TwoSides.lean",
+   "docs/PROOF_SKELETON_SPLIT.md"
+  ],
+  "source": "Konigsberg branch check-cvlessis-k6, commit 5253546 (file then named Split.lean), workflow run 51156977986: SPLIT: 4 theorems audited, axioms propext, Classical.choice, Quot.sound.",
+  "notes": ""
+ },
+ {
+  "slug": "route-2-skeleton-2026-12-22",
+  "status": "conjecture",
+  "statement": "docs/PROOF_SKELETON_SPLIT.md: Chris's candidate A353 v2 laid out as a 13-line skeleton with a status tag on every line (Lean / quoted / computed / read / open). Lines 6.2, 7, 9, 11, 12.1 and 12.3 are open; line 4 is in Lean; line 10 is the Kostochka-Yancey theorem.",
+  "depends": [
+   "two-sides-frame-lean",
+   "candidate-proof-A353-v2-first-pass"
+  ],
+  "files": [
+   "docs/PROOF_SKELETON_SPLIT.md",
+   "proofs/bk9-candidates/A353-v2.pdf"
+  ],
+  "source": "2026-12-22.",
+  "notes": ""
  }
 ]

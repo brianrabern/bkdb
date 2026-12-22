@@ -103,3 +103,12 @@ To check: copy `proofs/k7-minimum` somewhere, copy `../k6-free-additions/Hall.le
 `Eight.lean` to `Seven/Eight.lean`, then `lake exe cache get && lake build Seven.Eight`. Checked on Konigsberg
 branch `check-cvlessis-k6`, commit `b5af31d`, run 50903383497: build succeeds, axioms `propext`,
 `Classical.choice`, `Quot.sound`.
+
+## `TwoSides.lean`: the frame of route 2
+
+`colorable_eight_of_split` (two 4-colourable sides give an 8-colouring), `exists_bad_side` (in a minimum-order
+counterexample every division has a side that is not 4-colourable), `GoalSplit`, `statement_of_split`, and
+`statement_iff_split : Statement ↔ GoalSplit`. 83 lines; imports `Seven.Skeleton`. This is line 4 of
+`docs/PROOF_SKELETON_SPLIT.md`. Checked at Konigsberg `5253546`, run 51156977986 (4 theorems audited, axioms
+`propext`, `Classical.choice`, `Quot.sound`), then renamed from `Split.lean` at `7c24115` without change.
+
