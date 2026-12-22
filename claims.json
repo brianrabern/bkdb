@@ -2780,12 +2780,12 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "Section 44 of docs/TOWARD_BK9.md, 2026-12-22.",
-  "notes": ""
+  "notes": "Known method: Cranston and Rabern, arXiv 1404.6550, section 5, use Haxell's 3*Delta - 1 the same way at Delta = 13 (outside degree 4)."
  },
  {
   "slug": "theorem-U-seven-cliques-do-not-cover",
   "status": "argued",
-  "statement": "In a minimum-order counterexample at maximum degree 9, some vertex lies in no clique on 7 vertices. Proof: Rabern's Lemma 4.1 (arXiv 1209.3646, quoted from a text extraction) with t = 7 partitions the union of the cliques of size at least 7 into parts that are a clique or a 7-clique plus a vertex with 6 neighbours in it; le_one_of_eight excludes an extra vertex at an 8-clique; then Theorem H. One degree down the analogous statement is false (C5[K3]); the arithmetic is 3*3 - 1 = 8. Novelty not checked.",
+  "statement": "In a minimum-order counterexample at maximum degree 9, some vertex lies in no clique on 7 vertices. Proof: Rabern's Lemma 4.1 (arXiv 1209.3646, quoted from a text extraction) with t = 7 partitions the union of the cliques of size at least 7 into parts that are a clique or a 7-clique plus a vertex with 6 neighbours in it; le_one_of_eight excludes an extra vertex at an 8-clique; then Theorem H. One degree down the analogous statement is false (C5[K3]); the arithmetic is 3*3 - 1 = 8. The method is known (Cranston-Rabern, arXiv 1404.6550); whether this statement at degree 9 is written down elsewhere was not checked.",
   "depends": [
    "theorem-H-dense-partition"
   ],

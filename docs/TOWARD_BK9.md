@@ -2575,8 +2575,11 @@ a vertex with 7 neighbours in it is excluded by `le_one_of_eight`). In every par
 neighbours inside, so at most 3 outside. Apply Theorem H. ∎
 
 This goes one step beyond Lemma 4.2 at k = 9, which needs the vertices of degree 9 in 8-cliques. The step
-comes from using Haxell's bound 3Δ − 1 where the paper uses the 3Δ argument. I have not checked whether
-this is in the later literature.
+comes from using Haxell's bound 3Δ − 1 where the paper uses the 3Δ argument. The method is not new:
+Cranston and Rabern, *A note on coloring vertex-transitive graphs* (arXiv 1404.6550, section 5), apply
+Haxell's bound in the same way at Δ = 13 with 4 neighbours outside each part (12 ≥ 3·4 − 1). Whether the
+statement at Δ = 9 with 7-cliques is written down anywhere I have not checked. It is not a corollary for
+vertex-transitive graphs here, because we have a 7-clique only in a minimum counterexample.
 
 **It passes the test of section 34 and shows where 9 enters.** One degree down the statement is "every vertex
 in a 6-clique, hence 7-colourable", and C5[K3] refutes it. The arithmetic: a vertex in a clique two short of
