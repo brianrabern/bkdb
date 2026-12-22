@@ -2857,5 +2857,72 @@
   ],
   "source": "Section 46 of docs/TOWARD_BK9.md, 2026-12-22. Searches on the linked computer, 309 s.",
   "notes": "Negative result on the question asked (a decreasing quantity)."
+ },
+ {
+  "slug": "frames-family-r1-r2",
+  "status": "argued",
+  "statement": "For r1 + r2 = 8, a division of a minimum counterexample minimising (e(V1) - r1|V1|) + (e(V2) - r2|V2|) has every vertex with at most r_i neighbours on its own side, and at least one block (a component K_{r_i+1}; an edge when r_i = 1). The case (7,1) is the setting of route 1 (8-cliques and their contacts), (4,4) the setting of route 2, (5,3) and (3,3,2) the setting of the K6 proof. Rabern's Theorem 2.1 (arXiv 1202.5855) applies to these divisions only with d at most 8, so it constrains vertices of degree 8 and says nothing for a 9-regular graph.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "docs/PROOF_SKELETON_SPLIT.md"
+  ],
+  "source": "Section 47(a),(b) of docs/TOWARD_BK9.md, 2026-12-22. Theorem 2.1 and Lemma 4 of arXiv 1305.3526 quoted by paraphrase from a text extraction.",
+  "notes": ""
+ },
+ {
+  "slug": "least-division-clique-lemma",
+  "status": "argued+computed",
+  "statement": "In a least division as in frames-family-r1-r2 (all degrees at most 9), let v have exactly r_i neighbours on its own side and degree 9. Then the neighbours of v on the other side that have exactly r_j neighbours on their own side all have degree 9 and are pairwise adjacent; exchanging v with one of them gives a least division again.",
+  "depends": [
+   "frames-family-r1-r2"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "research/blockers/cut_clique_lemma_check.py"
+  ],
+  "source": "Section 47(c), 2026-12-22. Proof by three flips. Test for (4,4): 77 random graphs on 14-16 vertices, 220 least divisions by exhaustion, 830 full vertices, 150 pairs, 0 violations (linked computer, 2.4 s).",
+  "notes": "Not in Lean. The flip identity needed for a Lean proof is recorded in the section."
+ },
+ {
+  "slug": "clique-highs-classification-k5",
+  "status": "computed",
+  "statement": "A 5-critical graph of maximum degree 5 whose degree-5 vertices are pairwise adjacent is K5, C5[K2] minus a vertex (9 vertices), or the 10-vertex graph Gamma of section 47(d). Hence a connected graph with all degrees at most 4 except a clique of degree-5 vertices is 4-colourable unless it contains K5 or is one of those two graphs.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "research/blockers/clique_blockers.py",
+   "research/blockers/ore_filter.py"
+  ],
+  "source": "Section 47(d), 2026-12-22. Exhaustive SAT search for 2 highs at orders 6-9 and 4 highs at orders 7-11 (linked computer, 2 s and 22 s); all 23 5-Ore graphs on 13 vertices generated and filtered; orders above 11 rest on the Kostochka-Yancey bounds (quoted), the search at order 12 stopped at 240 s with nothing found.",
+  "notes": "Unsatisfiability answers have no independent proof check. Whether the statement is in the literature was not checked."
+ },
+ {
+  "slug": "one-block-lemma-2026-12-22",
+  "status": "argued",
+  "statement": "Let (B,H) be a division of a minimum counterexample with fewest edges inside the sides, with exactly one 5-clique component K in the two sides together, K in H. Then every v in K has four pairwise adjacent neighbours in B, or d(v) = 9 and the component of v in G[B + v] is C5[K2] minus a vertex or Gamma with v of degree 5 in it. In the second case each of its four degree-5 vertices t has exactly four neighbours outside B + v, forming a 4-clique component A_t of the other side, and the four A_t are not all equal.",
+  "depends": [
+   "least-division-clique-lemma",
+   "clique-highs-classification-k5",
+   "two-sides-frame-lean",
+   "minimum-eight-clique-at-most-one-lean"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "docs/PROOF_SKELETON_SPLIT.md"
+  ],
+  "source": "Section 47(e), 2026-12-22.",
+  "notes": "Sharpens unconstrained-two-sides-frame: the 5-Ore members listed there are excluded by the clique lemma. Does not close the one-block case and does not treat several blocks."
+ },
+ {
+  "slug": "largest-four-colourable-side-frame",
+  "status": "dead-end",
+  "statement": "Taking V1 a largest 4-colourable set gives clean local facts (every outside vertex sees all four colours in every 4-colouring of V1; the rest has maximum degree at most 5; a Hall-type condition for each colour class; exchanges keep V1 largest), but all of them follow from maximality alone and hold in 8-colourable graphs where the complement of a largest 4-colourable set is not 4-colourable, so they give no contradiction by themselves.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 47(f)3, 2026-12-22.",
+  "notes": ""
  }
 ]

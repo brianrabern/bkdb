@@ -2634,7 +2634,7 @@ argument.
 - 7-cliques: every vertex in a 7-clique (Theorem U) → one vertex outside (open; the margin in Theorem H is
   zero, so the transversal repair of (c) is not available for parts of 7) → general (Goal B).
 
-## 45. First-pass check of a candidate proof from Chris (22 December, 12:10 PST)
+## 45. First-pass check of a candidate proof from Chris (22 December, about 12:00 PST; first stamped 12:10 by estimate, corrected against the commit time)
 
 Document: "The Borodin–Kostochka conjecture at maximum degree nine. Candidate proof for scrutiny · A353 v2 ·
 22 December 2026", 61 pages, prose, received as a PDF; Chris published it at `proofs/bk9-candidates/A353-v2.pdf` (commit `de240fb`) while this check was being written. Strategy:
@@ -2679,7 +2679,7 @@ theorem (IX–XI) is unconditional and self-contained and was tested only at ran
 
 Checks were run on the linked computer; the scripts are in the session, not yet in `research/`.
 
-## 46. Looking for a shorter frame: the unconstrained two-sides division (22 December, 13:00 PST)
+## 46. Looking for a shorter frame: the unconstrained two-sides division (22 December, about 12:30 PST; first stamped 13:00 by estimate, corrected against the commit time)
 
 Question: is there a quantity on divisions that decreases under one exchange, so that the state-graph
 argument of A353 (IV–VIII, XIII–XV) could be replaced by an extremal choice? **None found.** What was found is
@@ -2748,3 +2748,182 @@ for, and they cannot be dropped.
 - The model case assumes a single block. With several blocks one gets "for every choice of one vertex per
   block and every pair of colourings, some chosen vertex is blocked", which is weaker.
 
+## 47. Rabern's partition theorem re-read: one family of frames, a clique lemma, and three blocking graphs (22 December, 13:20 PST, clock checked)
+
+Asked to look for more elegant ways and to re-read Landon Rabern's papers first. **No proof of the conjecture
+came out of this round.** What came out: the two routes are two members of one family of divisions that
+Rabern's partition theorem already describes; a lemma about least-edges divisions that holds in every member
+of the family (the *clique lemma*); and with it, in the two-sides frame with one bad component, the finite
+list of §46 shrinks from "at most 17 vertices, not enumerated" to **three graphs**. Labels as usual.
+
+### (a) What was re-read (quoted by paraphrase from the papers)
+
+* **Rabern, arXiv 1202.5855, Theorem 2.1.** A graph G, k ≥ 2 parts, numbers r_1, …, r_k ≥ 2 with
+  r_1 + … + r_k ≥ max{Δ(G) + 1 − k, d}. Take a division of V into k parts that minimises
+  f = Σ_i (e(V_i) − r_i·|V_i|), and among those one with fewest *obstructions* (a component of G[V_i] that is
+  K_{r_i+1}, or an odd cycle when r_i = 2). Then either (1) Σ r_i = d and G has an induced subgraph Q on d + 1
+  vertices made of cliques F_1 (r_1 + 1 vertices) and F_i (r_i vertices), with at least two, respectively at
+  least one, vertices of degree d in each that are adjacent to all of Q; or (2) there is such a division in
+  which every obstruction has all degrees ≥ d and its vertices of degree exactly d are pairwise non-adjacent.
+  The engine: a vertex of degree d with exactly r_i neighbours in its own part can be moved to another part
+  without raising f.
+* **Cranston–Rabern, arXiv 1305.3526, Lemma 4 (Mozhan partitions).** Parts with chromatic numbers r_i ≥ 3,
+  Σ r_i = Δ − 1, one special vertex; in a minimum partition the component of the special vertex in its part
+  is K_{r_j+1}; a vertex u of that component with exactly r_i neighbours in part i can be moved there, the
+  partition stays minimum and u becomes the special vertex; and u has at most r_i + 1 neighbours in part i.
+  Their theorems use r_i ∈ {3, 4} and, in two lemmas, three parts.
+
+What these say at Δ = 9 with two parts and 8 colours (**argued** from the quoted statements):
+
+* r = (4, 4) has Σ r_i = 8 = Δ + 1 − k, so Theorem 2.1 applies only with d ≤ 8. Its "movable" vertices are the
+  vertices of degree 8. In a 9-regular graph there are none and the theorem says nothing. This is the exact
+  place where the partition method stops: with Σ r_i = Δ − 1, a vertex of degree Δ that has r_i neighbours
+  on its side has r_j + 1 on the other, and moving it costs 1.
+* Chris's *exchange* x ↔ p (§45) is the two-step repair of that cost: move x (cost +1), then move a neighbour p
+  of x that has become over-full (cost −1). In Mozhan's language it is a move of the special vertex followed
+  by the choice of a new special vertex. So route 2 is a (4, 4) partition argument in which Kostochka–Yancey
+  takes the place of Brooks on the side where the special vertex has five neighbours. That is why it has a
+  chance where the 2013 method did not: Brooks handles "4 neighbours", Kostochka–Yancey handles "5".
+
+### (b) One family of frames (argued)
+
+Fix r_1 + r_2 = 8 and take a division (V_1, V_2) of a minimum counterexample minimising
+f = (e(V_1) − r_1|V_1|) + (e(V_2) − r_2|V_2|). Moving a vertex from V_i to V_j changes f by
+(d_j − r_j) − (d_i − r_i), where d_i, d_j count its neighbours on the two sides. Since d_i + d_j ≤ 9 = r_i + r_j + 1,
+minimality gives d_i ≤ r_i for every vertex: **each vertex has at most r_i neighbours on its own side.** By
+Brooks, G[V_i] is r_i-colourable unless it has a component K_{r_i+1} (for r_i = 1: an edge; for r_i = 2 also an odd cycle). Call such a
+component a *block*. G is not 8-colourable, so every least division has a block.
+
+| r | sides | blocks | where it has appeared |
+|---|---|---|---|
+| (7, 1) | V_2 induces a matching; V_1 has maximum degree ≤ 7 | 8-cliques in V_1; edges in V_2 | route 1: an 8-clique and its contacts; the independent "mark" Z of §39–41 is V_2 |
+| (5, 3) | maximum degrees ≤ 5 and ≤ 3 | 6-cliques; 4-cliques | the K6 proof (§3, with (3, 3, 2)) |
+| (4, 4) | maximum degree ≤ 4 on both sides | 5-cliques | route 2 without its 5-clique condition (§46) |
+
+So "largest clique" (route 1) and "two sides" (route 2) are not two methods. They are the two ends of one
+family, and the lemma below holds along the whole family.
+
+### (c) The clique lemma (argued; tested by computation for (4, 4))
+
+Call a vertex u *full* if it has exactly r_i neighbours on its own side V_i and degree 9.
+
+**Clique lemma.** In a least division, let v be full. Then the neighbours of v on the other side that have
+as many neighbours on their own side as that side allows (r_j) all have degree 9 and are pairwise adjacent.
+
+*Proof.* Let v ∈ V_2, so v has r_2 neighbours in V_2 and r_1 + 1 in V_1. Let p ∈ V_1 be a neighbour of v with
+r_1 neighbours in V_1. (1) If d(p) = 8, then p has r_2 neighbours in V_2 and moving p changes f by 0; now v has
+r_2 + 1 neighbours on its side and r_1 on the other, and moving v changes f by −1. Contradiction. (2) Let p, w be
+two such neighbours, both of degree 9, not adjacent. Move v to V_1: +1. Now p has r_1 + 1 neighbours on its
+side and r_2 on the other; move p: −1. Now w still has r_1 + 1 neighbours on its side (v arrived, p left but
+is not a neighbour) and r_2 on the other (v left, p arrived but is not a neighbour); move w: −1. Total −1.
+Contradiction. ∎
+
+Write X(v) for that set of neighbours. Consequences: {v} ∪ X(v) is a clique; for p ∈ X(v) the *exchange*
+(v and p both change sides) keeps f, so the division after an exchange is again least, and v, p are full in it.
+
+Compare Rabern's alternative (2): the movable (low) vertices of an obstruction are pairwise *non*-adjacent.
+The clique lemma is the matching statement for vertices of full degree: across the division, and with
+adjacency in place of non-adjacency.
+
+Test for (4, 4): 77 random graphs with degrees ≤ 9 on 14–16 vertices, every least-edges division found by
+exhaustion (220 divisions), 830 full vertices, 150 pairs inside sets X(v): 0 non-adjacent pairs, 0 members
+of degree below 9. Script `research/blockers/cut_clique_lemma_check.py`. Not in Lean. For a Lean proof the
+useful identity is: flipping a set F changes the number of ordered adjacent pairs on a common side by
+2·(A − B), where A counts pairs (u ∈ F, x ∉ F, adjacent, different sides) and B the same with equal sides;
+for F = {v, p, w} above A ≤ 3 + 4 + 4 and B = 4 + 4 + 4.
+
+### (d) A Brooks-type statement one step up (computed + quoted + argued)
+
+**Proposition.** Let F be a connected graph in which every vertex has degree at most 4, except for a set of
+pairwise adjacent vertices of degree 5. Then F is 4-colourable unless F contains K5, or F is one of two
+graphs: **C5[K2] minus a vertex** (9 vertices, 20 edges) or the graph **Γ** on 10 vertices below.
+
+Γ: a 4-clique {a1, a2, a3, c} and a 4-clique {d1, d2, d3, d4}; two more vertices b1, b2, each adjacent to
+a1, a2, a3; and the four edges c–d1, c–d2, b1–d3, b2–d4. (22 edges; degree-5 vertices a1, a2, a3, c.)
+
+*Proof.* Let M be a 5-critical subgraph of F. A vertex of degree 5 in M has degree 5 in F and all its edges in
+M, so the degree-5 vertices of M ("highs") are pairwise adjacent in M. If M ≠ K5 it has no 5-clique, so there
+are h ≤ 4 highs; 2e(M) = 4n + h forces h even. Kostochka–Yancey (quoted): e(M) ≥ (9n − 5)/4, and
+e(M) ≥ (9n − 2)/4 if M is not 5-Ore. So n ≤ 2h + 5, and n ≤ 2h + 2 if M is not 5-Ore. For h = 0, Brooks
+gives K5. For h = 2: n ≤ 9; exhaustive search at n = 6, …, 9 finds no graph (the only candidate, Rabern–
+Kostochka–Stiebitz's O_5, has its two highs non-adjacent). For h = 4: 5-Ore graphs have 5, 9, 13, …
+vertices; all 23 5-Ore graphs on 13 vertices were generated, 5 have maximum degree 5, and in none are the four
+highs pairwise adjacent (edges among them: 4, 2, 2, 1, 1). Not 5-Ore: n ≤ 10; exhaustive search at
+n = 7, 8, 9, 10 finds none, none, C5[K2] minus a vertex, Γ. (Cross-check of the bound: the search at n = 11
+is also exhaustive and finds nothing; at n = 12 it stopped at its 240 s limit with nothing found, so above
+11 the list rests on the quoted bound.) In both graphs every vertex already has its full degree, so M = F. ∎
+
+Scripts: `research/blockers/clique_blockers.py` (SAT with lazy refutation of 4-colourable candidates; 2 s),
+`research/blockers/ore_filter.py`. Both graphs are 5-critical (checked: not 4-colourable, 4-colourable after
+deleting any vertex), have 9n − 4e = 1 and 2, and 32 and 24 automorphisms.
+
+Two remarks. (1) C5[K2] minus a vertex is the footprint of the degree-8 counterexample C5[K3] ⊇ C5[K2]: the
+list had to contain it, by the uniformity test of §34. (2) The proposition sits next to the theorem of
+Kostochka–Rabern–Stiebitz quoted in 1202.5855 (vertex critical, χ ≥ Δ ≥ 5, high vertices pairwise
+non-adjacent ⇒ K_χ or O_5): there the highs are independent, here they form a clique. Whether the
+proposition is in the literature was not checked.
+
+### (e) The one-block lemma in the two-sides frame (argued, on (c), (d) and one Lean lemma)
+
+**Lemma.** Let G be a minimum counterexample and (B, H) a division with fewest edges inside the sides.
+Suppose the two sides together have exactly one 5-clique component K, in H. Then for every v ∈ K:
+
+* **(type K)** v has four pairwise adjacent neighbours in B, so v lies in a second 5-clique across the
+  division; if d(v) = 8 these four form a whole component of G[B]; or
+* **(type C)** d(v) = 9 and the component of v in G[B + v] is C5[K2] minus a vertex or Γ, with v one of its
+  four degree-5 vertices.
+
+In type C write T for the four degree-5 vertices of that component M and W = B + v. Then: (1) M is a whole
+component of G[W], and for each t ∈ T the division (W − t, V − W + t) is again least with exactly one block;
+(2) each t ∈ T has exactly four neighbours outside W, and they form a 4-clique A_t that is a whole component
+of G[V − W] (for t = v, A_v = K − v); (3) the four cliques A_t are not all the same.
+
+*Proof.* B has no block, so G[B] is 4-colourable; H − v is 4-colourable (K − v is a 4-clique, the other
+components are not blocks). So G[B + v] is not 4-colourable (Lean: `exists_bad_side`), and the component F of
+v in G[B + v] is not 4-colourable. In F every vertex has degree ≤ 4 except v and those neighbours of v with
+four neighbours in B, i.e. X(v). If d(v) = 9, v is full and {v} ∪ X(v) is a clique by (c); apply (d). If
+d(v) = 8, part (1) of the proof of (c) shows every B-neighbour of v has at most 3 neighbours in B, so F has
+maximum degree 4 and Brooks gives K5. A 5-clique in F contains v (B has maximum degree 4 and no block): type K.
+Type C, (1): shown in (d); the three other highs lie in X(v), and an exchange keeps the division least; after
+the exchange v ↔ t a block must exist and must contain t or v; a block containing v would be v with its other
+four B-neighbours, which lie in M, a 5-clique inside M: impossible. So the block is t with its four
+neighbours outside W, which gives (2). (3): if all four A_t are equal to A, then T ∪ A is an 8-clique. In both
+graphs some degree-4 vertex of M has two neighbours in T (C5[K2] minus a vertex: four such; Γ: b1, b2 have
+three). It lies outside the 8-clique and has two neighbours in it, against `le_one_of_eight` (Lean). ∎
+
+So in the one-block case the blocking structures of §46 ("at most 17 vertices") are: a second 5-clique, or
+one of two explicit graphs on 9 and 10 vertices. The 5-Ore members listed in §46 (the 9-vertex graph and the
+13-vertex graph) are excluded by the clique lemma.
+
+### (f) What this does not do (negative results, stated plainly)
+
+1. **Several blocks.** The lemma assumes one block. With several, G[B] may itself contain a block and the
+   first line of the proof fails. Rabern's proof of Theorem 2.1 handles several obstructions by a chain of
+   moves that ends when a component is used twice; the analogue with exchanges in place of moves was not
+   carried out. This is the same difficulty that Chris's cost function and state graph address (route 2,
+   lines 7–10).
+2. **The one-block case is not closed.** Type K hands the question to the other side (a 5-clique across the
+   division), type C to the components A_t, and the blocking propagates as in §46. No contradiction was
+   reached. The facts in Lean about cliques (`le_one_of_eight`, `no_two_over_seven`) kill only the case
+   "all four A_t equal"; a 7-clique T′ ∪ A with outside vertices seeing two or three of its vertices is not
+   excluded by anything we have, and the classification of d1-choosable joins does not help (a clique plus
+   one outside vertex is always one of its exceptions).
+3. **A frame that looked shorter and is not.** Take V_1 a *largest* 4-colourable set and H = G − V_1. Then every
+   v ∈ H sees all four colours in every 4-colouring of V_1, H has maximum degree ≤ 5 and is not 4-colourable,
+   each colour class I satisfies a Hall-type condition (|N(Y) ∩ I| ≥ |Y| for independent Y ⊆ H), and
+   exchanges keep V_1 largest. But all of this follows from "V_1 largest" alone and so holds in 8-colourable
+   graphs in which the complement of a largest 4-colourable set is not 4-colourable (the one-colour analogue:
+   in a double star the largest independent set is the leaves, and what is left is an edge). So these facts
+   cannot give a contradiction without using non-8-colourability on other divisions. Recorded as a dead end.
+4. **No decreasing quantity** was found this round either.
+
+### (g) Next jobs
+
+1. Lean: the clique lemma (flip identity in (c)), then the own-degree bound; both are elementary and
+   need nothing outside Mathlib.
+2. The same classification one frame over: 8-critical graphs of maximum degree 8 whose degree-8 vertices
+   form a clique (frame (7, 1), blocks that are edges). Kostochka–Yancey bounds the order by 15.
+3. Several blocks: write Rabern's chain argument with exchanges; the target statement is "either a dense
+   configuration on few vertices, or a least division in which every block vertex is of type K with X(v)
+   empty".
+4. One block: a finite analysis of type K against the Lean facts about cliques.
