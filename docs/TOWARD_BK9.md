@@ -2241,3 +2241,8 @@ What a 7-colouring of the outside must look like (argued, same colouring with se
 it fails to extend only if one colour is on the second contacts of both q₀ and q₁ and on a contact of every
 other vertex of Q. So if G − Q − {x₀, x₁} is 7-colourable, each of its 7-colourings has such a class, for every
 admissible choice of q₀, x₀, q₁, x₁.
+
+**Note on §35 (read 22 December, 09:00 PST, from the linked computer).** The searches left running there on
+21 December all ended at their time limits without a decision: order 17 with a K7 (both placements, 30
+minutes each), order 18 with a K7 (both) and with C5 ∨ K4. `normal_form.py`: K = 6 none up to 15 vertices,
+16 undecided; K = 7 none on 9 to 15, 16 undecided. So the classification of §35 stands at order 16.
