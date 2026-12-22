@@ -2679,3 +2679,59 @@ theorem (IX–XI) is unconditional and self-contained and was tested only at ran
 
 Checks were run on the linked computer; the scripts are in the session, not yet in `research/`.
 
+## 46. Looking for a shorter frame: the unconstrained two-sides division (22 December, 13:00 PST)
+
+Question: is there a quantity on divisions that decreases under one exchange, so that the state-graph
+argument of A353 (IV–VIII, XIII–XV) could be replaced by an extremal choice? **None found.** What was found is
+a shorter frame in which the objects that block a colouring form a finite list. Nothing here closes a goal.
+
+### (a) The frame (argued; Lovász's partition and Brooks' theorem)
+
+Let G be a minimum counterexample and divide V into sides B, H so that the number of edges inside the sides
+is least. No condition on 5-cliques is imposed (A353 requires the sides to be 5-clique-free; that is the
+difference).
+- C1. Every vertex has at most 4 neighbours on its own side. (With 5 or more it has at most 4 on the other
+  side and moving it lowers the count.)
+- C2. A component of a side is 4-colourable unless it is a 5-clique (Brooks). So some side has a component
+  that is a 5-clique; call such a component a *block*.
+- C3. A vertex of a block has its 4 block-mates on its side and 4 or 5 neighbours on the other side.
+
+### (b) The model case: exactly one block K, on side H (argued)
+
+Then B and H − v (v ∈ K) are 4-colourable. For v ∈ K and a 4-colouring β of B, if some colour of β is absent
+from the neighbours of v in B, colour v with it and the rest of H with four other colours: G is 8-coloured.
+So for every v ∈ K the graph B + v (B together with v and its edges into B) is not 4-colourable. It has
+maximum degree 5, and its vertices of degree 5 are v and neighbours of v. Let M_v be a 5-critical subgraph;
+it contains v. By Kostochka–Yancey, (lows) − (highs) ≤ 5 with at most 6 highs, so **M_v has at most 17
+vertices**; if it is not 5-Ore, at most 14. So the ways a block vertex can be blocked form a finite list 𝓛
+of pairs (5-critical graph of maximum degree 5, centre whose closed neighbourhood contains all highs).
+
+The 5-Ore members of 𝓛 (computed from the enumeration of section 45, orders 5–17): K5 with any centre; the
+9-vertex graph with centre on its low triangle; one of the five 13-vertex graphs, with a low centre all of
+whose four neighbours are high; none at 17. In each, four neighbours of v are pairwise adjacent or forced to
+differ: a 4-clique in the first case, and in the second a set {x, z, s, s′} in which x, z are non-adjacent
+but forced apart by a 4-clique {a, b, c, d} with x ~ a, b and z ~ c, d. (Search for members that are not
+5-Ore: see (d).)
+
+### (c) The regress (argued)
+
+Let R ⊂ N_B(v) be such a forced-rainbow 4-set and u ∈ R with a colour not repeated on N_B(v). If the
+neighbours of u in H − K miss a colour g of the colouring γ of H − K, recolour u with g; then v can take the
+old colour of u and the other four vertices of K take the four colours of γ, unless u is adjacent to all of
+K. So u is blocked in the same way one level down, with the sides exchanged: (H − K) + u is not
+4-colourable, or u completes K to a 6-clique. Repeating, every vertex reached is blocked by a member of 𝓛 on
+the opposite side. This is Mozhan's sequence of moves written as recolourings; an exchange of A353 is one
+step of it. In the simplest branch every vertex reached lies in two 5-cliques meeting only in it, split 4 + 1
+across the division.
+
+### (d) What this is and is not
+
+- Shorter than A353's frame: three lines to the obstruction, and the blocking structures are bounded by one
+  application of Kostochka–Yancey, where A353 reaches a bound of 17 only at its last chapter.
+- Not a proof and not a decreasing quantity. The regress can close up in a finite graph, and showing that it
+  cannot close consistently is the content of the conjecture. The classical difficulty is visible in C3: a
+  block vertex of degree 9 has 5 neighbours across, so it cannot be moved at equal cost; A353's constraint
+  (5-clique-free sides, own-side degree up to 5) is its way around that.
+- The model case assumes a single block. With several blocks one gets "for every choice of one vertex per
+  block and every pair of colourings, some chosen vertex is blocked", which is weaker.
+
