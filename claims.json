@@ -2526,6 +2526,20 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "this project, 2026-12-21",
-  "notes": "Evidence: no example at K = 5 up to 14 vertices. Stated as a question to test, not as something believed proved or likely provable soon."
+  "notes": "Evidence: no example at K = 5 up to 14 vertices. Stated as a question to test, not as something believed proved or likely provable soon. Caveat (section 37(c)): T(5) may fail for larger graphs through embedded smaller critical graphs of maximum degree 5, which have no analogue at 9; see S-K-global-normal-form."
+ },
+ {
+  "slug": "S-K-global-normal-form",
+  "status": "computed",
+  "statement": "(docs/TOWARD_BK9.md section 37.) S(K): a vertex-critical graph of maximum degree at most K in which every (K-1)-clique has only single contacts (no outside vertex with two neighbours in it) has no (K-1)-clique. S(9) implies Excludes 8. Computed, for cliques with at most one single-contact vertex: no counterexample to S(5) on 13, 14, 15 vertices, none to S(6) on 14, 15 vertices, none to S(7) on 17 vertices. S(6) on 16 and S(7) on 18 not finished in 60 seconds; levels 8 (20, 21 vertices) and 9 (23, 24 vertices) not finished in 80 to 100 seconds.",
+  "depends": [
+   "gadget-ladder-2026-12-21"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "research/eight_mules/ladder.py"
+  ],
+  "source": "this project, 2026-12-21; cloud machine (python-sat), GLOBAL=1 CLOSURE=1",
+  "notes": "Evidence for small gadgets only (section 37(c)). The restriction to at most one single-contact vertex is justified by edge addition (section 37(a)), which the search also imposes. No independent proof check of UNSAT."
  }
 ]

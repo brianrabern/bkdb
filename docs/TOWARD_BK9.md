@@ -2087,3 +2087,56 @@ clique of size degree − 1 all have an outside vertex with two or more neighbou
 Caveats. The condition used here (matchings of contacts only) is weaker than what a minimum counterexample
 satisfies, so "none" here is stronger than needed and "found" would not be conclusive. Small orders only.
 No independent proof check of UNSAT.
+
+## 37. The ladder, second pass: every clique in normal form; a caveat on the toy case (21 December, 20:50 PST)
+
+Cloud machine again; `research/eight_mules/ladder.py` is now the version used here (`GLOBAL=1`, balanced
+colourings first, the two contacts of a clique vertex ordered; sha256 0e72dd41…).
+
+**(a) Only t = K − 2 and t = K − 1 matter under edge addition (argued).** If two vertices a, b of Q each have
+a single contact a′, b′, join a′ to b′ (or they are adjacent already). In a colouring of G − Q + a′b′, a and b
+each see one colour and the two colours differ, so no colour is seen by all of Q, and a, b are not among K − 2
+vertices seeing the same two colours (only K − 3 others exist). The colouring extends. This is `low_unique`,
+and the argument does not use the number 9.
+
+**(b) Every (K−1)-clique in normal form.** In a minimum counterexample `le_one_of_eight` holds for every
+8-clique, not only for Q. With that imposed on all (K−1)-cliques (`GLOBAL=1`), the edge-addition condition was
+never needed: the solver found no critical candidate at all.
+
+| K | n (vertices) | t | Result |
+| --- | --- | --- | --- |
+| 5 | 13, 14 | 3, 4 | none (seconds) |
+| 5 | 15 | 3 | none (216 s) |
+| 5 | 15 | 4 | none (373 s) |
+| 6 | 14 | 4 | none |
+| 6 | 15 | 4, 5 | none (3 s, 2 s) |
+| 6 | 16 | 4 | not finished in 60 s |
+| 7 | 17 | 5 | none (26 s) |
+| 7 | 18 | 5, 6 | not finished in 60 s |
+| 8 | 20, 21 | 6 | not finished in 80 s |
+| 9 | 23 | 7 | not finished in 100 s |
+| 9 | 24 | 7, 8 | not finished in 100 s |
+
+So every 14-vertex example of §35(c) and §36 at K = 5 contains a second 4-clique with an outside vertex that
+sees two or three of its vertices (in the one inspected: the triangle of K3 ∨ E3 together with one of the three
+forced vertices). The statement tested is now
+
+> S(K): a vertex-critical graph of maximum degree ≤ K in which every (K−1)-clique has only single contacts
+> has no (K−1)-clique.
+
+S(9) implies `Excludes 8` (criticality and `le_one_of_eight` are in Lean). No counterexample to S(5) on up to
+15 vertices, to S(6) on up to 15, or to S(7) on 17 (its smallest possible order with t = 5), for t ≥ K − 2.
+
+**(c) Caveat on the toy case (argued).** §36 said a proof of T(5) not using the number 5 would prove
+`Excludes 8`. That stands, but T(5) and S(5) may well be false for larger graphs for a reason with no analogue
+at 9: at degree 5 there are small critical graphs of maximum degree 5 (the C5 blow-ups, 9 and 10 vertices),
+and such a graph minus one or two edges forces colour relations among its vertices; glued in away from the
+contacts it is not touched by edge addition at the contacts. At 9 the corresponding pieces would be smaller
+counterexamples, which minimality excludes. So "none up to 15 vertices" is evidence about small gadgets only,
+and a gadget found later at K = 5 would have to be checked for such a piece before it counts against S(9).
+The faithful statement adds "no proper part of the graph, after admissible edge additions, needs K colours"
+(§12(b)); that is not a finite local condition and was not imposed.
+
+**(d) Cost.** The search time is governed by the number of outside vertices (10: seconds; 11: minutes; 13 or
+more: not finished in the time given). Level 9 needs at least 15 outside vertices. An exhaustive ladder at
+levels 8 and 9 needs a different method (generation up to isomorphism, or structure fixed by lemmas).

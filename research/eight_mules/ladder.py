@@ -6,7 +6,8 @@
 # With CLOSURE=1 in the environment the graph must also satisfy the edge-addition condition that a smallest
 # counterexample satisfies: for every matching M of non-adjacent contact vertices (at most MAXM edges), G - Q + M is
 # (K-1)-colourable unless M creates a K-clique.
-# Usage: [CLOSURE=1 MAXM=m] ladder.py K N SECONDS_PER_T OUT [T_ONLY]
+# With GLOBAL=1 every (K-1)-clique of the outside part must be in normal form as well.
+# Usage: [CLOSURE=1 MAXM=m GLOBAL=1] ladder.py K N SECONDS_PER_T OUT [T_ONLY]
 import itertools, json, sys, time
 from pysat.solvers import Cadical153
 from pysat.card import CardEnc, EncType
@@ -17,7 +18,7 @@ def colourable(S,E,c):
         if a in idx and b in idx:
             for j in range(c): s.add_clause([-(1+idx[a]*c+j),-(1+idx[b]*c+j)])
     r=s.solve(); s.delete(); return r
-CLOSURE=0; MAXM=99
+CLOSURE=0; MAXM=99; GLOBAL=0
 def search(K,n,t,TL):
     c=K-1; m=c+t; t0=time.time()
     if c+m>n: return None
@@ -32,6 +33,15 @@ def search(K,n,t,TL):
         enc=CardEnc.atmost(lits=lits,bound=K-base,top_id=nv[0],encoding=EncType.seqcounter); nv[0]=max(nv[0],enc.nv); [outer.add_clause(x) for x in enc.clauses]
         enc=CardEnc.atleast(lits=lits,bound=K-1-base,top_id=nv[0],encoding=EncType.seqcounter); nv[0]=max(nv[0],enc.nv); [outer.add_clause(x) for x in enc.clauses]
     for A in itertools.combinations(O,K): outer.add_clause([-e[p] for p in itertools.combinations(A,2)])
+    if GLOBAL:
+        for A in itertools.combinations(O,K-1):
+            base=[-e[p] for p in itertools.combinations(A,2)]
+            for u in O:
+                if u in A: continue
+                for x_,y_ in itertools.combinations(A,2): outer.add_clause(base+[-e[key(u,x_)],-e[key(u,y_)]])
+            # a vertex of Q cannot see two vertices of an outside clique: its two contacts are the only candidates
+        for i in range(t):
+            pass
     def lexge(u,v,cols):
         prev=None
         for q in cols:
@@ -42,6 +52,7 @@ def search(K,n,t,TL):
                 outer.add_clause([-prev,a,-b]); outer.add_clause([-eq,prev]); outer.add_clause([-eq,a,-b]); outer.add_clause([-eq,-a,b]); outer.add_clause([eq,-prev,a,b]); outer.add_clause([eq,-prev,-a,-b])
             prev=eq
     for u,v in zip(rest,rest[1:]): lexge(u,v,con)          # the non-contact vertices are interchangeable
+    for i in range(t): lexge(c+i,2*c+i,[w for w in O if w not in (c+i,2*c+i)])   # so are the two contacts of q_i
     iv=[0]
     def inew(): iv[0]+=1; return iv[0]
     y={(v,j):inew() for v in V for j in range(c)}; sel={p:inew() for p in e}
@@ -55,13 +66,19 @@ def search(K,n,t,TL):
         for j in range(c): inner.add_clause([-y[a,j],-y[b,j]])
     for (a,b),s in sel.items():
         for j in range(c): inner.add_clause([-s,-y[a,j],-y[b,j]])
-    it=0; nc=0; ncl=0
-    def out(st,**kw): return dict(K=K,n=n,t=t,gadget=n-c,status=st,colourings=it,noncritical=nc,closure_fail=ncl,seconds=round(time.time()-t0,1),**kw)
+    # prefer colourings whose classes among the outside vertices are as equal as possible: they give shorter clauses
+    act=inew(); cap=-(-len(O)//c); top=[iv[0]]
+    for j in range(c):
+        enc=CardEnc.atmost(lits=[y[v,j] for v in O],bound=cap,top_id=top[0],encoding=EncType.seqcounter); top[0]=max(top[0],enc.nv)
+        for cl in enc.clauses: inner.add_clause(cl+[-act])
+    it=0; nc=0; ncl=0; hist={}
+    def out(st,**kw): return dict(K=K,n=n,t=t,gadget=n-c,status=st,colourings=it,noncritical=nc,closure_fail=ncl,failing_matching_sizes=hist,seconds=round(time.time()-t0,1),**kw)
     while True:
         if time.time()-t0>TL: return out('UNDECIDED (time)')
         if not outer.solve(): return out('NONE')
         mdl=outer.get_model(); on={p for p,x in e.items() if mdl[x-1]>0}
-        if not inner.solve(assumptions=[sel[p] if p in on else -sel[p] for p in e]):
+        asm=[sel[p] if p in on else -sel[p] for p in e]
+        if not inner.solve(assumptions=asm+[act]) and not inner.solve(assumptions=asm+[-act]):
             E=on|fixed; S=set(V)
             for v in list(V):
                 if not colourable(S-{v},E,c): S.discard(v)
@@ -81,18 +98,17 @@ def search(K,n,t,TL):
                 return False
             pairs=[p for p in itertools.combinations(con,2) if p not in on]
             bad=None
-            def rec(i,M,used):
-                nonlocal bad
-                if bad is not None: return
-                if M:
-                    if not hasKK(M) and not colourable(set(O),on|set(M),c): bad=list(M); return
-                    if len(M)>=MAXM: return
+            def mats(k,i,M,used):
+                if len(M)==k: yield list(M); return
                 for j in range(i,len(pairs)):
-                    a,b=pairs[j]
-                    if a in used or b in used: continue
-                    rec(j+1,M+[(a,b)],used|{a,b})
-                    if bad is not None: return
-            rec(0,[],set())
+                    a_,b_=pairs[j]
+                    if a_ in used or b_ in used: continue
+                    yield from mats(k,j+1,M+[(a_,b_)],used|{a_,b_})
+            for k in range(1,min(MAXM,len(con)//2)+1):
+                for M in mats(k,0,[],set()):
+                    if not hasKK(M) and not colourable(set(O),on|set(M),c): bad=M; break
+                if bad is not None: break
+            if bad is not None: hist[len(bad)]=hist.get(len(bad),0)+1
             if bad is None: return out('FOUND',edges=sorted(E))
             S=set(O); EE=on|set(bad)
             for v in list(O):
@@ -103,7 +119,7 @@ def search(K,n,t,TL):
 if __name__=='__main__':
     K,n,TL,outf=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),sys.argv[4]; res=[]
     import os
-    CLOSURE=int(os.environ.get('CLOSURE','0')); MAXM=int(os.environ.get('MAXM','99'))
+    CLOSURE=int(os.environ.get('CLOSURE','0')); MAXM=int(os.environ.get('MAXM','99')); GLOBAL=int(os.environ.get('GLOBAL','0'))
     ts=[int(sys.argv[5])] if len(sys.argv)>5 else range(K)
     for t in ts:
         r=search(K,n,t,TL)
