@@ -2412,5 +2412,54 @@
   ],
   "source": "docs/TOWARD_BK9.md section 32(c), (d); statement of MatchingTheorem read in proofs/k6-free/BK9/Partition.lean",
   "notes": "Negative result of an attempt, not a proof that no port exists: a list version of the deep lemma (about 8,000 lines redone) would do it."
+ },
+ {
+  "slug": "c5k3-not-in-minimum-counterexample",
+  "status": "argued+computed",
+  "statement": "(docs/TOWARD_BK9.md section 33(c).) A minimum-order counterexample at 9 has no 15 vertices X such that G[X] contains C5[K3] on all of X. Core: with one forbidden colour out of 8 at each vertex, C5[K3] is colourable unless all 15 forbidden colours are equal; if G[X] has extra edges or a vertex of X has no outside neighbour it is always colourable; equal colours are broken by adding one edge between two outside neighbours and using minimality with le_one_of_eight.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "research/eight_mules/m8_lists.py"
+  ],
+  "source": "this project, 2026-12-21; hand proof in section 33(c); computed on the linked computer (python-sat), 1 + 15 + 45 + 765 + 400 cases, none uncolourable",
+  "notes": "Not Lean. Not claimed new: it is the list property Haxell-Naserasr assume for the one graph they know, and Cranston-Rabern (arXiv 1206.1269, Lemma 5.4, Claim 4) treat thickenings of C5 in claw-free graphs (machine reading)."
+ },
+ {
+  "slug": "mules8-order-at-most-15",
+  "status": "argued+computed",
+  "statement": "(docs/TOWARD_BK9.md section 33(d).) The only 8-critical graph with maximum degree at most 8 on at most 15 vertices, other than K8, is C5[K3]. Orders up to 14: Gallai's join theorem. Order 15, independence number 2: Andrasfai-Erdos-Sos with equality case. Order 15, independence number at least 3: reduction to a 7-clique disjoint from an independent triple (Gallai; C5 v K4 excluded by an edge count), then exhaustive SAT search: none. At order 16: none containing C5 v K4 (computed).",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md",
+   "research/eight_mules/mule8_n15.py",
+   "research/eight_mules/mule8_fixed.py"
+  ],
+  "source": "this project, 2026-12-21; linked computer (python-sat)",
+  "notes": "Gallai's theorem (k-critical on at most 2k-2 vertices is a join), the classification of k-critical graphs on k+2 vertices, and the equality case of Andrasfai-Erdos-Sos are quoted from memory, not checked against the papers. UNSAT answers have no independent proof check."
+ },
+ {
+  "slug": "circulants-degree-8-2026-12-21",
+  "status": "computed",
+  "statement": "(docs/TOWARD_BK9.md section 33(d).) Among the 8,451 connected circulant graphs of degree 8 on 10 to 48 vertices (up to multiplier), the only one that is not 7-colourable and has no 8-clique is C15(1,4,5,6) = C5[K3].",
+  "depends": [],
+  "files": [
+   "research/eight_mules/circulants.py"
+  ],
+  "source": "this project, 2026-12-21; linked computer (python-sat), 5 s",
+  "notes": "Evidence only for the question whether C5[K3] is the only 8-critical graph with maximum degree 8."
+ },
+ {
+  "slug": "descent-rederived-2026-12-21",
+  "status": "known",
+  "statement": "(docs/TOWARD_BK9.md section 33(b).) Every vertex of a minimum-order counterexample at 9 lies in an 8-critical subgraph with all degrees 7 or 8 that is not an 8-clique and can be taken irregular; hence the conjecture at 9 follows from 'every 8-critical graph with maximum degree 8 is regular'.",
+  "depends": [
+   "drop-one-level-lean"
+  ],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Rabern, arXiv 1209.3646, Thm 4.4 and Conj. 4.5; Haxell-Naserasr 2023; already in sections 12-14 of docs/TOWARD_BK9.md",
+  "notes": "Rederived on 2026-12-21 without noticing it was already recorded; entered so that it is not rederived again. The route remains a trap in the sense of trap-D8star: it needs an open classification."
  }
 ]

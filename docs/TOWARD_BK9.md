@@ -1830,3 +1830,98 @@ So the statement "named colours reduce to graphs with no 8-clique" is not availa
 - The line does not lead to a proof of the conjecture. Its ceiling is rung 7 (T7), by the exchange machinery
   with an 8-clique held fixed, and after that the same two boxes.
 - It should stop here unless someone wants T7 for its own sake.
+
+## 33. What remains to be proved; the one-degree-down argument, restated and tested (21 December, 16:40 PST by the clock)
+
+Asked: think outside the lines tried so far, argue by contradiction, and say exactly what is left to prove.
+
+**Correction of dates.** The times on §29–§32 and on the four STATUS entries marked "2026-12-22 UTC" were
+estimates, not clock readings, and run several hours ahead. All of that work was done on 21 December before
+16:07 PST.
+
+### (a) What is left, in the usual frame
+
+G a counterexample of minimum order (maximum degree ≤ 9, no 9-clique, not 8-colourable). In Lean: G has a
+7-clique; every vertex outside an 8-clique has at most one neighbour in it; distinct 8-cliques are disjoint.
+Left: (A) G has no 8-clique (`Excludes 8`); (B) if G has no 8-clique it has no 7-clique (`Excludes 7`).
+Nothing new on either here.
+
+### (b) The argument by contradiction one degree down. NOT new: already in §12–14 and in the literature
+
+I rederived the following this round and only then found it in our own record (§12–14, `WAY_FORWARD.md` §3,
+claims `drop-one-level-lean`, `trap-D8star`) and in the sources quoted there (Rabern, arXiv 1209.3646, Thm 4.4
+and Conj. 4.5; Haxell–Naserasr 2023). It is restated because it answers the question in one line.
+
+Take any vertex v and any 8-colouring of G − v. Pick a colour i and move into class i every vertex that has no
+neighbour of colour i. Class i is now a maximal independent set I of G (v has a neighbour in it, or v could be
+coloured i). Every vertex of H = G − I lost a neighbour, so H has maximum degree ≤ 8. H is not 7-colourable (I
+would be the eighth colour), and H − v is. So H contains a set K ∋ v that is 8-critical with all degrees 7 or 8.
+If v is in an 8-clique Q, choose i among the 7 colours used on Q − v; then K ≠ Q, and since 8-cliques through v
+are unique (Lean), K is not an 8-clique at all. If the colour i is chosen so that v has two neighbours of
+colour i, or if v has degree 8, then v has degree 7 in K, so K is not regular.
+
+So: **every vertex of a minimum counterexample lies in an 8-critical subgraph K with maximum degree 8 that is
+not complete, with every vertex of K having a neighbour outside K; and BK at 9 follows from "the only
+8-critical graphs with maximum degree ≤ 8 are K8 and C5[K3]"** (Rabern's weaker sufficient form: "every
+8-critical graph with maximum degree 8 is regular"). The second half needs C5[K3] excluded from G, see (c).
+The classification is open, is at least as strong as the conjecture, and is recorded as a trap
+(`trap-D8star`). That verdict stands. What is added below is evidence and two small orders.
+
+### (c) C5[K3] cannot sit in a minimum counterexample (argued; computed)
+
+Statement: let X be 15 vertices of G (as above, minimum order) such that G[X] contains C5[K3] on all of X.
+Then G is 8-colourable. So no such X exists.
+
+Proof. Colour classes inside X have at most 2 vertices, so a colouring of X is 7 non-adjacent pairs and one
+single vertex, matched to the 8 colours. Each vertex of X has at most one neighbour outside X. Fix an
+8-colouring of G − X; vertex x is forbidden the colour c(x) of its outside neighbour, if it has one.
+Hall's condition can fail in two ways only: (i) the single vertex w has a forbidden colour and every pair
+contains a vertex with that same forbidden colour; (ii) all 7 pairs forbid the same two colours p ≠ q.
+If c is defined on all of X and not constant: some vertex w has fewer than 9 vertices sharing its forbidden
+colour (two classes of size ≥ 9 do not fit in 15), so the set of vertices with another forbidden colour has
+≥ 7 members and is not a clique of C5[K3] (cliques have ≤ 6 vertices); it contains a non-adjacent pair, any
+one non-adjacent pair extends to 7 pairs covering X − w, and (i) fails. If (ii) then holds, 14 vertices carry
+p or q, seven each, and w a third colour; take a new single vertex of colour p and pair w with a non-adjacent
+vertex of colour q (or the reverse); (i) and (ii) both fail. If some vertex has no outside neighbour, or G[X]
+has extra edges (their ends then have no outside neighbour), take such a vertex as w: (i) cannot hold, and
+(ii) is avoided in the same way. So the colouring extends unless G[X] is exactly C5[K3], every vertex of X has
+one outside neighbour, and all 15 outside neighbours have the same colour — in every 8-colouring of G − X. The
+outside neighbours are then pairwise non-adjacent and at least two (one vertex has at most 9 neighbours). Join
+two of them, x and y, by a new edge in G − X: degrees stay ≤ 9, and a 9-clique would give an 8-clique of G with
+an outside vertex adjacent to 7 of it, against `le_one_of_eight`. The smaller graph is 8-colourable by
+minimality, with x and y coloured differently. Contradiction. ∎
+
+Computed (`research/eight_mules/m8_lists.py`, 3 s, linked computer; two SAT solvers, the outer one over all
+forbidden-colour maps up to renaming colours): no uncolourable map in any of: the induced copy with a
+non-constant map (1 case); one vertex without outside neighbour (15); one extra edge (45); two extra edges
+(765); 400 random sets of 3 to 7 extra edges. The same property is the hypothesis of Haxell–Naserasr for the
+graph they know; Cranston–Rabern's claw-free paper (arXiv 1206.1269, Lemma 5.4 and Claim 4, by a machine
+reading) treats thickenings of C5 inside claw-free graphs. I do not claim the statement is new.
+
+### (d) Small orders and one family (computed, with two quoted theorems)
+
+"Mule" below: an 8-critical graph with maximum degree ≤ 8 other than K8.
+
+| Order | Result | How |
+| --- | --- | --- |
+| ≤ 14 | no mule | argued in §12 from Gallai's join theorem (quoted). Direct search agrees for 9, 10, 11 (none; 12 not finished in 300 s) |
+| 15, independence number 2 | only C5[K3] | the complement is triangle-free with minimum degree ≥ 6 = 2n/5: bipartite (then an 8-clique) or the balanced blow-up of C5 (Andrásfai–Erdős–Sós with its equality case, quoted from memory) |
+| 15, independence number ≥ 3 | none | argued: minus an independent triple the graph needs 7 colours on 12 vertices, so by Gallai and degree ≤ 8 it holds K7 or C5 ∨ K4; C5 ∨ K4 is impossible at order 15 by counting edges (6 other vertices need ≥ 12 edges to the 5-cycle, which can take 10). Then computed with the triple and the K7 fixed: none (`mule8_n15.py`, 803 colourings, 15 s) |
+| 16, containing C5 ∨ K4 | none | computed (`mule8_fixed.py 16 W`, 72 colourings) |
+| 16, containing K7 | see STATUS | computed, same script, mode K7 |
+| 16, neither | open | independence number is then exactly 3 and every maximal independent triple leaves a 13-vertex 7-critical graph with maximum degree 7 |
+| circulants of degree 8, orders 10 to 48 | only C15(1,4,5,6) = C5[K3] | computed (`circulants.py`): 8,451 connected circulants up to multiplier, test "not 7-colourable and no 8-clique"; 5 s |
+
+So **C5[K3] is the only mule on at most 15 vertices** (given the two quoted theorems), and an irregular mule,
+which is what a counterexample must contain, has at least 16 vertices. Blow-ups of odd cycles and of cycle
+powers give no second example either (argued: for cliques of sizes a_i around C_{2t+1} with every three
+consecutive sizes summing to ≤ 9, the vertex count is ≤ 3(2t+1) while 8 colours need > 7t vertices, so t = 2
+and all sizes are 3).
+
+### (e) Where this leaves the route
+
+Unchanged in kind: BK at 9 ⇐ classification of mules, which nobody knows how to prove. Changed in detail:
+the known mule is excluded from G with a short proof; orders ≤ 15 are settled; order 16 is two computations
+and one open case away. The step that would matter is a reason why a mule K inside G − I, every vertex of
+which has a neighbour in the independent set I, must be regular or must not exist. Not checked: UNSAT answers
+have no independent proof check; Gallai's and Andrásfai–Erdős–Sós's theorems are quoted from memory.

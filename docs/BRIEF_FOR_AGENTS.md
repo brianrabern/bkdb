@@ -229,6 +229,15 @@ Tasks, in order of value:
 * **D. Decide the variant "classes of c induce a matching"** (computed: no counterexample found, many
   cases undecided). If true it absorbs every 8-clique, including those with adjacent contacts.
 
+### Update, 21 December 16:40 PST: a side job that is finite
+
+`TOWARD_BK9.md` §33. A counterexample contains, through every vertex, an 8-critical subgraph with degrees 7
+and 8 that is not complete and can be taken irregular (Rabern, arXiv 1209.3646, Thm 4.4; `Drop.lean`). The only
+such graph anyone knows is C5[K3], which is regular, and which is now excluded from a minimum counterexample
+(argued; computed). Settled: no other on ≤ 15 vertices. **Job:** order 16 (the case with a K7 was running; the
+case with neither K7 nor C5 ∨ K4 is open), then 17. An irregular example would be a new graph and would end
+this line; none found is evidence, not proof. Scripts: `research/eight_mules/`.
+
 ## 7. Priority and literature (see `docs/LITERATURE.md` §7)
 
 * K6 at Δ = 9 is the Δ = 9 case of Cranston–Rabern's Conjecture 1 (K_{Δ−3}), which that paper lists as open

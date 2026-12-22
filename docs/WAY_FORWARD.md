@@ -231,6 +231,14 @@ Verdict: correct and reusable results, no route to the conjecture. Do not put ag
 6-clique proof to lists. The remaining honest options are T7 with the exchange machinery (rung 7 of 9), a
 write-up of what is proved, or a new idea for the two boxes.
 
+## 2s. Asked for a reductio from outside: it is the one-level-down line of §3 (21 December, 16:40 PST; `TOWARD_BK9.md` §33)
+
+Rederived, then found already recorded. Kept from the round: C5[K3] is excluded from a minimum counterexample
+(argued, computed); orders ≤ 15 of the classification are done; order 16 is partly done. The job in §3 below
+("classify on 15 and 16 vertices") is therefore half finished: 15 is settled, 16 lacks the K7 case (running)
+and the case with neither K7 nor C5 ∨ K4, which needs the list of 7-critical graphs with maximum degree 7 on
+13 vertices (`research/mule7`, `mules7-alpha-le-3`).
+
 ## 3. Second line, cheaper, in parallel: one level down
 
 Quoted (Rabern, Thm 4.4 and Conj. 4.5): the conjecture at 9 follows from "every 8-critical graph with maximum
