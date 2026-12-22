@@ -2976,5 +2976,25 @@
   ],
   "source": "Section 48(d),(e), 2026-12-22.",
   "notes": "Implies the conjecture in Case B (largest clique 7). The analogue one degree down is false (C5[K3])."
+ },
+ {
+  "slug": "gap-two-argument-2026-12-22",
+  "status": "argued",
+  "statement": "(docs/GAP_TWO.md, written by another model and pushed at 5ab89ff.) Let G be vertex-critical with chromatic number 9, maximum degree at most 9 and no 8-clique, w(v) = d(v) - 6, P = max over vertex sets B of w(B) - 2e(B), W = max over independent sets I of w(I). Then P - W is at least 3; so every least division with 7 + 1 colours has at least three edges inside the 1-colour side with both ends of degree 9. Supporting notes: docs/CLIQUE_HIGHS.md (for r = 5, 6, 7 a graph of maximum degree r+1 whose degree-(r+1) vertices are pairwise adjacent is r-colourable unless it contains K_{r+1}; a proof by degree-lists without search), docs/SMALL_WITNESSES.md, docs/EXCHANGE_BOUNDARY.md (local lemma).",
+  "depends": [],
+  "files": [
+   "docs/GAP_TWO.md",
+   "docs/CLIQUE_HIGHS.md",
+   "docs/SMALL_WITNESSES.md",
+   "docs/EXCHANGE_BOUNDARY.md",
+   "docs/SEVERAL_BLOCKS.md",
+   "docs/THREE_PARTICIPANTS.md",
+   "docs/LARGE_BOUNDARY.md",
+   "research/check_gap_two.py",
+   "research/check_several_blocks.py",
+   "research/check_small_witnesses.py"
+  ],
+  "source": "Another model, 2026-12-22, building on sections 47-48. First-pass check by this project the same day: GAP_TWO.md read line by line, the local lemma, SMALL_WITNESSES.md and the r = 7 case of CLIQUE_HIGHS.md read in full, integer tables and arithmetic recomputed independently on the linked computer; no error found.",
+  "notes": "Not in Lean, so not proved under the owner's rule. One pass, not an independent referee. Not checked: the r = 4, 5, 6 cases of CLIQUE_HIGHS.md; the older route (SEVERAL_BLOCKS sections 6-8, LARGE_BOUNDARY, second half of THREE_PARTICIPANTS), which GAP_TWO.md no longer uses; the quoted theorems (refined Kostochka-Yancey, Gallai's join theorem, Brooks, Cranston-Rabern on claw-free graphs) against their papers. Does not settle three or more such edges, nor the case with an 8-clique."
  }
 ]
