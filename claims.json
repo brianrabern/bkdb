@@ -2807,5 +2807,16 @@
   ],
   "source": "Section 44 of docs/TOWARD_BK9.md, 2026-12-22. Test on the linked computer, 1.0 s.",
   "notes": ""
+ },
+ {
+  "slug": "candidate-proof-A353-v2-first-pass",
+  "status": "computed",
+  "statement": "First-pass check of Chris's 61-page prose candidate proof of BK at maximum degree 9 (A353 v2, 22 Dec 2026). Not in Lean, so not proved under the rule of evidence. No breaking error found; not verified. Computed checks that passed: coefficient claim of I.1 for clique orders 4-7; lemma IX.1 on all 149 5-Ore graphs with excess <= 1 up to order 17; Ore descent XII.4 on the 30 5-Ore graphs of maximum degree 5 up to order 17; order bound of XV.4 (none at order 21); 17,730 random instances for chapter X. One inaccuracy: XV.4 counts two graphs at orders 13 and 17 where there are three. Chapters IV-VIII and XIII-XV not checked.",
+  "depends": [],
+  "files": [
+   "docs/TOWARD_BK9.md"
+  ],
+  "source": "Section 45 of docs/TOWARD_BK9.md, 2026-12-22. Enumerations on the linked computer.",
+  "notes": "The document itself is not in the repository."
  }
 ]

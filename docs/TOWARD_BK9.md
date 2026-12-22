@@ -2634,3 +2634,48 @@ argument.
 - 7-cliques: every vertex in a 7-clique (Theorem U) → one vertex outside (open; the margin in Theorem H is
   zero, so the transversal repair of (c) is not available for parts of 7) → general (Goal B).
 
+## 45. First-pass check of a candidate proof from Chris (22 December, 12:10 PST)
+
+Document: "The Borodin–Kostochka conjecture at maximum degree nine. Candidate proof for scrutiny · A353 v2 ·
+22 December 2026", 61 pages, prose, received as a PDF (not in this repository; no branch pushed). Strategy:
+split V into two sides without 5-clique and show each is 4-colourable; minimise a cost on partial
+partitions; a recurrence argument on exchanges forces a 5-critical "witness" of maximum degree 5 on one
+side; Kostochka–Yancey then gives two cases, non-Ore (excluded by a "static theorem", chapters IX–XI) and
+Ore (reduced to graphs built from K5 by "low splits" of order at most 17, excluded in XV).
+
+**Status under the rule of evidence: not proved.** It is not in Lean. I did not find an error that breaks it,
+and I did not verify it. What was done:
+
+Checked and found correct.
+- I–II against Lean: "one contact at an eight" is `le_one_of_eight`; "at most three at an eight" is
+  `le_three_of_eight`. Re-derived by hand: K6 with three independent completions; a 7-clique with two
+  non-adjacent completions; "a vertex missing two members of a clique sees at most three of it".
+- I §1, the coefficient claim: computed the coefficient of the stated monomial in the graph polynomial for
+  clique orders 4–7; it is ±1 for non-adjacent tips and ±2 for adjacent tips, non-zero as claimed; at order
+  4 the list sizes fit only in the adjacent case, as the text says.
+- IX §1 (four-cliques in 5-Ore graphs): enumerated all 5-Ore graphs up to order 17 (2, 23, 549 at orders 9,
+  13, 17); the lemma holds on all 149 with excess at most 1.
+- XII §4 (Ore descent): of the 30 5-Ore graphs of maximum degree 5 up to order 17, the 7 that are not
+  low-split graphs never satisfy the section's hypothesis.
+- XV §4 (order bound): low-split graphs whose degree-5 vertices induce disjoint cliques of order at most 3
+  exist at orders 9, 13, 17 and not at 21.
+- X (pure eight groups), weak evidence only: 17,730 random graphs of the stated shape, all 4-colourable.
+- III §4: the Kostochka–Yancey constants for k = 5 (p = 5 for Ore, p ≤ 2 otherwise) are right.
+- VII §4 (combining two histories into an 8-colouring): read step by step; no gap found at the level at which
+  it is written, given the properties it cites from earlier sections.
+
+One inaccuracy found (not a break as far as I can see).
+- XV §4 speaks of "both order-seventeen graphs" and of one "other" shape at order 13. There are three graphs
+  at order 13 and three at order 17. The third graph at 17 has each of the two leftover lows adjacent to
+  three highs from three different pairs; the sentence "each node with its two high members and the
+  completing low gives a complete seven" does not apply to it. The inputs listed in XV §1 seem to exclude it
+  in one line (the mate of the high would get a sixth neighbour on its side), but the text does not say so.
+
+Not checked. Chapters IV–VIII and XIII–XV: the cost function, labels, permissions, terminal components of
+the state graph, the "cap", the matching of terminal pairs and the slot assignment. About 35 pages in which
+each step relies on invariants set up earlier. They are statements about a minimum counterexample, so they
+cannot be tested on examples; only a line-by-line check or a formalisation can settle them. The static
+theorem (IX–XI) is unconditional and self-contained and was tested only at random.
+
+Checks were run on the linked computer; the scripts are in the session, not yet in `research/`.
+
