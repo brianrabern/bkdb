@@ -37,11 +37,12 @@ k-clique, then G has a proper colouring with k − 1 colours.
    (Lemma G, from 8)
 10. Over all reachable partitions, every vertex that can change sides lies in at most one terminal pair.
     (Lemma H)
-11. Forbid a set of vertices that blocks every terminal pair, and pass to a reachable partition with the
-    fewest forbidden vertices on H. Its witness, after contracting the triangles that cannot move, has
-    5 or 9 vertices. (Lemma I, from 10 by Hall's theorem)
-12. Neither is possible: 5 vertices would be K5, and the graph on 9 vertices is O5, excluded by the
-    blocking. (Lemma J) This contradicts 5.
+11. Reserve candidates to exclude marks on terminal triangles. Orient the remaining pairs twice and
+    exchange moving highs for cheaper vacant candidates until the weight stops decreasing. At this
+    state the witness, after the protected contractions, has 5 or 9 vertices. (Lemma I, from 10 and
+    the local geometry, [two-pass proof](TWO_PASSES.md))
+12. An unmarked five would be K5. Exclude marked fives and both kinds of nine by the display and
+    exchange tests at the same state. (Lemma J) This contradicts 5.
 13. So no graph as in 1 exists. (1–12)
 
 *Part II: from k to k + 1, for k ≥ 9.*
@@ -69,7 +70,7 @@ k-clique, then G has a proper colouring with k − 1 colours.
 | F | Line 8.3. | extends Kostochka–Rabern–Stiebitz from independent highs to highs in cliques | yes (`Static.impossible`), 7,810 lines | [Candidate paper proof](STATIC_SHORT.md) using colour swaps across a cut. [Seven static graphs](SEVEN_STATIC_GRAPHS.md) remain before the non-Ore assumption. |
 | G | A 5-Ore graph of maximum degree 5 with the structure of line 7 comes from K5 by low splits. | Ore compositions; the first split is O5 | yes (`witness_descent`) | [Three paragraphs](STATIC_SHORT.md#lemma-g-in-three-paragraphs) for the graph conclusion, including the protected four-cycle hypothesis. |
 | H | Line 10. | new | yes (`partner_unique`) | No. |
-| I | Line 11. | new | yes (`display_inputs`, `exists_small`) | No. |
+| I | Line 11. | new | yes (`display_inputs`, `exists_small`) | [Two orientations](TWO_PASSES.md) replace the Hall assignment. Standalone Lean check of the orientation and local count. |
 | J | Line 12. | the graphs are those of Kostochka–Rabern–Stiebitz | yes (`MovingFamily.no_solution`) | No. |
 | K | Line 15. | Rabern, J. Graph Theory 2011 (after Kostochka) | yes (`Hit.hitting`), 421 lines | Yes: lines 15.1 to 15.5. |
 | T | If every element has at most two conflicts and every part has at least 8 elements, one element can be chosen from each part without conflicts. | ours; replaces Haxell's theorem | yes (`Transversal.independent_transversal`), 358 lines | Yes: three matchings, then halve three times (`BRIDGE.md` §4). |
@@ -86,5 +87,5 @@ Lines 16 and 17 are in Lean (`Bridge.step`).
    `HIGH_CLIQUES.md` and checked by exhaustive search for at most six highs. It is reduced there to
    3-connected graphs and proved when the cliques of highs have at most two vertices (argued, not in Lean).
 4. Lemmas A to D and H to J are where the length is (about 28,400 of 47,740 lines; F and G take another 15,300). The skeleton is short
-   because their statements are short; their proofs are not. A Book proof needs a reason why the stuck
-   side's witness cannot be an Ore graph that does not go through the matching.
+   because their statements are short; their proofs are not. A Book proof needs a shorter geometric explanation of partner uniqueness and the last
+   marked and unmarked cases. The two-pass argument removes Hall from the assignment, retaining Lemma H.
