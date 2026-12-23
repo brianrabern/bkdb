@@ -29,7 +29,8 @@ found no evidence that any agent had seen the preprint before we completed the p
 The identifier `2612.33470` first appears in the recorded sessions when Brian Rabern pointed
 the agents to the paper after verification. We regard this as strong evidence of independent discovery.
 
-Wang's proof and our first proof used the same partition potential. Comparing their endgames led to our
+Wang's proof and our first proof use partition potentials of the same form; ours counts only four-cliques
+that lie in a five-clique ([details](docs/WANG_MAP.md)). Comparing their endgames led to our
 **second Lean proof**, completed on 23 December and presented in the paper above.
 Wang's reverse trials and representative count helped us simplify our treatment of the exceptional
 nine-vertex graph. In the other direction, our [first-return cut and path arguments](proofs/book/three-edges.pdf)
