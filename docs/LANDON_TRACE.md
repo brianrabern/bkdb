@@ -42,3 +42,25 @@ theorem that did not exist yet, one new idea about the two sides, and a long cas
 lemmas re-prove, for k = 9, results of arXiv 1203.5380 (Lemma 2.10, Corollary 2.11, Lemma 3.3 and the triangle
 statement). A
 general Lean proof of Lemma 3.3 and Lemma 2.10 would replace these case by case arguments.
+
+## 5. The dissertation, chapter by chapter
+
+L. Rabern, *Coloring graphs from almost maximum degree sized palettes*, Arizona State University, 2013
+(copy: landon.github.io/graphdata/Papers/main_fancy.pdf). Read through a text extraction, chapters 3 to 8;
+some formulas were garbled and are marked "as read". Numbers are the dissertation's.
+
+| Dissertation | What it says | Where the proof uses the idea |
+|---|---|---|
+| Ch. 3 "Doing the vertex shuffle", Thm 3.1.8 | Partition into parts with budgets r_i; minimise f = Σ(edges inside V_i − r_i·|V_i|), then the number of bad components. A bad component is a clique on r_i + 1 vertices. Moving a vertex keeps f, creates a new bad component, and since the graph is finite a component must recur; the recurrence forces a rigid clique structure. | Line 4 and the engine of lines 5–6: cost-preserving moves, the 5-clique created by an insertion, and the passage to a recurrent (terminal) set of states. |
+| Ch. 3, Cor. 3.1.13 and Thm 3.1.4; the graphs O_n | A vertex-critical graph with χ ≥ Δ + 1 − p whose high vertices have small cliques is K_χ or O5. For χ ≥ Δ = 5 with independent highs: K_χ or O5. As read, for χ = Δ = 9 the bound is "no 4-clique among the degree-9 vertices". | Line 7 (highs of the witness lie in cliques) and the end of line 9 (orders 5 and 9, that is K5 and O5). |
+| Ch. 4, §4.1.1–4.1.3, Lemma 4.2.2 | "A simple proof of Kostochka's first stage", Haxell's independent transversals, the hitting lemma for ω ≥ (3/4)(Δ + 1), and the reduction: it suffices that no counterexample exists at 9. | The bridge. Section 3 of `BRIDGE.md` is this chapter specialised; formalising §4.1 would remove the hypothesis. |
+| Ch. 5, Lemma 5.3.24, Cor. 5.3.25, Lemma 5.3.29 | K_t joined to three independent vertices can be coloured from lists of size degree − 1 exactly when t ≥ 6; the full list of exceptions for t ≥ 4 and for t = 3. | Line 2: `no_K6_join_three`; the exceptions are the cases the proof handles by hand (5-clique with three tips, 4-clique with two). |
+| Ch. 7 "Mules", Def. 7.1.2–7.1.3 | Child order; a counterexample with fewest vertices and then most edges is a mule. | Line 1: `Mule`, `ChildMinimal`, `exists_mule`. |
+| Ch. 7, Lemmas 7.2.3–7.2.4, 7.2.9, Cor. 7.2.10 | No K_k minus an edge; no K_r joined to (K1 + K_{k−r−1}); a vertex outside a (k − 1)-clique has at most one neighbour in it. | Line 2: `no_K9_minus_edge`, `eight_clique`. |
+| Ch. 7, Lemma 7.2.17, Conj. 7.0.10–7.0.11 | For k ≥ 7 the only k-mules containing K3 joined to k − 3 independent vertices are three small exceptions with k ≤ 8; hence the conjecture is equivalent to its K3-join form at Δ = 9. | Line 2, the triangle bound: `no_K3_join_six`, `no_K3_join_seven`. |
+
+Not used by the proof: the low-vertex results of §7.2.3, the independence-number results of §7.2.4, the
+recolouring technique and the reduction to irregular graphs of Ch. 8, the probabilistic Ch. 9.
+
+Not in the dissertation: the Kostochka–Yancey bound, exchanges on two sides that commute, the matching of
+terminal pairs, the final assignment.
