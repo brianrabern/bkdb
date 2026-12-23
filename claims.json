@@ -3340,5 +3340,23 @@
    "proofs/sharp-independence/Audit.lean",
    "research/check_independence_gap.py"
   ]
+ },
+ {
+  "slug": "weighted-gap-classification",
+  "status": "proved",
+  "statement": "For g >= 1 and D >= 6g+3, the bound w(V) <= (D-g) max w(I) for arbitrary nonnegative weights holds for all graphs with degree cap D and clique cap D-g iff g = 1. The fractional colouring version has the same range. For D >= 9 the universal fractional ceiling bound max(omega, ceil((5D+3)/6)) holds iff D <= 14.",
+  "depends": [
+   "BK-all-degrees"
+  ],
+  "source": "docs/FRACTIONAL_GAP.md",
+  "proof": "BK9.WeightedGap.weighted_iff, fractional_iff and ceiling_iff. BK supplies the gap-one direction. The examples have fractional cost D-g+floor((g+1)/3)/2 and a regular construction gives the same lower bound. The obstruction and regular_obstruction theorems passed Lean kernel, Lean4Lean and Nanoda replay independently of BK.",
+  "files": [
+   "docs/FRACTIONAL_GAP.md",
+   "proofs/bk9-core/FractionalGap.lean",
+   "proofs/bk9-core/FractionalGap/Examples.lean",
+   "proofs/bk9-core/FractionalGap/Regular.lean",
+   "proofs/bk9-core/verify-gap.sh",
+   "proofs/bk9-core/Audit.lean"
+  ]
  }
 ]

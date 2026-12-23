@@ -1,3 +1,4 @@
+import FractionalGap
 import BorodinKostochka
 import AllDegrees
 import SmallCliquesOre
@@ -56,3 +57,18 @@ example (k : ℕ) (hk : 9 ≤ k) (V : Type) [Fintype V] [DecidableEq V] (G : _ro
 #check @BK9.colour_class_iff
 #print axioms BK9.colour_class_iff
 #print axioms BK9.monochromatic_extension
+
+-- Positive at gap one, explicit counterexamples at every larger gap.
+#check @BK9.WeightedGap.weighted_iff
+#check @BK9.WeightedGap.fractional_iff
+#check @BK9.WeightedGap.ceiling_iff
+#print axioms BK9.WeightedGap.weighted_iff
+#print axioms BK9.WeightedGap.fractional_iff
+#print axioms BK9.WeightedGap.ceiling_iff
+#print axioms BK9.WeightedGap.obstruction
+#print axioms BK9.WeightedGap.regular_obstruction
+
+example (c : ℝ) : BK9.WeightedGap.Cover (BK9.WeightedGap.exampleGraph 15 2) c ↔
+    27 / 2 ≤ c := by
+  rw [(BK9.WeightedGap.obstruction (D := 15) (g := 2) le_rfl le_rfl).2.2.2.2.2]
+  norm_num

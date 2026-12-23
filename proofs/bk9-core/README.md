@@ -63,3 +63,10 @@ is 5-Ore. It is not used by the proof of the main theorem; it is a first case of
 `docs/HIGH_CLIQUES.md`. Checked in Konigsberg run 51250010134 on bkdb `ad83561` (19,680 jobs, audit, standard
 axioms). With these files the package has 613 Lean files.
 
+## Weighted and fractional gap bounds
+
+[FractionalGap.lean](FractionalGap.lean) proves that the weighted and
+fractional versions of the 5/6 independence theorem hold universally
+exactly at gap one. [The proof note](../../docs/FRACTIONAL_GAP.md)
+gives the counterexamples and their fractional costs. Run `bash verify-gap.sh`
+to replay the two negative results independently of BK.

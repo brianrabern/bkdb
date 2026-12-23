@@ -1,6 +1,6 @@
 name = "BorodinKostochka"
 version = "1.0.0"
-defaultTargets = ["BorodinKostochka", "AllDegrees", "SmallCliquesOre"]
+defaultTargets = ["BorodinKostochka", "AllDegrees", "SmallCliquesOre", "FractionalGap"]
 allowNonModules = true
 
 [[require]]
@@ -639,3 +639,6 @@ name = "SmallCliques"
 
 [[lean_lib]]
 name = "SmallCliquesOre"
+
+[[lean_lib]]
+name = "FractionalGap"

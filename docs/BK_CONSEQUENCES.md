@@ -79,8 +79,8 @@ $\omega\ge\lceil(5D+3)/6\rceil$. This is an unweighted result.
 [Cranston–Rabern conjecture](https://arxiv.org/pdf/1404.6550)
 for the chromatic number of vertex-transitive graphs. Here the graph
 is arbitrary. The conclusion controls the size of an independent set.
-It gives neither a partition into that many independent sets nor a
-bound for arbitrary vertex weights.
+The [weighted and fractional versions](FRACTIONAL_GAP.md) fail for every
+gap from two on, even in regular graphs.
 
 **Sharpness.** $K_{D-g}$ gives equality (`BK9.gap_equality`).
 At $D=6g+2$ take $C_5[K_{2g+1}]$. It is $D$-regular with clique number
