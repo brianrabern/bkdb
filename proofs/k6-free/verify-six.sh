@@ -32,6 +32,14 @@ lake env leanexport Six -- \
   BK9.Six.Trace.different \
   BK9.Six.Trace.four_roles \
   BK9.Six.Trace.no_third \
+  BK9.Six.Trace.fork \
+  BK9.Six.Fork.pattern \
+  BK9.Six.Fork.chains \
+  BK9.Six.Trace.contact \
+  BK9.Six.Trace.separate \
+  BK9.Six.Trace.first_departure \
+  BK9.Six.Trace.final_contact \
+  BK9.Six.Example19.witness \
   BK9.Six.forced_colour \
   BK9.Six.Family.unique \
   BK9.Six.Family.matching \
@@ -84,6 +92,14 @@ cat > "$tmp/nanoda.json" <<'JSON'
     "BK9.Six.Trace.different",
     "BK9.Six.Trace.four_roles",
     "BK9.Six.Trace.no_third",
+    "BK9.Six.Trace.fork",
+    "BK9.Six.Fork.pattern",
+    "BK9.Six.Fork.chains",
+    "BK9.Six.Trace.contact",
+    "BK9.Six.Trace.separate",
+    "BK9.Six.Trace.first_departure",
+    "BK9.Six.Trace.final_contact",
+    "BK9.Six.Example19.witness",
     "BK9.Six.forced_colour",
     "BK9.Six.Family.unique",
     "BK9.Six.Family.matching",

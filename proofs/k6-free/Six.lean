@@ -1,10 +1,13 @@
 import Six.Exchange
 import Six.Layers
+import Six.Kempe
+import Six.Separation
+import Six.Example19
 
 /-! # Two disjoint sets of promotions in the degree-six problem
 
-See Six.Frame, Six.Density, Six.Track, Six.Joint, Six.Drop, Six.Compare and
-Six.Layers for the structural and numerical consequences.
+See Six.Frame, Six.Density, Six.Track, Six.Joint, Six.Drop, Six.Compare, Six.Layers,
+Six.Fork, Six.Kempe, Six.Separation and Six.Example19 for the structural and numerical consequences.
 These are necessary conditions on a counterexample. The remaining
 three-colouring problem is open in this development.
 -/

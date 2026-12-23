@@ -114,3 +114,12 @@ example {V : Type*} [DecidableEq V] [Fintype V] (G : _root_.SimpleGraph V)
 #print axioms BK9.Six.Family.twin_four
 #print axioms BK9.Six.Family.layer_sub
 #print axioms BK9.Six.five_of_bipartite_layer
+
+#print axioms BK9.Six.Trace.fork
+#print axioms BK9.Six.Fork.pattern
+#print axioms BK9.Six.Fork.chains
+#print axioms BK9.Six.Trace.contact
+#print axioms BK9.Six.Trace.separate
+#print axioms BK9.Six.Trace.first_departure
+#print axioms BK9.Six.Trace.final_contact
+#print axioms BK9.Six.Example19.witness

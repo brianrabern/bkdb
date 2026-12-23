@@ -3571,5 +3571,26 @@
   ],
   "source": "Reading of the preprint's statements against the Lean statements, 2026-12-23; existence of every cited declaration checked by script.",
   "notes": "One reading. Not a verification of the preprint: no lemma of his is stated in Lean in his own terms. The identification of the Lean 'excess' with his H - 3 is a reading of two definitions."
+ },
+ {
+  "slug": "six-disjoint-retained-pairs",
+  "status": "proved",
+  "statement": "For degree-six traces in a triangle-free graph with disjoint retained pairs, any component of the pre-drop bipartite side touching both neighbouring twins that meets the central final critical subset forces a strictly earlier departure of a degree-six retained vertex missing both that component and the original cycle. The local critical subset alone admits disjoint pairs.",
+  "depends": [
+   "six-compare-critical-subsets"
+  ],
+  "files": [
+   "docs/DEGREE_SIX.md",
+   "proofs/k6-free/Six/Fork.lean",
+   "proofs/k6-free/Six/Kempe.lean",
+   "proofs/k6-free/Six/Separation.lean",
+   "proofs/k6-free/Six/Example19.lean",
+   "proofs/k6-free/Six.lean",
+   "proofs/k6-free/SixAudit.lean",
+   "proofs/k6-free/verify-six.sh"
+  ],
+  "proof": "BK9.Six.Trace.fork, Fork.chains, Trace.separate, Trace.first_departure, Trace.final_contact and Example19.witness. A component meeting both twins cannot be rotated while both pairs stay intact. Five two-colour connections are forced locally. A 19-vertex triangle-free four-critical example realizes the local conditions.",
+  "source": "Lean 4.37.0 with Mathlib v4.37.0. Standard axioms only. All three proof replays passed.",
+  "notes": "These are implications given traces and a separate local example. The example does not realize the full exchange histories. The general degree-six case remains open."
  }
 ]

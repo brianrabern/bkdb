@@ -508,6 +508,73 @@ required twins has maximum degree at most one**. If a twin saw two
 others, it would itself be such a $w$ and would have to miss $C$
 (`Family.matching`).
 
+### Disjoint retained pairs
+
+Write $u=t_i$, $v=t_j$, $A=N_i\cap S_p$, $B=N_j\cap S_p$ and suppose
+$A\cap B=\varnothing$. Denote the departing high by $h$. In $S_p$
+the neighbourhoods of $p,u,v$ are respectively $\{u,v,h\}$,
+$\{p\}\cup A$ and $\{p\}\cup B$. Set $H=S_p-\{p,u,v\}$.
+[Trace.fork](../proofs/k6-free/Six/Fork.lean) extracts these data from
+the three runs. The vertices in $A,B$ and $h$ are five distinct vertices
+of $H$.
+
+**A restriction on the order of exchanges.** Consider a component $W$
+of $L_p$ containing a missing neighbour of $u$ and one of $v$. These
+neighbours may coincide. No active path can be such a component
+([Trace.separate](../proofs/k6-free/Six/Separation.lean)). Moreover,
+if a run fixing $C-p$ breaks up $W$, a vertex of $A\cup B$ must
+leave the unrestricted side in a **strictly earlier** exchange.
+
+To see this, stop just before the first departure from $A\cup B$.
+Up to this time $p$ is still present, since it touches the fixed path.
+The twins are present for the same reason. Each sees its two retained
+neighbours and $p$, and cannot be high by the fixed-path argument.
+Suppose a different active path $T$ with root $y$ contains a neighbour
+$q$ of $u$. Rotating $y$ out and $q$ in would make $u$ high unless
+$y$ sees $u$. Hence $y\in A$. The same reasoning for $v$ forces
+$y\in B$ if $T$ meets both neighbourhoods. The contradiction shows
+that every such rotation preserves $W$, including the rotation at the
+first departure itself. See `Trace.contact` and `Trace.first_departure`.
+
+In particular, if $W$ meets $D_p$, it must have been broken up.
+The earlier departing vertex is a **degree-six vertex of $A\cup B$
+with no neighbour on $C$ or in $W$**. Its active path was disjoint
+from $W$, and it missed $C-p$ by the rule for the run. It misses $p$
+by triangle-freeness. Thus if no retained vertex has these properties,
+$W$ is disjoint from $D_p$ (`Trace.final_contact`). This applies in
+particular when all four retained vertices have degree at most five.
+
+**Five forced two-colour connections.** Criticality gives a
+three-colouring of $H$. In every such colouring choose a colour
+missing from $A$ for $u$ and one missing from $B$ for $v$. Together
+with the colour of $h$ they must exhaust the palette, or we could
+colour $p$. Since this holds for every choice, each pair uses two
+colours, with only the colour of $h$ in common. Label the vertices
+$A=\{a,b\}$, $B=\{c,d\}$ so that $h,a,c$ have colour $X$, $b$
+has colour $Y$ and $d$ has colour $Z$.
+
+| Connected in $H$ | Allowed colours | Failure would allow a swap that |
+|---|---|---|
+| $h,a$ | $X,Z$ | gives $h$ a colour missing from $A$ |
+| $a,b$ | $X,Y$ | makes $A$ monochromatic |
+| $b,d$ | $Y,Z$ | gives both pairs a second common colour |
+| $c,d$ | $X,Z$ | makes $B$ monochromatic |
+| $h,c$ | $X,Y$ | gives $h$ a colour missing from $B$ |
+
+The paths may intersect. [Fork.chains](../proofs/k6-free/Six/Kempe.lean)
+uses one component swap per row and makes no disjointness assumption
+on the paths.
+
+**The local conditions are consistent.**
+[Example19.witness](../proofs/k6-free/Six/Example19.lean) gives a
+triangle-free vertex-critical four-chromatic graph of maximum degree
+four with $p,u,v,h=0,1,2,3$ respectively and pairs $\{4,5\}$ and
+$\{6,7\}$. All five boundary vertices are independent and have degree
+four. Lean checks a colouring after every single vertex deletion and
+rules out a three-colouring of the full graph by branching on colours.
+This witnesses the local configuration in $S_p$ only. It provides
+neither the surrounding partitions nor any of the three runs.
+
 ## A bipartiteness test
 
 Let $H$ be the subgraph induced by the degree-six vertices of $G$.
@@ -528,7 +595,9 @@ of the split above.
 
 ### Remaining gap
 
-The comparisons exclude several patterns of overlap but still allow
-the two retained pairs to be disjoint. Even when they intersect, the
-shared vertex can lie on the bipartite side before the fall. The
-argument does not rule out all the run families in `trace_family`.
+For disjoint retained pairs we have no argument forcing a component
+meeting both missing pairs to enter the final critical subset before
+a retained vertex can depart. The local example shows why the
+critical subset alone cannot exclude this case. For intersecting
+pairs the shared vertex may still lie on the bipartite side before
+the fall. The general degree-six case remains open.
