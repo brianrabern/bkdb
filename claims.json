@@ -3557,5 +3557,19 @@
   "proof": "BK9.Six.trace_family, Trace.split, Trace.four_roles, Family.matching, Family.layer_sub and five_of_bipartite_layer. Record the critical subset before the drop and at each final twin. The split across adjacent runs is two and two. The odd cycle survives one degree filtering round.",
   "source": "Lean 4.37.0 with Mathlib v4.37.0. Only standard axioms. All three proof replays passed.",
   "notes": "The run comparisons are unconditional given a terminal critical high edge. The colouring implication uses DensityFour explicitly. The general degree-six case remains open here."
+ },
+ {
+  "slug": "wang-lemma-map",
+  "status": "evidence",
+  "statement": "A first-pass table from the numbered results of Wang's preprint (arXiv:2612.33470v1) to declarations in the two Lean proofs. Graded A (same statement), B (close), C (same role, different argument) or not matched. In particular: the content of his Lemma 3.4, including bound (5) on the five marginals, has a counterpart in the first proof (charge_formula; multiple_six, multiple_release_iff, Primary.multiple_exchange; Primary.second_release; Primary.nonoverlap); the charging argument of his Lemma 8.4 has no counterpart, and its conclusion is proved by a different argument in the second proof (separate in proofs/book/Exchanges.lean).",
+  "depends": [
+   "wang-preprint-2612-33470",
+   "book-proof-lean"
+  ],
+  "files": [
+   "docs/WANG_MAP.md"
+  ],
+  "source": "Reading of the preprint's statements against the Lean statements, 2026-12-23; existence of every cited declaration checked by script.",
+  "notes": "One reading. Not a verification of the preprint: no lemma of his is stated in Lean in his own terms. The identification of the Lean 'excess' with his H - 3 is a reading of two definitions."
  }
 ]

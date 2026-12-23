@@ -12,6 +12,7 @@
 | [EXTERNAL_K6.md](EXTERNAL_K6.md), [FOR_K6_FREE.md](FOR_K6_FREE.md) | Checks of, and notes on, the K₆ proof in `proofs/k6-free` |
 | [LANDON_TRACE.md](LANDON_TRACE.md) | Landon Rabern's work in the proof |
 | [LITERATURE.md](LITERATURE.md) | What was known and what is new |
+| [WANG_MAP.md](WANG_MAP.md) | Which results of Wang's preprint have a counterpart in the Lean proofs (first pass) |
 
 **A shorter proof (in progress)**
 
