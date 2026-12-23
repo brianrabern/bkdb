@@ -89,7 +89,7 @@ without any local shape hypothesis. [BoardWitness](BoardWitness.lean)
 constructs two qualifying choices for every live high and the
 first-return walk for an active high with the specified slack set.
 
-## Exact remaining input
+## Input to the simultaneous board
 
 [ThreeEdges.from_witnesses](WitnessBoard.lean) proves
 `WitnessInput → ∀ k, 9 ≤ k → Bridge.BKat k`. The hypothesis asks for
@@ -106,4 +106,5 @@ one of the following for each witness at a sink.
   witness.
 
 The board supplies the actual choices, exchanges, closure and walks.
-The two local alternatives remain open in this shorter Lean proof.
+[Local geometry](LOCAL_GEOMETRY.md) supplies the second alternative
+for every non-Ore witness and narrows the first to the residual Ore cases.

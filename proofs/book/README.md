@@ -69,7 +69,11 @@ It does not invoke Wang’s final conclusion.
 * [`ThreeEdges.from_witnesses`](WitnessBoard.lean) uses `WitnessInput`.
   [The fixed set and the simultaneous board](SIMULTANEOUS.md)
   proves fixed-vertex closure and assembles all rows on one board.
-  The remaining alternatives concern one witness at a time.
+  The alternatives concern one witness at a time.
+* [`ThreeEdges.from_ore`](LocalGeometry.lean) uses `OreInput`.
+  [The local witness argument](LOCAL_GEOMETRY.md) proves the full
+  non-Ore census and reduces the Ore case to order nine and a
+  true-twin obstruction above nine.
 
 ## Reading the new proof
 
@@ -150,11 +154,10 @@ preserves colourability on the opposite side.
   the nine board rules. [`BoardWitness`](BoardWitness.lean) supplies
   the qualifying choices and first-return walks on this board.
 
-[`from_witnesses`](WitnessBoard.lean) now requires only `WitnessInput`.
-For each critical witness at a sink, construct either the Ore geometry
-in [`Terminal`](Walk.lean) or the suppression and census data in
-[`LocalShape`](LocalShape.lean). This last step remains open in the
-shorter proof. See the [precise scope](SIMULTANEOUS.md#exact-remaining-input).
+[`nonOre_shape`](LocalGeometry.lean) now supplies [`LocalShape`](LocalShape.lean)
+for every non-Ore witness, including all choices of the two qualifying
+neighbours. [`from_ore`](LocalGeometry.lean) leaves only the
+[residual Ore cases](LOCAL_GEOMETRY.md#what-remains) at a sink.
 
 ## Checking
 
@@ -164,8 +167,8 @@ root, fetch Mathlib once, then run the script.
     (cd proofs/bk9-core && lake exe cache get)
     proofs/book/check.sh
 
-The script builds the shared dependencies and checks all 78 files
-in a temporary directory. It prints the eight conditional theorem types
+The script builds the shared dependencies and checks all 94 files
+in a temporary directory. It prints the nine conditional theorem types
 and the axiom audits. Only `propext`, `Classical.choice`
 and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)
 also runs with Lean 4.31.0 and only Std.
