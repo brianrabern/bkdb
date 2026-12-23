@@ -66,6 +66,8 @@ for k, it in enumerate(items):
     head = "\n".join(lines)
     body = re.sub(r"/--.*?-/", "", head, flags=re.S).lstrip()
     it["attr"] = body.startswith("@[")
+    # notation, macros and the like generate helper declarations that no term refers to: never delete
+    it["syntax"] = re.match(r"((local|scoped|private)\s+)*(notation|macro|syntax|infix|infixl|infixr|prefix|postfix|elab|macro_rules|elab_rules|declare_syntax_cat|initialize)\b", body) is not None
     it["inst"] = re.match(r"(@\[[^\]]*\]\s*)?((private|protected|noncomputable|scoped|local)\s+)*instance\b", body) is not None
     # prefix lines "omit ... in" etc. directly above the declaration
     a = it["a"]
@@ -129,6 +131,9 @@ while changed:
             if it["attr"] or not it["prefix_ok"]:
                 why["theorem with an attribute or unusual prefix"] += 1
                 add(k); changed = True
+        elif it["syntax"]:
+            why["notation or macro in a module that stays"] += 1
+            add(k); changed = True
         elif it["inst"] or it["attr"] or (it["names"] & seen_tokens):
             why["definition whose name occurs in kept text"] += 1
             add(k); changed = True
