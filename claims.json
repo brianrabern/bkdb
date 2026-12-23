@@ -3279,7 +3279,7 @@
    "proofs/k7-minimum/seven-cliques.tex"
   ],
   "source": "Comparison of the two texts on 2026-12-22; git history of this repository; run list of brianrabern/konigsberg (workflow 'check external K7 proof (minimum order)').",
-  "notes": "Whether A353 drew on the preprint cannot be told from the documents. By the author's account (email, 23 December 2026) the manuscript was public on Zenodo from 20 December 2026, 16:28 UTC. That is before the runner build cited above (21 December, 15:54 UTC), so the only third-party timestamp for the cost in the K7 write-up is later than the preprint; the 19 December date is a git author date, set by the committer. Priority is Wang's. Independence of A353 is the contributors' belief, not something these records show; the agent logs are being checked for any fetch of the preprint."
+  "notes": "Wang posted his proof on 20 December 2026. Brian Rabern reports that the authors learned of it after completing their first Lean proof for all degrees on 22 December (c8d4eef, Konigsberg 51231271713). A353 Part IV at 1428277 already uses the counted-tree potential. The first transversal argument used three matchings. Later changes include the extension count at 0c89599 and the second proof at e3e25de. See docs/WANG_MAP.md for the dated sources. Commit times document the mathematical versions. The account of when the authors learned of the preprint comes from the authors. No conclusion about every agent's retrieval history is inferred from commit timestamps."
  },
  {
   "slug": "high-cliques-at-most-16-vertices",

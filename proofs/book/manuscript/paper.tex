@@ -1,6 +1,6 @@
 % Self-contained source. Run pdflatex twice, or use latexmk -pdf.
 \documentclass[11pt,reqno]{amsart}
-\usepackage[letterpaper,textwidth=6.15in,textheight=8.93in,centering,headsep=16pt]{geometry}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9in,centering,headsep=16pt]{geometry}
 \usepackage{amssymb,microtype,enumitem}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
@@ -27,10 +27,11 @@
 \date{}
 \author{Brian Rabern}
 \author{Chris Vlessis}
-\thanks{We began with Landon Rabern's papers, dissertation and research
-notes on graph coloring. Building on this work and on Hongyang Wang's
-proof, we directed AI agents in the search for a partition proof,
-its formalization in Lean and the preparation of this manuscript.}
+\thanks{Our work grew out of Landon Rabern's papers, dissertation and
+research notes on graph coloring. We directed AI agents in developing
+and formalizing both proofs in Lean and in preparing this manuscript.
+We had completed and verified our first proof of the full conjecture
+before we learned of Hongyang Wang's preprint.}
 \hypersetup{pdfauthor={Brian Rabern and Chris Vlessis},
   pdftitle={A partition proof of the Borodin--Kostochka conjecture}}
 \begin{document}
@@ -51,8 +52,12 @@ to a list coloring problem on eleven vertices.
 \section{Introduction}\label{sec:intro}
 In 1977, Borodin and Kostochka~\cite{BK} conjectured that if
 $\chi(G)\ge\Delta(G)\ge9$, then $G$ contains a $K_{\Delta(G)}$.
-Wang~\cite{Wang} gave a proof. We give a partition proof
-which shares several steps with his.
+On December 22, 2026, we completed a proof of the conjecture
+in Lean~\cite{first}. We then learned that Hongyang Wang had
+posted a proof two days earlier~\cite{Wang}. The two arguments
+use the same partition potential but have different endgames.
+This paper gives our second proof, also verified in Lean~\cite{bkdb}.
+
 It will be convenient to prove the following form.
 
 \begin{theorem}\label{main}
@@ -106,10 +111,14 @@ For the other critical graphs the problem is to choose the two
 neighbors simultaneously. We do this by maximizing the sum of
 the squares of the orders of certain disjoint paths.
 
-The potential and the first exchange rules come from
-Wang~\cite[\S3]{Wang}. We also follow his strategy of separating
-supports, counting representatives of $O_5$ and looking for a first
-return~\cite[\S\S5--7]{Wang}. We give the local coloring
+In comparing the two proofs we found that the cut argument
+above shortens Wang's endgame~\cite[\S\S7--8]{Wang}. In turn,
+his method of counting representatives~\cite[\S6]{Wang} led us
+to a different treatment of $O_5$ in our proof. We combine these
+ideas with a choice of exchange partners that avoids the matching
+argument in~\cite[Theorem 5.5]{Wang}.
+
+We give the local coloring
 arguments and the density bound needed in the proof in
 Appendices~\ref{sec:local} and~\ref{sec:density}, respectively.
 
@@ -217,7 +226,9 @@ so we can remove it and identify the tips by Lemma~\ref{pair}, obtaining a low. 
 removes four vertices and nine edges, preserving $\rho$.
 
 \subsection{A minimum partial partition}
-We use Wang's potential~\cite[(4), Lemmas 3.3 and 3.4]{Wang}.
+We use the potential of our first proof~\cite[Part IV]{A353}.
+The same potential and local exchange rules appear in
+Wang~\cite[(4), Lemmas 3.3 and 3.4]{Wang}.
 The extra unit charged to a tree of fours will allow us to choose
 which vertex to displace when an insertion makes a five.
 Consider disjoint sides $X,Y$ containing no five. Vertices on neither
@@ -1720,7 +1731,9 @@ We give the special case of Rabern's independent set
 lemma~\cite{RabernHit} needed for the reduction of Kostochka~\cite{Kostochka}
 and Catlin~\cite{Catlin}. See Rabern~\cite[Lemma 4.2.2]{Thesis}
 and Cranston and Rabern~\cite[Lemmas 1.6 and 1.9]{CR}. The counting
-argument follows Wang~\cite[\S2.1]{Wang}.
+argument follows Wang~\cite[\S2.1]{Wang}. In our first
+proof~\cite{first} we obtained the required independent
+transversal by three successive halvings.
 
 \begin{lemma}\label{hit}
 Let $m\ge9$ and let $G$ be a graph with $\Delta(G)\le m+1$
@@ -2284,10 +2297,10 @@ $3\rho(H)\le0$, finishing the proof of \eqref{density}.
 \section*{Acknowledgments}
 We owe a particular debt to Landon Rabern's work on vertex
 partitions, list coloring and the structure of minimum
-counterexamples~\cite{Thesis,Notes,CR,CRbig}. Hongyang Wang's
-proof~\cite{Wang} suggested the separation of supports and the
-count of representatives. In Section~\ref{sec:selection} we obtain
-separation by two maximal choices in place of the matching argument.
+counterexamples~\cite{Thesis,Notes,CR,CRbig}. We thank Hongyang
+Wang for his preprint~\cite{Wang}. In particular, his reverse
+trials and color repetitions suggested how to simplify our
+treatment of the terminal triangles.
 
 \subsection*{Formalization} This is the second Lean proof in
 the bkdb project~\cite{bkdb}. The theorem is \texttt{ThreeEdges.book}. The
@@ -2307,9 +2320,14 @@ bkdb contributors, \emph{Three edges are not enough},
 \href{https://github.com/brianrabern/bkdb/tree/e3e25def3e80efa27ac98379c74ecfb4031080b3/proofs/book}{Lean sources, revision \texttt{e3e25de}}
 and \href{https://github.com/brianrabern/bkdb/blob/99f7f6033380631adae60292dc0f50118521f10a/proofs/book/manuscript/book.pdf}{annotated manuscript}.
 
+\bibitem{first}
+B. Rabern and C. Vlessis,
+\href{https://github.com/brianrabern/bkdb/tree/c8d4eef1e4d7485fb934286d2e9fc2df88d08602/proofs/bk9-core}{\emph{Borodin--Kostochka for every degree at least nine}},
+Lean proof, bkdb revision \texttt{c8d4eef}, December 22, 2026.
+
 \bibitem{A353}
 bkdb contributors, \emph{The Borodin--Kostochka conjecture at maximum
-degree nine}, \href{https://github.com/brianrabern/bkdb/blob/e3e25def3e80efa27ac98379c74ecfb4031080b3/proofs/bk9/borodin-kostochka-nine.tex}{A353, version 2}.
+degree nine}, \href{https://github.com/brianrabern/bkdb/blob/14282775d9fd543876f60144c2921e6cb6237d28/proofs/bk9/borodin-kostochka-nine.tex}{A353, version 2}.
 
 \bibitem{BK}
 O.~V. Borodin and A.~V. Kostochka,

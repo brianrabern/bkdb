@@ -5,6 +5,10 @@
 > banner, including the handoff in §0 and the summary in §1, was written while the problem was open
 > and is kept as the record of the search. The dated log near the end is current.
 >
+> **Chronology clarification.** Wang's public posting preceded our first Lean proof.
+> We learned of it only after the proof for every degree at least nine was complete.
+> The [timeline](WANG_MAP.md#timeline) distinguishes the two proofs and the later simplifications.
+>
 > **BK9 in Lean.** [The formal proof](../proofs/bk9/README.md) establishes eight-colourability
 > for every finite simple graph with maximum degree at most nine and no nine-clique.
 > See `BK9` in the [ledger](../claims.json). The earlier milestones and research notes

@@ -47,13 +47,14 @@ The companion \href{skeleton.pdf}{derivation} records the logical dependencies.
 \medskip
 \noindent\smallcap{Provenance}\par
 {\small\noindent
-This is an exposition of the bkdb proof
-\lean{book/BookProof}{ThreeEdges.book}. Hongyang Wang's proof came first.
-We use his ideas of separating supports, counting representatives and
-following returning witnesses. The selection by prescribed vertices,
-the first-return cut and the simultaneous choice of neighbours are
-given here in the form used by the Lean development. Links throughout
-the argument identify the corresponding modules.\par}
+On 22 December 2026 we proved the full conjecture in Lean
+(\href{https://github.com/brianrabern/bkdb/tree/c8d4eef1e4d7485fb934286d2e9fc2df88d08602/proofs/bk9-core}{\texttt{c8d4eef}}).
+Only then did we learn of Hongyang Wang's preprint, posted on
+20 December. Both proofs use the same partition potential.
+Our second Lean proof, \lean{book/BookProof}{ThreeEdges.book},
+combines ideas from Wang's endgame with our first proof.
+A first-return cut shortens the endgame, and balanced prescriptions
+replace the matching step.\par}
 
 \clearpage
 \tableofcontents

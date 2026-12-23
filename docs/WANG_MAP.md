@@ -14,6 +14,20 @@ only in the sense that the same statement, or a statement doing the same job, ha
 certify one of his lemmas as he states it, it has to be stated in Lean in his terms and derived; that has not
 been done for any row.
 
+## Timeline
+
+The authors report that they learned of Wang's preprint **after** completing their first Lean proof of the full conjecture. The dates below distinguish public posting, verification, and the authors' subsequent comparison. Dates for bkdb are Pacific time. The commit links identify the versions of the arguments, including the first version of the higher-degree step.
+
+| Date | Record |
+| --- | --- |
+| 20 December 2026 | Wang posted his manuscript on [Zenodo](https://doi.org/10.5281/zenodo.25456630) at 16:28 UTC and submitted it to [arXiv](https://arxiv.org/abs/2612.33470v1) at 16:43 UTC. The [literature notes](LITERATURE.md) record the times he supplied. |
+| 22 December, 14:20 | Chris Vlessis's [degree-nine Lean proof](https://github.com/brianrabern/bkdb/tree/14282775d9fd543876f60144c2921e6cb6237d28/proofs/bk9) was committed. [A353, Part IV](https://github.com/brianrabern/bkdb/blob/14282775d9fd543876f60144c2921e6cb6237d28/proofs/bk9/borodin-kostochka-nine.tex#L151-L155) already contains the counted-tree potential and five per vacancy. The [independent build](https://github.com/brianrabern/konigsberg/actions/runs/51186527803) was recorded at 14:45. |
+| 22 December, 18:46 | The [unconditional theorem for every k ≥ 9](https://github.com/brianrabern/bkdb/blob/c8d4eef1e4d7485fb934286d2e9fc2df88d08602/proofs/bk9-core/AllDegrees.lean) was committed. The [successful check](https://github.com/brianrabern/konigsberg/actions/runs/51231271713) was recorded at 18:55. The [original transversal proof](https://github.com/brianrabern/bkdb/blob/c8d4eef1e4d7485fb934286d2e9fc2df88d08602/proofs/bk9-core/Transversal.lean) used three matchings and successive halvings. |
+| 22 December, evening | After learning of Wang's paper, we compared the endgames. The [Ore cut](WANG_CUT.md) was committed at 20:33. The [seven-page note](../proofs/book/three-edges.pdf) followed at 21:07. It shortens the endgame using a first-return cut and paths while retaining Wang's partition lemmas. At 21:30 we [simplified the transversal proof](https://github.com/brianrabern/bkdb/commit/0c89599ef4127622a923870f8e09c44d2506cc6c) using Wang's extension count. |
+| 23 December, 07:07 | We completed the [second Lean proof](https://github.com/brianrabern/bkdb/tree/e3e25def3e80efa27ac98379c74ecfb4031080b3/proofs/book). It uses ideas from Wang's reverse trials and representative count, replaces the support matching with [balanced prescriptions](../proofs/book/SUPPORT.md), and treats [the moving nine](../proofs/book/ROTATION.md). The [independent check](https://github.com/brianrabern/konigsberg/actions/runs/51367052048) was recorded at 07:45. |
+
+The table below compares mathematical statements. A match alone does not establish which argument influenced the other. In particular, today's shared Lean files include later simplifications.
+
 **Grades.**
 
 | Grade | Meaning |
@@ -38,7 +52,7 @@ Paths are relative to `proofs/`; `P/` is `bk9-core/Proof/`.
 | Theorem 1.1: Δ ≥ 9 ⇒ χ ≤ max{ω, Δ − 1} | `BK9.Consequences.chromaticNumber_le_max` (`bk9-core/Consequences.lean`) | A | Derived from `BK9.borodin_kostochka` |
 | Statement (1) of §2.1, for every k ≥ 9 | `BK9.borodin_kostochka` (`bk9-core/AllDegrees.lean`); `ThreeEdges.book` (`book/BookProof.lean`) | A | Two proofs |
 | Nine cannot be lowered (Catlin's graph) | `BK9.Sharp.eight_fails` (`bk9-core/Sharp.lean`) | A | Same 15-vertex graph |
-| §2.1: reduction to Δ = 9 | `bk9-core/Bridge.lean`, `Transversal.lean`, `Hitting.lean` | B | Our docstring in `Transversal.lean` says the extension count follows his §2.1; not re-read against it for this table |
+| §2.1: reduction to Δ = 9 | `bk9-core/Bridge.lean`, `Transversal.lean`, `Hitting.lean` | B | The current transversal argument follows §2.1. The verified 22 December version used three matchings, as detailed above. |
 
 ## 2. Section 2: cliques in a minimum counterexample
 

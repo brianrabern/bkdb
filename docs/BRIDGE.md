@@ -1,6 +1,8 @@
 # From maximum degree 9 to every maximum degree at least 9
 
-**Proved in Lean.** The current proof uses the extension count in §4.
+**Proved in Lean.** Our [first verified version](https://github.com/brianrabern/bkdb/blob/c8d4eef1e4d7485fb934286d2e9fc2df88d08602/proofs/bk9-core/Transversal.lean)
+used three matchings and successive halvings. After learning of Wang's preprint, we simplified
+this step with his extension count, now in §4. See the [timeline](WANG_MAP.md#timeline).
 
 ## 1. The theorems
 

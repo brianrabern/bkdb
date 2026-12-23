@@ -18,16 +18,20 @@ on eleven vertices.
 
 ## How the proof came about
 
-We began with [Landon Rabern's papers, dissertation and research notes](docs/LANDON_TRACE.md).
-We directed AI agents in the search for the proofs, their formalisation in Lean and the
-preparation of the paper. The bkdb repository also preserves the [research record](docs/STATUS.md)
-and [graph data](docs/DATABASE.md).
+Our work grew out of [Landon Rabern's papers, dissertation and research notes](docs/LANDON_TRACE.md).
+We directed AI agents in developing and formalising both proofs and preparing the manuscript.
 
-Hongyang Wang's proof came first. It has been public since 20 December 2026 on
-[Zenodo, doi:10.5281/zenodo.25456630](https://doi.org/10.5281/zenodo.25456630) (posted 16:28 UTC) and
-[arXiv:2612.33470](https://arxiv.org/abs/2612.33470) (submitted 16:43 UTC).
-Our partition proof builds on his potential, separation of supports and count of representatives.
-The [comparison with Wang's preprint](docs/WANG_MAP.md) traces these ideas through both Lean proofs.
+On 22 December 2026 we completed and checked our [first Lean proof of the full conjecture](https://github.com/brianrabern/bkdb/tree/c8d4eef1e4d7485fb934286d2e9fc2df88d08602/proofs/bk9-core).
+**Only after that verification did we learn of Hongyang Wang's preprint**, which he had posted on
+[Zenodo](https://doi.org/10.5281/zenodo.25456630) and submitted to [arXiv](https://arxiv.org/abs/2612.33470v1) on 20 December.
+Comparing the arguments, we found the same partition potential in both.
+
+The paper above presents our **second Lean proof**, completed on 23 December.
+Wang's reverse trials and representative count helped us simplify our treatment of the exceptional
+nine-vertex graph. In the other direction, our [first-return cut and path arguments](proofs/book/three-edges.pdf)
+shorten Wang's endgame. The full paper also [replaces the matching step](proofs/book/SUPPORT.md).
+
+[Timeline and checked revisions](docs/WANG_MAP.md#timeline) · [Research log](docs/STATUS.md) · [Graph data](docs/DATABASE.md)
 
 ## Check the partition proof
 

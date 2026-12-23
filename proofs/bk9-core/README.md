@@ -38,7 +38,9 @@ the package has 611 Lean files.
 
 ## Simplifications shared with the three-edge proof
 
-The [extension count](Transversal.lean) now proves the transversal lemma by deleting one
+After the first proof was checked we learned of Wang's preprint and simplified this step
+using his [extension count, §2.1](https://arxiv.org/pdf/2612.33470v1). See the
+[timeline](../../docs/WANG_MAP.md#timeline). The [current proof](Transversal.lean) deletes one
 representative at a time. It replaces the three successive matching arguments in the
 higher-degree step. The [kernel bound](Proof/KernelBound.lean) now proves
 `e(A,B) < |A| + 2|B|` when A consists of lows and B of highs of degree five, at least
@@ -47,7 +49,8 @@ density proof and the [new count](../book/Count.lean).
 
 The full package and `Audit.lean` passed locally on Lean 4.37.0 after these changes.
 `BK9.borodin_kostochka` still uses the original partition argument for nine.
-The [new endgame](../book/) has a separate, conditional theorem.
+The [second proof](../book/) now proves the full theorem as `ThreeEdges.book`.
+The earlier [seven-page note](../book/three-edges.pdf) has a conditional Lean counterpart.
 
 ## Added here: small cliques of highs
 

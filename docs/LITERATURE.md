@@ -32,7 +32,8 @@ ten searches, which is weak evidence of absence.
   for Δ ≥ 9, on paper. Zenodo doi:10.5281/zenodo.25456630, posted 20 December 2026 at 16:28 UTC, and
   arXiv 2612.33470, submitted the same day at 16:43 UTC (both times as given by the author in an email of
   23 December 2026; the Zenodo record was not opened by us). It predates the Lean proof in this repository,
-  which compiled on 22 December 2026. Read once in full by us; not refereed. See claims
+  which compiled on 22 December 2026. We learned of the preprint only after completing that proof.
+  We then drew on Wang's endgame in the second proof. See the [timeline](WANG_MAP.md#timeline) and claims
   `wang-preprint-2612-33470` and `bk9-and-wang-same-architecture`.
 * Not found: any K6 at Δ = 9, any K_{Δ−3} at Δ = 11 or 12, any use of a part with r = 2 in a Mozhan partition
   for this purpose.

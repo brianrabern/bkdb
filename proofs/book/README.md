@@ -13,6 +13,10 @@ It uses the shared local lemmas and higher-degree reduction in
 [`bk9-core`](../bk9-core/README.md). The audit rejects imports of the
 previous proof of BK and checks the axioms.
 
+We learned of Hongyang Wang's preprint after completing the first Lean proof for every
+degree at least nine. This second proof combines ideas from his endgame with ours.
+See the [timeline and source revisions](../../docs/WANG_MAP.md#timeline).
+
 For the last step, [free the two tips](STATIONARY.md) of a stationary
 nine. Count all the tips that can appear, according to their exchange
 labels and according to the seven fixed vertices of their nines.
