@@ -289,3 +289,24 @@ His Lemma 6.2 combines the first two: a non-Ore graph of the class has a high cl
 highs that are not endpoints of a detachable four-clique. He does not claim the conjecture of §2 and does
 not need it. The conjecture stays open.
 
+## 12. What the conjecture would remove from the proof (argued, one reading, 22 December 2026, 23:00 PST)
+
+In Wang's setting every witness satisfies the hypotheses of the conjecture of §2.
+
+* The highs of a witness induce disjoint cliques of order at most four (his Theorem 5.5).
+* The 4-clique condition holds. Let P be four highs forming a clique. They are a group with common support Q,
+  and by his Lemma 7.5 the support class D has order 8, with D ∩ Y = Q, so D meets the witness's side in
+  exactly P, and every member of P is universal in D. A vertex z of the side outside P is therefore outside D.
+  If D is an eight-clique, z has at most one neighbour in it (his Lemma 2.4). Otherwise D is a core with
+  independent tips, P lies in the core, and z has at most 9 − 8 = 1 neighbour in D (his Lemma 2.8).
+
+So if the conjecture holds, every witness is 5-Ore, and the proof ends with the exclusion of Ore witnesses
+(his Theorem 7.7, or the first-return cut of `proofs/book`). All of his §8 (the kernel inequality, domains and
+spares, the charging argument, the final colouring) and pages 4 to 6 of the seven-page note would not be needed.
+
+This is the strongest reason to settle the conjecture. It is a statement about 5-critical graphs alone, with
+no partition in it. Status as before: true for at most six highs and for eight highs on at most 16 vertices
+(§3, §9); the cases of cliques of one or two highs are proved (§6, in Lean); open in general, and it may fail
+at large orders. If it fails in general, a weaker form that adds what a witness also satisfies (a releasable
+low sees exactly one whole high clique; fixed lows use all their edges) may still hold and would serve as well.
+
