@@ -25,7 +25,8 @@ On 22 December 2026 we completed and checked our [first Lean proof of the full c
 **Only after that verification did we learn of Hongyang Wang's preprint**, which he had posted on
 [Zenodo](https://doi.org/10.5281/zenodo.25456630) and submitted to [arXiv](https://arxiv.org/abs/2612.33470v1) on 20 December.
 Our [review of the project files and 648 recorded Codex and Claude session files](docs/WANG_MAP.md#review-of-the-agent-logs)
-found no evidence that any agent had seen the preprint before we completed the proof.
+covered all project sessions, including Chris Vlessis's degree-nine work. We found no evidence
+in these records that any agent had seen the preprint before we completed the proof.
 The identifier `2612.33470` first appears in the recorded sessions when Brian Rabern pointed
 the agents to the paper after verification. We regard this as strong evidence of independent discovery.
 

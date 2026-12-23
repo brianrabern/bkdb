@@ -36,8 +36,9 @@ The second proof deliberately draws on Wang's endgame.
 ### What the authors checked
 
 Brian Rabern reports that the authors searched the project files, research notes, Lean sources and
-**648 recorded Codex and Claude session files**. They found no evidence that any agent had seen
-Wang's paper before the first proof was complete.
+**648 recorded Codex and Claude session files**. He confirms that the review covered all project
+sessions, including Chris Vlessis's agent sessions for the degree-nine proof. The authors found
+no evidence in these records that any agent had seen Wang's paper before the first proof was complete.
 
 * On 22 December, research agents A and C explicitly searched for recent proofs of the
   Borodin–Kostochka conjecture. Brian inspected the results returned to both agents.
