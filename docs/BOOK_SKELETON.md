@@ -80,7 +80,8 @@ Lines 16 and 17 are in Lean (`Bridge.step`).
 
 1. ~~Lemma K in Lean.~~ Done on 22 December: the claim is now proved in Lean for every k ≥ 9 (`BK9.borodin_kostochka`).
 2. Lemma A from one list-colouring lemma.
-3. A short proof of Lemma F.
+3. A short proof of Lemma F. A cleaner statement that would replace it, without the bound on r, is conjectured in
+   `HIGH_CLIQUES.md` and checked by exhaustive search for at most six highs.
 4. Lemmas A to D and H to J are where the length is (about 28,400 of 47,740 lines; F and G take another 15,300). The skeleton is short
    because their statements are short; their proofs are not. A Book proof needs a reason why the stuck
    side's witness cannot be an Ore graph that does not go through the matching.

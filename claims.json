@@ -3115,5 +3115,29 @@
   ],
   "source": "Konigsberg run 51229735492 (the file alone) and 51231271713, 2026-12-22: standard axioms only.",
   "notes": "Proof: the pairs split greedily into three matchings; for one matching a set can be halved inside every part with no matched pair left; three halvings. In general q matchings and parts of size 2^q. Weaker than Haxell's bound (parts of size twice the degree) but elementary."
+ },
+ {
+  "slug": "high-cliques-conjecture",
+  "status": "conjecture",
+  "statement": "Let M be a 5-critical graph of maximum degree 5 whose degree-5 vertices (highs) induce a disjoint union of cliques. If no vertex outside a 4-clique of highs has two neighbours in that clique, then M is 5-Ore.",
+  "depends": [],
+  "files": [
+   "docs/HIGH_CLIQUES.md",
+   "research/blockers/high_cliques.py"
+  ],
+  "source": "docs/HIGH_CLIQUES.md, 2026-12-22.",
+  "notes": "This is the graph-theoretic theorem of the BK9 proof (Lean: BK9.V3.Static.impossible) without the hypothesis that a low sees at most two outside highs, with the groups taken to be the cliques of highs. A first formulation (every such graph arises from K5, C5[K2] minus a vertex or Gamma by low splits) was refuted by the search at 14 vertices."
+ },
+ {
+  "slug": "high-cliques-at-most-six-highs",
+  "status": "computed",
+  "statement": "The conjecture high-cliques-conjecture holds for graphs with at most six highs. The 5-critical graphs of maximum degree 5 with at most six highs, highs inducing disjoint cliques, that are not 5-Ore are exactly seven: C5[K2] minus a vertex (9 vertices), Gamma (10), two on 13 vertices, three on 14 vertices; in each a vertex outside the 4-clique of highs has two neighbours in it.",
+  "depends": [],
+  "files": [
+   "docs/HIGH_CLIQUES.md",
+   "research/blockers/high_cliques.py"
+  ],
+  "source": "Exhaustive SAT enumeration (python-sat, cloud workspace), 2026-12-22: 4 highs, all 5 partitions, n = 7..10; 6 highs, all 9 partitions, n = 9..14; every instance ran to unsatisfiability (the case of two triangles on 14 vertices on a second run, 5,950 candidates, 166 s). Control: two independent highs on 9 vertices gives O5. Also 8 highs, all 15 partitions, n = 10..13: none (not the full range).",
+  "notes": "Uses the Kostochka-Yancey bound quoted (a graph that is not 5-Ore has n <= 2h + 2) and, for two highs, section 47(d) and Kostochka-Rabern-Stiebitz. The search itself is not in Lean."
  }
 ]

@@ -1,7 +1,7 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
-22 December 2026, 19:25 PST. Status: **conjecture, with exhaustive computer evidence for small orders.**
-Nothing here is proved. The purpose is to name the statement a proof from the Book would turn on.
+22 December 2026, 19:15 PST. Status: **conjecture; settled by exhaustive search for graphs with at most six
+highs.** Nothing here is proved in Lean. The purpose is to name the statement a proof from the Book would turn on.
 
 ## 1. The class and the operation
 
@@ -18,21 +18,24 @@ below, and the graph Γ of §47(d) (four highs each, forming a 4-clique).
 
 ## 2. The conjecture
 
-> **Conjecture.** Every graph in 𝒞 arises from K5, X or Γ by low splits.
+> **Conjecture.** Let M be in 𝒞. If no vertex outside a 4-clique of highs has two neighbours in that clique,
+> then M is 5-Ore.
 
-Known cases: independent highs (Kostochka, Rabern and Stiebitz, Theorem 1.8: the graph is O5 when it has a
-high and maximum degree 5); highs forming one clique (§47(d), `CLIQUE_HIGHS.md`).
+Equivalently: every graph in 𝒞 that is not 5-Ore has a 4-clique of highs and a vertex outside it with two
+neighbours in it. X and Γ are the smallest such graphs.
 
-**Consequence.** In X and in Γ some vertex outside the 4-clique of highs has two neighbours in it, and such a
-vertex cannot be split inside 𝒞 (a new vertex adjacent to a high must be adjacent to its whole clique). So
-the conjecture gives:
+Known cases: independent highs (Kostochka, Rabern and Stiebitz, Theorem 1.8: a critical graph with χ = Δ = 5
+and independent highs is O5); highs forming one clique (§47(d), `CLIQUE_HIGHS.md`).
 
-> **Corollary.** A graph in 𝒞 in which no vertex outside a 4-clique of highs has two neighbours in it arises
-> from K5 by low splits. In particular it is 5-Ore.
+This is Lemma F of `BOOK_SKELETON.md` **without the hypothesis that a low sees at most two highs**, and with
+the groups taken to be the cliques of highs. That hypothesis is the main output of the exchange system
+(Lemma D, manuscript VIII §§2–4).
 
-This is Lemma F and Lemma G of `BOOK_SKELETON.md` together, **without the hypothesis that a low sees at most
-two highs**. That hypothesis is the main output of the exchange system (Lemma D, manuscript VIII §§2–4).
-The corollary also does not mention density, so it would not need Kostochka–Yancey (Lemma E).
+**A wrong version, recorded.** A first formulation said that every graph in 𝒞 arises from K5, X or Γ by low
+splits. The search refuted it at 14 vertices: composing Γ with K5 along an edge between two lows (delete the
+edge, attach a 4-clique of new lows, two to each end) gives a graph in 𝒞 with no pair of non-adjacent highs
+sharing a low triangle. The non-Ore graphs in 𝒞 found so far are X, Γ and their Ore compositions with K5,
+in either role.
 
 ## 3. Evidence (computed)
 
@@ -46,8 +49,15 @@ exhaustive. A graph that is not 5-Ore has 9n − 4e ≤ 2, that is n ≤ 2h + 2 
 | 2 | (1,1) | 9 (control) | O5 |
 | 4 | all 5 partitions with parts ≤ 4 | 7 to 10 (all orders with n ≤ 2h + 2) | X at n = 9 and Γ at n = 10, both with sizes (4) |
 | 6 | all 9 partitions | 9 to 13 | two graphs at n = 13 with sizes (4,1,1): the two low splits of X at its vertex without high neighbours |
-| 6 | all 9 partitions | 14 | see the status log |
-| 8 | all 15 partitions | 10 to 13 | see the status log |
+| 6 | all 9 partitions | 14 (the last order with n ≤ 2h + 2) | three graphs with sizes (4,1,1): Ore compositions of Γ with K5 (one along an edge, two low splits); sizes (3,3): none (5,950 candidates, 166 s); the other seven partitions: none |
+| 8 | all 15 partitions | 10 to 13 (orders up to 18 are possible) | none |
+
+**Proposition (computed, with Kostochka–Yancey quoted).** The conjecture holds for graphs with at most six
+highs. The graphs in 𝒞 with at most six highs that are not 5-Ore are exactly seven: X (9 vertices), Γ (10),
+two on 13 vertices and three on 14 vertices, the last five being Ore compositions of X or Γ with K5.
+(The number of highs is even. With no high the graph is K5 by Brooks. With two highs: §47(d) for adjacent
+highs, Kostochka–Rabern–Stiebitz for non-adjacent ones. With four and six highs: the table, which covers every
+order allowed by n ≤ 2h + 2.)
 
 In every graph found that is not 5-Ore, a vertex outside the 4-clique of highs has two neighbours in it. No
 graph was found that satisfies that condition and has a low with three high neighbours. So within these
@@ -56,20 +66,21 @@ orders the hypothesis "a low sees at most two highs" is never what excludes a gr
 
 ## 4. What it would change in the proof
 
-Lines 7 to 9 of the skeleton would read:
+Lines 7 and 8 of the skeleton would read:
 
 7′. The highs of the witness M induce disjoint cliques: adjacent highs have the same four opposite neighbours.
-8′. By the conjecture M arises from K5, X or Γ by low splits. A 4-clique of highs together with its four
-    opposite neighbours is an 8-clique of G, and no outside vertex sees two vertices of an 8-clique
-    (Lemma A). So M arises from K5.
+8′. A 4-clique of highs together with its four opposite neighbours is an 8-clique of G, and no outside vertex
+    sees two vertices of an 8-clique (Lemma A). So by the conjecture M is 5-Ore.
 
-Lemmas E and F and the bound "a low sees at most two outside highs" in Lemma D would no longer be needed
-(about 15,000 lines of Lean). Lines 10 to 12 are untouched.
+Lemma F (7,810 lines of Lean) would be replaced by the conjecture, and the bound "a low sees at most two
+outside highs" in Lemma D would no longer be needed for line 8. Lines 9 to 12 are untouched; line 9 (Lemma G)
+uses that bound too, so it would need its own look.
 
 ## 5. What is missing
 
-1. A proof. The natural attempt is the one of Kostochka, Rabern and Stiebitz: show that a graph in 𝒞 other
-   than K5, X, Γ has two non-adjacent highs with a common triangle of lows, and contract.
+1. A proof. Kostochka–Yancey gives lows − highs ≤ 2 for a graph that is not 5-Ore, so the lows carry at most
+   two more edges than vertices and almost every low component has at most one cycle. We have no argument
+   beyond that.
 2. Line 7′ for all highs. In the Lean proof some highs ("inactive", on protected labels) are first removed
    by a reduction; whether line 7′ holds before that reduction has not been checked.
-3. Larger orders. The evidence stops at 13 vertices.
+3. Larger orders. See the table for where the evidence stops.
