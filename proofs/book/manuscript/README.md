@@ -4,9 +4,11 @@
 
 *A partition proof of the Borodin–Kostochka conjecture*
 
-[Paper (PDF)](paper.pdf) · [Standalone LaTeX](paper.tex) · [Proof skeleton (PDF)](paper-skeleton.pdf) · [Skeleton LaTeX](paper-skeleton.tex)
+[Paper (PDF)](paper.pdf) · [Standalone LaTeX](paper.tex) · [Proof skeleton (PDF)](paper-skeleton.pdf) · [Skeleton LaTeX](paper-skeleton.tex) · [Audit against Lean](AUDIT.md)
 
 The journal edition opens with the partition argument and the cut inequality, and collects the formalization notes and references at the end. Its skeleton uses the numbering of the journal edition. Each source is a complete AMS article and can be compiled by itself.
+
+The [audit](AUDIT.md) links the incoming manuscript by source line to the Lean arguments. It records the changes, the separate initial filling argument, and the sources of the main ideas. The annotated edition below predates this revision.
 
 ## Annotated edition
 
