@@ -1,6 +1,6 @@
 name = "BorodinKostochka"
 version = "1.0.0"
-defaultTargets = ["BorodinKostochka", "AllDegrees"]
+defaultTargets = ["BorodinKostochka", "AllDegrees", "SmallCliquesOre"]
 allowNonModules = true
 
 [[require]]
@@ -633,3 +633,9 @@ name = "Hitting"
 
 [[lean_lib]]
 name = "AllDegrees"
+
+[[lean_lib]]
+name = "SmallCliques"
+
+[[lean_lib]]
+name = "SmallCliquesOre"

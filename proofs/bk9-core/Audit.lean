@@ -1,5 +1,6 @@
 import BorodinKostochka
 import AllDegrees
+import SmallCliquesOre
 
 /-! Audit of the pruned package: the three final statements, spelled out in Mathlib's terms,
 and the axioms they depend on. -/
@@ -46,3 +47,8 @@ example (k : ℕ) (hk : 9 ≤ k) (V : Type) [Fintype V] [DecidableEq V] (G : _ro
 #print axioms BK9.borodin_kostochka
 #print axioms BK9.clique_of_chromaticNumber_ge_maxDegree
 #check @BK9.clique_of_chromaticNumber_ge_maxDegree
+
+-- Small cliques of highs: the colouring theorem (Mathlib only) and its consequence for critical graphs.
+#print axioms BK9.SmallCliques.four_colourable
+#print axioms BK9.V3.CriticalOn.ore_of_small_high_cliques
+#check @BK9.V3.CriticalOn.ore_of_small_high_cliques
