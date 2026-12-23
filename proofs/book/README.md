@@ -45,7 +45,10 @@ It does not invoke Wang’s final conclusion.
   to `LocalInput`. The new [support argument](SUPPORT.md) uses two
   maxima over sets of prescribed vertices. It proves separation from
   local exchange and carrier hypotheses, without choosing a matching.
-  This development goes beyond the PDF.
+* [`ThreeEdges.from_geometry`](Construction.lean) uses `GeometryInput`.
+  The [initial supply argument](SUPPLY.md) chooses the family before
+  separation, using arrows between labels. Both new arguments go
+  beyond the PDF.
 
 ## Reading the new proof
 
@@ -54,7 +57,7 @@ It does not invoke Wang’s final conclusion.
    step of its path home. Apply this on each side in turn. During the
    second walk a graph homomorphism at each step pulls the first
    colouring back to the new side. Combine the two palettes.
-2. [`Endgame.lean`](Endgame.lean) proves `Board.clear`, the assertion
+2. [`BookEndgame.lean`](BookEndgame.lean) proves `Board.clear`, the assertion
    that some decorated position has no witness. An Ore witness supplies
    a terminal move. A non-Ore witness supplies a suppressed graph and
    choices. The next three steps rule them out.
@@ -83,14 +86,23 @@ It does not invoke Wang’s final conclusion.
 
 `Construction.lean` obtains a filled primary minimum, applies the
 separation theorem, and proves that a swap initiated by a witness high
-preserves colourability on the opposite side. To prove `LocalInput` we
-still need to construct `Support.Preparation` from a minimum
-counterexample.
+preserves colourability on the opposite side. The new reduction from
+`GeometryInput` to `LocalInput` uses the following results.
 
-* Fix a family of full primary states, with indices and enough direct
-  swaps to satisfy `System.Local`. Prove the carrier properties in
-  `System.Labels`. The [supply estimates](SUPPORT.md#where-to-get-room)
-  explain why the order of these choices matters.
+* [`Complete.swap_iff`](Direct.lean) reduces a direct exchange to
+  testing for a five-clique. [`Tight.no_third`](Closed.lean) rules out
+  the obstruction to the closed-label count.
+* [`Rows.supply`](Supply.lean) proves the ordinary free supply by
+  comparing two fillings. [`Eight.supply`](FreeEight.lean) handles an
+  eight with a missing pair. [`Frame.local_of_geometry`](Initial.lean)
+  produces the local exchange rules used in separation.
+
+To complete this route we must construct `Support.Geometry` in a
+minimum counterexample.
+
+* Establish the label assignments, admissible moves and vacancy
+  hypotheses of `Frame.Geometry`, including [`Rows.Routes`](Routes.lean).
+  Prove the cross-state carrier facts in `System.Labels`.
 * Construct `Actions` on the selected family or a further restriction.
   In each sink produce the decorated positions, stable supports, fixed
   vertices, spare places and trials in `Side` and `Board.Rules`.
@@ -113,9 +125,9 @@ root, fetch Mathlib once, then run the script.
     (cd proofs/bk9-core && lake exe cache get)
     proofs/book/check.sh
 
-The script builds the shared dependencies and checks the twelve files
-in a temporary directory. It prints both conditional theorem types,
-including `PartitionInput` and `LocalInput`, and the axiom audits. Only `propext`, `Classical.choice`
+The script builds the shared dependencies and checks all nineteen files
+in a temporary directory. It prints the three conditional theorem types
+and the axiom audits. Only `propext`, `Classical.choice`
 and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)
 also runs with Lean 4.31.0 and only Std.
 

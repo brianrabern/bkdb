@@ -1,4 +1,4 @@
-import Endgame
+import BookEndgame
 import Partition.Terminal
 import Hitting
 

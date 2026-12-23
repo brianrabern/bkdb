@@ -107,14 +107,13 @@ Lemma 5.1, formalized separately from the selection.
 
 ## Where to get room
 
-The following is a proposed application of the earlier local geometry,
-**not a Lean construction of that geometry**. In Wang's notation try
-minimizing (8) in the anchored family with no marks, before selecting
-holds. Keep all full minimizers. Use the fixed indices of §5.1, assigning
-otherwise unindexed vertices a separate unused index.
+The [initial supply argument](SUPPLY.md) now formalizes the
+minimization step with no marks. It gives the estimates below from
+local facts about carriers and vacancy exchanges. Constructing those
+data in every minimum counterexample remains open on this route.
 
 For a free release with label of order $s\le7$, take all indexed
-opposite occupants. With no marks, (9) would give
+opposite occupants. With no marks, `Rows.supply` gives
 $|R|\ge |P|+7-s$. The index is single except at a split six, where
 both indices are counted. The table lists the estimates needed.
 
@@ -128,16 +127,15 @@ both indices are counted. The table lists the estimates needed.
 | Realized optional triple | $\lvert P\rvert=1,\ \lvert R\rvert=2$ | 1 | $p$ |
 | Paired universal members | $\lvert P\rvert=\lvert R\rvert$ | 1 | $p-1$ |
 
-At order eight the intended estimate uses two tips on the releasing
-side and at most one anchored occupant opposite, as in Corollary 5.3.
+At order eight `Eight.supply` uses a missing pair on the releasing
+side and at most one anchored occupant opposite.
 At order seven the stronger tip count there would improve the table.
 The optional exchange stays in its triple. Paired swaps preserve counts
-by exchanging members of the same index. Free replacements must
-preserve the minimizing family as in Lemma 5.6 with no marks.
+by exchanging members of the same index. Free replacements preserve the score by `Rows.score_swap`.
 
 The proof of separation needs no filling under newly imposed holds.
 One still has to justify the initial family, its index assignments and
 the exchanges for the repository's primary cost. In particular, the
 table cannot by itself supply the stronger choices in a sink, including
 the exceptional split six in Lemma 5.7. The remaining interface is
-[`LocalInput`](Construction.lean).
+[`GeometryInput`](Construction.lean).

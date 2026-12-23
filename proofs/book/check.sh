@@ -2,12 +2,22 @@
 # Use the same Lean toolchain and compiled dependencies as the full theorem.
 set -euo pipefail
 cd "$(dirname "$0")/../bk9-core"
-lake build CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit
+modules=(ThreeEdges Return Walk Exchanges Count BookEndgame Book HoldSets Support
+         Separation Labels Direct Flow Supply Closed Routes FreeEight Initial Construction)
+# Book oleans come first on LEAN_PATH. Shadowing a core dependency can
+# cause a cycle even when the book modules themselves are ordered.
+for module in "${modules[@]}"; do
+    if [[ -f "Proof/$module.lean" ]]; then
+        echo "Rename ../book/$module.lean to avoid shadowing Proof/$module.lean" >&2
+        exit 1
+    fi
+done
+lake build CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit NoSecondFive LargeFive
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 deps=$(lake env printenv LEAN_PATH)
 export LEAN_PATH="$work:$deps"
-for module in ThreeEdges Return Walk Exchanges Count Endgame Book HoldSets Support Separation Labels Construction; do
+for module in "${modules[@]}"; do
     lean -R ../book -o "$work/$module.olean" "../book/$module.lean" | tee "$work/$module.log"
     if grep -q 'sorryAx' "$work/$module.log"; then
         exit 1

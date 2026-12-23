@@ -1,5 +1,6 @@
 import Book
 import Labels
+import Initial
 import Partition.FilledState
 
 /-!
@@ -114,13 +115,35 @@ def Clustered (F : System V I) (G : SimpleGraph V) [DecidableRel G.Adj] (K : Hol
   ∀ b, ∃ D : V → Finset V, ∀ x y, F.Potential G K b x → F.Potential G K b y →
     x ≠ y → (G.Adj x y ↔ D x = D y)
 
+/-- What the endgame still needs after selection, independent of
+how the initial partitions were obtained. -/
+structure Finish (G : SimpleGraph V) [DecidableRel G.Adj] (system : System V I) : Prop where
+  labels : ∀ K, system.Separated G K → ∀ b, ∃ D, system.Labels G K b D
+  actions : ∀ K, system.Separated G K → Clustered system G K → Nonempty (Actions G system K)
+
 structure Preparation (G : SimpleGraph V) [DecidableRel G.Adj] where
   Index : Type
   eq : DecidableEq Index
   system : System V Index
   rules : system.Local G
-  labels : ∀ K, system.Separated G K → ∀ b, ∃ D, system.Labels G K b D
-  actions : ∀ K, system.Separated G K → Clustered system G K → Nonempty (Actions G system K)
+  finish : Finish G system
+
+/-- Local shape and motion hypotheses before minimization of the score. -/
+structure Geometry (G : SimpleGraph V) [DecidableRel G.Adj] where
+  Index : Type
+  Label : Type
+  eq : DecidableEq Index
+  dec : DecidableEq Label
+  finite : Fintype Label
+  frame : Frame V Index Label
+  shape : frame.Geometry G
+  finish : Finish G (frame.system G)
+
+def Geometry.prepare (d : Geometry G) (m : Reverse.Minimum G) : Preparation G :=
+  let : DecidableEq d.Index := d.eq
+  let : DecidableEq d.Label := d.dec
+  let : Fintype d.Label := d.finite
+  ⟨_,d.eq,d.frame.system G,Frame.local_of_geometry m d.shape,d.finish⟩
 
 theorem Preparation.family (p : Preparation G) (degree : ∀ v, G.degree v ≤ 9) :
     Nonempty (Family G) := by
@@ -128,18 +151,22 @@ theorem Preparation.family (p : Preparation G) (degree : ∀ v, G.degree v ≤ 9
   obtain ⟨K,sep⟩ := System.separate p.rules degree
   have clusters : Clustered p.system G K := by
     intro b
-    obtain ⟨D,d⟩ := p.labels K sep b
+    obtain ⟨D,d⟩ := p.finish.labels K sep b
     exact ⟨D,fun _ _ => System.potential_iff p.rules d sep⟩
-  obtain ⟨a⟩ := p.actions K sep clusters
+  obtain ⟨a⟩ := p.finish.actions K sep clusters
   exact a.family p.rules degree
 
 end Support
 
-def LocalInput : Prop :=
+def Input (D : ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    [DecidableRel G.Adj], Type 1) : Prop :=
   ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
     Reverse.Minimum G → ∀ s : Sides V,
     (∀ b, Primary G (s b) (s (!b)) ∧ Filled (s b) (s (!b))) →
-      Nonempty (Support.Preparation G)
+      Nonempty (D G)
+
+abbrev LocalInput := Input Support.Preparation
+abbrev GeometryInput := Input Support.Geometry
 
 theorem partition_of_local (prepare : LocalInput) : PartitionInput := by
   intro V ft eq G adj m
@@ -150,10 +177,18 @@ theorem partition_of_local (prepare : LocalInput) : PartitionInput := by
 theorem from_local (prepare : LocalInput) (k : ℕ) (hk : 9 ≤ k) : Bridge.BKat k :=
   borodin_kostochka (partition_of_local prepare) k hk
 
+theorem from_geometry (data : GeometryInput) (k : ℕ) (hk : 9 ≤ k) : Bridge.BKat k := by
+  apply from_local _ k hk
+  intro V ft eq G adj m s full
+  obtain ⟨d⟩ := data V G m s full
+  exact ⟨d.prepare m⟩
+
 #print axioms initial
 #print axioms Support.high_support
 #print axioms Support.Step.preserve
 #print axioms partition_of_local
 #print axioms from_local
 #check @from_local
+#print axioms from_geometry
+#check @from_geometry
 end ThreeEdges
