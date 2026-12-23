@@ -3202,14 +3202,14 @@
  {
   "slug": "wang-preprint-2612-33470",
   "status": "evidence",
-  "statement": "Hongyang Wang's preprint 'A proof of the Borodin-Kostochka conjecture' (arXiv:2612.33470v1, submitted 20 December 2026) claims the conjecture for every maximum degree at least 9, by optimal partitions into two K5-free sides and an analysis of 5-critical witnesses. Not read by us and not refereed; recorded as an outside claim.",
+  "statement": "Hongyang Wang's preprint 'A proof of the Borodin-Kostochka conjecture' (Zenodo doi:10.5281/zenodo.25456630, posted 20 December 2026; arXiv:2612.33470v1, submitted 20 December 2026) claims the conjecture for every maximum degree at least 9, by optimal partitions into two K5-free sides and an analysis of 5-critical witnesses. It was public before the Lean proof in this repository was complete (22 December 2026). Read once in full by us; not refereed; recorded as an outside claim.",
   "depends": [],
   "files": [
    "docs/WANG_CUT.md",
    "proofs/book/README.md"
   ],
-  "source": "arXiv:2612.33470v1 (20 December 2026). Read once in full on 2026-12-22 from the PDF supplied by the owner; not refereed by us.",
-  "notes": "Correction of the first version of this entry: the Lean proof in proofs/bk9-core does not use a different argument; see bk9-and-wang-same-architecture. Results of ours also found in the preprint: Lemma 3.10 (Reduction Theorem), Lemma 6.1 (small cliques), Lemma 6.3 (the clustered Ore graphs), Lemma 8.1 (kernel inequality). An unpushed reading audit by the other contributor reports no outstanding gap; that is a model's reading, not a referee report."
+  "source": "arXiv:2612.33470v1 (20 December 2026). Read once in full on 2026-12-22 from the PDF supplied by the owner; not refereed by us. Zenodo DOI and times (Zenodo 16:28 UTC, arXiv 16:43 UTC, both 20 December 2026) as given by the author in an email to the owner, 23 December 2026; the Zenodo record was not opened by us (fetch service limit).",
+  "notes": "Correction of the first version of this entry: the Lean proof in proofs/bk9-core does not use a different argument; see bk9-and-wang-same-architecture. Results of ours also found in the preprint: Lemma 3.10 (Reduction Theorem), Lemma 6.1 (small cliques), Lemma 6.3 (the clustered Ore graphs), Lemma 8.1 (kernel inequality). An unpushed reading audit by the other contributor reports no outstanding gap; that is a model's reading, not a referee report. The author states that his proof was developed independently of this repository."
  },
  {
   "slug": "clustered-ore-graphs-exactly-eight",
@@ -3279,7 +3279,7 @@
    "proofs/k7-minimum/seven-cliques.tex"
   ],
   "source": "Comparison of the two texts on 2026-12-22; git history of this repository; run list of brianrabern/konigsberg (workflow 'check external K7 proof (minimum order)').",
-  "notes": "Whether A353 drew on the preprint cannot be told from the documents. The time at which arXiv announced the preprint was not checked; a Sunday submission is normally announced about 01:00 UTC on Tuesday."
+  "notes": "Whether A353 drew on the preprint cannot be told from the documents. By the author's account (email, 23 December 2026) the manuscript was public on Zenodo from 20 December 2026, 16:28 UTC. That is before the runner build cited above (21 December, 15:54 UTC), so the only third-party timestamp for the cost in the K7 write-up is later than the preprint; the 19 December date is a git author date, set by the committer. Priority is Wang's. Independence of A353 is the contributors' belief, not something these records show; the agent logs are being checked for any fetch of the preprint."
  },
  {
   "slug": "high-cliques-at-most-16-vertices",
@@ -3453,7 +3453,9 @@
   "slug": "six-local-cycles-and-counts",
   "status": "proved",
   "statement": "Every finite triangle-free graph of maximum degree at most six without a five-colouring contains two disjoint induced odd cycles of degree-six vertices at distance two or three. At an optimal partition minimizing the number h of degree-four vertices in J, if there are m edges between them, G has at least 5h+28m vertices of degree six and 6|V(G)| >= 46h+234m.",
-  "depends": ["degree-six-endpoint-exchanges"],
+  "depends": [
+   "degree-six-endpoint-exchanges"
+  ],
   "files": [
    "docs/DEGREE_SIX.md",
    "proofs/k6-free/Six/",
@@ -3469,7 +3471,9 @@
   "slug": "six-order-138-of-density-four",
   "status": "proved",
   "statement": "Assuming the Moore and Smith-Roberge density inequality for triangle-free four-critical subgraphs, a finite triangle-free graph of maximum degree at most six without a five-colouring has at least 138 vertices, at least 94 of degree six.",
-  "depends": ["six-local-cycles-and-counts"],
+  "depends": [
+   "six-local-cycles-and-counts"
+  ],
   "files": [
    "docs/DEGREE_SIX.md",
    "proofs/k6-free/Six/Density.lean",

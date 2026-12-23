@@ -28,6 +28,12 @@ ten searches, which is weak evidence of absence.
 * Large Δ: Reed (Δ ≥ 10^14); Liu–Sun–Wang–Zeng (arXiv 2603.16670): Δ ≥ 5.3 × 10^6 as the abstract read on
   20 December 2026 (an earlier entry here said 5 × 10^9); a preprint of late 2026 (arXiv 2611.05423, one author,
   computer-assisted, not refereed) claims Δ ≥ 750. None of these touches Δ = 9.
+* **Added 23 December 2026.** Hongyang Wang, "A proof of the Borodin–Kostochka conjecture": the full conjecture
+  for Δ ≥ 9, on paper. Zenodo doi:10.5281/zenodo.25456630, posted 20 December 2026 at 16:28 UTC, and
+  arXiv 2612.33470, submitted the same day at 16:43 UTC (both times as given by the author in an email of
+  23 December 2026; the Zenodo record was not opened by us). It predates the Lean proof in this repository,
+  which compiled on 22 December 2026. Read once in full by us; not refereed. See claims
+  `wang-preprint-2612-33470` and `bk9-and-wang-same-architecture`.
 * Not found: any K6 at Δ = 9, any K_{Δ−3} at Δ = 11 or 12, any use of a part with r = 2 in a Mozhan partition
   for this purpose.
 

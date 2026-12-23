@@ -42,7 +42,8 @@ Towards a shorter proof (in progress): [`proofs/book`](proofs/book/README.md)
 * [Konigsberg](https://github.com/brianrabern/konigsberg): the research harness; its workflows rebuild these Lean
   packages on clean runners.
 
-Related work: Hongyang Wang's preprint [arXiv:2612.33470](https://arxiv.org/abs/2612.33470) gives a proof on paper.
+Related work: Hongyang Wang's proof on paper came first. It has been public since 20 December 2026
+([Zenodo, doi:10.5281/zenodo.25456630](https://doi.org/10.5281/zenodo.25456630); [arXiv:2612.33470](https://arxiv.org/abs/2612.33470)).
 
 ## Licence
 Apache-2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). Landon Rabern's graph data in `data/rabern_graphdata/` is
