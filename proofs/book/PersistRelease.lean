@@ -54,8 +54,8 @@ private theorem no_root (rv : Release G (s b) v) (ne : v ≠ x)
       rcases mem_insert.mp (mem_of_mem_erase hz) with rfl | h
       · exact xv.symm
       exact (mem_anchors.mp (same.le h)).2
-    have off := return_clear d.cur.1.1 next.1.1 d.clear d.outside
-    have va := through_clear m next.1.1.1 (sel.backed.transfer sel.best next.1.1) rw off vs cv
+    have off := d.movable.back m d.cur.1.1 next.1.1 (d.source m) d.hit
+    have va := through_movable m next.1.1.1 (sel.backed.transfer sel.best next.1.1) rw off vs cv
       (R := A) ⟨f.sub.trans (sub.trans (erase_subset ..)),f.four,f.extendsTo⟩ wa
     exact notMem_erase v _ (sub (f.sub va))
   have five := (p.opposite (m.degree_le _) rw.1 rw.2).1

@@ -10,7 +10,7 @@ variable {V : Type} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
 
 open BK9.V3
 
-private theorem sees_other (m : Reverse.Minimum G)
+theorem sees_other (m : Reverse.Minimum G)
     (a : Face G (s b) R) (xr : x ∈ R) (wr : Completes G R w)
     (q : Face G (s (!b)) Q) (wq : w ∈ Q) (cx : Completes G Q x)
     (dis : Disjoint R Q) (hz : z ∈ carrier G Q) (ne : z ≠ x) : G.Adj x z := by
@@ -30,9 +30,10 @@ private theorem sees_other (m : Reverse.Minimum G)
   rw [insert_erase xr]
   exact a.four.insert wr
 
-theorem cross_swap (m : Reverse.Minimum G) (br : P.Best G r) (cs : P.With G r s)
-    (rx : Release G (s b) x) (bare : Bare G x y) (ys : y ∈ s b)
-    (a : Face G (s b) R) (xr : x ∈ R) (wr : Completes G R w) :
+theorem cross_swap_of_common (m : Reverse.Minimum G) (br : P.Best G r) (cs : P.With G r s)
+    (rx : Release G (s b) x)
+    (a : Face G (s b) R) (xr : x ∈ R) (wr : Completes G R w)
+    (all : ∀ S, Face G (s b) S → x ∈ S → Completes G S w) :
     P.With G r (exchange s b x w) := by
   let Q := anchors G (s (!b)) x
   have q := rx.face m cs.1
@@ -48,7 +49,7 @@ theorem cross_swap (m : Reverse.Minimum G) (br : P.Best G r) (cs : P.With G r s)
     · subst i
       simp only [exchange,↓reduceIte]
       by_cases hit : x ∈ S
-      · have ws := common m cs.1 rx bare ys a xr wr f hit
+      · have ws := all S f hit
         refine ⟨_,f.replace ws hit,unchanged f ws
           (mutual_permission m (dis.mono f.sub q.sub) f.four q.four hit wq cx ws) ?_⟩
         intro v hv diff
@@ -74,6 +75,12 @@ theorem cross_swap (m : Reverse.Minimum G) (br : P.Best G r) (cs : P.With G r s)
     exact mem_upper.mpr ⟨_,keep _ D h,sub⟩
   exact ⟨good,(eq_of_subset_of_card_le grows
     ((cs.best br).2 _ good fun i D _ => keep i D)).symm.trans cs.2⟩
+
+theorem cross_swap (m : Reverse.Minimum G) (br : P.Best G r) (cs : P.With G r s)
+    (rx : Release G (s b) x) (bare : Bare G x y) (ys : y ∈ s b)
+    (a : Face G (s b) R) (xr : x ∈ R) (wr : Completes G R w) :
+    P.With G r (exchange s b x w) :=
+  cross_swap_of_common m br cs rx a xr wr (fun _ f hit => common m cs.1 rx bare ys a xr wr f hit)
 
 omit [Fintype V] [DecidableRel G.Adj] in
 private theorem equal_visit {X : Finset V} (hx : x ∈ X) (hw : w ∉ X)

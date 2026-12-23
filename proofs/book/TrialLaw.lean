@@ -38,7 +38,7 @@ structure Trial (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj]
     (r : Sides V) (K : Holds V) (s : Sides V) (b : Bool) (x w : V) : Prop where
   cur : (P.chosen G r).current K s
   rel : Release G (s b) x
-  clear : P.clear G s b x
+  movable : P.Movable G s b x
   hit : w ∈ anchors G (s (!b)) x
   next : (P.chosen G r).current K (exchange s b x w)
 
@@ -55,7 +55,7 @@ theorem reverse : P.Trial G r K (exchange s b x w) b w x := by
   have ct := t.next.1.1
   obtain ⟨rw,h⟩ := return_release m cs.1 t.rel t.hit
     ((cs.1.swap_iff m.degree_le t.rel t.hit).mp ct.1)
-  refine ⟨t.next,rw,return_clear cs ct t.clear t.out,?_,?_⟩
+  refine ⟨t.next,rw,t.movable.back m cs ct t.rel t.hit,?_,?_⟩
   · rw [h]
     exact mem_erase.mpr ⟨(mem_anchors.mp t.hit).2.ne,mem_insert_self ..⟩
   have eq : exchange (exchange s b x w) b w x = s := by
@@ -148,8 +148,8 @@ private theorem charge (j : Witness G (s b) J W) (vw : v ∈ W)
     intro z hz zw xz vz
     obtain ⟨wz,cz⟩ := common hd hz zw xz vz
     have on : insert w T ⊆ a b := by rw [eq]; exact insert_subset_insert _ (erase_subset ..)
-    have zr := through_clear m t.next.1.1.1 (sel.backed.transfer sel.best t.next.1.1)
-      rw (t.reverse m).clear (on (mem_insert_of_mem (ds hz))) cz
+    have zr := through_movable m t.next.1.1.1 (sel.backed.transfer sel.best t.next.1.1)
+      rw (t.reverse m).movable (on (mem_insert_of_mem (ds hz))) cz
       (R := R) ⟨rs.trans (sub.trans on),f,fa.extendsTo⟩ wr
     exact yr (only z hz wz ▸ zr)
   have hd : C ∈ counted G T := mem_counted.mpr
@@ -172,7 +172,7 @@ theorem sees (j : Witness G (s b) J W) (vw : v ∈ W)
     have q := t.rel.face m cs.1
     have eq := p.opp_coincide m.degree_le vs rv.2 q.sub q.four t.hit wv.symm
     apply miss
-    apply (recorded m cs (mobile_of_clear m sel.best sel.backed cs t.rel t.clear) t.rel).2 v _ ne
+    apply release_sees m sel cs t.rel v _ ne
     rw [eq]
     exact mem_carrier.mpr (.inr fun _ h => (mem_anchors.mp h).2)
   have low : degIn J W v = 4 := le_antisymm (by

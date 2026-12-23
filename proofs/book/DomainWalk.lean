@@ -14,12 +14,19 @@ variable {J : SimpleGraph V} [DecidableRel J.Adj] {W X Y C T : Finset V}
 open Relation
 variable {U L : Finset V} {t : Sides V}
 
-theorem Domain.adjacent (a : P.Domain G r K b D U s)
+theorem Domain.adjacent (sel : P.Selected G r K) (a : P.Domain G r K b D U s)
     (xu : x ∈ U) (yu : y ∈ U) (ne : x ≠ y) : G.Adj x y := by
-  obtain ⟨i,E,n,h,_⟩ := a.player x xu
-  have eq := Prod.mk.inj (Option.some.inj (n.symm.trans (a.name x xu)))
-  obtain ⟨rfl,rfl⟩ := eq
-  exact h y (name_spec (a.name _ yu)).2 ne.symm
+  rcases a.roster with ⟨pl,nm⟩ | ⟨E,e,d,all⟩
+  · obtain ⟨i,E,n,h,_⟩ := pl x xu
+    have eq := Prod.mk.inj (Option.some.inj (n.symm.trans (nm x xu)))
+    obtain ⟨rfl,rfl⟩ := eq
+    exact h y (name_spec (nm _ yu)).2 ne.symm
+  have c := sel.best.1 b
+  rcases c.2 x with h | h
+  · obtain ⟨f,id⟩ := e.occupants c.1.left
+    exact f.sees (mem_inter.mpr ⟨(all _ xu).2.1,h⟩) (id.ge (all _ yu).2.1) ne.symm
+  obtain ⟨f,id⟩ := d.occupants c.1.right
+  exact f.sees (mem_inter.mpr ⟨(all _ xu).2.2,h⟩) (id.ge (all _ yu).2.2) ne.symm
 
 /-- R is the row immediately after the exchange. Its members keep
 their reverse trials until a witness touches the old shore. -/
@@ -55,9 +62,9 @@ theorem Domain.walk (m : Reverse.Minimum G) (sel : P.Selected G r K)
   have no : v ∉ W.erase x := fun h => touch (.inr ⟨v,h,d.mem⟩)
   have diff : y ≠ v := fun e => no (e ▸ yw)
   have miss : ¬ G.Adj v y := fun h => touch (.inl (d.all_contacts m ys h).1)
-  have vr : v ∉ R := fun h => miss (dom.adjacent (row h) yu diff.symm)
+  have vr : v ∉ R := fun h => miss (dom.adjacent sel (row h) yu diff.symm)
   have wx : w ≠ x := fun e => miss ((d.meets m sel ry diff).mpr
-    (e.symm ▸ dom.adjacent xu yu (mem_erase.mp yw).1.symm))
+    (e.symm ▸ dom.adjacent sel xu yu (mem_erase.mp yw).1.symm))
   left
   refine ⟨path',?_,?_,?_⟩ <;> simp only [exchange,↓reduceIte]
   · simp [wx.symm,away]

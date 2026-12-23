@@ -1,4 +1,4 @@
-import ActiveRow
+import FullRows
 
 /-! # The finite action system, up to the witness boards at sinks -/
 
@@ -44,7 +44,7 @@ theorem Selected.actions (sel : P.Selected G r K) (boards : P.Boards G r K) :
 
 end Support.Policy
 
-/-- A sufficient endgame input for the clear non-detachable moves. -/
+/-- A sufficient endgame input for moves at clear or large non-detachable highs. -/
 def BoardsInput : Prop :=
   ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
     Reverse.Minimum G → ∀ (P : Support.Policy V) (r : Sides V) (K : Holds V),

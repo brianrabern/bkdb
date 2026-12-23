@@ -33,7 +33,7 @@ theorem Selected.domain (sel : P.Selected G r K) (m : Reverse.Minimum G)
   obtain ⟨T,sub,num,five,use⟩ := sel.release_pool m cur xs
     (fun v h => ⟨(row v h).1,(row v h).2.1,same v h⟩)
   have far (v) (hv : v ∈ T) := Finset.disjoint_right.mp (cs.1 b).1.disj (mem_anchors.mp (sub hv)).1
-  refine ⟨T,sub,num,five,cur,?_,?_,?_,?_⟩
+  refine ⟨T,sub,num,five,cur,.inl ⟨?_,?_⟩,?_,?_⟩
   · intro v h
     rcases mem_union.mp h with a | a
     · exact player_of_mobile m sel.best cs (mob _ a) (row _ a).1
@@ -64,7 +64,7 @@ theorem Domain.depart (a : P.Domain G r K b D U s)
     P.Move G r K b s t ∧ P.Domain G r K b D U t ∧
     ∃ p : ThreeEdges.Walk G (W.erase x) L x, ∀ v ∈ U ∩ t b, p.trial v x := by
   intro t
-  have xy := a.adjacent xu yu ne.symm
+  have xy := a.adjacent sel xu yu ne.symm
   have move := a.exchange_high m sel xu wu ws j xw high ⟨y,a.release y yu ys,xy⟩ safe
   have yw : y ∈ W := by
     have h := (j.saturated (a.cur.1.1.1 b).1 (m.degree_le _) xw high).2.2.1
@@ -94,8 +94,7 @@ theorem Selected.active (sel : P.Selected G r K) (m : Reverse.Minimum G)
   obtain ⟨T,tq,size⟩ := exists_subset_card_eq (show R.card - 1 ≤ Q.card by omega)
   have sub' : R ∪ T ⊆ R ∪ Q := union_subset_union Subset.rfl tq
   have small : P.Domain G r K b (P.label G r x) (R ∪ T) s :=
-    ⟨cur,fun _ h => a.player _ (sub' h),fun _ h => a.name _ (sub' h),
-      fun _ h => a.loose _ (sub' h),fun _ h => a.release _ (sub' h)⟩
+    a.restrict sub'
   refine ⟨T,tq.trans sub,size,small,?_⟩
   intro w hw
   obtain ⟨y,hy,ne⟩ := mate

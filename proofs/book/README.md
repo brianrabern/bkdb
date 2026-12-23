@@ -63,7 +63,9 @@ It does not invoke Wang’s final conclusion.
   and clustered potential vertices is now proved in Lean.
 * [`ThreeEdges.from_boards`](Motion.lean) uses `BoardsInput`.
   [The tree left behind](PERSISTENCE.md) constructs persistent trials
-  and return walks for clear groups at non-detachable departures.
+  and return walks. [Rows at a sink](SINK_ROWS.md) classifies the
+  groups of adjacent surviving highs, including nonclear groups,
+  and proves qualification and exclusion.
 
 ## Reading the new proof
 
@@ -128,20 +130,25 @@ preserves colourability on the opposite side.
   is outside the witness. [`Selected.active`](ActiveRow.lean) supplies
   the spares and produces actual first-return walks with the capacity
   bound on the overlap of the old and returning witnesses.
+* [`Selected.group_cases`](SinkRows.lean) starts with an edge of
+  surviving highs and gives the reserved triangle or a persistent
+  domain with one fewer spare than members. [`Ready.qualifies`](SinkRows.lean)
+  supplies two qualifying contacts. [`Ready.excludes`](BoardMoves.lean)
+  and [`Ready.full`](FullRows.lean) prove exclusion and preservation
+  of the full group.
 
 [`Selected.actions`](Motion.lean) constructs the finite action system
 given witness boards at its sinks. The remaining input to
 [`from_boards`](Motion.lean) is `BoardsInput`.
 
-* Construct the decorated positions and verify the remaining
-  `Side` and `Board.Rules` conditions, including qualification.
+* Assemble the simultaneous decorated positions and verify the
+  remaining `Side` and `Board.Rules` conditions, including closure
+  for the fixed vertices used on the board.
 * For each occurrence supply the Ore geometry in `Terminal` or the
   suppression, incidence and qualification data in `Reduction` and
-  `Census.Shape`.
-* The moves proved here require a clear high, a group mate and no
-  detachable four at the departing high. Show that the restricted
-  moves suffice or extend them to the additional cases. The more
-  general [`from_actions`](Crossed.lean) allows a different system.
+  `Census.Shape`. The move system requires a clear or large high,
+  a release mate and no detachable four at the departing high.
+  The more general [`from_actions`](Crossed.lean) allows a different system.
 
 ## Checking
 
@@ -151,7 +158,7 @@ root, fetch Mathlib once, then run the script.
     (cd proofs/bk9-core && lake exe cache get)
     proofs/book/check.sh
 
-The script builds the shared dependencies and checks all 61 files
+The script builds the shared dependencies and checks all 70 files
 in a temporary directory. It prints the seven conditional theorem types
 and the axiom audits. Only `propext`, `Classical.choice`
 and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)

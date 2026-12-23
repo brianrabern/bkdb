@@ -3,7 +3,7 @@
 [Supply and walks](ActiveRow.lean) · [Persistent trials](Persistent.lean) ·
 [Finite system](Motion.lean)
 
-Fix a side $X$ of a selected partition. A **trial** exchanges a clear
+Fix a side $X$ of a selected partition. A **trial** exchanges a clear or large
 release $x$ with a vertex $w$ of its opposite four, staying in the
 selected family. A **move** also requires a witness $J$ on $W$ with
 $x$ high, another release adjacent to $x$, and no detachable four at
@@ -14,7 +14,9 @@ critical density bound and the two-shore decomposition already in
 the Lean library. It addresses the trial and move questions in
 [the proof note](three-edges.tex), pages 1–2 and 4.
 
-**Result.** In a sink, take $p\ge2$ clear releases in one group.
+**Result.** In a sink, take $p\ge2$ releases in one group, all
+clear or including a large nonclear member. Here large means lying in
+a seven-clique.
 Choose $p-1$ spares once. Throughout every walk of moves on this side,
 each member of this domain currently on $X$ can try every member on
 the other side. At an eligible high the trial is a move. Each initial
@@ -34,9 +36,10 @@ in $X'-v$ touches $v$. Look in the common graph $X-x-v$.
 * A tree avoiding $w$ must touch $x$, since otherwise it would
   already obstruct the old release of $v$.
 * In a tree containing $w$, its root four extends to a five. If $v$
-  sees $w$, it completes the new opposite four. Clearance forces the
-  root four to be omitted. Its backing carrier fits with it in eight
-  places, forcing $v$ into that root four, which is impossible.
+  sees $w$, it completes the new opposite four. If $w$ is clear, the
+  omitted root four and its backing carrier fit into eight places.
+  If $w$ is large, two overlapping sevens give the same confinement.
+  Either way $v$ would belong to the root four, which is impossible.
   So $w$ has all five contacts left. Three are in its root four,
   leaving **two disjoint branches**. Each touches $v$ because $w$
   releases in $X'$, and then touches $x$ because $v$ released in $X$.
@@ -119,8 +122,9 @@ This proves [overlap_capacity](ShoreCapacity.lean) directly.
 
 [Motion](Motion.lean) constructs the state space and transitions,
 and reduces the remaining input for this choice of moves to boards
-at sinks. It is open whether these moves suffice. The construction
-does not yet cover nonclear groups or departures at detachable ends.
-The decorated positions, qualification and witness reductions still
-have to be supplied. The unconditional theorem in the original proof
-is not used to construct them.
+at sinks. [Rows at a sink](SINK_ROWS.md) covers the nonclear groups
+with two surviving highs, including the reserved exception. The
+construction of simultaneous positions, fixed-vertex closure and
+witness reductions remain open. These moves exclude departures at
+detachable ends. The unconditional theorem in the original proof
+is not used to construct the boards.

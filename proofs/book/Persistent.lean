@@ -1,4 +1,4 @@
-import TrialLaw
+import PairedTrial
 
 /-! # A fixed domain supplies all trials along a walk -/
 
@@ -22,16 +22,23 @@ def Move (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj]
     P.Departure G r K s b x w J W ∧ t = exchange s b x w ∧ (P.chosen G r).current K t
 
 /-- A domain needs no decoration on later positions. Its members
-share a permanent name, are unheld, and release whenever here. -/
+share one name or two opposing records, are unheld, and release whenever here. -/
 structure Domain (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj]
     (r : Sides V) (K : Holds V) (b : Bool) (D U : Finset V) (s : Sides V) : Prop where
   cur : (P.chosen G r).current K s
-  player : ∀ v ∈ U, P.Player G r v
-  name : ∀ v ∈ U, P.name G r v = some (b,D)
+  roster : ((∀ v ∈ U, P.Player G r v) ∧ (∀ v ∈ U, P.name G r v = some (b,D))) ∨
+    ∃ E, P.has G r b E ∧ P.has G r (!b) D ∧ ∀ v ∈ U, Large G v ∧ v ∈ E ∧ v ∈ D
   loose : ∀ v ∈ U, (v,!b) ∉ K
   release : ∀ v ∈ U, v ∈ s b → Release G (s b) v
 
 variable {U : Finset V}
+
+theorem Domain.restrict (a : P.Domain G r K b D U s) (sub : T ⊆ U) :
+    P.Domain G r K b D T s := by
+  refine ⟨a.cur,?_,fun _ h => a.loose _ (sub h),fun _ h => a.release _ (sub h)⟩
+  rcases a.roster with ⟨pl,n⟩ | ⟨E,e,d,h⟩
+  · exact .inl ⟨fun _ k => pl _ (sub k),fun _ k => n _ (sub k)⟩
+  exact .inr ⟨E,e,d,fun _ k => h _ (sub k)⟩
 
 theorem Move.legal (e : P.Move G r K b s t) : Step G b s t := by
   obtain ⟨J,dec,W,x,w,d,rfl,_⟩ := e
@@ -47,7 +54,7 @@ theorem Domain.along (a : P.Domain G r K b D U s)
   | refl => exact a
   | tail _ e ih =>
     obtain ⟨J,dec,W,x,w,d,rfl,next⟩ := e
-    refine ⟨next,a.player,a.name,a.loose,?_⟩
+    refine ⟨next,a.roster,a.loose,?_⟩
     intro v hv vs
     simp only [exchange,↓reduceIte] at vs
     rcases mem_insert.mp vs with rfl | h
@@ -62,14 +69,22 @@ theorem Domain.trial (a : P.Domain G r K b D U s)
   have br := sel.best
   have cs : P.optimal G r d s := a.cur.1
   have rx := a.release _ xu xs
-  have mob := (mobile_iff m br cs.1 rx).mpr ⟨a.player _ xu,D,a.name _ xu⟩
-  have key := read_name m br cs.1 mob rx
-  have same := (a.name _ wu).trans ((a.name _ xu).symm.trans key)
-  have inside := (mem_pool d (s (!b))).mpr ⟨ws,a.player _ wu,same⟩
-  have hit := ((candidates d m br cs.1 mob rx).mp inside).1
-  have keep := (free_room m br sel.backed cs rx mob.1).2 w inside
+  have avail : P.Movable G s b x ∧ w ∈ anchors G (s (!b)) x ∧
+      P.optimal G r d (exchange s b x w) := by
+    rcases a.roster with ⟨pl,n⟩ | ⟨E,e,h,all⟩
+    · have mob := (mobile_iff m br cs.1 rx).mpr ⟨pl _ xu,D,n _ xu⟩
+      have key := read_name m br cs.1 mob rx
+      have same := (n _ wu).trans ((n _ xu).symm.trans key)
+      have inside := (mem_pool d (s (!b))).mpr ⟨ws,pl _ wu,same⟩
+      exact ⟨.inl mob.1,((candidates d m br cs.1 mob rx).mp inside).1,
+        (free_room m br sel.backed cs rx mob.1).2 w inside⟩
+    obtain ⟨big,xe,xd⟩ := all _ xu
+    obtain ⟨_,we,wd⟩ := all _ wu
+    obtain ⟨hit,_,keep⟩ := paired_swap m br cs e h rx big xe xd we wd ws
+    exact ⟨.inr big,hit,keep⟩
+  obtain ⟨off,hit,keep⟩ := avail
   have no := System.unheld sel.rules m.degree_le a.cur sel.separated.realized.1 rx
-  refine ⟨a.cur,rx,mob.1,hit,keep,?_⟩
+  refine ⟨a.cur,rx,off,hit,keep,?_⟩
   intro v c h
   by_cases e : c = b
   · subst c
@@ -86,7 +101,7 @@ theorem Domain.exchange_high (a : P.Domain G r K b D U s)
     (mate : ∃ y, Release G (s b) y ∧ G.Adj x y) (safe : ¬ Detachable J W x) :
     P.Move G r K b s (exchange s b x w) := by
   have test := a.trial m sel xu (j.sub xw) wu ws
-  exact ⟨J,_,W,x,w,⟨a.cur,j,xw,hi,test.clear,test.hit,mate,safe⟩,rfl,test.next⟩
+  exact ⟨J,_,W,x,w,⟨a.cur,j,xw,hi,test.movable,test.hit,mate,safe⟩,rfl,test.next⟩
 
 theorem Domain.persistent (a : P.Domain G r K b D U s)
     (path : ReflTransGen (P.Move G r K b) s t)

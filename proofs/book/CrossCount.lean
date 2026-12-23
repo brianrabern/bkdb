@@ -33,9 +33,9 @@ theorem enough_of_partners (m : Reverse.Minimum G) (br : P.Best G r) (cs : P.Wit
     exact mem_filter.mpr ⟨vs,same v (hit h) (same_visit br cs rx.1 vs (keep h))⟩
   exact (card_le_card (fun _ h => sub _ (mem_filter.mp h).1 (mem_filter.mp h).2)).trans bound
 
-private theorem count (m : Reverse.Minimum G) (cs : Complete G s)
-    (rx : Release G (s b) x) (ry : Release G (s b) y) (bare : Bare G x y)
-    (a : Face G (s b) R) (xr : x ∈ R) (mark : required G s b (carrier G R)) :
+theorem paired_count (m : Reverse.Minimum G) (cs : Complete G s)
+    (rx : Release G (s b) x)
+    (a : Face G (s b) R) (xr : x ∈ R) (big : Large G x) :
     let Q := anchors G (s (!b)) x
     (carrier G Q \ Q).card ≤ (carrier G R \ R).card := by
   intro Q
@@ -44,25 +44,34 @@ private theorem count (m : Reverse.Minimum G) (cs : Complete G s)
   have wq := opposite_mem cs a xr wr
   have cx : Completes G Q x := fun _ hv => (mem_anchors.mp hv).2
   have dis := (cs b).1.disj.mono a.sub q.sub
+  obtain ⟨inside,many⟩ := large_pair m big a.four q.four dis xr wq cx wr
+  have sub : carrier G Q \ Q ⊆ R := by
+    intro v hv
+    obtain ⟨h,out⟩ := mem_sdiff.mp hv
+    have c := (mem_carrier.mp h).resolve_left out
+    have inc := inside _ (q.four.insert c) (.inr (mem_insert_of_mem wq))
+    exact (mem_union.mp (inc (mem_insert_self ..))).resolve_right out
+  by_cases few : (carrier G Q \ Q).card ≤ 3
+  · exact few.trans many
+  have eq := eq_of_subset_of_card_le sub (by rw [a.four.card_eq]; omega)
+  have all : Q ⊆ carrier G R \ R := by
+    intro v hv
+    refine mem_sdiff.mpr ⟨mem_carrier.mpr (.inr ?_),Finset.disjoint_right.mp dis hv⟩
+    intro u hu
+    obtain ⟨h,out⟩ := mem_sdiff.mp (eq.ge hu)
+    exact (((mem_carrier.mp h).resolve_left out) v hv).symm
+  rw [eq,a.four.card_eq,← q.four.card_eq]
+  exact card_le_card all
+
+private theorem count (m : Reverse.Minimum G) (cs : Complete G s)
+    (rx : Release G (s b) x) (ry : Release G (s b) y) (bare : Bare G x y)
+    (a : Face G (s b) R) (xr : x ∈ R) (mark : required G s b (carrier G R)) :
+    let Q := anchors G (s (!b)) x
+    (carrier G Q \ Q).card ≤ (carrier G R \ R).card := by
+  intro Q
+  obtain ⟨w,wr⟩ := a.extendsTo
   by_cases big : Large G x
-  · obtain ⟨inside,many⟩ := large_pair m big a.four q.four dis xr wq cx wr
-    have sub : carrier G Q \ Q ⊆ R := by
-      intro v hv
-      obtain ⟨h,out⟩ := mem_sdiff.mp hv
-      have c := (mem_carrier.mp h).resolve_left out
-      have inc := inside _ (q.four.insert c) (.inr (mem_insert_of_mem wq))
-      exact (mem_union.mp (inc (mem_insert_self ..))).resolve_right out
-    by_cases few : (carrier G Q \ Q).card ≤ 3
-    · exact few.trans many
-    have eq := eq_of_subset_of_card_le sub (by rw [a.four.card_eq]; omega)
-    have all : Q ⊆ carrier G R \ R := by
-      intro v hv
-      refine mem_sdiff.mpr ⟨mem_carrier.mpr (.inr ?_),Finset.disjoint_right.mp dis hv⟩
-      intro u hu
-      obtain ⟨h,out⟩ := mem_sdiff.mp (eq.ge hu)
-      exact (((mem_carrier.mp h).resolve_left out) v hv).symm
-    rw [eq,a.four.card_eq,← q.four.card_eq]
-    exact card_le_card all
+  · exact paired_count m cs rx a xr big
   have one : carrier G Q \ Q ⊆ {x} := by
     intro v hv
     obtain ⟨h,out⟩ := mem_sdiff.mp hv

@@ -1,4 +1,4 @@
-import ReleaseTree
+import PairedMoves
 
 /-! # A tree meeting the departing high must contain the remaining witness -/
 
@@ -19,7 +19,7 @@ structure Departure (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj]
   witness : Witness G (s b) J W
   mem : x ∈ W
   high : 5 ≤ degIn J W x
-  clear : P.clear G s b x
+  movable : P.Movable G s b x
   hit : w ∈ anchors G (s (!b)) x
   mate : ∃ y, Release G (s b) y ∧ G.Adj x y
   safe : ¬ Detachable J W x
@@ -47,7 +47,7 @@ theorem meets (rv : Release G (s b) v) (ne : v ≠ x) :
   have a := d.cur.1.1
   have f := rx.face m a.1
   have eq := (a.1 b).1.opp_coincide m.degree_le rv.1 rv.2 f.sub f.four d.hit e.symm
-  apply (recorded m a (mobile_of_clear m sel.best sel.backed a rx d.clear) rx).2 v _ ne
+  apply release_sees m sel a rx v _ ne
   rw [eq]
   exact mem_carrier.mpr (.inr fun _ h => (mem_anchors.mp h).2)
 
