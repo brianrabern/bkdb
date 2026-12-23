@@ -626,4 +626,10 @@ name = "BorodinKostochka"
 name = "Bridge"
 
 [[lean_lib]]
+name = "Transversal"
+
+[[lean_lib]]
+name = "Hitting"
+
+[[lean_lib]]
 name = "AllDegrees"

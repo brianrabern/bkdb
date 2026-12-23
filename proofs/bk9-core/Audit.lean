@@ -34,3 +34,15 @@ example {V : Type*} [Fintype V] (G : _root_.SimpleGraph V) [DecidableRel G.Adj]
 #check @BK9.borodin_kostochka_of_hitting
 #print axioms BK9.Bridge.bridge'
 #print axioms BK9.borodin_kostochka_of_hitting
+
+-- The conjecture for every maximum degree at least nine, with no hypothesis.
+example (k : ℕ) (hk : 9 ≤ k) (V : Type) [Fintype V] [DecidableEq V] (G : _root_.SimpleGraph V)
+    [DecidableRel (_root_.SimpleGraph.Adj G)]
+    (hd : ∀ v, _root_.SimpleGraph.degree G v ≤ k) (hf : _root_.SimpleGraph.CliqueFree G k) :
+    _root_.SimpleGraph.Colorable G (k - 1) :=
+  BK9.borodin_kostochka k hk V G hd hf
+#print axioms BK9.Transversal.independent_transversal
+#print axioms BK9.Hit.hitting
+#print axioms BK9.borodin_kostochka
+#print axioms BK9.clique_of_chromaticNumber_ge_maxDegree
+#check @BK9.clique_of_chromaticNumber_ge_maxDegree
