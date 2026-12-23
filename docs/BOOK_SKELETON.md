@@ -1,4 +1,6 @@
-# Borodin–Kostochka: the skeleton, best current version
+# Borodin–Kostochka proof skeleton
+
+**23 December 2026.** [Three edges are not enough](../proofs/book/README.md) gives a seven-page route through the endgame using Wang’s partition lemmas. The cut on page 3 works for both Ore and non-Ore witnesses. The argument below records the separate route through the existing Lean development.
 
 22 December 2026. This is the cleanest arrangement we have of the existing proof: one derivation, twelve named
 lemmas. It is not yet a shorter proof. Status of every lemma is in the table below. Lean names are in

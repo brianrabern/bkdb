@@ -1,0 +1,419 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,top=1.03in,bottom=1.03in,headheight=15pt]{geometry}
+\linespread{1.12}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,enumitem,xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{172B3B}
+\definecolor{accent}{HTML}{006965}
+\definecolor{red}{HTML}{A23823}
+\definecolor{muted}{HTML}{466171}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Three edges are not enough: a cut proof of the Borodin--Kostochka endgame}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{muted}BORODIN--KOSTOCHKA\quad / \quad RESEARCH NOTE}
+\rhead{\small\sffamily\color{muted}23 DECEMBER 2026}
+\lfoot{\footnotesize\sffamily\color{muted}THREE EDGES ARE NOT ENOUGH}
+\rfoot{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.7pt plus 1pt minus 1pt}
+\setlist{nosep,leftmargin=1.65em,itemsep=4pt,topsep=3pt}
+\newcommand{\wang}[2]{\href{https://arxiv.org/pdf/2612.33470v1\#page=#1}{Wang, #2}}
+\newcommand{\heading}[2]{\par{\sffamily\bfseries\color{accent}\large #1}\par\vspace{1pt}{\LARGE\bfseries #2}\par\smallskip}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1.}\enspace}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\KK}{\mathrm{K}}
+\newcommand{\Om}{\mathcal{S}}
+\newcommand{\ed}{\mathrm e}
+\raggedbottom
+\begin{document}
+\color{ink}
+{\fontsize{30}{34}\selectfont\bfseries Three edges are not enough\par}
+{\Large A cut proof of the Borodin--Kostochka endgame\par}
+\medskip
+\lead{Theorem} For $k\ge9$, every finite simple graph of maximum degree at most $k$
+with no $\KK_k$ admits a proper colouring with $k-1$ colours.
+
+The proof turns on the \emph{first} return of a colouring obstruction. A minimal obstruction to four colours needs four edges across
+every nontrivial cut. We will give it at most three.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\fill[accent!7] (0,0) ellipse (2.35 and 1.1);
+\draw[accent,thick] (0,0) ellipse (2.35 and 1.1);
+\node[align=center] at (-.27,0) {Old vertices in the\\returning witness};
+\fill[ink!5] (6.65,0) ellipse (2.25 and 1.1);
+\draw[ink,thick] (6.65,0) ellipse (2.25 and 1.1);
+\node[align=center] at (6.85,0) {Rest of the\\returning witness};
+\foreach \y in {-.53,0,.53}{
+  \draw[ink,line width=.85pt] (1.65,\y)--(5,\y);
+  \fill[accent] (1.65,\y) circle(2.3pt);
+  \fill[ink] (5,\y) circle(2.3pt);}
+\draw[red,densely dashed,thick] (3.33,-1.02)--(3.33,1.02);
+\node[text=red,font=\small\bfseries] at (3.33,1.28) {at most three};
+\end{tikzpicture}
+\end{center}
+
+\lead{The setting} We use the partition lemmas through Lemma 7.6 of
+Hongyang Wang's \href{https://arxiv.org/abs/2612.33470v1}{\emph{A proof of the Borodin--Kostochka conjecture}}
+(arXiv:2612.33470v1). We give one cut argument in place of the case
+propagation in Theorem 7.7 and the final colouring in Lemma 8.2.
+A path argument replaces the history of charges in Lemma 8.4.
+We retain Wang's matching in \S5, his reverse trials, the choice
+of spares and the first count in \S8.
+
+Suppose the assertion fails for $k=9$. Take a smallest graph of
+maximum degree at most nine with no $\KK_9$ and no eight-colouring.
+Wang gives a finite nonempty system of optimal partitions into two
+$\KK_5$-free sides. Work on one side $X$. A \emph{witness} is a
+subgraph of $X$ minimal under inclusion with no four-colouring.
+It is 5-critical. Its degrees are four and five, called low and high.
+A move replaces a high $x$ by a vertex $y$ of the other side, whose
+induced graph is preserved up to isomorphism. The new state is optimal.
+
+From the starting state reach a sink strongly connected component $\Om$ of the directed graph
+of moves on $X$. Every allowed move stays in $\Om$ and can eventually
+be undone by a walk. We show there is no witness anywhere in $\Om$.
+Then repeat with the roles reversed. The first side stays colourable,
+so two disjoint palettes give the contradiction. The last page gives the reduction to degree nine.
+
+\lead{Plan} A witness can have spare room at its low vertices. In
+the sparse case the known shapes bound this room directly. In the
+dense case we will force every low to be fixed by counting the
+neighbours of the highs. The same cut will then work in both cases.
+
+\newpage
+\heading{1 \quad / \quad THE PARTITION INPUT}{What survives an exchange}
+Here are the facts we need from Wang's optimal partitions. Write $G$
+for the host and $X$ for the current side. A witness $J$ is minimal
+under vertex and edge deletion, so it need not be induced. Write
+$\ed_J(U,V)$ for the number of edges of $J$ between disjoint sets.
+
+\lead{Ordinary vertices} There is an induced graph $W$ on the ordinary
+vertices of $X$ containing every witness. Some ordinary vertices are
+\emph{releasable}. Call the other ordinary vertices \emph{fixed}.
+A releasable vertex has exactly five neighbours on its side, all in
+$W$. A fixed vertex belonging to $J$ has degree four in $W$.
+Consequently a high is releasable, and a fixed vertex in a witness
+uses every ordinary edge incident with it
+(\wang{10}{Lemma 3.3}).
+
+\lead{Groups} The opposite neighbours of a releasable vertex form
+a four-clique, its support $Q$. The releasables with a common support
+form a group $P$. Adjacent releasables share a support. If $P$
+contains a high of $J$, all of $P$ lies in $J$ and is a clique on
+the side. In particular the highs induce disjoint cliques
+(\wang{13}{Lemma 3.11}, \wang{20}{Theorem 5.5}).
+A releasable low with high neighbours therefore sees precisely one
+whole high component.
+
+\lead{Trials} A trial $v\to w$ interchanges a releasable vertex with
+a member of its support within Wang's family $\mathcal F^*$. Even
+its availability gives
+\[
+  z\in V(J),\quad z\ne v,\quad zw\in E(G)
+       \quad\Longrightarrow\quad zv\in E(G).
+  \tag{1}
+\]
+Crucially, $v$ need not be in $J$ (\wang{29}{Lemma 7.2}).
+A trial need not be a move. A vertex \emph{sees} its
+neighbours and \emph{misses} its nonneighbours.
+
+\lead{Moves} In a move $x\to y$ the sets of ordinary and releasable
+vertices both replace $x$ by $y$. The fixed set stays put.
+The involved $P,Q$ exchange $x,y$ and every other group and support
+stays put. Supports are equal or disjoint by \wang{13}{\S3.6}.
+Thus the disjoint sets $P\cup Q$ identify the groups throughout $\Om$.
+Every move we use has a second member of $P$ besides $x$
+(\wang{29}{Lemma 7.4 and \S7.4}). More precisely, a balance-preserving
+trial at a witness high with a group mate is a move if the high is
+not an endpoint of a detachable four, or the witness is $O_5$.
+Here $O_5$ is the nine-vertex graph described on the next page.
+Balance refers to the minimum in \wang{20}{equation (8)}. We need
+only the trials specified on pages 3 and 4, for which Wang proves
+preservation of that minimum.
+
+\lead{The first return} After a move from $J$, put $A=V(J)-\{x\}$.
+Stop just before the next move using that group or departing from
+$A$, whichever comes first. Such a step exists by returning to the
+initial state, since $x$ can re-enter only through its group.
+The witness $K$ authorising that step meets $A$. For a departure
+from $A$ this is immediate. A use of the group requires $K$ to
+contain the unchanged group mate. All of $A$
+is still ordinary with unchanged release status.
+
+\newpage
+\heading{2 \quad / \quad THE CUT}{A returning witness needs four edges}
+Let $L$ be the releasable lows of $J$ and $S=A\cap V(K)$ at first
+return. Every old $J$-neighbour of $v\in S$ except possibly $x$ still
+counts towards its ordinary degree, even if it is absent from $K$.
+That degree is at most $d_J(v)+\mathbf1_{v\in L}$. Summing the
+remaining places for edges leaving $A$ gives
+\[
+ \boxed{\quad \ed_K(S,V(K)-S)
+       \ \le\ |S\cap L|+|S\cap N_J(x)|.\quad}                 \tag{2}
+\]
+If $J$ is induced, $S$ is proper in $K$, since $J-x$ is four-colourable.
+The left side is then at least four. Otherwise colour the two shores
+separately and randomly permute one palette. The expected number
+of clashes would be less than one.
+
+\lead{Ore witnesses} Recall that a 5-Ore graph is built from copies
+of $\KK_5$ by deleting an edge in one factor, splitting a vertex of
+the other between two nonempty parts of its neighbourhood, and
+identifying the split vertices with the ends of the deleted edge.
+
+Suppose $J$ is 5-Ore. Use the terminal move of
+\wang{30}{Lemma 7.6}. The departing high $x$ shares a triangle $T$
+of lows with a nonadjacent high $c$. The entrant $y$ misses a vertex
+$t$ of $T$. Until first return, $y\to x$ remains a trial since both
+belong to the same free replacement set. Neither the
+label nor the new support changes before first return (\wang{21}{Lemma 5.6}).
+Thus (1) excludes $t$ from $K$. Every vertex of $T$ is fixed since it
+sees two nonadjacent highs. Hence $K$ misses all of $T$, and then $c$,
+which cannot lose three ordinary neighbours.
+
+Above order nine $|L|\le1$ by the forms in \wang{23}{Lemma 6.3}.
+Indeed every low sees two nonadjacent highs or only part of a high
+edge, except possibly the common remaining root at two splits.
+An extra edge needs two releasable lows, so $J$ is induced.
+Only two neighbours of $x$ lie off $T$. Equation (2) gives $4\le1+2$.
+
+At nine the four remaining vertices form a clique in two pairs,
+one seeing $x$, one seeing $c$. The group mate of $x$ belongs to the
+first pair. Both vertices of the second pair are fixed.
+Either would otherwise link the two supports through the group mate. They therefore disappear with $c$.
+Each vertex of the first pair has at most one neighbour left inside
+$S$ and at most two places outside $A$, short of four. This exhausts
+the noncomplete Ore forms. A five-clique is excluded on the side.
+
+\medskip
+{\itshape For the rest of the proof every witness in $\Om$ is non-Ore.
+We will force $L$ to be empty and keep two neighbours of $x$ out of $K$.}
+
+\newpage
+\heading{3 \quad / \quad THE AVAILABLE MOVES}{Two neighbours that cannot come back}
+A \emph{detachable four} is a low four-clique attached just to a
+separating pair of highs, two edges to each. In a witness $J$ suppress
+the original detachable fours, joining the endpoints of each by an edge.
+By \wang{13}{Lemma 3.10} and \wang{22}{Lemma 6.2} the resulting $J_0$
+is 5-critical, non-Ore, of maximum degree five. The endpoint pairs
+are disjoint and their members become low. The other highs survive
+with all five edges. Some component of surviving highs has size at
+least three. The state has not changed.
+
+A support class is the union of the five-cliques connected to the
+support five $Q+x$ by successive overlaps of size four. Here $x$ is
+any member of the group. Wang calls a vertex free if it occupies
+no required label on its side (\wang{15}{\S4.2}). We use this distinction
+only for the following choice of trials.
+
+Consider each component of $g\ge2$ surviving highs. Its group $P$ has
+size $p$. By \wang{30}{Lemma 7.5}, the support class $D$ has order
+$s$ with $2\le g\le p\le s-4\le4$. It meets the opposite side in
+$Q$, and each member of $P$ is universal in $D$. All $p$ members lie in $J$. Each uses at
+least four of its five side edges there, and the $g$ surviving highs use
+all five. Thus
+\[
+ \ed_G(P,X-V(J))\le p-g < p-1.                                \tag{3}
+\]
+Each surviving high has $10-s$ neighbours in $X-D$. These are
+fixed, since otherwise they share its support. They remain low
+in $J_0$ since removed fours see only their own endpoints.
+
+\lead{Reserved pairs} In a six-class with a nonfree group member
+reserve the component and designate that member. Here $p=g=2$.
+By the twin case of Lemma 7.5 the designated end sees a triangle
+outside $D$ on its side. Its vertices are fixed lows of $J_0$ and
+use all their ordinary edges. In particular the triangle survives.
+
+\lead{Spare places} For every other such group choose $p-1$ distinct
+spares in $Q$. Any member of $P$ may be interchanged with any spare
+in a balance-preserving trial. At a surviving high this is a move.
+For a free group use \wang{21}{Lemmas 5.6--5.7} (at six both members
+are unmarked). For a paired eight use \wang{19}{Corollary 5.3(2)}
+and Lemma 5.7. These are all cases by Lemma 7.5. A spare place now
+holds whichever vertex left in exchange for its occupant. These
+trials remain available under such interchanges and moves of other
+groups. Indeed free candidates retain their sole required label and
+paired ones their universal positions and holds
+(\wang{34}{\S8.3}). Call the union of $P$ and its spares the domain.
+
+\lead{Qualification} A neighbour $z$ outside $D$ qualifies if at most
+$p$ domain members see it. At least two qualify. All domain members are universal in $D$. For $p\ge3$, four
+contacts would put $z$ in $D$ by extending their four-clique.
+For $p=2$ the domain triangle has $s-3$ common neighbours inside $D$,
+leaving at most $8-s$ outside by \wang{6}{Lemma 2.5}.
+
+\newpage
+\heading{4 \quad / \quad SEPARATION}{Lengthen the longer path}
+If a spare sees a qualifying fixed vertex $z$ outside its class, at
+most $p-1$ of the $p$ current members of $P$ see $z$. Trying that member against the spare in (1) excludes
+$z$ from \emph{every} witness. This is the observation behind
+\wang{34}{Lemma 8.3}. Any fixed neighbour of $z$ is also absent, since it would have to
+use its edge to $z$.
+
+Consider states in $\Om$ decorated with domains as above. Start
+with none. Allow a domain to be added whenever a witness calls for
+it, and permit the indicated moves in decorated groups. The domain
+and its spare places persist. A previously decorated group cannot
+become reserved, by the fixed required labels. Choose a position
+with as many domains as possible. All subsequent positions have
+the same domains, and every group needing one has it.
+
+Draw disjoint directed paths and loops on the spare places.
+Unused places count as singleton paths. An arrow from $a$ to $b$ records an edge $uw$ from a member $u$ of the group of $b$ to a
+fixed vertex $w$. The spare in $a$ must see a fixed
+vertex $z$ outside its class qualifying for its domain with $z=w$ or $zw$ an edge.
+Thus $w$ is absent from every witness. Use distinct recorded edges.
+Among all such diagrams on positions reachable from here, maximize
+first the number of loops, then the sum of the squares of the path
+orders (numbers of vertices).
+
+\lead{Claim} In any witness, two distinct surviving highs in
+nonreserved components of size at least two cannot have qualifying
+neighbours that coincide or are adjacent.
+
+Indeed, by (3) each participating group has a spare place with no
+incoming arrow. Each incoming arrow costs a distinct edge out of $J$.
+If the group is the same, take the same place twice. Otherwise take
+two path starts $a,b$, their paths of orders $r\le s$ respectively.
+Call the highs $x,u$ in that order and their qualifying neighbours
+$z,w$. Exchange $x$ for the spare at $a$. Erase any arrow out of
+$a$ and draw $a\to b$ recording $uw$. The new spare $x$ still sees $z$ and the domain is unchanged.
+Each retained arrow keeps its spare. Its group member
+could not have departed since its recorded neighbour was absent. The new edge is fresh since
+it belonged to $J$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.86, every node/.style={font=\small}]
+\foreach \k in {0,7}{
+\foreach \x/\y in {0/1,1/1,2/1,0/0,1/0,2/0,3/0}
+{\fill[ink] (\k+\x,\y) circle(2.8pt);}
+\foreach \x in {0,1,2}{\draw[->,thick,shorten >=3pt,shorten <=3pt] (\k+\x,0)--++(1,0);}
+\draw[->,thick,shorten >=3pt,shorten <=3pt] (\k+1,1)--++(1,0);
+\node[left] at (\k-.08,1) {$a$}; \node[left] at (\k-.08,0) {$b$};}
+\draw[->,thick,red,dashed,shorten >=3pt,shorten <=3pt] (0,1)--(1,1);
+\draw[->,very thick,accent,shorten >=3pt,shorten <=3pt] (7,1)--(7,0);
+\node at (5,.5) {\Large $\Longrightarrow$};
+\end{tikzpicture}
+\end{center}
+
+If $a=b$ this adds a loop. Otherwise the path orders become
+$r-1,s+1$, gaining $2(s-r+1)>0$ in the sum of squares. Both are
+impossible. This proves the claim. Choose two qualifying neighbours
+per such high. Choices for different highs are distinct and nonadjacent.
+
+\newpage
+\heading{5 \quad / \quad THE COUNT}{Every low is accounted for}
+Suppose a witness $J$ remains at this maximum. In $J_0$ let $H$ count the highs for which we made choices, $b$ the
+reserved pairs, $n$ the isolated highs, and $\ell$ the lows. Thus
+$H\ge3$. By \href{https://arxiv.org/pdf/1408.0846\#page=3}{Kostochka--Yancey,
+Theorem 6}, the non-Ore density bound at five gives
+$\ell\le H+2b+n+2$.
+
+Count each choice and the three vertices of each designated triangle.
+Triangles meeting at a low coincide, since that low must then see both
+designated ends. A repeated triangle occurs twice and admits no choice.
+A single triangle admits choices from at most one high by the
+separation just proved, hence at most two choices. Thus, writing $d,q$ for the numbers
+of lows counted twice and zero times,
+\[
+ \ell=2H+3b-d+q,\qquad d\le2b.
+\]
+
+Take an independent set $I$ of the $n$ isolated highs and the
+nondesignated ends of the $b$ pairs. If a high in a three-vertex high component has
+both choices off the triangles, add one such high. Put $t=1$ in that case,
+$t=0$ otherwise. No doubly counted low sees $I$. Both its
+contacts off the triangle go to designated ends or to a high
+choosing on that triangle. By the independent
+set inequality proved on the next page,
+\[
+ 5n+4b+3t < 2(n+b+t)+\ell-d.
+\]
+Here $I$ is nonempty since otherwise $2H\le\ell\le H+2$.
+Using the upper bound on $\ell$ first on the exact count and then on
+the sum of the exact count and this lower bound gives
+\[
+ H+q\le n+b+2,\qquad n+b+q+t\le3.
+\]
+Hence $H+2q+t\le5$. If $q>0$, then $H=3$, $b\le2$ and $t=0$.
+But at most two of the three highs can have a choice on a designated
+triangle, so $t=1$. Thus $q=0$.
+
+\lead{First return} Every low of $J_0$ is now a chosen vertex or lies on a designated
+triangle, hence is fixed. A suppressed four would have left two
+releasable lows, its former high endpoints. So no four was suppressed,
+$J=J_0$ and $L=\varnothing$. In particular $J$ is induced.
+
+Exchange any of the $H$ highs $x$ for a spare. Now take a walk
+back in $\Om$, with no restriction from the diagram. Up to first
+return no other move changes this group or its support. Thus $x$
+is still a spare and all its group's trials remain available. Its two chosen neighbours are still fixed and qualifying,
+and each sees $x$. Both are therefore absent from $K$ by (1).
+The cut (2) gives
+\[
+                    4\le \ed_K(S,V(K)-S)\le 0+3.
+\]
+So the chosen side is four-colourable. A state with no witness has
+no outgoing move, hence is alone in its sink. Repeating on the other
+side finishes $k=9$.
+
+\newpage
+\heading{6 \quad / \quad TWO SHORT LEMMAS}{The independent set and the induction}
+\lead{Independent set inequality} In a 5-critical graph let $I$ be
+nonempty and independent and $B$ contain $I$. The number of edges
+between $I$ and $B-I$ is strictly less than
+$\sum_{v\in B}(d(v)-3)$. We used this with $B$ consisting of $I$
+and its low neighbours. Here is the kernel argument
+(\wang{32}{Lemma 8.1}).
+
+If the bound fails, shrink $B$ to a minimal nonempty violating
+set, restricting $I$ to that set throughout. Write $w(v)=d(v)-3$.
+For any nonempty $U\subseteq B$, subtract the bound on $B-U$ from
+the violation on $B$, taking zero for the empty set. At least
+$\sum_{v\in U}w(v)$ crossing edges meet $U$. Hall assigns
+the demanded distinct edges to their endpoints. Orient these edges
+towards the owners, all other crossing edges arbitrarily, and the
+edges outside $I$ in both directions, within the subset.
+
+Colour the exterior first. Each vertex retains more colours than
+its outdegree. In every induced digraph there is an independent set
+to which every remaining vertex sends an edge. Take the vertices in
+$I$ if they work. Otherwise choose a vertex outside $I$ with no arc
+to $I$, remove it and its neighbours and recurse, including the chosen
+vertex. Give the current colour to such a set among vertices listing
+it. Each remaining vertex losing this colour also loses an outgoing
+edge. Repeat to finish, a contradiction.
+
+\lead{Higher degrees} For $k\ge10$ and maximum degree at most $k$
+with no $\KK_k$, a maximal stable set meeting every $(k-1)$-clique
+leaves maximum degree at most $k-1$ and no $\KK_{k-1}$. Here is a direct count
+following \wang{4}{\S2.1}. Write $m=k-1$. Group the $m$-cliques by
+components of their intersection graph. Within each group the union
+has size $m+r$, $0\le r\le2$, and the intersection has size at least
+$m-r$. Indeed, add cliques one by one, each meeting an earlier one.
+It misses at most two of that earlier clique by the degree bound, so
+still meets the current intersection. This bounds the new union by
+$m+2$. The old intersection outside the new clique together with
+the overlap of that clique and the old union forms a clique. Hence
+at most as many intersection vertices are lost as union vertices gained.
+
+For any subfamily of groups, adding a further group multiplies the
+number of independent choices of one intersection vertex per group
+by at least four. Induct on the number of groups. If there are $N$
+old choices, each edge to another intersection forbids at most $N/4$
+extensions by the induction hypothesis with that other group removed.
+Each new candidate sees the rest of its union, so has at most $2-r$
+exterior neighbours. We obtain at least
+$(m-r)(1-(2-r)/4)N\ge4N$ choices, starting with one empty choice.
+Extend such a choice to a maximal stable set, apply induction on $k$
+and use the last colour on that set.\done
+
+\medskip
+{\footnotesize\color{muted}\textsf{Verification.} The companion
+\texttt{ThreeEdges.lean} checks the abstract path optimisation, the
+count giving $q=0$, and the summation in (2) from the stated local
+bounds. The partition inputs and their application here are arguments
+on paper. The repository's full Lean proof uses a different argument.}
+\end{document}
