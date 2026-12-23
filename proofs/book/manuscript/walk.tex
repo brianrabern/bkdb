@@ -1,0 +1,156 @@
+\section{What can come back?}\label{sec:walk}
+Fix the side $X$ on which we work. Call its nonreleases \emph{fixed}.
+A \emph{detachable four} in a witness $J$ is a split shore of
+four interior vertices at a separating pair, called its endpoints.
+Its four edges to the ends force all six internal edges and all
+four vertices low. A \emph{move} is a trial $x\to w$ for which
+\begin{itemize}
+\item $x$ is high in a witness $J$ on $W$ and has a release mate
+$a$ in its group, and
+\item $x$ is no endpoint of a detachable four in $J$, or $|W|=9$.
+\end{itemize}
+
+\subsection{Three observations about trees}
+For $t>0$ vertices in a counted tree the internal degree sum is
+at most $4t-4$, at most $4t-6$ for $t\ge5$, and at most $4t-8$
+for $t\ge9$ or when some vertex has five internal neighbours.
+Indeed split at a bridge separating the vertices. Only two incidences
+cross. In the last case we may put at least five vertices on one
+side (at a vertex of degree five cut off one incident branch
+leaving four neighbours). Inside a single node count directly.
+Compare throughout with the critical lower bound
+\[
+                2\sum d_J\ge9|W|-5.
+\]
+
+If a counted component of $X-v$ contains a release $y$ of $X$,
+it has at least two contacts to $v$. Of the five edges at $y$,
+three stay in its node. Each other edge except possibly $yv$ goes
+to a separate branch which must touch $v$, else the branch would
+be counted in $X-y$ and obstruct release.
+
+Finally, let $x,v\in W$. A common neighbour $u$ in $W$ lying in
+a counted component of $X-x-v$ releases. Its contacts $x,v$
+count in full on deletion, by saturation. So do its three node
+mates. Otherwise the remaining triangle lies in a counted component
+of $X-u$. Its completing vertex cannot be $x$ or $v$, since that
+component misses $W-u$, and the original tree has no second four
+at this triangle.
+
+\subsection{The trial test}
+In either direction of a trial, every extendible four on the
+source side through the departing vertex contains every same-side
+completion of its support. For a clear release the four is omitted
+and the backing six is the support carrier, by the eight-place
+argument in Lemma~\ref{sep}. For a large one use confinement.
+
+\begin{lemma}\label{trial}
+For any trial $x\to w$ and \emph{any} witness on $W$,
+\[
+              v\in W-x,\quad wv\in E(G)\ \Longrightarrow\
+              xv\in E(G).
+\]
+\end{lemma}
+\begin{proof}
+Suppose $x$ misses $v$. Then $v$ is fixed and low, since a release
+seeing $w$ shares the support of $x$. In $X'=X-x+w$ it has the
+four witness contacts and $w$. We pay for every counted component
+of $X'-v$ touching $v$ by another distinct contact.
+
+If the component misses $w$, use the component itself. Otherwise
+$w$ has four neighbours left, so use its one branch off its own
+node. The branch touches $v$ by reverse release. Either choice
+gives a counted component $C$ of $X-x-v$. If $x\in W$, no common
+witness vertex seeing $x,v$ lies in $C$. It would release and see
+$w$, and complete the reverse support. In the branch case the
+preceding four observation puts it in the root node, impossible.
+
+Thus $C$ misses $W$. Indeed if $x\notin W$ a meeting puts all
+$W-v$ there by connectivity, too many incidences since $|W|\ge6$.
+Otherwise $v$ is low, so $x,v$ cannot separate. Putting all
+$t=|W|-2$ remaining vertices there requires $r=d_J(x)+4$
+distinct contacts, so $t\ge r$. The internal sum is at most
+$4t-6$ if $r=8$, at most $4t-8$ if $r=9$. Adding $2r$ violates
+the critical lower bound in both cases.
+
+This pays every loss. Thus $v$ releases after the trial, so shares
+the reverse support of $w$ and sees $x$, a contradiction.
+\end{proof}
+
+\subsection{Persistence}
+\begin{lemma}\label{persist}
+A move preserves every other release. The fixed set can only shrink.
+\end{lemma}
+\begin{proof}
+Any other release $v$ sees $x$ exactly when it sees $w$, so keeps
+degree five. We first show that a counted component of $X-x-v$
+touching $x$ contains every release mate of $x$ except $v$.
+
+It meets $W$, since $x$ uses every edge. If $v\notin W$, it
+contains $W-x$, impossible by the $4t-6$ bound. Otherwise it
+contains $W-x-v$ or cuts off a proper shore. In the latter case
+$x,v$ are nonadjacent highs. A common contact on the shore would
+release, impossible by separation. Thus on the edge shore the
+six contacts require $t\ge6$ vertices. Restoring the edge gives
+a critical graph with degree sum at most $(4t-6)+14$, impossible.
+On the split shore the four contacts and minimum degree four force
+$t=4$ by the same tree bound. Our move therefore has order nine.
+The three vertices on the other shore see both ends and cannot
+release. This proves the assertion.
+
+If $v$ ceases to release, a counted component of $X'-v$ touches
+it. If it contains $w$, then $v$ misses $w$, else $v$ completes
+the reverse support and must lie in the root four. Thus there
+are two separate branches at $w$. Both touch $v$ by reverse
+release and then $x$ by the old release of $v$. Both must contain
+$a$, impossible.
+
+If the component misses $w$, it touches $x$ by the old release of
+$v$. Every mate sees $w$, so $v$ is the only mate. Now $xv$ is
+a witness edge, so the component contains all $t=|W|-2$ remaining
+vertices. No common contact is possible since it would release and
+see $w$. Every remaining high misses both for the same reason.
+Write $r=d_J(x)+d_J(v)-2\in\{7,8\}$. Then $t\ge r$.
+With an interior high the degree sum is at most $4t-8+2r+2$,
+and without one at most $4t+r+2$. Both are too small.
+\end{proof}
+\where{\bk{TreeContacts}, \bk{TrialTree}, \bk{TrialLaw}, \bk{TreeBarrier},
+\bk{PersistRelease}, \bk{ShoreCapacity}.}
+
+\subsection{The first return}
+A \emph{sink} is a mutually reachable class of positions with no
+move leaving it. A finite directed graph always reaches one, since
+contracting these classes gives an acyclic graph. In a sink the
+fixed set is constant by Lemma~\ref{persist}.
+
+\begin{lemma}[Return]\label{return}
+In a sink make a move $x\to w$ from $J$. Write $A=W-x$ and
+let $L$ comprise the releasing lows of $J$. Choose any releasing members
+of its trial domain now here that see the stationary mate $a$
+(or are $a$). At some later position, possibly immediately,
+there is a witness $K$ meeting $A$ while $A$ is still present,
+$x$ absent and all chosen members still able to try $x$.
+For $S=A\cap V(K)$,
+\begin{equation}\label{returncut}
+ e_K(S,V(K)\minus S)\le |L\cap S|+|N_J(x)\cap S|.
+\end{equation}
+If $J$ is induced the left hand side is at least four.
+\end{lemma}
+\begin{proof}
+Follow a path back. Stop just before a move removes a member of
+$A$ or a chosen member, or restores $x$. The authorizing witness
+meets $A$. In the last two cases its departing high sees $a$
+or equals it, by group separation (for restoration both supports
+contain $x$). The chosen members still release, since the fixed set is constant. Domain trials persist.
+
+For $v\in S$ that releases there are just five places. For fixed
+$v$ there are only four places in $A\cup V(K)$. Indeed $K-v$
+lies in an uncounted component after deletion, and $A-v$ is
+connected since a low cannot be in a separating pair of $J$.
+It contains $a$, so if in a different counted component it costs
+at least two contacts, giving a fifth saving. Thus all old edges
+except possibly the one to $x$ still use places. Summation proves
+\eqref{returncut}. If $J$ is induced, $A$ is four-colourable,
+so \eqref{cut} applies.
+\end{proof}
+\where{\bk{DomainWalk}, \bk{Walk}, \bk{Motion}.}

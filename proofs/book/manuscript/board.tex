@@ -1,0 +1,228 @@
+\section{A simultaneous choice of neighbours}\label{sec:board}
+From a zero minimum go to an ordinary sink. Throughout that sink
+there are no Ore witnesses, by the backward argument of
+Section~\ref{sec:minimum}. The remaining task is to find a position
+at which every witness has too few places to allow a return.
+
+\subsection{A common fixed set}
+At a position omit from the fixed set each vertex $z$ that is the
+unique contact of a fixed $v$ in some counted component of $X-v$.
+Write $F$ for what remains. Every fixed vertex of a witness belongs
+to $F$, and with it every neighbour in $F$ belongs to that witness,
+by the fixed-vertex observation of Section~\ref{sec:ore}.
+
+In fact $F$ is constant. An attachment as above after a move
+$x\to w$ contains no release by the two-contact observation of
+Section~\ref{sec:walk}. In particular the component avoids $w$.
+If new, it must have touched $x$, so meets the departing witness
+minus $x,v$. This remainder is connected, since $v$ if present
+is low. The component would therefore contain the stationary
+release mate, impossible. Thus attachments only disappear.
+Return in the sink gives equality.
+
+\subsection{Rows of spare places}
+In any witness call a high \emph{surviving} if it is no endpoint
+of an original detachable four. Consider a component of $g\ge2$
+surviving highs. Their entire release group $P$ lies in the
+witness. Write $p=|P|$, $D$ for the support carrier and $s=|D|$.
+Then
+\begin{equation}\label{out}
+ 2\le g\le p\le s-4\le4,\qquad e_G(P,X\minus W)\le p-g<p-1 .
+\end{equation}
+Indeed each group member uses at least four of its five edges
+and each high uses all five.
+
+If there is a blocked member, reserve the pair and designate one
+blocked end. By Lemma~\ref{block} it has a triangle of fixed
+neighbours. Otherwise the whole group has a domain with $p-1$
+spares opposite by Section~\ref{sec:selection}. Call a carrier
+with such a whole group and pool available. Use only the two kinds
+of domains constructed there, with $p\ge2$.
+
+Choose a position maximizing the number of available carriers.
+Give each one $p-1$ permanent places, each initially occupied by
+one spare. A move using a spare puts the departing high in its
+place. Different domains are disjoint. Their members here are
+different release groups and their opposite occupants belong to
+disjoint supports. The full group stays full because every recorded
+carrier has four opposite occupants and a constant set of fixed
+members here. The remaining members here are precisely its
+releases, by rigidity. Thus after any such move all the chosen
+domains are still available. By maximality these places suffice
+for every subsequent witness, even if it asks for a different
+group. This is the simultaneous board.
+
+A neighbour in $F$ outside $D$ \emph{qualifies} for a row if at
+most $p$ of its $2p-1$ domain members see it. Each surviving high
+in the row has at least two qualifying neighbours. Indeed any two
+outside vertices failing the numerical test see at least three
+common domain members. This triangle is universal in $D$, so
+$s+2\le8$ by G2. For $p\ge3$ this is impossible, and even one
+failure requires $s+1\le8$. For $p=2$ every failure sees the
+same triangle. Thus at most $8-s$ fail, while at least $10-s$
+side neighbours are outside $D$, all fixed in the witness by
+separation.
+
+If a spare sees a qualifying $z$, some member here misses $z$.
+Its trial against that spare excludes $z$ from \emph{every}
+witness by Lemma~\ref{trial}. The same holds for each neighbour
+of $z$ in $F$ by closure.
+
+\subsection{Lengthen the longer path}
+Draw disjoint directed paths and loops on all the places, counting
+an unused place as a path of order one. An arrow $a\to b$ records
+an edge $uw$ from a current member of the row of $b$ to $w\in F$.
+The spare in $a$ must see a qualifying vertex $z$ for its own row
+with $z=w$ or $zw$ an edge. Use distinct recorded edges.
+Over all board positions and such diagrams maximize first the
+number of loops, then the sum of squares of the path orders.
+
+\begin{lemma}\label{paths}
+In any witness at this maximum, distinct surviving highs in
+nonreserved components of size at least two cannot have qualifying
+neighbours that coincide or are adjacent.
+\end{lemma}
+\begin{proof}
+Every recorded edge leaves the witness at its fixed end whenever
+its group is participating. Thus by \eqref{out} each participating
+row has a place without an incoming arrow. For two offending highs
+$x,u$ with neighbours $z,w$ choose such starts $a,b$, the same
+one for the same row. Order them by path sizes $r\le s'$.
+
+Exchange $x$ for the spare at $a$. Erase any arrow out of $a$
+and draw $a\to b$ recording $uw$. The new spare $x$ sees $z$,
+still qualifying. Every retained arrow keeps its spare, and its
+recorded group member could not have left since $x$ used all its
+edges in the witness. The new edge is fresh for the same reason
+at $u$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.86, every node/.style={font=\small}]
+\foreach \k in {0,7}{
+\foreach \x/\y in {0/1,1/1,2/1,0/0,1/0,2/0,3/0}
+{\fill[ink] (\k+\x,\y) circle(2.8pt);}
+\foreach \x in {0,1,2}{\draw[->,thick,shorten >=3pt,shorten <=3pt] (\k+\x,0)--++(1,0);}
+\draw[->,thick,shorten >=3pt,shorten <=3pt] (\k+1,1)--++(1,0);
+\node[left] at (\k-.08,1) {$a$}; \node[left] at (\k-.08,0) {$b$};}
+\draw[->,thick,rust,dashed,shorten >=3pt,shorten <=3pt] (0,1)--(1,1);
+\draw[->,very thick,sea,shorten >=3pt,shorten <=3pt] (7,1)--(7,0);
+\node at (5,.5) {\Large $\Longrightarrow$};
+\end{tikzpicture}
+\end{center}
+If $a=b$ this adds a loop. Otherwise the orders become $r-1,s'+1$,
+gaining $2(s'-r+1)>0$ in the sum of squares. Both are impossible.
+\end{proof}
+\where{\bk{FixedClosure}, \bk{SinkRows}, \bk{Qualification}, \bk{FullRows},
+\bk{Layout}, \bk{Advance}, \bk{Simultaneous}, \bk{BoardWitness}.}
+
+\section{Every low is accounted for}\label{sec:census}
+Suppose a witness $J$ remains at the maximum. For every high in
+Lemma~\ref{paths} choose two qualifying neighbours. Call such
+a high \emph{live}. Choices from different highs are distinct
+and nonadjacent.
+
+\subsection{Suppress exactly the original fours}
+Suppress each original detachable four by deleting its interior
+and adding the edge between its two ends. By Lemma~\ref{pair}
+this leaves a critical graph, and an Ore result would lift to
+an Ore original. Each end becomes low. Distinct interiors are
+disjoint since a low there sees exactly its three low mates and
+one high. Another original four retains all its edges. Its
+complement beyond the pair is nonempty by minimum degree at the
+ends, which have just two contacts to the four. Thus the pair
+still separates, in the same orientation by the two contacts.
+In particular it cannot use an end already lowered. This proves
+inductively that all the suppressions are possible. Ignore any new
+four exposed in the process.
+
+In the resulting $J_0$ the highs are precisely the survivors,
+with unchanged neighbourhoods. All chosen vertices and all
+designated triangles survive, since only endpoints see a removed
+interior. They are fixed lows of $J_0$.
+
+\begin{lemma}\label{fork}
+Some high of $J_0$ has two high neighbours.
+\end{lemma}
+\begin{proof}
+Otherwise the highs induce just a matching with isolates.
+For $\ell$ lows and $h$ highs, \eqref{density} gives
+$\ell-h\le2$, so the lows span at most $(4\ell-4h)/2\le4$
+edges. They cannot be bipartite, else use two colours on each
+part of the high--low division. Thus they contain a triangle
+$T$ (a shortest odd cycle has length at most four, and absence
+of odd cycles permits colouring by distance parity).
+
+In every four-colouring off $T$, the two exterior contacts at
+each member have distinct colours and the same colour pair occurs
+at all three members, by Hall. Colour highs with $0,1$ and the
+remaining lows with $2,3$. At most one low edge remains.
+A low contact would require one at each member, impossible.
+The two high contacts at each member are matched, since otherwise
+we can flip a component. No high sees all of $T$, else its mate
+does too, forming a five in a critical graph with a high.
+
+Recolour a high meeting $T$ with $3$. This contradicts equality
+of the colour pairs. The only obstruction is that the remaining
+low edge exists and the high sees both ends, since otherwise we
+can put $3$ just on a missed end and $2$ on all other remaining
+lows. So every high meeting $T$ sees both ends of that edge.
+There are at least two distinct matched pairs, giving either
+low end five neighbours.
+\end{proof}
+
+\subsection{The count}
+Write $H$ for the number of live highs, $b$ for the number of
+reserved pairs and $n$ for the isolated highs of $J_0$. Since
+the highs induce disjoint cliques, Lemma~\ref{fork} gives $H\ge3$.
+By \eqref{density},
+\[
+                       \ell\le H+2b+n+2.
+\]
+Count the two choices per live high and the three triangle vertices
+per designated end. Two designated triangles meeting at a low
+coincide, since that low has only two places left besides their
+owners. Such a triangle occurs twice and admits no choice. A
+single triangle admits choices from at most one high, hence at
+most two. Thus with $d,q$ lows counted twice and zero times,
+respectively,
+\[
+                 \ell=2H+3b-d+q,\qquad d\le2b.
+\]
+
+Let $I$ consist of the $n$ isolates and the nondesignated ends
+of the $b$ pairs. Add one high in a three-vertex high component
+with both choices off the triangles if possible. Put $t=1$ if
+we did and zero otherwise. This is an independent set and nonempty,
+since otherwise $2H\le\ell\le H+2$. No doubly counted low sees
+$I$. Both contacts outside its triangle go to designated ends
+or a high choosing on that triangle. Lemma~\ref{inc} applied to
+$I$ and its low neighbours gives
+\[
+              5n+4b+3t<2(n+b+t)+\ell-d.
+\]
+Substitute the upper bound on $\ell$ first in the exact count,
+then in the sum of the exact count and this strict lower bound.
+Using integrality gives
+\[
+ H+q\le n+b+2,\qquad n+b+q+t\le3,\qquad H+2q+t\le5.
+\]
+If $q>0$, then $H=3$, $b\le2$ and $t=0$. But the three live
+highs form a triple and at most two of them can choose on a
+designated triangle, giving $t=1$. Therefore $q=0$.
+
+\subsection{The cut}
+Every low of $J_0$ is fixed. A suppression would leave a former
+high among these lows, so there were none. Hence $J=J_0$, every
+low is fixed, and $J$ is induced.
+
+Exchange any live high $x$ for a spare. Apply Lemma~\ref{return}
+to the $p$ domain members now here. Each chosen neighbour of
+$x$ sees $x$ and at most $p-1$ of those members. At return one
+of them therefore misses that neighbour and can try $x$.
+Lemma~\ref{trial} excludes both chosen neighbours from $K$.
+But now \eqref{cut} and \eqref{returncut} give
+\[
+              \boxed{\quad 4\le e_K(S,V(K)\minus S)\le 0+3.\quad}
+\]
+Thus there is no witness.
+\where{\bk{DetachFour}, \bk{Suppress}, \bk{SurvivingHighs}, \bk{HighFork},
+\bk{OwnedTriangles}, \bk{SuppressionCensus}, \bk{LocalGeometry}, \bk{WitnessBoard}.}

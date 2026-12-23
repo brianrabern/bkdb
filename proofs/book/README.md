@@ -1,5 +1,7 @@
 # Three edges are not enough
 
+[Complete proof (PDF)](manuscript/book.pdf) · [Proof skeleton (PDF)](manuscript/skeleton.pdf) · [LaTeX](manuscript/README.md)
+
 [Lean theorem](BookProof.lean) · [Audit](BookAudit.lean) · [Check script](check.sh) · [The moving nine](ROTATION.md)
 
 **The Lean proof is complete.** For every integer $k\ge9$, every finite

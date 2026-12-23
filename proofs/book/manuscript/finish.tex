@@ -1,0 +1,41 @@
+\section{The two palettes}\label{sec:finish}
+From any selected position we can therefore reach one with $X$
+four-colourable. Start there and run the same argument on $Y$.
+Each step preserves four-colourability of $X$ by the homomorphism
+in Section~\ref{sec:critical}. Use disjoint palettes on the two
+sides. This contradicts the choice of $G$ and settles nine.
+
+\subsection{One more colour}
+Assume the theorem at $k-1$, where $k\ge10$, and put $m=k-1$.
+In a graph of maximum degree at most $k$ without a $k$-clique,
+choose a maximal family of pairwise disjoint $m$-cliques.
+Every $m$-clique meets a chosen one. For each chosen $D$ let $Z$
+consist of the vertices outside it in $m$-cliques meeting $D$.
+A meeting clique misses at most two vertices of $D$ by the degree
+bound at a common vertex. Hence each vertex of $Z$ misses at
+most two in $D$. Three such vertices would have a common neighbour
+in $D$, impossible. So $|Z|\le2$. Also $Z$ avoids every other
+chosen clique, since its vertices already see at least $m-2$
+members of $D$.
+
+Take as core of $D$ the members seeing all of $Z$. Each lies
+in every $m$-clique meeting $D$, else it could be added to that
+clique. If $|Z|=1$ the only outsider misses at most one member
+of $D$, since the meeting clique uses no other outsider. Thus
+the core either has at least $m-1\ge8$ members, or $|Z|=2$ and
+it has at least $m-4$ members, each with all its neighbours in
+$D\cup Z$. In the latter case any core member will do.
+
+For any collection of the big cores, adding a further big core
+multiplies the number of independent choices of one vertex per
+core by at least four. Induct on the collection size, starting
+with one empty choice. If there are $N$ old choices, an edge to
+an old core forbids at most $N/4$ extensions by induction with
+that core removed. Each new candidate sees at most two vertices
+outside its clique. Thus there are at least
+$8(1-2/4)N=4N$ choices. Choose independently across all cores
+and extend to a maximal independent set. Deleting it destroys
+all $m$-cliques and leaves maximum degree at most $m$. Apply
+induction and give the set the last colour.\finish
+\where{\bk{BookProof}, \lean{bk9-core/Hitting}{Hitting},
+\lean{bk9-core/Transversal}{Transversal}.}

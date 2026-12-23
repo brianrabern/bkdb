@@ -1,0 +1,169 @@
+\section{Separate the supports}\label{sec:selection}
+Call an edge \emph{bare} if it belongs to no five. Every bare
+neighbour of a release lies on its own side. We shall prescribe sides
+for some vertices, always in pairs on opposite ends of a bare edge.
+Such a prescription, or \emph{hold}, protects itself. Neither end
+can ever release while the prescriptions are respected.
+
+\subsection{A second source of partners}
+Suppose $x$ releases on $X$, with support $Q$, and is in a recorded
+four $A$ on $X$. Take any completion $w$ of $A$. It lies in $Q$.
+The pair $x,w$ has mutual permission. For example, a vertex missing
+$w$ and completing $Q-w+x$ lies outside $A$, so G4 applied to
+the two tips at $Q-w+x$ excludes $A+w$. Interchange the roles
+for the other direction. The same argument makes $w$ universal
+in $D(A)$ and $x$ universal in $D(Q)$.
+
+\term{Insertion}
+In fact $w$ can enter $X-x$. Suppose it completes a four $S$ there.
+Counting neighbours of $w$ gives $|S\cap A|\ge2$. At three the
+extra vertex of $S$ misses $x$ and G4 at $A-x+w$ excludes $Q+x$.
+At two, delete one common vertex $u$ on $X$. The two remaining
+triangles meet at the other common vertex. Their component cannot
+be counted, for triangles meeting in a counted tree lie in a single
+node. So five contacts count in full and $u$ releases. Both common
+vertices thus complete $Q$ by rigidity at $w$. This gives a seven.
+For a large $w$, G3 puts $A+w$ and $Q+x$ in sevens confined to
+$A\cup Q$, and every five through $w$ stays there, impossible for
+$S+w$.
+
+\term{Simultaneous replacement}
+Suppose that $x$ is large or has a bare neighbour on $X$.
+In the large case confinement makes $A$ unique. Otherwise any
+other extendible four $B$ on $X$ through $x$ meets $A$ in three
+vertices, since the bare neighbour uses the fifth place. Let $z$
+complete $B$. If $w$ fails to complete $B$, then in the five
+$(A\cap B)+w+z$ the vertex $w$ fails permission. By G1, $z$
+completes $A$. But the six $A+w+z$ meets $Q+x$ in a triangle
+and the extra member of $B$ sees four of that six, contrary to G5
+(an outsider seeing a centre sees nothing else in the union).
+Thus every affected four can use $w$. Mutual permission preserves
+both carriers exactly, as it does at every such four. On the other
+side only $Q$ is affected. Maximality preserves the records.
+
+\term{Indices}
+Give nonplayers their complete lists of record memberships as index.
+Give players their row name, with one refinement. In a clique six
+$D$ containing no large vertex, look for a triangle $C=D\cap L$
+with $L$ a five. If found, distinguish $C$ from $D\minus C$.
+This division is independent of the choice up to interchanging
+the parts. Indeed a second such triangle meeting $C$ cannot use
+a five extending outside $D\cup L$, by G5 at the common centre.
+The wings are anticomplete, so the triangles agree. No member of
+$C$ sees a triangle outside $D$, by the same description.
+Here and below a large member of a six implies all are large by
+G3 and the clique intersections in Appendix~\ref{sec:local}.
+
+For the exchange just constructed, the two vertices have identical
+memberships. If $D(Q)$ is recorded they are nonplayers, so the
+row score stays unchanged. If omitted, $x$ is nonlarge by G3 and a backing clique six $K$
+contains the four on $X$ through $x$ and two members of $Q$.
+These two with $x$ form its centre at $Q+x$. Indeed the two
+occupied fours exhaust the eight places. G5 excludes another own
+four through $x$ (the wings miss one another and no outside
+neighbour can help). Thus $K$ is the only record of $x$, and
+the two partners have the same record by replacement. All three
+are players there by mutual permission at $A+w$ and transfer.
+They form one index, with just $x$ on $X$. In either case the
+swap stays in our minimizing family.
+
+\begin{lemma}[Room]\label{room}
+If $x$ releases and has a bare neighbour that releases, there is a pool $R$ of
+partners opposite, with indices in a set $I$ also covering $x$,
+such that, for $P$ all vertices here indexed in $I$,
+\[
+                    |P|+|I|\le |R|+1.
+\]
+The same assertion holds without the bare neighbour for a clear
+or large release.
+\end{lemma}
+\begin{proof}
+For clear $x$ take its row, using both indices if split.
+Lemma~\ref{supply} suffices. For the omitted case above take the
+central triple. Otherwise use the one nonplayer index and take
+all completions of $A$. Every member of $P$ completes $Q$.
+
+For large $x$, the two sevens miss at most one edge in their union, giving at least three
+completions of $A$. If all four of $A$ complete $Q$, all four
+of $Q$ complete $A$. For nonlarge $x$ with bare neighbour $b$,
+suppose $z\ne x$ also completes $Q$. Then $Q+x+z$ is a six.
+If $z\notin A$, G5 makes $x,w$ twins. Then $b$ sees $w$,
+so its support is $Q$, contradicting bareness. Thus all completions
+of $Q$ lie in $A$, and a third gives a seven. There is no second
+completion of $A$ either. It would see $w$ by universality, giving
+two sixes meeting in four, hence a seven by Appendix~\ref{sec:local}.
+Thus $A+w$ would be omitted against the represented six, impossible.
+\end{proof}
+
+\subsection{Two maxima}
+For each index keep the difference $d_i$ of holds on the two
+sides between $-1$ and $1$. Require at least one position to respect
+them. A conflict is a bare edge whose ends either release together
+on a side or each release clearly on that side in possibly different
+respecting positions. Both ends are unheld. Conflicts only disappear
+as holds accumulate.
+
+We may prescribe opposite sides to the ends in either order whenever
+the new differences are allowed. Start where the end $x$ to be sent
+across releases. Its bare neighbour is here. If the pool of
+Lemma~\ref{room} were all held, after prescription the other side
+would have at least $|R|+1$ holds in $I$ against at most $|P|-1$
+here. This exceeds the permitted difference $|I|$. So exchange
+with an unheld partner.
+
+Call holds safe if all remaining conflicts have neutral indices
+($d_i=0$) at both ends. Take a largest safe set $H$, starting
+with none. If a conflict remains, take a largest feasible extension
+$M$ satisfying
+\[
+              d(M)=d(H)+e_i-e_j
+\]
+for some two indices neutral at $H$, possibly equal. Prescribing
+that conflict shows $|M|>|H|$. Any conflict at $M$ was present
+at $H$. If an end has index $i$, prescribe it negative and the
+other positive. This simply replaces $i$ by the other index,
+contradicting maximality. Similarly for $j$. Thus $M$ is safe,
+also impossible. Fix the resulting conflict-free family.
+
+\begin{lemma}[Separation]\label{sep}
+On either side adjacent releases have the same support. Releases
+with one support form a clique, called a \emph{group}. If one is
+high in a witness, the whole group belongs to that witness.
+For distinct vertices that can release clearly on this side,
+even in different positions, adjacency is equivalent to having
+the same opposite carrier.
+\end{lemma}
+\begin{proof}
+An edge of releases belongs to a five, which must meet the other
+side. Rigidity identifies the supports. The converse follows from
+universality. A high uses every side edge.
+
+For clear releases with different carriers, each support misses the
+entire other carrier by rigidity, since both records are represented
+throughout. If adjacent, take a five on the edge. The opposite
+occupants of the five in the two positions are disjoint nonempty
+subsets of the three remaining places. One is a singleton $u$.
+The four here must be omitted by clearness, so its backing six
+has opposite four containing $u$, necessarily the support. Hence
+that carrier has at most three vertices outside the five. But its
+four occupants in the other position all lie outside. Again equality
+of carriers gives adjacency by universality.
+\end{proof}
+
+\term{What remains available}
+A \emph{trial} swaps a clear or large release with one of its
+unheld partners just constructed. For $p$ clear releases of one
+group we have at least $p-1$ common trials, at least $p$ at
+order five. Indeed held partners number at most $|P|-p+|I|$.
+For a large nonclear release all members of the group are in $A$
+and share its two records and index, by comparing each with the
+same completion of $A$. We again have $p-1$ common trials.
+In either case the group and any chosen unheld partners form
+a \emph{domain}. Its members are universal in the opposite carrier.
+Whenever one is a release here and another is across, they still
+admit the trial. For players read the same row. For the large case
+read the same two records, whose four occupants on each recorded
+side determine the current fours. These statements hold also for
+subsets of a domain.
+\where{\bk{CrossFree}, \bk{CrossFaces}, \bk{CrossSwap}, \bk{CrossCount},
+\bk{CrossTriple}, \bk{Crossed}, \bk{Support}, \bk{CarrierLabels}, \bk{RowMoves}, \bk{PairedRow}.}

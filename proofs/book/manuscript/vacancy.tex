@@ -1,0 +1,298 @@
+\section{Count the vacancy twice}\label{sec:vacancy}
+The point of paying for trees is that a blocked insertion can be
+turned into another vacancy without increasing the cost. We need
+some control over \emph{which} vertex becomes vacant.
+
+\subsection{Turning a five}
+In a five $F$ call $u$ \emph{permitted} if every vertex outside
+$F$ seeing $F-u$ also sees $u$. By G1 at most one member fails.
+Permission transfers between fives through $u$ whose union is a
+clique. Indeed a counterexample to permission sees four in the
+union and must miss just $u$.
+
+Let $x$ be vacant, $S$ a side, and suppose $L=S+x$ contains a five.
+Call a deletion of $u\ne x$ a \emph{turn} if $L-u$ is five-free,
+$f(L-u)=f(S)$ and $u$ is permitted in every five of $L$.
+
+\begin{lemma}[Turning rule]\label{turn}
+For any five $F\subseteq L$ one of the following holds.
+\begin{enumerate}
+\item $F$ is unique and $g_L(x)\le4$. Every permitted member
+of $F-x$ gives a turn. No other four on $S$ meets $F-x$.
+\item There is a turn with $u\in F-x$ and $g_L(x)=g_L(u)=5$.
+Each end, when vacant, has five neighbours on the changing side
+and a four on the unchanged side.
+\end{enumerate}
+In either case $x$ completes every extendible four on $S$ containing
+the departing vertex. In the first case equal cost holds even for
+a departure failing permission.
+\end{lemma}
+\begin{proof}
+First let $F$ be unique. For each $v\in F$, feasibility and
+minimality give $g_L(v)\le g_L(x)\le d_S(x)\le5$. Inspect the
+components of $L-F$ touching $F$. A counted tree attached once
+contributes zero to every deletion. Call the other components
+exceptional. Start the calculation of $g_L(v)$ at four. Add the
+contacts from $v$ to exceptional components, subtract one per
+counted component detached entirely at $v$, and finally subtract
+one if the component of $F-v$ is counted after deletion. The last
+subtraction occurs precisely if all remaining attachments are
+counted trees attached once, since $F-v$ must then be one node.
+
+Each incident exceptional component contributes at least one before
+the last subtraction. If a vertex incident with one saves at most
+four, the last subtraction must occur. Hence there is just one
+exceptional component, either uncounted and attached once or counted
+and attached twice. In both cases all five deletions save four.
+With no exceptional component they save three. In these cases a
+distinct overlapping four on $S$ would need at least three contacts
+from a single component, impossible. Otherwise precisely the vertices
+incident with exceptions save five. Each has degree five in $L$,
+by making it vacant and using the opposite lower bound four.
+There must be another such vertex besides $x$, since one exceptional
+edge at $x$ alone gives the ordinary case just considered.
+
+If several fives occur, $N_S(x)$ is a five minus one edge. Deleting
+any of the four common vertices restores feasibility. Their five
+contacts lie after deletion in a component with overlapping fours,
+which cannot be counted. Every other counted component lost from
+the saving consumes an extra edge. Thus deletion saves at least five at all four vertices.
+It saves at most $g_L(x)\le5$ by minimality. Making each vacant
+now bounds its degree in $L$ by five.
+
+In either cost-five case a departure $u$ as above is permitted.
+An outsider seeing $F-u$ but missing $u$ sees $x$, and cannot be
+on $S$ by feasibility after deletion. It belongs to the opposite
+four of $x$. Now $F-u$ has two nonadjacent completions, and the
+edge from $x$ to the outsider lies in a second five with three
+new vertices, contrary to G4.
+
+Finally let $R$ be an extendible four through $u$ on $S$. In the
+multiple case all neighbours of $u$ in $L$ lie in the six and $x$
+sees them all except itself. In the cost-five unique case $R$
+uses at least three members of $F$, since $u$ has only one exit.
+At exactly three, all three meet the same exceptional component
+and hence can be made vacant at cost five. Unless $x$ itself
+completes $R$, its completion is across, since one of the three
+can be vacated and then has no spare incidence. The three opposite
+fours meet at this completion and so coincide by the first case
+(applied on the unchanged side at four contacts). The three vertices
+then have six common neighbours, four across and two in $F$,
+contrary to G2.
+\end{proof}
+
+In particular a support meets no other four on its side. Swapping
+a release $x$ with $w$ in its support gives another primary pair
+exactly when $X-x+w$ is five-free. Vacate $x$, turn the opposite
+four at equal cost, then insert $w$. Lemma~\ref{saturated} applies
+to the last insertion. The reverse release has support $Q-w+x$.
+
+\subsection{A four with a permanent name}
+For every extendible four $Q$ put
+\[
+ D(Q)=Q\cup\{v:Q\subseteq N(v)\}.
+\]
+Call $D$ its \emph{carrier}, and write $U(D)$ for the vertices of
+$D$ seeing all the others. If $Q\subseteq S$, then $D\cap S=Q$.
+Thus represented carriers on each side form an antichain, all
+four occupants belong to $U(D)$, and $5\le |D|\le8$ by G2.
+A policy specifies which represented carriers to record, with sides
+distinguished. The family of their supersets on each side will be
+called the upper set. Its minimal members recover the records.
+
+At a turn, every affected four replaces the departing vertex by the
+vacancy. The replacement carrier is contained in the old one by
+permission. If the old carrier was a clique it stays unchanged.
+Thus when recording everything, a turn preserves recorded clique
+carriers and can only enlarge the upper set.
+
+\begin{lemma}[Filling]\label{filling}
+A filled primary pair exists. More generally suppose one vacancy
+is allowed to move and that throughout the search each activated
+four and its replacement are recorded. One can fill this vacancy
+while retaining the recorded clique carriers and enlarging the
+upper set weakly.
+\end{lemma}
+\begin{proof}
+Leave any other vacancies untouched. Among primary positions with
+one moving vacancy subject to the two retention requirements,
+maximize the size of the upper set. All turns now preserve the
+records exactly. Feasible insertion preserves old represented fours
+and ends the search.
+
+Let $H$ consist of all vertices that can be vacant by turns from
+the maximizing position. For each side $S$, group them by the set
+of records on $S$ containing them, called their \emph{key} there.
+At a vacancy a nonempty key means exactly that insertion makes a
+five. At each turn the exchanged vertices have identical keys on
+the changing side, since each record keeps four occupants. Thus the
+number of occupants in each group on its defining side is constant.
+Every member of a nonempty-key group belongs to $U(D)$ for each
+carrier $D$ in its key. Indeed make it vacant and turn it into
+that side. There it is an occupant.
+
+For the count below, inside and outside always refer to the
+side defining the group. Outside includes the moving vacancy.
+A member is \emph{shared} if both keys are nonempty. When vacant
+it completes two disjoint fours. Hence it is not large by G3
+(the two sevens would need nine places). For a group containing
+such a member, $|U(D)|\le6$. At most two members are off the
+defining side, as four places are already occupied.
+
+\emph{In a group consisting of shared vertices, at least as many
+members are on the defining side as off it.} If there are fewer
+than three on it, make a member vacant. The first alternative of
+Lemma~\ref{turn} would give at least three occupants, so both
+ends of a turn are tight as in its second alternative. A further
+member off the side lies across and sees the exchange five, by
+universality. The opposite fours of the two ends contain it,
+hence coincide. The exchange five plus this member and the
+opposite four plus the two ends are sixes meeting in three vertices,
+contrary to G2. At least one occupant exists by the turn itself.
+
+If no filling is possible all members of $H$ are shared. Sum the
+italicized inequality over both sides. Every placed member counts
+once on each side of the inequality, and the vacancy counts twice
+off. This contradiction proves the assertion. Recording everything
+and repeating fills all vacancies.
+\end{proof}
+\where{\bk{VacancyTurns}, \bk{VacancyClass}, \bk{VacancyBounds}, \bk{VacancyFill}.
+The first application uses the same count with other holes frozen.
+The Lean starting lemma \core{Partition/FilledState} obtains the filled
+pair separately.}
+
+\subsection{Which fives to omit}
+In a filled primary pair maximize the number of represented
+six-vertex carriers that are cliques. Omit a five on one side exactly
+when its union with such a six on the other has size at most eight.
+Freeze this policy. Keeping all initial recorded clique carriers,
+maximize the upper set by cardinality. Fix the resulting records and
+consider all filled primary pairs with these records. The supporting
+sixes persist and their number cannot grow, so the omission test
+can always be read in the current partition.
+
+A release $x$ is \emph{clear} if it belongs to no recorded four
+on its own side $X$. Its opposite carrier $D=D(Q)$ is recorded.
+Indeed if omitted, the supporting six and $D$ fit into the eight
+places used by their disjoint occupied fours. Thus $x$ lies in
+the supporting four, impossible.
+
+Delete a clear release. All records survive. In the one-vacancy
+maximization of Lemma~\ref{filling}, activated fours and their
+replacements cannot be omitted. The two occupied fours before
+the turn already exhaust the eight places, with no room for the
+vacancy in the activated five. For a replacement the same argument
+uses the old four contained in its five. A strict improvement
+would therefore survive filling, contradicting the full maximum.
+Consequently the deletion itself is a maximum. In particular $x$
+is universal in $D$, or equivalently is permitted in $Q+x$.
+
+\subsection{Private rows}
+Read the records in any one reference partition. A vertex with just
+one record, say $D$ on $Y$, is a \emph{player} of row $(X,D)$ if
+it belongs to $U(D)$ and is permitted in a five inside $D$ containing
+it. Each clear release $x$ is a player. On $Y$ every record containing
+it must use $Q$, and on $X$ there is none. Conversely a release
+with this row name is clear. Every release, even if not clear, sees
+all of its opposite carrier. For if it is in a recorded four $A$,
+any completion $w$ of $A$ lies in $Q$. A completion of $Q$ missed
+by $x$ would lie outside $A$, giving G4 on the edge $xw$.
+
+\begin{lemma}[Private partners]\label{private}
+For a clear release $x$, each player $w\in Q$ in its row can
+replace it while keeping the records. Conversely every $w\in Q$
+permitted in $Q+x$ with $X-x+w$ five-free belongs to that row.
+\end{lemma}
+\begin{proof}
+A player is permitted by transfer since $Q+x$ is universal in $D$.
+If $w$ completes a four $R$ of $X-x$, this would give it another
+record unless the carrier of $R$ is omitted. In that case the
+supporting six across must contain $w$ in its four occupants, by
+the eight-place count. It is therefore $D$. But $x\in D$ would
+have to be in $R$, impossible.
+
+Conversely the swap is primary. The only opposite four affected
+is $Q$, and the replacement carrier equals $D$ by permission
+and universality of $x$. No own record breaks, so maximality
+fixes the records. In a swap preserving the records the two vertices
+have identical record memberships, since each record keeps four
+occupants. Thus $w$ has the correct name, is universal as an occupant,
+and passes the permission test.
+\end{proof}
+
+Let $p,q$ count the players of a row on $X,Y$ respectively.
+Let $\epsilon=1$ for a five in which all vertices are permitted,
+and zero otherwise. Restrict the family further by minimizing
+\[
+                 \sum_{\text{rows}} (p+1+\epsilon-q)_+ .
+\]
+The swaps just proved leave every term unchanged.
+
+\begin{lemma}[Supply]\label{supply}
+At a clear release the number $q$ of partners satisfies
+\[
+\begin{array}{c|cccc}
+ |D|&5&6&7&8\\\hline
+ q\text{ at least}&p+1+\epsilon&p+1&3&4 .
+\end{array}
+\qquad\text{Also}\qquad 1\le p\le |D|-4.
+\]
+\end{lemma}
+\begin{proof}
+For $|D|\ge7$ every insertion works. Otherwise a blocking five
+through $w\in Q$ meets $D$ again at $z$ by degree nine. It meets
+the six $Q+x+z$ precisely in $w,z$. By G5 these are twins.
+A further carrier vertex sees $z$, giving a seven through $Q+x$.
+A blocking five meets this seven in at most three places since
+$Q-w+x$ is unavailable, contrary to G3. At most one occupant
+fails permission. At size eight an outsider missing just $w$ in
+$Q+x$ sees $Q-w$, giving three universal vertices on nine, impossible.
+
+For $|D|\le6$, suppose $q\le p+\epsilon$. Delete $x$ and repeat
+the vacancy walk. Count only shared vertices. In any nonempty-key
+group with a member able to fill the other side, fix a carrier $D$
+in the key and use its own $p,q,\epsilon$. Write $i,o$ for the
+numbers of shared members on and off its defining side at the start.
+Then
+\begin{equation}\label{accounts}
+ i+q\ge3+\epsilon,\qquad o+p\le |U(D)|-4 .
+\end{equation}
+Indeed make that member vacant. The tight alternative is impossible
+because the other side is open. At least three occupants can turn,
+all four in the bonus case. The total occupancy of the group is
+constant. At the start each of its nonshared occupants is a player
+of this row. To see this, make it vacant and fill the other side.
+The records persist by maximality, and the reverse deletion is
+clear with that unique opposite record. For the second inequality
+the shared members outside and the private players on the release
+side use distinct universal places beyond the four occupants,
+including the original vacancy when applicable.
+
+The starting group has $i>o$ by \eqref{accounts}, since
+$i-o\ge 7-|U(D)|+\epsilon+p-q\ge1$. The vacancy
+is private. Summing over groups on both sides gives a group with
+$o>i$. By the proof of Lemma~\ref{filling} it has an opening.
+Its shared member $w$ gives $|U(D)|\le6$.
+
+When $|U(D)|=6$ all four occupants are reachable. Indeed vacate
+$w$. Its five across meets $U(D)$ in one or two vertices. At two,
+G5 implies that any outsider sees at most three of the six
+(the common extra neighbour sees at most one wing vertex, and
+the common edge has no other neighbours). At one, test permission
+of $z\ne w$ on a five of $U(D)$ containing both. An outsider
+missing just $z$ sees $w$, whose nine contacts are exhausted by
+the two cliques. It belongs to the opposite five, contradicting G4
+on its edge to $w$. Permission transfers inside $U(D)$. Thus at
+an opening all four occupants can turn except possibly $w$ itself,
+already reachable. Hence $i+q\ge4$.
+
+If $|U(D)|\le5$ then $o>i$ forces $o=1$ and $i=p=0$.
+If $|U(D)|=6$ use $o+p\le2$ and $i+q\ge4$. Either way
+$q\ge p+3+\epsilon$. Fill at this opening. A turn cannot move a
+private player on its release side since its key there is empty.
+Thus only the original row and the receiving row change their
+outside counts, by $-1$ and $+1$. Their total player counts are
+fixed. The first summand strictly decreases and the other stays
+zero, a contradiction.
+\end{proof}
+\where{\bk{RegisterFour}, \bk{SameLabel}, \bk{SevenOrMore}, \bk{VacancySurplus}, \bk{SmallSupply}.}

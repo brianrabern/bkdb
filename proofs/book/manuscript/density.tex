@@ -1,0 +1,172 @@
+\section{The density estimate}\label{sec:density}
+Here is the five-colour case of the potential argument of Kostochka
+and Yancey. Degrees in this appendix need not be bounded by five.
+Call degree four low and every larger degree high.
+
+\begin{lemma}[Incidences]\label{inc}
+In a critical graph let $A$ consist of lows and $B$ of vertices of
+degree five. If one part is independent and their union is nonempty,
+then $e(A,B)<|A|+2|B|$.
+\end{lemma}
+\begin{proof}
+Take a violation minimal under deletion of vertices. Give each $a$
+one incident crossing edge and each $b$ two, all distinct. Hall's
+rule applies to these requests since removing any subset of vertices
+loses at least the number of edges requested by that subset.
+Direct each assigned edge towards its owner and all remaining
+edges on $A\cup B$ both ways.
+
+Every induced subdigraph has a kernel, an independent set reached
+by an arc from each vertex outside it. Try the independent part.
+If it fails, include a vertex of the other part with no arc towards
+it. All its neighbours point to it, so delete its closed neighbourhood
+and recurse. Colour the exterior. Each list left has more colours
+than the outdegree, by the assignment. Pick a colour, give it to
+a kernel among those listing it, and erase it. Every remaining
+vertex losing a colour loses an outgoing arc. Iteration colours
+the graph, a contradiction.
+\end{proof}
+
+\subsection{Contracting a colouring}
+Take a smallest critical non-Ore counterexample $H$ to
+\eqref{density}, breaking ties by fewest edges. Thus $\rho(H)\ge3$.
+By Lemma~\ref{pair} there is no separating pair, since induction
+would make both children Ore. We have at least six vertices.
+Write $\rho(R)$ for the potential of an induced subgraph. Its
+\emph{border} consists of vertices seeing the exterior.
+
+Colour a proper set $R$ of at least five vertices. Contract each
+colour class, making the representatives a clique and suppressing
+parallel edges. The result is smaller and still fails. Take a
+critical subgraph $J$ using $t$ representatives and outside set $D$.
+Both parts are nonempty. Counting edges gives
+\[
+ \rho(R\cup D)=\rho(R)+\rho(J)-\rho(K_t)-4\lambda .
+\]
+Here $\lambda\ge0$ counts surplus edges on $D$ and from $D$ to $R$
+over those used by $J$, together with missing clique edges among
+its representatives. By induction $\rho(J)\le5$. The four prices
+$\rho(K_t)$ are $9,14,15,12$. Thus enlarging $R$ costs at least
+four units of potential. Iteration gives $\rho(R)\ge7$. At
+$\rho(R)\le9$ the first enlargement finishes, $t=1$ and
+$\lambda=0$. In particular every colouring makes the border
+monochromatic.
+
+\term{Separation of colours}
+In fact every two distinct vertices of any proper subset can be
+coloured differently there. Otherwise take a minimal subset $R$
+forcing $u=v$ in colour. Then $R+uv$ contains a spanning critical
+subgraph, by minimality. Hence $|R|\ge5$ and $\rho(R)\le9$.
+The lower bound seven forces every edge to be used, so $R+uv$
+is Ore and $\rho(R)=9$.
+
+We give the short reason why an edge-deleted Ore graph with this
+minimality cannot force \emph{three} vertices alike. Induct on
+the construction. For a five the assertion is immediate. In a
+composition with ends $a,b$, the removed edge $uv$ must be on the
+edge side, else that side alone forces $a=b$. Restore $ab$ there.
+This smaller edge-deleted graph inherits separation on every proper
+subset. For a test containing both ends adjoin the split side,
+which enforces $a\ne b$ and allows any ordered distinct colours.
+For any other test nothing has changed. Hence a third vertex on the
+edge side can be distinguished from $u$ by induction and gluing.
+For a third vertex on the split side first colour the restored edge
+side minus $uv$. If $u$ has an end colour, distinguish the third
+vertex from that end on the split side by proper-subset separation.
+Otherwise permute the two unused end colours on that side.
+This proves the assertion. But $R$ has at least three border
+vertices, a contradiction. Consequently
+\[
+             \rho(R)\ge10\qquad(5\le |R|<|H|).
+\]
+An outsider sees at most two of a four, by testing five vertices.
+Two lows of a four must have the same extra neighbour. Otherwise
+delete just those two and colour their extra neighbours differently.
+The two deleted vertices each have at least one colour and cannot
+both be forced to the same one. Thus every four contains at most
+two lows.
+
+\subsection{How a small potential can occur}
+We use two simple observations about an Ore graph in which all
+sets of at least five vertices disjoint from a prescribed set have
+potential at least ten.
+\begin{itemize}
+\item Off a prescribed vertex there is a four of lows. In a
+composition the edge side including the ends has potential nine,
+so contains that vertex. Recurse in the split child off its split
+vertex. The base case is a five.
+\item Off a prescribed clique in a nontrivial composition there
+is a four with at most one high. If the clique lies on the edge
+side use the preceding argument in the split child. Otherwise it
+lies on the split side and uses at most one end. In the edge child
+avoid that end (either if neither is used). Only the other end
+can change degree.
+\end{itemize}
+
+Suppose $\rho(R)\le12$, $|R|\ge5$ and at least two vertices lie
+outside. Separate two border vertices and contract as before.
+The enlargement finishes since its potential is at most eight.
+For $t=1$ we lose a link, so $\lambda\ge1$. In all cases
+$\rho(K_t)+4\lambda\ge12$, whence $\rho(J)\ge3$ and $J$ is Ore.
+At $t=1$ we lose at most one edge. Avoiding that representative
+gives a four with at most one high in $H$, impossible. Otherwise
+there is no loss and the representatives form a clique. The
+second observation forces $J=K_5$. Now $t=3$ costs too much
+and $t=4$ leaves only one vertex outside. Thus the exterior is a
+triangle of lows.
+
+In particular every such proper $R$ contains all highs, also for a
+singleton exterior since $\rho(H)\ge3$. At most two members of
+any four in $R$ lie on the border. For a singleton exterior this
+was proved above. For the triangle, each vertex has two contacts
+in $R$ and hence at least two colours left. Failure requires three
+identical two-element lists, so the contacts use only two colours.
+
+\subsection{Twins and cloning}
+Suppose adjacent lows $x,y$ have the same three other neighbours.
+There is at most one edge among the three, by the outsider bound,
+and its ends would be high. At least two are high in any case.
+Indeed two nonadjacent lows with $x,y$ would induce a diamond of
+lows. After colouring the exterior its nonadjacent ends have lists
+of size at least two, its centres at least three. Repeat a colour
+on the ends if possible. For disjoint end lists one can choose
+the two colours so that some centre retains two choices, since
+a three-list cannot contain their union.
+
+Name the neighbours $a,b,c$ with $ab$ absent and $c$ high. Delete
+the twins and identify $a,b$. A colouring would extend to the
+twins, so take a critical $J$ through the merged vertex. Expand
+its vertices and restore the twins to get $R$. Then
+\[
+ \rho(R)\le\rho(J)+27-4(5+2\,\mathbf1_{c\in R})\le12.
+\]
+Thus $c\in R$, giving $\rho(R)\le4$. Hence $R=V(H)$, $J$ is Ore
+and no incidence was lost. Avoid the merged vertex in $J$.
+Of the resulting four lows only $c$ could have gained degree,
+a contradiction. We have proved that every four has at most one low.
+
+For adjacent lows $x,y$ replace $y$ by a true twin of $x$.
+A colouring would give two options at $x$, one allowing $y$ to be
+restored (if the other three neighbours of $y$ are rainbow, avoid
+their missing colour). A critical subgraph $J$ uses the clone,
+hence $x$, and all edges of both. The inductive bound applies
+even at equal order and size, since we have just excluded twins
+in every minimum failure. If $|J|>5$, removing the clone gives
+a proper set $R$ with
+$10\le\rho(R)\le\rho(J)+7\le12$.
+So $J$ is Ore and $R$ has no extra edges. Avoid the clone to find
+a four of lows. At most two lie on the border, leaving two lows
+in $H$, impossible. Thus $J=K_5$ and $x$ lies on a four.
+
+\term{The balance}
+Every high except a degree-five vertex outside all fours sends
+one unit to each neighbour. Compare net receipts at degree $d$
+with $3(9-2d)$. For $d\ge6$ even $-d$ suffices. On a four each
+high receives at least two and each low three. Outside the fours
+the lows $A$ are independent, and only the degree-five vertices
+$B$ do not send among the highs. The total deficit there is at
+most $e(A,B)-|A|-3|B|\le0$ by Lemma~\ref{inc}. Thus
+$3\rho(H)\le0$, finishing the proof of \eqref{density}.
+\where{\core{DensityMinimum}, \core{DensityContract}, \core{DensityGap},
+\core{DensityFour}, \core{DensityExterior}, \core{DensityCloning},
+\core{DensityArithmetic}.}

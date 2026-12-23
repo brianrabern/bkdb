@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\input{style}
+\hypersetup{pdftitle={Borodin--Kostochka | Proof skeleton}}
+\newlist{steps}{enumerate}{3}
+\setlist[steps]{font=\normalfont\sffamily\bfseries\small\color{sea},align=left,labelsep=.45em,itemsep=5.5pt,topsep=5pt}
+\setlist[steps,1]{label=\arabic*.,leftmargin=2.25em}
+\setlist[steps,2]{label*=\arabic*,leftmargin=2.7em}
+\setlist[steps,3]{label*={.}\arabic*,leftmargin=3.3em}
+\newcommand\why[1]{\unskip\hspace{.48em plus .2em}\textit{\small\color{stone}\mbox{(#1)}}}
+\newcommand\parthead[2]{\clearpage\markboth{#1}{}\noindent\smallcap{#1}\par\smallskip
+{\Large\bfseries #2\par}\medskip}
+\begin{document}
+\opening{Borodin--Kostochka \quad / \quad Proof skeleton}{Three edges are not enough}
+\noindent\key{Claim.} For every integer $k\ge9$ and every finite simple
+graph $G$, if $\Delta(G)\le k$ and $G$ has no $k$-clique, then
+$G$ admits a proper $(k-1)$-colouring.
+
+\smallskip
+\noindent\key{Proof.}\enspace Write $B(k)$ for the universally quantified
+assertion at $k$. Letters refer to the lemmas on the last page.
+A position includes the choice of which side we are working on.
+
+\subsection{I\quad The case of nine}
+\begin{steps}
+\item Suppose $\neg B(9)$. \why{Assumption for reductio}
+\item Choose a counterexample $G$ of least order. Every smaller
+graph satisfying the two bounds admits eight colours. \why{From 1}
+\item There is a nonempty family of selected partitions of $G$
+into two five-free sides. \why{A--C, from 2}
+\begin{steps}
+\item Minimize internal edges plus counted tree components plus
+five per vacancy. Fill the vacancies. \why{B}
+\item Call a vertex a release if deletion saves five on its side.
+Use carrier records and balanced holds to separate supports.
+\why{B--C}
+\end{steps}
+\item Fix an arbitrary selected position and name its sides $X,Y$.
+\why{Universal introduction}
+\item A \emph{witness} on $X$ is a minimal non-four-colourable
+subgraph of $G[X]$. Its degrees are four and five. Every high
+(degree five) releases, with a four-clique as opposite support.
+\why{B, from 3--4}
+\item It suffices to reach a position with no witness on $X$,
+using selected trials on $X$. \why{Reduction}
+\begin{steps}
+\item Suppose this is possible from every position on either side.
+\why{Temporary assumption}
+\item Reach a four-colourable $X$. From there reach a four-colourable
+$Y$. \why{5 and 6.1 twice}
+\item Each step on $Y$ preserves four-colourability of $X$. \why{B, opposite homomorphism}
+\item Use disjoint palettes, contradicting 2. \why{6.2--6.3}
+\end{steps}
+\item A trial exchanges a clear or large release with an allowed
+member of its support. An ordinary move is a trial at a high
+with a release mate, excluding detachable endpoints except at
+order nine. Sinks refer to ordinary moves. \why{D}
+\item Minimize the number $m$ of distinct Ore witness vertex sets
+over positions reachable by trials at highs, including zero steps.
+\why{Finiteness, from 4 and 7}
+\end{steps}
+
+\parthead{I\quad The case of nine}{Discharge the Ore alternative}
+\begin{steps}[start=9]
+\item In any ordinary sink every Ore witness is a quiet nine.
+\why{E, from 2--5 and 7}
+\begin{steps}
+\item Otherwise choose a terminal triangle with a tip adjacent
+to a releasing mate, high above order nine. \why{E, peeling}
+\item If that tip can move, the returning witness loses the
+triangle and the other tip. Above nine its cut has size at most
+$1+2$. At nine there is no overlap. \why{D--E}
+\item Thus the tip is blocked and has a twin opposite.
+Undoing the split gives either a second blocked tip or a neighbour
+allowing two colour repetitions. Both are impossible. \why{E}
+\end{steps}
+\item At every minimum in 8 all Ore witnesses are quiet nines.
+\why{F, from 8--9}
+\begin{steps}
+\item Go to an ordinary sink. At least $m$ Ore sets occur there.
+\why{7--8}
+\item Each quiet nine pulls back unchanged, since a new entrant
+has a release mate and old releases persist. \why{D, 9}
+\item These $m$ or more sets exhaust the original $m$.
+Every witness meeting any of them equals that nine. \why{F}
+\end{steps}
+\item Suppose $m>0$. \why{Assumption for reductio}
+\begin{steps}
+\item Choose any minimum and either tip of any quiet nine there.
+\why{10--11}
+\item A trial exists and replaces exactly this nine by a disjoint
+quiet nine through the entrant, again at a minimum. \why{F}
+\item The carrier is a fully permitted five. There are at least
+two different trials at each tip. \why{C and F, from 11.2}
+\item Follow all such trials. If $n$ types occur, at least $n+1$
+representatives start here, with distinct labels. Each label supplies
+at least three representatives. \why{G, from 11.1--11.3}
+\item Since $3(n+1)>3n$, one type has four representatives.
+Together with its triangle and four they can be coloured last.
+\why{G, pigeonhole principle}
+\item Thus $G$ admits eight colours, contrary to 2.
+\why{2 and 11.5}
+\end{steps}
+\item $m=0$. \why{Reductio, discharging 11}
+\item Reach an ordinary sink with no Ore witness anywhere in it.
+\why{9, 10.2 and 12}
+\end{steps}
+
+\parthead{I\quad The case of nine}{Discharge the non-Ore alternative}
+\begin{steps}[start=14]
+\item Choose a simultaneous board in this sink, maximizing first
+the number of available carriers, then loops, then the sum of
+squared path orders. \why{H, from 13}
+\item Suppose some witness $J$ on $W$ occurs at that position.
+\why{Assumption for reductio}
+\begin{steps}
+\item $J$ is non-Ore. Suppress its original detachable fours to
+get a critical non-Ore $J_0$. The surviving highs keep their
+edges. \why{13 and I}
+\item Reserve the exceptional pairs. For each remaining high
+with a high neighbour in $J_0$, choose two qualifying neighbours.
+Choices at distinct highs are disjoint and anticomplete.
+\why{H, from 14--15.1}
+\item Let $H,b,n,\ell$ count choosing highs, reserved pairs,
+isolated highs and lows in $J_0$. Then $H\ge3$ and
+$\ell\le H+2b+n+2$. \why{I and J}
+\item Count choices and designated triangles. Let $q$ count
+uncovered lows. Then $H+2q+t\le5$, where $t$ records whether a
+high in a triple has both choices off triangles. \why{J--K}
+\item If $q>0$, then $H=3$, $b\le2$ and $t=0$. At most two
+highs choose on triangles, forcing $t=1$. Thus $q=0$.
+\why{K, from 15.2--15.4}
+\item Every low of $J_0$ is fixed. A suppression would have left
+a releasing low. Hence $J=J_0$, all lows are fixed and $J$
+is induced. \why{B, I and 15.5}
+\item Move a choosing high $x$ into a spare place. There is a
+returning witness $K$ with nonempty proper overlap
+$S=V(K)\cap(W-x)$. \why{D, H, 15.3 and 15.6}
+\item Each chosen neighbour of $x$ misses some current member
+able to try $x$. Thus both are absent from $K$. \why{D and H}
+\item $4\le e_K(S,V(K)\minus S)\le0+(5-2)=3$.
+\why{D, from 15.6--15.8}
+\end{steps}
+\item There is no witness at the chosen position.
+\why{Reductio, discharging 15}
+\item From any selected position either designated side can reach
+a witness-free state. \why{4, 8, 13--16, universal introduction}
+\item $B(9)$. \why{6 applied to 17 contradicts 2, discharging 1}
+\end{steps}
+
+\parthead{II\quad Induction}{One more colour}
+\begin{steps}[start=19]
+\item Let $k\ge10$ be arbitrary and suppose $B(k-1)$.
+\why{Induction hypothesis}
+\item Take any finite simple $G$ with $\Delta(G)\le k$ and no
+$k$-clique. \why{Conditional proof}
+\item Some maximal independent set $I$ meets every $(k-1)$-clique.
+\why{L and maximality}
+\item The graph $G-I$ has maximum degree at most $k-1$ and
+no $(k-1)$-clique. \why{20--21}
+\item Colour $G-I$ with $k-2$ colours and give $I$ one new colour.
+\why{19, 21--22}
+\item $B(k-1)\Rightarrow B(k)$ for every $k\ge10$.
+\why{Discharge 19--20, universal introduction}
+\item $\forall k\ge9\,B(k)$. \why{Induction, 18 and 24}\finish
+\end{steps}
+
+\subsection{Lemmas used in the derivation}
+\noindent Section numbers refer to \href{book.pdf}{the complete proof}.
+\begin{enumerate}[label=\Alph*.,font=\sffamily\bfseries\color{sea},itemsep=3pt]
+\item Local clique and list-colouring tests in a least graph.
+\hfill Appendix A
+\item Primary cost, saturation, opposite map and filling.
+\hfill \S\S1--2
+\item Private supply, crossed exchanges and balanced holds.
+\hfill \S\S2--3
+\item Trial test, persistence and the first-return cut.
+\hfill \S4
+\item Terminal reduction, slack and the two twin obstructions.
+\hfill \S5
+\item Exposure, disjoint replacement and the weighted supply.
+\hfill \S6
+\item Representative count and eleven-vertex list extension.
+\hfill \S7
+\item Fixed closure, simultaneous domains and path maximum.
+\hfill \S8
+\item Suppression and existence of a high with two high neighbours.
+\hfill \S9
+\item Critical density and strict incidence inequality.
+\hfill Appendix B
+\item Count covering every low and elimination of slack.
+\hfill \S9
+\item Independent set meeting all largest possible cliques.
+\hfill \S10
+\end{enumerate}
+\where{The conclusion is \lean{book/BookProof}{ThreeEdges.book}.
+The letters index arguments in the paper.}
+\end{document}

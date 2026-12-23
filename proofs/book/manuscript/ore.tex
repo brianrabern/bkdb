@@ -1,0 +1,146 @@
+\section{The last split}\label{sec:ore}
+In this section work at an arbitrary position of a sink.
+First isolate the one way in which a group of size at least two
+can fail to supply a trial.
+
+\begin{lemma}[Blocked member]\label{block}
+If a nonlarge nonclear release $x$ has a mate $a$, the support
+carrier is the six $D=Q+x+a$. The group is just $x,a$. There
+is a twin $w\in Q$ of $x$, and a triangle $T$ outside $D$ with
+$T+x+w$ a five. If $x$ is high, $T$ consists of fixed lows of
+the witness.
+\end{lemma}
+\begin{proof}
+Take a recorded four $A$ through $x$ and its completion $w$.
+The six $Q+x+a$ excludes $a\in A$ by exactly the omission argument
+of Lemma~\ref{room}. Thus G5 gives twins at $x,w$, triangle
+$T=A-x$, and one further common neighbour $p$. No other completion
+of $Q$ is possible. It must see $x$, yet the triangle misses the
+other wing and $p$ sees at most one of it. So no member of $T$
+releases. At a high all three belong to the witness and all their
+mutual edges are used.
+\end{proof}
+Call such a member \emph{blocked}. We also need one observation
+about fixed vertices. If $v$ is fixed in a witness on $W$, every
+side edge $vz$ leaving $W$ goes to a counted component of $X-v$
+with that single contact to $v$. Otherwise, in addition to its four
+witness edges, $v$ saves at least one by the calculation in
+Lemma~\ref{saturated}. Such a $z$ cannot lie in \emph{any} witness
+here, by connectivity and the uncounted remainder in that lemma.
+
+\subsection{Peeling an Ore witness}
+The highs induce disjoint cliques by separation. A critical Ore
+witness other than a five has a terminal triangle. Here is a way
+to see this without classifying the graphs. In the last composition
+the two ends are high and become low on restoring the deleted
+edge. Thus the edge child still has clustered highs. If it is a
+five we are done. Otherwise induct in that child. Its terminal
+triangle survives unless it contains an end. Then it contains
+both, since they are adjacent lows there and both tips are high.
+But now the two nonadjacent tips both see a new high, impossible.
+
+Peel the triangle as in Section~\ref{sec:critical}. The smaller
+critical graph is Ore by \eqref{density} and its highs are still
+clustered. Hence we can build the witness from a five by successive
+splits of lows into two high tips, each receiving two old contacts
+and the new triangle. In particular:
+\begin{itemize}
+\item The lows induce disjoint cliques. Above order five every
+low sees a high.
+\item Adjacent highs have at most one common neighbour. At the
+birth of the younger high only its other inherited contact can
+be common. Later splits cannot increase the number.
+\item An isolated high among the highs has a terminal triangle
+and an adjacent pair as its other neighbours. At birth those two
+were low neighbours of the same low. Splitting any neighbour
+would leave a high neighbour permanently.
+\end{itemize}
+
+A releasing low sees one entire high component and no other highs.
+Call a low with this property eligible. Eligibility descends through
+a peel, since no triangle member qualifies and the remaining
+old highs keep their adjacencies to one another and to that low.
+At order nine the body outside the triangle and tips is a four
+split into two pairs. Above nine there is at most one eligible low.
+It suffices to check the first split of a nine. If the triangle is split, its vertex sees both old tips. If the two
+nonadjacent highs went to the same new tip, clustering would fail. Each remaining
+triangle vertex would then still see the two old tips, and no
+body vertex sees a new tip. Neither kind is eligible. If a body vertex
+is split, any eligible low descended from the body. It sees a new
+tip and its old high, so those highs are adjacent. There is just
+one such edge and at most one common neighbour. In particular
+above nine the witness is induced by Lemma~\ref{saturated}.
+
+\subsection{A moving tip}
+Let the last triangle be $T$, its tips $x,y$. Above nine orient it
+so $x$ sees a high $a$, possible since the merged low saw a high.
+At nine suppose a body vertex $a$ releases and take its incident
+tip $x$. Only the pair seeing $x$ can then release, since the
+body is complete. The nine too is induced, since extra edges need
+two releasing lows.
+
+A clear or large $x$ has a trial by the group count unless $a$
+is blocked. Then $D=Q+x+a$ is a six. The twin $z$ of $a$ cannot
+enter for $x$, since it completes the recorded four of $a$.
+Each of $x,a,z$ sees an outside triangle. Thus if the index splits,
+the other three places are the centre. All partners have one
+index and outnumber the players here by Lemma~\ref{supply}.
+Since $x$ is unheld, at least one is free.
+
+This trial $x\to w$ is a move. Above nine $x$ cannot be a detachable
+endpoint. Its triangle neighbours see both tips and one other
+neighbour is high. Since $w$ cannot complete $T+y$, it misses
+some $t\in T$. In Lemma~\ref{return} take just $w$, write $A=W-x$
+and let $K$ return. The reverse trial excludes $t$ from $K$ by
+Lemma~\ref{trial}. All of $T$ is fixed since it sees two nonadjacent
+highs. Neither other member can afford to lose $t$ by the capacity
+bound. Then $y$ loses three neighbours and cannot occur.
+
+Above order nine the cut bound \eqref{returncut} reads $4\le1+2$.
+At nine the opposite body pair is fixed and disappears with $y$.
+Each remaining vertex has at most one neighbour in the overlap and
+two places outside. Thus $K$ cannot meet $A$.
+
+Hence every such $x$ is blocked. Its recorded triangle is $T$,
+since $a$ is outside it and the fifth neighbour misses $T$.
+
+\subsection{Two repetitions}
+Use Lemma~\ref{block} with twin $w$ and write $p$ for the other
+neighbour of $x$ besides $T,a$ in the witness. Two configurations
+are impossible.
+\begin{enumerate}
+\item If $a$ is also a blocked terminal tip with mate $x$, it
+cannot see $p$. Its twin is another member of $Q$, different
+from $w$ since $a$ misses $T$. Then $p$ sees two members of
+$D\minus\{x,w\}$, contrary to G5.
+\item No neighbour $z$ of $y$ outside $T$ in the witness sees
+both $a,p$. Indeed take $U=D\cup T+p$. The eight members apart
+from the twins are their common neighbours. Delete $U,y,z$.
+Prescribe two disjoint equal-colour pairs between $T$ and
+$D\minus\{x,w,a\}$, giving the two pairs different colours.
+As in Appendix~\ref{sec:local} use two joined new vertices.
+Each costs at most $4+4+1$ since the triangle members also lose
+$y$. Restore $y$ with $z$ and one triangle vertex blank, then
+$z$ with $a,p$ blank. Finish the common neighbours greedily with
+both twins blank. Two repetitions leave two colours for the twins.
+\end{enumerate}
+
+At nine either neighbour of $y$ in the body gives the second
+configuration. Above nine undo the last split, calling the merged
+low $q$. Now $a$ is isolated among the remaining highs. Any high
+neighbour would have seen $x$ by clustering, but $a$ was its
+only high neighbour. The lows $q,p$ are adjacent. Any common
+neighbour of $q,a$ other than $p$ is low, hence sees $p$, and
+must go to $y$, the second configuration. If $q$ lies in the
+terminal triangle of $a$ we have such a neighbour. Otherwise
+its partner in the adjacent pair works unless it is $p$ itself.
+Then the triangle of $a$ survives and $a$ is a terminal tip with
+high neighbour $x$. Applying the moving-tip argument again gives
+the first configuration.
+
+Thus every Ore witness in a sink is a \emph{quiet nine}, a nine
+with no releasing low. Its tips have no release mates since they
+use every side edge.
+\where{\bk{Reserved}, \core{OreTerminal}, \bk{OreSlack}, \bk{SingleTip},
+\bk{TerminalTip}, \bk{NineReturn}, \bk{TwinColour}, \bk{IsolatedHigh},
+\bk{NineOnly}.}

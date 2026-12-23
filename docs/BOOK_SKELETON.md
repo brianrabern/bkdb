@@ -1,5 +1,9 @@
 # Borodin–Kostochka proof skeleton
 
+For the second Lean proof, ThreeEdges.book, see the [numbered derivation](../proofs/book/manuscript/skeleton.pdf), the [complete proof](../proofs/book/manuscript/book.pdf) and the [LaTeX sources](../proofs/book/manuscript/README.md).
+
+## Earlier derivation through bk9-core
+
 **23 December 2026.** [Three edges are not enough](../proofs/book/README.md) gives a seven-page route through the endgame using Wang’s partition lemmas. The cut on page 3 works for both Ore and non-Ore witnesses. The argument below records the separate route through the existing Lean development.
 
 22 December 2026. This is the cleanest arrangement we have of the existing proof: one derivation, twelve named

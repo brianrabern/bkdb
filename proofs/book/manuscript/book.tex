@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\input{style}
+\hypersetup{pdftitle={Three edges are not enough | A proof of Borodin--Kostochka}}
+\begin{document}
+\opening{Graph colouring \quad / \quad Borodin--Kostochka}{Three edges are not enough}
+\begin{mainthm}
+Let $k\ge9$ be an integer. Every finite simple graph with maximum
+degree at most $k$ and no $k$-clique admits a proper colouring with
+$k-1$ colours.
+\end{mainthm}
+
+\noindent
+The heart of the proof is the case $k=9$. Divide the graph in two, with four
+colours for each side. On either side a minimal obstruction to four colours needs
+at least four edges across every cut. We shall move one vertex out of
+the obstruction. If two of its five neighbours cannot come back, only three of the places it freed can help the returning obstruction. We must find those two neighbours and account for every other possible edge.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\foreach \i/\t/\c in {0/Old/sea,6/New/ink}{
+\filldraw[draw=\c,fill=\c!4] (\i,0) ellipse (2 and 1.05);
+\node[\c,font=\small] at (\i,0) {\t\ vertices};}
+\foreach \y in {-.49,0,.49}{
+\draw (1.6,\y)--(4.4,\y);
+\fill[sea] (1.6,\y) circle(2.1pt);\fill (4.4,\y) circle(2.1pt);}
+\draw[rust,densely dashed] (3,-.93)--(3,.93);
+\node[above,rust,font=\small] at (3,.96) {At most three};
+\end{tikzpicture}
+\end{center}
+
+\noindent
+One obstruction escapes this argument. It has nine vertices and neither of its degree-five vertices has a partner for the move. We allow a second kind of
+move. The nine now disappears, but another may take its place.
+Counting the possible replacements twice will force a set of eleven
+vertices that we can colour last.
+
+\medskip
+\noindent\key{How to read the proof.}
+Sections~\ref{sec:critical}--\ref{sec:walk} build the exchanges and the cut.
+Section~\ref{sec:ore} reduces the stationary case to nine vertices.
+Sections~\ref{sec:minimum} and~\ref{sec:rotation} dispose of it.
+Sections~\ref{sec:board} and~\ref{sec:census} treat the other critical
+graphs. The final induction is short. The appendices prove the
+local colouring and density estimates used along the way.
+The companion \href{skeleton.pdf}{derivation} records the logical dependencies.
+
+\medskip
+\noindent\smallcap{Provenance}\par
+{\small\noindent
+This is an exposition of the bkdb proof
+\lean{book/BookProof}{ThreeEdges.book}. Hongyang Wang's proof came first.
+We use his ideas of separating supports, counting representatives and
+following returning witnesses. The selection by prescribed vertices,
+the first-return cut and the simultaneous choice of neighbours are
+given here in the form used by the Lean development. Links throughout
+the argument identify the corresponding modules.\par}
+
+\clearpage
+\tableofcontents
+\medskip
+\term{Where the five comes from}
+A vertex that uses five edges on its own side has room for at
+most four on the other. If those four form a clique, moving it
+creates a five. We trade it for a member of that four. This is
+why the proof keeps track both of vertices that can leave and
+of fours that can accept them.
+\bigskip
+\term{Conventions}
+A four, five or six is a clique of that order. A vertex \emph{sees}
+its neighbours. A completion of a clique sees every member. We use
+$X+x$ and $X-x$ for adjoining and deleting a vertex,
+$N_X(x)=N(x)\cap X$ and $d_X(x)=|N_X(x)|$. A set of vertices
+also denotes the subgraph it induces. All graphs and all choices in
+the proof are finite. A colouring need not use every colour offered.
+
+\term{Hall's rule}
+Sets of allowed choices admit distinct representatives if each
+subfamily has union at least as large as the subfamily. Induct on
+the number of sets. If some proper nonempty subfamily has equality,
+solve it first and delete its union from the remaining lists. The
+hypothesis persists by adjoining the tight subfamily to each test.
+Otherwise choose any element of the first list and erase it from
+the others. This also proves the rule for lists of size one, starting
+the induction.
+\clearpage
+\input{critical}
+\input{vacancy}
+\input{selection}
+\input{walk}
+\input{ore}
+\input{rotation}
+\input{board}
+\input{finish}
+\appendix
+\input{local}
+\input{density}
+\input{notes}
+\end{document}

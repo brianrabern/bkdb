@@ -1,0 +1,232 @@
+\clearpage
+\section{Moving a stationary nine}\label{sec:minimum}
+The nine below has no legal departure under the old rule.
+We shall let a tip leave without a mate. We first show why a
+replacement is possible, then why only two outcomes matter.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,thick]
+\foreach \v/\i/\j in {a/5/.66,b/6.6/.66,c/5/-.66,d/6.6/-.66,t/0/0,u/1.3/.76,v/1.3/-.76,x/3/1.43,y/3/-1.43}
+\coordinate (\v) at (\i,\j);
+\draw[stone] (t)--(u)--(v)--cycle (a)--(b)--(d)--(c)--cycle (a)--(d) (b)--(c);
+\foreach \w/\k/\l in {x/a/b,y/c/d}{
+\draw[sea] (\k)--(\w)--(\l);
+\foreach \z in {u,v}\draw[sea] (\w)--(\z);
+\fill[sea] (\w) circle(3pt);}
+\foreach \w in {a,b,c,d,t,u,v}\fill (\w) circle(2.6pt);
+\draw[sea] (t) to[bend left=23] (x) (t) to[bend right=23] (y);
+\node[above,sea] at (x) {$x$}; \node[below,sea] at (y) {$y$};
+\node[left] at (t) {$T$}; \node[right] at (6.65,0) {$B$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Expose the tip}
+\begin{lemma}\label{expose}
+The only four through $x$ on its side is $T+x$, and it has no
+completion in $G$.
+\end{lemma}
+\begin{proof}
+This holds for any quiet nine in the selected family. Write
+$B=\{a,b,c,d\}$ with $E=\{a,b\}$ the pair seen by $x$.
+The nine is induced and $x$ uses every side edge, proving uniqueness.
+Suppose $w$ completes $T+x$. It lies in the support $Q$ of $x$.
+The other tip $y$ misses $Q$ by rigidity and separation. Also
+$x$ is nonlarge. Otherwise the two fives force the eight places
+$T\cup Q+x$ to form an eight or an eight minus an edge. The
+former contradicts G2 at $y$. In the latter $y$ sees part but
+not all of the common six and has three contacts, contrary to
+the independent-tip test in Appendix~\ref{sec:local}.
+
+Let $C$ consist of $x$ and all completions of $T+x$, and let
+$V=Q\minus C$. Then $|C|=2$ or $3$, since $T\cup C$ is a
+clique. No member of $T$ completes $Q$. Otherwise the resulting
+six through $Q+x$ meets $T+x+w$ in three and $y$ sees a centre
+and two wing members, violating G5.
+
+First suppose only $x$ completes $Q$. Each member of $T$ misses
+some member of $V$ and conversely. Delete $T,C,V,y$ and prescribe
+equality on one such missing pair. The cost is at most $4+5$,
+as the triangle vertex also loses $y$. Restore $y$ with two
+triangle members blank and finish the wings with $C$ blank.
+They use at most $7-|C|$ colours. Each centre sees at most two
+further colours. Failure by Hall requires exactly two, the same
+two everywhere, disjoint from the wing colours. In particular
+$w$ has a pair $W$ of further contacts whose colours must match
+those on $E$.
+
+Either $W=E$ or $W$ is disjoint from and anticomplete to $E$.
+Indeed if just one is shared, add an edge between the two others
+and repeat. If disjoint and an edge exists, make its end see
+both members of the other pair. Each added incidence is paid
+by a lost centre contact. The prescription and one added edge
+are allowed by Appendix~\ref{sec:local}.
+In the disjoint case $W$ misses $B$ entirely. Keep the exterior
+colouring of the smaller graph fixed off $B$. Each member of
+$B$ has at least three options, having lost $x$ or $y$ besides
+any edge paying for the prescription. From each vertex choose an
+option outside the four colours or one used on the opposite pair.
+Follow these choices from $a$ until a new colour or a cycle.
+Shift along the path to the new colour or rotate the cycle.
+This changes the colour pair on $E$ while $W$ is fixed, impossible.
+
+Thus $W=E$ and $|C|=2$ by G5. Each of $a,b$ misses at least
+two of $V$. Indeed if $a$ sees two, they form a four with $x,w$
+with nonadjacent tips $a$ and the third member of $V$. Now $b$
+sees $x,w,a$ and must complete the four by the independent-tip
+test. The third member sees four of this six so by G1 sees $b$
+too, contradicting uniqueness of the completion of $Q$.
+
+There is one other case. A second completion of $Q$ sees $x$
+and hence belongs to $E$, say $b$. Then $Q+x+b$ meets $T+x+w$
+in the edge $xw$. G5 makes them twins with extra neighbour $a$.
+Since $a$ sees $b$, it misses all of $V$, and $C=\{x,w\}$.
+
+In both remaining cases delete $B$ as well. Prescribe equality
+on $s,v$ and on $a,v'$ for two distinct members $v,v'$ of $V$
+missing $a$ and $s\in T$ missing $v$. The second prescription
+costs at most $4+5$ since $a$ loses three mates and both twins.
+Use unjoined prescription vertices. If the colours agree transfer
+just to $s,v,a$, an independent triple. Restore $c,d$ with $b,y$
+blank, then $b$ with both twins blank, then $y$ with two triangle
+members blank. Greedily finish the common neighbours of $x,w$.
+Two savings leave two colours for the twins.
+\end{proof}
+
+\term{At least one trial}
+At an exposed tip every clique of order at least five through $x$
+has at most three vertices here. If all partners were held at an
+unsplit index, their number would be at most the number of players
+here, since $x$ is unheld. Lemma~\ref{supply} forces order at
+least seven and equality, with every member here a player.
+The carrier is therefore a clique, necessarily a seven. All four
+partners insert by the proof of Lemma~\ref{supply}. A forbidden
+one would give another five through $x$ missing that partner,
+hence a seven through $x$ with at most three opposite members.
+This contradicts exposure. So there are four partners against
+three players here, impossible.
+
+At a split six the other vertex here sees $x$ and so belongs to
+the nine. It sees an outside triangle, either the other three body
+vertices or the rest of $T+y$. Hence it is outside the central triple. At least two central vertices are
+across. Each is permitted by G5 (no outsider sees four in the
+six), and inserts since a blocking five meets the six in at most
+two places, impossible at a centre by G5. Indeed at one the
+centre would need four extra contacts, at two it would see an
+outside triangle. Thus these are partners of one index with at
+most one possible player here, $x$ itself unheld. Both cannot
+be held.
+\where{\bk{NineExposure}, \bk{OpenNine}, \bk{NineSeat}, \bk{NineLarge}, \bk{NineSix}.}
+
+\subsection{Minimize once}
+Allow all selected trials at witness highs, including the ordinary
+moves. From the starting position minimize over reachable positions
+the number $m$ of distinct vertex sets of Ore witnesses. From
+a minimum follow ordinary moves to an ordinary sink. Each Ore
+set there is a quiet nine and was quiet all the way back. Indeed
+the entrant of an ordinary move releases and has a release mate,
+so cannot belong to a quiet nine. Its lows were already fixed
+by persistence. The same subgraph was therefore quiet before.
+By minimality all Ore sets at the minimum are quiet.
+
+Every outside attachment of such a nine is a single edge to a
+counted tree, by the fixed-vertex observation. Hence any witness
+meeting it equals it, by \eqref{cut}, inducedness and criticality.
+In particular these nines are disjoint.
+
+Suppose $m>0$. Try $x\to w$ in a quiet nine. No new witness can
+meet its remaining eight vertices. Indeed deleting any one vertex
+from a witness leaves no bridge. A cut of size $e$ in the remainder
+pays for two old cuts, so $2e+5\ge8$. Thus after deleting $w$
+if present, the witness must be confined to the eight vertices.
+By Lemma~\ref{trial}, $w$ sees there only neighbours of $x$,
+missing at least one $t\in T$ by exposure. Mapping $w$ to $x$
+pulls back a four-colouring of the nine minus $xt$, impossible.
+
+Again walk to an ordinary sink. At least $m$ quiet nines pull
+back to the position immediately after the trial. At most $m-1$
+avoid $w$. Exactly one contains $w$, and every witness meeting
+that nine equals it. Thus the new position is a minimum too.
+The entrant releases, so is a tip. We have replaced exactly one
+nine by a disjoint nine.
+
+Now $x,w$ have no common neighbour outside $Q+x$. Such a vertex
+would lie here and belong to both nines since each tip uses all
+its side edges. Therefore $Q+x$ is the entire carrier, and every
+member is permitted. Indeed $x,w$ are permitted by clearness
+in the two positions, and any outsider missing just another member
+sees both. The bonus in Lemma~\ref{supply} gives three partners
+before holds, at least \emph{two} after holds.
+\where{\bk{NoBridgeAfter}, \bk{NineEscape}, \bk{NineMinimum}, \bk{NineShift}, \bk{NinePair}.}
+
+\section{One extra representative}\label{sec:rotation}
+Follow all sequences of these replacements from the minimum.
+Call a vertex a \emph{representative} if it occurs as a tip
+anywhere in this search. Its label is the recorded opposite five.
+By Lemma~\ref{sep} distinct representatives see one another exactly
+when their labels agree. Each label has just one place here.
+
+Each representative has a unique \emph{type} $(T,B)$.
+Indeed all seven vertices of the two cliques stay here. Each sees
+one of the two tips, so cannot be a representative since that tip
+already occupies its label's one place. Only representatives change
+sides. At another occurrence the old triangle therefore determines
+the unique four through the tip. The new body four contains its
+two old body neighbours, since these are still here. An outside
+vertex of that four would have two contacts to the old nine,
+impossible by the single attachments. Hence the bodies coincide.
+Representatives of one type are independent, since an edge would
+extend a tip's four.
+
+Call a type present if \emph{one} representative is here. Every
+type is present at the start. Trace an occurrence backwards. When
+a tip enters, the other tip of the new nine is already here.
+If there are $n$ types, at least $n+1$ representatives start here,
+since an initial nine has two of one type. They have distinct
+labels. Each label contains at least three representatives by the
+two trials. Thus there are at least $3(n+1)$ representatives.
+Some type has four.
+
+\subsection{Eleven vertices}
+Take four representatives $R$ of that type including both tips
+of one occurrence. Each sees $T$ and a pair in $B$. The pairs
+cover $B$. Colour the exterior and retain lists $L$. With
+$r(v)=|N_R(v)|$ the bounds are
+\[
+ \begin{array}{c|ccc}
+              & T & R & v\in B\\\hline
+ |L|\text{ at least}&5&4&2+r(v)
+ \end{array}
+\]
+The four positive numbers $r(v)$ sum to eight and are at most four.
+Two are at least two. Thus we may prescribe any listed colour at
+any one vertex of $B$ and finish $B$ greedily, saving a different
+vertex with four choices for last.
+
+After colouring $B$, each representative has a set of at least
+two remaining colours. Choose three distinct colours on $T$
+without containing any of these four sets. Only pairs and triples
+matter.
+\begin{itemize}
+\item If a colour on the first list lies outside all forbidden
+pairs, take it. There are at least $4\cdot3$ ordered completions,
+and each forbidden set excludes at most two.
+\item If at most three distinct pairs cover that list, there must
+be three. With at most one triple there are at most nine incidences.
+Some first-list colour occurs only once, in a pair. Take it and
+avoid its mate. Of at least $3\cdot2$ completions the other pairs
+exclude at most four.
+\end{itemize}
+
+So failure always leaves four distinct pairs. Every representative
+starts with exactly four colours and loses both neighbour colours.
+Prescribing at $v\in B$ shows that its list is contained in every
+adjacent representative's list. Thus $r(v)\le2$ everywhere,
+so all equal two and lists agree across every incidence.
+Two representatives sharing a neighbour have different neighbour
+pairs, else their remaining pairs agree. These pairs cover three
+body vertices, so every other pair meets one of them. All four
+representatives have the same four-list. A colour outside it on
+the first triangle list gives the first easy case. This contradiction
+proves $m=0$.
+\where{\bk{NineSpin}, \bk{NineTags}, \bk{NineBody}, \bk{NineCount},
+\bk{NineAvoid}, \bk{NinePalette}, \bk{NineFan}, \bk{NineEndgame}.}

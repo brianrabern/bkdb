@@ -1,0 +1,56 @@
+\usepackage[letterpaper,inner=1.14in,outer=1.14in,top=1.04in,bottom=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,xcolor,enumitem,booktabs,tikz,fancyhdr,titlesec,needspace}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{182836}
+\definecolor{sea}{HTML}{006C67}
+\definecolor{rust}{HTML}{AD492A}
+\definecolor{stone}{HTML}{50616B}
+\usepackage[unicode,colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+\newcommand\seriesname{Three edges are not enough}
+\newcommand\smallcap[1]{{\sffamily\bfseries\footnotesize\color{sea}\MakeUppercase{#1}}}
+\newcommand\key[1]{\textbf{\color{sea}#1}}
+\newcommand\lean[2]{\href{https://github.com/brianrabern/bkdb/blob/e3e25def3e80efa27ac98379c74ecfb4031080b3/proofs/#1.lean}{\textsf{#2}}}
+\newcommand\bk[1]{\lean{book/#1}{#1}}
+\newcommand\core[1]{\lean{bk9-core/Proof/#1}{#1}}
+\newcommand\where[1]{\par\smallskip\noindent{\footnotesize\color{stone}\textsf{Lean}\enspace #1}\par}
+\newcommand\opening[2]{\thispagestyle{empty}\noindent\smallcap{#1}\par\vspace{9pt}
+{\noindent\fontsize{30}{34}\selectfont\bfseries\color{ink}#2\par}\vspace{7pt}
+\noindent{\color{sea}\rule{.14\linewidth}{1.4pt}}\par\medskip}
+\newcommand\term[1]{\par\smallskip\Needspace{3\baselineskip}\noindent\key{#1.}\enspace}
+\newcommand\dd{\mathrm d}
+\newcommand\K{K}
+\newcommand\cl{\mathcal C}
+\newcommand\Om{\mathcal S}
+\newcommand\minus{\mathbin{\smallsetminus}}
+\newcommand\co{\mathop{\rm cost}}
+\newcommand\finish{\unskip\nobreak\hfill\(\square\)}
+\newcommand\given[1]{\textsf{\color{stone}\footnotesize[#1]}}
+\newtheoremstyle{paper}{8pt}{5pt}{\normalfont}{}{\bfseries\color{sea}}{.}{.6em}{}
+\theoremstyle{paper}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem*{mainthm}{Borodin--Kostochka}
+\renewcommand\proofname{\normalfont\itshape Proof}
+\setlength{\parindent}{1.18em}
+\setlength{\parskip}{2.3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.055}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\setlist{leftmargin=1.65em,topsep=4pt,itemsep=3pt,parsep=0pt}
+\titleformat{\section}{\Large\bfseries}{\color{sea}\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{sea}}{}{0em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .6ex}{.45ex}
+\setcounter{secnumdepth}{1}\setcounter{tocdepth}{1}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{stone}\seriesname}
+\fancyhead[R]{\footnotesize\sffamily\color{stone}\leftmark}
+\fancyfoot[C]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand\headrulewidth{.25pt}
+\AtBeginDocument{\color{ink}}

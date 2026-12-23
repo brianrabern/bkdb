@@ -1,0 +1,155 @@
+\section{The two costs of a missing vertex}\label{sec:critical}
+Suppose the assertion fails at nine. Fix a counterexample $G$ of
+least order. We may colour \emph{any} smaller graph of maximum degree
+at most nine without a nine-clique. In particular, we may first
+delete some vertices and then put in new edges, provided we check
+both bounds. Also $\delta(G)\ge8$, by restoring a single vertex.
+
+A \emph{witness} on $X$ is a subgraph of $G[X]$ minimal under vertex
+and edge deletion among graphs that cannot be four-coloured. Call
+any such minimal obstruction \emph{critical}. It need not be induced.
+The distinction between its edges and the edges of $G$ is important.
+
+\subsection{The price of a cut}
+A critical graph $J$ has minimum degree four. It is connected and
+has no cut vertex, since colourings can be permuted to agree at one
+vertex. For disjoint sets write $e_J(A,B)$ for the number of edges
+between them. Every nontrivial cut satisfies
+\begin{equation}\label{cut}
+ e_J(A,V(J)\minus A)\ge4.
+\end{equation}
+Indeed colour the shores separately. Each crossing edge forbids
+only six of the 24 permutations of four colours.
+
+\begin{lemma}[Two vertices]\label{pair}
+At a separating pair $x,y$ of a critical graph there are just two
+shores besides the pair. The pair is nonadjacent. On the first side
+all four-colourings identify their colours, on the second all
+distinguish them. Adding $xy$ on the first or identifying $x,y$ on
+the second gives critical graphs. The two ends have no common
+neighbour on the second shore.
+\end{lemma}
+\begin{proof}
+A clique separator allows gluing. Otherwise each component with
+the pair allows equality or inequality or both. Two incompatible
+components suffice for failure, so minimality gives exactly two.
+On the equality side deletion of any old edge permits inequality
+by colouring the whole graph minus that edge. The dual argument
+on the other side gives equality. This last test excludes a common
+neighbour, since either of two parallel edges after identification
+could be spared. Deletion of the new edge on the first side is
+allowed by construction, and there are no isolated vertices.
+\end{proof}
+
+An \emph{Ore composition} reverses this operation. Delete an edge
+of one graph, split a vertex of another into two nonadjacent vertices
+partitioning its neighbourhood into two nonempty parts, and match
+the two split vertices to the ends of the deleted edge. A graph
+built from $K_5$ by these compositions is \emph{Ore}. Such a graph
+cannot be four-coloured, by induction using the incompatible demands
+at the two ends. Write
+\[
+  \rho(J)=9|V(J)|-4|E(J)|.
+\]
+In a composition, add the two potentials and subtract five. Ore
+graphs therefore have potential five. We prove in Appendix~\ref{sec:density}
+the following density estimate of Kostochka and Yancey.
+\begin{equation}\label{density}
+ J\text{ critical and non-Ore}\quad\Longrightarrow\quad \rho(J)\le2 .
+\end{equation}
+
+For $\Delta(J)\le5$, call vertices of degree four \emph{low} and
+those of degree five \emph{high}. Then $\rho$ is the number of lows
+minus the number of highs. In Lemma~\ref{pair} each end has at
+least three neighbours on the first shore, since otherwise it can
+be recoloured alone. By \eqref{cut} both ends have exactly three
+there and two on the other shore, and both are high. The children
+again have maximum degree at most five. A triangle of lows with
+two common nonadjacent neighbours $x,y$ is called a \emph{terminal
+triangle}, with \emph{tips} $x,y$. Its tips form a separating pair, since a critical graph on those five alone would be complete. The triangle forces equal colours,
+so we can remove it and identify the tips by Lemma~\ref{pair}, obtaining a low. This
+removes four vertices and nine edges, preserving $\rho$.
+
+\subsection{The price of a vacancy}
+Consider disjoint sides $X,Y$ containing no five. Vertices on neither
+side are \emph{vacant}. A \emph{counted tree} is made from disjoint
+fours, each extendible to a five in $G$, by connecting them by single
+edges in a tree pattern, with no further edges. A single such four
+counts. Let $t(S)$ be the number of components of $G[S]$ of this
+form. Minimize
+\begin{equation}\label{cost}
+ f(X)+f(Y)+5|V(G)\minus(X\cup Y)|,\qquad
+ f(S)=|E(G[S])|+t(S).
+\end{equation}
+Call a pair attaining this minimum \emph{primary}. Write
+$g_S(v)=f(S)-f(S-v)$. A \emph{release} on $S$ has $g_S(v)=5$.
+This is a property of the whole side.
+
+\begin{lemma}[Saturation]\label{saturated}
+In a primary pair every vacancy sees at least four vertices on
+each side. At four they form a clique. A feasible insertion
+sees exactly five, touches no counted component and creates none.
+Every deletion saves at most five. At equality its vertex has
+five side neighbours and an opposite four.
+In every witness the maximum degree is at most five, every high
+is a release, and every omitted side edge with both ends in the
+witness has two releasable low ends.
+\end{lemma}
+\begin{proof}
+A feasible insertion must cost at least five. It creates at most one
+counted tree. If it creates one at degree $d$, at least $d-3$ old
+trees are consumed, one on each bridge out of the new vertex.
+Thus the gain in that case is at most four. The degree cap now
+proves the insertion statements, since a blocked insertion makes a
+five. Reverse an equality deletion to obtain the rest of the first
+assertions.
+
+Let $W=V(J)\subseteq S$. No counted tree contains $J$, since it
+is four-colourable. For $v\in W$, the connected graph $J-v$ lies
+in one component of $S-v$. If counted, this component costs at most
+one unit, and every other component newly counted costs an extra
+edge at $v$. So $g_S(v)\ge d_J(v)-1$. Even six contacts are impossible,
+since equality at five would give side degree five. A single node
+containing $J-v$ forces a five. Otherwise take the end nodes of the
+smallest subtree spanning $J-v$. Each contains all four vertices of
+its node in $J-v$ by minimum degree three there and the single exit.
+At least three in each must see $v$, again impossible.
+
+Thus the component containing $J-v$ is uncounted. Every edge from
+$v$ into it counts in full towards $g_S(v)$. Every other incident
+component contributes its number of contacts less at most one.
+This proves the assertions, including the one about omitted edges.
+\end{proof}
+
+In particular the neighbours $Q=N_Y(x)$ of a release $x\in X$
+form a four called its \emph{support}. An exchange of $x$ with
+$w\in Q$ replaces the two sides by $X-x+w$ and $Y-w+x$.
+The second side maps homomorphically to $Y$ by $x\mapsto w$ with
+all old vertices fixed. Thus any four-colouring of $Y$ survives.
+\where{\bk{Construction}, \core{Partition/Saturation}, \core{CriticalSplit}, \core{CriticalDensity}.}
+
+\subsection{Local facts about cliques}
+We collect the geometry used below. Appendix~\ref{sec:local}
+gives the proofs from minimum order. Call a vertex \emph{large}
+if it lies in a seven.
+\begin{enumerate}[label=\textup{G\arabic*},leftmargin=2.25em]
+\item\label{g:miss} A vertex missing two members of a clique sees at
+most three. Outsiders missing just one member of a clique of size
+at least five all miss the same member. This also holds for two
+adjacent outsiders at a four.
+\item\label{g:tri} An eight has at most one contact from any outsider.
+A triangle has at most five common neighbours.
+\item\label{g:large} Every five through a large vertex lies in a seven.
+Intersecting sevens lie together in at most eight vertices, in a
+clique or a clique minus one edge. A seven and a five cannot meet
+in exactly one, two or three vertices.
+\item\label{g:tip} If a four has two nonadjacent completions,
+no edge from a completion to the four belongs to a second five
+whose three additional vertices are outside this six-vertex set.
+\item\label{g:wing} For a five and six meeting in an edge, the
+ends are true twins (equal closed neighbourhoods). The two wings
+are anticomplete, and their one common neighbour outside the
+wings sees at most one wing vertex. At intersection three, in the
+nonlarge case, the wings are anticomplete. The six exterior contacts
+of the central triangle are distinct and miss both wings.
+\end{enumerate}
