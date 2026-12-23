@@ -57,6 +57,10 @@ It does not invoke Wang’s final conclusion.
   [Count the vacancy twice](VACANCY.md) proves the exchange supply
   at orders five and six. The shorter proof now has the initial
   supply at every clear release, without a vacancy-route hypothesis.
+* [`ThreeEdges.from_actions`](Crossed.lean) uses `ActionsInput`.
+  [Four places on either side](CROSSED.md) proves the other exchanges
+  and constructs the division. The selection of separated supports
+  and clustered potential vertices is now proved in Lean.
 
 ## Reading the new proof
 
@@ -111,13 +115,13 @@ preserves colourability on the opposite side.
   and eight use the [direct count](CanonicalRows.lean). Every clear
   release has enough permitted partners, and the exchanges stay
   within this family.
+* [`Policy.selection`](Crossed.lean) starts with a maximum set of
+  represented clique sixes and proves `Crossed` for the resulting
+  division. [`Selected.moves`](RowMoves.lean) gives actual legal
+  steps for a row of clear witness highs after the holds.
 
-The remaining input to [`from_supply`](Supplied.lean) is as follows.
+The remaining input to [`from_actions`](Crossed.lean) is `ActionsInput`.
 
-* Choose the division and prove `Crossed`. For two simultaneous
-  releases joined by a bare edge, a vertex lying in a recorded four
-  on its own side still needs enough exchanges with members of its
-  index on the other side.
 * Construct `Actions` on the selected family or a further restriction.
   In each sink produce the decorated positions, stable supports, fixed
   vertices, spare places and trials in `Side` and `Board.Rules`.
@@ -140,8 +144,8 @@ root, fetch Mathlib once, then run the script.
     (cd proofs/bk9-core && lake exe cache get)
     proofs/book/check.sh
 
-The script builds the shared dependencies and checks all 39 files
-in a temporary directory. It prints the five conditional theorem types
+The script builds the shared dependencies and checks all 48 files
+in a temporary directory. It prints the six conditional theorem types
 and the axiom audits. Only `propext`, `Classical.choice`
 and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)
 also runs with Lean 4.31.0 and only Std.
