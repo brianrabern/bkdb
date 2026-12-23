@@ -3503,5 +3503,25 @@
   "proof": "BK9.Six.Terminal.alternate, Terminal.critical, Terminal.internal, Terminal.cycle, five_of_no_twinned_cycle and five_of_no_six_square. Maximise the number of vertices in fixed components. Every untracked critical high must admit a run to a different root after each rotation.",
   "source": "Lean 4.37.0, Mathlib v4.37.0. Standard axioms only. All three replays passed.",
   "notes": "The structural argument from a critical high edge is unconditional. The five-colouring theorems use DensityFour to obtain that edge via link_lower. No order restriction is required."
+ },
+ {
+  "slug": "six-joint-cycle-and-domino",
+  "status": "proved",
+  "statement": "Assuming the Moore and Smith-Roberge four-critical density inequality, every finite triangle-free graph of maximum degree at most six without a five-colouring contains an induced domino on degree-six vertices. In each square the opposite pair specified in TightDomino has exactly two common neighbours in the whole graph.",
+  "depends": [
+   "six-critical-exchanges-and-twins"
+  ],
+  "files": [
+   "docs/DEGREE_SIX.md",
+   "proofs/k6-free/Six/Track.lean",
+   "proofs/k6-free/Six/Joint.lean",
+   "proofs/k6-free/Six/Drop.lean",
+   "proofs/k6-free/Six.lean",
+   "proofs/k6-free/SixAudit.lean",
+   "proofs/k6-free/verify-six.sh"
+  ],
+  "proof": "BK9.Six.Terminal.joint, Terminal.drop, JointCycle.domino and five_of_no_tight_domino. Protect potential endpoints of critical high edges across runs. Use the return at a neighbouring position to prove uniqueness and the final critical subset to forbid edges between consecutive twins.",
+  "source": "Lean 4.37.0, Mathlib v4.37.0. Standard axioms only. All three replays passed.",
+  "notes": "The structural argument from a critical high edge in a terminal partition is unconditional. The colouring implication uses the explicit DensityFour input. The unrestricted case remains open here."
  }
 ]

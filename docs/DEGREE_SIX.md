@@ -13,9 +13,9 @@ degree at most six.
   Their density inequality is the explicit parameter `DensityFour`
   in [Six.Density](../proofs/k6-free/Six/Density.lean).
 * **At every order with the same density input.** A counterexample
-  contains a 4-cycle on degree-six vertices. More strongly, on some
-  induced odd cycle all but at most one position have a degree-six
-  twin outside the cycle. See [successive exchanges](#following-critical-subsets-through-successive-exchanges).
+  contains two 4-cycles sharing an edge that induce a domino on
+  degree-six vertices. Two opposite pairs have exactly two common
+  neighbours each in the full graph. See [the diagram and proof](#comparing-runs-on-the-same-cycle).
 
 Run `bash proofs/k6-free/verify-six.sh` to build, check the statements,
 and replay the exported proofs. [SixAudit.lean](../proofs/k6-free/SixAudit.lean)
@@ -272,31 +272,34 @@ Exchange it with any position of its path, provided it misses $F$.
 The critical subset may change at every step. The path is disjoint
 from $F$ by connectivity, so the components in $F$ stay fixed.
 
-Require that the current highs touching $F$ are independent, and that
-every high touching $F$ in any optimum reachable by such a run is
-already high now. Start with $F$ empty and choose a triple $(J,R,F)$
-maximising $|F|$ subject to these requirements. The Lean declarations
-are `Run`, `Track` and `terminal`.
+Call a vertex touching $F$ a **candidate** if some such run makes
+it an endpoint of an edge between two highs of a single critical
+subset. Include the run of length zero. Require all candidates to be
+high in the current $J$ and pairwise nonadjacent, even candidates
+witnessed by different runs. Start with $F$ empty and choose a triple
+$(J,R,F)$ maximising $|F|$ subject to these requirements. The Lean
+declarations are `Run`, `Candidate`, `Track` and `terminal`.
 
 Let $S$ be any critical subset of this $J$. Given a high edge of $S$,
 at least one end $x$ misses $F$ by independence. Write $C=P_x+x$.
 Exchange $x$ with any $p$ on $P_x$, and try to fix the additional
 path $U=C-p$.
 
-* A future high touching $F$ was high before the exchange, since a run
+* A new candidate touching $F$ was high before the exchange, since a run
   fixing both $F$ and $U$ can be prefixed by this exchange to give a
   run fixing $F$. It misses $p$ by privacy of the old paths. It also
   misses $x$, since $x$ stays in $U$ and the two contacts of that future
   high must be in the same component in $F$. So it stays high across
   the exchange.
-* Any future high touching $U$ has precisely $U$ as its path. If the
-  only such high were $p$, both requirements would hold for the
-  enlarged set. Indeed $p$ is high just after the exchange and misses
-  the old highs touching $F$.
+* A candidate touching $U$ has precisely $U$ as its path when it
+  becomes a critical high. If $p$ were the only possible candidate on
+  $U$, both requirements would hold for the enlarged set. Indeed $p$ is high just after the exchange and misses
+  the old candidates.
 
 This would contradict maximality. Hence **for every choice of $p$**
 some further run fixing $F$ and $U$ ends with a different high $t_p$
-on $U$. See `Track.grow` and `Terminal.alternate`. The two roots see
+on $U$ that belongs to a high edge of a critical subset. See
+`Track.grow` and `Terminal.alternate`. The two roots see
 exactly the endpoints of $U$, so they are twins on the original cycle.
 The argument through this point uses only the existence of the high
 edge in $S$. The density hypothesis enters when `link_lower` supplies
@@ -329,10 +332,104 @@ neighbours of $p$ must have left that side during the run. Every
 departing vertex has degree six, proving condition 3
 (`Terminal.internal`).
 
+## Comparing runs on the same cycle
+
+[Six.Joint](../proofs/k6-free/Six/Joint.lean) strengthens the cycle
+condition. In particular, **the degree-six vertices must contain an
+induced domino**. It has the following form, with $x,p,q,y$ consecutive
+on the cycle and $t,u$ the twins of $p,q$ respectively.
+
+```text
+x --- p --- u
+|     |     |
+t --- q --- y
+```
+
+The opposite corners satisfy two equalities in the **whole graph**.
+
+$$
+N(x)\cap N(q)=\{p,t\}, \qquad N(p)\cap N(y)=\{q,u\}.
+$$
+
+This gives a five-colouring criterion at every order, even when there
+are 4-cycles. The hypothesis in `five_of_no_tight_domino` excludes just
+the displayed configuration with those equalities. As before the only
+external theorem used in that implication is the four-critical density
+input. The deduction of the configuration from a critical high edge
+in a terminal state needs no density theorem.
+
+### Why the twins are unique
+
+For a cycle vertex $p$ other than $x$, consider the run ending with
+$t_p$ high on $U=C-p$. Every outside neighbour of $p$ that sees a
+second cycle vertex must remain in the unrestricted side. Moving it to
+the bipartite side would join it to $U$. But $p$ has at most two
+neighbours left in the unrestricted side at the end of the run. This
+proves `LimitTwo` at every such $p$.
+
+To prove uniqueness at $p$, use the bound from a **different run**.
+Choose a cycle neighbour $i$ of $p$ with $i\ne x$ and $i$ nonadjacent
+to $x$. This is possible on an induced cycle of length at least five.
+Let $v$ be the other cycle neighbour of $i$, so $v\ne x$.
+The twins $t_p,t_v$ already use up both places at $i$. Any outside
+vertex seeing both cycle neighbours of $p$ must therefore be one of
+these two. It cannot be $t_v$, since $v$ and $p$ have different
+neighbourhoods on the cycle. Thus $t_p$ is the **only** outside
+common neighbour, even allowing vertices of lower degree or with
+additional cycle contacts. See `unique_copy` and `JointAt.common`.
+
+### Why consecutive twins miss each other
+
+In the final state of the run at $p$, no critical subset contains $p$
+since its degree has dropped below three. A neighbour $z$ of $p$ that
+also touches $U$ cannot be high while $U$ stays fixed. Otherwise its
+path would be $U$ and it would see the same endpoints as $p$, giving
+a triangle. Thus $z$ has degree at most three and cannot belong to a
+critical subset missing $p$.
+
+Now $t_p$ is high **in a critical subset**, by the strengthened
+candidate invariant. It needs all four neighbours on its side to be
+in that subset. Consequently it misses every such $z$, including the
+twins of neighbouring positions. In the diagram this excludes $tu$.
+The common-neighbour equality for $x,q$ excludes $xy$, and the remaining
+nonedges follow by triangle-freeness. See `Active.exclude`,
+`Active.support` and `JointCycle.domino`.
+
+### Private neighbours and the first drop below three
+
+There are additional simultaneous constraints in `JointCycle`.
+Every position and every required twin has a private neighbour of
+degree six, relative to the cycle and its required twins.
+
+* Look just before the first neighbour of $p$ leaves. The vertex $p$
+  is still high. The departing vertex is high in a critical subset,
+  sees no other position, and cannot see any outside vertex with two
+  cycle contacts. Such a vertex would either form a triangle with $p$
+  or have degree at most two by `no_rival`. For $x$ use its original
+  critical high neighbour. This proves `Clean`.
+* At the end of the run take the high mate of $t_p$ inside the critical
+  subset. It misses the entire original cycle, including $p$, which is
+  absent from the subset. It sees no other outside vertex with two
+  cycle contacts. Those touching $p$ are excluded as above, and the
+  remaining ones meet $U$ twice, so the preceding argument applies
+  on the cycle $U+t_p$. This proves `Support`.
+
+[Six.Drop](../proofs/k6-free/Six/Drop.lean) tracks the first step taking
+$p$ from degree three to degree two. Just before that step, its departing
+neighbour is high in a critical subset. That subset contains $p$ and
+hence all three of its neighbours on the unrestricted side. For an
+internal $p$, two are the twins of the adjacent positions. Both twins
+are lows by the fixed-path argument above. The step removes **all
+three lows** from every new critical subset. This works for every
+replacement missing $p$, in particular either endpoint of the departing
+neighbour's path. The exclusions persist while the path stays fixed
+and $p$ stays below degree three.
+
 ### Remaining gap
 
-The runs witnessing different twins may be different. In particular,
-the loss of two members of a critical subset need not decrease the size
-of the next one. A new critical subset can use other vertices, and a
-later exchange can supply the neighbour needed for re-entry. The proof
-does not exclude cycles with all the required twins and return runs.
+The new constraints couple runs through their common vertices. They
+do not force the runs to have the same intermediate partitions. In
+particular, the three lows lost in one run need not occur in the
+critical subset used in another run. A remaining question is whether
+the forced critical subsets just before the drops can coexist with
+the final critical high edges at all the unique twins.

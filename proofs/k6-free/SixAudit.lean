@@ -66,3 +66,26 @@ example {V : Type*} [DecidableEq V] [Fintype V] (G : _root_.SimpleGraph V)
 #print axioms BK9.Six.Terminal.cycle
 #print axioms BK9.Six.five_of_no_twinned_cycle
 #print axioms BK9.Six.five_of_no_six_square
+
+/- The two common-neighbour conditions quantify over the full graph. -/
+example {V : Type*} [DecidableEq V] [Fintype V] (G : _root_.SimpleGraph V)
+    [DecidableRel (_root_.SimpleGraph.Adj G)]
+    (d : ∀ v, _root_.SimpleGraph.degree G v ≤ 6) (free : _root_.SimpleGraph.CliqueFree G 3)
+    (density : ∀ S : Finset V, Crit G 3 S →
+      10 * S.card + 4 ≤ 3 * ∑ x ∈ S, (S.filter (G.Adj x)).card)
+    (no : ¬ ∃ x p q y t u, x ≠ q ∧ p ≠ y ∧ t ≠ p ∧ u ≠ q ∧ t ≠ y ∧ u ≠ x ∧
+      G.degree x = 6 ∧ G.degree p = 6 ∧ G.degree q = 6 ∧
+      G.degree y = 6 ∧ G.degree t = 6 ∧ G.degree u = 6 ∧
+      (∀ v, G.Adj x v ∧ G.Adj q v ↔ v = p ∨ v = t) ∧
+      (∀ v, G.Adj p v ∧ G.Adj y v ↔ v = q ∨ v = u) ∧ ¬ G.Adj x y ∧ ¬ G.Adj t u) :
+    _root_.SimpleGraph.Colorable G 5 :=
+  five_of_no_tight_domino d free (fun _ => density) no
+
+#print axioms BK9.Six.Run.first
+#print axioms BK9.Six.Active.exclude
+#print axioms BK9.Six.Run.drop
+#print axioms BK9.Six.Terminal.drop
+#print axioms BK9.Six.Terminal.joint
+#print axioms BK9.Six.JointCycle.domino
+#print axioms BK9.Six.five_of_no_joint_cycle
+#print axioms BK9.Six.five_of_no_tight_domino

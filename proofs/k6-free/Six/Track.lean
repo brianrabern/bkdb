@@ -64,13 +64,21 @@ theorem Run.reentry (r : Run G F J R A B) (o : Opt G J R) (u : Opt G A B)
       exact a.sat _ hp
     exact ih qa (fun z => out (mem_erase.mp ((mem_insert.mp z).resolve_left eq)).2)
 
-/-- Every high touching F in any reachable compatible optimum is already high now.
-This extra condition prevents a previously demoted root from coming back. -/
+/-- An endpoint of a high edge inside one critical subset. -/
+def Key (G : SimpleGraph V) [DecidableRel G.Adj] (J : Finset V) (x : V) : Prop :=
+  ∃ S ⊆ J, Crit G 3 S ∧ High G S x ∧ ∃ y, High G S y ∧ G.Adj x y
+
+/-- A root that needs protection in at least one reachable state. -/
+def Candidate (G : SimpleGraph V) [DecidableRel G.Adj] (J R F : Finset V) (x : V) : Prop :=
+  Touch G F x ∧ ∃ A B, Run G F J R A B ∧ Opt G A B ∧ Fixed G B F ∧ Key G A x
+
+/-- Only protect endpoints of critical high edges. The independence
+requirement compares candidates even from two different runs. -/
 structure Track (G : SimpleGraph V) [DecidableRel G.Adj] (J R F : Finset V) : Prop where
   opt : Opt G J R
   fixed : Fixed G R F
-  keep : ∀ A B, Run G F J R A B → Opt G A B → Fixed G B F → ∀ y, High G A y → Touch G F y → High G J y
-  ind : ∀ x, High G J x → Touch G F x → ∀ y, High G J y → Touch G F y → ¬ G.Adj x y
+  keep : ∀ y, Candidate G J R F y → High G J y
+  ind : ∀ x, Candidate G J R F x → ∀ y, Candidate G J R F y → ¬ G.Adj x y
 
 structure Terminal (G : SimpleGraph V) [DecidableRel G.Adj] (J R F : Finset V)
     extends Track G J R F where
@@ -81,7 +89,7 @@ theorem terminal (G : SimpleGraph V) [DecidableRel G.Adj] :
   classical
   obtain ⟨J,R,o,_⟩ := exists_best G
   have start : Track G J R ∅ :=
-    ⟨o,by simp [Fixed],by simp [Touch],by simp [Touch]⟩
+    ⟨o,by simp [Fixed],by simp [Candidate,Touch],by simp [Candidate,Touch]⟩
   obtain ⟨F,h,k⟩ := exists_max_image
     (univ.filter fun F : Finset V => ∃ A B, Track G A B F) card
     ⟨∅,mem_filter.mpr ⟨mem_univ _,J,R,start⟩⟩
@@ -143,7 +151,7 @@ theorem Track.grow (k : Track G J R F) (a : Active G J R x T)
     (s : S ⊆ J) (c : Crit G 3 S) (h : High G S x)
     (unique : ∀ A B, Run G (F ∪ turn T x p) (enter J x p) (turn R x p) A B →
       Fixed G B (F ∪ turn T x p) →
-      ∀ y, Active G A B y (turn T x p) → y = p) :
+      ∀ y, Active G A B y (turn T x p) → Key G A y → y = p) :
     Track G (enter J x p) (turn R x p) (F ∪ turn T x p) := by
   let U := turn T x p
   have z := a.rotate d f hp
@@ -154,38 +162,40 @@ theorem Track.grow (k : Track G J R F) (a : Active G J R x T)
     rcases mem_union.mp hi with l|l
     · exact mem_union_left _ (fix'.2 i l j hj e)
     exact mem_union_right _ (z.piece.closed i l j hj e)
-  have classify : ∀ A B, Run G (F ∪ U) (enter J x p) (turn R x p) A B → Opt G A B → Fixed G B (F ∪ U) →
-      ∀ y, High G A y → Touch G (F ∪ U) y →
-        y = p ∨ (High G J y ∧ Touch G F y ∧ ¬ G.Adj y x ∧ ¬ G.Adj y p) := by
-    intro A B run o b y hy t
+  have classify : ∀ y, Candidate G (enter J x p) (turn R x p) (F ∪ U) y →
+        y = p ∨ (Candidate G J R F y ∧ ¬ G.Adj y x ∧ ¬ G.Adj y p) := by
+    rintro y ⟨t,A,B,run,o,b,key⟩
+    obtain ⟨W,w,_,hwy,_⟩ := (show Key G A y from key)
+    have hy := (lift_high d o w hwy).1
     obtain ⟨D,u⟩ := activity d f o hy
     obtain ⟨i,j,e⟩ := t
     have m := u.sees (b.1 j) e
     rcases mem_union.mp j with l|l
     · have small := fix'.restrict z.piece.sub b
       have ty : Touch G F y := ⟨i,l,e⟩
-      have old := k.keep A B (.step s c h a n hp (run.relax subset_union_left)) o small y hy ty
-      refine .inr ⟨old,ty,?_,a.across hp f d old (fun q => n (q ▸ ty))⟩
+      have old : Candidate G J R F y :=
+        ⟨ty,A,B,.step s c h a n hp (run.relax subset_union_left),o,small,key⟩
+      refine .inr ⟨old,?_,a.across hp f d (k.keep y old) (fun q => n (q ▸ ty))⟩
       intro g
       have xu : x ∈ U := mem_erase.mpr ⟨fun w => a.notT (w ▸ hp),mem_insert_self _ _⟩
       have xd := u.sees (b.1 (mem_union_right _ xu)) g
       exact a.out (k.fixed.1 (u.piece.inside small m l xd))
     have eq : D = U := u.piece.eq (z.piece.extend fix' b) m l
-    exact .inl (unique A B run b y (show Active G A B y U from eq ▸ u))
+    exact .inl (unique A B run b y (show Active G A B y U from eq ▸ u) key)
   refine ⟨z.opt,big,?_,?_⟩
-  · intro A B run o b y hy t
-    rcases classify A B run o b y hy t with rfl|⟨old,ty,r,s⟩
+  · intro y m
+    rcases classify y m with rfl|⟨old,r,l⟩
     · exact z.high
+    have j := k.keep _ old
     have q := new_degree (t := y) a hp
-    simp only [r,s,↓reduceIte,old.2] at q
-    exact ⟨mem_insert_of_mem (mem_erase.mpr ⟨fun e => n (e ▸ ty),old.1⟩),by omega⟩
-  intro i hi ti j hj tj e
-  rcases classify _ _ .stop z.opt big i hi ti with rfl|⟨u,v,_,r⟩ <;>
-    rcases classify _ _ .stop z.opt big j hj tj with rfl|⟨w,b,_,s⟩
+    simp only [r,l,↓reduceIte,j.2] at q
+    exact ⟨mem_insert_of_mem (mem_erase.mpr ⟨fun e => n (e ▸ old.1),j.1⟩),by omega⟩
+  intro i hi j hj e
+  rcases classify i hi with rfl|⟨u,_,r⟩ <;> rcases classify j hj with rfl|⟨w,_,l⟩
   · exact e.ne rfl
-  · exact s e.symm
+  · exact l e.symm
   · exact r e
-  exact k.ind _ u v _ w b e
+  exact k.ind _ u _ w e
 
 /-- The failure of growth gives another actual optimum, not just two
 vertices with common neighbours. -/
@@ -193,7 +203,7 @@ theorem Terminal.alternate (k : Terminal G J R F) (a : Active G J R x T)
     (n : ¬ Touch G F x) (hp : p ∈ T) (s : S ⊆ J) (c : Crit G 3 S) (h : High G S x) :
     ∃ A B, Run G (F ∪ turn T x p) (enter J x p) (turn R x p) A B ∧
       Fixed G B (F ∪ turn T x p) ∧
-      ∃ y, Active G A B y (turn T x p) ∧ y ≠ p := by
+      ∃ y, Active G A B y (turn T x p) ∧ Key G A y ∧ y ≠ p := by
   by_contra! no
   have q := k.largest _ _ _ (k.toTrack.grow d f a n hp s c h no)
   have l : F ⊂ F ∪ turn T x p := by
@@ -235,7 +245,7 @@ theorem Terminal.twins (k : Terminal G J R F) (a : Active G J R x T)
     ∃ t, Twin G (insert x T) p t ∧ t ∈ J ∧
       degIn G (enter J x p) t ≤ 2 ∧
       degIn G J t ≤ 2 + if G.Adj x p then 1 else 0 := by
-  obtain ⟨A,B,_,_,t,b,ne⟩ := k.alternate d f a n hp s c h
+  obtain ⟨A,B,_,_,t,b,_,ne⟩ := k.alternate d f a n hp s c h
   obtain ⟨m,j,l⟩ := (a.rotate d f hp).other d f b ne
   unfold turn at m
   rw [insert_erase (mem_insert_of_mem hp)] at m
@@ -273,7 +283,7 @@ stay on the J side. Both places are taken by twins of adjacent positions. -/
 theorem Terminal.internal (k : Terminal G J R F) (a : Active G J R x T)
     (n : ¬ Touch G F x) (hp : p ∈ T) (s : S ⊆ J) (c : Crit G 3 S) (h : High G S x)
     (miss : ¬ G.Adj x p) : ∀ v, G.Adj p v → G.degree v = 6 := by
-  obtain ⟨A,B,run,_,t,b,ne⟩ := k.alternate d f a n hp s c h
+  obtain ⟨A,B,run,_,t,b,_,ne⟩ := k.alternate d f a n hp s c h
   have z := a.rotate d f hp
   have low := (b.other d f z ne.symm).2.2
   let C := insert x T
@@ -365,7 +375,9 @@ theorem Terminal.critical (k : Terminal G J R F) (s : S ⊆ J) (c : Crit G 3 S)
   have u := (lift_high d k.opt s h).1
   have v := (lift_high d k.opt s l).1
   by_cases n : Touch G F x
-  · have r : ¬ Touch G F y := fun m => k.ind _ u n _ v m e
+  · have r : ¬ Touch G F y := fun m => k.ind x
+      ⟨n,J,R,.stop,k.opt,k.fixed,S,s,c,h,y,l,e⟩ y
+      ⟨m,J,R,.stop,k.opt,k.fixed,S,s,c,l,x,h,e.symm⟩ e
     obtain ⟨T,a⟩ := activity d f k.opt v
     exact ⟨y,T,l,a,r,⟨x,h,e.symm⟩,k.loss d f a r s c l⟩
   obtain ⟨T,a⟩ := activity d f k.opt u

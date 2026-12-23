@@ -18,6 +18,14 @@ lake env leanexport Six -- \
   BK9.Six.Terminal.cycle \
   BK9.Six.five_of_no_twinned_cycle \
   BK9.Six.five_of_no_six_square \
+  BK9.Six.Run.first \
+  BK9.Six.Active.exclude \
+  BK9.Six.Run.drop \
+  BK9.Six.Terminal.drop \
+  BK9.Six.Terminal.joint \
+  BK9.Six.JointCycle.domino \
+  BK9.Six.five_of_no_joint_cycle \
+  BK9.Six.five_of_no_tight_domino \
   BK9.Six.expansion \
   BK9.Six.local_cycles \
   BK9.Six.one_group \
@@ -49,6 +57,14 @@ cat > "$tmp/nanoda.json" <<'JSON'
     "BK9.Six.Terminal.cycle",
     "BK9.Six.five_of_no_twinned_cycle",
     "BK9.Six.five_of_no_six_square",
+    "BK9.Six.Run.first",
+    "BK9.Six.Active.exclude",
+    "BK9.Six.Run.drop",
+    "BK9.Six.Terminal.drop",
+    "BK9.Six.Terminal.joint",
+    "BK9.Six.JointCycle.domino",
+    "BK9.Six.five_of_no_joint_cycle",
+    "BK9.Six.five_of_no_tight_domino",
     "BK9.Six.expansion",
     "BK9.Six.local_cycles",
     "BK9.Six.one_group",
