@@ -99,3 +99,10 @@ degree 8, no clique on 7 vertices, no proper colouring with 7 colours.
 these files built (19,705 jobs) and the audit reports only `propext`, `Classical.choice`, `Quot.sound` for the
 five statements above, for `BK9.Sharp.eight_fails` and for `SimpleGraph.brooks`.
 
+## Added here: Lemma 3.4 of Wang's preprint
+
+`Wang/Lemma34.lean` states Lemma 3.4 of Wang's preprint (arXiv:2612.33470v1) in the preprint's terms and
+proves it, over a copy of fifteen files of `Proof/Partition` in which the potential is his. See
+[`Wang/README.md`](Wang/README.md) and [`docs/WANG_MAP.md`](../../docs/WANG_MAP.md) §6a. Checked before
+pushing: Konigsberg workflow "check Wang Lemma 3.4 in Lean", run 51385664583.
+

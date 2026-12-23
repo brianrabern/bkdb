@@ -3,6 +3,7 @@ import BorodinKostochka
 import AllDegrees
 import SmallCliquesOre
 import Consequences
+import Wang
 
 /-! Audit of the pruned package: the three final statements, spelled out in Mathlib's terms,
 and the axioms they depend on. -/
@@ -82,3 +83,8 @@ example (c : ℝ) : BK9.WeightedGap.Cover (BK9.WeightedGap.exampleGraph 15 2) c 
 #print axioms BK9.Consequences.brooks_and_borodin_kostochka
 #print axioms BK9.Sharp.eight_fails
 #print axioms SimpleGraph.brooks
+
+-- Lemma 3.4 of Wang's preprint over his potential (Wang/Lemma34.lean)
+#print axioms BK9.V3.WangPartition.Lemma34.part1
+#print axioms BK9.V3.WangPartition.Lemma34.part2
+#print axioms BK9.V3.WangPartition.Lemma34.part3

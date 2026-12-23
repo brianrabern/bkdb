@@ -3280,7 +3280,7 @@
    "docs/WANG_MAP.md"
   ],
   "source": "Comparison of the two texts on 2026-12-22; git history of this repository; run list of brianrabern/konigsberg (workflow 'check external K7 proof (minimum order)').",
-  "notes": "Wang posted his proof on 20 December 2026. Brian Rabern reports that the authors learned of it after completing their first Lean proof for all degrees on 22 December (c8d4eef, Konigsberg 51231271713). A353 Part IV at 1428277 already uses the counted-tree potential. The first transversal argument used three matchings. Later changes include the extension count at 0c89599 and the second proof at e3e25de. See docs/WANG_MAP.md for the dated sources. Brian Rabern reports that the authors searched the project files, research notes, Lean sources and 648 recorded Codex and Claude session files. Wang's paper was absent from the results returned to agents A and C in their 22 December searches for recent BK proofs. Neither the research agents nor the seven formalisation agents referenced it during the first proof. The first occurrence of 2612.33470 in those records was Brian directing agents to the paper after verification. The authors regard this as strong evidence of independent discovery of the first proof. See docs/WANG_MAP.md for the scope of the review and separate Git checks."
+  "notes": "Wang posted his proof on 20 December 2026. Brian Rabern reports that the authors learned of it after completing their first Lean proof for all degrees on 22 December (c8d4eef, Konigsberg 51231271713). A353 Part IV at 1428277 already uses the counted-tree potential. The first transversal argument used three matchings. Later changes include the extension count at 0c89599 and the second proof at e3e25de. See docs/WANG_MAP.md for the dated sources. Brian Rabern reports that the authors searched the project files, research notes, Lean sources and 648 recorded Codex and Claude session files. Wang's paper was absent from the results returned to agents A and C in their 22 December searches for recent BK proofs. Neither the research agents nor the seven formalisation agents referenced it during the first proof. The first occurrence of 2612.33470 in those records was Brian directing agents to the paper after verification. The authors regard this as strong evidence of independent discovery of the first proof. See docs/WANG_MAP.md for the scope of the review and separate Git checks. Correction, 2026-12-23: the two potentials are of the same form but not identical; see potentials-differ."
  },
  {
   "slug": "high-cliques-at-most-16-vertices",
@@ -3571,7 +3571,7 @@
    "docs/WANG_MAP.md"
   ],
   "source": "Reading of the preprint's statements against the Lean statements, 2026-12-23; existence of every cited declaration checked by script.",
-  "notes": "One reading. Not a verification of the preprint: no lemma of his is stated in Lean in his own terms. The identification of the Lean 'excess' with his H - 3 is a reading of two definitions."
+  "notes": "One reading. Not a verification of the preprint: no lemma of his is stated in Lean in his own terms. The identification of the Lean 'excess' with his H - 3 is a reading of two definitions. Updated 2026-12-23 08:50 PST: the potential row was regraded from A to B (potentials-differ), and Lemma 3.4 has been stated in his terms and proved (wang-lemma-3-4-lean)."
  },
  {
   "slug": "six-disjoint-retained-pairs",
@@ -3593,5 +3593,36 @@
   "proof": "BK9.Six.Trace.fork, Fork.chains, Trace.separate, Trace.first_departure, Trace.final_contact and Example19.witness. A component meeting both twins cannot be rotated while both pairs stay intact. Five two-colour connections are forced locally. A 19-vertex triangle-free four-critical example realizes the local conditions.",
   "source": "Lean 4.37.0 with Mathlib v4.37.0. Standard axioms only. All three proof replays passed.",
   "notes": "These are implications given traces and a separate local example. The example does not realize the full exchange histories. The general degree-six case remains open."
+ },
+ {
+  "slug": "wang-lemma-3-4-lean",
+  "status": "proved",
+  "statement": "(Lean: BK9.V3.WangPartition.Lemma34.part1, part2, part3 in proofs/bk9-core/Wang/Lemma34.lean.) Lemma 3.4 of Wang's preprint, in its own terms, for the potential 'five per vacancy plus e + t on each side' with t the number of components that are trees of four-cliques: at a vacancy v of a primary state whose completion Y + v contains a five-clique F, (1) if d_Y(v) = 4 all four other members of F are alternatives and F - v meets no other four-clique of Y; (2) if F is the only five-clique there is an alternative, and all four other members are alternatives when the marginal at v is below 5; (3) if there are two five-cliques, v and its five neighbours on Y induce K6 less an edge, exactly those two five-cliques occur, and the four common vertices are movable of degree five in the completion.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/Wang/Lemma34.lean",
+   "proofs/bk9-core/Wang/make_fork.py",
+   "proofs/bk9-core/Wang/README.md",
+   "proofs/bk9-core/Wang/Trees.lean",
+   "proofs/bk9-core/Wang/Charge.lean",
+   "proofs/bk9-core/Wang.lean"
+  ],
+  "source": "Konigsberg workflow 'check Wang Lemma 3.4 in Lean', run 51385664583, 2026-12-23 (bkdb commit 59b027d plus these files): build of the Wang library, axioms [propext, Classical.choice, Quot.sound] for the three parts.",
+  "notes": "alpha is defined as e + t; Wang's Lemma 3.1 (the packing form of alpha equals e + t) is not formalised. 'Red pack' is stated through the property he attaches to it. The other fifteen files of proofs/bk9-core/Wang are generated copies of files of Proof/Partition with the extendsFive condition removed. That the Lean statement is a faithful rendering of his lemma is a reading (ours)."
+ },
+ {
+  "slug": "potentials-differ",
+  "status": "evidence",
+  "statement": "The potential minimised in the first Lean proof (proofs/bk9-core/Proof/Partition; A353 v2, Part IV) differs from the potential of Wang's preprint in one condition: it counts a component that is a tree of four-cliques only if each of those four-cliques lies in a five-clique of the graph, whereas Wang's t counts every such component. The second Lean proof (proofs/book) uses the same cost as the first.",
+  "depends": [
+   "bk9-and-wang-same-architecture"
+  ],
+  "files": [
+   "proofs/bk9-core/Proof/Partition/Trees.lean",
+   "proofs/bk9/borodin-kostochka-nine.tex",
+   "docs/WANG_MAP.md"
+  ],
+  "source": "Proof/Partition/Trees.lean, constructor Tree.node (field extendsFive); proofs/bk9/borodin-kostochka-nine.tex, Part IV ('each node lying in a five in G'); arXiv:2612.33470v1, Section 3.1. Read 2026-12-23.",
+  "notes": "Corrects earlier wording here and in docs/WANG_MAP.md (first pass) that called the potentials the same. Same architecture, not the same function. Whether either Lean proof goes through for Wang's potential is not known; Lemma 3.4 does (wang-lemma-3-4-lean)."
  }
 ]

@@ -7,12 +7,13 @@ conjecture" (Zenodo doi:10.5281/zenodo.25456630; arXiv:2612.33470v1), to declara
 of this repository: the first proof (`proofs/bk9-core`, main theorem `BK9.borodin_kostochka`) and the second
 (`proofs/book`, main theorem `ThreeEdges.book`). Both proofs are kernel-checked as wholes. Neither was written
 as a formalisation of the preprint, so a row says that a Lean declaration states the same thing as his lemma,
-or does the same job, in the Lean proof's own vocabulary.
+or does the same job, in the Lean proof's own vocabulary. One lemma, 3.4, has since been stated in his terms
+and proved (§6a).
 
 **What it is not.** It does not show that the preprint's proofs are correct. A lemma of his is "covered" here
 only in the sense that the same statement, or a statement doing the same job, has a kernel-checked proof. To
-certify one of his lemmas as he states it, it has to be stated in Lean in his terms and derived; that has not
-been done for any row.
+certify one of his lemmas as he states it, it has to be stated in Lean in his terms and derived; that has
+been done for Lemma 3.4 only (§6a).
 
 ## Timeline
 
@@ -109,12 +110,13 @@ Paths are relative to `proofs/`; `P/` is `bk9-core/Proof/`.
 
 | His result | Lean | Grade | Note |
 |---|---|---|---|
-| The potential (4): α(A) + α(B) + 5·(number of vacancies), with α = e + t | `total`, `Primary` (`P/Partition/State.lean`); `cost` (`P/Partition/Insertion.lean`); `counted` (`P/Partition/Trees.lean`) | A | As definitions: `cost` is edges plus the number of counted tree components of four-cliques; `total` adds 5 per hole; `Primary` is a minimum of `total` |
+| The potential (4): α(A) + α(B) + 5·(number of vacancies), with α = e + t | `total`, `Primary` (`P/Partition/State.lean`); `cost` (`P/Partition/Insertion.lean`); `counted` (`P/Partition/Trees.lean`) | B | **Not the same potential.** `cost` is edges plus the number of tree components of four-cliques *each of which lies in a five-clique of the graph* (`Tree.node` has a field `extendsFive`; A353, Part IV says the same). Wang's t counts every tree component of four-cliques. `total` adds 5 per hole; `Primary` is a minimum of `total`. See §6a |
 | Lemma 3.1: α as a maximum over packings; (2); (3) | `insertion_bound` (`P/Partition/Insertion.lean`) | B | Lean has the consequence used most (an insertion at degree ≤ 4 costs at most 4). The packing form of α was not found |
 | Lemma 3.2; Lemma 3.3(3): witnesses at a primary state | `saturated`, `upper`, `omitted` (`P/Partition/Saturation.lean`) | B | By description ("saturation of every critical witness at a primary minimum") |
-| Lemma 3.3(1): a vacancy has ≥ 4 neighbours on each side, a clique at 4; an open one has 5 and fills at no cost | `Primary.hole_lower`, `Primary.hole_four`, `Primary.hole_upper`, `Primary.feasible` (`P/Partition/Holes.lean`) | A | |
-| Lemma 3.3(2): a releasable vertex has five neighbours on its side and a 4-clique support opposite | `Primary.opposite` (`P/Partition/Holes.lean`) | A | |
-| **Lemma 3.4**, bound (5) on the five marginals | `charge_formula`, `charge_delete` (`P/Partition/Charge.lean`) | B | See §6 below |
+| Lemma 3.3(1): a vacancy has ≥ 4 neighbours on each side, a clique at 4; an open one has 5 and fills at no cost | `Primary.hole_lower`, `Primary.hole_four`, `Primary.hole_upper`, `Primary.feasible` (`P/Partition/Holes.lean`; for his potential, the same names in `bk9-core/Wang/Holes.lean`) | A | Same statement for each potential |
+| Lemma 3.3(2): a releasable vertex has five neighbours on its side and a 4-clique support opposite | `Primary.opposite` (`P/Partition/Holes.lean`; for his potential, `bk9-core/Wang/Holes.lean`) | A | Same statement for each potential |
+| **Lemma 3.4**, all three parts, for his potential | `BK9.V3.WangPartition.Lemma34.part1`, `part2`, `part3` (`bk9-core/Wang/Lemma34.lean`) | **Stated in his terms and proved** | See §6a. The rows below are the counterparts in the first proof, for its own potential |
+| Lemma 3.4, bound (5) on the five marginals | `charge_formula`, `charge_delete` (`P/Partition/Charge.lean`) | B | See §6 below |
 | **Lemma 3.4(1)**: at four contacts, the other four members are alternatives and F − v meets no other 4-clique | `Primary.nonoverlap` (`P/Partition/Overlap.lean`), `Primary.release_compare` (`P/Partition/Activation.lean`) | B | In pieces; the single sentence was not found as one theorem |
 | **Lemma 3.4(2)**: at five contacts and a unique five-clique there is an alternative | `Primary.second_release` (`P/Partition/Exceptions.lean`) | B | "A second row always attains equality at a nonordinary unique five" |
 | **Lemma 3.4(3)**: otherwise K6 less an edge, exactly two five-cliques, the four universal members movable of degree five | `multiple_six`, `multiple_release_iff`, `Primary.multiple_exchange` (`P/Partition/Multiple.lean`) | A | |
@@ -172,6 +174,28 @@ of two definitions, not a Lean statement. Parts (1) to (3) of the lemma are cove
 exactly, (1) and (2) closely. So the content of Lemma 3.4, including the bound in question, has a
 kernel-checked counterpart in the first proof.
 
+## 6a. Lemma 3.4 in Lean, in the preprint's terms (23 December 2026, 08:50 PST)
+
+`proofs/bk9-core/Wang/Lemma34.lean` states the three parts of Lemma 3.4 with his notions (marginal, movable,
+alternative, completion, the degree of the vacancy on the side) and proves them. Kernel-checked: Konigsberg
+workflow "check Wang Lemma 3.4 in Lean", run 51385664583; axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+Doing this showed that **the first Lean proof does not minimise Wang's potential**. Both are "five per
+vacancy plus, on each side, edges plus the number of tree components of four-cliques", but the Lean (and
+A353, Part IV) counts a tree only if each of its four-cliques lies in a five-clique of the graph, and Wang
+counts all of them. So a statement about `Primary` in `Proof/Partition` is about a different minimum from
+his primary states. The second Lean proof uses the same `cost` as the first.
+
+For Lemma 3.4 the difference turned out to be harmless: in the fifteen files of `Proof/Partition` that the
+lemma needs, no proof uses the extra condition, and one line supplies it. `Wang/make_fork.py` copies those
+files with the condition removed, and the lemma is proved over the copy. What is assumed: α is *defined*
+as e + t; his Lemma 3.1, which proves that the maximum over packings equals e + t, is not formalised. "Red
+pack" in part (1) is stated as the property he attaches to it. His hypothesis d_Y(v) = 5 in part (2) is not
+needed.
+
+Whether the rest of either Lean proof goes through for his potential is not known. The condition is used
+elsewhere (`Proof/Partition/CountedTransport.lean`).
+
 **Lemma 8.4.** No Lean counterpart of the charging argument was found, and neither Lean proof uses it. The
 first proof has a different endgame. The second replaces it: `separate` in `book/Exchanges.lean` proves that
 one position works at once for every witness, every pair of active highs and every qualified choice, which is
@@ -187,6 +211,6 @@ So the conclusion has a kernel-checked counterpart; his proof of it does not.
 * Not done: stating any of his lemmas in Lean in his own terms; the rows marked –; the block in §5; a second
   reading. Grades may move in either direction when that is done.
 
-**Next step that would be worth most to the author:** state Lemma 3.4 in Lean as he states it (marginals of
-the potential at a five-clique in a completion) and derive it from `charge_formula` and the `Multiple` and
-`Exceptions` lemmas. That would turn row "Lemma 3.4" into a kernel-checked statement of his lemma.
+**Done since the first pass:** Lemma 3.4 stated in his terms and proved (§6a). **Next of the same kind:**
+Lemma 3.3 (the copied `Holes.lean` already has parts (1) and (2) for his potential; they need only be
+restated), and Lemma 3.1, which would remove the one assumption in §6a.
