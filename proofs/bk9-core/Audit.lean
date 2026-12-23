@@ -1,0 +1,30 @@
+import BorodinKostochka
+
+/-! Audit of the pruned package: the three final statements, spelled out in Mathlib's terms,
+and the axioms they depend on. -/
+
+example : BK9.Statement := BK9.borodin_kostochka_nine
+
+example (V : Type) [Fintype V] [DecidableEq V] (G : _root_.SimpleGraph V)
+    [DecidableRel (_root_.SimpleGraph.Adj G)]
+    (hd : ∀ v, _root_.SimpleGraph.degree G v ≤ 9) (hk : _root_.SimpleGraph.CliqueFree G 9) :
+    _root_.SimpleGraph.Colorable G 8 :=
+  BK9.borodin_kostochka_nine V G hd hk
+
+example {V : Type*} [Finite V] (G : _root_.SimpleGraph V)
+    (hd : ∀ v, (G.neighborSet v).ncard ≤ 9) (hk : _root_.SimpleGraph.CliqueFree G 9) :
+    _root_.SimpleGraph.Colorable G 8 :=
+  BK9.borodin_kostochka_nine_finite G hd hk
+
+example {V : Type*} [Fintype V] (G : _root_.SimpleGraph V) [DecidableRel G.Adj]
+    (hd : G.maxDegree = 9) (hχ : 9 ≤ G.chromaticNumber) :
+    ∃ s, _root_.SimpleGraph.IsNClique G 9 s :=
+  BK9.nine_clique_of_chromaticNumber G hd.le hχ
+
+#print axioms BK9.borodin_kostochka_nine
+#print axioms BK9.borodin_kostochka_nine_finite
+#print axioms BK9.nine_clique_of_chromaticNumber
+#print axioms BK9.V3.CriticalOn.density_bound
+#print axioms BK9.V3.Static.impossible
+#print axioms BK9.V3.Partition.MovingSystem.exists_of_minimum
+#print axioms BK9.V3.Slots.MovingFamily.impossible
