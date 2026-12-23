@@ -1,5 +1,5 @@
 import Endgame
-import Reverse.Minimum
+import Partition.Terminal
 import Hitting
 
 /-!
@@ -17,26 +17,7 @@ variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
 
 variable {U : Type} {step : U → U → Prop} {home : U} {side : U → Finset V}
 
-def Sink (step : U → U → Prop) (s : U) :=
-  ∀ t, ReflTransGen step s t → ReflTransGen step t s
-
-/-- A state with a smallest reachable set can be revisited from every
-state reachable from it. -/
-theorem reach_sink [Fintype U] (step : U → U → Prop) (start : U) :
-    ∃ s, ReflTransGen step start s ∧ Sink step s := by
-  classical
-  let reach (a : U) := univ.filter (ReflTransGen step a)
-  have mem (a b : U) : b ∈ reach a ↔ ReflTransGen step a b := by simp [reach]
-  obtain ⟨s,hs,best⟩ := exists_min_image (reach start) (fun a => (reach a).card)
-    ⟨start,(mem _ _).mpr .refl⟩
-  have path := (mem _ _).mp hs
-  refine ⟨s,path,?_⟩
-  intro t st
-  have sub : reach t ⊆ reach s := fun u hu => (mem _ _).mpr (st.trans ((mem _ _).mp hu))
-  have eq := eq_of_subset_of_card_le sub (best t ((mem _ _).mpr (path.trans st)))
-  apply (mem _ _).mp
-  rw [eq]
-  exact (mem _ _).mpr .refl
+abbrev Sink (step : U → U → Prop) := V3.Partition.Terminal step
 
 /-- One sink component for a side X. Places live on the decorated
 positions. Walks back to the starting partition need no decoration. -/
@@ -108,10 +89,10 @@ structure Family (G : SimpleGraph V) [DecidableRel G.Adj] where
 
 theorem Family.colour (F : Family G) : G.Colorable 8 := by
   let : Fintype F.State := F.finite
-  obtain ⟨s,_,hs⟩ := reach_sink F.first F.start
+  obtain ⟨s,_,hs⟩ := V3.Partition.terminal_exists F.first F.start
   obtain ⟨p⟩ := F.firstData s hs
   have initial := (colOn_iff G (F.left s) 4).mp (p.colour hs)
-  obtain ⟨t,path,ht⟩ := reach_sink F.second s
+  obtain ⟨t,path,ht⟩ := V3.Partition.terminal_exists F.second s
   obtain ⟨q⟩ := F.secondData t ht
   apply combine _ (q.colour ht)
   apply (colOn_iff G (F.left t) 4).mpr

@@ -32,7 +32,7 @@ It does not invoke Wang’s final conclusion.
   needs at least four.
 * **Page 7.** The independent-set inequality and the induction on k.
 
-## Two Lean statements
+## Lean statements
 
 * [`BK9.borodin_kostochka`](../bk9-core/AllDegrees.lean) is unconditional.
   It uses the original partition proof at nine, the strengthened kernel
@@ -41,11 +41,16 @@ It does not invoke Wang’s final conclusion.
   This file imports neither `BK9Proof` nor `AllDegrees`. It derives the
   conclusion for all k ≥ 9 from the partition data, including the walks
   on both sides. The construction of those data remains open in Lean.
+* [`ThreeEdges.from_local`](Construction.lean) reduces that input further
+  to `LocalInput`. The new [support argument](SUPPORT.md) uses two
+  maxima over sets of prescribed vertices. It proves separation from
+  local exchange and carrier hypotheses, without choosing a matching.
+  This development goes beyond the PDF.
 
 ## Reading the new proof
 
-1. [`Book.lean`](Book.lean) finds a sink by minimizing the number of
-   reachable states. A position with no witness cannot take the first
+1. [`Book.lean`](Book.lean) uses the shared
+   [sink lemma](../bk9-core/Proof/Partition/Terminal.lean). A position with no witness cannot take the first
    step of its path home. Apply this on each side in turn. During the
    second walk a graph homomorphism at each step pulls the first
    colouring back to the new side. Combine the two palettes.
@@ -76,15 +81,19 @@ It does not invoke Wang’s final conclusion.
 
 ## What remains
 
-`PartitionInput` asks for a `Family G` for a minimum counterexample.
-This one proposition packages several substantial mathematical obligations.
+`Construction.lean` obtains a filled primary minimum, applies the
+separation theorem, and proves that a swap initiated by a witness high
+preserves colourability on the opposite side. To prove `LocalInput` we
+still need to construct `Support.Preparation` from a minimum
+counterexample.
 
-* Construct the finite system of optimal partitions and its allowed
-  moves, including the preservation of the opposite side.
-* In each sink, produce the decorated positions, stable supports,
-  fixed vertices, spare places and trials in `Side` and `Board.Rules`.
-  This includes the support separation for which the paper uses
-  Wang's matching. The arrow argument begins after these data exist.
+* Fix a family of full primary states, with indices and enough direct
+  swaps to satisfy `System.Local`. Prove the carrier properties in
+  `System.Labels`. The [supply estimates](SUPPORT.md#where-to-get-room)
+  explain why the order of these choices matters.
+* Construct `Actions` on the selected family or a further restriction.
+  In each sink produce the decorated positions, stable supports, fixed
+  vertices, spare places and trials in `Side` and `Board.Rules`.
 * For every occurrence, supply the Ore geometry in `Terminal` or the
   suppression, incidence and qualification data in `Reduction` and
   `Census.Shape`. Construct the actual walks satisfying `Walk.advance`
@@ -104,9 +113,9 @@ root, fetch Mathlib once, then run the script.
     (cd proofs/bk9-core && lake exe cache get)
     proofs/book/check.sh
 
-The script builds the shared dependencies and checks the seven files
-in a temporary directory. The final output prints the type, including
-`PartitionInput`, and the axiom audits. Only `propext`, `Classical.choice`
+The script builds the shared dependencies and checks the twelve files
+in a temporary directory. It prints both conditional theorem types,
+including `PartitionInput` and `LocalInput`, and the axiom audits. Only `propext`, `Classical.choice`
 and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)
 also runs with Lean 4.31.0 and only Std.
 
