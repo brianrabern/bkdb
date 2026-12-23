@@ -83,10 +83,10 @@ tips, and clearance in the two states excludes both possibilities.
 See [NineShift](NineShift.lean). The [weighted vacancy count](VACANCY.md)
 now leaves [two unheld trials](NinePair.lean).
 
-## Remaining question
+## From the last obstruction to the theorem
 
-Can these disjoint replacements continue in a closed family?
-If no such family exists, the minimum is zero. Walk to an ordinary
+[The moving nine](ROTATION.md) rules out a closed family of such
+replacements. Hence the minimum is zero. Walk to an ordinary
 sink and apply the simultaneous board there. No Ore witness can
 appear, and the board excludes the non-Ore witnesses. Repeat for
 the other side, transporting the first colouring at each step.

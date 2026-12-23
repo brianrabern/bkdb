@@ -27,7 +27,10 @@ Also in Lean, in [`Consequences.lean`](proofs/bk9-core/Consequences.lean) and [`
 the usual form χ ≤ max{ω, Δ − 1}; Cranston and Rabern's Conjecture 1 for every Δ ≥ 9; Reed's conjecture when
 ω ≥ Δ − 4 and Δ ≥ 9; Brooks' theorem alongside; and that nine cannot be lowered.
 
-Towards a shorter proof (in progress): [`proofs/book`](proofs/book/README.md)
+A second Lean proof, [Three edges are not enough](proofs/book/README.md), proves
+the same theorem as [`ThreeEdges.book`](proofs/book/BookProof.lean). It shares local lemmas
+and the higher-degree reduction with `bk9-core`. The [moving nine](proofs/book/ROTATION.md)
+finishes the argument at nine. Run `proofs/book/check.sh` to check this proof.
 
 ## What else is here
 

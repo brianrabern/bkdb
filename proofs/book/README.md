@@ -1,6 +1,23 @@
 # Three edges are not enough
 
-[Seven-page proof note](three-edges.pdf) · [LaTeX](three-edges.tex) · [Lean theorem](Book.lean) · [Check script](check.sh)
+[Lean theorem](BookProof.lean) · [Audit](BookAudit.lean) · [Check script](check.sh) · [The moving nine](ROTATION.md)
+
+**The Lean proof is complete.** For every integer $k\ge9$, every finite
+simple graph of maximum degree at most $k$ without a $k$-clique admits
+a proper $(k-1)$-colouring. The final theorem is `ThreeEdges.book`.
+It uses the shared local lemmas and higher-degree reduction in
+[`bk9-core`](../bk9-core/README.md). The audit rejects imports of the
+previous proof of BK and checks the axioms.
+
+For the last step, [free the two tips](STATIONARY.md) of a stationary
+nine. Count all the tips that can appear, according to their exchange
+labels and according to the seven fixed vertices of their nines.
+[The two counts](ROTATION.md) force eleven vertices that can be
+coloured last.
+
+## Earlier seven-page note
+
+[PDF](three-edges.pdf) · [LaTeX](three-edges.tex) · [Conditional Lean theorem](Book.lean)
 
 This is a shortened endgame for Borodin–Kostochka using the partition
 lemmas of [Hongyang Wang, arXiv:2612.33470v1](https://arxiv.org/abs/2612.33470v1).
@@ -34,13 +51,18 @@ It does not invoke Wang’s final conclusion.
 
 ## Lean statements
 
+* [`ThreeEdges.book`](BookProof.lean) and [`ThreeEdges.book_finite`](BookAudit.lean)
+  are unconditional. The latter accepts a finite vertex type in any
+  universe. [`no_ore_minimum`](BookProof.lean) proves that minimizing
+  the number of Ore supports eliminates them all.
+
 * [`BK9.borodin_kostochka`](../bk9-core/AllDegrees.lean) is unconditional.
   It uses the original partition proof at nine, the strengthened kernel
   inequality and the direct extension count above nine.
 * [`ThreeEdges.borodin_kostochka`](Book.lean) assumes `PartitionInput`.
   This file imports neither `BK9Proof` nor `AllDegrees`. It derives the
   conclusion for all k ≥ 9 from the partition data, including the walks
-  on both sides. The construction of those data remains open in Lean.
+  on both sides. The final proof bypasses this input by minimizing Ore supports before using the board.
 * [`ThreeEdges.from_local`](Construction.lean) reduces that input further
   to `LocalInput`. The new [support argument](SUPPORT.md) uses two
   maxima over sets of prescribed vertices. It proves separation from
@@ -114,7 +136,7 @@ It does not invoke Wang’s final conclusion.
    neighbours, the bound is **4 + |D| ≤ |L| + deg(x)**. The two cases
    give 6 ≤ 5 and 7 ≤ 6. A separate two-vertex argument treats the nine.
 
-## Progress and remaining work
+## Building the partitions and finishing the proof
 
 `Construction.lean` obtains a filled primary minimum, applies the
 separation theorem, and proves that a swap initiated by a witness high
@@ -130,7 +152,8 @@ preserves colourability on the opposite side.
   weakly. [`Policy.mobile_of_clear`](SmallSupply.lean) then reduces
   mobility at a release to clearance.
 * [`Policy.supply_family`](Supplied.lean) provides a nonempty family
-  under the uniform score $\sum (p+1-q)_+$. At orders five and six
+  under the score $\sum (p+1+\epsilon-q)_+$, with $\epsilon=1$
+  on fully permitted fives and zero elsewhere. At orders five and six
   $q\ge p+1$ by [the vacancy count](VACANCY.md). At orders seven
   and eight use the [direct count](CanonicalRows.lean). Every clear
   release has enough permitted partners, and the exchanges stay
@@ -166,6 +189,11 @@ for every non-Ore witness, including all choices of the two qualifying
 neighbours. [`ore_nine`](NineOnly.lean) reduces all Ore witnesses at
 a sink to [one stationary nine-vertex configuration](TWINS.md#what-remains).
 
+[Two replacements per tip](NinePair.lean) and the
+[representative count](NineCount.lean) force an independent set of
+four representatives of one type. [The list argument](NinePalette.lean)
+excludes the resulting configuration, completing the proof.
+
 ## Checking
 
 Use the Lean 4.37.0 toolchain pinned in `../bk9-core`. From the repository
@@ -174,12 +202,12 @@ root, fetch Mathlib once, then run the script.
     (cd proofs/bk9-core && lake exe cache get)
     proofs/book/check.sh
 
-The script builds the shared dependencies and checks all 114 files
-in a temporary directory. It prints the eleven conditional theorem types
-and the axiom audits. Only `propext`, `Classical.choice`
+The script builds the shared dependencies and checks all 123 files
+in a temporary directory. It prints the intermediate reductions, the
+two unconditional theorem types and the axiom audits. Only `propext`, `Classical.choice`
 and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)
 also runs with Lean 4.31.0 and only Std.
 
-To check the unconditional theorem separately, run
+To check the original proof separately, run
 
     (cd proofs/bk9-core && lake build && lake env lean Audit.lean)
