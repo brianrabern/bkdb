@@ -70,3 +70,29 @@ fractional versions of the 5/6 independence theorem hold universally
 exactly at gap one. [The proof note](../../docs/FRACTIONAL_GAP.md)
 gives the counterexamples and their fractional costs. Run `bash verify-gap.sh`
 to replay the two negative results independently of BK.
+
+## Added here: consequences, sharpness, and Brooks' theorem
+
+`Consequences.lean` states, for a finite graph G with maximum degree Δ, clique number ω and chromatic number χ:
+
+| Lean name (`BK9.Consequences.`) | Statement |
+|---|---|
+| `chromaticNumber_le_max` | If Δ ≥ 9 then χ ≤ max{ω, Δ − 1}: the usual form of the conjecture |
+| `exists_clique_maxDegree_sub_three` | If χ ≥ Δ ≥ 9 there is a clique on Δ − 3 vertices: Conjecture 1 of Cranston and Rabern, "Graphs with χ = Δ have big cliques", for every Δ ≥ 9 (it was open for Δ = 9, 11, 12; the cases Δ = 6 and 8 remain open) |
+| `exists_triangle_joined_to_six` | If χ ≥ Δ = 9 there is a triangle joined to six further vertices: the form Cranston and Rabern proved equivalent to the conjecture |
+| `reed_bound` | If Δ ≥ 9 and ω ≥ Δ − 4 then χ ≤ ⌈(ω + Δ + 1)/2⌉: these cases of Reed's conjecture |
+| `brooks_and_borodin_kostochka` | For Δ ≥ 9: no clique on Δ + 1 vertices gives Δ colours (Brooks), no clique on Δ vertices gives Δ − 1 |
+
+The first four are derived in `ConsequencesOf.lean` from the statement alone, with Mathlib only.
+
+`Sharp.lean` proves that nine cannot be lowered: `BK9.Sharp.eight_fails` says the statement with 8 in place of 9
+is false. The witness is Catlin's graph, a 5-cycle with every vertex replaced by a triangle: 15 vertices, every
+degree 8, no clique on 7 vertices, no proper colouring with 7 colours.
+
+`BrooksLean/` is Brooks' theorem (`SimpleGraph.brooks`), copied from
+[brianrabern/BrooksLean](https://github.com/brianrabern/BrooksLean); see the note in that folder.
+
+**Check.** Konigsberg workflow "check consequences of BK (full package build)", run 51285295743: the package with
+these files built (19,705 jobs) and the audit reports only `propext`, `Classical.choice`, `Quot.sound` for the
+five statements above, for `BK9.Sharp.eight_fails` and for `SimpleGraph.brooks`.
+

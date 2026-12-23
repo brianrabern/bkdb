@@ -3358,5 +3358,46 @@
    "proofs/bk9-core/verify-gap.sh",
    "proofs/bk9-core/Audit.lean"
   ]
+ },
+ {
+  "slug": "bk-consequences-lean",
+  "status": "proved",
+  "statement": "(Lean: BK9.Consequences.chromaticNumber_le_max, exists_clique_maxDegree_sub_three, exists_triangle_joined_to_six, reed_bound.) For a finite graph with maximum degree D, clique number w and chromatic number chi: if D >= 9 then chi <= max(w, D-1); if chi >= D >= 9 there is a clique on D-3 vertices (Conjecture 1 of Cranston and Rabern for every D >= 9); if chi >= D = 9 there is a triangle joined to six further vertices; if D >= 9 and w >= D-4 then chi <= ceil((w+D+1)/2) (these cases of Reed's conjecture).",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/Consequences.lean",
+   "proofs/bk9-core/ConsequencesOf.lean",
+   "proofs/bk9-core/AllDegrees.lean",
+   "proofs/bk9-core/Audit.lean"
+  ],
+  "source": "Konigsberg workflow 'check consequences of BK (full package build)', run 51285295743, 2026-12-23: build of proofs/bk9-core with these files (19,705 jobs) and axiom audit, standard axioms only.",
+  "notes": "Derived from the statement of BK9.borodin_kostochka with k = max(D, w+1); Brooks' theorem is not needed. Whether the cases of Reed's conjecture were already known was not checked."
+ },
+ {
+  "slug": "bk-sharp-at-eight",
+  "status": "proved",
+  "statement": "(Lean: BK9.Sharp.eight_fails.) The Borodin-Kostochka statement is false with 8 in place of 9: Catlin's graph (a 5-cycle with every vertex replaced by a triangle; 15 vertices) has every degree at most 8, no clique on 7 vertices and no proper colouring with 7 colours.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/Sharp.lean",
+   "proofs/bk9-core/Audit.lean"
+  ],
+  "source": "Konigsberg run 51285295743, 2026-12-23: standard axioms only.",
+  "notes": "Mathlib only."
+ },
+ {
+  "slug": "brooks-theorem-lean",
+  "status": "proved",
+  "statement": "(Lean: SimpleGraph.brooks; BK9.Consequences.brooks_and_borodin_kostochka.) Brooks' theorem: a finite graph that is not colourable with D colours, D its maximum degree, contains a clique on D+1 vertices, or D = 2 and it has an odd cycle. For D >= 9: no clique on D+1 vertices gives D colours, and no clique on D vertices gives D-1.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/BrooksLean/Brooks.lean",
+   "proofs/bk9-core/BrooksLean/OddCycle.lean",
+   "proofs/bk9-core/BrooksLean/VertexLemmas.lean",
+   "proofs/bk9-core/BrooksLean/README.md",
+   "proofs/bk9-core/Consequences.lean"
+  ],
+  "source": "Copied from github.com/brianrabern/BrooksLean at commit 1d99005 (Apache-2.0; follows Landon Rabern's inductive proof), one line adapted to Mathlib v4.37. Konigsberg run 51285295743, 2026-12-23: standard axioms only.",
+  "notes": ""
  }
 ]

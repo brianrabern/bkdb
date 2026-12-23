@@ -23,6 +23,10 @@ no `sorry` and only the axioms `propext`, `Classical.choice`, `Quot.sound`.
 The proofs were found and formalised with AI agents at the direction of
 [brianrabern](https://github.com/brianrabern) and [cvlessis](https://github.com/cvlessis).
 
+Also in Lean, in [`Consequences.lean`](proofs/bk9-core/Consequences.lean) and [`Sharp.lean`](proofs/bk9-core/Sharp.lean):
+the usual form χ ≤ max{ω, Δ − 1}; Cranston and Rabern's Conjecture 1 for every Δ ≥ 9; Reed's conjecture when
+ω ≥ Δ − 4 and Δ ≥ 9; Brooks' theorem alongside; and that nine cannot be lowered.
+
 Towards a shorter proof (in progress): [`proofs/book`](proofs/book/README.md)
 
 ## What else is here

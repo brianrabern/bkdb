@@ -2,6 +2,7 @@ import FractionalGap
 import BorodinKostochka
 import AllDegrees
 import SmallCliquesOre
+import Consequences
 
 /-! Audit of the pruned package: the three final statements, spelled out in Mathlib's terms,
 and the axioms they depend on. -/
@@ -72,3 +73,12 @@ example (c : ℝ) : BK9.WeightedGap.Cover (BK9.WeightedGap.exampleGraph 15 2) c 
     27 / 2 ≤ c := by
   rw [(BK9.WeightedGap.obstruction (D := 15) (g := 2) le_rfl le_rfl).2.2.2.2.2]
   norm_num
+
+-- Consequences (Consequences.lean, Sharp.lean, BrooksLean)
+#print axioms BK9.Consequences.chromaticNumber_le_max
+#print axioms BK9.Consequences.exists_clique_maxDegree_sub_three
+#print axioms BK9.Consequences.exists_triangle_joined_to_six
+#print axioms BK9.Consequences.reed_bound
+#print axioms BK9.Consequences.brooks_and_borodin_kostochka
+#print axioms BK9.Sharp.eight_fails
+#print axioms SimpleGraph.brooks
