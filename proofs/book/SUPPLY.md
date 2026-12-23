@@ -1,5 +1,10 @@
 # Where the exchanges come from
 
+**Later reduction.** [Reading the labels from one partition](CARRIERS.md)
+constructs the carrier labels and the free partner tests, and proves
+the initial count directly at orders seven and eight. See
+[`NamedInput`](NamedFrame.lean) for the remaining hypotheses.
+
 Fix the restrictions on full partitions, such as anchors, before
 prescribing any holds. For the ordinary free releases the following
 argument replaces the vacancy sum in [Wang, Lemma 5.6](https://arxiv.org/pdf/2612.33470v1)

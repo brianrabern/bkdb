@@ -47,8 +47,12 @@ It does not invoke Wang’s final conclusion.
   local exchange and carrier hypotheses, without choosing a matching.
 * [`ThreeEdges.from_geometry`](Construction.lean) uses `GeometryInput`.
   The [initial supply argument](SUPPLY.md) chooses the family before
-  separation, using arrows between labels. Both new arguments go
-  beyond the PDF.
+  separation, using arrows between labels.
+* [`ThreeEdges.from_named`](NamedFrame.lean) uses `NamedInput`.
+  [Reading the labels from one partition](CARRIERS.md) constructs
+  the carrier labels, identifies the permitted partners and gives a
+  direct count for carriers of order seven or eight. These reductions
+  go beyond the PDF.
 
 ## Reading the new proof
 
@@ -97,12 +101,16 @@ preserves colourability on the opposite side. The new reduction from
   eight with a missing pair. [`Frame.local_of_geometry`](Initial.lean)
   produces the local exchange rules used in separation.
 
-To complete this route we must construct `Support.Geometry` in a
-minimum counterexample.
+[`Policy.labels`](CarrierLabels.lean) proves the six cross-state label
+laws. [`Policy.trial_iff`](SameLabel.lean) identifies the permitted
+partners on the support from the reference partition. With the
+[large-carrier count](CanonicalRows.lean) this reduces the remaining
+input to [`NamedInput`](NamedFrame.lean).
 
-* Establish the label assignments, admissible moves and vacancy
-  hypotheses of `Frame.Geometry`, including [`Rows.Routes`](Routes.lean).
-  Prove the cross-state carrier facts in `System.Labels`.
+* Supply [`Rows.Routes`](Routes.lean) for mobile releases with a bare
+  neighbour at orders five and six. Choose the subdivision of sixes
+  and the indices outside the rows so the nonmobile cases at two
+  simultaneous releases have the required exchanges and counts.
 * Construct `Actions` on the selected family or a further restriction.
   In each sink produce the decorated positions, stable supports, fixed
   vertices, spare places and trials in `Side` and `Board.Rules`.
@@ -125,8 +133,8 @@ root, fetch Mathlib once, then run the script.
     (cd proofs/bk9-core && lake exe cache get)
     proofs/book/check.sh
 
-The script builds the shared dependencies and checks all nineteen files
-in a temporary directory. It prints the three conditional theorem types
+The script builds the shared dependencies and checks all 28 files
+in a temporary directory. It prints the four conditional theorem types
 and the axiom audits. Only `propext`, `Classical.choice`
 and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)
 also runs with Lean 4.31.0 and only Std.

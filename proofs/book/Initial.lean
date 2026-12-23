@@ -76,14 +76,17 @@ def test (s : Sides V) (b : Bool) (x : V) (R : Finset V) :=
 
 def members (x : V) (X : Finset V) := X.filter fun v => F.rows.index v = F.rows.index x
 
-/-- Free releases use either vacancy motion or a missing pair in an
-eight. Only a nonfree release may use an already divided index (a
+/-- Free releases use vacancy motion or a direct count in a large
+carrier. Only a nonfree release may use an already divided index (a
 triple with one member here, or equal halves at a paired index). -/
 def alternatives (s : Sides V) (b : Bool) (x : V) :=
   (∃ i, F.rows.side i = b ∧ x ∈ F.rows.outside s i ∧
     F.test G s b x (F.rows.inside s i) ∧
     (((F.rows.carrier i).card + (F.rows.codes i).card ≤ 8 ∧ F.rows.Routes G F.keep s i x) ∨
-      ((F.rows.codes i).card = 1 ∧ F.rows.Eight G s i))) ∨
+      ((F.rows.codes i).card = 1 ∧ (F.rows.Eight G s i ∨
+        (7 ≤ (F.rows.carrier i).card ∧
+         (F.rows.outside s i).card ≤ (F.rows.carrier i).card - 4 ∧
+         (F.rows.carrier i).card - 4 ≤ (F.rows.inside s i).card))))) ∨
   (¬ F.free s b x ∧ F.test G s b x (F.members x (s (!b))) ∧
     (((F.members x (s b)).card = 1 ∧ (F.members x (s (!b))).card = 2) ∨
       (F.members x (s b)).card = (F.members x (s (!b))).card))
@@ -121,13 +124,15 @@ theorem local_of_geometry (m : Reverse.Minimum G) (h : F.Geometry G) : (F.system
   · have xi := (mem_filter.mp hx).2
     refine ⟨_,_,test.1,⟨xi,fun _ m => (mem_filter.mp m).2,?_⟩,?_⟩
     · change (F.rows.outside s i).card + (F.rows.codes i).card ≤ (F.rows.inside s i).card + 1
-      rcases shape with ⟨size,c⟩ | ⟨one,eight⟩
+      rcases shape with ⟨size,c⟩ | ⟨one,eight | ⟨_,few,many⟩⟩
       · have supply := Rows.supply cur.1.1.full cur.2 hx (Rows.component_of_routes m c)
         clear * - supply size
         omega
       · obtain ⟨few,many⟩ := eight.supply (cur.1.1.full _).1
         clear * - few many one
         omega
+      · rw [one]
+        exact Nat.add_le_add_right (few.trans many) 1
     · exact fun w m => stable degree cur rx test m (Rows.same xi (mem_filter.mp m).2)
   · have eq : ∀ w ∈ F.members x (s (!b)), F.rows.index w = F.rows.index x :=
       fun _ hw => (mem_filter.mp hw).2

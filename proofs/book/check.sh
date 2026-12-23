@@ -3,7 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/../bk9-core"
 modules=(ThreeEdges Return Walk Exchanges Count BookEndgame Book HoldSets Support
-         Separation Labels Direct Flow Supply Closed Routes FreeEight Initial Construction)
+         Separation Labels Direct Flow Supply Closed Routes FreeEight Initial Construction
+         Carriers RegisterFour ReadFour EightPlaces CarrierLabels SameLabel SevenOrMore
+         CanonicalRows NamedFrame)
 # Book oleans come first on LEAN_PATH. Shadowing a core dependency can
 # cause a cycle even when the book modules themselves are ordered.
 for module in "${modules[@]}"; do
@@ -12,7 +14,8 @@ for module in "${modules[@]}"; do
         exit 1
     fi
 done
-lake build CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit NoSecondFive LargeFive
+lake build CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit NoSecondFive LargeFive \
+    Partition.FreeOption Partition.WingRows
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 deps=$(lake env printenv LEAN_PATH)

@@ -1,5 +1,10 @@
 # Separating supports by adding holds
 
+**Later reduction.** [Reading the labels from one partition](CARRIERS.md)
+constructs the carrier labels and the free partner tests, and proves
+the initial count directly at orders seven and eight. See
+[`NamedInput`](NamedFrame.lean) for the remaining hypotheses.
+
 The first step is to fix a family of **full** partitions with enough
 direct exchanges. Then putting more restrictions on the family can only
 remove conflicts. This observation lets us keep every hold we make.
