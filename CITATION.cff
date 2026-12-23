@@ -8,6 +8,7 @@ authors:
   - name: cvlessis
     website: "https://github.com/cvlessis"
 repository-code: "https://github.com/brianrabern/bkdb"
+license: Apache-2.0
 keywords:
   - graph colouring
   - Borodin–Kostochka conjecture

@@ -1,0 +1,11 @@
+bkdb
+Copyright 2026 Brian Rabern and cvlessis
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Not covered by this licence:
+
+  data/rabern_graphdata/   Landon Rabern's graph data, taken from
+                           https://github.com/landon/WebGraphs at the commit named in
+                           data/rabern_graphdata/COMMIT. These files remain under the terms
+                           of that repository.

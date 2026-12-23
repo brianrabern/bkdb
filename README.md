@@ -38,6 +38,10 @@ Towards a shorter proof (in progress): [`proofs/book`](proofs/book/README.md)
 
 Related work: Hongyang Wang's preprint [arXiv:2612.33470](https://arxiv.org/abs/2612.33470) gives a proof on paper.
 
+## Licence
+Apache-2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). Landon Rabern's graph data in `data/rabern_graphdata/` is
+not covered and remains under the terms of its source repository.
+
 ## Provenance
 Rabern graphdata semantics were read from WebGraphs/Console/FindChoosables.cs (github.com/landon/WebGraphs).
 Landon Rabern's repositories are archived as git bundles in ../landon_archive/.
