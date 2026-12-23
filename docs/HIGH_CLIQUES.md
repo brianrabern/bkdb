@@ -17,6 +17,11 @@ each of x, y takes only lows, or both ends of a 2-clique of highs.
 Known members: K5 (no highs); O5 (two highs), which is the low split of K5; C5[K2] minus a vertex, called X
 below, and the graph Γ of §47(d) (four highs each, forming a 4-clique).
 
+The [classification of the Ore members](SEVEN_STATIC_GRAPHS.md) gives
+eight isomorphism types, all of order at most 17. It uses the
+[low-split argument](STATIC_SHORT.md#lemma-g-in-three-paragraphs)
+on the graph alone.
+
 ## 2. The conjecture
 
 > **Conjecture.** Let M be in 𝒞. If no vertex outside a 4-clique of highs has two neighbours in that clique,
@@ -74,8 +79,9 @@ Lines 7 and 8 of the skeleton would read:
     sees two vertices of an 8-clique (Lemma A). So by the conjecture M is 5-Ore.
 
 Lemma F (7,810 lines of Lean) would be replaced by the conjecture, and the bound "a low sees at most two
-outside highs" in Lemma D would no longer be needed for line 8. Lines 9 to 12 are untouched; line 9 (Lemma G)
-uses that bound too, so it would need its own look.
+outside highs" in Lemma D would no longer be needed for line 8. For line 9 the graph conclusion of Lemma G
+only needs every induced four-cycle of highs to meet a K₄. This holds automatically for disjoint
+cliques of highs. The protected labels still need to be handled for the original partition witness.
 
 ## 5. Reduction to 3-connected graphs (argued, 22 December 2026, 19:40 PST)
 

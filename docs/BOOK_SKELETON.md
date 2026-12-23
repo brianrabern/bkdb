@@ -66,8 +66,8 @@ k-clique, then G has a proper colouring with k − 1 colours.
 | C | Opposite exchanges commute; one side is stuck. | new | yes (`Histories.compelled_exists`) | The idea is short; the bookkeeping is not. |
 | D | The count of line 7 at a doubly maximal reference state. | discharging in Rabern's style; the bound on r is new | yes (`Partition.joint_exists`) | No. |
 | E | A 5-critical graph has 9·vertices − 4·edges equal to 5 if it is 5-Ore and at most 2 otherwise. | Kostochka–Yancey | yes (`CriticalOn.density_bound`) | Cited in a Book proof. |
-| F | Line 8.3. | extends Kostochka–Rabern–Stiebitz from independent highs to highs in cliques | yes (`Static.impossible`), 7,810 lines | Only when the total charge is 0 (Hall and König). **First target.** |
-| G | A 5-Ore graph of maximum degree 5 with the structure of line 7 comes from K5 by low splits. | Ore compositions; the first split is O5 | yes (`witness_descent`) | Plausibly short. |
+| F | Line 8.3. | extends Kostochka–Rabern–Stiebitz from independent highs to highs in cliques | yes (`Static.impossible`), 7,810 lines | [Candidate paper proof](STATIC_SHORT.md) using colour swaps across a cut. [Seven static graphs](SEVEN_STATIC_GRAPHS.md) remain before the non-Ore assumption. |
+| G | A 5-Ore graph of maximum degree 5 with the structure of line 7 comes from K5 by low splits. | Ore compositions; the first split is O5 | yes (`witness_descent`) | [Three paragraphs](STATIC_SHORT.md#lemma-g-in-three-paragraphs) for the graph conclusion, including the protected four-cycle hypothesis. |
 | H | Line 10. | new | yes (`partner_unique`) | No. |
 | I | Line 11. | new | yes (`display_inputs`, `exists_small`) | No. |
 | J | Line 12. | the graphs are those of Kostochka–Rabern–Stiebitz | yes (`MovingFamily.no_solution`) | No. |
@@ -80,7 +80,9 @@ Lines 16 and 17 are in Lean (`Bridge.step`).
 
 1. ~~Lemma K in Lean.~~ Done on 22 December: the claim is now proved in Lean for every k ≥ 9 (`BK9.borodin_kostochka`).
 2. Lemma A from one list-colouring lemma.
-3. A short proof of Lemma F. A cleaner statement that would replace it, without the bound on r, is conjectured in
+3. [The static argument](STATIC_SHORT.md) covers F and the graph part of G on paper. Passing from
+   the partition witness to the static hypotheses still needs the protected-label argument.
+   A cleaner statement that would replace F, without the bound on r, is conjectured in
    `HIGH_CLIQUES.md` and checked by exhaustive search for at most six highs. It is reduced there to
    3-connected graphs and proved when the cliques of highs have at most two vertices (argued, not in Lean).
 4. Lemmas A to D and H to J are where the length is (about 28,400 of 47,740 lines; F and G take another 15,300). The skeleton is short
