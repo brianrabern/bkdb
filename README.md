@@ -11,18 +11,22 @@ colouring with k − 1 colours.
         (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
         (hdeg : ∀ v, G.degree v ≤ k) (hfree : G.CliqueFree k) : G.Colorable (k - 1)
 
-The proof is in [`proofs/bk9-core`](proofs/bk9-core/README.md). It is checked by the Lean kernel, with no `sorry`
-and only the axioms `propext`, `Classical.choice`, `Quot.sound`.
+The original degree-nine proof, as delivered, is in [`proofs/bk9`](proofs/bk9/README.md).
+[`proofs/bk9-core`](proofs/bk9-core/README.md) is the same proof trimmed to what the final theorem uses, plus the
+step from degree nine to every degree. The theorem above is proved there. It is checked by the Lean kernel, with
+no `sorry` and only the axioms `propext`, `Classical.choice`, `Quot.sound`.
 
     cd proofs/bk9-core && lake exe cache get && lake build && lake env lean Audit.lean
 
 The proofs were found and formalised with AI agents at the direction of
 [brianrabern](https://github.com/brianrabern) and [cvlessis](https://github.com/cvlessis).
 
+Towards a shorter proof (in progress): [`proofs/book`](proofs/book/README.md)
+
 ## What else is here
 
-* [`proofs/`](proofs/): the degree-nine proof as delivered (`bk9`) and the earlier steps, K₆ (`k6-free`) and
-  K₇ (`k7-minimum`), each with its own README and `verify.sh`.
+* [`proofs/`](proofs/): the earlier steps, K₆ (`k6-free`) and K₇ (`k7-minimum`), and further results, each with
+  its own README and `verify.sh`.
 * [`claims.json`](claims.json) and [`docs/STATUS.md`](docs/STATUS.md): the ledger of claims and the log of the search.
 * [`docs/DATABASE.md`](docs/DATABASE.md): the database of reducible configurations, its commands and conventions.
 * [`docs/LANDON_TRACE.md`](docs/LANDON_TRACE.md) and [`docs/LITERATURE.md`](docs/LITERATURE.md): where the ideas
