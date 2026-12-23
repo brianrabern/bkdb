@@ -80,3 +80,17 @@ maximum degree 8, where C5[K3] is a counterexample. In our frames that step is "
 other" (§48(d)). Locating it in the Lean proof tells us what the proof is really about.
 
 None of Stage 2 or 3 has been started. The first concrete job is the question in item 1.
+
+## 4. Results since (22 December, 17:05 PST)
+
+* **Stage 0 is done.** `proofs/bk9-core` is a pruned copy: 607 Lean files and 62,036 lines instead of 710
+  and 84,768 (27% fewer lines; theorem declarations 4,353 to 3,152). It builds and its audit reports only the
+  standard axioms (Konigsberg run 51213166382 on bkdb `c20db52`). No proof was changed. The first attempt
+  failed in one module because local notation had been deleted; the rule was fixed and the second attempt
+  passed.
+* Counting standalone declarations only (structure fields excluded): 4,386 theorems, of which the final
+  statements need 3,181.
+* **Proposal 1 of section 3 is withdrawn as stated.** After "every witness is 5-Ore" the proof still uses
+  nearly all of its exchange system, so the least-edges division cannot simply be swapped in. See
+  `BK9_SKELETON.md`, which gives the proof in nine lines and names the graph-theoretic theorem of line 7 as
+  the first target for a shorter proof.
