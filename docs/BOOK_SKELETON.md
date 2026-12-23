@@ -71,8 +71,8 @@ k-clique, then G has a proper colouring with k − 1 colours.
 | H | Line 10. | new | yes (`partner_unique`) | No. |
 | I | Line 11. | new | yes (`display_inputs`, `exists_small`) | No. |
 | J | Line 12. | the graphs are those of Kostochka–Rabern–Stiebitz | yes (`MovingFamily.no_solution`) | No. |
-| K | Line 15. | Rabern, J. Graph Theory 2011 (after Kostochka) | yes (`Hit.hitting`), 330 lines | Yes: lines 15.1 to 15.5. |
-| T | If every element has at most two conflicts and every part has at least 8 elements, one element can be chosen from each part without conflicts. | ours; replaces Haxell's theorem | yes (`Transversal.independent_transversal`), 340 lines | Yes: three matchings, then halve three times (`BRIDGE.md` §4). |
+| K | Line 15. | Rabern, J. Graph Theory 2011 (after Kostochka) | yes (`Hit.hitting`), 421 lines | Yes: lines 15.1 to 15.5. |
+| T | If every element has at most two conflicts and every part has at least 8 elements, one element can be chosen from each part without conflicts. | ours; replaces Haxell's theorem | yes (`Transversal.independent_transversal`), 358 lines | Yes: three matchings, then halve three times (`BRIDGE.md` §4). |
 
 Lines 16 and 17 are in Lean (`Bridge.step`).
 
