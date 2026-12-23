@@ -34,3 +34,18 @@ Further simplification is meant to happen here; `proofs/bk9` stays as delivered.
 with no hypothesis beyond the case k = 9 proved in this package. See `docs/BRIDGE.md`. Checked in Konigsberg
 run 51231271713 on bkdb `c8d4eef` (build of both default targets, audit, standard axioms). With these files
 the package has 611 Lean files.
+
+## Added here: small cliques of highs
+
+`SmallCliques.lean` (Mathlib only) and `SmallCliquesOre.lean` prove
+
+    theorem BK9.V3.CriticalOn.ore_of_small_high_cliques (h : CriticalOn G S)
+        (cap : ∀ v ∈ S, degIn G S v ≤ 5)
+        (small : ∀ x ∈ S, degIn G S x = 5 → #{y ∈ S | G.Adj x y ∧ degIn G S y = 5} ≤ 1) :
+        FiveOreOn G S
+
+a 5-critical graph of maximum degree 5 in which every vertex of degree 5 has at most one neighbour of degree 5
+is 5-Ore. It is not used by the proof of the main theorem; it is a first case of the conjecture in
+`docs/HIGH_CLIQUES.md`. Checked in Konigsberg run 51250010134 on bkdb `ad83561` (19,680 jobs, audit, standard
+axioms). With these files the package has 613 Lean files.
+

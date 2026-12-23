@@ -85,7 +85,8 @@ Lines 16 and 17 are in Lean (`Bridge.step`).
    the partition witness to the static hypotheses still needs the protected-label argument.
    A cleaner statement that would replace F, without the bound on r, is conjectured in
    `HIGH_CLIQUES.md` and checked by exhaustive search for at most six highs. It is reduced there to
-   3-connected graphs and proved when the cliques of highs have at most two vertices (argued, not in Lean).
+   3-connected graphs (argued) and proved in Lean when the cliques of highs have at most two vertices
+   (`CriticalOn.ore_of_small_high_cliques`).
 4. Lemmas A to D and H to J are where the length is (about 28,400 of 47,740 lines; F and G take another 15,300). The skeleton is short
    because their statements are short; their proofs are not. A Book proof needs a shorter geometric explanation of partner uniqueness and the last
    marked and unmarked cases. The two-pass argument removes Hall from the assignment, retaining Lemma H.

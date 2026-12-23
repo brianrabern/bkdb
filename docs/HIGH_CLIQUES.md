@@ -1,8 +1,8 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 22 December 2026, 19:15 PST. Status: **conjecture; settled by exhaustive search for graphs with at most six
-highs, and for eight highs on at most 16 vertices; reduced to 3-connected graphs and proved for cliques of at
-most two highs (sections 5 and 6, argued).** Nothing here is proved in Lean. The purpose is to name the statement a proof from the Book would turn on.
+highs, and for eight highs on at most 16 vertices; reduced to 3-connected graphs (section 5, argued) and proved in Lean for
+cliques of at most two highs (section 6).** The conjecture itself is not proved. The purpose is to name the statement a proof from the Book would turn on.
 
 ## 1. The class and the operation
 
@@ -120,7 +120,31 @@ G1, G2 would have p ≤ 2 (otherwise p(M) = 5), and by 2 and 3 it would be a sma
 with six highs has exactly one separating pair, two non-adjacent highs with 2 + 2 edges into one side and
 3 + 3 into the other; the graphs with eight highs on 14 and 15 vertices (below) are 3-connected.
 
-## 6. The case of small cliques (argued)
+## 6. The case of small cliques (proved in Lean, 22 December 2026, 20:55 PST)
+
+**In Lean.** `proofs/bk9-core/SmallCliques.lean` (1,339 lines, Mathlib only) and `SmallCliquesOre.lean`:
+
+    theorem BK9.SmallCliques.four_colourable (S : Finset V)
+        (hdeg : ∀ v ∈ S, #{nbrs of v in S} = 4 ∨ #{nbrs of v in S} = 5)
+        (hhigh : every vertex of S with 5 neighbours in S has at most one such neighbour)
+        (hK5 : S contains no five mutually adjacent vertices)
+        (hp : #lows ≤ #highs + 2) :
+        ∃ c : V → ℕ, (∀ v ∈ S, c v < 4) ∧ ∀ u ∈ S, ∀ v ∈ S, G.Adj u v → c u ≠ c v
+
+    theorem BK9.V3.CriticalOn.ore_of_small_high_cliques (h : CriticalOn G S)
+        (cap : ∀ v ∈ S, degIn G S v ≤ 5)
+        (small : ∀ x ∈ S, degIn G S x = 5 → #{y ∈ S | G.Adj x y ∧ degIn G S y = 5} ≤ 1) :
+        FiveOreOn G S
+
+(Hypotheses of the first are paraphrased; the exact text is in the file.) The first uses no criticality: it
+is a statement about any graph with these degrees. The second joins it to the density theorem of the package
+(`CriticalOn.non_ore_bound`). Checked: Konigsberg run 51247847023 (the first file alone, first attempt) and
+run 51250010134 on bkdb `ad83561` (whole package, 19,680 jobs; both theorems depend only on `propext`,
+`Classical.choice`, `Quot.sound`). The Lean proof follows the argument below, with one change of
+organisation: the three colourings of the triangle case are instances of one lemma (`general_recipe`: lows
+in a set A get colour 1, lows in B colour 2, the rest 3; "special" highs get 2, the others 0 or 1 with 0 on a
+prescribed independent set), and "the lows are a triangle plus at most one edge" is proved by counting
+ordered adjacent pairs (`classification`).
 
 > **Small-Cliques Theorem.** Let M be a 5-critical graph of maximum degree 5 in which every component of the graph induced
 > by the highs has at most two vertices. Then M is 5-Ore.
@@ -246,5 +270,5 @@ Every run ended either with the instance unsatisfiable or at its time limit, as 
    conjecture: there the hypothesis "a low sees at most two outside highs" is proved.
 4. Line 7′ for all highs. In the Lean proof some highs ("inactive", on protected labels) are first removed
    by a reduction; whether line 7′ holds before that reduction has not been checked.
-5. Lean. The Reduction Theorem, the Small-Cliques Theorem, the Kernel Lemma and the Shannon Lemma are argued, not formalised. The Small-Cliques Theorem needs only the density
-   bound, which the package has (`density_bound`).
+5. Lean. The Small-Cliques Theorem is formalised (section 6). The Reduction Theorem, the Kernel Lemma and
+   the Shannon Lemma are argued, not formalised.

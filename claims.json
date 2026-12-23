@@ -3154,15 +3154,16 @@
  },
  {
   "slug": "small-high-cliques-theorem",
-  "status": "argued",
-  "statement": "Let M be a 5-critical graph of maximum degree 5 in which every component of the subgraph induced by the degree-5 vertices has at most two vertices. Then M is 5-Ore.",
+  "status": "proved",
+  "statement": "(Lean: BK9.SmallCliques.four_colourable; BK9.V3.CriticalOn.ore_of_small_high_cliques.) Let S be a finite set of vertices of a graph in which every vertex of S has 4 or 5 neighbours in S, every vertex with 5 has at most one neighbour with 5, S contains no five mutually adjacent vertices, and the vertices with 4 are at most two more than those with 5. Then S has a proper 4-colouring. Consequently a 5-critical graph of maximum degree 5 in which every vertex of degree 5 has at most one neighbour of degree 5 is 5-Ore.",
   "depends": [],
   "files": [
-   "docs/HIGH_CLIQUES.md",
-   "research/blockers/high_cliques.py"
+   "proofs/bk9-core/SmallCliques.lean",
+   "proofs/bk9-core/SmallCliquesOre.lean",
+   "docs/HIGH_CLIQUES.md"
   ],
-  "source": "docs/HIGH_CLIQUES.md section 6, 2026-12-22. Uses Kostochka-Yancey (not 5-Ore gives lows minus highs at most 2).",
-  "notes": "Proof: the lows carry at most 4 edges; colour highs with two colours and lows with the other two unless the lows contain a triangle; then a short case analysis moving one high to a third colour. Contains the Kostochka-Rabern-Stiebitz case of independent highs. Consistent with the search for 4, 6 and 8 highs. Not in Lean."
+  "source": "Konigsberg run 51247847023 (SmallCliques.lean alone, Mathlib only, first attempt) and run 51250010134 on bkdb ad83561 (whole package bk9-core built, 19,680 jobs), 2026-12-22: both theorems depend only on propext, Classical.choice, Quot.sound.",
+  "notes": "The colouring theorem uses no criticality. The consequence uses the package's density theorem (CriticalOn.non_ore_bound, Kostochka-Yancey at k = 5), CriticalOn.five_eq and FiveOreOn.five. Contains the Kostochka-Rabern-Stiebitz case of independent highs. First run of the consequence (51248396699) failed on a missing import; fixed."
  },
  {
   "slug": "kernel-inequality-critical",
