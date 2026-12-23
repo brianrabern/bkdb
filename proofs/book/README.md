@@ -61,6 +61,9 @@ It does not invoke Wang’s final conclusion.
   [Four places on either side](CROSSED.md) proves the other exchanges
   and constructs the division. The selection of separated supports
   and clustered potential vertices is now proved in Lean.
+* [`ThreeEdges.from_boards`](Motion.lean) uses `BoardsInput`.
+  [The tree left behind](PERSISTENCE.md) constructs persistent trials
+  and return walks for clear groups at non-detachable departures.
 
 ## Reading the new proof
 
@@ -119,22 +122,26 @@ preserves colourability on the opposite side.
   represented clique sixes and proves `Crossed` for the resulting
   division. [`Selected.moves`](RowMoves.lean) gives actual legal
   steps for a row of clear witness highs after the holds.
+* [`Domain.persistent`](Persistent.lean) keeps the whole set of
+  trials available along any walk of the specified moves.
+  [`Trial.sees`](TrialLaw.lean) applies even when the trial source
+  is outside the witness. [`Selected.active`](ActiveRow.lean) supplies
+  the spares and produces actual first-return walks with the capacity
+  bound on the overlap of the old and returning witnesses.
 
-The remaining input to [`from_actions`](Crossed.lean) is `ActionsInput`.
+[`Selected.actions`](Motion.lean) constructs the finite action system
+given witness boards at its sinks. The remaining input to
+[`from_boards`](Motion.lean) is `BoardsInput`.
 
-* Construct `Actions` on the selected family or a further restriction.
-  In each sink produce the decorated positions, stable supports, fixed
-  vertices, spare places and trials in `Side` and `Board.Rules`.
-* For every occurrence, supply the Ore geometry in `Terminal` or the
+* Construct the decorated positions and verify the remaining
+  `Side` and `Board.Rules` conditions, including qualification.
+* For each occurrence supply the Ore geometry in `Terminal` or the
   suppression, incidence and qualification data in `Reduction` and
-  `Census.Shape`. Construct the actual walks satisfying `Walk.advance`
-  and its capacity and persistence conditions.
-
-The existing moving family in the full proof does not directly give
-these trial rules. In particular, a trial can be needed at a group
-member outside the witness. A construction using the already proved
-impossibility of a minimum counterexample would be circular as a new
-proof of BK.
+  `Census.Shape`.
+* The moves proved here require a clear high, a group mate and no
+  detachable four at the departing high. Show that the restricted
+  moves suffice or extend them to the additional cases. The more
+  general [`from_actions`](Crossed.lean) allows a different system.
 
 ## Checking
 
@@ -144,8 +151,8 @@ root, fetch Mathlib once, then run the script.
     (cd proofs/bk9-core && lake exe cache get)
     proofs/book/check.sh
 
-The script builds the shared dependencies and checks all 48 files
-in a temporary directory. It prints the six conditional theorem types
+The script builds the shared dependencies and checks all 61 files
+in a temporary directory. It prints the seven conditional theorem types
 and the axiom audits. Only `propext`, `Classical.choice`
 and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)
 also runs with Lean 4.31.0 and only Std.

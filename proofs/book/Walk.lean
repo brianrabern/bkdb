@@ -13,7 +13,8 @@ variable {V : Type} [DecidableEq V] {G K : SimpleGraph V}
 
 /-- A walk from immediately after the exchange back to the original state.
 While the group and old shore are undisturbed, 'kept' holds. A step either
-preserves that condition or touches the shore or the group. -/
+preserves that condition or touches the shore or the group. Only
+the union of the two shores at the touch matters for capacity. -/
 structure Walk (G : SimpleGraph V) [DecidableRel G.Adj] (A L : Finset V) (x : V) where
   State : Type
   step : State → State → Prop
@@ -27,14 +28,14 @@ structure Walk (G : SimpleGraph V) [DecidableRel G.Adj] (A L : Finset V) (x : V)
   initial : kept start
   away : ∀ s, kept s → x ∉ ordinary s
   stays : ∀ s, kept s → A ⊆ ordinary s
-  capacity : ∀ s, kept s → ∀ v ∈ A,
-    degIn G (ordinary s) v ≤ degIn G (insert x A) v + if v ∈ L then 1 else 0
   mate : V
   remains : mate ∈ A
   trial : V → V → Prop
   advance : ∀ s u, kept s → step s u → kept u ∨
     ∃ T K, CriticalOn K T ∧ K ≤ G ∧ T ⊆ ordinary s ∧
       (mate ∈ T ∨ ∃ v ∈ A, v ∈ T) ∧
+      (∀ v ∈ A ∩ T, degIn G (A ∪ T) v ≤
+        degIn G (insert x A) v + if v ∈ L then 1 else 0) ∧
       ∀ v w, trial v w → ∀ z ∈ T, z ≠ v → G.Adj w z → G.Adj v z
 
 /-- A reverse trial excludes its missed vertex even if the returning
@@ -51,14 +52,14 @@ theorem Walk.stop (p : Walk G A L x) (miss : ∀ z ∈ D, p.Misses z) :
   | refl => exact fun k => (p.away _ k p.back).elim
   | @head s u step _ ih =>
     intro k
-    rcases p.advance s u k step with next | ⟨T,K,crit,host,inside,touch,law⟩
+    rcases p.advance s u k step with next | ⟨T,K,crit,host,_inside,touch,capacity,law⟩
     · exact ih next
     have meets : (A ∩ T).Nonempty := by
       rcases touch with m | ⟨v,hv,t⟩
       · exact ⟨_,mem_inter.mpr ⟨p.remains,m⟩⟩
       · exact ⟨_,mem_inter.mpr ⟨hv,t⟩⟩
-    refine ⟨_,_,_,⟨crit,host,p.stays _ k,inside,meets,p.left,
-      fun v hv => p.capacity _ k v (mem_inter.mp hv).1⟩,Finset.disjoint_left.mpr ?_⟩
+    refine ⟨A ∪ T,_,_,⟨crit,host,subset_union_left,subset_union_right,meets,p.left,
+      capacity⟩,Finset.disjoint_left.mpr ?_⟩
     intro z hz hin
     obtain ⟨v,w,ok,ne,adj,no⟩ := miss z hz
     exact no (law _ _ ok _ hin ne adj)

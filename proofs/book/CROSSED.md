@@ -87,5 +87,6 @@ no further hypothesis on exchanges. After the holds, a row of $p$
 clear witness highs with a common label has at least $p-1$ common
 legal partners, or at least $p$ for a five. Each partner works for
 each single high in the row. [RowMoves](RowMoves.lean) proves this
-for the selected family. The construction of the endgame positions
-and persistent trials is still open.
+for the selected family. [The tree left behind](PERSISTENCE.md) gives
+persistent trials for clear groups and constructs the return walks
+for non-detachable departures.

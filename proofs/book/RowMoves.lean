@@ -13,26 +13,23 @@ variable {K : Holds V}
 noncomputable abbrev chosen (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj]
     (r : Sides V) := P.system G r (P.splitSix G r)
 
-/-- Any nonempty row of clear witness highs, even from different witnesses,
-has a common set of legal moves. At order five no place is lost to holds. -/
-theorem Selected.moves (sel : P.Selected G r K) (m : Reverse.Minimum G)
+/-- The whole row of releases can use the same pool, including members
+that are not highs and need not be in the same witness. -/
+theorem Selected.release_pool (sel : P.Selected G r K) (m : Reverse.Minimum G)
     (cur : (P.chosen G r).current K s) (xs : x ∈ R)
-    (row : ∀ v ∈ R, High G (s b) v ∧ P.clear G s b v ∧
+    (row : ∀ v ∈ R, Release G (s b) v ∧ P.clear G s b v ∧
       P.label G r v = P.label G r x) :
     ∃ T ⊆ anchors G (s (!b)) x, R.card ≤ T.card + 1 ∧
       ((P.label G r x).card = 5 → R.card ≤ T.card) ∧
-      ∀ v ∈ R, ∀ w ∈ T, P.Player G r w ∧ P.label G r w = P.label G r x ∧
-        (P.chosen G r).current K (exchange s b v w) ∧
-        Step G b s (exchange s b v w) := by
+      ∀ v ∈ R, ∀ w ∈ T, P.Player G r w ∧ P.name G r w = some (b,P.label G r x) ∧
+        (P.chosen G r).current K (exchange s b v w) ∧ w ∈ anchors G (s (!b)) v := by
   let d := P.splitSix G r
   let A := P.rows G r d
   let i := (b,P.label G r x)
   have br := sel.best
   have a := sel.backed
   have cs : P.optimal G r d s := cur.1
-  have rel (v) (hv : v ∈ R) : Release G (s b) v := by
-    obtain ⟨J,W,w,h,dec,hi⟩ := (row v hv).1
-    exact ⟨w.sub h,(w.saturated (cs.1.1 b).1 (m.degree_le _) h hi).1⟩
+  have rel (v) (hv : v ∈ R) := (row v hv).1
   have mob (v) (hv : v ∈ R) :=
     mobile_of_clear m br a cs.1 (rel v hv) (row v hv).2.1
   have key (v) (hv : v ∈ R) : carrier G (anchors G (s (!b)) v) = P.label G r x :=
@@ -63,8 +60,28 @@ theorem Selected.moves (sel : P.Selected G r K) (m : Reverse.Minimum G)
     omega
   intro v hv w hw
   obtain ⟨_,pl,n⟩ := (mem_pool d _).mp (sub hw)
+  exact ⟨pl,n,keep v hv w hw,hits v hv (sub hw)⟩
+
+/-- Any nonempty row of clear witness highs, even from different witnesses,
+has a common set of legal moves. At order five no place is lost to holds. -/
+theorem Selected.moves (sel : P.Selected G r K) (m : Reverse.Minimum G)
+    (cur : (P.chosen G r).current K s) (xs : x ∈ R)
+    (row : ∀ v ∈ R, High G (s b) v ∧ P.clear G s b v ∧
+      P.label G r v = P.label G r x) :
+    ∃ T ⊆ anchors G (s (!b)) x, R.card ≤ T.card + 1 ∧
+      ((P.label G r x).card = 5 → R.card ≤ T.card) ∧
+      ∀ v ∈ R, ∀ w ∈ T, P.Player G r w ∧ P.label G r w = P.label G r x ∧
+        (P.chosen G r).current K (exchange s b v w) ∧
+        Step G b s (exchange s b v w) := by
+  have rel (v) (hv : v ∈ R) : Release G (s b) v := by
+    obtain ⟨J,W,w,h,dec,hi⟩ := (row v hv).1
+    exact ⟨w.sub h,(w.saturated (cur.1.1.1 b).1 (m.degree_le _) h hi).1⟩
+  obtain ⟨T,sub,num,five,use⟩ := sel.release_pool m cur xs (fun v h => ⟨rel v h,(row v h).2⟩)
+  refine ⟨T,sub,num,five,?_⟩
+  intro v hv w hw
+  obtain ⟨pl,n,keep,hit⟩ := use v hv w hw
   obtain ⟨J,W,wit,h,dec,hi⟩ := (row v hv).1
-  refine ⟨pl,by rw [label,n]; rfl,keep v hv w hw,J,dec,W,v,w,wit,h,hi,hits v hv (sub hw),?_,?_⟩
+  refine ⟨pl,by rw [label,n]; rfl,keep,J,dec,W,v,w,wit,h,hi,hit,?_,?_⟩
   · simp [exchange]
   cases b <;> simp [exchange]
 

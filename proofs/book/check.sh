@@ -7,7 +7,9 @@ modules=(ThreeEdges Return Walk Exchanges Count BookEndgame Book HoldSets Suppor
          Carriers RegisterFour ReadFour EightPlaces CarrierLabels SameLabel SevenOrMore
          CanonicalRows NamedFrame Vacancy VacancyTurns VacancyClass VacancyBounds
          SharedSix VacancyFill VacancyRows VacancyBalance VacancySurplus SmallSupply Supplied
-         CrossFree CrossFaces CrossSwap CrossIndex CrossSeed CrossCount CrossTriple Crossed RowMoves)
+         CrossFree CrossFaces CrossSwap CrossIndex CrossSeed CrossCount CrossTriple Crossed RowMoves
+         TreeContacts TreeDensity TreeShore ReleaseTree TreeBarrier PersistRelease TrialTree TrialLaw Persistent
+         ShoreCapacity DomainWalk ActiveRow Motion)
 # Book oleans come first on LEAN_PATH. Shadowing a core dependency can
 # cause a cycle even when the book modules themselves are ordered.
 for module in "${modules[@]}"; do
