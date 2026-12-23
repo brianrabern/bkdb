@@ -3208,8 +3208,8 @@
    "docs/WANG_CUT.md",
    "proofs/book/README.md"
   ],
-  "source": "Cited in the other contributor's notes; existence, author, date and abstract confirmed by web search on 2026-12-22 (the fetch of arxiv.org was rate-limited, so the text was not read).",
-  "notes": "The Lean proof in proofs/bk9-core was committed 22 December 2026 (1428277, c8d4eef) and uses a different argument. An unpushed reading audit by the other contributor (docs/WANG_AUDIT.md in /Users/rabern/Documents/ChatGPT/bk) reports no outstanding gap; that is a model's reading, not a referee report."
+  "source": "arXiv:2612.33470v1 (20 December 2026). Read once in full on 2026-12-22 from the PDF supplied by the owner; not refereed by us.",
+  "notes": "Correction of the first version of this entry: the Lean proof in proofs/bk9-core does not use a different argument; see bk9-and-wang-same-architecture. Results of ours also found in the preprint: Lemma 3.10 (Reduction Theorem), Lemma 6.1 (small cliques), Lemma 6.3 (the clustered Ore graphs), Lemma 8.1 (kernel inequality). An unpushed reading audit by the other contributor reports no outstanding gap; that is a model's reading, not a referee report."
  },
  {
   "slug": "clustered-ore-graphs-exactly-eight",
@@ -3265,6 +3265,20 @@
    "research/check_wang_cut.py"
   ],
   "source": "Other contributor, commit c2af939, 2026-12-22. ThreeEdges.lean compiled on a GitHub runner (Konigsberg run 51253970268): three abstract lemmas, standard axioms only.",
-  "notes": "Checked by us without Wang's text: the cut inequality (2) from the stated inputs, the arithmetic, the independent-set inequality, the count for higher degrees, and the shape claim for the six clustered Ore graphs above nine vertices. Not checked: every use of Wang's trials, spares, labels and moves. Conditional on the preprint."
+  "notes": "Checked against Wang's text on 2026-12-22: the citations say what the note says; the note's own parts (first-return cut, Ore case, path-and-loop argument at the extremal position, the count giving q = 0) were re-derived and no error found. One reading by one model. Conditional on the preprint; not in Lean beyond three abstract lemmas."
+ },
+ {
+  "slug": "bk9-and-wang-same-architecture",
+  "status": "evidence",
+  "statement": "The degree-nine proof in proofs/bk9 (A353 v2, 22 December 2026) and Wang's preprint (20 December 2026) have the same architecture: a minimum of 'five per unassigned vertex plus, on each K5-free side, edges plus the number of tree components of four-cliques', exchanges to a full partition, 5-critical witnesses of maximum degree 5, the Kostochka-Yancey bound, Ore structure, orders five and nine. A353 cites no source. A cost of the same kind (a maximum over families of disjoint clique nodes of edges plus a credit) is in proofs/k7-minimum/seven-cliques.tex at commit 6a0f0b3, author date 19 December, built by a GitHub runner at 2026-12-21 15:54 UTC.",
+  "depends": [
+   "wang-preprint-2612-33470"
+  ],
+  "files": [
+   "proofs/bk9-candidates/A353-v2.pdf",
+   "proofs/k7-minimum/seven-cliques.tex"
+  ],
+  "source": "Comparison of the two texts on 2026-12-22; git history of this repository; run list of brianrabern/konigsberg (workflow 'check external K7 proof (minimum order)').",
+  "notes": "Whether A353 drew on the preprint cannot be told from the documents. The time at which arXiv announced the preprint was not checked; a Sunday submission is normally announced about 01:00 UTC on Tuesday."
  }
 ]

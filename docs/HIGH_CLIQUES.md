@@ -272,3 +272,20 @@ Every run ended either with the instance unsatisfiable or at its time limit, as 
    by a reduction; whether line 7′ holds before that reduction has not been checked.
 5. Lean. The Small-Cliques Theorem is formalised (section 6). The Reduction Theorem, the Kernel Lemma and
    the Shannon Lemma are argued, not formalised.
+
+## 11. Overlap with Wang's preprint (noted 22 December 2026, 21:30 PST)
+
+Hongyang Wang's preprint [arXiv:2612.33470v1](https://arxiv.org/abs/2612.33470v1) (20 December 2026) contains
+several statements of this note, with earlier date.
+
+| Here | In the preprint | Remark |
+|---|---|---|
+| §5, Reduction Theorem | Lemma 3.10 | His holds for every 5-critical graph of maximum degree 5; ours assumed clustered highs |
+| §6, small cliques | Lemma 6.1 | Same statement; his proof is three paragraphs; ours is in Lean |
+| §7, kernel inequality | Lemma 8.1 | Same lemma, both after Kierstead and Rabern |
+| the eight clustered Ore graphs | Lemma 6.3 | Same list: K5 and his forms 1, 2a, 2b, 3, 4a, 4b, 5 |
+
+His Lemma 6.2 combines the first two: a non-Ore graph of the class has a high clique with at least three
+highs that are not endpoints of a detachable four-clique. He does not claim the conjecture of §2 and does
+not need it. The conjecture stays open.
+
