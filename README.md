@@ -1,6 +1,8 @@
-# bkdb — Borodin–Kostochka research database
+# bkdb
 
-Data, evidence and Lean proofs for the Borodin–Kostochka conjecture.
+[![Lean proof](https://github.com/brianrabern/bkdb/actions/workflows/proof.yml/badge.svg)](https://github.com/brianrabern/bkdb/actions/workflows/proof.yml)
+
+A Lean 4 proof of the Borodin–Kostochka conjecture, with the data and the record of the search that led to it.
 
 ## The theorem
 
