@@ -111,7 +111,7 @@ Each needed declaration is counted in the first block whose interface theorem de
 | 9b. The final assignment and contradiction | 4,972 | 356 |
 | Total (declarations only) | 47,740 | 3,181 |
 
-The twelve longest proofs are all local exclusion lemmas, eleven of them in `BK9/MuleLemmas.lean`
+Ten of the twelve longest proofs are local exclusion lemmas in `BK9/MuleLemmas.lean`
 (`no_K3_join_six` 344 lines, `no_K3_join_seven` 321, `merge` 218, `no_K9_minus_edge` 212, `eight_clique` 209).
-These are results of Cranston and Rabern's paper on minimal counterexamples re-proved for k = 9; see
+The main ones are results of Cranston and Rabern's paper on minimal counterexamples re-proved for k = 9; see
 `LANDON_TRACE.md`.
