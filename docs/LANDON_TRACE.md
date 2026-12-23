@@ -64,3 +64,31 @@ recolouring technique and the reduction to irregular graphs of Ch. 8, the probab
 
 Not in the dissertation: the Kostochka–Yancey bound, exchanges on two sides that commute, the matching of
 terminal pairs, the final assignment.
+
+## 6. His proofs of Brooks' theorem, later papers, and notes on his site
+
+Read from abstracts and text extractions on 22 December 2026; not line by line. His GitHub repository list
+could not be opened from here; what follows from his site is `landon.github.io/graphdata/Papers/`.
+
+**Proofs of Brooks' theorem.**
+
+| Source | The idea | In the proof of BK9 |
+|---|---|---|
+| "A different short proof of Brooks' theorem" (2014) and "Yet another proof of Brooks' theorem" (arXiv 1409.6812) | Minimal counterexample. First exclude the complete graph minus an edge. Remove a maximal independent set, find a clique T in the rest, take two outside neighbours x, y of T, add the edge xy to the graph without T, colour that smaller graph by minimality, and finish T because x and y now differ. | Two things. (a) Removing a maximal independent set is the bridge. (b) "Delete a clique, add an edge (or a star, or an identification) between its outside neighbours, colour the smaller graph, finish the clique by Hall" is the basic move of manuscript chapters I–III; `no_K9_minus_edge` is the first exclusion. |
+| Dissertation §3.1.1, also Proof 5 in "Brooks' Theorem and Beyond" (2015) | Brooks by a two-part partition minimising a weight, with obstructions a clique in one part. | The partition frame of line 4 in its smallest form. |
+| "Brooks' Theorem and Beyond", §§7–8 | Brooks from list colouring: a graph with lists of size its degrees is colourable unless every block is a clique or an odd cycle; kernel and Alon–Tarsi proofs. | Line 3: the lows of a witness form a Gallai forest (manuscript III §4 is this argument). |
+
+**Later papers.**
+
+* *Graphs with χ = Δ have big cliques* (2015): Mozhan partitions with a moving vertex. Line 4. See section 1.
+* *Conjectures equivalent to the Borodin–Kostochka conjecture* (2015): mules and exclusions. Lines 1–2.
+* *Beyond degree choosability* (2017): the theory of lists of size degree − 1 in general. Background to line 2; not read in detail.
+* Edge bounds for list-critical graphs (with Kierstead, with Cranston; 2016–2020): counting between high vertices and the Gallai-tree components of low vertices. Same style as line 6, but these bounds are for list colouring and are weaker than what the proof needs; it needs the sharp Kostochka–Yancey bound with the gap between Ore and non-Ore graphs.
+* Not used by the proof: dense neighbourhoods and the irregular case (2014), the list version for claw-free graphs (2017), (P5, gem)-free graphs (2022).
+
+**Notes on his site.**
+
+* `bk.pdf`, "notes on the Borodin–Kostochka conjecture", 28 February 2017. Stated goal: prove the conjecture, or else large classes. It collects the tools: exclusions by lists of size degree − 1, Reed's and Fajtlowicz's decompositions, properties of minimum counterexamples (one neighbour in a (Δ − 1)-clique; joins), sparse neighbourhoods, the kernel bound α < 2|G|/Δ, Mozhan partitions, vertex-transitive and claw-free graphs. Its open targets are special classes at Δ ≥ 9. It contains no two-part 4 + 4 partition, no density theorem for critical graphs, and no route to the full conjecture.
+* `conjectures.pdf`. Conjecture 6: χ ≥ Δ ≥ 8 forces K3 joined to some graph on Δ − 3 vertices. Conjecture 7: χ ≥ Δ forces a clique on Δ − 3 vertices, listed as open for Δ in {6, 8, 9, 11, 12}. Conjecture 8: χ ≥ Δ forces a clique on Δ vertices or a clique on Δ − 4 vertices all of degree Δ.
+
+**Consequence (ours).** The Lean theorem settles the case Δ = 9 of his Conjectures 6, 7 and 8, since a graph with χ ≥ Δ = 9 contains K9. With the bridge, the cases Δ = 11 and 12 of Conjecture 7 follow modulo the hitting lemma. The cases Δ = 6 and 8 are untouched.
