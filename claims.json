@@ -3276,10 +3276,11 @@
   ],
   "files": [
    "proofs/bk9-candidates/A353-v2.pdf",
-   "proofs/k7-minimum/seven-cliques.tex"
+   "proofs/k7-minimum/seven-cliques.tex",
+   "docs/WANG_MAP.md"
   ],
   "source": "Comparison of the two texts on 2026-12-22; git history of this repository; run list of brianrabern/konigsberg (workflow 'check external K7 proof (minimum order)').",
-  "notes": "Wang posted his proof on 20 December 2026. Brian Rabern reports that the authors learned of it after completing their first Lean proof for all degrees on 22 December (c8d4eef, Konigsberg 51231271713). A353 Part IV at 1428277 already uses the counted-tree potential. The first transversal argument used three matchings. Later changes include the extension count at 0c89599 and the second proof at e3e25de. See docs/WANG_MAP.md for the dated sources. Commit times document the mathematical versions. The account of when the authors learned of the preprint comes from the authors. No conclusion about every agent's retrieval history is inferred from commit timestamps."
+  "notes": "Wang posted his proof on 20 December 2026. Brian Rabern reports that the authors learned of it after completing their first Lean proof for all degrees on 22 December (c8d4eef, Konigsberg 51231271713). A353 Part IV at 1428277 already uses the counted-tree potential. The first transversal argument used three matchings. Later changes include the extension count at 0c89599 and the second proof at e3e25de. See docs/WANG_MAP.md for the dated sources. Brian Rabern reports that the authors searched the project files, research notes, Lean sources and 648 recorded Codex and Claude session files. Wang's paper was absent from the results returned to agents A and C in their 22 December searches for recent BK proofs. Neither the research agents nor the seven formalisation agents referenced it during the first proof. The first occurrence of 2612.33470 in those records was Brian directing agents to the paper after verification. The authors regard this as strong evidence of independent discovery of the first proof. See docs/WANG_MAP.md for the scope of the review and separate Git checks."
  },
  {
   "slug": "high-cliques-at-most-16-vertices",

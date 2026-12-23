@@ -26,6 +26,43 @@ The authors report that they learned of Wang's preprint **after** completing the
 | 22 December, evening | After learning of Wang's paper, we compared the endgames. The [Ore cut](WANG_CUT.md) was committed at 20:33. The [seven-page note](../proofs/book/three-edges.pdf) followed at 21:07. It shortens the endgame using a first-return cut and paths while retaining Wang's partition lemmas. At 21:30 we [simplified the transversal proof](https://github.com/brianrabern/bkdb/commit/0c89599ef4127622a923870f8e09c44d2506cc6c) using Wang's extension count. |
 | 23 December, 07:07 | We completed the [second Lean proof](https://github.com/brianrabern/bkdb/tree/e3e25def3e80efa27ac98379c74ecfb4031080b3/proofs/book). It uses ideas from Wang's reverse trials and representative count, replaces the support matching with [balanced prescriptions](../proofs/book/SUPPORT.md), and treats [the moving nine](../proofs/book/ROTATION.md). The [independent check](https://github.com/brianrabern/konigsberg/actions/runs/51367052048) was recorded at 07:45. |
 
+## Review of the agent logs
+
+**The authors found strong evidence that they discovered the first proof independently of Wang.**
+This conclusion concerns the proof verified at [`c8d4eef`](https://github.com/brianrabern/bkdb/tree/c8d4eef1e4d7485fb934286d2e9fc2df88d08602/proofs/bk9-core).
+The second proof deliberately draws on Wang's endgame.
+
+### What the authors checked
+
+Brian Rabern reports that the authors searched the project files, research notes, Lean sources and
+**648 recorded Codex and Claude session files**. They found no evidence that any agent had seen
+Wang's paper before the first proof was complete.
+
+* On 22 December, research agents A and C explicitly searched for recent proofs of the
+  Borodin–Kostochka conjecture. Brian inspected the results returned to both agents.
+  Wang's paper appeared in neither set of results.
+* No research agent and none of the seven formalisation agents referenced the preprint
+  while working on the first proof.
+* The first occurrence of the identifier `2612.33470` in the session records was after the
+  full proof had been verified. Brian had found the paper and directed the agents to it.
+
+### What readers can check in Git
+
+The following searches cover tracked text at the first verified revision and the history
+through the first committed comparison. They can be run from the repository root.
+
+```sh
+git grep -iI -E '2612[.]33470|25456630|Hongyang[[:space:]]+Wang' c8d4eef --
+git log --reverse --oneline -S'2612.33470' 2510343 --
+```
+
+The first search returns no matches. The second identifies [`2510343`](https://github.com/brianrabern/bkdb/commit/251034325d2ddfc89e901c1cdff2d224241a1d3f),
+the note on shortening Wang's Ore argument. The [original partition cost](https://github.com/brianrabern/bkdb/blob/14282775d9fd543876f60144c2921e6cb6237d28/proofs/bk9/borodin-kostochka-nine.tex#L151-L155)
+is already present in the earlier degree-nine manuscript. The Git searches corroborate the
+sequence of committed work. The session findings above are the authors' account of the log review.
+
+## Reading the comparison
+
 The table below compares mathematical statements. A match alone does not establish which argument influenced the other. In particular, today's shared Lean files include later simplifications.
 
 **Grades.**

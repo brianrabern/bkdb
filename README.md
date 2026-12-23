@@ -24,9 +24,13 @@ We directed AI agents in developing and formalising both proofs and preparing th
 On 22 December 2026 we completed and checked our [first Lean proof of the full conjecture](https://github.com/brianrabern/bkdb/tree/c8d4eef1e4d7485fb934286d2e9fc2df88d08602/proofs/bk9-core).
 **Only after that verification did we learn of Hongyang Wang's preprint**, which he had posted on
 [Zenodo](https://doi.org/10.5281/zenodo.25456630) and submitted to [arXiv](https://arxiv.org/abs/2612.33470v1) on 20 December.
-Comparing the arguments, we found the same partition potential in both.
+Our [review of the project files and 648 recorded Codex and Claude session files](docs/WANG_MAP.md#review-of-the-agent-logs)
+found no evidence that any agent had seen the preprint before we completed the proof.
+The identifier `2612.33470` first appears in the recorded sessions when Brian Rabern pointed
+the agents to the paper after verification. We regard this as strong evidence of independent discovery.
 
-The paper above presents our **second Lean proof**, completed on 23 December.
+Wang's proof and our first proof used the same partition potential. Comparing their endgames led to our
+**second Lean proof**, completed on 23 December and presented in the paper above.
 Wang's reverse trials and representative count helped us simplify our treatment of the exceptional
 nine-vertex graph. In the other direction, our [first-return cut and path arguments](proofs/book/three-edges.pdf)
 shorten Wang's endgame. The full paper also [replaces the matching step](proofs/book/SUPPORT.md).

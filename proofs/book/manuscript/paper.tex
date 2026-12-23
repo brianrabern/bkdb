@@ -30,8 +30,10 @@
 \thanks{Our work grew out of Landon Rabern's papers, dissertation and
 research notes on graph coloring. We directed AI agents in developing
 and formalizing both proofs in Lean and in preparing this manuscript.
-We had completed and verified our first proof of the full conjecture
-before we learned of Hongyang Wang's preprint.}
+We completed our first Lean proof before learning of Hongyang Wang's
+preprint. Our \href{https://github.com/brianrabern/bkdb/blob/main/docs/WANG_MAP.md\#review-of-the-agent-logs}{review of the project files and 648 recorded Codex and Claude
+session files} found no evidence that any agent had seen the preprint
+before the proof was complete.}
 \hypersetup{pdfauthor={Brian Rabern and Chris Vlessis},
   pdftitle={A partition proof of the Borodin--Kostochka conjecture}}
 \begin{document}
@@ -52,9 +54,9 @@ to a list coloring problem on eleven vertices.
 \section{Introduction}\label{sec:intro}
 In 1977, Borodin and Kostochka~\cite{BK} conjectured that if
 $\chi(G)\ge\Delta(G)\ge9$, then $G$ contains a $K_{\Delta(G)}$.
-On December 22, 2026, we completed a proof of the conjecture
-in Lean~\cite{first}. We then learned that Hongyang Wang had
-posted a proof two days earlier~\cite{Wang}. The two arguments
+On December 22, 2026, we verified our first proof of the full
+conjecture in Lean~\cite{first}. Only then did we learn that
+Hongyang Wang had posted a proof two days earlier~\cite{Wang}. The two arguments
 use the same partition potential but have different endgames.
 This paper gives our second proof, also verified in Lean~\cite{bkdb}.
 
