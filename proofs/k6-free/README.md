@@ -55,3 +55,10 @@ maximum degree at most eight with no five-clique is seven-colourable.
 It uses the four-colour lemma from the degree-nine proof above.
 See [the proof and module guide](../../docs/DEGREE_EIGHT.md).
 Run `bash verify-eight.sh` here to build and replay this theorem.
+
+## Degree six (partial)
+
+[Six.lean](Six.lean) proves necessary conditions for a triangle-free
+counterexample at degree six. The [research note](../../docs/DEGREE_SIX.md)
+separates the Lean endpoint argument from a stronger count on paper.
+Run `bash verify-six.sh` here to check the endpoint results.

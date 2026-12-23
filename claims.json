@@ -3417,5 +3417,21 @@
   "proof": "BK9.Eight.colorable_of_cliqueFree_five_finite. Optimise a (4,3) partition, track four-cliques, apply BK9.Hyper.four_colour to get O5, and count edges from all possible highs to fixed triangles.",
   "source": "The partition and tracking adapt cvlessis/bkdb at a55194f. Uses the four-colour lemma of that proof directly, independently of its degree-nine conclusion.",
   "notes": "Lean 4.37.0 and Mathlib v4.37.0. Standard axioms only. leanchecker, lean4lean and nanoda passed locally."
+ },
+ {
+  "slug": "degree-six-endpoint-exchanges",
+  "status": "proved",
+  "statement": "For a finite triangle-free graph of maximum degree at most six, choose a bipartite R and complement J minimizing e(J)+e(R)-|J|, then minimizing the number of degree-four vertices of J (highs). J has maximum degree at most four. Each high x with k high neighbours has two choices of endpoint exchange, each promoting at least k old degree-three vertices outside its closed neighbourhood. The two sets are disjoint. If G has no five-colouring then J has no three-colouring.",
+  "depends": [],
+  "files": [
+   "docs/DEGREE_SIX.md",
+   "proofs/k6-free/Six.lean",
+   "proofs/k6-free/Six/",
+   "proofs/k6-free/SixAudit.lean",
+   "proofs/k6-free/verify-six.sh"
+  ],
+  "proof": "BK9.Six.exchange_data, expansion, profile, exclusive, twice and reduction. Compare costs, then count lost and newly high vertices.",
+  "source": "Lean 4.37.0 and Mathlib v4.37.0. Standard axioms only. leanchecker, lean4lean and nanoda passed locally. Cost identity adapted from proofs/k6-free-additions/Cross.lean.",
+  "notes": "Partial progress on degree six. The whole-path count in the note is a paper argument outside this claim."
  }
 ]

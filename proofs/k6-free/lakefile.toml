@@ -1,6 +1,6 @@
 name = "BK9"
 version = "1.0.0"
-defaultTargets = ["BK9", "Eight"]
+defaultTargets = ["BK9", "Eight", "Six"]
 allowNonModules = true
 
 [[require]]
@@ -13,3 +13,6 @@ name = "BK9"
 
 [[lean_lib]]
 name = "Eight"
+
+[[lean_lib]]
+name = "Six"
