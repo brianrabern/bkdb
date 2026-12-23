@@ -333,6 +333,36 @@ vertices, namely (4,4,2), (4,3,3), (4,4,1,1), and on 18 vertices (4,4), (4,4,2),
 (4,2,2,2). So on 17 vertices only eight highs remain: (4,3,1), (3,3,2), (3,3,1,1), (3,2,2,1). Those four and
 seven cases on 18 vertices were still running.
 
+**Final results of that run (read 23 December 2026, 05:15 PST).** All twenty jobs ended; in each the control
+step reproduced the one known graph for (2,2) on 13 vertices. No job found a graph.
+
+| Vertices | Cliques of highs | Outcome | Candidates tested | Seconds |
+|---|---|---|---|---|
+| 17 | (4,3,1) | exhausted | 613 | 462 |
+| 17 | (3,3,2) | exhausted | 3177 | 10431 |
+| 17 | (3,3,1,1) | exhausted | 925 | 3200 |
+| 17 | (3,2,2,1) | exhausted | 322 | 486 |
+| 17 | (4,4,2), (4,3,3), (4,4,1,1) | exhausted | 0 | 0 |
+| 18 | (4,2,2) | exhausted | 1329 | 5896 |
+| 18 | (4,2,1,1) | exhausted | 472 | 2511 |
+| 18 | (3,2,2,1) | exhausted | 1924 | 10992 |
+| 18 | (3,3,3,1) | exhausted | 31 | 266 |
+| 18 | (4,3,3) | exhausted | 584 | 75 |
+| 18 | (4,4), (4,4,2), (4,4,1,1), (4,3,2,1), (4,2,2,2) | exhausted | 0 to 142 | under 20 |
+| 18 | (4,3,1) | **time limit**, not exhausted | 1429 | 19701 |
+| 18 | (3,3,2) | **time limit**, not exhausted | 4999 | 19564 |
+| 18 | (3,3,1,1) | **time limit**, not exhausted | 2404 | 19503 |
+
+So all seven cases on 17 vertices are exhausted: **every counterexample has at least 18 vertices** (claim
+`high-cliques-at-most-17-vertices`). On 18 vertices ten of the thirteen cases are exhausted and three remain,
+all with eight highs and ten lows: (4,3,1), (3,3,2), (3,3,1,1). A job on a GitHub runner cannot run longer
+than six hours, so these three need the search split into parts or a faster model.
+
+What this rests on. The search is one SAT model (`high_cliques2.py`), run once per case; it was not repeated
+with the first model. It assumes a counterexample of least order, and uses three facts about one: the lows
+induce a Gallai forest (Gallai), some low has three high neighbours (Lemma F), and no two non-adjacent highs
+are both joined to a triangle of lows (§5, argued). The case list for 17 vertices is the count above (argued).
+
 **13.2 Fours only: a reformulation (argued).** Suppose every high lies in a 4-clique of highs. Each high has
 exactly two low neighbours. Let C be the multigraph on the lows with one edge per high, joining its two low
 neighbours; each 4-clique is then a set of four pairwise disjoint edges of C, and C together with the low graph
