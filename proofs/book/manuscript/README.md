@@ -2,13 +2,13 @@
 
 **Brian Rabern and Chris Vlessis**
 
-## Journal edition
+## arXiv manuscript
 
-[Paper (PDF)](paper.pdf) · [Standalone LaTeX](paper.tex) · [Proof skeleton (PDF)](paper-skeleton.pdf) · [Skeleton LaTeX](paper-skeleton.tex) · [Audit against Lean](AUDIT.md)
+[Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Source archive](bk-arxiv.zip) · [Submission metadata](ARXIV.md) · [Audit against Lean](AUDIT.md)
 
-The journal edition opens with the partition argument and the cut inequality, and collects the formalization notes and references at the end. Its skeleton uses the numbering of the journal edition. Each source is a complete AMS article and can be compiled by itself.
+The 35-page paper gives the proof in Sections 1–11. Section 12 asks whether the [structure of the degree-five vertices](../../../docs/HIGH_CLIQUES.md) would let us omit the non-Ore case. Appendices A and B prove the local coloring tests and the density estimate. Appendix C (pp. 31–34) lays out the argument in 25 numbered steps with a key to the lemmas.
 
-The [audit](AUDIT.md) links the incoming manuscript by source line to the Lean arguments. It records the changes, the separate initial filling argument, and the sources of the main ideas. The annotated edition below predates this revision.
+The same derivation is available as a [four-page handout](paper-skeleton.pdf) ([LaTeX](paper-skeleton.tex)). The [audit](AUDIT.md) maps the earlier manuscript to Lean by source line and records the changes to the exposition.
 
 ## Annotated edition · *Three edges are not enough*
 
@@ -26,4 +26,6 @@ Build all four documents in this directory with a TeX Live installation containi
 latexmk -pdf -halt-on-error -interaction=nonstopmode paper.tex paper-skeleton.tex book.tex skeleton.tex
 ```
 
-Keep each pair of PDFs in one folder for the links between them. The Lean checker runs separately with [check.sh](../check.sh). It checks the formal theorem and its dependencies. The explanatory text has not been machine verified.
+To check the handout against Appendix C and rebuild the archive, run `python3 package_arxiv.py` after compiling the paper. The script checks both the derivation and the lemma numbers using `paper.aux`. The archive includes only `paper.tex`, which compiles by itself.
+
+Keep each handout beside its paper for the local links. The Lean checker runs separately with [check.sh](../check.sh). It checks the formal theorem and its dependencies. The explanatory text has not been machine verified.

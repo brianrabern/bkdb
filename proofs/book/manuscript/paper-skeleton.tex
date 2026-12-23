@@ -25,7 +25,7 @@
 \setlist[steps,2]{label*=\arabic*,leftmargin=2.7em}
 \setlist[steps,3]{label*={.}\arabic*,leftmargin=3.3em}
 \newcommand\why[1]{\unskip\hspace{.48em plus .2em}\textit{\small\mbox{(#1)}}}
-\newcommand\parthead[2]{\clearpage\section*{#2}}
+\newcommand\parthead[1]{\clearpage\section*{#1}}
 \newcommand\key[1]{\textbf{#1}}
 \newcommand\finish{\hfill\qedsymbol}
 \title[Proof skeleton]{A partition proof of the Borodin--Kostochka conjecture\\[3pt]
@@ -63,7 +63,7 @@ Use carrier records and balanced holds to separate supports.
 \end{steps}
 \item Fix an arbitrary selected position and name its sides $X,Y$.
 \why{Universal introduction}
-\item A \emph{witness} on $X$ is a $5$-critical subgraph of $G[X]$. Its degrees are four and five. Every high
+\item A \emph{witness} on $X$ is a $5$-critical subgraph of $G[X]$. Every degree is four or five. Every high
 (degree five) releases, with a four-clique as opposite support.
 \why{B, from 3--4}
 \item It suffices to reach a position with no witness on $X$,
@@ -85,13 +85,13 @@ over positions reachable by trials at highs, including zero steps.
 \why{Finiteness, from 4 and 7}
 \end{steps}
 
-\parthead{I\quad The case of nine}{I. The case of nine. Ore witnesses}
+\parthead{I. The case of nine. Ore witnesses}
 \begin{steps}[start=9]
 \item In any ordinary sink every Ore witness is a quiet nine.
 \why{E, from 2--5 and 7}
 \begin{steps}
 \item Otherwise choose a terminal triangle with a tip adjacent
-to a releasing mate, high above order nine. \why{E, peeling}
+to a release mate, who is high if the order exceeds nine. \why{E, peeling}
 \item If that tip can move, the returning witness loses the
 triangle and the other tip. Above nine its cut has size at most
 $1+2$. At nine there is no overlap. \why{D--E}
@@ -120,8 +120,8 @@ two different trials at each tip. \why{C and F, from 11.2}
 \item Follow all such trials. If $n$ types occur, at least $n+1$
 representatives start here, with distinct labels. Each label supplies
 at least three representatives. \why{G, from 11.1--11.3}
-\item Since $3(n+1)>3n$, one type has four representatives.
-Together with its triangle and four they can be colored last.
+\item Since $3(n+1)>3n$, one type has at least four representatives.
+Four of them, its triangle and its body can be colored last.
 \why{G, pigeonhole principle}
 \item Thus $G$ admits eight colors, contrary to 2.
 \why{2 and 11.5}
@@ -131,7 +131,7 @@ Together with its triangle and four they can be colored last.
 \why{9, 10.2 and 12}
 \end{steps}
 
-\parthead{I\quad The case of nine}{I. The case of nine. Non-Ore witnesses}
+\parthead{I. The case of nine. Non-Ore witnesses}
 \begin{steps}[start=14]
 \item Choose a simultaneous board in this sink, maximizing first
 the number of available carriers, then loops, then the sum of
@@ -159,8 +159,8 @@ highs choose on triangles, forcing $t=1$. Thus $q=0$.
 a releasing low. Hence $J=J_0$, all lows are fixed and $J$
 is induced. \why{B, I and 15.5}
 \item Move a choosing high $x$ into a spare place. There is a
-returning witness $K$ with nonempty proper overlap
-$S=V(K)\cap(W-x)$. \why{D, H, 15.3 and 15.6}
+returning witness $K$ with
+$\varnothing\ne S=V(K)\cap(W-x)\subsetneq V(K)$. \why{D, H, 15.3 and 15.6}
 \item Each chosen neighbor of $x$ misses some current member
 able to try $x$. Thus both are absent from $K$. \why{D and H}
 \item $4\le e_K(S,V(K)\minus S)\le0+(5-2)=3$.
@@ -173,7 +173,7 @@ a witness-free state. \why{4, 8, 13--16, universal introduction}
 \item $B(9)$. \why{6 and 17, discharging 1}
 \end{steps}
 
-\parthead{II\quad Induction}{II. Induction on the degree bound}
+\parthead{II. Induction on the degree bound}
 \begin{steps}[start=19]
 \item Let $k\ge10$ be arbitrary and suppose $B(k-1)$.
 \why{Induction hypothesis}

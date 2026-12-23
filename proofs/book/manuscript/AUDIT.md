@@ -4,6 +4,12 @@
 
 The line numbers below refer to the **incoming** journal manuscript at [5fca014](https://github.com/brianrabern/bkdb/blob/5fca01425a9e327a41c5303d609b57ad95283cf7/proofs/book/manuscript/paper.tex). They remain stable as the text changes. Each row covers a consecutive stretch of that file, including its displays. The links in the middle column lead to the relevant arguments, sometimes several lemmas for one sentence. The last column records the mathematical check or repair. Figures, front matter and references are identified separately.
 
+## Scope of the arXiv revision
+
+The theorem statements and proofs in Sections 1–11 and Appendices A and B are unchanged from [the audited revision](https://github.com/brianrabern/bkdb/blob/b82ceb56d8e4c406bb08f08a6e5a78b2dc6810a4/proofs/book/manuscript/paper.tex). Section 2 now distinguishes the two counts of trees of four-cliques. The separate [Lean check of Wang’s Lemma 3.4](../../bk9-core/Wang/Lemma34.lean) uses his count and takes the formula of Lemma 3.1 as a definition. Neither proof of the main theorem depends on that check.
+
+Section 12 poses an open conjecture and a special case. Neither is used in the proof. The example has nine vertices and twenty edges. An independent coloring check confirmed that the graph has no four-coloring and that deleting each of its twenty edges permits one. Appendix C restates the argument. The [packaging check](package_arxiv.py) compares every step and all twelve entries in the lemma key to the separate handout.
+
 ## Findings
 
 * The sentence about completing the other tip's four in §6 did not imply the claimed miss. Use the departing tip's four and the same-side completion of its support. See [the last part of `tip_walk`](../TerminalTip.lean#L93-L106).

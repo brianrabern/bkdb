@@ -2,7 +2,7 @@
 
 **Brian Rabern and Chris Vlessis**
 
-[Journal edition (PDF)](manuscript/paper.pdf) · [Proof skeleton (PDF)](manuscript/paper-skeleton.pdf) · [Annotated proof (PDF)](manuscript/book.pdf) · [LaTeX](manuscript/README.md)
+[arXiv manuscript (PDF)](manuscript/paper.pdf) · [Submission files](manuscript/ARXIV.md) · [Proof skeleton (PDF)](manuscript/paper-skeleton.pdf) · [Annotated proof (PDF)](manuscript/book.pdf) · [LaTeX](manuscript/README.md)
 
 [Lean theorem](BookProof.lean) · [Lean audit](BookAudit.lean) · [Paper audit](manuscript/AUDIT.md) · [Check script](check.sh) · [The moving nine](ROTATION.md)
 
@@ -13,7 +13,7 @@ It uses the shared local lemmas and higher-degree reduction in
 [`bk9-core`](../bk9-core/README.md). The audit rejects imports of the
 previous proof of BK and checks the axioms.
 
-We learned of Hongyang Wang's preprint after completing the first Lean proof for every
+We learned of Wang's preprint after completing the first Lean proof for every
 degree at least nine. This second proof combines ideas from his endgame with ours.
 See the [timeline and source revisions](../../docs/WANG_MAP.md#timeline).
 
@@ -28,7 +28,7 @@ coloured last.
 [PDF](three-edges.pdf) · [LaTeX](three-edges.tex) · [Conditional Lean theorem](Book.lean)
 
 This is a shortened endgame for Borodin–Kostochka using the partition
-lemmas of [Hongyang Wang, arXiv:2612.33470v1](https://arxiv.org/abs/2612.33470v1).
+lemmas of [Wang, arXiv:2612.33470v1](https://arxiv.org/abs/2612.33470v1).
 The theorem in the note covers every integer k ≥ 9. The note cites
 the partition results through Lemma 7.6, including the matching in
 Theorem 5.5. It uses the spare choices of §8.3 and the first count of

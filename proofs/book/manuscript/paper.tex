@@ -18,7 +18,19 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{claim}[theorem]{Claim}
+\theoremstyle{plain}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
 \numberwithin{equation}{section}
+\newlist{steps}{enumerate}{3}
+\setlist[steps]{font=\normalfont\bfseries\small,align=left,labelsep=.45em,itemsep=5.5pt,topsep=5pt}
+\setlist[steps,1]{label=\arabic*.,leftmargin=2.25em}
+\setlist[steps,2]{label*=\arabic*,leftmargin=2.7em}
+\setlist[steps,3]{label*={.}\arabic*,leftmargin=3.3em}
+\newcommand\why[1]{\unskip\hspace{.48em plus .2em}\textit{\small\mbox{(#1)}}}
+\newcommand\parthead[1]{\clearpage\subsection*{#1}}
+\newcommand\finish{\hfill\qedsymbol}
 
 \title[A partition proof of the Borodin--Kostochka conjecture]
   {A partition proof of the Borodin--Kostochka conjecture}
@@ -30,22 +42,26 @@
 \thanks{Our work grew out of Landon Rabern's papers, dissertation and
 research notes on graph coloring. We directed AI agents in developing
 and formalizing both proofs in Lean and in preparing this manuscript.
-We completed our first Lean proof before learning of Hongyang Wang's
-preprint. Our \href{https://github.com/brianrabern/bkdb/blob/main/docs/WANG_MAP.md\#review-of-the-agent-logs}{review of the project files and 648 recorded Codex and Claude
-session files} found no evidence that any agent had seen the preprint
-before the proof was complete.}
+We completed our first Lean proof before learning of Wang's
+preprint. We \href{https://github.com/brianrabern/bkdb/blob/e944dddf99619d93a0069699e01157bbbf54ccb9/docs/WANG_MAP.md\#review-of-the-agent-logs}{reviewed the project files and all 648 recorded Codex
+and Claude session files}, including those for Chris Vlessis's
+degree-nine proof. We found no reference to the preprint before
+verification.}
 \hypersetup{pdfauthor={Brian Rabern and Chris Vlessis},
   pdftitle={A partition proof of the Borodin--Kostochka conjecture}}
 \begin{document}
 \begin{abstract}
-We give a proof that every graph $G$ with $\Delta(G)\ge 9$ satisfies
+We give a proof, formalized in Lean~4, that every finite simple
+graph $G$ with $\Delta(G)\ge 9$ satisfies
 $\chi(G)\le\max\{\omega(G),\Delta(G)-1\}$. The main step is to
 partition a $K_9$-free graph of maximum degree at most nine into two
 $4$-colorable subgraphs. We do this by exchanging vertices between
 the parts. We choose the exchanges so that a return to an earlier
 $5$-critical subgraph would give an edge cut of size at most
 three in another $5$-critical graph. The exceptional case reduces
-to a list coloring problem on eleven vertices.
+to a list coloring problem on eleven vertices. We obtained our
+first Lean proof independently of Wang. The proof given
+here combines ideas from his endgame with ours.
 \end{abstract}
 \maketitle
 \markboth{Brian Rabern and Chris Vlessis}
@@ -56,8 +72,8 @@ In 1977, Borodin and Kostochka~\cite{BK} conjectured that if
 $\chi(G)\ge\Delta(G)\ge9$, then $G$ contains a $K_{\Delta(G)}$.
 On December 22, 2026, we verified our first proof of the full
 conjecture in Lean~\cite{first}. Only then did we learn that
-Hongyang Wang had posted a proof two days earlier~\cite{Wang}. The two arguments
-use the same partition potential but have different endgames.
+Wang had posted a proof two days earlier~\cite{Wang}. The two arguments
+use closely related partition potentials and different endgames.
 This paper gives our second proof, also verified in Lean~\cite{bkdb}.
 
 It will be convenient to prove the following form.
@@ -120,9 +136,12 @@ to a different treatment of $O_5$ in our proof. We combine these
 ideas with a choice of exchange partners that avoids the matching
 argument in~\cite[Theorem 5.5]{Wang}.
 
-We give the local coloring
-arguments and the density bound needed in the proof in
-Appendices~\ref{sec:local} and~\ref{sec:density}, respectively.
+For an outline of the proof, see Appendix~\ref{sec:skeleton}.
+Its numbered steps give the logical dependencies and refer back
+to the lemmas used. Appendices~\ref{sec:local} and~\ref{sec:density}
+give the local coloring arguments and the density bound.
+Section~\ref{sec:remarks} asks whether a structural result on
+$5$-critical graphs could shorten the proof.
 
 \subsection{Notation}
 All graphs are finite and simple. We write $|G|=|V(G)|$ and
@@ -229,8 +248,6 @@ removes four vertices and nine edges, preserving $\rho$.
 
 \subsection{A minimum partial partition}
 We use the potential of our first proof~\cite[Part IV]{A353}.
-The same potential and local exchange rules appear in
-Wang~\cite[(4), Lemmas 3.3 and 3.4]{Wang}.
 The extra unit charged to a tree of fours will allow us to choose
 which vertex to displace when an insertion makes a five.
 Consider disjoint sides $X,Y$ containing no five. Vertices on neither
@@ -238,7 +255,10 @@ side are \emph{vacant}. A \emph{counted tree} is made from disjoint
 fours, each extendible to a five in $G$, by connecting them by single
 edges in a tree pattern, with no further edges. A single such four
 counts. Let $t(S)$ be the number of components of $G[S]$ of this
-form. Minimize
+form. Wang~\cite[Lemma 3.1 and (4)]{Wang} counts all tree components
+of fours, including those with a four that lies in no five of $G$.
+For the corresponding exchange rules see~\cite[Lemmas 3.3 and 3.4]{Wang}.
+Minimize
 \begin{equation}\label{cost}
  f(X)+f(Y)+5|V(G)\minus(X\cup Y)|,\qquad
  f(S)=|E(G[S])|+t(S).
@@ -1597,7 +1617,7 @@ Lemma~\ref{paths} choose two qualifying neighbors. Call such
 a high \emph{live}. Choices from different highs are distinct
 and nonadjacent.
 
-\subsection{Suppression of detachable fours}
+\subsection{Suppression of detachable fours}\label{sec:suppress}
 Compare Wang~\cite[Lemmas 6.1 and 6.2]{Wang} for the fork
 and the reduction at a four.
 Suppress each original detachable four by deleting its interior
@@ -1780,6 +1800,63 @@ a maximal independent set. Then $\Delta(G-I)\le k-1$ and
 $\omega(G-I)\le k-2$. By induction $G-I$ is $(k-2)$-colorable.
 Use the last color on $I$.
 \end{proof}
+
+\section{Concluding remarks}\label{sec:remarks}
+How much of the argument can be read from a single critical graph?
+For a $5$-critical graph $J$ with $\Delta(J)\le5$, put
+\[
+                 H=J[\{v\in V(J):d_J(v)=5\}].
+\]
+Recall that we call a graph \emph{Ore} if it can be built from
+copies of $K_5$ by Ore compositions.
+
+\begin{conjecture}\label{conj:high}
+Suppose every component of $H$ is a clique. If, for each
+$4$-clique $C$ of $H$, every vertex of $J$ outside $C$ has at
+most one neighbor in $C$, then $J$ is Ore.
+\end{conjecture}
+
+To see why this would help, take any witness $J$ in a selected
+partition. By Lemmas~\ref{saturated} and~\ref{sep}, adjacent highs
+have the same support. Highs with the same support are adjacent
+in $G$, and the edge belongs to $J$ since a high uses every edge
+on its side. Thus the components of $H$ are cliques. Moreover,
+a four $C$ of highs together with its common support forms an
+eight in $G$. By G2 every other vertex of $J$ sees at most one
+member of $C$. The conjecture would therefore make every witness
+Ore. Proposition~\ref{noore} would then give Proposition~\ref{onepart}
+directly, dispensing with the simultaneous choices and the count
+in Sections~\ref{sec:board} and~\ref{sec:census}.
+
+The condition on fours is necessary. Replace the vertices of a
+$5$-cycle in cyclic order by cliques $\{v\},A,B,C,D$ of orders
+$1,2,2,2,2$, joining consecutive cliques completely. The resulting
+graph has independence number two, so its nine vertices require
+at least five colors. Its highs form the four $B\cup C$, and each
+vertex of $A$ sees both members of $B$. With twenty edges its
+potential is $9\cdot9-4\cdot20=1$, so it is not Ore.
+
+To check criticality, take a $5$-critical subgraph. It contains a
+low since there are only four highs. It must use every edge
+at that low. As the lows induce a connected graph and every high
+sees a low, the subgraph is spanning and contains every edge
+incident with a low. Deleting any edge of $B\cup C$ permits a
+$4$-coloring. Give its ends color 1 and the other two vertices
+colors 2 and 3. If the deleted edge runs between $B$ and $C$,
+give $v$ color 1. Otherwise give $v$ color 2. In either case
+each of $A,D$ has at least two colors left. Thus the critical
+subgraph is the whole graph.
+
+The proof of Lemma~\ref{fork} applies to any non-Ore $5$-critical
+graph of maximum degree at most five. In particular the conjecture
+holds if all components of $H$ have order at most two
+(see also~\cite[Lemma 6.1]{Wang}). This suggests the next case.
+
+\begin{question}\label{question:triangles}
+Let $J$ be a $5$-critical graph with $\Delta(J)\le5$. If its
+vertices of degree five induce a disjoint union of triangles,
+edges and isolated vertices, must $J$ be Ore?
+\end{question}
 
 \appendix
 \section{Local coloring tests}\label{sec:local}
@@ -2296,11 +2373,177 @@ three. The total deficit there is at most $e(A,B)-|A|-3|B|\le0$ by Lemma~\ref{in
 $3\rho(H)\le0$, finishing the proof of \eqref{density}.
 
 \clearpage
+\section{Logical structure of the proof}\label{sec:skeleton}
+Here is a proof skeleton for Theorem~\ref{main}. Write $B(k)$ for
+the assertion that every finite simple graph of maximum degree at
+most $k$ without a $k$-clique is $(k-1)$-colorable. Decimal numbers
+refer to steps within a subproof. Letters refer to the key at the
+end of this appendix. A position includes the choice of side.
+
+\subsection*{I. The case of nine}
+\begin{steps}
+\item Suppose $\neg B(9)$. \why{Assumption for reductio}
+\item Choose a counterexample $G$ of least order. Every smaller
+graph satisfying the two bounds admits eight colors. \why{From 1}
+\item There is a nonempty family of selected partitions of $G$
+into two five-free sides. \why{A--C, from 2}
+\begin{steps}
+\item Minimize internal edges plus counted tree components plus
+five per vacancy. Fill the vacancies. \why{B}
+\item Call a vertex a release if deletion saves five on its side.
+Use carrier records and balanced holds to separate supports.
+\why{B--C}
+\end{steps}
+\item Fix an arbitrary selected position and name its sides $X,Y$.
+\why{Universal introduction}
+\item A \emph{witness} on $X$ is a $5$-critical subgraph of $G[X]$. Every degree is four or five. Every high
+(degree five) releases, with a four-clique as opposite support.
+\why{B, from 3--4}
+\item It suffices to reach a position with no witness on $X$,
+using selected trials on $X$. \why{Reduction}
+\begin{steps}
+\item Suppose this is possible from every position on either side.
+\why{Temporary assumption}
+\item Reach a $4$-colorable $X$. From there reach a $4$-colorable
+$Y$. \why{5 and 6.1 twice}
+\item Each step on $Y$ preserves $4$-colorability of $X$. \why{B, opposite homomorphism}
+\item Use disjoint palettes, contradicting 2. \why{6.2--6.3}
+\end{steps}
+\item A trial exchanges a clear or large release with an allowed
+member of its support. An ordinary move is a trial at a high
+with a release mate, excluding detachable endpoints except at
+order nine. Sinks refer to ordinary moves. \why{D}
+\item Minimize the number $m$ of distinct Ore witness vertex sets
+over positions reachable by trials at highs, including zero steps.
+\why{Finiteness, from 4 and 7}
+\end{steps}
+
+\parthead{I. The case of nine. Ore witnesses}
+\begin{steps}[start=9]
+\item In any ordinary sink every Ore witness is a quiet nine.
+\why{E, from 2--5 and 7}
+\begin{steps}
+\item Otherwise choose a terminal triangle with a tip adjacent
+to a release mate, who is high if the order exceeds nine. \why{E, peeling}
+\item If that tip can move, the returning witness loses the
+triangle and the other tip. Above nine its cut has size at most
+$1+2$. At nine there is no overlap. \why{D--E}
+\item Thus the tip is blocked and has a twin opposite.
+Undoing the split gives either a second blocked tip or a neighbor
+allowing two color repetitions. Both are impossible. \why{E}
+\end{steps}
+\item At every minimum in 8 all Ore witnesses are quiet nines.
+\why{F, from 8--9}
+\begin{steps}
+\item Go to an ordinary sink. At least $m$ Ore sets occur there.
+\why{7--8}
+\item Each quiet nine pulls back unchanged, since a new entrant
+has a release mate and old releases persist. \why{D, 9}
+\item These $m$ or more sets exhaust the original $m$.
+Every witness meeting any of them equals that nine. \why{F}
+\end{steps}
+\item Suppose $m>0$. \why{Assumption for reductio}
+\begin{steps}
+\item Choose any minimum and either tip of any quiet nine there.
+\why{10--11}
+\item A trial exists and replaces exactly this nine by a disjoint
+quiet nine through the entrant, again at a minimum. \why{F}
+\item The carrier is a fully permitted five. There are at least
+two different trials at each tip. \why{C and F, from 11.2}
+\item Follow all such trials. If $n$ types occur, at least $n+1$
+representatives start here, with distinct labels. Each label supplies
+at least three representatives. \why{G, from 11.1--11.3}
+\item Since $3(n+1)>3n$, one type has at least four representatives.
+Four of them, its triangle and its body can be colored last.
+\why{G, pigeonhole principle}
+\item Thus $G$ admits eight colors, contrary to 2.
+\why{2 and 11.5}
+\end{steps}
+\item $m=0$. \why{Reductio, discharging 11}
+\item Reach an ordinary sink with no Ore witness anywhere in it.
+\why{9, 10.2 and 12}
+\end{steps}
+
+\parthead{I. The case of nine. Non-Ore witnesses}
+\begin{steps}[start=14]
+\item Choose a simultaneous board in this sink, maximizing first
+the number of available carriers, then loops, then the sum of
+squared path orders. \why{H, from 13}
+\item Suppose some witness $J$ on $W$ occurs at that position.
+\why{Assumption for reductio}
+\begin{steps}
+\item $J$ is non-Ore. Suppress its original detachable fours to
+get a critical non-Ore $J_0$. The surviving highs keep their
+edges. \why{13 and I}
+\item Reserve the exceptional pairs. For each remaining high
+with a high neighbor in $J_0$, choose two qualifying neighbors.
+Choices at distinct highs are disjoint and anticomplete.
+\why{H, from 14--15.1}
+\item Let $H,b,n,\ell$ count choosing highs, reserved pairs,
+isolated highs and lows in $J_0$. Then $H\ge3$ and
+$\ell\le H+2b+n+2$. \why{I and J}
+\item Count choices and designated triangles. Let $q$ count
+uncovered lows. Then $H+2q+t\le5$, where $t$ records whether a
+high in a triple has both choices off triangles. \why{J--K}
+\item If $q>0$, then $H=3$, $b\le2$ and $t=0$. At most two
+highs choose on triangles, forcing $t=1$. Thus $q=0$.
+\why{K, from 15.2--15.4}
+\item Every low of $J_0$ is fixed. A suppression would have left
+a releasing low. Hence $J=J_0$, all lows are fixed and $J$
+is induced. \why{B, I and 15.5}
+\item Move a choosing high $x$ into a spare place. There is a
+returning witness $K$ with
+$\varnothing\ne S=V(K)\cap(W-x)\subsetneq V(K)$. \why{D, H, 15.3 and 15.6}
+\item Each chosen neighbor of $x$ misses some current member
+able to try $x$. Thus both are absent from $K$. \why{D and H}
+\item $4\le e_K(S,V(K)\minus S)\le0+(5-2)=3$.
+\why{D, from 15.6--15.8}
+\end{steps}
+\item There is no witness at the chosen position.
+\why{Reductio, discharging 15}
+\item From any selected position either designated side can reach
+a witness-free state. \why{4, 8, 13--16, universal introduction}
+\item $B(9)$. \why{6 and 17, discharging 1}
+\end{steps}
+
+\parthead{II. Induction on the degree bound}
+\begin{steps}[start=19]
+\item Let $k\ge10$ be arbitrary and suppose $B(k-1)$.
+\why{Induction hypothesis}
+\item Take any finite simple $G$ with $\Delta(G)\le k$ and no
+$k$-clique. \why{Conditional proof}
+\item Some maximal independent set $I$ meets every $(k-1)$-clique.
+\why{L, extend maximally}
+\item The graph $G-I$ has maximum degree at most $k-1$ and
+no $(k-1)$-clique. \why{20--21}
+\item Color $G-I$ with $k-2$ colors and give $I$ one new color.
+\why{19, 21--22}
+\item $B(k-1)\Rightarrow B(k)$ for every $k\ge10$.
+\why{Discharge 19--20, universal introduction}
+\item $\forall k\ge9\,B(k)$. \why{Induction, 18 and 24}\finish
+\end{steps}
+
+\subsection*{Lemmas used in the derivation}
+\begin{enumerate}[label=\Alph*.,font=\bfseries,itemsep=3pt]
+\item Local coloring tests. \hfill Appendix~\ref{sec:local}
+\item Saturation and filling. \hfill Lemmas~\ref{saturated} and~\ref{filling}
+\item Partners and separation of supports. \hfill Lemmas~\ref{private}--\ref{supply} and~\ref{room}--\ref{sep}
+\item Trials, persistence and first return. \hfill Lemmas~\ref{trial}--\ref{return}
+\item Ore witnesses in a sink. \hfill Lemma~\ref{block} and Proposition~\ref{orequiet}
+\item Exposure and replacement. \hfill Lemmas~\ref{expose}--\ref{replacement}
+\item Representatives and the eleven vertices. \hfill Proposition~\ref{noore}
+\item Simultaneous choices of neighbors. \hfill Section~\ref{sec:board} and Lemma~\ref{paths}
+\item Suppression and a high with two high neighbors. \hfill Section~\ref{sec:suppress} and Lemma~\ref{fork}
+\item Density and the incidence inequality. \hfill Appendix~\ref{sec:density} and Lemma~\ref{inc}
+\item Coverage of lows and the cut. \hfill Lemma~\ref{covered} and Proposition~\ref{onepart}
+\item An independent set meeting every $(k-1)$-clique. \hfill Lemma~\ref{hit}
+\end{enumerate}
+
+\clearpage
 \section*{Acknowledgments}
 We owe a particular debt to Landon Rabern's work on vertex
 partitions, list coloring and the structure of minimum
-counterexamples~\cite{Thesis,Notes,CR,CRbig}. We thank Hongyang
-Wang for his preprint~\cite{Wang}. In particular, his reverse
+counterexamples~\cite{Thesis,Notes,CR,CRbig}. We thank Wang for his preprint~\cite{Wang}. In particular, his reverse
 trials and color repetitions suggested how to simplify our
 treatment of the terminal triangles.
 
@@ -2316,11 +2559,18 @@ development obtains this first filling separately in
 \texttt{Partition.FilledState}. A section-by-section guide to the
 formalization appears in the annotated version of~\cite{bkdb}.
 
+Separately, we checked the three parts of Wang's Lemma~3.4 in
+\href{https://github.com/brianrabern/bkdb/blob/b82ceb56d8e4c406bb08f08a6e5a78b2dc6810a4/proofs/bk9-core/Wang/Lemma34.lean}{Lean}
+with his count of tree components. We took the formula of his
+Lemma~3.1 as the definition of the potential on a side. We did
+not formalize that identity or check either full proof with
+the other potential.
+
 \begin{thebibliography}{99}
 \bibitem{bkdb}
 bkdb contributors, \emph{Three edges are not enough},
 \href{https://github.com/brianrabern/bkdb/tree/e3e25def3e80efa27ac98379c74ecfb4031080b3/proofs/book}{Lean sources, revision \texttt{e3e25de}}
-and \href{https://github.com/brianrabern/bkdb/blob/99f7f6033380631adae60292dc0f50118521f10a/proofs/book/manuscript/book.pdf}{annotated manuscript}.
+and \href{https://github.com/brianrabern/bkdb/blob/e944dddf99619d93a0069699e01157bbbf54ccb9/proofs/book/manuscript/book.pdf}{annotated manuscript}.
 
 \bibitem{first}
 B. Rabern and C. Vlessis,
