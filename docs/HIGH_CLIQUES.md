@@ -1,7 +1,8 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 22 December 2026, 19:15 PST. Status: **conjecture; settled by exhaustive search for graphs with at most six
-highs.** Nothing here is proved in Lean. The purpose is to name the statement a proof from the Book would turn on.
+highs, and for eight highs on at most 16 vertices; reduced to 3-connected graphs and proved for cliques of at
+most two highs (sections 5 and 6, argued).** Nothing here is proved in Lean. The purpose is to name the statement a proof from the Book would turn on.
 
 ## 1. The class and the operation
 
@@ -76,11 +77,168 @@ Lemma F (7,810 lines of Lean) would be replaced by the conjecture, and the bound
 outside highs" in Lemma D would no longer be needed for line 8. Lines 9 to 12 are untouched; line 9 (Lemma G)
 uses that bound too, so it would need its own look.
 
-## 5. What is missing
+## 5. Reduction to 3-connected graphs (argued, 22 December 2026, 19:40 PST)
 
-1. A proof. Kostochka–Yancey gives lows − highs ≤ 2 for a graph that is not 5-Ore, so the lows carry at most
-   two more edges than vertices and almost every low component has at most one cycle. We have no argument
-   beyond that.
-2. Line 7′ for all highs. In the Lean proof some highs ("inactive", on protected labels) are first removed
+Write p(M) = 9|V| − 4|E|. In a graph with all degrees 4 or 5 this is (number of lows) − (number of highs).
+Quoted: for a 5-critical graph p = 5 if it is 5-Ore and p ≤ 2 otherwise (Kostochka–Yancey; in Lean,
+`density_bound`). The *4-clique condition* is the hypothesis of the conjecture.
+
+> **Reduction Theorem.** Let M be in 𝒞 and let {x, y} separate M. Then
+> 1. x and y are non-adjacent highs, and M is the Ore composition of two 5-critical graphs G1 and G2 with
+>    fewer vertices, in which x and y (in G1) and the merged vertex z (in G2) are lows;
+> 2. G1 and G2 are in 𝒞, and p(M) = p(G1) + p(G2) − 5;
+> 3. if M satisfies the 4-clique condition, so do G1 and G2.
+>
+> Hence **the conjecture is equivalent to: K5 is the only 3-connected graph in 𝒞 that satisfies the
+> 4-clique condition.** Without that condition: every graph of 𝒞 is built by Ore compositions from
+> 3-connected graphs of 𝒞.
+
+*Proof.* 1. Classical (Dirac, Gallai): a 5-critical graph with a separating pair {x, y} has xy not an edge and
+is the union of two graphs G1′, G2′ meeting in {x, y}, such that G1 = G1′ + xy and G2 = G2′ with x and y
+identified to z are 5-critical. Degrees in a 5-critical graph are at least 4. So x and y have at least 3
+neighbours each in G1′, hence at most 2 each in G2′ (maximum degree 5). The degree of z is at most the sum of
+those two numbers and at least 4, so both are 2, the two neighbourhoods are disjoint, and x, y have degree 5 in
+M, degree 4 in G1; z has degree 4 in G2. All other vertices keep their degrees.
+2. The highs of G1 and of G2 are highs of M other than x, y, with the same adjacencies among them (the new edge
+xy and the vertex z are not highs), so they induce disjoint cliques. Counting: |M| = |G1| + |G2| − 1 and
+‖M‖ = ‖G1‖ + ‖G2‖ − 1.
+3. A 4-clique Q of highs of G1 or G2 is a component of M[highs] avoiding x and y. In G1 the neighbourhoods in Q
+of outside vertices are as in M. In G2 the only new outside vertex is z, and z has no neighbour in Q: a high
+of M adjacent to a vertex of Q lies in Q, and x, y do not.
+For the equivalence: take a counterexample M with fewest vertices. If M had a separating pair, then by 2 one of
+G1, G2 would have p ≤ 2 (otherwise p(M) = 5), and by 2 and 3 it would be a smaller counterexample. So M is
+3-connected, and M ≠ K5. Conversely a 5-Ore graph other than K5 has a separating pair by construction, so a
+3-connected graph of 𝒞 other than K5 is not 5-Ore. ∎
+
+**Check (computed).** Among the graphs found by the search: X and Γ are 3-connected; each of the five graphs
+with six highs has exactly one separating pair, two non-adjacent highs with 2 + 2 edges into one side and
+3 + 3 into the other; the graphs with eight highs on 14 and 15 vertices (below) are 3-connected.
+
+## 6. The case of small cliques (argued)
+
+> **Small-Cliques Theorem.** Let M be a 5-critical graph of maximum degree 5 in which every component of the graph induced
+> by the highs has at most two vertices. Then M is 5-Ore.
+
+This contains the theorem of Kostochka, Rabern and Stiebitz for independent highs (given Kostochka–Yancey) and
+needs no condition on 4-cliques.
+
+*Proof.* Suppose M is not 5-Ore, so p ≤ 2. Let m1 be the number of isolated highs. An isolated high has 5 low
+neighbours and a high with a high neighbour has 4, so counting the edges between lows and highs gives
+2·e(L) = 4·|L| − 5·m1 − 4·(|H| − m1) = 4p − m1 ≤ 8, where e(L) is the number of edges between lows.
+So there are at most 4 edges between lows.
+
+(1) If the lows induce a bipartite graph, colour the highs with colours 1, 2 (they induce a matching and
+isolated vertices) and the lows with 3, 4. So the lows contain an odd cycle, which with at most 4 edges is a
+triangle uvw, and at most one further edge f joins two lows.
+
+(2) If f meets the triangle, say f = ua, then u has exactly one high neighbour x. Colour the highs with 1, 2 so
+that x gets 1; put u ↦ 2, v ↦ 3, w ↦ 4 and every other low ↦ 3 (a is adjacent to no low but u).
+
+(3) Otherwise each of u, v, w has exactly two high neighbours, and every low outside the triangle has no low
+neighbour except possibly through f = ab.
+(3a) If some triangle vertex, say u, has two non-adjacent high neighbours, they lie in different components of
+the highs: colour the highs with 1, 2 so that both get 1, and put u ↦ 2, v ↦ 3, w ↦ 4, a ↦ 3, b ↦ 4, every
+other low ↦ 3.
+(3b) Otherwise the two high neighbours of each triangle vertex are adjacent: pairs K_u, K_v, K_w. They are not
+all the same pair, or the triangle with that pair would be a K5. Say K_w ≠ K_u = {x, x′}. Colour x ↦ 1,
+x′ ↦ 3 and all other highs with 1, 2. Then u can take 2; w can take 3 or 4; v can take 4 if K_v = K_u and 3
+otherwise; so the triangle is coloured with u ↦ 2. Every low without low neighbours sees only colours 1, 2, 3
+and takes 4. For f = ab: both can take 4, so it suffices that one of them can take another colour. If a is not
+adjacent to x′, a ↦ 3 and b ↦ 4; the same with b. If both are adjacent to x′, exchange the roles of x and x′.
+If both are adjacent to x and to x′, each has one further high neighbour, outside K_u; colour so that the one
+of a gets 1; then a ↦ 2, b ↦ 4.
+In every case M is 4-colourable, a contradiction. ∎
+
+**Check (computed).** The search finds no graph that is not 5-Ore for any list of clique sizes with all parts
+at most 2, for 4, 6 and 8 highs in the orders listed in section 3 and below.
+
+## 7. A tool from Kierstead and Rabern (argued; proof included, so nothing rests on the citation)
+
+> **Kernel Lemma.** Let M be 5-critical, A an independent set, B a set of vertices disjoint from A. Then the number
+> of edges between A and B is at most Σ over A ∪ B of (d(v) − 3), minus 1.
+
+For M in 𝒞: (edges between A and B) ≤ (lows in A ∪ B) + 2·(highs in A ∪ B) − 1.
+
+*Proof.* Suppose not and take A, B violating it with A ∪ B smallest; let F be the subgraph induced by A ∪ B.
+Orient the edges between A and B so that every vertex v gets at least d(v) − 3 of them pointing into it: such an
+orientation exists, because if a set S had fewer than Σ_S (d(v) − 3) such edges touching it, then
+A − S, B − S would be a smaller violating pair. Keep the edges inside B in both directions. Every induced
+subdigraph has a kernel: if every B-vertex in it has an arc to an A-vertex in it, take its A-vertices;
+otherwise take a B-vertex b with no such arc, delete b and its neighbours, and recurse. So by the kernel lemma
+(Bondy–Boppana–Siegel) F can be coloured from any lists of sizes out-degree + 1, and out-degree + 1 is at most
+d_F(v) + 4 − d(v), the number of colours left at v by a 4-colouring of M − F. So M is 4-colourable. ∎
+
+**Corollary.** In a graph of 𝒞 with m_s high cliques of size s: |L| ≥ 3·m1 + 2·m2 + m3 + 1 (take one high from
+each clique and all lows). If the graph is not 5-Ore this gives m1 ≤ m3 + 2·m4: isolated highs are outnumbered
+by large cliques. The Kernel Lemma is weak when the highs lie in 4-cliques; there the Hall–König argument of
+`BK9_SKELETON.md` §4 is the tool.
+
+## 8. A colouring lemma from Shannon's theorem (argued)
+
+The proof of the case without slack (`BK9_SKELETON.md` §4) colours the highs by König's theorem and makes every
+cycle of lows *see three different colours*. That cannot help a low component that is a tree: an isolated low is
+stuck exactly when its four high neighbours have four different colours. A tree needs a *repeated* colour.
+
+> **Shannon Lemma.** Let M be a graph whose vertices are highs and lows, the highs inducing disjoint cliques with at
+> most 4 vertices and every low having degree at most 4. Suppose every component T of the lows is given two
+> highs x_T, y_T, lying in different cliques and adjacent to a common vertex a_T of T, such that all the chosen
+> highs are distinct and at most three are chosen in each clique. Then M is 4-colourable.
+
+*Proof.* Form the multigraph Γ whose vertices are the cliques, with one edge for each T joining the cliques of
+x_T and y_T. It has no loops and maximum degree at most 3, so by Shannon's theorem (a multigraph of maximum
+degree Δ has a proper edge colouring with ⌊3Δ/2⌋ colours) it has a proper 4-edge-colouring. Give x_T and y_T the
+colour of the edge T, and give the remaining highs of each clique the colours not yet used in it. The highs are
+properly coloured. Colour each component T in order of decreasing distance from a_T: a vertex other than a_T
+still has an uncoloured neighbour when its turn comes, so at most 3 colours are excluded; a_T has two
+neighbours of the same colour, so again at most 3 are excluded. ∎
+
+So **in a 5-critical graph of 𝒞 no such choice exists**: the low components cannot all be served by disjoint
+pairs. A component that is an odd cycle or a clique on 3 or 4 vertices can instead be given three highs to be
+coloured differently (as in the König argument: such a component is stuck only if it sees at most two colours);
+it becomes a vertex of Γ of degree 3, and with at most three highs used per clique Shannon's theorem still
+applies, bipartite or not. What the Shannon Lemma cannot do is use the fourth
+vertex of a 4-clique of highs: then Γ has degree 4 and needs König, hence a bipartite Γ. That is exactly where
+the conjecture is open: many low components per 4-clique.
+
+## 9. Evidence for eight highs (computed, 22 December 2026)
+
+Search as in section 3, now with two sound accelerations (ordering the highs inside each clique by their
+adjacency to the lows; cutting each colourable candidate with several colourings), checked against the known
+lists. A graph that is not 5-Ore has at most 18 vertices.
+
+| Vertices | Result |
+|---|---|
+| 10 to 13 | all 15 lists of clique sizes: none (section 3) |
+| 14 | three graphs with two 4-cliques of highs (p = −2), all violating the 4-clique condition; every other list: none |
+| 15 | four graphs with two 4-cliques (p = −1), all violating the condition; sizes (4,3,1): none with the condition (without it the run did not finish); every other list: none |
+| 16 | every list with a 4-clique, the condition imposed: none. Sizes (3,3,2): none (979 candidates, 210 s). Sizes (3,3,1,1) and (3,2,2,1): none (also excluded by the corollary of the Kernel Lemma). The remaining lists: none |
+| 17 | with the condition: (4,4), (4,2,2), (4,2,1,1): none. **Not finished:** (4,3,1), (3,3,2). **Not run:** (3,3,1,1), (3,2,2,1) |
+| 18 | **Not finished:** (4,4). **Not run:** the others |
+
+So **the conjecture holds for graphs with eight highs on at most 16 vertices**, and a counterexample with eight
+highs would have 17 or 18 vertices and clique sizes (4,3,1), (3,3,2), (3,3,1,1), (3,2,2,1) or, on 18 vertices
+only, (4,4), (4,2,2), (4,2,1,1). Lists with all parts at most 2 are settled at every order by the Small-Cliques
+Theorem, and (4,1,1,1,1), (3,2,1,1,1), (3,1,1,1,1,1) by the corollary of the Kernel Lemma (both argued).
+Every run ended either with the instance unsatisfiable or at its time limit, as marked.
+
+**3-connected graphs of 𝒞 found so far:** K5; X (9 vertices, p = 1); Γ (10, p = 2); three graphs on 14 vertices
+(p = −2) and four on 15 (p = −1), each with two 4-cliques of highs. All but K5 violate the 4-clique condition.
+
+## 10. What is missing
+
+1. **A proof.** By the Reduction Theorem it is enough to show that K5 is the only 3-connected graph of 𝒞 with the 4-clique
+   condition. By the Small-Cliques Theorem a counterexample has a clique of at least three highs.
+2. **A plan, not carried out.** The Kernel Lemma is an expansion inequality (a set of independent highs has many low
+   neighbours); the Shannon Lemma and the König argument turn a system of distinct representatives into a colouring. A
+   proof along these lines would derive a Hall-type condition from the Kernel Lemma and feed it to the Shannon Lemma. The step
+   that is missing is the Hall-type condition when a 4-clique of highs meets many tree components of lows.
+3. **The conjecture may fail at large orders.** With m cliques of highs and of the order of m low components,
+   a random colouring of the cliques leaves each component stuck with probability between 3% and 10%, and
+   each component shares a clique with a few dozen others. That is outside the range of the local lemma, so
+   the usual probabilistic argument does not show that such graphs are 4-colourable, and the exhaustive
+   search stops at 16 to 18 vertices. Nothing in the Lean proof of the degree-9 theorem depends on the
+   conjecture: there the hypothesis "a low sees at most two outside highs" is proved.
+4. Line 7′ for all highs. In the Lean proof some highs ("inactive", on protected labels) are first removed
    by a reduction; whether line 7′ holds before that reduction has not been checked.
-3. Larger orders. See the table for where the evidence stops.
+5. Lean. The Reduction Theorem, the Small-Cliques Theorem, the Kernel Lemma and the Shannon Lemma are argued, not formalised. The Small-Cliques Theorem needs only the density
+   bound, which the package has (`density_bound`).

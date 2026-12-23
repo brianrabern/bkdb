@@ -8,6 +8,7 @@ The search is exhaustive for each (n, sizes) unless it reports a timeout.  Needs
 Lows are ordered by their adjacency to the highs (symmetry breaking).
 """
 import itertools
+import random
 import sys
 import time
 
@@ -34,6 +35,38 @@ def four_col(n, adj, k=4):
         return False
 
     return col[:] if rec(0, 0) else None
+
+
+def more_colourings(n, adj, h, tries, keep, rng):
+    """Several proper 4-colourings of a 4-colourable graph, from random vertex orders; those with the fewest
+    same-coloured pairs that involve a low are kept (they give the strongest clauses)."""
+    seen = {}
+    for _ in range(tries):
+        order = list(range(n))
+        rng.shuffle(order)
+        order.sort(key=lambda u: -len(adj[u]))
+        col = [-1] * n
+
+        def rec(i, used):
+            if i == n:
+                return True
+            u = order[i]
+            forb = {col[w] for w in adj[u] if col[w] >= 0}
+            cs = [c for c in range(min(used + 1, 4)) if c not in forb]
+            rng.shuffle(cs)
+            for c in cs:
+                col[u] = c
+                if rec(i + 1, max(used, c + 1)):
+                    return True
+                col[u] = -1
+            return False
+
+        if rec(0, 0):
+            key = frozenset(frozenset(u for u in range(n) if col[u] == c) for c in range(4))
+            if key not in seen:
+                score = sum(1 for u in range(n) for v in range(max(u + 1, h), n) if col[u] == col[v])
+                seen[key] = (score, col[:])
+    return [c for _, c in sorted(seen.values(), key=lambda t: t[0])[:keep]]
 
 
 def iso(n, a, b):
@@ -71,7 +104,11 @@ def iso(n, a, b):
     return rec(0)
 
 
-def search(n, sizes, tlimit=60):
+def search(n, sizes, tlimit=60, single=False, collex=False, ncuts=1, seed=1):
+    """single: also require that no vertex outside a 4-clique of highs has two neighbours in it.
+    collex: also order the highs inside each clique by their adjacency to the lows (sound together with
+    the ordering of the lows: the lexicographically largest high-by-low matrix in its orbit has both).
+    ncuts: number of 4-colourings used to cut off each 4-colourable candidate (every one gives a valid clause)."""
     h = sum(sizes)
     group = []
     for gi, sz in enumerate(sizes):
@@ -98,6 +135,27 @@ def search(n, sizes, tlimit=60):
             s.add_clause([-eq[k], -b, a])
             s.add_clause([-eq[k], -a, -b, eq[k + 1]])
             s.add_clause([-eq[k], a, b, eq[k + 1]])
+    if single:
+        start = 0
+        for sz in sizes:
+            Q = list(range(start, start + sz))
+            start += sz
+            if sz == 4:
+                for v in range(h, n):
+                    for a, b in itertools.combinations(Q, 2):
+                        s.add_clause([-E[(a, v)], -E[(b, v)]])
+    if collex:
+        for u in range(h - 1):
+            w = u + 1
+            if group[u] != group[w]:
+                continue
+            eq = [pool.id(("qc", u, k)) for k in range(n - h + 1)]
+            s.add_clause([eq[0]])
+            for k in range(n - h):
+                a, b = E[(u, h + k)], E[(w, h + k)]
+                s.add_clause([-eq[k], -b, a])
+                s.add_clause([-eq[k], -a, -b, eq[k + 1]])
+                s.add_clause([-eq[k], a, b, eq[k + 1]])
     for (i, j), eij in E.items():
         c = {(u, k): pool.id(("c", i, j, u, k)) for u in range(n) for k in range(4)}
         for u in range(n):
@@ -110,6 +168,7 @@ def search(n, sizes, tlimit=60):
     t0 = time.time()
     tried = 0
     found = []
+    rng = random.Random(seed)
     while True:
         if time.time() - t0 > tlimit:
             s.delete()
@@ -130,7 +189,11 @@ def search(n, sizes, tlimit=60):
                 found.append(adj)
             s.add_clause([-E[(i, j)] for i in range(n) for j in adj[i] if i < j])
         else:
-            s.add_clause([E[(u, v)] for u, v in itertools.combinations(range(n), 2) if col[u] == col[v]])
+            cols = [col]
+            if ncuts > 1:
+                cols += more_colourings(n, adj, h, 3 * ncuts, ncuts - 1, rng)
+            for cc in cols:
+                s.add_clause([E[(u, v)] for u, v in itertools.combinations(range(n), 2) if cc[u] == cc[v]])
 
 
 def report(n, sizes, g):

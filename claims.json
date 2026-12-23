@@ -3126,7 +3126,7 @@
    "research/blockers/high_cliques.py"
   ],
   "source": "docs/HIGH_CLIQUES.md, 2026-12-22.",
-  "notes": "This is the graph-theoretic theorem of the BK9 proof (Lean: BK9.V3.Static.impossible) without the hypothesis that a low sees at most two outside highs, with the groups taken to be the cliques of highs. A first formulation (every such graph arises from K5, C5[K2] minus a vertex or Gamma by low splits) was refuted by the search at 14 vertices."
+  "notes": "This is the graph-theoretic theorem of the BK9 proof (Lean: BK9.V3.Static.impossible) without the hypothesis that a low sees at most two outside highs, with the groups taken to be the cliques of highs. A first formulation (every such graph arises from K5, C5[K2] minus a vertex or Gamma by low splits) was refuted by the search at 14 vertices. 2026-12-22 evening: reduced to 3-connected graphs (high-cliques-reduction-3-connected), proved for cliques of at most two highs (small-high-cliques-theorem), checked for eight highs up to 16 vertices (high-cliques-eight-highs-to-16). May fail at large orders: the local lemma does not cover the parameters."
  },
  {
   "slug": "high-cliques-at-most-six-highs",
@@ -3139,5 +3139,63 @@
   ],
   "source": "Exhaustive SAT enumeration (python-sat, cloud workspace), 2026-12-22: 4 highs, all 5 partitions, n = 7..10; 6 highs, all 9 partitions, n = 9..14; every instance ran to unsatisfiability (the case of two triangles on 14 vertices on a second run, 5,950 candidates, 166 s). Control: two independent highs on 9 vertices gives O5. Also 8 highs, all 15 partitions, n = 10..13: none (not the full range).",
   "notes": "Uses the Kostochka-Yancey bound quoted (a graph that is not 5-Ore has n <= 2h + 2) and, for two highs, section 47(d) and Kostochka-Rabern-Stiebitz. The search itself is not in Lean."
+ },
+ {
+  "slug": "high-cliques-reduction-3-connected",
+  "status": "argued+computed",
+  "statement": "Let M be a 5-critical graph of maximum degree 5 whose highs induce disjoint cliques, with a separating pair {x,y}. Then x, y are non-adjacent highs, M is the Ore composition of two smaller 5-critical graphs of the same class in which x, y and the merged vertex are lows, 9|V|-4|E| of M is the sum of the two values minus 5, and the 4-clique condition passes to both. Hence high-cliques-conjecture is equivalent to: K5 is the only 3-connected graph of the class satisfying the 4-clique condition.",
+  "depends": [],
+  "files": [
+   "docs/HIGH_CLIQUES.md",
+   "research/blockers/high_cliques.py"
+  ],
+  "source": "docs/HIGH_CLIQUES.md section 5, 2026-12-22. Quoted: Dirac-Gallai decomposition of a critical graph at a separating pair; Kostochka-Yancey (5 for 5-Ore, at most 2 otherwise).",
+  "notes": "Checked on the graphs found by the search (cloud workspace, 2026-12-22): C5[K2] minus a vertex and Gamma are 3-connected; each of the five graphs with six highs has exactly one separating pair, two non-adjacent highs with 2+2 and 3+3 edges into the sides; the seven graphs with eight highs on 14 and 15 vertices are 3-connected. Not in Lean."
+ },
+ {
+  "slug": "small-high-cliques-theorem",
+  "status": "argued",
+  "statement": "Let M be a 5-critical graph of maximum degree 5 in which every component of the subgraph induced by the degree-5 vertices has at most two vertices. Then M is 5-Ore.",
+  "depends": [],
+  "files": [
+   "docs/HIGH_CLIQUES.md",
+   "research/blockers/high_cliques.py"
+  ],
+  "source": "docs/HIGH_CLIQUES.md section 6, 2026-12-22. Uses Kostochka-Yancey (not 5-Ore gives lows minus highs at most 2).",
+  "notes": "Proof: the lows carry at most 4 edges; colour highs with two colours and lows with the other two unless the lows contain a triangle; then a short case analysis moving one high to a third colour. Contains the Kostochka-Rabern-Stiebitz case of independent highs. Consistent with the search for 4, 6 and 8 highs. Not in Lean."
+ },
+ {
+  "slug": "kernel-inequality-critical",
+  "status": "argued",
+  "statement": "Let M be 5-critical, A an independent set and B a set of vertices disjoint from A. Then the number of edges between A and B is at most the sum of d(v)-3 over A and B, minus 1. Corollary: if the highs of M induce disjoint cliques, m_s of size s, then the number of lows is at least 3 m1 + 2 m2 + m3 + 1, and if M is not 5-Ore then m1 <= m3 + 2 m4.",
+  "depends": [],
+  "files": [
+   "docs/HIGH_CLIQUES.md"
+  ],
+  "source": "docs/HIGH_CLIQUES.md section 7, 2026-12-22. The lemma is Kierstead and Rabern's kernel-method lemma (cited from memory); a full proof is written out, so nothing rests on the citation.",
+  "notes": "Proof by an orientation of the A-B edges with prescribed in-degrees, kernel-perfectness (A independent, edges inside B in both directions) and the kernel lemma of Bondy, Boppana and Siegel. Not in Lean."
+ },
+ {
+  "slug": "shannon-colouring-lemma",
+  "status": "argued",
+  "statement": "Let M be a graph whose vertices are highs and lows, the highs inducing disjoint cliques with at most 4 vertices and every low having degree at most 4. If every component T of the lows can be given two highs in different cliques, adjacent to a common vertex of T, all chosen highs distinct and at most three chosen in each clique, then M is 4-colourable.",
+  "depends": [],
+  "files": [
+   "docs/HIGH_CLIQUES.md"
+  ],
+  "source": "docs/HIGH_CLIQUES.md section 8, 2026-12-22. Uses Shannon's theorem on edge colourings of multigraphs.",
+  "notes": "Handles tree components of the lows, which the Koenig argument of the case without slack cannot (a tree needs a repeated colour, not three different ones). Does not reach the fourth vertex of a 4-clique of highs. Not in Lean."
+ },
+ {
+  "slug": "high-cliques-eight-highs-to-16",
+  "status": "computed",
+  "statement": "The conjecture high-cliques-conjecture holds for graphs with eight highs on at most 16 vertices. The 5-critical graphs of maximum degree 5 with two 4-cliques of highs and no other high are, on 14 vertices, exactly three (9|V|-4|E| = -2) and, on 15 vertices, exactly four (-1); all seven are 3-connected and in each a vertex outside a 4-clique of highs has two neighbours in it.",
+  "depends": [],
+  "files": [
+   "docs/HIGH_CLIQUES.md",
+   "research/blockers/high_cliques.py"
+  ],
+  "source": "Exhaustive SAT enumeration (python-sat, cloud workspace), 2026-12-22, docs/HIGH_CLIQUES.md sections 3 and 9. Orders 10 to 16, all 15 lists of clique sizes; for lists with a 4-clique at orders 15 (sizes 4,3,1) and 16 the 4-clique condition was imposed in the instance. Controls: the accelerated search (ordering of highs inside cliques, several colourings per cut) reproduces the known lists for 4 and 6 highs.",
+  "notes": "Not finished at 17 vertices: sizes (4,3,1) and (3,3,2); not run: (3,3,1,1), (3,2,2,1); at 18 vertices (4,4) not finished and the rest not run. A graph with eight highs that is not 5-Ore has at most 18 vertices."
  }
 ]
