@@ -39,6 +39,19 @@ lake env leanexport Six -- \
   BK9.Six.Trace.separate \
   BK9.Six.Trace.first_departure \
   BK9.Six.Trace.final_contact \
+  BK9.Six.Run.finish \
+  BK9.Six.Trace.recut \
+  BK9.Six.LowRun.freeze \
+  BK9.Six.Trace.Final.freeze \
+  BK9.Six.Trace.timing \
+  BK9.Six.Trace.Final.arrival \
+  BK9.Six.Trace.Final.promote \
+  BK9.Six.Trace.Final.missing_disjoint \
+  BK9.Six.Trace.common_unique \
+  BK9.Six.Trace.Final.three_cycles \
+  BK9.Six.Family.three_at \
+  BK9.Six.Family.adjacent_centres \
+  BK9.Six.five_of_independent_centres \
   BK9.Six.Example19.witness \
   BK9.Six.forced_colour \
   BK9.Six.Family.unique \
@@ -99,6 +112,19 @@ cat > "$tmp/nanoda.json" <<'JSON'
     "BK9.Six.Trace.separate",
     "BK9.Six.Trace.first_departure",
     "BK9.Six.Trace.final_contact",
+    "BK9.Six.Run.finish",
+    "BK9.Six.Trace.recut",
+    "BK9.Six.LowRun.freeze",
+    "BK9.Six.Trace.Final.freeze",
+    "BK9.Six.Trace.timing",
+    "BK9.Six.Trace.Final.arrival",
+    "BK9.Six.Trace.Final.promote",
+    "BK9.Six.Trace.Final.missing_disjoint",
+    "BK9.Six.Trace.common_unique",
+    "BK9.Six.Trace.Final.three_cycles",
+    "BK9.Six.Family.three_at",
+    "BK9.Six.Family.adjacent_centres",
+    "BK9.Six.five_of_independent_centres",
     "BK9.Six.Example19.witness",
     "BK9.Six.forced_colour",
     "BK9.Six.Family.unique",

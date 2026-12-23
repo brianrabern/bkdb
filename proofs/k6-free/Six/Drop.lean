@@ -22,6 +22,41 @@ def DropAt (G : SimpleGraph V) [DecidableRel G.Adj] (C : Finset V) (p : V)
 def Drop (G : SimpleGraph V) [DecidableRel G.Adj] (C : Finset V) (p : V) : Prop :=
   ∃ I L S, DropAt G C p I L S
 
+/-- Common local argument for the first and last drop. -/
+theorem Active.fall (a : Active G J R p U) (piece : Piece G L U) (pi : p ∈ I)
+    (s : S ⊆ I) (c : Crit G 3 S) (h : High G S x) (b : Active G I L x T)
+    (n : ¬ Touch G U x) (e : G.Adj p x) (three : degIn G I p = 3) :
+    DropAt G (insert p U) p I L S := by
+    have ne : x ≠ p := e.ne.symm
+    have dis := b.away d ⟨piece.sub,piece.closed⟩ n
+    have keep := fun z (i : z ∈ T) => b.stays piece dis i
+    have stay : ∀ z, p ∈ enter I x z := fun _ => mem_insert_of_mem (mem_erase.mpr ⟨ne.symm,pi⟩)
+    have ps := critical_neighbour d b.opt s h pi e.symm
+    have lo := c.le_degIn ps
+    have up := degIn_mono (G := G) s p
+    have eq : anchors G S p = anchors G I p := eq_of_subset_of_card_le
+      (filter_subset_filter _ s) (show degIn G I p ≤ degIn G S p by omega)
+    refine ⟨x,T,s,c,h,b,e,low_mem.mpr ⟨ps,by omega⟩,?_,?_⟩
+    · intro u out m g
+      have ui : u ∈ I := by
+        obtain ⟨i,j,r⟩ := m.touch
+        have all : u ∈ I ∪ L := b.opt.1.2.1.symm ▸ mem_univ _
+        exact (mem_union.mp all).resolve_right fun z =>
+          out (mem_insert_of_mem (piece.closed i j u z r.symm))
+      have k : u ∈ anchors G I p := mem_anchors.mpr ⟨ui,g⟩
+      rw [← eq] at k
+      have us := (mem_anchors.mp k).1
+      have lt : degIn G I u ≠ 4 := fun t => a.protect d f b.opt piece m.touch g ⟨ui,t⟩
+      have := max_four d b.opt ui
+      have := c.le_degIn us
+      have := degIn_mono (G := G) s u
+      exact low_mem.mpr ⟨us,by omega⟩
+    intro z hz miss D sub crit
+    have w := new_degree (t := p) b hz
+    simp only [e,miss,↓reduceIte] at w
+    have k := a.exclude d f (b.rotate d f hz).opt (keep z hz) (stay z) (by omega) sub crit
+    exact ⟨k.1,fun u _ m g => k.2 u g m.touch⟩
+
 /-- Preserve the prefix and suffix of the run on either side of the
 critical subset just before the first loss below degree three. -/
 theorem Run.locate (r : Run G U I L A B) (a : Active G J R p U)
@@ -43,31 +78,7 @@ theorem Run.locate (r : Run G U I L A B) (a : Active G J R p U)
     have l := new_degree (t := p) b pos
     have e : G.Adj p x := by by_contra miss; simp only [miss,↓reduceIte] at l; omega
     have three : degIn G I p = 3 := by simp only [e,↓reduceIte] at l; omega
-    have ps := critical_neighbour d b.opt s h pi e.symm
-    have lo := c.le_degIn ps
-    have up := degIn_mono (G := G) s p
-    have eq : anchors G S p = anchors G I p := eq_of_subset_of_card_le
-      (filter_subset_filter _ s) (show degIn G I p ≤ degIn G S p by omega)
-    refine ⟨I,L,S,.stop,.step s c h b n pos rest,piece,x,T,s,c,h,b,e,low_mem.mpr ⟨ps,by omega⟩,?_,?_⟩
-    · intro u out m g
-      have ui : u ∈ I := by
-        obtain ⟨i,j,r⟩ := m.touch
-        have all : u ∈ I ∪ L := b.opt.1.2.1.symm ▸ mem_univ _
-        exact (mem_union.mp all).resolve_right fun z =>
-          out (mem_insert_of_mem (piece.closed i j u z r.symm))
-      have k : u ∈ anchors G I p := mem_anchors.mpr ⟨ui,g⟩
-      rw [← eq] at k
-      have us := (mem_anchors.mp k).1
-      have lt : degIn G I u ≠ 4 := fun t => a.protect d f b.opt piece m.touch g ⟨ui,t⟩
-      have := max_four d b.opt ui
-      have := c.le_degIn us
-      have := degIn_mono (G := G) s u
-      exact low_mem.mpr ⟨us,by omega⟩
-    intro z hz miss D sub crit
-    have w := new_degree (t := p) b hz
-    simp only [e,miss,↓reduceIte] at w
-    have k := a.exclude d f (b.rotate d f hz).opt (keep z hz) (stay z) (by omega) sub crit
-    exact ⟨k.1,fun u _ m g => k.2 u g m.touch⟩
+    exact ⟨I,L,S,.stop,.step s c h b n pos rest,piece,a.fall d f piece pi s c h b n e three⟩
 
 theorem Run.drop (r : Run G U I L A B) (a : Active G J R p U)
     (piece : Piece G L U) (pi : p ∈ I) (ge : 3 ≤ degIn G I p) (low : degIn G A p ≤ 2) :

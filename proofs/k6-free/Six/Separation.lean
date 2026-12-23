@@ -101,13 +101,14 @@ include a in
 /-- If W touches both twins and is ever broken up, a retained
 vertex must depart in a strictly earlier exchange. The two pairs
 are still intact before that exchange, and W survives it whole. -/
-theorem first_departure (o : OddCycleOn G C) (e : G.Adj p i) (g : G.Adj p j)
+theorem critical_departure (o : OddCycleOn G C) (e : G.Adj p i) (g : G.Adj p j)
     (dis : Disjoint (anchors G b.D b.t ∩ r.S) (anchors G a.D a.t ∩ r.S))
     (bw : Touch G W b.t) (aw : Touch G W a.t)
     (start : Piece G r.L W) (run : Run G (C.erase p) r.I r.L E F)
     (broken : ¬ Piece G F W) :
     let U := (anchors G b.D b.t ∩ r.S) ∪ (anchors G a.D a.t ∩ r.S)
     ∃ K L y T q, Run G (C.erase p) r.I r.L K L ∧ U ⊆ K ∧ y ∈ U ∧
+      (∃ S ⊆ K, Crit G 3 S ∧ High G S y ∧ p ∈ S) ∧
       Active G K L y T ∧ ¬ Touch G (C.erase p) y ∧ q ∈ T ∧ Disjoint T W ∧ Piece G L W ∧
       Piece G (turn L y q) W ∧ Run G (C.erase p) (enter K y q) (turn L y q) E F := by
   intro U
@@ -115,6 +116,7 @@ theorem first_departure (o : OddCycleOn G C) (e : G.Adj p i) (g : G.Adj p j)
   have aux : ∀ M N, Run G (C.erase p) M N E F → p ∈ M → U ⊆ M →
       Piece G N (C.erase p) → Piece G N W →
       ∃ K L y T q, Run G (C.erase p) M N K L ∧ U ⊆ K ∧ y ∈ U ∧
+        (∃ S ⊆ K, Crit G 3 S ∧ High G S y ∧ p ∈ S) ∧
         Active G K L y T ∧ ¬ Touch G (C.erase p) y ∧ q ∈ T ∧ Disjoint T W ∧ Piece G L W ∧
         Piece G (turn L y q) W ∧ Run G (C.erase p) (enter K y q) (turn L y q) E F := by
     intro M N seq
@@ -136,7 +138,22 @@ theorem first_departure (o : OddCycleOn G C) (e : G.Adj p i) (g : G.Adj p j)
           (r.contact d f a o g piece pm (subset_union_right.trans hold) z away ⟨t,subW tw,at'⟩)
       have next := z.stays w far pos
       by_cases hit : y ∈ U
-      · exact ⟨M,N,y,T,q,.stop,hold,hit,z,n,pos,far,w,next,rest⟩
+      · have force : ∀ {i} (b : Trace G J R C i), G.Adj p i →
+            anchors G b.D b.t ∩ r.S ⊆ M → y ∈ anchors G b.D b.t ∩ r.S → p ∈ S := by
+          intro i k pi keep hy
+          obtain ⟨km,eq⟩ := r.exact_pair d f k o pi z.opt piece pm keep
+          have ks := critical_neighbour d z.opt sub hi km (mem_anchors.mp (mem_inter.mp hy).1).2.symm
+          obtain ⟨_,low,old,_,_,_⟩ := r.split d f k o pi
+          have all : anchors G M k.t = anchors G S k.t := by
+            symm
+            refine eq_of_subset_of_card_le (filter_subset_filter _ sub) ?_
+            rw [eq,← old]
+            exact (low_mem.mp low).2.le.trans (cr.le_degIn ks)
+          have pk : p ∈ anchors G M k.t := by rw [eq]; simp
+          exact (mem_anchors.mp (all ▸ pk : p ∈ anchors G S k.t)).1
+        have ps := (mem_union.mp hit).elim (force b e (subset_union_left.trans hold))
+          (force a g (subset_union_right.trans hold))
+        exact ⟨M,N,y,T,q,.stop,hold,hit,⟨S,sub,cr,hi,ps⟩,z,n,pos,far,w,next,rest⟩
       have py : p ≠ y := by
         obtain ⟨_,_,orig,_⟩ := r.atStart
         obtain ⟨t,ht,h⟩ := orig.touches d
@@ -149,6 +166,22 @@ theorem first_departure (o : OddCycleOn G C) (e : G.Adj p i) (g : G.Adj p j)
   exact aux _ _ run (s (low_mem.mp l).1)
     (union_subset (inter_subset_right.trans s) (inter_subset_right.trans s)) r.piece start
 
+include a in
+/-- If W touches both twins and is ever broken up, a retained
+vertex must depart in a strictly earlier exchange. The two pairs
+are still intact before that exchange, and W survives it whole. -/
+theorem first_departure (o : OddCycleOn G C) (e : G.Adj p i) (g : G.Adj p j)
+    (dis : Disjoint (anchors G b.D b.t ∩ r.S) (anchors G a.D a.t ∩ r.S))
+    (bw : Touch G W b.t) (aw : Touch G W a.t)
+    (start : Piece G r.L W) (run : Run G (C.erase p) r.I r.L E F)
+    (broken : ¬ Piece G F W) :
+    let U := (anchors G b.D b.t ∩ r.S) ∪ (anchors G a.D a.t ∩ r.S)
+    ∃ K L y T q, Run G (C.erase p) r.I r.L K L ∧ U ⊆ K ∧ y ∈ U ∧
+      Active G K L y T ∧ ¬ Touch G (C.erase p) y ∧ q ∈ T ∧ Disjoint T W ∧ Piece G L W ∧
+      Piece G (turn L y q) W ∧ Run G (C.erase p) (enter K y q) (turn L y q) E F := by
+  obtain ⟨K,L,y,T,q,pre,keep,hy,_,z,h⟩ :=
+    r.critical_departure d f b a o e g dis bw aw start run broken
+  exact ⟨K,L,y,T,q,pre,keep,hy,z,h⟩
 
 include a in
 /-- A component meeting both twins can contribute to the final

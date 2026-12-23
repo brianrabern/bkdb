@@ -3,6 +3,7 @@ import Six.Layers
 import Six.Kempe
 import Six.Separation
 import Six.Example19
+import Six.ThreeCycles
 
 /-! # Two disjoint sets of promotions in the degree-six problem
 

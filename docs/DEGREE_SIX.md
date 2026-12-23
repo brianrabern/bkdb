@@ -19,6 +19,10 @@ degree at most six.
 * **A [bipartiteness test](#a-bipartiteness-test) with the same input.**
   Keep the degree-six vertices having at least five degree-six neighbours.
   If the resulting graph is bipartite, five colours suffice.
+* **[Three odd cycles around one vertex](#three-odd-cycles-around-one-vertex)**
+  with the same input. In a counterexample two adjacent vertices each
+  see three pairwise anticomplete odd cycles of degree-six vertices.
+  Both vertices and all their neighbours have degree six.
 
 Run `bash proofs/k6-free/verify-six.sh` to build, check the statements,
 and replay the exported proofs. [SixAudit.lean](../proofs/k6-free/SixAudit.lean)
@@ -575,6 +579,105 @@ rules out a three-colouring of the full graph by branching on colours.
 This witnesses the local configuration in $S_p$ only. It provides
 neither the surrounding partitions nor any of the three runs.
 
+## The last drop fixes the components at both twins
+
+The distinction between the first and last drops matters. In
+[Six.Last](../proofs/k6-free/Six/Last.lean), `Run.finish` works
+backwards from the final state. Cut immediately before the **last**
+step at which the degree of $p$ on the unrestricted side falls from
+three to two. After this step it stays at most two. We keep the same
+final partition, critical subset $D_p$ and twin $t_p$ (`Trace.recut`).
+Use $I,L,S$ for the partition and critical witness at this new cut.
+The retained pairs are now taken in $S$ and may differ from the
+pairs at the first drop.
+
+Let $u$ be either neighbouring twin, or more generally any vertex
+outside $C$ adjacent to $p$ with a second contact on $C$. At the cut
+$u$ has degree three on the unrestricted side and touches $U=C-p$.
+Two facts give the restriction.
+
+1. The high $h$ departing at the drop misses $u$ by triangle-freeness.
+   Every later departing high also misses $u$. Otherwise its critical
+   subset would contain $u$, contrary to `Active.exclude` while $p$
+   has degree at most two.
+2. If the departing high misses $u$, **its entire active path misses
+   $u$**. Otherwise we could rotate to a neighbour of $u$, making $u$
+   high while it still sees $p$ and touches the fixed path $U$. This
+   contradicts `Active.protect`. Thus $u$ keeps degree three and we
+   can repeat the argument.
+
+Consequently the neighbours of $u$ on the unrestricted side are the
+same at the cut and at the end. Every component touching $u$ on the
+bipartite side stays intact. The component statement holds in both
+directions (`Trace.Final.freeze`). No disjointness hypothesis is needed.
+
+**What the final critical subset forces.** The final twin $t_p$
+cannot already be high at the cut. Its path would be $U$, forcing
+$p$ to have degree at most two by `Active.other`. Since $t_p$ is high
+in $D_p$, some neighbour in $D_p$ must come from $L$. Its original
+component has to become active, but it misses **both** neighbouring
+twins (`Trace.Final.arrival`). This is why the forced move gives no
+immediate contradiction to the order of departures.
+
+At the earlier cut, suppose the retained pairs are disjoint and a
+component $W$ touching both twins meets $D_p$. Then we can locate
+the following steps in order (`Trace.timing`).
+
+1. A retained vertex leaves in a critical exchange whose witness
+   contains $p$. In particular $p$ has degree at least three at that
+   time. The component $W$ survives this exchange.
+2. The component $W$ breaks up.
+3. The last drop occurs.
+
+Indeed, $W$ cannot remain a component at the last cut, by the result
+above. Apply `Trace.critical_departure` to the prefix ending at that
+cut. The critical witness contains the departing vertex's neighbouring
+twin and therefore all three of that twin's neighbours, including $p$.
+An earlier drop to degree two would have to be followed by a recovery.
+
+### The missing pairs lie on different paths
+
+At the end, $t_p$ is high on $U$. The twin $u=t_i$ misses $t_p$ and
+has degree three on the unrestricted side. Rotate $t_p$ to the other
+cycle contact of $u$, which lies in $U$. This promotes $u$ to a high.
+Its new path $W_u$ has the two missing neighbours $N_i\setminus S$
+as its endpoints. It is a component both of the final bipartite side
+and of $L$, by the result above. See
+[Trace.Final.promote](../proofs/k6-free/Six/TwinPaths.lean).
+
+The corresponding path $W_v$ for $v=t_j$ is disjoint from $W_u$.
+If the two paths met, they would coincide. By `Promotion.shared`,
+$v$ would then see the source $t_p$, which is impossible.
+Thus **a shared missing neighbour is impossible at the last cut**.
+Every common neighbour outside $C$ is retained. Two such neighbours
+would give $u,v$ identical neighbourhoods in $S$, so there is at most
+one (`Trace.common_unique`). This last bound is independent of the cut.
+
+### Three odd cycles around one vertex
+
+Call $p$ a centre if it has degree six, all its neighbours have
+degree six, and it has a neighbour on each of three pairwise disjoint
+induced odd cycles of degree-six vertices. The cycles must avoid $p$,
+have length at least five and have no edges between them.
+
+For every internal $p$, the paths above give two of these cycles,
+$W_u+u$ and $W_v+v$. The third is the cycle of the high $h$ leaving
+at the last drop. Its path cannot equal $W_u$ or $W_v$. For instance,
+$u$ would see both ends of that active path while missing $h$ and
+having degree three, contradicting `no_rival`. The three paths are
+distinct components of $L$. Outside $U$ each of their three roots
+sees only its own path in $L$, and the roots are pairwise nonadjacent
+since they all see $p$.
+
+Hence every position of $C$ except possibly the distinguished root
+and its two neighbours is a centre. This includes **two adjacent
+centres** even if $C$ has length five. Their triples of cycles need
+not be disjoint from each other. Under the same four-critical density
+input, independence of the set of centres implies five-colourability.
+See [Six.ThreeCycles](../proofs/k6-free/Six/ThreeCycles.lean),
+`Family.three_at`, `Family.adjacent_centres` and
+`five_of_independent_centres`.
+
 ## A bipartiteness test
 
 Let $H$ be the subgraph induced by the degree-six vertices of $G$.
@@ -595,9 +698,9 @@ of the split above.
 
 ### Remaining gap
 
-For disjoint retained pairs we have no argument forcing a component
-meeting both missing pairs to enter the final critical subset before
-a retained vertex can depart. The local example shows why the
-critical subset alone cannot exclude this case. For intersecting
-pairs the shared vertex may still lie on the bipartite side before
-the fall. The general degree-six case remains open.
+The final critical subset needs an incoming neighbour from a component
+that misses both neighbouring twins at the last cut. The argument
+leaves open how to exclude this separate component, or how to rule out
+the three cycles forced at consecutive centres. The local example
+still applies to the critical subset considered in isolation.
+The general degree-six case remains open.

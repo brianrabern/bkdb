@@ -3624,5 +3624,27 @@
   ],
   "source": "Proof/Partition/Trees.lean, constructor Tree.node (field extendsFive); proofs/bk9/borodin-kostochka-nine.tex, Part IV ('each node lying in a five in G'); arXiv:2612.33470v1, Section 3.1. Read 2026-12-23.",
   "notes": "Corrects earlier wording here and in docs/WANG_MAP.md (first pass) that called the potentials the same. Same architecture, not the same function. Whether either Lean proof goes through for Wang's potential is not known; Lemma 3.4 does (wang-lemma-3-4-lean)."
+ },
+ {
+  "slug": "six-last-drop-three-cycles",
+  "status": "proved",
+  "statement": "Assume the Moore and Smith-Roberge four-critical density bound. In a finite triangle-free graph of maximum degree at most six, five colours suffice if the centres are independent. A centre has degree six, has only degree-six neighbours and sees three pairwise disjoint, pairwise anticomplete induced odd cycles on degree-six vertices, all avoiding the centre.",
+  "depends": [
+   "six-disjoint-retained-pairs"
+  ],
+  "files": [
+   "docs/DEGREE_SIX.md",
+   "proofs/k6-free/Six/Drop.lean",
+   "proofs/k6-free/Six/Separation.lean",
+   "proofs/k6-free/Six/Last.lean",
+   "proofs/k6-free/Six/TwinPaths.lean",
+   "proofs/k6-free/Six/ThreeCycles.lean",
+   "proofs/k6-free/Six.lean",
+   "proofs/k6-free/SixAudit.lean",
+   "proofs/k6-free/verify-six.sh"
+  ],
+  "proof": "BK9.Six.Trace.recut, Trace.Final.freeze, Trace.timing, Trace.Final.arrival, Trace.Final.promote, Trace.common_unique, Family.three_at, Family.adjacent_centres and five_of_independent_centres. From the last drop onward, components meeting either neighbouring twin persist. The two missing pairs span separate paths. Closing those paths and the departing high's path gives the three cycles.",
+  "source": "Lean 4.37.0 with Mathlib v4.37.0. Standard axioms only. All three proof replays passed.",
+  "notes": "The structural deductions given the exchange traces do not require the density input. The forced incoming component avoids both twins at the last cut. The general degree-six case remains open."
  }
 ]

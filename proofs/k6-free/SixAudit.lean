@@ -123,3 +123,28 @@ example {V : Type*} [DecidableEq V] [Fintype V] (G : _root_.SimpleGraph V)
 #print axioms BK9.Six.Trace.first_departure
 #print axioms BK9.Six.Trace.final_contact
 #print axioms BK9.Six.Example19.witness
+
+/- Each centre has six degree-six neighbours and sees three pairwise
+anticomplete induced odd cycles in the graph on degree-six vertices. -/
+example {V : Type*} [DecidableEq V] [Fintype V] (G : _root_.SimpleGraph V)
+    [DecidableRel (_root_.SimpleGraph.Adj G)]
+    (d : ∀ v, _root_.SimpleGraph.degree G v ≤ 6) (free : _root_.SimpleGraph.CliqueFree G 3)
+    (density : ∀ S : Finset V, Crit G 3 S →
+      10 * S.card + 4 ≤ 3 * ∑ x ∈ S, (S.filter (G.Adj x)).card)
+    (ind : ∀ p q, Centre G p → Centre G q → ¬ G.Adj p q) :
+    _root_.SimpleGraph.Colorable G 5 :=
+  five_of_independent_centres d free (fun _ => density) ind
+
+#print axioms BK9.Six.Run.finish
+#print axioms BK9.Six.Trace.recut
+#print axioms BK9.Six.LowRun.freeze
+#print axioms BK9.Six.Trace.Final.freeze
+#print axioms BK9.Six.Trace.timing
+#print axioms BK9.Six.Trace.Final.arrival
+#print axioms BK9.Six.Trace.Final.promote
+#print axioms BK9.Six.Trace.Final.missing_disjoint
+#print axioms BK9.Six.Trace.common_unique
+#print axioms BK9.Six.Trace.Final.three_cycles
+#print axioms BK9.Six.Family.three_at
+#print axioms BK9.Six.Family.adjacent_centres
+#print axioms BK9.Six.five_of_independent_centres
