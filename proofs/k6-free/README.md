@@ -66,5 +66,8 @@ With the same input, [Six.Joint](Six/Joint.lean) proves five-colourability
 at every order when the degree-six vertices contain no induced domino
 with the two common-neighbour equalities in the research note.
 [Six.Track](Six/Track.lean) and [Six.Drop](Six/Drop.lean) follow critical
-subsets through the exchange sequences.
+subsets through the exchange sequences. [Six.Compare](Six/Compare.lean)
+compares their critical subsets across runs. With the same density input,
+[Six.Layers](Six/Layers.lean) proves five-colourability if the degree-six
+vertices with at least five degree-six neighbours induce a bipartite graph.
 Run `bash verify-six.sh` here to check the degree-six results.

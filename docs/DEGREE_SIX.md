@@ -16,6 +16,9 @@ degree at most six.
   contains two 4-cycles sharing an edge that induce a domino on
   degree-six vertices. Two opposite pairs have exactly two common
   neighbours each in the full graph. See [the diagram and proof](#comparing-runs-on-the-same-cycle).
+* **A [bipartiteness test](#a-bipartiteness-test) with the same input.**
+  Keep the degree-six vertices having at least five degree-six neighbours.
+  If the resulting graph is bipartite, five colours suffice.
 
 Run `bash proofs/k6-free/verify-six.sh` to build, check the statements,
 and replay the exported proofs. [SixAudit.lean](../proofs/k6-free/SixAudit.lean)
@@ -425,11 +428,107 @@ replacement missing $p$, in particular either endpoint of the departing
 neighbour's path. The exclusions persist while the path stays fixed
 and $p$ stays below degree three.
 
+## The critical subsets before and after the losses
+
+[Six.Compare](../proofs/k6-free/Six/Compare.lean) records a family of
+runs on one cycle $C$ from a common initial partition. For every position
+$p$ other than the distinguished root $x$, the record includes both
+parts of the run split at the first fall from degree three to two
+(`Run.locate`). Write
+
+* $I_p,L_p$ for the partition immediately before the fall and $S_p$
+  for the critical subset witnessing that step,
+* $A_p,B_p$ for the final partition and $D_p$ for a critical subset
+  witnessing the high edge at the unique twin $t_p$.
+
+In particular the two observations for a given $p$ are on the same
+run. Different positions can use different runs. The only vertices
+that change sides in any run have degree six, so **all vertices of
+degree at most five agree on their side across all records**.
+
+### Two neighbours on each side
+
+For consecutive non-root positions $p,i$, put
+$N_i=N(t_i)\setminus C$. The set $N_i$ consists of the four neighbours
+of $t_i$ in $D_i$. Indeed $t_i$ closes $C-i$ and is high in $D_i$.
+Now compare this with the run at $p$. Just before the fall, $t_i$
+is a low in $S_p$, and one of its neighbours is $p$. It has degree
+three even in $I_p$, since a high touching $C-p$ could not be
+adjacent to $p$. All other neighbours on that side must therefore
+belong to $S_p$. This gives the exact split
+
+$$
+N_{S_p}(t_i)=\{p\}\cup(N_i\cap S_p),\qquad
+|N_i\cap S_p|=|N_i\cap L_p|=2.
+$$
+
+Both vertices in $N_i\cap L_p$ have degree six, since they occur in
+$A_i$ on the other run. Neither sees $C-p$, which is a fixed component
+of $L_p$, and neither sees $p$ by triangle-freeness. See `Trace.split`.
+For an internal position $p$ with cycle neighbours $i,j$, the two pairs
+retained in $S_p$ must be different. Otherwise $t_i$ and $t_j$ have
+identical neighbourhoods in $S_p$, impossible by criticality
+(`Trace.different`).
+
+### A shared neighbour has four prescribed roles
+
+Suppose $w$ outside $C$ sees both $t_i$ and $t_j$ for the two neighbours
+$i,j$ of an internal position $p$. [Trace.four_roles](../proofs/k6-free/Six/Compare.lean)
+gives the following restrictions.
+
+| Critical subset | Role of $w$ |
+|---|---|
+| $S_p$ before the fall | High if $w\in I_p$, absent otherwise |
+| $D_p$ at the central twin | Absent |
+| $D_i$ at the first neighbouring twin | Low, but high in $A_i$ |
+| $D_j$ at the other neighbouring twin | Low, but high in $A_j$ |
+
+If $w\in I_p$, it belongs to $S_p$ by the exact split. If it were low,
+$p,t_i,w,t_j$ would form a square of lows. Orienting that square around
+the cycle gives a list colouring from lists of size two by the kernel
+argument, contradicting criticality (`no_low_square`). In every
+three-colouring of $S_p-p$, $w$ also has the colour of the departing
+vertex. The three neighbours of $p$ must take three different colours
+and $w$ sees the two twins (`forced_colour`).
+
+At the central twin, $t_i,t_j$ are both still in $A_p$ and both absent
+from $D_p$. So $w$ cannot have three neighbours in $D_p$. At $t_i$,
+the vertex $w$ belongs to $D_i$, but $t_j$ does not. Indeed $t_j$
+misses $t_i$ by triangle-freeness and sees two vertices of its fixed
+path. Consequently $t_j$ uses up the one neighbour $w$ can have in
+$A_i$ outside $D_i$. This forces degree four in $A_i$ and degree three
+in $D_i$. The argument at $t_j$ is symmetric.
+
+There is a further restriction. No such $w$ can see a third outside
+vertex with two contacts on $C$, and $w$ misses $C$ entirely. More
+generally this holds if just one of the two contacts served by $w$
+is a required twin and the other is any outside vertex meeting $C$
+twice. See `Trace.no_third`. In particular **the graph induced by the
+required twins has maximum degree at most one**. If a twin saw two
+others, it would itself be such a $w$ and would have to miss $C$
+(`Family.matching`).
+
+## A bipartiteness test
+
+Let $H$ be the subgraph induced by the degree-six vertices of $G$.
+Keep the vertices of $H$ with degree at least five in $H$, in **one**
+round. If these vertices induce a bipartite graph, $G$ is
+five-colourable under the density input. See
+[Six.Layers](../proofs/k6-free/Six/Layers.lean), `five_of_bipartite_layer`.
+
+In a counterexample the entire odd cycle $C$ survives. The root sees its
+two cycle neighbours, their two distinct twins and a private degree-six
+neighbour. Every other $p$ sees its two cycle neighbours and the twin
+of at least one of them. At least two more neighbours must leave the
+unrestricted side during the run at $p$. Both have degree six and
+neither can touch $C-p$, so they are distinct from the twin already
+counted. Every required twin also has degree at least four in $H$, by
+the two cycle neighbours and the two vertices in the opposite side
+of the split above.
+
 ### Remaining gap
 
-The new constraints couple runs through their common vertices. They
-do not force the runs to have the same intermediate partitions. In
-particular, the three lows lost in one run need not occur in the
-critical subset used in another run. A remaining question is whether
-the forced critical subsets just before the drops can coexist with
-the final critical high edges at all the unique twins.
+The comparisons exclude several patterns of overlap but still allow
+the two retained pairs to be disjoint. Even when they intersect, the
+shared vertex can lie on the bipartite side before the fall. The
+argument does not rule out all the run families in `trace_family`.

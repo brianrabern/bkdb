@@ -3536,5 +3536,26 @@
   ],
   "source": "Konigsberg workflow 'check book proof (second Lean proof of BK)', run 51367052048, 2026-12-23, bkdb commit 888c8cd: 123 book modules compiled with our own commands, no error, no sorry; our own statement file gives axioms [propext, Classical.choice, Quot.sound].",
   "notes": "Written by the other contributor; not read by us. Size from the import graph: 123 + 288 files, 48,946 lines, against 610 files and 62,861 lines for the first proof. No workflow in this repository rebuilds proofs/book on later pushes, so the check holds for commit 888c8cd only."
+ },
+ {
+  "slug": "six-compare-critical-subsets",
+  "status": "proved",
+  "statement": "Assume the Moore and Smith-Roberge four-critical density bound. In a finite triangle-free graph of maximum degree at most six, if the degree-six vertices having at least five degree-six neighbours induce a bipartite graph, then the graph is five-colourable.",
+  "depends": [
+   "six-joint-cycle-and-domino"
+  ],
+  "files": [
+   "docs/DEGREE_SIX.md",
+   "proofs/k6-free/Six/Compare.lean",
+   "proofs/k6-free/Six/Layers.lean",
+   "proofs/k6-free/Six/Drop.lean",
+   "proofs/k6-free/Six/Track.lean",
+   "proofs/k6-free/Six.lean",
+   "proofs/k6-free/SixAudit.lean",
+   "proofs/k6-free/verify-six.sh"
+  ],
+  "proof": "BK9.Six.trace_family, Trace.split, Trace.four_roles, Family.matching, Family.layer_sub and five_of_bipartite_layer. Record the critical subset before the drop and at each final twin. The split across adjacent runs is two and two. The odd cycle survives one degree filtering round.",
+  "source": "Lean 4.37.0 with Mathlib v4.37.0. Only standard axioms. All three proof replays passed.",
+  "notes": "The run comparisons are unconditional given a terminal critical high edge. The colouring implication uses DensityFour explicitly. The general degree-six case remains open here."
  }
 ]

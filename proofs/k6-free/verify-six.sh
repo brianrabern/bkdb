@@ -26,6 +26,19 @@ lake env leanexport Six -- \
   BK9.Six.JointCycle.domino \
   BK9.Six.five_of_no_joint_cycle \
   BK9.Six.five_of_no_tight_domino \
+  BK9.Six.Run.locate \
+  BK9.Six.trace_family \
+  BK9.Six.Trace.split \
+  BK9.Six.Trace.different \
+  BK9.Six.Trace.four_roles \
+  BK9.Six.Trace.no_third \
+  BK9.Six.forced_colour \
+  BK9.Six.Family.unique \
+  BK9.Six.Family.matching \
+  BK9.Six.Family.two \
+  BK9.Six.Family.twin_four \
+  BK9.Six.Family.layer_sub \
+  BK9.Six.five_of_bipartite_layer \
   BK9.Six.expansion \
   BK9.Six.local_cycles \
   BK9.Six.one_group \
@@ -65,6 +78,19 @@ cat > "$tmp/nanoda.json" <<'JSON'
     "BK9.Six.JointCycle.domino",
     "BK9.Six.five_of_no_joint_cycle",
     "BK9.Six.five_of_no_tight_domino",
+    "BK9.Six.Run.locate",
+    "BK9.Six.trace_family",
+    "BK9.Six.Trace.split",
+    "BK9.Six.Trace.different",
+    "BK9.Six.Trace.four_roles",
+    "BK9.Six.Trace.no_third",
+    "BK9.Six.forced_colour",
+    "BK9.Six.Family.unique",
+    "BK9.Six.Family.matching",
+    "BK9.Six.Family.two",
+    "BK9.Six.Family.twin_four",
+    "BK9.Six.Family.layer_sub",
+    "BK9.Six.five_of_bipartite_layer",
     "BK9.Six.expansion",
     "BK9.Six.local_cycles",
     "BK9.Six.one_group",

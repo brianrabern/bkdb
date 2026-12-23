@@ -256,7 +256,7 @@ theorem Terminal.twins (k : Terminal G J R F) (a : Active G J R x T)
   exact ⟨t,m,(mem_erase.mp ((mem_insert.mp j).resolve_left ne)).2,l,by omega⟩
 
 omit d f [Fintype V] [DecidableRel G.Adj] in
-theorem distinct_positions {C : Finset V} (c : Crit G 2 C)
+theorem distinct_positions {C : Finset V} {k : ℕ} (c : Crit G k C)
     (h : x ∈ C) (j : y ∈ C) (n : x ≠ y)
     (same : ∀ i ∈ C, G.Adj i x ↔ G.Adj i y) : False := by
   obtain ⟨e,l,b⟩ := c.2 x h

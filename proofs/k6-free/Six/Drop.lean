@@ -12,15 +12,22 @@ include d f
 /-- Record the critical subset just before departure. Every choice
 missing p (including both endpoints) deletes the same vertices from all
 critical subsets. -/
-def Drop (G : SimpleGraph V) [DecidableRel G.Adj] (C : Finset V) (p : V) : Prop :=
-  ∃ I L S x T, S ⊆ I ∧ Crit G 3 S ∧ High G S x ∧ Active G I L x T ∧ G.Adj p x ∧
+def DropAt (G : SimpleGraph V) [DecidableRel G.Adj] (C : Finset V) (p : V)
+    (I L S : Finset V) : Prop :=
+  ∃ x T, S ⊆ I ∧ Crit G 3 S ∧ High G S x ∧ Active G I L x T ∧ G.Adj p x ∧
     p ∈ lows G S ∧ (∀ u ∉ C, Ends G C u → G.Adj p u → u ∈ lows G S) ∧
     ∀ q ∈ T, ¬ G.Adj p q → ∀ D ⊆ enter I x q, Crit G 3 D →
       p ∉ D ∧ ∀ u ∉ C, Ends G C u → G.Adj p u → u ∉ D
 
-theorem Run.drop (r : Run G U I L A B) (a : Active G J R p U)
+def Drop (G : SimpleGraph V) [DecidableRel G.Adj] (C : Finset V) (p : V) : Prop :=
+  ∃ I L S, DropAt G C p I L S
+
+/-- Preserve the prefix and suffix of the run on either side of the
+critical subset just before the first loss below degree three. -/
+theorem Run.locate (r : Run G U I L A B) (a : Active G J R p U)
     (piece : Piece G L U) (pi : p ∈ I) (ge : 3 ≤ degIn G I p) (low : degIn G A p ≤ 2) :
-    Drop G (insert p U) p := by
+    ∃ M N D, Run G U I L M N ∧ Run G U M N A B ∧ Piece G N U ∧
+      DropAt G (insert p U) p M N D := by
   induction r with
   | stop => omega
   | @step I L A B S T x q s c h b n pos rest ih =>
@@ -31,7 +38,8 @@ theorem Run.drop (r : Run G U I L A B) (a : Active G J R p U)
     have keep := fun z (i : z ∈ T) => b.stays piece dis i
     have stay : ∀ z, p ∈ enter I x z := fun _ => mem_insert_of_mem (mem_erase.mpr ⟨ne.symm,pi⟩)
     by_cases next : 3 ≤ degIn G (enter I x q) p
-    · exact ih (keep q pos) (stay q) next low
+    · obtain ⟨M,N,D,pre,post,fixed,w⟩ := ih (keep q pos) (stay q) next low
+      exact ⟨M,N,D,.step s c h b n pos pre,post,fixed,w⟩
     have l := new_degree (t := p) b pos
     have e : G.Adj p x := by by_contra miss; simp only [miss,↓reduceIte] at l; omega
     have three : degIn G I p = 3 := by simp only [e,↓reduceIte] at l; omega
@@ -40,7 +48,7 @@ theorem Run.drop (r : Run G U I L A B) (a : Active G J R p U)
     have up := degIn_mono (G := G) s p
     have eq : anchors G S p = anchors G I p := eq_of_subset_of_card_le
       (filter_subset_filter _ s) (show degIn G I p ≤ degIn G S p by omega)
-    refine ⟨I,L,S,x,T,s,c,h,b,e,low_mem.mpr ⟨ps,by omega⟩,?_,?_⟩
+    refine ⟨I,L,S,.stop,.step s c h b n pos rest,piece,x,T,s,c,h,b,e,low_mem.mpr ⟨ps,by omega⟩,?_,?_⟩
     · intro u out m g
       have ui : u ∈ I := by
         obtain ⟨i,j,r⟩ := m.touch
@@ -60,6 +68,12 @@ theorem Run.drop (r : Run G U I L A B) (a : Active G J R p U)
     simp only [e,miss,↓reduceIte] at w
     have k := a.exclude d f (b.rotate d f hz).opt (keep z hz) (stay z) (by omega) sub crit
     exact ⟨k.1,fun u _ m g => k.2 u g m.touch⟩
+
+theorem Run.drop (r : Run G U I L A B) (a : Active G J R p U)
+    (piece : Piece G L U) (pi : p ∈ I) (ge : 3 ≤ degIn G I p) (low : degIn G A p ≤ 2) :
+    Drop G (insert p U) p := by
+  obtain ⟨M,N,D,_,_,_,w⟩ := r.locate d f a piece pi ge low
+  exact ⟨M,N,D,w⟩
 
 /-- All positions have a drop, possibly in different critical subsets.
 At internal positions the two neighbours' twins are among the lows. -/

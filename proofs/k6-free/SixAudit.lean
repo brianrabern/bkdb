@@ -89,3 +89,28 @@ example {V : Type*} [DecidableEq V] [Fintype V] (G : _root_.SimpleGraph V)
 #print axioms BK9.Six.JointCycle.domino
 #print axioms BK9.Six.five_of_no_joint_cycle
 #print axioms BK9.Six.five_of_no_tight_domino
+
+/- Filter degree-six vertices just once by their degree among the sixes. -/
+example {V : Type*} [DecidableEq V] [Fintype V] (G : _root_.SimpleGraph V)
+    [DecidableRel (_root_.SimpleGraph.Adj G)]
+    (d : ∀ v, _root_.SimpleGraph.degree G v ≤ 6) (free : _root_.SimpleGraph.CliqueFree G 3)
+    (density : ∀ S : Finset V, Crit G 3 S →
+      10 * S.card + 4 ≤ 3 * ∑ x ∈ S, (S.filter (G.Adj x)).card)
+    (bip : ColOn G ((Finset.univ.filter fun v => G.degree v = 6).filter fun v =>
+      5 ≤ ((Finset.univ.filter fun w => G.degree w = 6).filter (G.Adj v)).card) 2) :
+    _root_.SimpleGraph.Colorable G 5 :=
+  five_of_bipartite_layer d free (fun _ => density) bip
+
+#print axioms BK9.Six.Run.locate
+#print axioms BK9.Six.trace_family
+#print axioms BK9.Six.Trace.split
+#print axioms BK9.Six.Trace.different
+#print axioms BK9.Six.Trace.four_roles
+#print axioms BK9.Six.Trace.no_third
+#print axioms BK9.Six.forced_colour
+#print axioms BK9.Six.Family.unique
+#print axioms BK9.Six.Family.matching
+#print axioms BK9.Six.Family.two
+#print axioms BK9.Six.Family.twin_four
+#print axioms BK9.Six.Family.layer_sub
+#print axioms BK9.Six.five_of_bipartite_layer
