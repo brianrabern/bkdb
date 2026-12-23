@@ -1,8 +1,10 @@
 import CrossingOrientation
 
-/-! # Crossing edges from independent lows to vertices of degree five
+/-! # Crossing edges between lows and highs
 
-Kostochka–Yancey, Lemma 44(ii) and Claim 49 at k = 5.
+The strict count needs just one independent side. Each low asks for
+one incoming edge and each high for two. This also gives the estimate
+used for Kostochka–Yancey, Lemma 44(ii) and Claim 49 at k = 5.
 -/
 
 namespace BK9.V3
@@ -28,7 +30,7 @@ theorem lost {R : V → V → Prop} [DecidableRel R] (adj : ∀ a b, R a b → G
 theorem impossible (m : CrossingExcess G A B) (crit : CriticalOn G S)
     (asub : A ⊆ S) (bsub : B ⊆ S)
     (low : ∀ a ∈ A, degIn G S a = 4) (degree : ∀ b ∈ B, degIn G S b = 5)
-    (ind : ∀ a ∈ A, ∀ a' ∈ A, ¬ G.Adj a a') : False := by
+    (ind : (∀ a ∈ A, ∀ b ∈ A, ¬ G.Adj a b) ∨ (∀ a ∈ B, ∀ b ∈ B, ¬ G.Adj a b)) : False := by
   classical
   have dis : Disjoint A B := Finset.disjoint_left.mpr fun u ha hb => by
     have := low u ha
@@ -38,14 +40,14 @@ theorem impossible (m : CrossingExcess G A B) (crit : CriticalOn G S)
   have ne : (A ∪ B).Nonempty := by
     by_contra none
     have eq := not_nonempty_iff_eq_empty.mp none
-    have := m.excess
+    have := m.positive
     simp only [union_eq_empty] at eq
-    simp [eq.1,eq.2,crossing] at this
+    simp [eq.1,eq.2] at this
   obtain ⟨f,inj,pick⟩ := m.select
-  have o := orientation dis ind inj
+  obtain ⟨X,Y,eq,o⟩ := orientation dis ind inj
   apply crit.crit.no_choosable sub ne
   intro L large
-  apply o.list_col (Subset.rfl)
+  apply o.list_col (show A ∪ B ⊆ X ∪ Y from eq.subset)
   intro u hu
   have bound := large u hu
   have total : degIn G S u = degIn G (A ∪ B) u + degIn G (S \ (A ∪ B)) u := by
@@ -77,13 +79,27 @@ theorem impossible (m : CrossingExcess G A B) (crit : CriticalOn G S)
 
 end CrossingExcess
 
+/-- The independent set inequality in the form needed after suppression. -/
+theorem CriticalOn.crossing_strict (crit : CriticalOn G S) (asub : A ⊆ S) (bsub : B ⊆ S)
+    (low : ∀ a ∈ A, degIn G S a = 4) (degree : ∀ b ∈ B, degIn G S b = 5)
+    (ind : (∀ a ∈ A, ∀ b ∈ A, ¬ G.Adj a b) ∨ (∀ a ∈ B, ∀ b ∈ B, ¬ G.Adj a b))
+    (pos : 0 < A.card + B.card) :
+    crossing G A B < A.card + 2 * B.card := by
+  by_contra! fail
+  obtain ⟨U,ua,W,wb,m⟩ := CrossingExcess.minimum pos fail
+  apply m.impossible crit (ua.trans asub) (wb.trans bsub) (fun _ hu => low _ (ua hu))
+    (fun _ hw => degree _ (wb hw))
+  exact ind.imp (fun h _ hu _ hv => h _ (ua hu) _ (ua hv))
+    (fun h _ hu _ hv => h _ (wb hu) _ (wb hv))
+
 theorem CriticalOn.crossing_bound (crit : CriticalOn G S) (asub : A ⊆ S) (bsub : B ⊆ S)
     (low : ∀ a ∈ A, degIn G S a = 4) (degree : ∀ b ∈ B, degIn G S b = 5)
     (ind : ∀ a ∈ A, ∀ a' ∈ A, ¬ G.Adj a a') :
     crossing G A B ≤ A.card + 3 * B.card := by
-  by_contra! fail
-  obtain ⟨U,ua,W,wb,m⟩ := CrossingExcess.minimum fail
-  exact m.impossible crit (ua.trans asub) (wb.trans bsub) (fun _ hu => low _ (ua hu))
-    (fun _ hw => degree _ (wb hw)) (fun _ hu _ hv => ind _ (ua hu) _ (ua hv))
+  rcases B.eq_empty_or_nonempty with rfl | ne
+  · simp [crossing]
+  have bound := crit.crossing_strict asub bsub low degree (.inl ind)
+    (by have := card_pos.mpr ne; omega)
+  omega
 
 end BK9.V3

@@ -1,6 +1,6 @@
 # From maximum degree 9 to every maximum degree at least 9
 
-22 December 2026, 18:55 PST. Status: **in Lean, with no hypothesis.**
+**Proved in Lean.** The current proof uses the extension count in §4.
 
 ## 1. The theorems
 
@@ -13,7 +13,7 @@
     theorem BK9.clique_of_chromaticNumber_ge_maxDegree … (hΔ : 9 ≤ G.maxDegree)
         (hχ : (G.maxDegree : ℕ∞) ≤ G.chromaticNumber) : ∃ s, G.IsNClique G.maxDegree s
 
-Check: Konigsberg run 51231271713 on bkdb `c8d4eef` (whole package built; audit prints only `propext`,
+The original version was checked in Konigsberg run 51231271713 on bkdb `c8d4eef` (whole package built; audit prints only `propext`,
 `Classical.choice`, `Quot.sound` for both, and for `BK9.Hit.hitting` and
 `BK9.Transversal.independent_transversal`). The three new files alone: run 51230786883.
 
@@ -53,15 +53,19 @@ proof formalised here does not.
 parts each have at least 8 elements. Then one element can be chosen from each of these parts with no two
 chosen elements related.*
 
-Proof. The pairs of R split into three matchings: colour the pairs greedily, a pair meets at most two others
-(`edge_color`). For one matching, every finite set S has a subset S′ with no matched pair that keeps at
-least half of every part, rounded down (`halve`): pair up the elements inside each part; choose an element,
-exclude its partner in the matching, choose the pair-mate of that partner, exclude *its* partner, and so on.
-Each excluded element is paid for by its chosen pair-mate, so every part keeps one of every two. Three
-halvings take 8 to 4 to 2 to 1. ∎
+**Proof.** Adding one part multiplies the number of independent choices by at least four.
+Prove this by induction on the number of parts, starting with one choice on the empty family.
 
-In general the same argument gives: if the conflicts are a union of q matchings and every part has at least
-2^q elements, an independent transversal exists. This is weaker than Haxell's bound but needs only induction.
+Suppose the old parts have N choices. Fix a vertex y of an old part. Deleting y from each choice
+that uses it gives distinct choices on the remaining parts. By induction there are at most N/4 of
+those. Each vertex of the new part conflicts with at most two old vertices, so it extends at
+least N/2 choices. Eight new vertices give at least 4N distinct extensions. ∎
+
+This uses the counting idea in [Wang, §2.1](https://arxiv.org/abs/2612.33470) on the big cores
+alone. The [Lean proof](../proofs/bk9-core/Transversal.lean) counts choices as finite sets.
+The two injections are deletion of a fixed vertex and insertion of the unique new representative.
+The entire package was rebuilt locally with Lean 4.37.0. The audit of both final statements and
+the transversal theorem reports only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## 5. Credit
 

@@ -1,6 +1,7 @@
 # bk9-core: the BK9 proof without what the final theorem does not use
 
-This is a pruned copy of `proofs/bk9` (commit `1428277`, by Chris). No proof was changed. It was produced by
+The initial version was a pruned copy of `proofs/bk9` (commit `1428277`, by Chris). The figures below
+describe that version. It was produced by
 `research/bk9-map/prune.py` from a machine-computed dependency graph:
 
 * modules none of whose declarations the three final statements depend on are removed (103 modules);
@@ -34,6 +35,19 @@ Further simplification is meant to happen here; `proofs/bk9` stays as delivered.
 with no hypothesis beyond the case k = 9 proved in this package. See `docs/BRIDGE.md`. Checked in Konigsberg
 run 51231271713 on bkdb `c8d4eef` (build of both default targets, audit, standard axioms). With these files
 the package has 611 Lean files.
+
+## Simplifications shared with the three-edge proof
+
+The [extension count](Transversal.lean) now proves the transversal lemma by deleting one
+representative at a time. It replaces the three successive matching arguments in the
+higher-degree step. The [kernel bound](Proof/KernelBound.lean) now proves
+`e(A,B) < |A| + 2|B|` when A consists of lows and B of highs of degree five, at least
+one side is independent and their union is nonempty. This supplies both the original
+density proof and the [new count](../book/Count.lean).
+
+The full package and `Audit.lean` passed locally on Lean 4.37.0 after these changes.
+`BK9.borodin_kostochka` still uses the original partition argument for nine.
+The [new endgame](../book/) has a separate, conditional theorem.
 
 ## Added here: small cliques of highs
 

@@ -9,28 +9,34 @@ variable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
     {A B : Finset V}
 
 structure CrossingExcess (G : SimpleGraph V) [DecidableRel G.Adj] (A B : Finset V) : Prop where
-  excess : A.card + 3 * B.card < crossing G A B
+  positive : 0 < A.card + B.card
+  excess : A.card + 2 * B.card ≤ crossing G A B
   proper : ∀ U ⊆ A, ∀ W ⊆ B, U.card + W.card < A.card + B.card →
-    crossing G U W ≤ U.card + 3 * W.card
+    crossing G U W ≤ U.card + 2 * W.card
 
 namespace CrossingExcess
 
 omit [DecidableEq V] in
-theorem minimum (excess : A.card + 3 * B.card < crossing G A B) :
+theorem minimum (pos : 0 < A.card + B.card) (excess : A.card + 2 * B.card ≤ crossing G A B) :
     ∃ U ⊆ A, ∃ W ⊆ B, CrossingExcess G U W := by
-  let P (q : Finset V × Finset V) := q.1.card + 3 * q.2.card < crossing G q.1 q.2
+  let P (q : Finset V × Finset V) :=
+    0 < q.1.card + q.2.card ∧ q.1.card + 2 * q.2.card ≤ crossing G q.1 q.2
   obtain ⟨⟨U,W⟩,hw,best⟩ := exists_min_image ((A.powerset ×ˢ B.powerset).filter P)
     (fun q => q.1.card + q.2.card)
     ⟨(A,B),mem_filter.mpr ⟨mem_product.mpr ⟨mem_powerset.mpr Subset.rfl,
-      mem_powerset.mpr Subset.rfl⟩,excess⟩⟩
+      mem_powerset.mpr Subset.rfl⟩,pos,excess⟩⟩
   obtain ⟨hu,hw'⟩ := mem_product.mp (mem_filter.mp hw).1
   have ua := mem_powerset.mp hu
   have wb := mem_powerset.mp hw'
-  refine ⟨U,ua,W,wb,(mem_filter.mp hw).2,?_⟩
+  refine ⟨U,ua,W,wb,(mem_filter.mp hw).2.1,(mem_filter.mp hw).2.2,?_⟩
   intro X hx Y hy smaller
   by_contra! fail
+  have pos : 0 < X.card + Y.card := by
+    by_contra! zero
+    have : Y = ∅ := card_eq_zero.mp (by omega)
+    simp [this,crossing] at fail
   exact smaller.not_ge (best (X,Y) (mem_filter.mpr ⟨mem_product.mpr
-    ⟨mem_powerset.mpr (hx.trans ua),mem_powerset.mpr (hy.trans wb)⟩,fail⟩))
+    ⟨mem_powerset.mpr (hx.trans ua),mem_powerset.mpr (hy.trans wb)⟩,pos,fail.le⟩))
 
 /-- Each vertex of A asks once, each vertex of B twice. -/
 def requests (A B : Finset V) : Finset (V × Bool) :=
