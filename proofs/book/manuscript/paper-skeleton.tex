@@ -1,0 +1,206 @@
+% Self-contained source. Run pdflatex twice, or use latexmk -pdf.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{amssymb,microtype,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.7em}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\minus}{\mathbin{\smallsetminus}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\numberwithin{equation}{section}
+\newlist{steps}{enumerate}{3}
+\setlist[steps]{font=\normalfont\bfseries\small,align=left,labelsep=.45em,itemsep=5.5pt,topsep=5pt}
+\setlist[steps,1]{label=\arabic*.,leftmargin=2.25em}
+\setlist[steps,2]{label*=\arabic*,leftmargin=2.7em}
+\setlist[steps,3]{label*={.}\arabic*,leftmargin=3.3em}
+\newcommand\why[1]{\unskip\hspace{.48em plus .2em}\textit{\small\mbox{(#1)}}}
+\newcommand\parthead[2]{\clearpage\section*{#2}}
+\newcommand\key[1]{\textbf{#1}}
+\newcommand\finish{\hfill\qedsymbol}
+\title[Proof skeleton]{A partition proof of the Borodin--Kostochka conjecture\\[3pt]
+\textnormal{\itshape Proof skeleton}}
+\hypersetup{pdftitle={Borodin--Kostochka | Proof skeleton}}
+\date{}
+\begin{document}
+\maketitle
+\markboth{The Borodin--Kostochka conjecture}{Proof skeleton}
+\noindent\key{Claim.} For every integer $k\ge9$ and every finite simple
+graph $G$, if $\Delta(G)\le k$ and $G$ has no $k$-clique, then
+$G$ admits a proper $(k-1)$-coloring.
+
+\smallskip
+\noindent\key{Proof.}\enspace Write $B(k)$ for the universally quantified
+assertion at $k$. Letters refer to the lemmas on the last page.
+A position includes the choice of which side we are working on.
+
+\section*{I. The case of nine}
+\begin{steps}
+\item Suppose $\neg B(9)$. \why{Assumption for reductio}
+\item Choose a counterexample $G$ of least order. Every smaller
+graph satisfying the two bounds admits eight colors. \why{From 1}
+\item There is a nonempty family of selected partitions of $G$
+into two five-free sides. \why{A--C, from 2}
+\begin{steps}
+\item Minimize internal edges plus counted tree components plus
+five per vacancy. Fill the vacancies. \why{B}
+\item Call a vertex a release if deletion saves five on its side.
+Use carrier records and balanced holds to separate supports.
+\why{B--C}
+\end{steps}
+\item Fix an arbitrary selected position and name its sides $X,Y$.
+\why{Universal introduction}
+\item A \emph{witness} on $X$ is a $5$-critical subgraph of $G[X]$. Its degrees are four and five. Every high
+(degree five) releases, with a four-clique as opposite support.
+\why{B, from 3--4}
+\item It suffices to reach a position with no witness on $X$,
+using selected trials on $X$. \why{Reduction}
+\begin{steps}
+\item Suppose this is possible from every position on either side.
+\why{Temporary assumption}
+\item Reach a $4$-colorable $X$. From there reach a $4$-colorable
+$Y$. \why{5 and 6.1 twice}
+\item Each step on $Y$ preserves $4$-colorability of $X$. \why{B, opposite homomorphism}
+\item Use disjoint palettes, contradicting 2. \why{6.2--6.3}
+\end{steps}
+\item A trial exchanges a clear or large release with an allowed
+member of its support. An ordinary move is a trial at a high
+with a release mate, excluding detachable endpoints except at
+order nine. Sinks refer to ordinary moves. \why{D}
+\item Minimize the number $m$ of distinct Ore witness vertex sets
+over positions reachable by trials at highs, including zero steps.
+\why{Finiteness, from 4 and 7}
+\end{steps}
+
+\parthead{I\quad The case of nine}{I. The case of nine. Ore witnesses}
+\begin{steps}[start=9]
+\item In any ordinary sink every Ore witness is a quiet nine.
+\why{E, from 2--5 and 7}
+\begin{steps}
+\item Otherwise choose a terminal triangle with a tip adjacent
+to a releasing mate, high above order nine. \why{E, peeling}
+\item If that tip can move, the returning witness loses the
+triangle and the other tip. Above nine its cut has size at most
+$1+2$. At nine there is no overlap. \why{D--E}
+\item Thus the tip is blocked and has a twin opposite.
+Undoing the split gives either a second blocked tip or a neighbor
+allowing two color repetitions. Both are impossible. \why{E}
+\end{steps}
+\item At every minimum in 8 all Ore witnesses are quiet nines.
+\why{F, from 8--9}
+\begin{steps}
+\item Go to an ordinary sink. At least $m$ Ore sets occur there.
+\why{7--8}
+\item Each quiet nine pulls back unchanged, since a new entrant
+has a release mate and old releases persist. \why{D, 9}
+\item These $m$ or more sets exhaust the original $m$.
+Every witness meeting any of them equals that nine. \why{F}
+\end{steps}
+\item Suppose $m>0$. \why{Assumption for reductio}
+\begin{steps}
+\item Choose any minimum and either tip of any quiet nine there.
+\why{10--11}
+\item A trial exists and replaces exactly this nine by a disjoint
+quiet nine through the entrant, again at a minimum. \why{F}
+\item The carrier is a fully permitted five. There are at least
+two different trials at each tip. \why{C and F, from 11.2}
+\item Follow all such trials. If $n$ types occur, at least $n+1$
+representatives start here, with distinct labels. Each label supplies
+at least three representatives. \why{G, from 11.1--11.3}
+\item Since $3(n+1)>3n$, one type has four representatives.
+Together with its triangle and four they can be colored last.
+\why{G, pigeonhole principle}
+\item Thus $G$ admits eight colors, contrary to 2.
+\why{2 and 11.5}
+\end{steps}
+\item $m=0$. \why{Reductio, discharging 11}
+\item Reach an ordinary sink with no Ore witness anywhere in it.
+\why{9, 10.2 and 12}
+\end{steps}
+
+\parthead{I\quad The case of nine}{I. The case of nine. Non-Ore witnesses}
+\begin{steps}[start=14]
+\item Choose a simultaneous board in this sink, maximizing first
+the number of available carriers, then loops, then the sum of
+squared path orders. \why{H, from 13}
+\item Suppose some witness $J$ on $W$ occurs at that position.
+\why{Assumption for reductio}
+\begin{steps}
+\item $J$ is non-Ore. Suppress its original detachable fours to
+get a critical non-Ore $J_0$. The surviving highs keep their
+edges. \why{13 and I}
+\item Reserve the exceptional pairs. For each remaining high
+with a high neighbor in $J_0$, choose two qualifying neighbors.
+Choices at distinct highs are disjoint and anticomplete.
+\why{H, from 14--15.1}
+\item Let $H,b,n,\ell$ count choosing highs, reserved pairs,
+isolated highs and lows in $J_0$. Then $H\ge3$ and
+$\ell\le H+2b+n+2$. \why{I and J}
+\item Count choices and designated triangles. Let $q$ count
+uncovered lows. Then $H+2q+t\le5$, where $t$ records whether a
+high in a triple has both choices off triangles. \why{J--K}
+\item If $q>0$, then $H=3$, $b\le2$ and $t=0$. At most two
+highs choose on triangles, forcing $t=1$. Thus $q=0$.
+\why{K, from 15.2--15.4}
+\item Every low of $J_0$ is fixed. A suppression would have left
+a releasing low. Hence $J=J_0$, all lows are fixed and $J$
+is induced. \why{B, I and 15.5}
+\item Move a choosing high $x$ into a spare place. There is a
+returning witness $K$ with nonempty proper overlap
+$S=V(K)\cap(W-x)$. \why{D, H, 15.3 and 15.6}
+\item Each chosen neighbor of $x$ misses some current member
+able to try $x$. Thus both are absent from $K$. \why{D and H}
+\item $4\le e_K(S,V(K)\minus S)\le0+(5-2)=3$.
+\why{D, from 15.6--15.8}
+\end{steps}
+\item There is no witness at the chosen position.
+\why{Reductio, discharging 15}
+\item From any selected position either designated side can reach
+a witness-free state. \why{4, 8, 13--16, universal introduction}
+\item $B(9)$. \why{6 and 17, discharging 1}
+\end{steps}
+
+\parthead{II\quad Induction}{II. Induction on the degree bound}
+\begin{steps}[start=19]
+\item Let $k\ge10$ be arbitrary and suppose $B(k-1)$.
+\why{Induction hypothesis}
+\item Take any finite simple $G$ with $\Delta(G)\le k$ and no
+$k$-clique. \why{Conditional proof}
+\item Some maximal independent set $I$ meets every $(k-1)$-clique.
+\why{L, extend maximally}
+\item The graph $G-I$ has maximum degree at most $k-1$ and
+no $(k-1)$-clique. \why{20--21}
+\item Color $G-I$ with $k-2$ colors and give $I$ one new color.
+\why{19, 21--22}
+\item $B(k-1)\Rightarrow B(k)$ for every $k\ge10$.
+\why{Discharge 19--20, universal introduction}
+\item $\forall k\ge9\,B(k)$. \why{Induction, 18 and 24}\finish
+\end{steps}
+
+\section*{Lemmas used in the derivation}
+\noindent References are to \href{paper.pdf}{\emph{A partition proof of the Borodin--Kostochka conjecture}}.
+\begin{enumerate}[label=\Alph*.,font=\bfseries,itemsep=3pt]
+\item Local coloring tests. \hfill Appendix A
+\item Saturation and filling. \hfill Lemmas 2.2 and 3.2
+\item Partners and separation of supports. \hfill Lemmas 3.3--3.4 and 4.1--4.2
+\item Trials, persistence and first return. \hfill Lemmas 5.1--5.3
+\item Ore witnesses in a sink. \hfill Lemma 6.1 and Proposition 6.2
+\item Exposure and replacement. \hfill Lemmas 7.1--7.3
+\item Representatives and the eleven vertices. \hfill Proposition 8.1
+\item Simultaneous choices of neighbors. \hfill Section 9 and Lemma 9.1
+\item Suppression and a high with two high neighbors. \hfill Section 10.1 and Lemma 10.1
+\item Density and the incidence inequality. \hfill Appendix B and Lemma B.1
+\item Coverage of lows and the cut. \hfill Lemma 10.2 and Proposition 10.3
+\item An independent set meeting every $(k-1)$-clique. \hfill Lemma 11.1
+\end{enumerate}
+\end{document}

@@ -1,6 +1,6 @@
 # Three edges are not enough
 
-[Complete proof (PDF)](manuscript/book.pdf) · [Proof skeleton (PDF)](manuscript/skeleton.pdf) · [LaTeX](manuscript/README.md)
+[Journal edition (PDF)](manuscript/paper.pdf) · [Proof skeleton (PDF)](manuscript/paper-skeleton.pdf) · [Annotated proof (PDF)](manuscript/book.pdf) · [LaTeX](manuscript/README.md)
 
 [Lean theorem](BookProof.lean) · [Audit](BookAudit.lean) · [Check script](check.sh) · [The moving nine](ROTATION.md)
 

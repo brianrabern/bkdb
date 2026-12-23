@@ -1,0 +1,2168 @@
+% Self-contained source. Run pdflatex twice, or use latexmk -pdf.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{amssymb,microtype,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.7em}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\minus}{\mathbin{\smallsetminus}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\numberwithin{equation}{section}
+
+\title[A partition proof of the Borodin--Kostochka conjecture]
+  {A partition proof of the Borodin--Kostochka conjecture}
+\subjclass[2020]{05C15}
+\keywords{Graph coloring, vertex partitions, critical graphs}
+\date{}
+\hypersetup{pdftitle={A partition proof of the Borodin--Kostochka conjecture}}
+\begin{document}
+\begin{abstract}
+We give a proof that every graph $G$ with $\Delta(G)\ge 9$ satisfies
+$\chi(G)\le\max\{\omega(G),\Delta(G)-1\}$. The main step is to
+partition a $K_9$-free graph of maximum degree at most nine into two
+$4$-colorable subgraphs. We do this by exchanging vertices between
+the parts. We choose the exchanges so that a return to an earlier
+$5$-critical subgraph would give an edge cut of size at most
+three in another $5$-critical graph. The exceptional case reduces
+to a list coloring problem on eleven vertices.
+\end{abstract}
+\maketitle
+\markboth{A partition proof of the Borodin--Kostochka conjecture}
+         {A partition proof of the Borodin--Kostochka conjecture}
+
+\section{Introduction}\label{sec:intro}
+In 1977, Borodin and Kostochka~\cite{BK} conjectured that if
+$\chi(G)\ge\Delta(G)\ge9$, then $G$ contains a $K_{\Delta(G)}$.
+Wang~\cite{Wang} proved the conjecture. We give another proof.
+It will be convenient to prove the following form.
+
+\begin{theorem}\label{main}
+Let $k\ge9$. If $\Delta(G)\le k$ and $G$ contains no $K_k$, then
+$\chi(G)\le k-1$.
+\end{theorem}
+Taking $k=\max\{\Delta(G),\omega(G)+1\}$ gives the usual bound.
+\begin{corollary}
+If $\Delta(G)\ge9$, then $\chi(G)\le\max\{\omega(G),\Delta(G)-1\}$.
+\end{corollary}
+
+The difficulty is already present when $k=9$. To see why one
+might try a partition, suppose we choose $X,Y$ partitioning $V(G)$
+so as to minimize $|E(G[X])|+|E(G[Y])|$. Moving a vertex shows
+that both parts have maximum degree at most four. Unfortunately,
+one part might contain a $K_5$. Forbidding $K_5$'s in both parts
+changes the situation in an interesting way. A vertex with five
+neighbors in its own part can no longer be moved if its other four
+neighbors induce a $K_4$. But we can try interchanging it with
+one of those four vertices.
+
+We use a modification of this minimum partition argument
+(cf.~\cite{RabernPartitions,RabernDegree}). Here is the observation
+that motivates the choice of exchanges. Let $J$ be a $5$-critical
+subgraph of $G[X]$ and suppose we exchange a vertex $x$ of degree
+five in $J$. Put $A=V(J)-x$. Suppose $A$ stays in $X$ until a $5$-critical
+subgraph $K$ of the new $G[X]$ meets $A$. Put $S=A\cap V(K)$.
+If $d_{A\cup V(K)}(v)\le d_J(v)$ for all $v\in S$, then
+\[
+       e_K(S,V(K)\minus S)\le |S\cap N_J(x)|.
+\]
+Thus, if $K$ is not contained in $A$, it must contain at least
+four neighbors of $x$, since every $5$-critical graph is
+$4$-edge-connected. It suffices to keep two of the five out of $K$.
+
+The proof of Lemma~\ref{return} allows for the extra edges at
+vertices of degree four. Two different problems arise. A copy
+of the graph $O_5$ in Figure~\ref{fig:nine} can persist under
+every exchange we have allowed. We show that letting either of
+its two vertices of degree five move gives too many ways to complete a fixed set
+of seven vertices.
+For the other critical graphs the problem is to choose the two
+neighbors simultaneously. We do this by maximizing the sum of
+the squares of the orders of certain disjoint paths.
+
+We use several ideas of Wang~\cite[\S\S5--8]{Wang}, in particular
+separating the sets of possible exchange partners, counting
+representatives of $O_5$ and following a sequence of exchanges
+until a critical subgraph returns. We include the local coloring
+arguments and the density bound needed in the proof in
+Appendices~\ref{sec:local} and~\ref{sec:density}, respectively.
+
+\subsection{Notation}
+All graphs are finite and simple. We write $|G|=|V(G)|$ and
+$e(G)=|E(G)|$. For $X\subseteq V(G)$, put
+$N_X(v)=N_G(v)\cap X$ and $d_X(v)=|N_X(v)|$. When the underlying
+graph is clear, we use a vertex set also for the subgraph it
+induces. Write $X+x=X\cup\{x\}$ and $X-x=X\minus\{x\}$.
+We say $x$ \emph{sees} $y$ if $xy\in E(G)$, and \emph{misses}
+$y$ otherwise. A \emph{completion} of a clique is a vertex
+adjacent to every vertex of the clique. We often call a clique
+of order four, five or six a \emph{four}, \emph{five} or \emph{six},
+respectively.
+
+We use Hall's theorem for finite lists. Distinct representatives
+can be chosen if each subfamily has union at least as large as
+the subfamily. To see this, induct on the number of lists.
+If a proper nonempty subfamily has equality, choose its
+representatives and delete them from all remaining lists.
+Apply induction again, adjoining the tight subfamily to check
+each required inequality. Otherwise choose any member of one list
+and delete it from the others.
+
+\section{Critical graphs and partitions}\label{sec:critical}
+Throughout Sections~\ref{sec:critical}--\ref{sec:census}, let $G$
+be a counterexample of minimum order to Theorem~\ref{main} with
+$k=9$. We may color \emph{any} smaller graph of maximum degree
+at most nine without a $K_9$. In particular, we may first
+delete some vertices and then put in new edges, provided we check
+both bounds. Also $\delta(G)\ge8$, by restoring a single vertex.
+
+A \emph{witness} on $X$ is a subgraph of $G[X]$ minimal under vertex
+and edge deletion among graphs that cannot be $4$-colored. Call
+any such minimal obstruction \emph{critical} (that is, $5$-critical). It need not be induced.
+The distinction between its edges and the edges of $G$ is important.
+
+\subsection{Separations in critical graphs}
+A critical graph $J$ has minimum degree four. It is connected and
+has no cut vertex, since colorings can be permuted to agree at one
+vertex. For disjoint sets write $e_J(A,B)$ for the number of edges
+between them. Every nontrivial cut satisfies
+\begin{equation}\label{cut}
+ e_J(A,V(J)\minus A)\ge4.
+\end{equation}
+Indeed color the shores separately. Each crossing edge forbids
+only six of the 24 permutations of four colors.
+
+\begin{lemma}[Separating pairs]\label{pair}
+At a separating pair $x,y$ of a critical graph there are just two
+shores besides the pair. The pair is nonadjacent. On the first side
+all $4$-colorings identify their colors, on the second all
+distinguish them. Adding $xy$ on the first or identifying $x,y$ on
+the second gives critical graphs. The two ends have no common
+neighbor on the second shore.
+\end{lemma}
+\begin{proof}
+A clique separator allows gluing. Otherwise each component with
+the pair allows equality or inequality or both. Two incompatible
+components suffice for failure, so minimality gives exactly two.
+On the equality side deletion of any old edge permits inequality
+by coloring the whole graph minus that edge. The dual argument
+on the other side gives equality. This last test excludes a common
+neighbor, since either of two parallel edges after identification
+could be spared. Deletion of the new edge on the first side is
+allowed by construction, and there are no isolated vertices.
+\end{proof}
+
+An \emph{Ore composition} reverses this operation. Delete an edge
+of one graph, split a vertex of another into two nonadjacent vertices
+partitioning its neighborhood into two nonempty parts, and match
+the two split vertices to the ends of the deleted edge. A graph
+built from $K_5$ by these compositions is \emph{Ore}. Such a graph
+cannot be $4$-colored, by induction using the incompatible demands
+at the two ends. Write
+\[
+  \rho(J)=9|V(J)|-4|E(J)|.
+\]
+In a composition, add the two potentials and subtract five. Ore
+graphs therefore have potential five. We prove in Appendix~\ref{sec:density}
+the following density estimate of Kostochka and Yancey~\cite[Theorem~6]{KY}.
+\begin{equation}\label{density}
+ J\text{ critical and non-Ore}\quad\Longrightarrow\quad \rho(J)\le2 .
+\end{equation}
+
+For $\Delta(J)\le5$, call vertices of degree four \emph{low} and
+those of degree five \emph{high}. Then $\rho$ is the number of lows
+minus the number of highs. In Lemma~\ref{pair} each end has at
+least three neighbors on the first shore, since otherwise it can
+be recolored alone. By \eqref{cut} both ends have exactly three
+there and two on the other shore, and both are high. The children
+again have maximum degree at most five. A triangle of lows with
+two common nonadjacent neighbors $x,y$ is called a \emph{terminal
+triangle}, with \emph{tips} $x,y$. Its tips form a separating pair, since a
+critical graph on those five alone would be complete. The triangle forces equal
+colors,
+so we can remove it and identify the tips by Lemma~\ref{pair}, obtaining a low. This
+removes four vertices and nine edges, preserving $\rho$.
+
+\subsection{A minimum partial partition}
+Consider disjoint sides $X,Y$ containing no five. Vertices on neither
+side are \emph{vacant}. A \emph{counted tree} is made from disjoint
+fours, each extendible to a five in $G$, by connecting them by single
+edges in a tree pattern, with no further edges. A single such four
+counts. Let $t(S)$ be the number of components of $G[S]$ of this
+form. Minimize
+\begin{equation}\label{cost}
+ f(X)+f(Y)+5|V(G)\minus(X\cup Y)|,\qquad
+ f(S)=|E(G[S])|+t(S).
+\end{equation}
+Call a pair attaining this minimum \emph{primary}. Write
+$g_S(v)=f(S)-f(S-v)$. A \emph{release} on $S$ has $g_S(v)=5$.
+This is a property of the whole side.
+
+\begin{lemma}[Saturation]\label{saturated}
+In a primary pair every vacancy sees at least four vertices on
+each side. At four they form a clique. If the vacancy can be filled on a side without creating a
+$K_5$, it has exactly five neighbors there. The insertion neither
+meets nor creates a counted component.
+Every deletion saves at most five. At equality its vertex has
+five side neighbors and an opposite four.
+In every witness the maximum degree is at most five, every high
+is a release, and every omitted side edge with both ends in the
+witness has two releasable low ends.
+\end{lemma}
+\begin{proof}
+A feasible insertion must cost at least five. It creates at most one
+counted tree. If it creates one at degree $d$, at least $d-3$ old
+trees are consumed, one on each bridge out of the new vertex.
+Thus the gain in that case is at most four. The degree cap now
+proves the insertion statements, since a blocked insertion makes a
+five. Reverse an equality deletion to obtain the rest of the first
+assertions.
+
+Let $W=V(J)\subseteq S$. No counted tree contains $J$, since it
+is $4$-colorable. For $v\in W$, the connected graph $J-v$ lies
+in one component of $S-v$. If counted, this component costs at most
+one unit, and every other component newly counted costs an extra
+edge at $v$. So $g_S(v)\ge d_J(v)-1$. Even six contacts are impossible,
+since equality at five would give side degree five. A single node
+containing $J-v$ forces a five. Otherwise take the end nodes of the
+smallest subtree spanning $J-v$. Each contains all four vertices of
+its node in $J-v$ by minimum degree three there and the single exit.
+At least three in each must see $v$, again impossible.
+
+Thus the component containing $J-v$ is uncounted. Every edge from
+$v$ into it counts in full towards $g_S(v)$. Every other incident
+component contributes its number of contacts less at most one.
+This proves the assertions, including the one about omitted edges.
+\end{proof}
+
+In particular the neighbors $Q=N_Y(x)$ of a release $x\in X$
+form a four called its \emph{support}. An exchange of $x$ with
+$w\in Q$ replaces the two sides by $X-x+w$ and $Y-w+x$.
+The second side maps homomorphically to $Y$ by $x\mapsto w$ with
+all old vertices fixed. Thus any $4$-coloring of $Y$ survives.
+
+\subsection{Local facts about cliques}
+We collect the geometry used below. Appendix~\ref{sec:local}
+gives the proofs from minimum order. Call a vertex \emph{large}
+if it lies in a seven.
+\begin{enumerate}[label=\textup{G\arabic*},leftmargin=2.25em]
+\item\label{g:miss} A vertex missing two members of a clique sees at
+most three. Outsiders missing just one member of a clique of size
+at least five all miss the same member. This also holds for two
+adjacent outsiders at a four.
+\item\label{g:tri} An eight has at most one contact from any outsider.
+A triangle has at most five common neighbors.
+\item\label{g:large} Every five through a large vertex lies in a seven.
+Intersecting sevens lie together in at most eight vertices, in a
+clique or a clique minus one edge. A seven and a five cannot meet
+in exactly one, two or three vertices.
+\item\label{g:tip} If a four has two nonadjacent completions,
+no edge from a completion to the four belongs to a second five
+whose three additional vertices are outside this six-vertex set.
+\item\label{g:wing} For a five and six meeting in an edge, the
+ends are true twins (equal closed neighborhoods). The two wings
+are anticomplete, and their one common neighbor outside the
+wings sees at most one wing vertex. At intersection three, in the
+nonlarge case, the wings are anticomplete. The six exterior contacts
+of the central triangle are distinct and miss both wings.
+\end{enumerate}
+
+\section{Filling a partition}\label{sec:vacancy}
+The point of paying for trees is that a blocked insertion can be
+turned into another vacancy without increasing the cost. We need
+some control over \emph{which} vertex becomes vacant.
+
+\subsection{Turning a five}
+In a five $F$ call $u$ \emph{permitted} if every vertex outside
+$F$ seeing $F-u$ also sees $u$. By G1 at most one member fails.
+Permission transfers between fives through $u$ whose union is a
+clique. Indeed a counterexample to permission sees four in the
+union and must miss just $u$.
+
+Let $x$ be vacant, $S$ a side, and suppose $L=S+x$ contains a five.
+Call a deletion of $u\ne x$ a \emph{turn} if $L-u$ is five-free,
+$f(L-u)=f(S)$ and $u$ is permitted in every five of $L$.
+
+\begin{lemma}[Turning rule]\label{turn}
+For any five $F\subseteq L$ one of the following holds.
+\begin{enumerate}
+\item $F$ is unique and $g_L(x)\le4$. Every permitted member
+of $F-x$ gives a turn. No other four on $S$ meets $F-x$.
+\item There is a turn with $u\in F-x$ and $g_L(x)=g_L(u)=5$.
+Each end, when vacant, has five neighbors on the changing side
+and a four on the unchanged side.
+\end{enumerate}
+In either case $x$ completes every extendible four on $S$ containing
+the departing vertex. In the first case equal cost holds even for
+a departure failing permission.
+\end{lemma}
+\begin{proof}
+First let $F$ be unique. For each $v\in F$, feasibility and
+minimality give $g_L(v)\le g_L(x)\le d_S(x)\le5$. Inspect the
+components of $L-F$ touching $F$. A counted tree attached once
+contributes zero to every deletion. Call the other components
+exceptional. Start the calculation of $g_L(v)$ at four. Add the
+contacts from $v$ to exceptional components, subtract one per
+counted component detached entirely at $v$, and finally subtract
+one if the component of $F-v$ is counted after deletion. The last
+subtraction occurs precisely if all remaining attachments are
+counted trees attached once, since $F-v$ must then be one node.
+
+Each incident exceptional component contributes at least one before
+the last subtraction. If a vertex incident with one saves at most
+four, the last subtraction must occur. Hence there is just one
+exceptional component, either uncounted and attached once or counted
+and attached twice. In both cases all five deletions save four.
+With no exceptional component they save three. In these cases a
+distinct overlapping four on $S$ would need at least three contacts
+from a single component, impossible. Otherwise precisely the vertices
+incident with exceptions save five. Each has degree five in $L$,
+by making it vacant and using the opposite lower bound four.
+There must be another such vertex besides $x$, since one exceptional
+edge at $x$ alone gives the ordinary case just considered.
+
+If several fives occur, $N_S(x)$ is a five minus one edge. Deleting
+any of the four common vertices restores feasibility. Their five
+contacts lie after deletion in a component with overlapping fours,
+which cannot be counted. Every other counted component lost from
+the saving consumes an extra edge. Thus deletion saves at least five at all four vertices.
+It saves at most $g_L(x)\le5$ by minimality. Making each vacant
+now bounds its degree in $L$ by five.
+
+In either cost-five case a departure $u$ as above is permitted.
+An outsider seeing $F-u$ but missing $u$ sees $x$, and cannot be
+on $S$ by feasibility after deletion. It belongs to the opposite
+four of $x$. Now $F-u$ has two nonadjacent completions, and the
+edge from $x$ to the outsider lies in a second five with three
+new vertices, contrary to G4.
+
+Finally let $R$ be an extendible four through $u$ on $S$. In the
+multiple case all neighbors of $u$ in $L$ lie in the six and $x$
+sees them all except itself. In the cost-five unique case $R$
+uses at least three members of $F$, since $u$ has only one exit.
+At exactly three, all three meet the same exceptional component
+and hence can be made vacant at cost five. Unless $x$ itself
+completes $R$, its completion is across, since one of the three
+can be vacated and then has no spare incidence. The three opposite
+fours meet at this completion and so coincide by the first case
+(applied on the unchanged side at four contacts). The three vertices
+then have six common neighbors, four across and two in $F$,
+contrary to G2.
+\end{proof}
+
+In particular a support meets no other four on its side. Swapping
+a release $x$ with $w$ in its support gives another primary pair
+exactly when $X-x+w$ is five-free. Vacate $x$, turn the opposite
+four at equal cost, then insert $w$. Lemma~\ref{saturated} applies
+to the last insertion. The reverse release has support $Q-w+x$.
+
+\subsection{Carriers}
+For every extendible four $Q$ put
+\[
+ D(Q)=Q\cup\{v:Q\subseteq N(v)\}.
+\]
+Call $D$ its \emph{carrier}, and write $U(D)$ for the vertices of
+$D$ seeing all the others. If $Q\subseteq S$, then $D\cap S=Q$.
+Thus represented carriers on each side form an antichain, all
+four occupants belong to $U(D)$, and $5\le |D|\le8$ by G2.
+A policy specifies which represented carriers to record, with sides
+distinguished. The family of their supersets on each side will be
+called the upper set. Its minimal members recover the records.
+
+At a turn, every affected four replaces the departing vertex by the
+vacancy. The replacement carrier is contained in the old one by
+permission. If the old carrier was a clique it stays unchanged.
+Thus when recording everything, a turn preserves recorded clique
+carriers and can only enlarge the upper set.
+
+\begin{lemma}[Filling]\label{filling}
+A filled primary pair exists. More generally suppose one vacancy
+is allowed to move and that throughout the search each activated
+four and its replacement are recorded. One can fill this vacancy
+while retaining the recorded clique carriers and enlarging the
+upper set weakly.
+\end{lemma}
+\begin{proof}
+Leave any other vacancies untouched. Among primary positions with
+one moving vacancy subject to the two retention requirements,
+maximize the size of the upper set. All turns now preserve the
+records exactly. Feasible insertion preserves old represented fours
+and ends the search.
+
+Let $H$ consist of all vertices that can be vacant by turns from
+the maximizing position. For each side $S$, group them by the set
+of records on $S$ containing them, called their \emph{key} there.
+At a vacancy a nonempty key means exactly that insertion makes a
+five. At each turn the exchanged vertices have identical keys on
+the changing side, since each record keeps four occupants. Thus the
+number of occupants in each group on its defining side is constant.
+Every member of a nonempty-key group belongs to $U(D)$ for each
+carrier $D$ in its key. Indeed make it vacant and turn it into
+that side. There it is an occupant.
+
+For the count below, inside and outside always refer to the
+side defining the group. Outside includes the moving vacancy.
+A member is \emph{shared} if both keys are nonempty. When vacant
+it completes two disjoint fours. Hence it is not large by G3
+(the two sevens would need nine places). For a group containing
+such a member, $|U(D)|\le6$. At most two members are off the
+defining side, as four places are already occupied.
+
+\emph{In a group consisting of shared vertices, at least as many
+members are on the defining side as off it.} If there are fewer
+than three on it, make a member vacant. The first alternative of
+Lemma~\ref{turn} would give at least three occupants, so both
+ends of a turn are tight as in its second alternative. A further
+member off the side lies across and sees the exchange five, by
+universality. The opposite fours of the two ends contain it,
+hence coincide. The exchange five plus this member and the
+opposite four plus the two ends are sixes meeting in three vertices,
+contrary to G2. At least one occupant exists by the turn itself.
+
+If no filling is possible all members of $H$ are shared. Sum the
+italicized inequality over both sides. Every placed member counts
+once on each side of the inequality, and the vacancy counts twice
+off. This contradiction proves the assertion. Recording everything
+and repeating fills all vacancies.
+\end{proof}
+
+\subsection{The choice of records}
+In a filled primary pair maximize the number of represented
+six-vertex carriers that are cliques. Omit a five on one side exactly
+when its union with such a six on the other has size at most eight.
+Freeze this policy. Keeping all initial recorded clique carriers,
+maximize the upper set by cardinality. Fix the resulting records and
+consider all filled primary pairs with these records. The supporting
+sixes persist and their number cannot grow, so the omission test
+can always be read in the current partition.
+
+A release $x$ is \emph{clear} if it belongs to no recorded four
+on its own side $X$. Its opposite carrier $D=D(Q)$ is recorded.
+Indeed if omitted, the supporting six and $D$ fit into the eight
+places used by their disjoint occupied fours. Thus $x$ lies in
+the supporting four, impossible.
+
+Delete a clear release. All records survive. In the one-vacancy
+maximization of Lemma~\ref{filling}, activated fours and their
+replacements cannot be omitted. The two occupied fours before
+the turn already exhaust the eight places, with no room for the
+vacancy in the activated five. For a replacement the same argument
+uses the old four contained in its five. A strict improvement
+would therefore survive filling, contradicting the full maximum.
+Consequently the deletion itself is a maximum. In particular $x$
+is universal in $D$, or equivalently is permitted in $Q+x$.
+
+\subsection{Exchange partners}
+Read the records in any one reference partition. A vertex with just
+one record, say $D$ on $Y$, is a \emph{player} of row $(X,D)$ if
+it belongs to $U(D)$ and is permitted in a five inside $D$ containing
+it. Each clear release $x$ is a player. On $Y$ every record containing
+it must use $Q$, and on $X$ there is none. Conversely a release
+with this row name is clear. Every release, even if not clear, sees
+all of its opposite carrier. For if it is in a recorded four $A$,
+any completion $w$ of $A$ lies in $Q$. A completion of $Q$ missed
+by $x$ would lie outside $A$, giving G4 on the edge $xw$.
+
+\begin{lemma}[Private partners]\label{private}
+For a clear release $x$, each player $w\in Q$ in its row can
+replace it while keeping the records. Conversely every $w\in Q$
+permitted in $Q+x$ with $X-x+w$ five-free belongs to that row.
+\end{lemma}
+\begin{proof}
+A player is permitted by transfer since $Q+x$ is universal in $D$.
+If $w$ completes a four $R$ of $X-x$, this would give it another
+record unless the carrier of $R$ is omitted. In that case the
+supporting six across must contain $w$ in its four occupants, by
+the eight-place count. It is therefore $D$. But $x\in D$ would
+have to be in $R$, impossible.
+
+Conversely the swap is primary. The only opposite four affected
+is $Q$, and the replacement carrier equals $D$ by permission
+and universality of $x$. No own record breaks, so maximality
+fixes the records. In a swap preserving the records the two vertices
+have identical record memberships, since each record keeps four
+occupants. Thus $w$ has the correct name, is universal as an occupant,
+and passes the permission test.
+\end{proof}
+
+Let $p,q$ count the players of a row on $X,Y$ respectively.
+Let $\epsilon=1$ for a five in which all vertices are permitted,
+and zero otherwise. Restrict the family further by minimizing
+\[
+                 \sum_{\text{rows}} (p+1+\epsilon-q)_+ .
+\]
+The swaps just proved leave every term unchanged.
+
+\begin{lemma}[Supply]\label{supply}
+At a clear release the number $q$ of partners satisfies
+\[
+\begin{array}{c|cccc}
+ |D|&5&6&7&8\\\hline
+ q\text{ at least}&p+1+\epsilon&p+1&3&4 .
+\end{array}
+\qquad\text{Also}\qquad 1\le p\le |D|-4.
+\]
+\end{lemma}
+\begin{proof}
+For $|D|\ge7$ every insertion works. Otherwise a blocking five
+through $w\in Q$ meets $D$ again at $z$ by degree nine. It meets
+the six $Q+x+z$ precisely in $w,z$. By G5 these are twins.
+A further carrier vertex sees $z$, giving a seven through $Q+x$.
+A blocking five meets this seven in at most three places since
+$Q-w+x$ is unavailable, contrary to G3. At most one occupant
+fails permission. At size eight an outsider missing just $w$ in
+$Q+x$ sees $Q-w$, giving three universal vertices on nine, impossible.
+
+For $|D|\le6$, suppose $q\le p+\epsilon$. Delete $x$ and repeat
+the vacancy walk. Count only shared vertices. In any nonempty-key
+group with a member able to fill the other side, fix a carrier $D$
+in the key and use its own $p,q,\epsilon$. Write $i,o$ for the
+numbers of shared members on and off its defining side at the start.
+Then
+\begin{equation}\label{accounts}
+ i+q\ge3+\epsilon,\qquad o+p\le |U(D)|-4 .
+\end{equation}
+Indeed make that member vacant. The tight alternative is impossible
+because the other side is open. At least three occupants can turn,
+all four in the bonus case. The total occupancy of the group is
+constant. At the start each of its nonshared occupants is a player
+of this row. To see this, make it vacant and fill the other side.
+The records persist by maximality, and the reverse deletion is
+clear with that unique opposite record. For the second inequality
+the shared members outside and the private players on the release
+side use distinct universal places beyond the four occupants,
+including the original vacancy when applicable.
+
+The starting group has $i>o$ by \eqref{accounts}, since
+$i-o\ge 7-|U(D)|+\epsilon+p-q\ge1$. The vacancy
+is private. Summing over groups on both sides gives a group with
+$o>i$. By the proof of Lemma~\ref{filling} it has an opening.
+Its shared member $w$ gives $|U(D)|\le6$.
+
+When $|U(D)|=6$ all four occupants are reachable. Indeed vacate
+$w$. Its five across meets $U(D)$ in one or two vertices. At two,
+G5 implies that any outsider sees at most three of the six
+(the common extra neighbor sees at most one wing vertex, and
+the common edge has no other neighbors). At one, test permission
+of $z\ne w$ on a five of $U(D)$ containing both. An outsider
+missing just $z$ sees $w$, whose nine contacts are exhausted by
+the two cliques. It belongs to the opposite five, contradicting G4
+on its edge to $w$. Permission transfers inside $U(D)$. Thus at
+an opening all four occupants can turn except possibly $w$ itself,
+already reachable. Hence $i+q\ge4$.
+
+If $|U(D)|\le5$ then $o>i$ forces $o=1$ and $i=p=0$.
+If $|U(D)|=6$ use $o+p\le2$ and $i+q\ge4$. Either way
+$q\ge p+3+\epsilon$. Fill at this opening. A turn cannot move a
+private player on its release side since its key there is empty.
+Thus only the original row and the receiving row change their
+outside counts, by $-1$ and $+1$. Their total player counts are
+fixed. The first summand strictly decreases and the other stays
+zero, a contradiction.
+\end{proof}
+
+\section{Separation of supports}\label{sec:selection}
+Call an edge \emph{bare} if it belongs to no five. Every bare
+neighbor of a release lies on its own side. We shall prescribe sides
+for some vertices, always in pairs on opposite ends of a bare edge.
+Such a prescription, or \emph{hold}, protects itself. Neither end
+can ever release while the prescriptions are respected.
+
+\subsection{A second source of partners}
+Suppose $x$ releases on $X$, with support $Q$, and is in a recorded
+four $A$ on $X$. Take any completion $w$ of $A$. It lies in $Q$.
+The pair $x,w$ has mutual permission. For example, a vertex missing
+$w$ and completing $Q-w+x$ lies outside $A$, so G4 applied to
+the two tips at $Q-w+x$ excludes $A+w$. Interchange the roles
+for the other direction. The same argument makes $w$ universal
+in $D(A)$ and $x$ universal in $D(Q)$.
+
+\smallskip\noindent\emph{Insertion.}
+In fact $w$ can enter $X-x$. Suppose it completes a four $S$ there.
+Counting neighbors of $w$ gives $|S\cap A|\ge2$. At three the
+extra vertex of $S$ misses $x$ and G4 at $A-x+w$ excludes $Q+x$.
+At two, delete one common vertex $u$ on $X$. The two remaining
+triangles meet at the other common vertex. Their component cannot
+be counted, for triangles meeting in a counted tree lie in a single
+node. So five contacts count in full and $u$ releases. Both common
+vertices thus complete $Q$ by rigidity at $w$. This gives a seven.
+For a large $w$, G3 puts $A+w$ and $Q+x$ in sevens confined to
+$A\cup Q$, and every five through $w$ stays there, impossible for
+$S+w$.
+
+\smallskip\noindent\emph{Simultaneous replacement.}
+Suppose that $x$ is large or has a bare neighbor on $X$.
+In the large case confinement makes $A$ unique. Otherwise any
+other extendible four $B$ on $X$ through $x$ meets $A$ in three
+vertices, since the bare neighbor uses the fifth place. Let $z$
+complete $B$. If $w$ fails to complete $B$, then in the five
+$(A\cap B)+w+z$ the vertex $w$ fails permission. By G1, $z$
+completes $A$. But the six $A+w+z$ meets $Q+x$ in a triangle
+and the extra member of $B$ sees four of that six, contrary to G5
+(an outsider seeing a center sees nothing else in the union).
+Thus every affected four can use $w$. Mutual permission preserves
+both carriers exactly, as it does at every such four. On the other
+side only $Q$ is affected. Maximality preserves the records.
+
+\subsection{Indices}
+Give nonplayers their complete lists of record memberships as index.
+Give players their row name, with one refinement. In a clique six
+$D$ containing no large vertex, look for a triangle $C=D\cap L$
+with $L$ a five. If found, distinguish $C$ from $D\minus C$.
+This division is independent of the choice up to interchanging
+the parts. Indeed a second such triangle meeting $C$ cannot use
+a five extending outside $D\cup L$, by G5 at the common center.
+The wings are anticomplete, so the triangles agree. No member of
+$C$ sees a triangle outside $D$, by the same description.
+Here and below a large member of a six implies all are large by
+G3 and the clique intersections in Appendix~\ref{sec:local}.
+
+For the exchange just constructed, the two vertices have identical
+memberships. If $D(Q)$ is recorded they are nonplayers, so the
+row score stays unchanged. If omitted, $x$ is nonlarge by G3 and a backing clique six $K$
+contains the four on $X$ through $x$ and two members of $Q$.
+These two with $x$ form its center at $Q+x$. Indeed the two
+occupied fours exhaust the eight places. G5 excludes another own
+four through $x$ (the wings miss one another and no outside
+neighbor can help). Thus $K$ is the only record of $x$, and
+the two partners have the same record by replacement. All three
+are players there by mutual permission at $A+w$ and transfer.
+They form one index, with just $x$ on $X$. In either case the
+swap stays in our minimizing family.
+
+\begin{lemma}[Room]\label{room}
+If $x$ releases and has a bare neighbor that releases, there is a pool $R$ of
+partners opposite, with indices in a set $I$ also covering $x$,
+such that, for $P$ all vertices here indexed in $I$,
+\[
+                    |P|+|I|\le |R|+1.
+\]
+The same assertion holds without the bare neighbor for a clear
+or large release.
+\end{lemma}
+\begin{proof}
+For clear $x$ take its row, using both indices if split.
+Lemma~\ref{supply} suffices. For the omitted case above take the
+central triple. Otherwise use the one nonplayer index and take
+all completions of $A$. Every member of $P$ completes $Q$.
+
+For large $x$, the two sevens miss at most one edge in their union, giving at least three
+completions of $A$. If all four of $A$ complete $Q$, all four
+of $Q$ complete $A$. For nonlarge $x$ with bare neighbor $b$,
+suppose $z\ne x$ also completes $Q$. Then $Q+x+z$ is a six.
+If $z\notin A$, G5 makes $x,w$ twins. Then $b$ sees $w$,
+so its support is $Q$, contradicting bareness. Thus all completions
+of $Q$ lie in $A$, and a third gives a seven. There is no second
+completion of $A$ either. It would see $w$ by universality, giving
+two sixes meeting in four, hence a seven by Appendix~\ref{sec:local}.
+Thus $A+w$ would be omitted against the represented six, impossible.
+\end{proof}
+
+\subsection{Choosing the prescribed vertices}
+For each index keep the difference $d_i$ of holds on the two
+sides between $-1$ and $1$. Require at least one position to respect
+them. A conflict is a bare edge whose ends either release together
+on a side or each release clearly on that side in possibly different
+respecting positions. Both ends are unheld. Conflicts only disappear
+as holds accumulate.
+
+We may prescribe opposite sides to the ends in either order whenever
+the new differences are allowed. Start where the end $x$ to be sent
+across releases. Its bare neighbor is here. If the pool of
+Lemma~\ref{room} were all held, after prescription the other side
+would have at least $|R|+1$ holds in $I$ against at most $|P|-1$
+here. This exceeds the permitted difference $|I|$. So exchange
+with an unheld partner.
+
+Call holds safe if all remaining conflicts have neutral indices
+($d_i=0$) at both ends. Take a largest safe set $H$, starting
+with none. If a conflict remains, take a largest feasible extension
+$M$ satisfying
+\[
+              d(M)=d(H)+e_i-e_j
+\]
+for some two indices neutral at $H$, possibly equal. Prescribing
+that conflict shows $|M|>|H|$. Any conflict at $M$ was present
+at $H$. If an end has index $i$, prescribe it negative and the
+other positive. This simply replaces $i$ by the other index,
+contradicting maximality. Similarly for $j$. Thus $M$ is safe,
+also impossible. Fix the resulting conflict-free family. We call
+its members \emph{selected partitions}.
+
+\begin{lemma}[Separation]\label{sep}
+On either side adjacent releases have the same support. Releases
+with one support form a clique, called a \emph{group}. Distinct
+members of the same group are called \emph{mates}. If one is
+high in a witness, the whole group belongs to that witness.
+For distinct vertices that can release clearly on this side,
+even in different positions, adjacency is equivalent to having
+the same opposite carrier.
+\end{lemma}
+\begin{proof}
+An edge of releases belongs to a five, which must meet the other
+side. Rigidity identifies the supports. The converse follows from
+universality. A high uses every side edge.
+
+For clear releases with different carriers, each support misses the
+entire other carrier by rigidity, since both records are represented
+throughout. If adjacent, take a five on the edge. The opposite
+occupants of the five in the two positions are disjoint nonempty
+subsets of the three remaining places. One is a singleton $u$.
+The four here must be omitted by clearness, so its backing six
+has opposite four containing $u$, necessarily the support. Hence
+that carrier has at most three vertices outside the five. But its
+four occupants in the other position all lie outside. Again equality
+of carriers gives adjacency by universality.
+\end{proof}
+
+\subsection{Trials}
+A \emph{trial} swaps a clear or large release with one of its
+unheld partners just constructed. For $p$ clear releases of one
+group we have at least $p-1$ common trials, at least $p$ at
+order five. Indeed held partners number at most $|P|-p+|I|$.
+If a group of $p$ releases has a large nonclear member $x$,
+let $A$ be a recorded four containing $x$ on its side. All group
+members belong to $A$ by confinement. They share its two records
+and index, as one sees by exchanging each separately with the same
+completion of $A$. Again there are at least $p-1$ common trials.
+In either case the $p$ releases under consideration and any
+chosen common unheld partners form
+a \emph{domain}. Its members are universal in the opposite carrier.
+Whenever one is a release here and another is across, they still
+admit the trial. For players read the same row. For the large case
+read the same two records, whose four occupants on each recorded
+side determine the current fours. These statements hold also for
+subsets of a domain.
+
+\section{The first return to a critical subgraph}\label{sec:walk}
+In a selected partition $(X,Y)$ fix the part $X$.
+We continue to use $X$ for the first part as the partition changes.
+Thus \emph{here} means in $X$ and \emph{opposite} means in $Y$.
+Call the nonreleases in $X$ \emph{fixed}.
+A \emph{detachable four} in a witness $J$ is a split shore of
+four interior vertices at a separating pair, called its endpoints.
+Its four edges to the ends force all six internal edges and all
+four vertices low. A \emph{move} is a trial $x\to w$ for which
+\begin{itemize}
+\item $x$ is high in a witness $J$ on $W$ and has a release mate
+$a$ in its group, and
+\item $x$ is no endpoint of a detachable four in $J$, or $|W|=9$.
+\end{itemize}
+
+\subsection{Counted trees}
+For $t>0$ vertices in a counted tree the internal degree sum is
+at most $4t-4$, at most $4t-6$ for $t\ge5$, and at most $4t-8$
+for $t\ge9$ or when some vertex has five internal neighbors.
+Indeed split at a bridge separating the vertices. Only two incidences
+cross. In the last case we may put at least five vertices on one
+side (at a vertex of degree five cut off one incident branch
+leaving four neighbors). Inside a single node count directly.
+Compare throughout with the critical lower bound
+\[
+                2\sum d_J\ge9|W|-5.
+\]
+
+If a counted component of $X-v$ contains a release $y$ of $X$,
+it has at least two contacts to $v$. Of the five edges at $y$,
+three stay in its node. Each other edge except possibly $yv$ goes
+to a separate branch which must touch $v$, else the branch would
+be counted in $X-y$ and obstruct release.
+
+Finally, let $x,v\in W$. A common neighbor $u$ in $W$ lying in
+a counted component of $X-x-v$ releases. Its contacts $x,v$
+count in full on deletion, by saturation. So do its three node
+mates. Otherwise the remaining triangle lies in a counted component
+of $X-u$. Its completing vertex cannot be $x$ or $v$, since that
+component misses $W-u$, and the original tree has no second four
+at this triangle.
+
+\subsection{The trial test}
+In either direction of a trial, every extendible four on the
+source side through the departing vertex contains every same-side
+completion of its support. For a clear release the four is omitted
+and the backing six is the support carrier, by the eight-place
+argument in Lemma~\ref{sep}. For a large one use confinement.
+
+\begin{lemma}\label{trial}
+For any trial $x\to w$ and \emph{any} witness on $W$,
+\[
+              v\in W-x,\quad wv\in E(G)\ \Longrightarrow\
+              xv\in E(G).
+\]
+\end{lemma}
+\begin{proof}
+Suppose $x$ misses $v$. Then $v$ is fixed and low, since a release
+seeing $w$ shares the support of $x$. In $X'=X-x+w$ it has the
+four witness contacts and $w$. We pay for every counted component
+of $X'-v$ touching $v$ by another distinct contact.
+
+If the component misses $w$, use the component itself. Otherwise
+$w$ has four neighbors left, so use its one branch off its own
+node. The branch touches $v$ by reverse release. Either choice
+gives a counted component $C$ of $X-x-v$. If $x\in W$, no common
+witness vertex seeing $x,v$ lies in $C$. It would release and see
+$w$, and complete the reverse support. In the branch case the
+preceding four observation puts it in the root node, impossible.
+
+Thus $C$ misses $W$. Indeed if $x\notin W$ a meeting puts all
+$W-v$ there by connectivity, too many incidences since $|W|\ge6$.
+Otherwise $v$ is low, so $x,v$ cannot separate. Putting all
+$t=|W|-2$ remaining vertices there requires $r=d_J(x)+4$
+distinct contacts, so $t\ge r$. The internal sum is at most
+$4t-6$ if $r=8$, at most $4t-8$ if $r=9$. Adding $2r$ violates
+the critical lower bound in both cases.
+
+This pays every loss. Thus $v$ releases after the trial, so shares
+the reverse support of $w$ and sees $x$, a contradiction.
+\end{proof}
+
+\subsection{Persistence}
+\begin{lemma}\label{persist}
+A move preserves every other release. The fixed set can only shrink.
+\end{lemma}
+\begin{proof}
+Any other release $v$ sees $x$ exactly when it sees $w$, so keeps
+degree five. We first show that a counted component of $X-x-v$
+touching $x$ contains every release mate of $x$ except $v$.
+
+It meets $W$, since $x$ uses every edge. If $v\notin W$, it
+contains $W-x$, impossible by the $4t-6$ bound. Otherwise it
+contains $W-x-v$ or cuts off a proper shore. In the latter case
+$x,v$ are nonadjacent highs. A common contact on the shore would
+release, impossible by separation. Thus on the edge shore the
+six contacts require $t\ge6$ vertices. Restoring the edge gives
+a critical graph with degree sum at most $(4t-6)+14$, impossible.
+On the split shore the four contacts and minimum degree four force
+$t=4$ by the same tree bound. Our move therefore has order nine.
+The three vertices on the other shore see both ends and cannot
+release. This proves the assertion.
+
+If $v$ ceases to release, a counted component of $X'-v$ touches
+it. If it contains $w$, then $v$ misses $w$, else $v$ completes
+the reverse support and must lie in the root four. Thus there
+are two separate branches at $w$. Both touch $v$ by reverse
+release and then $x$ by the old release of $v$. Both must contain
+$a$, impossible.
+
+If the component misses $w$, it touches $x$ by the old release of
+$v$. Every mate sees $w$, so $v$ is the only mate. Now $xv$ is
+a witness edge, so the component contains all $t=|W|-2$ remaining
+vertices. No common contact is possible since it would release and
+see $w$. Every remaining high misses both for the same reason.
+Write $r=d_J(x)+d_J(v)-2\in\{7,8\}$. Then $t\ge r$.
+With an interior high the degree sum is at most $4t-8+2r+2$,
+and without one at most $4t+r+2$. Both are too small.
+\end{proof}
+
+\subsection{The first return}
+A \emph{sink} is a mutually reachable class of positions with no
+move leaving it. A finite directed graph always reaches one, since
+contracting these classes gives an acyclic graph. In a sink the
+fixed set is constant by Lemma~\ref{persist}.
+
+\begin{lemma}[First return]\label{return}
+In a sink make a move $x\to w$ from $J$. Write $A=W-x$ and
+let $L$ comprise the releasing lows of $J$. Choose any releasing members
+of its trial domain now here that see the stationary mate $a$
+(or are $a$). At some later position, possibly immediately,
+there is a witness $K$ meeting $A$ while $A$ is still present,
+$x$ absent and all chosen members still able to try $x$.
+For $S=A\cap V(K)$,
+\begin{equation}\label{returncut}
+ e_K(S,V(K)\minus S)\le |L\cap S|+|N_J(x)\cap S|.
+\end{equation}
+If $J$ is induced the left hand side is at least four.
+\end{lemma}
+\begin{proof}
+Follow a path back. Stop just before a move removes a member of
+$A$ or a chosen member, or restores $x$. The authorizing witness
+meets $A$. In the last two cases its departing high sees $a$
+or equals it, by group separation (for restoration both supports
+contain $x$). The chosen members still release, since the fixed set is constant.
+Domain trials persist.
+
+For $v\in S$ that releases there are just five places. For fixed
+$v$ there are only four places in $A\cup V(K)$. Indeed $K-v$
+lies in an uncounted component after deletion, and $A-v$ is
+connected since a low cannot be in a separating pair of $J$.
+It contains $a$, so if in a different counted component it costs
+at least two contacts, giving a fifth saving. Thus all old edges
+except possibly the one to $x$ still use places. Summation proves
+\eqref{returncut}. If $J$ is induced, $A$ is $4$-colorable,
+so \eqref{cut} applies.
+\end{proof}
+
+\section{Critical Ore subgraphs}\label{sec:ore}
+Fix a position in a sink. We first consider the case in which a
+release with a mate is neither large nor clear.
+
+\begin{lemma}[Blocked member]\label{block}
+If a nonlarge nonclear release $x$ has a mate $a$, the support
+carrier is the six $D=Q+x+a$. The group is just $x,a$. There
+is a twin $w\in Q$ of $x$, and a triangle $T$ outside $D$ with
+$T+x+w$ a five. If $x$ is high, $T$ consists of fixed lows of
+the witness.
+\end{lemma}
+\begin{proof}
+Take a recorded four $A$ through $x$ and its completion $w$.
+The six $Q+x+a$ excludes $a\in A$ by exactly the omission argument
+of Lemma~\ref{room}. Thus G5 gives twins at $x,w$, triangle
+$T=A-x$, and one further common neighbor $p$. No other completion
+of $Q$ is possible. It must see $x$, yet the triangle misses the
+other wing and $p$ sees at most one of it. So no member of $T$
+releases. At a high all three belong to the witness and all their
+mutual edges are used.
+\end{proof}
+Call such a member \emph{blocked}. We also need one observation
+about fixed vertices. If $v$ is fixed in a witness on $W$, every
+side edge $vz$ leaving $W$ goes to a counted component of $X-v$
+with that single contact to $v$. Otherwise, in addition to its four
+witness edges, $v$ saves at least one by the calculation in
+Lemma~\ref{saturated}. Such a $z$ cannot lie in \emph{any} witness
+here, by connectivity and the uncounted remainder in that lemma.
+
+\subsection{Peeling an Ore witness}
+The highs induce disjoint cliques by separation. An Ore
+witness other than a five has a terminal triangle. To see this, argue by
+induction. In the last composition
+the two ends are high and become low on restoring the deleted
+edge. Thus the edge child still has clustered highs. If it is a
+five we are done. Otherwise induct in that child. Its terminal
+triangle survives unless it contains an end. Then it contains
+both, since they are adjacent lows there and both tips are high.
+But now the two nonadjacent tips both see a new high, impossible.
+
+Peel the triangle as in Section~\ref{sec:critical}. The smaller
+critical graph is Ore by \eqref{density} and its highs are still
+clustered. Hence we can build the witness from a five by successive
+splits of lows into two high tips, each receiving two old contacts
+and the new triangle. The following observations follow by induction on the number of splits.
+\begin{itemize}
+\item The lows induce disjoint cliques. Above order five every
+low sees a high.
+\item Adjacent highs have at most one common neighbor. At the
+birth of the younger high only its other inherited contact can
+be common. Later splits cannot increase the number.
+\item An isolated high among the highs has a terminal triangle
+and an adjacent pair as its other neighbors. At birth those two
+were low neighbors of the same low. Splitting any neighbor
+would leave a high neighbor permanently.
+\end{itemize}
+
+A releasing low sees one entire high component and no other highs.
+Call a low with this property eligible. Eligibility descends through
+a peel, since no triangle member qualifies and the remaining
+old highs keep their adjacencies to one another and to that low.
+In an Ore witness on nine vertices the four vertices outside
+the terminal triangle and tips induce a $K_4$, which we call
+the \emph{body}. Its vertices split into two pairs, one adjacent
+to each tip. In an Ore witness on more than nine vertices there
+is at most one eligible low.
+It suffices to check the first split of a nine. If the triangle is split, its
+vertex sees both old tips. If the two
+nonadjacent highs went to the same new tip, clustering would fail. Each remaining
+triangle vertex would then still see the two old tips, and no
+body vertex sees a new tip. Neither kind is eligible. If a body vertex
+is split, any eligible low descended from the body. It sees a new
+tip and its old high, so those highs are adjacent. There is just
+one such edge and at most one common neighbor. In particular
+a witness of this last kind is induced by Lemma~\ref{saturated}.
+
+\subsection{Terminal triangles}
+Let $O_5$ be the Ore composition of two copies of $K_5$ in
+which the split vertex sends two edges to each end of the deleted
+edge. See Figure~\ref{fig:nine}. Call a witness a \emph{quiet nine}
+if it is isomorphic to $O_5$ and none of its vertices of degree
+four is a release.
+
+\begin{proposition}\label{orequiet}
+Every Ore witness in a sink is a quiet nine.
+\end{proposition}
+\begin{proof}
+Let $J$ be an Ore witness on $W$ which is not a quiet nine. A part contains no
+$K_5$, and by the preceding
+argument an Ore witness of order nine is isomorphic to $O_5$.
+
+Let $T$ be the terminal triangle in the last split, with tips $x,y$. If $|W|>9$, orient it
+so $x$ sees a high $a$, possible since the merged low saw a high.
+If $|W|=9$, let $a$ be a releasing body vertex and $x$ its adjacent tip. Only
+the pair seeing $x$ can then release, since the
+body is complete. The nine too is induced, since extra edges need
+two releasing lows.
+
+A clear or large $x$ has a trial by the group count unless $a$
+is blocked. Then $D=Q+x+a$ is a six. The twin $z$ of $a$ cannot
+enter for $x$, since it completes the recorded four of $a$.
+Each of $x,a,z$ sees an outside triangle. Thus if the index splits,
+the other three places are the center. All partners have one
+index and outnumber the players here by Lemma~\ref{supply}.
+Since $x$ is unheld, at least one is free.
+
+This trial $x\to w$ is a move. If $|W|>9$, then $x$ cannot be a detachable
+endpoint. Its triangle neighbors see both tips and one other
+neighbor is high. Since $w$ cannot complete $T+y$, it misses
+some $t\in T$. In Lemma~\ref{return} take just $w$, write $A=W-x$
+and let $K$ return. The reverse trial excludes $t$ from $K$ by
+Lemma~\ref{trial}. All of $T$ is fixed since it sees two nonadjacent
+highs. Neither other member can afford to lose $t$ by the capacity
+bound. Then $y$ loses three neighbors and cannot occur.
+
+For $|W|>9$ the cut bound \eqref{returncut} reads $4\le1+2$.
+For $|W|=9$ the opposite body pair is fixed and disappears with $y$.
+Each remaining vertex has at most one neighbor in the overlap and
+two places outside. Thus $K$ cannot meet $A$.
+
+Hence every such $x$ is blocked. Its recorded triangle is $T$,
+since $a$ is outside it and the fifth neighbor misses $T$.
+
+\smallskip\noindent\emph{The two obstructions.}
+Use Lemma~\ref{block} with twin $w$ and write $p$ for the other
+neighbor of $x$ besides $T,a$ in the witness. Two configurations
+are impossible.
+\begin{enumerate}
+\item If $a$ is also a blocked terminal tip with mate $x$, it
+cannot see $p$. Its twin is another member of $Q$, different
+from $w$ since $a$ misses $T$. Then $p$ sees two members of
+$D\minus\{x,w\}$, contrary to G5.
+\item No neighbor $z$ of $y$ outside $T$ in the witness sees
+both $a,p$. Indeed take $U=D\cup T+p$. The eight members apart
+from the twins are their common neighbors. Delete $U,y,z$.
+Prescribe two disjoint equal-color pairs between $T$ and
+$D\minus\{x,w,a\}$, giving the two pairs different colors.
+As in Appendix~\ref{sec:local} use two joined new vertices.
+Each costs at most $4+4+1$ since the triangle members also lose
+$y$. Restore $y$ with $z$ and one triangle vertex blank, then
+$z$ with $a,p$ blank. Finish the common neighbors greedily with
+both twins blank. Two repetitions leave two colors for the twins.
+\end{enumerate}
+
+For $|W|=9$ either neighbor of $y$ in the body gives the second
+configuration. For $|W|>9$ undo the last split, calling the merged
+low $q$. Now $a$ is isolated among the remaining highs. Any high
+neighbor would have seen $x$ by clustering, but $a$ was its
+only high neighbor. The lows $q,p$ are adjacent. Any common
+neighbor of $q,a$ other than $p$ is low, hence sees $p$, and
+must go to $y$, the second configuration. If $q$ lies in the
+terminal triangle of $a$ we have such a neighbor. Otherwise
+its partner in the adjacent pair works unless it is $p$ itself.
+Then the triangle of $a$ survives and $a$ is a terminal tip with
+high neighbor $x$. Applying the same argument to $a$ gives
+the first configuration.
+\end{proof}
+Neither tip of a quiet nine has a release mate, since it uses all
+five of its edges on its own side.
+
+\section{Moving a stationary nine}\label{sec:minimum}
+Proposition~\ref{orequiet} leaves one problem. A quiet nine has
+two high vertices and neither can initiate a move. In this section
+we allow a trial at either of them, without requiring a mate.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.98,line width=.55pt,
+  dot/.style={circle,fill,inner sep=1.7pt}]
+\coordinate (t) at (0,0);
+\coordinate (u) at (1.45,.76);
+\coordinate (v) at (1.45,-.76);
+\coordinate (x) at (3.35,1.37);
+\coordinate (y) at (3.35,-1.37);
+\coordinate (a) at (5.1,.69);
+\coordinate (b) at (6.75,.69);
+\coordinate (c) at (5.1,-.69);
+\coordinate (d) at (6.75,-.69);
+\draw (t)--(u)--(v)--cycle (x)--(u)--(y)--(v)--(x);
+\draw (t) to[bend left=29] (x) (t) to[bend right=29] (y);
+\draw (x)--(a)--(b)--cycle (y)--(c)--(d)--cycle
+ (a)--(c)--(b)--(d)--(a);
+\foreach \z in {t,u,v,a,b,c,d,x,y} \node[dot] at (\z) {};
+\node[left] at (t) {$T$};
+\node[above] at (x) {$x$}; \node[below] at (y) {$y$};
+\node[below left] at (a) {$a$}; \node[above right] at (b) {$b$};
+\node[above left] at (c) {$c$}; \node[below right] at (d) {$d$};
+\end{tikzpicture}
+\caption{The graph $O_5$. The tips $x,y$ have a common triangle
+$T$ and see complementary pairs in $B=\{a,b,c,d\}$.}\label{fig:nine}
+\end{figure}
+
+\subsection{Exchanges at a tip}
+\begin{lemma}\label{expose}
+The only four through $x$ on its side is $T+x$, and it has no
+completion in $G$.
+\end{lemma}
+\begin{proof}
+This holds for any quiet nine in the selected family. Write
+$B=\{a,b,c,d\}$ with $E=\{a,b\}$ the pair seen by $x$.
+The nine is induced and $x$ uses every side edge, proving uniqueness.
+Suppose $w$ completes $T+x$. It lies in the support $Q$ of $x$.
+The other tip $y$ misses $Q$ by rigidity and separation. Also
+$x$ is nonlarge. Otherwise the two fives force the eight places
+$T\cup Q+x$ to form an eight or an eight minus an edge. The
+former contradicts G2 at $y$. In the latter $y$ sees part but
+not all of the common six and has three contacts, contrary to
+the independent-tip test in Appendix~\ref{sec:local}.
+
+Let $C$ consist of $x$ and all completions of $T+x$, and let
+$V=Q\minus C$. Then $|C|=2$ or $3$, since $T\cup C$ is a
+clique. No member of $T$ completes $Q$. Otherwise the resulting
+six through $Q+x$ meets $T+x+w$ in three and $y$ sees a center
+and two wing members, violating G5.
+
+First suppose only $x$ completes $Q$. Each member of $T$ misses
+some member of $V$ and conversely. Delete $T,C,V,y$ and prescribe
+equality on one such missing pair. The cost is at most $4+5$,
+as the triangle vertex also loses $y$. Restore $y$ with two
+triangle members blank and finish the wings with $C$ blank.
+They use at most $7-|C|$ colors. Each center sees at most two
+further colors. Failure by Hall requires exactly two, the same
+two everywhere, disjoint from the wing colors. In particular
+$w$ has a pair $W$ of further contacts whose colors must match
+those on $E$.
+
+Either $W=E$ or $W$ is disjoint from and anticomplete to $E$.
+Indeed if just one is shared, add an edge between the two others
+and repeat. If disjoint and an edge exists, make its end see
+both members of the other pair. Each added incidence is paid
+by a lost center contact. The prescription and one added edge
+are allowed by Appendix~\ref{sec:local}.
+In the disjoint case $W$ misses $B$ entirely. Keep the exterior
+coloring of the smaller graph fixed off $B$. Each member of
+$B$ has at least three options, having lost $x$ or $y$ besides
+any edge paying for the prescription. From each vertex choose an
+option outside the four colors or one used on the opposite pair.
+Follow these choices from $a$ until a new color or a cycle.
+Shift along the path to the new color or rotate the cycle.
+This changes the color pair on $E$ while $W$ is fixed, impossible.
+
+Thus $W=E$ and $|C|=2$ by G5. Each of $a,b$ misses at least
+two of $V$. Indeed if $a$ sees two, they form a four with $x,w$
+with nonadjacent tips $a$ and the third member of $V$. Now $b$
+sees $x,w,a$ and must complete the four by the independent-tip
+test. The third member sees four of this six so by G1 sees $b$
+too, contradicting uniqueness of the completion of $Q$.
+
+There is one other case. A second completion of $Q$ sees $x$
+and hence belongs to $E$, say $b$. Then $Q+x+b$ meets $T+x+w$
+in the edge $xw$. G5 makes them twins with extra neighbor $a$.
+Since $a$ sees $b$, it misses all of $V$, and $C=\{x,w\}$.
+
+In both remaining cases delete $B$ as well. Prescribe equality
+on $s,v$ and on $a,v'$ for two distinct members $v,v'$ of $V$
+missing $a$ and $s\in T$ missing $v$. The second prescription
+costs at most $4+5$ since $a$ loses three mates and both twins.
+Use unjoined prescription vertices. If the colors agree transfer
+just to $s,v,a$, an independent triple. Restore $c,d$ with $b,y$
+blank, then $b$ with both twins blank, then $y$ with two triangle
+members blank. Greedily finish the common neighbors of $x,w$.
+Two savings leave two colors for the twins.
+\end{proof}
+
+\begin{lemma}\label{onechoice}
+Each tip of a quiet nine admits a trial.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{expose} every clique of order at least five through the tip $x$
+has at most three vertices here. If all partners were held at an
+unsplit index, their number would be at most the number of players
+here, since $x$ is unheld. Lemma~\ref{supply} forces order at
+least seven and equality, with every member here a player.
+The carrier is therefore a clique, necessarily a seven. All four
+partners insert by the proof of Lemma~\ref{supply}. A forbidden
+one would give another five through $x$ missing that partner,
+hence a seven through $x$ with at most three opposite members.
+This contradicts Lemma~\ref{expose}. So there are four partners against
+three players here, impossible.
+
+At a split six the other vertex here sees $x$ and so belongs to
+the nine. It sees an outside triangle, either the other three body
+vertices or the rest of $T+y$. Hence it is outside the central triple. At least
+two central vertices are
+across. Each is permitted by G5 (no outsider sees four in the
+six), and inserts since a blocking five meets the six in at most
+two places, impossible at a center by G5. Indeed at one the
+center would need four extra contacts, at two it would see an
+outside triangle. Thus these are partners of one index with at
+most one possible player here, $x$ itself unheld. Both cannot
+be held.
+\end{proof}
+
+\subsection{Minimizing the number of Ore subgraphs}
+Fix a selected partition and a side $X$. Call a position reachable
+if it can be obtained by a sequence of trials on $X$ at vertices
+of degree five in a witness. The empty sequence is allowed.
+Among the reachable positions minimize
+the number $m$ of distinct vertex sets of Ore witnesses.
+
+\begin{lemma}\label{replacement}
+At any minimum the Ore witnesses are pairwise disjoint quiet nines.
+Each tip has at least two distinct choices of exchange partner.
+Every trial at a tip replaces precisely its nine by a disjoint
+quiet nine with the entering vertex as a tip.
+\end{lemma}
+\begin{proof}
+From a minimum follow ordinary moves to an ordinary sink. Each Ore
+set there is a quiet nine and was quiet all the way back. Indeed
+the entrant of an ordinary move releases and has a release mate,
+so cannot belong to a quiet nine. Each low of the nine was already fixed by
+Lemma~\ref{persist}. The same subgraph was therefore quiet before.
+By minimality all Ore sets at the minimum are quiet.
+
+Every outside attachment of such a nine is a single edge to a
+counted tree, by the fixed-vertex observation. Hence any witness
+meeting it equals it, by \eqref{cut}, inducedness and criticality.
+In particular these nines are disjoint.
+
+Suppose $m>0$. Let $x$ be a tip, let $Q$ be its support and
+choose any trial $x\to w$ given by Lemma~\ref{onechoice}. No new witness can
+meet its remaining eight vertices. Indeed deleting any one vertex
+from a witness leaves no bridge. A cut of size $e$ in the remainder
+pays for two old cuts, so $2e+5\ge8$. Thus after deleting $w$
+if present, the witness must be confined to the eight vertices.
+By Lemma~\ref{trial}, $w$ sees there only neighbors of $x$,
+missing at least one $t\in T$ by Lemma~\ref{expose}. Mapping $w$ to $x$
+pulls back a $4$-coloring of the nine minus $xt$, impossible.
+
+Again walk to an ordinary sink. At least $m$ quiet nines pull
+back to the position immediately after the trial. At most $m-1$
+avoid $w$. Exactly one contains $w$, and every witness meeting
+that nine equals it. Thus the new position is a minimum too.
+The entrant releases, so is a tip. We have replaced exactly one
+nine by a disjoint nine.
+
+Now $x,w$ have no common neighbor outside $Q+x$. Such a vertex
+would lie here and belong to both nines since each tip uses all
+its side edges. Therefore $Q+x$ is the entire carrier, and every
+member is permitted. Indeed $x,w$ are permitted by clearness
+in the two positions, and any outsider missing just another member
+sees both. The bonus in Lemma~\ref{supply} gives three partners
+before holds, at least \emph{two} after holds.
+\end{proof}
+
+\section{Counting representatives}\label{sec:rotation}
+\begin{proposition}\label{noore}
+From every selected partition one can reach a position with
+no Ore witness on the specified side.
+\end{proposition}
+\begin{proof}
+Suppose $m>0$ in Lemma~\ref{replacement}.
+Follow all sequences of these replacements from the minimum.
+Call a vertex a \emph{representative} if it occurs as a tip
+anywhere in this search. Its label is the recorded opposite five.
+By Lemma~\ref{sep} distinct representatives see one another exactly
+when their labels agree. Each label has just one place here.
+
+Each representative has a unique \emph{type} $(T,B)$.
+Indeed all seven vertices of the two cliques stay here. Each sees
+one of the two tips, so cannot be a representative since that tip
+already occupies its label's one place. Only representatives change
+sides. At another occurrence the old triangle therefore determines
+the unique four through the tip. The new body four contains its
+two old body neighbors, since these are still here. An outside
+vertex of that four would have two contacts to the old nine,
+impossible by the single attachments. Hence the bodies coincide.
+Representatives of one type are independent, since an edge would
+extend a tip's four.
+
+Call a type present if \emph{one} representative is here. Every
+type is present at the start. Trace an occurrence backwards. When
+a tip enters, the other tip of the new nine is already here.
+If there are $n$ types, at least $n+1$ representatives start here,
+since an initial nine has two of one type. They have distinct
+labels. Each label contains at least three representatives by the
+two trials. Thus there are at least $3(n+1)$ representatives.
+Some type has four.
+
+\smallskip\noindent\emph{Coloring the eleven vertices.}
+Take four representatives $R$ of that type including both tips
+of one occurrence. Each sees $T$ and a pair in $B$. The pairs
+cover $B$. Color the exterior and retain lists $L$. With
+$r(v)=|N_R(v)|$ the bounds are
+\[
+ \begin{array}{c|ccc}
+              & T & R & v\in B\\\hline
+ |L|\text{ at least}&5&4&2+r(v)
+ \end{array}
+\]
+The four positive numbers $r(v)$ sum to eight and are at most four.
+Two are at least two. Thus we may prescribe any listed color at
+any one vertex of $B$ and finish $B$ greedily, saving a different
+vertex with four choices for last.
+
+After coloring $B$, each representative has a set of at least
+two remaining colors. Choose three distinct colors on $T$
+without containing any of these four sets. Only pairs and triples
+matter.
+\begin{itemize}
+\item If a color on the first list lies outside all forbidden
+pairs, take it. There are at least $4\cdot3$ ordered completions,
+and each forbidden set excludes at most two.
+\item If at most three distinct pairs cover that list, there must
+be three. With at most one triple there are at most nine incidences.
+Some first-list color occurs only once, in a pair. Take it and
+avoid its mate. Of at least $3\cdot2$ completions the other pairs
+exclude at most four.
+\end{itemize}
+
+So failure always leaves four distinct pairs. Every representative
+starts with exactly four colors and loses both neighbor colors.
+Prescribing at $v\in B$ shows that its list is contained in every
+adjacent representative's list. Thus $r(v)\le2$ everywhere,
+so all equal two and lists agree across every incidence.
+Two representatives sharing a neighbor have different neighbor
+pairs, else their remaining pairs agree. These pairs cover three
+body vertices, so every other pair meets one of them. All four
+representatives have the same four-list. A color outside it on
+the first triangle list gives the first case. This contradiction
+proves $m=0$.
+\end{proof}
+
+\section{A simultaneous choice of neighbors}\label{sec:board}
+By Proposition~\ref{noore} we may begin at a position with no
+Ore witness. Follow ordinary moves to a sink. Throughout that sink
+there are no Ore witnesses, by the backward argument of
+Section~\ref{sec:minimum}. The remaining task is to find a position
+at which every witness has too few places to allow a return.
+
+\subsection{A common fixed set}
+At a position omit from the fixed set each vertex $z$ that is the
+unique contact of a fixed $v$ in some counted component of $X-v$.
+Write $F$ for what remains. Every fixed vertex of a witness belongs
+to $F$, and with it every neighbor in $F$ belongs to that witness,
+by the fixed-vertex observation of Section~\ref{sec:ore}.
+
+In fact $F$ is constant. An attachment as above after a move
+$x\to w$ contains no release by the two-contact observation of
+Section~\ref{sec:walk}. In particular the component avoids $w$.
+If new, it must have touched $x$, so meets the departing witness
+minus $x,v$. This remainder is connected, since $v$ if present
+is low. The component would therefore contain the stationary
+release mate, impossible. Thus attachments only disappear.
+Return in the sink gives equality.
+
+\subsection{Rows of spare places}
+In any witness call a high \emph{surviving} if it is no endpoint
+of an original detachable four. Consider a component of $g\ge2$
+surviving highs. Their entire release group $P$ lies in the
+witness. Write $p=|P|$, $D$ for the support carrier and $s=|D|$.
+Then
+\begin{equation}\label{out}
+ 2\le g\le p\le s-4\le4,\qquad e_G(P,X\minus W)\le p-g<p-1 .
+\end{equation}
+Indeed each group member uses at least four of its five edges
+and each high uses all five.
+
+If there is a blocked member, reserve the pair and designate one
+blocked end. By Lemma~\ref{block} it has a triangle of fixed
+neighbors. Otherwise the whole group has a domain with $p-1$
+spares opposite by Section~\ref{sec:selection}. Call a carrier
+with such a whole group and pool available. Use only the two kinds
+of domains constructed there, with $p\ge2$.
+
+Choose a position maximizing the number of available carriers.
+Give each one $p-1$ permanent places, each initially occupied by
+one spare. A move using a spare puts the departing high in its
+place. Different domains are disjoint. Their members here are
+different release groups and their opposite occupants belong to
+disjoint supports. The full group stays full because every recorded
+carrier has four opposite occupants and a constant set of fixed
+members here. The remaining members here are precisely its
+releases, by rigidity. Thus after any such move all the chosen
+domains are still available. By maximality these places suffice
+for every subsequent witness, even if it asks for a different
+group. We call the resulting system of domains and spare places a \emph{board}.
+
+A neighbor in $F$ outside $D$ \emph{qualifies} for a row if at
+most $p$ of its $2p-1$ domain members see it. Each surviving high
+in the row has at least two qualifying neighbors. Indeed any two
+outside vertices failing the numerical test see at least three
+common domain members. This triangle is universal in $D$, so
+$s+2\le8$ by G2. For $p\ge3$ this is impossible, and even one
+failure requires $s+1\le8$. For $p=2$ every failure sees the
+same triangle. Thus at most $8-s$ fail, while at least $10-s$
+side neighbors are outside $D$, all fixed in the witness by
+separation.
+
+If a spare sees a qualifying $z$, some member here misses $z$.
+Its trial against that spare excludes $z$ from \emph{every}
+witness by Lemma~\ref{trial}. The same holds for each neighbor
+of $z$ in $F$ by closure.
+
+\subsection{An exchange on two paths}
+Draw disjoint directed paths and loops on all the places, counting
+an unused place as a path of order one. An arrow $a\to b$ records
+an edge $uw$ from a current member of the row of $b$ to $w\in F$.
+The spare in $a$ must see a qualifying vertex $z$ for its own row
+with $z=w$ or $zw$ an edge. Use distinct recorded edges.
+Over all board positions and such diagrams maximize first the
+number of loops, then the sum of squares of the path orders.
+
+\begin{lemma}\label{paths}
+In any witness at this maximum, distinct surviving highs in
+nonreserved components of size at least two cannot have qualifying
+neighbors that coincide or are adjacent.
+\end{lemma}
+\begin{proof}
+Every recorded edge leaves the witness at its fixed end whenever
+its group is participating. Thus by \eqref{out} each participating
+row has a place without an incoming arrow. For two offending highs
+$x,u$ with neighbors $z,w$ choose such starts $a,b$, the same
+one for the same row. Order them by path sizes $r\le s'$.
+
+Exchange $x$ for the spare at $a$. Erase any arrow out of $a$
+and draw $a\to b$ recording $uw$. The new spare $x$ sees $z$,
+still qualifying. Every retained arrow keeps its spare, and its
+recorded group member could not have left since $x$ used all its
+edges in the witness. The new edge is fresh for the same reason
+at $u$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.86, every node/.style={font=\small}]
+\foreach \k in {0,7}{
+\foreach \x/\y in {0/1,1/1,2/1,0/0,1/0,2/0,3/0}
+{\fill (\k+\x,\y) circle(2.8pt);}
+\foreach \x in {0,1,2}{\draw[->,thick,shorten >=3pt,shorten <=3pt] (\k+\x,0)--++(1,0);}
+\draw[->,thick,shorten >=3pt,shorten <=3pt] (\k+1,1)--++(1,0);
+\node[left] at (\k-.08,1) {$a$}; \node[left] at (\k-.08,0) {$b$};}
+\draw[->,thick,dashed,shorten >=3pt,shorten <=3pt] (0,1)--(1,1);
+\draw[->,very thick,shorten >=3pt,shorten <=3pt] (7,1)--(7,0);
+\node at (5,.5) {\Large $\Longrightarrow$};
+\end{tikzpicture}
+\caption{The exchange when $r=3$ and $s'=4$. The dashed
+arrow is deleted. The new arrow goes from $a$ to $b$.}\label{fig:paths}
+\end{figure}
+
+If $a=b$ this adds a loop. Otherwise, as in
+Figure~\ref{fig:paths}, the orders become $r-1,s'+1$,
+gaining $2(s'-r+1)>0$ in the sum of squares. Both are impossible.
+\end{proof}
+
+\section{Counting the vertices of degree four}\label{sec:census}
+Suppose a witness $J$ remains at the maximum. For every high in
+Lemma~\ref{paths} choose two qualifying neighbors. Call such
+a high \emph{live}. Choices from different highs are distinct
+and nonadjacent.
+
+\subsection{Suppression of detachable fours}
+Suppress each original detachable four by deleting its interior
+and adding the edge between its two ends. By Lemma~\ref{pair}
+this leaves a critical graph, and an Ore result would lift to
+an Ore original. Each end becomes low. Distinct interiors are
+disjoint since a low there sees exactly its three low mates and
+one high. Another original four retains all its edges. Its
+complement beyond the pair is nonempty by minimum degree at the
+ends, which have just two contacts to the four. Thus the pair
+still separates, in the same orientation by the two contacts.
+In particular it cannot use an end already lowered. This proves
+inductively that all the suppressions are possible. Ignore any new
+four exposed in the process.
+
+In the resulting $J_0$ the highs are precisely the survivors,
+with unchanged neighborhoods. All chosen vertices and all
+designated triangles survive, since only endpoints see a removed
+interior. They are fixed lows of $J_0$.
+
+\begin{lemma}\label{fork}
+Some high of $J_0$ has two high neighbors.
+\end{lemma}
+\begin{proof}
+Otherwise the highs induce just a matching with isolates.
+For $\ell$ lows and $h$ highs, \eqref{density} gives
+$\ell-h\le2$, so the lows span at most $(4\ell-4h)/2\le4$
+edges. They cannot be bipartite, else use two colors on each
+part of the high--low division. Thus they contain a triangle
+$T$ (a shortest odd cycle has length at most four, and absence
+of odd cycles permits coloring by distance parity).
+
+In every $4$-coloring off $T$, the two exterior contacts at
+each member have distinct colors and the same color pair occurs
+at all three members, by Hall. Color highs with $0,1$ and the
+remaining lows with $2,3$. At most one low edge remains.
+A low contact would require one at each member, impossible.
+The two high contacts at each member are matched, since otherwise
+we can flip a component. No high sees all of $T$, else its mate
+does too, forming a five in a critical graph with a high.
+
+Recolor a high meeting $T$ with $3$. This contradicts equality
+of the color pairs. The only obstruction is that the remaining
+low edge exists and the high sees both ends, since otherwise we
+can put $3$ just on a missed end and $2$ on all other remaining
+lows. So every high meeting $T$ sees both ends of that edge.
+There are at least two distinct matched pairs, giving either
+low end five neighbors.
+\end{proof}
+
+\begin{lemma}\label{covered}
+Every low vertex of $J_0$ is either a chosen neighbor of a live
+high or a vertex of a designated triangle.
+\end{lemma}
+\begin{proof}
+Write $H$ for the number of live highs, $b$ for the number of
+reserved pairs and $n$ for the isolated highs of $J_0$. Since
+the highs induce disjoint cliques, Lemma~\ref{fork} gives $H\ge3$.
+By \eqref{density},
+\[
+                       \ell\le H+2b+n+2.
+\]
+Count the two choices per live high and the three triangle vertices
+per designated end. Two designated triangles meeting at a low
+coincide, since that low has only two places left besides their
+owners. Such a triangle occurs twice and admits no choice. A
+single triangle admits choices from at most one high, hence at
+most two. Thus with $d,q$ lows counted twice and zero times,
+respectively,
+\[
+                 \ell=2H+3b-d+q,\qquad d\le2b.
+\]
+
+Let $I$ consist of the $n$ isolates and the nondesignated ends
+of the $b$ pairs. Add one high in a three-vertex high component
+with both choices off the triangles if possible. Put $t=1$ if
+we did and zero otherwise. This is an independent set and nonempty,
+since otherwise $2H\le\ell\le H+2$. No doubly counted low sees
+$I$. Both contacts outside its triangle go to designated ends
+or a high choosing on that triangle. Lemma~\ref{inc} applied to
+$I$ and its low neighbors gives
+\[
+              5n+4b+3t<2(n+b+t)+\ell-d.
+\]
+Substitute the upper bound on $\ell$ first in the exact count,
+then in the sum of the exact count and this strict lower bound.
+Using integrality gives
+\[
+ H+q\le n+b+2,\qquad n+b+q+t\le3,\qquad H+2q+t\le5.
+\]
+If $q>0$, then $H=3$, $b\le2$ and $t=0$. But the three live
+highs form a triple and at most two of them can choose on a
+designated triangle, giving $t=1$. Therefore $q=0$.
+\end{proof}
+
+\begin{proposition}\label{onepart}
+Given a selected partition $(X,Y)$, there is a sequence of trials
+on $X$ ending in a partition whose first part is $4$-colorable.
+\end{proposition}
+\begin{proof}
+Go to the maximum of Section~\ref{sec:board}. If there is a witness
+$J$, apply Lemma~\ref{covered} to the graph $J_0$ obtained from it.
+Every low of $J_0$ is therefore fixed. A suppression would leave a former
+high among these lows, so there were none. Hence $J=J_0$, every
+low is fixed, and $J$ is induced.
+
+Exchange any live high $x$ for a spare. Apply Lemma~\ref{return}
+to the $p$ domain members now here. Each chosen neighbor of
+$x$ sees $x$ and at most $p-1$ of those members. At return one
+of them therefore misses that neighbor and can try $x$.
+Lemma~\ref{trial} excludes both chosen neighbors from $K$.
+But now \eqref{cut} and \eqref{returncut} give
+\[
+              4\le e_K(S,V(K)\minus S)\le 5-2=3,
+\]
+a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for $k=9$]
+Choose a selected partition. By Proposition~\ref{onepart} we can
+make $X$ $4$-colorable. Starting at the resulting partition, apply
+the same proposition to $Y$. Every exchange in this second
+sequence preserves $4$-colorability of $X$ by the homomorphism
+in Section~\ref{sec:critical}. Coloring the two parts from disjoint
+palettes gives an $8$-coloring of $G$, a contradiction.
+\end{proof}
+
+\section{Reduction to maximum degree nine}\label{sec:finish}
+We give the special case of Rabern's independent set
+lemma~\cite{RabernHit} needed for the induction. The counting
+argument follows Wang~\cite[\S2.1]{Wang}.
+
+\begin{lemma}\label{hit}
+Let $m\ge9$ and let $G$ be a graph with $\Delta(G)\le m+1$
+and $\omega(G)\le m$. Some independent set in $G$ meets every
+$K_m$ in $G$.
+\end{lemma}
+\begin{proof}
+In $G$ choose a maximal family of pairwise disjoint $m$-cliques.
+Every $m$-clique meets a chosen one. For each chosen $D$ let $Z$
+consist of the vertices outside it in $m$-cliques meeting $D$.
+A meeting clique misses at most two vertices of $D$ by the degree
+bound at a common vertex. Hence each vertex of $Z$ misses at
+most two in $D$. Three such vertices would have a common neighbor
+in $D$, impossible. So $|Z|\le2$. Also $Z$ avoids every other
+chosen clique, since its vertices already see at least $m-2$
+members of $D$.
+
+Take as core of $D$ the members seeing all of $Z$. Each lies
+in every $m$-clique meeting $D$, else it could be added to that
+clique. If $|Z|=1$ the only outsider misses at most one member
+of $D$, since the meeting clique uses no other outsider. Thus
+the core either has at least $m-1\ge8$ members, or $|Z|=2$ and
+it has at least $m-4$ members, each with all its neighbors in
+$D\cup Z$. In the latter case any core member will do.
+
+For any collection of the big cores, adding a further big core
+multiplies the number of independent choices of one vertex per
+core by at least four. Induct on the collection size, starting
+with one empty choice. If there are $N$ old choices, an edge to
+an old core forbids at most $N/4$ extensions by induction with
+that core removed. Each new candidate sees at most two vertices
+outside its clique. Thus there are at least
+$8(1-2/4)N=4N$ choices. Taking one representative from each core in this way
+gives the desired independent set.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We have proved the case $k=9$. Let $k\ge10$ and suppose the theorem
+holds for $k-1$. By Lemma~\ref{hit} with $m=k-1$ there is an
+independent set $I$ meeting every $(k-1)$-clique. Extend $I$ to
+a maximal independent set. Then $\Delta(G-I)\le k-1$ and
+$\omega(G-I)\le k-2$. By induction $G-I$ is $(k-2)$-colorable.
+Use the last color on $I$.
+\end{proof}
+
+\appendix
+\section{Local coloring tests}\label{sec:local}
+Let $G$ again be a least counterexample for $k=9$. These tests give
+G1--G5 of Section~\ref{sec:critical}. The arguments are adapted from Parts
+I--III of~\cite{A353}.
+\subsection{Neighbors of a clique}
+We call vertices rows when discussing their lists, and call an edge to a
+specified set a contact.
+
+Given any proper induced subgraph colored from eight colors, each uncolored
+vertex has its list of colors not seen there. With $d$ uncolored neighbors it
+has at least \(d-1\) choices. We frequently use Hall's rule to finish cliques.
+
+\smallskip\noindent\emph{One missing member.} For a clique $Q$ of order
+\(m\ge5\), any outside vertices seeing all but one of $Q$ miss the same member.
+This also holds at four if the two outside vertices are adjacent. Indeed if $u$
+misses $a$ and $v$ misses $b$ with \(a\ne b\), write \(\epsilon=1\) when $u$,$v$
+are adjacent and zero otherwise. For the induced graph on these \(m+2\) vertices
+take the product of one variable difference per edge. We will show that a
+certain coefficient is nonzero. Use the following list sizes and take each
+exponent one below the corresponding size.
+\[
+ Q-\{a,b\}:\ 3,4,\ldots,m,\qquad
+ a,b:\ 3,4-\epsilon,\qquad
+ u,v:\ m-2+\epsilon,m-2+\epsilon.
+\]
+The sizes are at most the internal degree minus one, and the exponents sum to
+the edge count. On a list $L$ of $r$ real numbers the functional $\sum_{c\in L}
+f(c)/\prod_{b\in L\setminus\{c\}}(c-b)$ extracts the coefficient of degree $r-1$
+for polynomials of degree at most $r-1$. Indeed the Lagrange basis polynomials
+agree with the coordinate vectors on $L$, hence interpolate by the root bound.
+To compute the coefficient apply univariate Lagrange leading-coefficient
+extraction on each list and multiply the functionals. For a polynomial of this
+total degree all other monomials have some smaller exponent and vanish. Thus if
+this coefficient is nonzero any lists of those sizes admit a proper coloring.
+
+For its computation use initial intervals in \(1,\dots,m\) on $Q$. On $u$ take
+the complement of $a$'s interval together with the color 1, and also 2 if
+adjacent. On $v$ take the complement of $b$'s interval together with the colors
+1 and 2. The clique uses the whole palette, so $u$,$v$ must match $a$,$b$
+respectively. For nonadjacent $u$,$v$ only \(1,2\) works in that order. For
+adjacent $u$,$v$ both orders work. The remaining colors are forced by the
+increasing intervals. In the latter case the two terms are equal because the
+products of interpolation denominators agree and simultaneously swapping $a$,$b$
+and $u$,$v$ reverses two edge factors, using symmetric orientations at the other
+edges. Hence the coefficient is nonzero. Applying this to lists from the
+complement contradicts minimality.
+
+\smallskip\noindent\emph{At least two missing members.} A vertex $z$ missing at
+least two members of a clique $K$ of order $m$ sees at most three there. Suppose
+it sees a set $T$ of \(t\ge4\). Set \(B=K-T\). Color \(G-z\) and retain the
+lists against the exterior of \(K+z\). On $T$,$B$,$z$ the lower bounds are
+\(m-1,m-2,t-1\) respectively. Every available color of $z$ is used on $T$ in
+every coloring of $K$ from those lists.
+
+No \(b\in B\) can have a color $c$ available at $z$. Otherwise give $c$ to both.
+Failure on \(K-b\) requires its list union after removing $c$ to have size
+\(m-2\), since any \(m-2\) members include one of $T$. Thus all $T$ lists were
+the same set $W$ of size \(m-1\), and the other \(B-b\) lists were contained in
+$W$. The original color of $b$ was outside $W$. Every $z$ option is in $W$ and
+any other member of $B$ misses at most one color of $W$. Exchange that member
+with the $T$ owner of an available $z$ option. The $T$ row can take its color in
+$W$ and $z$ is freed.
+
+Now fix the $m$ colors used on $K$. A $T$ row carrying a $z$ option cannot have
+a choice outside them. At most one $B$ row has such a choice, since otherwise
+one of these rows could switch and free its old color for the $T$ row, which
+misses at most one of the $m$ colors. The remaining $B$ row has at least \(m-2\)
+choices among the $m$, disjoint from all \(t-1\) or more $z$ options. This
+forces \(t\le3\).
+
+\smallskip\noindent\emph{Independent tips.} Let $F$ be a clique of order
+\(k\ge4\) and $b$,$c$ nonadjacent completions. In any coloring off these \(k+2\)
+vertices the exterior contact colors on each member of $F$ are the same \(8-k\)
+distinct colors. Indeed each $F$ list has size at least $k$ and each tip list
+size at least \(k-1\). Unless the $F$ lists are identical of size $k$, Hall
+permits avoiding any one color on $F$. The tip lists must therefore be disjoint.
+Every feasible palette on $F$ must contain one entire tip list, and each of the
+two possibilities occurs by avoiding one color of the other list. Between two
+feasible palettes one can move by single color changes of the palette, switching
+alternating paths in the symmetric difference of the matchings. Two consecutive
+palettes cannot cover both lists since \(2k-2>k+1\). This proves the assertion.
+In particular any vertex seeing part but not all of $F$ has at most two contacts
+in the display, since otherwise it could change its color alone in the exterior,
+violating palette equality.
+
+\subsection{Nine with a missing edge}
+
+No $6$-clique is complete to three independent vertices. Indeed in any
+$8$-coloring off these nine rows, the lists at the six have size at least seven
+and at the three tips at least five. Two tips can take a common color. With any
+color on the third, failure by Hall forces two distinct chosen colors and
+identical seven-lists $W$ on the six, containing both. Every tip list is
+contained in $W$, since otherwise two remaining tips can still share a color,
+giving at most one forbidden color inside $W$. But three subsets of size at
+least five in a seven-set have a common member. This is impossible.
+
+Suppose a seven $F$ has two nonadjacent completions. Each row has one further
+contact by the independent-tip lemma, with all these contacts monochromatic in
+every exterior coloring. No such contact can see all $F$, since together with
+the two completions this would give a nine or the previous obstruction. Thus
+there are at least two distinct contacts. Any two must have a common seven in
+the exterior. Otherwise add their edge there, permitted by the incidence bound
+and creating no nine, and color the smaller graph. Hence each contact has
+exterior degree at least seven, so meets at most two rows of $F$. There are at
+least four contacts. Fix one and choose three others. The three common sevens
+with the fixed contact lie in its at most eight exterior neighbors, so share at
+least five vertices. Any one shared vertex sees six in the first seven and all
+four contacts, impossible since the contacts are independent.
+
+Consequently any exterior vertex at an $8$-clique sees at most three by G1. In
+any smaller induced graph we may add edges of \emph{two stars of at most two
+edges each} with distinct centers without creating a nine, subject to checking
+degrees separately. Indeed if a nine occurs, removing all centers in it and
+enough other vertices to remove two in total leaves an original seven. Each
+removed vertex sees at least five of it originally, since missing edges from it
+to the seven were added only at its own star. Thus it sees at least six by G1.
+All seven would give an original eight seen at least six times. At six each they
+miss the same member by G1. This gives a six with three completions, which are
+independent (an edge would give an eight with an exterior row seeing six). This
+contradicts the first paragraph.
+
+\subsection{One contact}
+
+Let $Q$ be an eight and $z$ an exterior vertex seeing \(C\subset Q\) of size at
+least two, with $C$ its exact contacts there. Take \(v\in Q-C\). Off $Q$ add the
+star from $z$ to the at most two exterior contacts of $v$. Color this smaller
+graph and put $z$'s color on $v$. Greedily finish \(Q-C\) since at least two
+rows are still blank. Each row of $C$ has at most one exterior contact besides
+$z$. Failure on $C$ by Hall forces every row to have such a contact, and all of
+them to have the same color different from $z$'s. There cannot be two distinct
+such contacts. Otherwise add their edge as well as the star and repeat. Even if
+one or both are star leaves, the added degree is paid by different deleted
+neighbors. Thus one vertex $w$ is the extra contact at all of $C$. Applying the
+result to $w$ shows its $Q$ contacts are exactly $C$ since there are at most two
+exterior contacts at any row of $C$, already $z$,$w$.
+
+Choose distinct \(v_1,v_2\in Q-C\). Off $Q$ add the two stars from $z$ and $w$
+respectively to the exterior contacts of these two rows. All incidences are
+paid, including a possible common leaf. Color, and put $z$'s color on \(v_1\),
+and $w$'s on \(v_2\) if different. Greedily finish \(Q-C\). Both exterior colors
+at $C$ are used there, so $C$ finishes. This proves one-contact.
+
+\subsection{An elementary list test}
+
+Suppose a noncomplete $n$-vertex graph $D$ has lists of size at least
+\(d_D(v)+2\) from an \((n+2)\)-set. If no nonadjacent pair has intersecting
+lists, each maximal independent set I satisfies
+\[
+    n+2\ \ge\ \sum_{v\in I}|L(v)|\ \ge\ \sum_{v\in I}(d_D(v)+2)
+    \ \ge\ n+|I|,
+\]
+by domination. Extend any nonedge to such a set. Equality implies its two
+endpoints have no common neighbor and neither has a surplus over degree plus
+two. It follows $D$ consists of two disjoint cliques, and every list is at its
+lower bound. With a palette of size only \(n+1\), a repeat on a nonedge is
+always possible.
+
+\subsection{Triangle bound}
+
+Suppose a triangle $T$ has a set $B$ of all its common neighbors of size six or
+seven, the only possibilities above five. $B$ contains no five by one-contact at
+the eight with $T$. Against the exterior of \(T+B\) each $B$ row has at least
+\(d_B+2\) choices. Any partial proper coloring there can finish $B$ greedily
+since $T$ is blank.
+
+At six, if every $T$ row has an exterior contact, enforce different colors on
+two distinct such contacts by adding their edge. There are two distinct ones
+since otherwise $B$ would have size seven. Thus whenever $B$ uses at most five
+colors, $T$ finishes by Hall. It suffices to repeat a color on two nonadjacent
+$B$ rows. If no repeat is possible in the present lists, the list test gives two
+clique components, each of size at least two since there is no five. Delete
+\(T+B\), keep the possible added edge and prescribe equality on one pair across
+the cliques by one new vertex joined to the union of its two rows' exterior
+contacts. This costs at most \(12-4=8\), at most five per row. No nine through
+the prescription is possible since even removing one endpoint of the added edge
+leaves an old seven to cover, where each row sees at most three by G1. All old
+degrees are paid by distinct deleted incidences. This gives the desired repeat.
+
+At seven it suffices to save two colors on $B$. By the list test some pair
+$u$,$v$ can repeat a color in an exterior coloring. For \emph{any} such
+repetition consider the other five rows $D$, removing the repeated color from
+their lists. Each retains at least \(d_D+2\) colors, and at least \(d_D+3\) if
+it sees both $u$ and $v$. Indeed a row seeing neither could not have had that
+color, since a triple already suffices. The palette now has size seven. No
+second repeat is possible. Thus $D$ is two cliques $X$,$Y$ by the list test, say
+\(|X|\ge|Y|\), and no $D$ row sees both $u$ and $v$.
+
+Every cross pair \(x\in X,y\in Y\) can itself repeat in some exterior coloring.
+Prescribe as above at cost at most \(12-3=9\) since the degrees within $D$
+already sum to three. Here no additional edge is needed, and the two rows cannot
+cover an old eight by one-contact. Thus \textbf{every} deletion of such $x$,$y$
+leaves two clique components, with no remaining vertex seeing both $x$,$y$.
+
+If $Y$ is a singleton, deleting it and any $x$ leaves a triangle from $X$. One
+of $u$,$v$ joins this triangle and the other is isolated since they are
+nonadjacent. The joining row must be the same for every $x$ by overlap, giving a
+five with $X$. If \(|Y|=2\), deleting $x$,$y$ leaves nonempty parts of both
+cliques. The two nonadjacent rows $u$,$v$ must join different parts. The
+assignment to $X$ is fixed by overlap as \(|X|=3\), and hence so is the
+assignment to $Y$. Thus $B$ consists of complete components of sizes four and
+three. Prescribe two disjoint cross pairs with adjacent new vertices, each at
+cost at most \(3+4+1\). A nine would again require coverage of an old seven,
+impossible. This supplies the two repetitions and finishes the proof.
+
+\subsection{Equality prescriptions}
+
+We will use equalities between nonadjacent rows to leave extra colors for a clique.
+
+A useful small construction deletes vertices and prescribes equality of colors
+on a nonadjacent pair of deleted vertices by adding one vertex adjacent to their
+remaining neighbors. Each old incidence is paid by an edge to its own deleted
+vertex. We use pairs with at most five remaining contacts per member and nine in
+total, or eight in total when joining two such prescription vertices. A nine
+using one or two prescription vertices would require covering an old seven,
+impossible by G1. With just one prescription we can also add one edge or a
+two-edge star among old vertices if the incidences are paid separately. Removing
+the star center leaves the same seven to cover in a nine through the
+prescription. A nine on old vertices alone violates one-contact on an original
+eight. In all applications the smaller graph has fewer vertices and so admits
+eight colors.
+
+\subsection{Clique classes}
+
+Two cliques of sizes six and six, or seven and five, cannot meet in exactly two
+vertices. Their remaining wings total eight vertices. Across them there are two
+disjoint nonedges, since otherwise removing a common endpoint would leave a
+nine. Delete the union, prescribe these two pairs with joined vertices of costs
+\(4+4+1\) or \(3+5+1\), then finish the wings greedily since both common
+vertices are blank. The wings use at most six colors and the common pair
+finishes. Intersections of size one violate the degree bound and size three the
+triangle bound. Thus every five through a member of a seven lies in a seven,
+using G1 at the fifth member for intersection four. Call members of sevens
+large.
+
+Intersecting sixes meet in at least four, so intersection is transitive. If they
+meet in four, every remaining vertex sees one of the two across by G1. If these
+edges were a matching, the two opposite vertices to one cross edge miss
+different vertices of the six formed by that edge and the four, impossible. Thus
+the union contains a seven. In a class of intersecting sixes, an eight excludes
+further vertices by one-contact. In a class with a seven, every further six
+meets the seven in at least five by testing all its six-subsets. Each further
+vertex sees at least six of the seven, and there is at most one such vertex by
+the triangle bound. In the absence of a seven all distinct sixes in a class have
+the same common five by the one-missing-member test. Their remaining vertices
+are independent, at most three by the triangle bound. In particular two
+intersecting sevens have union an eight, an eight minus one edge, or a single
+seven.
+
+Return to a four $F$ with nonadjacent completions $b$,$c$ in the independent-tip
+test. There is no second five on the edge $xb$ for \(x\in F\) with its other
+three vertices $P$ outside the display. A $p$ in $P$ seeing the full core would
+give a six \(F+b+p\), forcing $c$ to see $p$ as well. Both remaining $P$ members
+see $x$,$p$,$b$, so must complete the enlarged core by the partial-contact
+bound. The resulting eight has an outsider $c$ seeing five members, impossible.
+Thus every $p$ sees just $x$,$b$ in the display. Delete the display and $P$,
+prescribe equality on a $p$ and some \(t\in F-x\) at cost \(5+4\). Finish $P$
+since $x$,$b$ are blank. The color at $p$ is excluded on all remaining neighbors
+of $t$, contradicting the exterior palette equality at $x$,$t$.
+
+\subsection{Intersections of a five and a six}
+
+At intersection three assume their vertices are nonlarge. Denote the common
+triangle by $T$ and the remaining triangle and edge by $U$,$V$. These wings are
+anticomplete. If a $V$ member sees $U$ at all, it sees at least five members of
+the six. Seeing all six gives a seven. At five the other $V$ member sees $T$ and
+the new tip, hence must complete the five-core by the partial-contact bound.
+Again there is a seven.
+
+Each $T$ member has two further contacts. We show that these six contacts are
+distinct, that no edge joins different pairs, and that they all miss both wings.
+Delete the display and prescribe one repeat on $U$,$V$ at cost \(4+5\). Finish
+the wings with $T$ absent. Hall failure on $T$ now requires each $T$ member to
+see exactly the same pair of exterior colors off the four colors on the wings.
+Thus a single common contact between two pairs would allow adding an edge
+between the two unmatched contacts. Two identical pairs against a disjoint third
+would allow adding a star from a shared contact to the third pair. Three
+identical pairs violate the triangle bound. Once disjoint, any edge between
+pairs would allow adding a second edge from its endpoint to the other member of
+the other pair. Finally if a $T$ contact sees a wing row, add the star from it
+to another pair. Choose the prescription avoiding the wing row if there is only
+one such incidence. These tests have paid degrees by the deleted contacts, and
+all contradict the required equality.
+
+At intersection two write $x$,$r$ for the common vertices and $U$,$V$ for the
+wings of sizes three and four. They have a common additional neighbor $z$.
+Indeed prescribe a cross nonedge as in the two-wing argument, imposing an edge
+between the additional neighbors if both exist and are distinct. Finishing the
+wings with $x$,$r$ absent uses at most six colors, forcing both additional
+neighbors to exist and have the same color. Thus $x$,$r$ are true twins. The
+wings are anticomplete. A cross edge $uv$ would give $u$ a nonneighbor $t$ on
+$V$ and $v$ a nonneighbor $s$ on $U$ by the triangle bound. Prescribe $ut$ and
+$sv$ with joined vertices, each costing at most eight old contacts due to $uv$.
+Two repetitions suffice even with $z$ present.
+
+Finally $z$ sees at most one wing vertex. Match $U$ into $V$ using a pair both
+missing $z$. This is possible since completing $U$ would give two sixes meeting
+in two and completing $V$ would give a seven meeting the five in two. Replace
+the display by three mutually nonadjacent prescription vertices for the matched
+pairs. In a coloring of this smaller graph all three take one color $e$, or two
+repetitions suffice. Any color common to the available lists of any two opposite
+wing rows against the exterior can only be $e$, since a disjoint matched pair
+can also use $e$. The color at $z$ is unavailable on every wing row since if
+used there, one disjoint repeat already suffices. No color available at $z$
+against the rest of the exterior equals $e$, since otherwise use it on $z$ and
+the matched pair missing $z$. So $z$ can range over its available colors keeping
+all prescriptions. Each of these colors must occur on the unchanged contacts of
+both members of the pair missing $z$. Those contacts cover at least seven colors
+with at most nine incidences, permitting at most two common colors. Thus $z$ has
+at least six exterior neighbors and at most one wing neighbor.
+
+\section{The potential of a critical graph}\label{sec:density}
+Here is the $5$-color case of the potential argument of Kostochka
+and Yancey~\cite{KY}. Degrees in this appendix need not be bounded by five.
+Call degree four low and every larger degree high.
+
+\begin{lemma}[Incidences]\label{inc}
+In a critical graph let $A$ consist of lows and $B$ of vertices of
+degree five. If one part is independent and their union is nonempty,
+then $e(A,B)<|A|+2|B|$.
+\end{lemma}
+\begin{proof}
+Take a violation minimal under deletion of vertices. Give each $a$
+one incident crossing edge and each $b$ two, all distinct. Hall's
+rule applies to these requests since removing any subset of vertices
+loses at least the number of edges requested by that subset.
+Direct each assigned edge towards its owner and all remaining
+edges on $A\cup B$ both ways.
+
+Every induced subdigraph has a kernel, an independent set reached
+by an arc from each vertex outside it. Try the independent part.
+If it fails, include a vertex of the other part with no arc towards
+it. All its neighbors point to it, so delete its closed neighborhood
+and recurse. Color the exterior. Each list left has more colors
+than the outdegree, by the assignment. Pick a color, give it to
+a kernel among those listing it, and erase it. Every remaining
+vertex losing a color loses an outgoing arc. Iteration colors
+the graph, a contradiction.
+\end{proof}
+
+\subsection{Contracting a coloring}
+Take a smallest critical non-Ore counterexample $H$ to
+\eqref{density}, breaking ties by fewest edges. Thus $\rho(H)\ge3$.
+By Lemma~\ref{pair} there is no separating pair, since induction
+would make both children Ore. We have at least six vertices.
+Write $\rho(R)$ for the potential of an induced subgraph. Its
+\emph{border} consists of vertices seeing the exterior.
+
+Color a proper set $R$ of at least five vertices. Contract each
+color class, making the representatives a clique and suppressing
+parallel edges. The result is smaller and still fails. Take a
+critical subgraph $J$ using $t$ representatives and outside set $D$.
+Both parts are nonempty. Counting edges gives
+\[
+ \rho(R\cup D)=\rho(R)+\rho(J)-\rho(K_t)-4\lambda .
+\]
+Here $\lambda\ge0$ counts surplus edges on $D$ and from $D$ to $R$
+over those used by $J$, together with missing clique edges among
+its representatives. By induction $\rho(J)\le5$. The four prices
+$\rho(K_t)$ are $9,14,15,12$. Thus enlarging $R$ costs at least
+four units of potential. Iteration gives $\rho(R)\ge7$. At
+$\rho(R)\le9$ the first enlargement finishes, $t=1$ and
+$\lambda=0$. In particular every coloring makes the border
+monochromatic.
+
+\subsection{Separating two vertices}
+In fact every two distinct vertices of any proper subset can be
+colored differently there. Otherwise take a minimal subset $R$
+forcing $u=v$ in color. Then $R+uv$ contains a spanning critical
+subgraph, by minimality. Hence $|R|\ge5$ and $\rho(R)\le9$.
+The lower bound seven forces every edge to be used, so $R+uv$
+is Ore and $\rho(R)=9$.
+
+We give the short reason why an edge-deleted Ore graph with this
+minimality cannot force \emph{three} vertices alike. Induct on
+the construction. For a five the assertion is immediate. In a
+composition with ends $a,b$, the removed edge $uv$ must be on the
+edge side, else that side alone forces $a=b$. Restore $ab$ there.
+This smaller edge-deleted graph inherits separation on every proper
+subset. For a test containing both ends adjoin the split side,
+which enforces $a\ne b$ and allows any ordered distinct colors.
+For any other test nothing has changed. Hence a third vertex on the
+edge side can be distinguished from $u$ by induction and gluing.
+For a third vertex on the split side first color the restored edge
+side minus $uv$. If $u$ has an end color, distinguish the third
+vertex from that end on the split side by proper-subset separation.
+Otherwise permute the two unused end colors on that side.
+This proves the assertion. But $R$ has at least three border
+vertices, a contradiction. Consequently
+\[
+             \rho(R)\ge10\qquad(5\le |R|<|H|).
+\]
+An outsider sees at most two of a four, by testing five vertices.
+Two lows of a four must have the same extra neighbor. Otherwise
+delete just those two and color their extra neighbors differently.
+The two deleted vertices each have at least one color and cannot
+both be forced to the same one. Thus every four contains at most
+two lows.
+
+\subsection{Sets of small potential}
+We use two simple observations about an Ore graph in which all
+sets of at least five vertices disjoint from a prescribed set have
+potential at least ten.
+\begin{itemize}
+\item Off a prescribed vertex there is a four of lows. In a
+composition the edge side including the ends has potential nine,
+so contains that vertex. Recurse in the split child off its split
+vertex. The base case is a five.
+\item Off a prescribed clique in a nontrivial composition there
+is a four with at most one high. If the clique lies on the edge
+side use the preceding argument in the split child. Otherwise it
+lies on the split side and uses at most one end. In the edge child
+avoid that end (either if neither is used). Only the other end
+can change degree.
+\end{itemize}
+
+Suppose $\rho(R)\le12$, $|R|\ge5$ and at least two vertices lie
+outside. Separate two border vertices and contract as before.
+The enlargement finishes since its potential is at most eight.
+For $t=1$ we lose a link, so $\lambda\ge1$. In all cases
+$\rho(K_t)+4\lambda\ge12$, whence $\rho(J)\ge3$ and $J$ is Ore.
+At $t=1$ we lose at most one edge. Avoiding that representative
+gives a four with at most one high in $H$, impossible. Otherwise
+there is no loss and the representatives form a clique. The
+second observation forces $J=K_5$. Now $t=3$ costs too much
+and $t=4$ leaves only one vertex outside. Thus the exterior is a
+triangle of lows.
+
+In particular every such proper $R$ contains all highs, also for a
+singleton exterior since $\rho(H)\ge3$. At most two members of
+any four in $R$ lie on the border. For a singleton exterior this
+was proved above. For the triangle, each vertex has two contacts
+in $R$ and hence at least two colors left. Failure requires three
+identical two-element lists, so the contacts use only two colors.
+
+\subsection{Twins and cloning}
+Suppose adjacent lows $x,y$ have the same three other neighbors.
+There is at most one edge among the three, by the outsider bound,
+and its ends would be high. At least two are high in any case.
+Indeed two nonadjacent lows with $x,y$ would induce a diamond of
+lows. After coloring the exterior its nonadjacent ends have lists
+of size at least two, its centers at least three. Repeat a color
+on the ends if possible. For disjoint end lists one can choose
+the two colors so that some center retains two choices, since
+a three-list cannot contain their union.
+
+Name the neighbors $a,b,c$ with $ab$ absent and $c$ high. Delete
+the twins and identify $a,b$. A coloring would extend to the
+twins, so take a critical $J$ through the merged vertex. Expand
+its vertices and restore the twins to get $R$. Then
+\[
+ \rho(R)\le\rho(J)+27-4(5+2\,\mathbf1_{c\in R})\le12.
+\]
+Thus $c\in R$, giving $\rho(R)\le4$. Hence $R=V(H)$, $J$ is Ore
+and no incidence was lost. Avoid the merged vertex in $J$.
+Of the resulting four lows only $c$ could have gained degree,
+a contradiction. We have proved that every four has at most one low.
+
+For adjacent lows $x,y$ replace $y$ by a true twin of $x$.
+A coloring would give two options at $x$, one allowing $y$ to be
+restored (if the other three neighbors of $y$ are rainbow, avoid
+their missing color). A critical subgraph $J$ uses the clone,
+hence $x$, and all edges of both. The inductive bound applies
+even at equal order and size, since we have just excluded twins
+in every minimum failure. If $|J|>5$, removing the clone gives
+a proper set $R$ with
+$10\le\rho(R)\le\rho(J)+7\le12$.
+So $J$ is Ore and $R$ has no extra edges. Avoid the clone to find
+a four of lows. At most two lie on the border, leaving two lows
+in $H$, impossible. Thus $J=K_5$ and $x$ lies on a four.
+
+\subsection{Discharging}
+Every high except a degree-five vertex outside all fours sends
+one unit to each neighbor. Compare net receipts at degree $d$
+with $3(9-2d)$. For $d\ge6$ even $-d$ suffices. On a four each
+high receives at least two and each low three. Outside the fours
+the lows $A$ are independent, and only the degree-five vertices
+$B$ do not send among the highs. The total deficit there is at
+most $e(A,B)-|A|-3|B|\le0$ by Lemma~\ref{inc}. Thus
+$3\rho(H)\le0$, finishing the proof of \eqref{density}.
+
+\clearpage
+\section*{Acknowledgments}
+This paper presents the second proof in the bkdb project~\cite{bkdb},
+developed using AI agents under the direction of the contributors
+\texttt{brianrabern} and \texttt{cvlessis}. Wang's proof~\cite{Wang}
+preceded this work. The argument with two prescribed pairs in
+Section~\ref{sec:ore} uses the idea of~\cite[Lemma~7.6]{Wang}.
+The proof of Lemma~\ref{expose} uses the order-nine case of
+\cite[Part XIV]{A353}.
+
+\subsection*{Formalization} The Lean theorem is \texttt{ThreeEdges.book}. The
+main steps are in \texttt{Crossed}, \texttt{DomainWalk},
+\texttt{NineOnly}, \texttt{NineEndgame} and \texttt{WitnessBoard}.
+Here we use the vacancy count of Section~\ref{sec:vacancy} also for
+the initial filling, keeping the other vacancies fixed. The Lean
+development obtains this first filling separately in
+\texttt{Partition.FilledState}. A section-by-section guide to the
+formalization appears in the annotated version of~\cite{bkdb}.
+
+\begin{thebibliography}{9}
+\bibitem{bkdb}
+bkdb contributors, \emph{Three edges are not enough},
+\href{https://github.com/brianrabern/bkdb/tree/e3e25def3e80efa27ac98379c74ecfb4031080b3/proofs/book}{Lean sources, revision \texttt{e3e25de}}
+and \href{https://github.com/brianrabern/bkdb/blob/99f7f6033380631adae60292dc0f50118521f10a/proofs/book/manuscript/book.pdf}{annotated manuscript}.
+
+\bibitem{A353}
+bkdb contributors, \emph{The Borodin--Kostochka conjecture at maximum
+degree nine}, \href{https://github.com/brianrabern/bkdb/blob/e3e25def3e80efa27ac98379c74ecfb4031080b3/proofs/bk9/borodin-kostochka-nine.tex}{A353, version 2}.
+
+\bibitem{BK}
+O.~V. Borodin and A.~V. Kostochka,
+\emph{On an upper bound of a graph's chromatic number, depending
+on the graph's degree and density}, J. Combin. Theory Ser. B
+\textbf{23} (1977), 247--250.
+
+\bibitem{KY}
+A. Kostochka and M. Yancey,
+\href{https://arxiv.org/abs/1408.0846}{\emph{A Brooks-type result for sparse critical graphs}},
+Combinatorica \textbf{38} (2018), 887--934.
+
+\bibitem{RabernHit}
+L. Rabern, \emph{On hitting all maximum cliques with an independent
+set}, \href{https://doi.org/10.1002/jgt.20487}{J. Graph Theory
+\textbf{66} (2011)}, \href{https://arxiv.org/abs/0907.3705}{arXiv:0907.3705}.
+
+\bibitem{RabernPartitions}
+L. Rabern, \emph{A note on vertex partitions},
+\href{https://arxiv.org/abs/1107.1735}{arXiv:1107.1735} (2011).
+
+\bibitem{RabernDegree}
+L. Rabern, \emph{Partitioning and coloring with degree constraints},
+\href{https://arxiv.org/abs/1202.5855}{arXiv:1202.5855} (2012).
+
+\bibitem{Wang}
+H. Wang, \emph{A proof of the Borodin--Kostochka conjecture},
+\href{https://arxiv.org/abs/2612.33470v1}{arXiv:2612.33470v1} (2026).
+\end{thebibliography}
+\end{document}

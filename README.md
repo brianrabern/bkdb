@@ -30,8 +30,9 @@ the usual form χ ≤ max{ω, Δ − 1}; Cranston and Rabern's Conjecture 1 for 
 A second Lean proof, [Three edges are not enough](proofs/book/README.md), proves
 the same theorem as [`ThreeEdges.book`](proofs/book/BookProof.lean). It shares local lemmas
 and the higher-degree reduction with `bk9-core`. The [moving nine](proofs/book/ROTATION.md)
-finishes the argument at nine. Read the [complete exposition](proofs/book/manuscript/book.pdf)
-or the [four-page proof skeleton](proofs/book/manuscript/skeleton.pdf).
+finishes the argument at nine. Read the [paper](proofs/book/manuscript/paper.pdf),
+the [four-page proof skeleton](proofs/book/manuscript/paper-skeleton.pdf)
+or the [annotated exposition](proofs/book/manuscript/book.pdf).
 [LaTeX sources and build instructions](proofs/book/manuscript/README.md) are included. Run `proofs/book/check.sh` to check this proof.
 
 ## What else is here
