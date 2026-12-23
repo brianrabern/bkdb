@@ -3399,5 +3399,23 @@
   ],
   "source": "Copied from github.com/brianrabern/BrooksLean at commit 1d99005 (Apache-2.0; follows Landon Rabern's inductive proof), one line adapted to Mathlib v4.37. Konigsberg run 51285295743, 2026-12-23: standard axioms only.",
   "notes": ""
+ },
+ {
+  "slug": "k5-at-8-four-plus-three",
+  "status": "proved",
+  "statement": "Every finite simple graph of maximum degree at most 8 with no K5 is 7-colourable. This settles degree 8 of Cranston and Rabern's Conjecture 1 (arXiv 1305.3526).",
+  "depends": [],
+  "files": [
+   "docs/DEGREE_EIGHT.md",
+   "proofs/k6-free/Eight.lean",
+   "proofs/k6-free/Eight/",
+   "proofs/k6-free/EightAudit.lean",
+   "proofs/k6-free/verify-eight.sh",
+   "proofs/k6-free/BK9.lean",
+   "proofs/k6-free/BK9/"
+  ],
+  "proof": "BK9.Eight.colorable_of_cliqueFree_five_finite. Optimise a (4,3) partition, track four-cliques, apply BK9.Hyper.four_colour to get O5, and count edges from all possible highs to fixed triangles.",
+  "source": "The partition and tracking adapt cvlessis/bkdb at a55194f. Uses the four-colour lemma of that proof directly, independently of its degree-nine conclusion.",
+  "notes": "Lean 4.37.0 and Mathlib v4.37.0. Standard axioms only. leanchecker, lean4lean and nanoda passed locally."
  }
 ]

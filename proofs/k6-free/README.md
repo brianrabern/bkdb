@@ -47,3 +47,11 @@ The replay uses the pinned toolchain's `leanchecker`, `lean4lean` and `nanoda_bi
 | §§4.3–4.4. Exterior contacts | [Contacts](BK9/Contacts.lean), [FiveColours](BK9/FiveColours.lean) | `tails_card_le_one`, `tails_single_false`, `hyperMatching` |
 
 The two-colour argument in §3.1 uses a dual multigraph and an Euler tour. Lean proves the needed incidence properties directly. The formal verification covers the theorem statements and their dependencies. The manuscript and the question of priority require separate review.
+
+## Degree eight
+
+[Eight.lean](Eight.lean) proves that every finite simple graph of
+maximum degree at most eight with no five-clique is seven-colourable.
+It uses the four-colour lemma from the degree-nine proof above.
+See [the proof and module guide](../../docs/DEGREE_EIGHT.md).
+Run `bash verify-eight.sh` here to build and replay this theorem.
