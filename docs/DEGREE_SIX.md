@@ -1,6 +1,6 @@
 # Degree six and the bipartite side
 
-The full triangle-free degree-six case remains open here. We have two
+The full triangle-free degree-six case remains open here. We have several
 five-colouring criteria for finite triangle-free graphs of maximum
 degree at most six.
 
@@ -12,6 +12,10 @@ degree at most six.
   deduction from [Moore and Smith-Roberge, Theorem 1.6](https://arxiv.org/pdf/2012.01503#page=3).
   Their density inequality is the explicit parameter `DensityFour`
   in [Six.Density](../proofs/k6-free/Six/Density.lean).
+* **At every order with the same density input.** A counterexample
+  contains a 4-cycle on degree-six vertices. More strongly, on some
+  induced odd cycle all but at most one position have a degree-six
+  twin outside the cycle. See [successive exchanges](#following-critical-subsets-through-successive-exchanges).
 
 Run `bash proofs/k6-free/verify-six.sh` to build, check the statements,
 and replay the exported proofs. [SixAudit.lean](../proofs/k6-free/SixAudit.lean)
@@ -234,7 +238,101 @@ global count to $S$. It is proved in [LocalCount](../proofs/k6-free/Six/LocalCou
 | 7 | 11 | 95 | 139 |
 | At least 8 | 10 | 96 | 140 |
 
-The bounds do not exclude arbitrarily large graphs. A remaining question
-is how the critical subsets in different rotations constrain each other.
-The present argument uses one critical subset and counts all promotions
-out of that state.
+## Following critical subsets through successive exchanges
+
+The next argument starts afresh from first-cost optima. It does not
+assume the minimum number of highs. [Six.Track](../proofs/k6-free/Six/Track.lean)
+proves the following obstruction at **every order**, using the same
+density input to obtain a high edge.
+
+There is an induced odd cycle $C$ of length at least five, with a
+distinguished vertex $x$, satisfying all three conditions.
+
+1. Every vertex of $C$ has degree six.
+2. For every $p$ on $C$ other than $x$, some vertex $t_p$ outside $C$ has
+   degree six and has exactly the same two neighbours on $C$ as $p$.
+   We call it a twin of $p$ on $C$. This says nothing about the two
+   vertices' other neighbours.
+3. For every $p$ outside the closed neighbourhood of $x$ on $C$,
+   **all six neighbours of $p$ have degree six**.
+
+In particular, if the degree-six vertices induce a graph without a
+4-cycle, the graph is five-colourable. Indeed $p$, its twin and their
+two common neighbours form such a 4-cycle. The full obstruction is
+stronger. Even one cycle with an exceptional root needs distinct twins
+at all the other positions. Two positions with identical cycle
+neighbourhoods would allow a two-colouring by deleting one and giving
+it the other's colour.
+
+### The invariant
+
+Fix a union $F$ of components of $R$. In a run, each departing vertex
+must have degree four in **some current critical subset** of $J$.
+Exchange it with any position of its path, provided it misses $F$.
+The critical subset may change at every step. The path is disjoint
+from $F$ by connectivity, so the components in $F$ stay fixed.
+
+Require that the current highs touching $F$ are independent, and that
+every high touching $F$ in any optimum reachable by such a run is
+already high now. Start with $F$ empty and choose a triple $(J,R,F)$
+maximising $|F|$ subject to these requirements. The Lean declarations
+are `Run`, `Track` and `terminal`.
+
+Let $S$ be any critical subset of this $J$. Given a high edge of $S$,
+at least one end $x$ misses $F$ by independence. Write $C=P_x+x$.
+Exchange $x$ with any $p$ on $P_x$, and try to fix the additional
+path $U=C-p$.
+
+* A future high touching $F$ was high before the exchange, since a run
+  fixing both $F$ and $U$ can be prefixed by this exchange to give a
+  run fixing $F$. It misses $p$ by privacy of the old paths. It also
+  misses $x$, since $x$ stays in $U$ and the two contacts of that future
+  high must be in the same component in $F$. So it stays high across
+  the exchange.
+* Any future high touching $U$ has precisely $U$ as its path. If the
+  only such high were $p$, both requirements would hold for the
+  enlarged set. Indeed $p$ is high just after the exchange and misses
+  the old highs touching $F$.
+
+This would contradict maximality. Hence **for every choice of $p$**
+some further run fixing $F$ and $U$ ends with a different high $t_p$
+on $U$. See `Track.grow` and `Terminal.alternate`. The two roots see
+exactly the endpoints of $U$, so they are twins on the original cycle.
+The argument through this point uses only the existence of the high
+edge in $S$. The density hypothesis enters when `link_lower` supplies
+that edge.
+
+### What disappears and what can come back
+
+At each end of the run the other root lies in the unrestricted side,
+with degree at most two there. Otherwise it could be promoted by a
+rotation through a common endpoint, contradicting privacy of the path
+(`no_rival`). Thus the original $p$ must lose at least two neighbours
+during the run, and $t_p$ must gain at least two.
+
+For the two neighbours of $x$ on $C$, the twins are adjacent to $x$.
+Both belong to $S$ since $x$ has all its $J$-neighbours in $S$. Each
+has degree three in $S$ and in $J$, since the exchange at its position
+drops its degree to at most two. **Either endpoint exchange drops
+both twins from every new critical subset**, by triangle-freeness at
+$x$. See `Terminal.critical`. If a vertex of degree at most two returns
+to a later critical subset, that subset must include a new degree-six
+neighbour from the original bipartite side outside the fixed components
+(`Run.reentry`).
+
+Now take $p$ nonadjacent to $x$ on the path. Both cycle neighbours of
+$p$ have twins. Each twin sees $p$ and another vertex of $U$. Neither
+can move into the bipartite side while $U$ stays fixed, so these two
+distinct twins account for the entire allowance of two neighbours of
+$p$ on the unrestricted side in the final state. All other off-cycle
+neighbours of $p$ must have left that side during the run. Every
+departing vertex has degree six, proving condition 3
+(`Terminal.internal`).
+
+### Remaining gap
+
+The runs witnessing different twins may be different. In particular,
+the loss of two members of a critical subset need not decrease the size
+of the next one. A new critical subset can use other vertices, and a
+later exchange can supply the neighbour needed for re-entry. The proof
+does not exclude cycles with all the required twins and return runs.

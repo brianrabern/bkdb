@@ -9,6 +9,15 @@ lake env lean SixAudit.lean
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 lake env leanexport Six -- \
+  BK9.Six.terminal \
+  BK9.Six.Run.reentry \
+  BK9.Six.Track.grow \
+  BK9.Six.Terminal.alternate \
+  BK9.Six.Terminal.critical \
+  BK9.Six.Terminal.internal \
+  BK9.Six.Terminal.cycle \
+  BK9.Six.five_of_no_twinned_cycle \
+  BK9.Six.five_of_no_six_square \
   BK9.Six.expansion \
   BK9.Six.local_cycles \
   BK9.Six.one_group \
@@ -31,6 +40,15 @@ cat > "$tmp/nanoda.json" <<'JSON'
   "string_extension": true,
   "num_threads": 2,
   "pp_declars": [
+    "BK9.Six.terminal",
+    "BK9.Six.Run.reentry",
+    "BK9.Six.Track.grow",
+    "BK9.Six.Terminal.alternate",
+    "BK9.Six.Terminal.critical",
+    "BK9.Six.Terminal.internal",
+    "BK9.Six.Terminal.cycle",
+    "BK9.Six.five_of_no_twinned_cycle",
+    "BK9.Six.five_of_no_six_square",
     "BK9.Six.expansion",
     "BK9.Six.local_cycles",
     "BK9.Six.one_group",

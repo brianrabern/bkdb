@@ -62,4 +62,7 @@ Run `bash verify-eight.sh` here to build and replay this theorem.
 counterexample at degree six. The [research note](../../docs/DEGREE_SIX.md)
 explains the unconditional close-cycle criterion and the bounds of 138
 vertices and 94 degree-six vertices using a published density input.
+With the same input, [Six.Track](Six/Track.lean) follows critical subsets
+through exchanges and proves five-colourability at every order when
+the degree-six vertices induce a graph without a 4-cycle.
 Run `bash verify-six.sh` here to check the degree-six results.

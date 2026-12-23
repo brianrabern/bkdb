@@ -45,3 +45,24 @@ example {V : Type*} [DecidableEq V] [Fintype V] (G : _root_.SimpleGraph V)
 #print axioms BK9.Six.counterexample_bounds
 #print axioms BK9.Six.five_of_at_most_ninety_three
 #print axioms BK9.Six.five_of_order_le_137
+
+/- No order bound. Expand both the density input and the excluded square. -/
+example {V : Type*} [DecidableEq V] [Fintype V] (G : _root_.SimpleGraph V)
+    [DecidableRel (_root_.SimpleGraph.Adj G)]
+    (d : ∀ v, _root_.SimpleGraph.degree G v ≤ 6) (free : _root_.SimpleGraph.CliqueFree G 3)
+    (density : ∀ S : Finset V, Crit G 3 S →
+      10 * S.card + 4 ≤ 3 * ∑ x ∈ S, (S.filter (G.Adj x)).card)
+    (no : ¬ ∃ p r t q, p ≠ t ∧ r ≠ q ∧ G.Adj p r ∧ G.Adj r t ∧ G.Adj t q ∧ G.Adj q p ∧
+      G.degree p = 6 ∧ G.degree r = 6 ∧ G.degree t = 6 ∧ G.degree q = 6) :
+    _root_.SimpleGraph.Colorable G 5 :=
+  five_of_no_six_square d free (fun _ => density) no
+
+#print axioms BK9.Six.terminal
+#print axioms BK9.Six.Run.reentry
+#print axioms BK9.Six.Track.grow
+#print axioms BK9.Six.Terminal.alternate
+#print axioms BK9.Six.Terminal.critical
+#print axioms BK9.Six.Terminal.internal
+#print axioms BK9.Six.Terminal.cycle
+#print axioms BK9.Six.five_of_no_twinned_cycle
+#print axioms BK9.Six.five_of_no_six_square

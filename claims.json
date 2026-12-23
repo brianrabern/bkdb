@@ -3485,5 +3485,23 @@
   "proof": "BK9.Six.counterexample_bounds with explicit DensityFour hypothesis. Apply the crossing inequality and charge all shared promotions to lows in the critical subset in the two-edge case.",
   "source": "Lean 4.37.0, Mathlib v4.37.0. Standard axioms only. All three replays passed. Density input from Moore and Smith-Roberge, arXiv:2012.01503, Theorem 1.6.",
   "notes": "The Lean proof is of the implication. The published density theorem is external. The unrestricted degree-six conjecture remains open here."
+ },
+ {
+  "slug": "six-critical-exchanges-and-twins",
+  "status": "proved",
+  "statement": "Assuming the Moore and Smith-Roberge four-critical density inequality, every finite triangle-free graph of maximum degree at most six without a five-colouring has an induced odd cycle of degree-six vertices with an outside degree-six twin at every position except possibly one. Every cycle vertex outside the exceptional root's closed neighbourhood has only degree-six neighbours. In particular the degree-six vertices contain a four-cycle.",
+  "depends": [
+   "six-order-138-of-density-four"
+  ],
+  "files": [
+   "docs/DEGREE_SIX.md",
+   "proofs/k6-free/Six/Track.lean",
+   "proofs/k6-free/Six.lean",
+   "proofs/k6-free/SixAudit.lean",
+   "proofs/k6-free/verify-six.sh"
+  ],
+  "proof": "BK9.Six.Terminal.alternate, Terminal.critical, Terminal.internal, Terminal.cycle, five_of_no_twinned_cycle and five_of_no_six_square. Maximise the number of vertices in fixed components. Every untracked critical high must admit a run to a different root after each rotation.",
+  "source": "Lean 4.37.0, Mathlib v4.37.0. Standard axioms only. All three replays passed.",
+  "notes": "The structural argument from a critical high edge is unconditional. The five-colouring theorems use DensityFour to obtain that edge via link_lower. No order restriction is required."
  }
 ]
