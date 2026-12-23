@@ -57,7 +57,7 @@ Dependency cones, in named results: lines 1–6 (`MovingSystem.exists_of_minimum
 |---|---|---|
 | 2 | classical | These are exclusions of small subgraphs that can always be coloured from lists of size degree − 1: the method of Cranston and Rabern's work on minimum counterexamples. "One contact at an 8-clique" is our `le_one_of_eight`. The manuscript proves each by its own Hall or polynomial argument. |
 | 3 | classical | Kostochka–Yancey, Gallai, Brooks. Now in Lean. |
-| 4 | Rabern's frame, relaxed | The objective is the one in Rabern's partition theorem (arXiv 1202.5855) with budgets 4 + 4, relaxed twice: a side must only be free of 5-cliques, not of degree at most 4; and a vertex may stay unassigned at price 5. "The four opposite neighbours of a high form a clique" is the same phenomenon as our clique lemma (`BK9.Cut.cross_adj`). The relaxations are what make cost-preserving exchanges exist: with budgets 4 + 4 and degree 9, the unrelaxed frame has none (§47). The price is that the obstruction is an arbitrary 5-critical graph of maximum degree 5 instead of a K5, so Kostochka–Yancey replaces Brooks. |
+| 4 | Rabern's frame, relaxed | The objective is the one in Rabern's partition theorem (arXiv 1202.5855) with budgets 4 + 4, relaxed twice: a side must only be free of 5-cliques, not of degree at most 4; and a vertex may stay unassigned at price 5. "The four opposite neighbours of a high form a clique" is the same phenomenon as our clique lemma (`BK9.Cut.cross_adj`). The relaxations are what make cost-preserving exchanges exist: in the unrelaxed frame with budgets 4 + 4, moving a vertex of degree 9 always raises the cost (§47). The price is that the obstruction is an arbitrary 5-critical graph of maximum degree 5 instead of a K5, so Kostochka–Yancey replaces Brooks. |
 | 5 | new | Commuting exchanges on the two sides, giving one permanently obstructed side. We know no analogue in Rabern's papers. |
 | 6 | new, in Rabern's style | A discharging identity between highs and lows of a critical graph, as in Kierstead–Rabern, but the bound "a low sees at most two outside highs" comes from the exchange system. |
 | 7 | pure graph theory | See below. Closest relatives: Kostochka–Rabern–Stiebitz on critical graphs whose highs are independent; our classification for highs forming one clique (§47(d), `CLIQUE_HIGHS.md`). |
@@ -82,16 +82,16 @@ Lean: `BK9.V3.Static.impossible`, structure `Static` in `StaticData.lean`. In pl
 > the same group and a high is adjacent to all of its group; a vertex outside a group of size 4 has at most
 > one neighbour in it; and every low has at most two high neighbours outside its own group. Then M is 5-Ore.
 
-Equivalently, by Kostochka–Yancey and the identity of line 6: under these hypotheses lows − highs ≥ 3.
+Given Kostochka–Yancey this is the same as: under these hypotheses lows − highs ≥ 3.
 Both exceptional graphs of §47(d), C5[K2] minus a vertex and Γ, satisfy everything except "at most one
 neighbour in a group of size 4", so that hypothesis cannot be dropped.
 
 The case with no slack has a short proof, which is in the manuscript (IX §3). All highs lie in disjoint
 4-cliques of highs and every low sees exactly two highs, in different 4-cliques; then the lows induce disjoint
-odd cycles. By Hall choose for every cycle three high neighbours, all choices distinct. Form the bipartite
+cycles. By Hall choose for every cycle three high neighbours, all choices distinct. Form the bipartite
 multigraph with the 4-cliques on one side, the cycles (and one private leaf per unchosen high) on the other,
 and one edge per high. It has maximum degree 4, so by König it has a proper 4-edge-colouring. Colour each high
-by its edge. Every 4-clique is properly coloured and every cycle sees three colours, so it extends. Hence M
+by its edge. Every 4-clique is properly coloured and every cycle sees three colours, so its lists (of size at least 2) are not all equal and the colouring extends. Hence M
 is 4-colourable, a contradiction.
 
 The general case allows up to four units of slack and takes chapters IX to XI (475 theorems of its own).
