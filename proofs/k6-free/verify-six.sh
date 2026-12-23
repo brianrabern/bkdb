@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check both theorem statements, including all transitive dependencies.
+# Check the degree-six theorem statements, including all transitive dependencies.
 set -euo pipefail
 cd "$(dirname "$0")"
 lake build Six
@@ -10,6 +10,15 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 lake env leanexport Six -- \
   BK9.Six.expansion \
+  BK9.Six.local_cycles \
+  BK9.Six.one_group \
+  BK9.Six.private_bound \
+  BK9.Six.five_of_no_close_cycles \
+  BK9.Six.count_sixes \
+  BK9.Six.Ledger.order \
+  BK9.Six.counterexample_bounds \
+  BK9.Six.five_of_at_most_ninety_three \
+  BK9.Six.five_of_order_le_137 \
   BK9.Six.reduction > "$tmp/theorems.jsonl"
 
 cat > "$tmp/nanoda.json" <<'JSON'
@@ -23,6 +32,15 @@ cat > "$tmp/nanoda.json" <<'JSON'
   "num_threads": 2,
   "pp_declars": [
     "BK9.Six.expansion",
+    "BK9.Six.local_cycles",
+    "BK9.Six.one_group",
+    "BK9.Six.private_bound",
+    "BK9.Six.five_of_no_close_cycles",
+    "BK9.Six.count_sixes",
+    "BK9.Six.Ledger.order",
+    "BK9.Six.counterexample_bounds",
+    "BK9.Six.five_of_at_most_ninety_three",
+    "BK9.Six.five_of_order_le_137",
     "BK9.Six.reduction"
   ],
   "pp_to_stdout": true,

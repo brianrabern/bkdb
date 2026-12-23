@@ -1,11 +1,24 @@
 # Degree six and the bipartite side
 
-The aim is to five-colour every triangle-free graph of maximum degree
-at most six. **This case is unresolved here.** The endpoint exchanges
-below are [formalized in Lean](../proofs/k6-free/Six.lean). The whole-path
-count in the second half is a paper argument.
+The full triangle-free degree-six case remains open here. We have two
+five-colouring criteria for finite triangle-free graphs of maximum
+degree at most six.
 
-## What Lean proves
+* **Unconditional in Lean.** A counterexample contains two disjoint
+  induced odd cycles, all of whose vertices have degree six, with no
+  edges between the cycles and at distance two or three.
+* **With a published density input.** A counterexample has at least
+  **138 vertices**, including **94 of degree six**. Lean checks this
+  deduction from [Moore and Smith-Roberge, Theorem 1.6](https://arxiv.org/pdf/2012.01503#page=3).
+  Their density inequality is the explicit parameter `DensityFour`
+  in [Six.Density](../proofs/k6-free/Six/Density.lean).
+
+Run `bash proofs/k6-free/verify-six.sh` to build, check the statements,
+and replay the exported proofs. [SixAudit.lean](../proofs/k6-free/SixAudit.lean)
+expands the density hypothesis. All exchanges, path counts, and the
+crossing inequality are proved in Lean.
+
+## Choosing the partition
 
 Write $d_S(v)$ for the number of neighbours of $v$ in $S$. Among partitions
 $(J,R)$ with $R$ bipartite, minimise
@@ -45,14 +58,11 @@ the new high $t$. The two choices give disjoint sets of promotions. So
 
 $$ 2d_H(x)\le |\{t\in J\setminus N[x] : d_J(t)=d_R(t)=3\}|. $$
 
-In a counterexample $J$ cannot be three-colourable. This reduction, the
-exchange identity and disjointness are in
+In a counterexample $J$ cannot be three-colourable. See
 [Six.Exchange](../proofs/k6-free/Six/Exchange.lean) and
-[Six](../proofs/k6-free/Six.lean). Run `bash proofs/k6-free/verify-six.sh`
-to audit and replay the results. The formal inequality excludes neighbours
-of $x$. The degree-three condition excludes $x$ itself.
+[Six](../proofs/k6-free/Six.lean) for the endpoint exchanges.
 
-## Counting paths instead of individual promotions (paper argument)
+## Odd cycles and paths
 
 In any partition minimising the first objective, $R$ has maximum degree
 two. Moving $u$ from $R$ to $J$ costs $d_J(u)-d_R(u)-1$, negative if
@@ -63,13 +73,22 @@ $P_x+x$ is an odd cycle and the graph is triangle-free. Distinct highs
 have disjoint paths. Indeed if two shared an endpoint, exchanging the
 first with it would give the second five neighbours in the new $J$.
 
+If a different high touches $P_x$, the contact has degree one in $R$,
+so it is one of the two endpoints. The preceding argument rules this
+out. In particular, restoring two nonadjacent highs to their paths
+gives two cycles with no edges between them.
+[Six.Cycle](../proofs/k6-free/Six/Cycle.lean) propagates the endpoint
+move around the cycle. [Six.Paths](../proofs/k6-free/Six/Paths.lean)
+tracks the connected components.
+
 Call these paths active. Exchanging $x$ with any internal vertex $p$ of
 $P_x$ also preserves optimality. It breaks the odd cycle and costs
 $d_J(p)-4\le0$. The incoming vertex is high. The same loss and promotion
-argument as for an endpoint applies. The path $P_x$ is replaced by
+argument as for an endpoint applies. Every cycle vertex therefore
+has degree six. The path $P_x$ is replaced by
 $(P_x+x)-p$, with all other components of $R$ unchanged.
 
-Put $m=|E(H)|$. For each $x$, and each $p\in P_x$, count all triples
+Put $m=|E(H)|$. For each nonisolated $x$ of $H$ and each $p\in P_x$, count all triples
 $(x,p,t)$ where the exchange promotes $t\ne p$. There are at least
 $\sum_x |P_x|d_H(x)\ge 8m$ triples. Associate to a triple the path $D$
 of the new high $t$ in the new bipartite side.
@@ -96,27 +115,126 @@ of the new high $t$ in the new bipartite side.
    $t'$ sees $x$, and likewise $t$ sees $x'$. In particular $x\ne x'$,
    because a promotion always misses the departing vertex.
 
-Write $a_D$ for the number of triples using $D$, and $b$ for the number
-of paths with $a_D>0$. Each such path uses $a_D(a_D-1)$ distinct edges
-from highs to degree-three vertices of $J$, by the last two observations.
-Thus $a_D\le4$ and
+## Counting degree-six vertices
 
-$$ 2(8m-b)\le\sum_{D:a_D>0}2(a_D-1)
-   \le\sum_D a_D(a_D-1)\le4h-2m. $$
+Write $N$ for the number of triples and $b$ for the number of distinct
+destination paths. Let $a_D$ be the multiplicity of a destination.
+The $a_D(a_D-1)$ edges in the sharing argument are distinct, both
+within the group and across groups. Their high ends all lie in the
+nonisolated part of $H$. If that part has $k$ vertices then $k\le2m$,
+so the edge budget is $4k-2m\le6m$. Consequently
 
-In addition $b\ge2m$ by $a_D\le4$, and $b\ge4d_H(x)$ for every high $x$
-by distinctness of the paths for a fixed $x$. Each path counted has
-at least four vertices. Hence
+$$ 2(N-b)\le\sum_D a_D(a_D-1)\le6m,\qquad N\ge8m,\qquad b\ge5m. $$
 
-$$ |R|\ge4\max\{h+2m,\ 9m-h,\ h+4\Delta(H)\}, $$
+All $h$ highs and all $N$ promoted vertices have degree six. In $R$
+there are $h+b$ disjoint paths with at least four vertices each, all
+of degree six. Thus, writing $n_6$ for the number of degree-six vertices,
 
-taking $\Delta(H)=0$ for empty $H$.
+$$ n_6\ge 5h+N+4b\ge5h+28m. $$
 
-## The remaining obstacle
+Each path sends at least 18 edges to $J$, since each endpoint sends
+five and each other vertex sends four. Inside $J$, the highs and
+promotions contribute $4h+3N$ to the degree sum. It follows that
+$6|J|\ge18(h+b)+4h+3N$. Adding $6|R|\ge24(h+b)$ gives
 
-The count is global. A four-critical induced subgraph of $J$ may be
-small compared with $R$. One possible next step is to localise the
-path count to the vertices that can occur in such subgraphs under
-exchanges. A shortcut using a minimum vertex cover of $H$ fails because
-a promoted vertex can also see a surviving high. Adding the incoming
-vertex to the cover would leave that edge uncovered.
+$$ 6|V(G)|\ge46h+42b+3N\ge46h+234m. $$
+
+These counts are unconditional. See [Promotions](../proofs/k6-free/Six/Promotions.lean),
+[Ledger](../proofs/k6-free/Six/Ledger.lean),
+[Count](../proofs/k6-free/Six/Count.lean) and
+[Order](../proofs/k6-free/Six/Order.lean). The Lean quantity `links`
+counts ordered pairs, so it equals $2m$.
+
+## Inside a four-critical subgraph
+
+Take any vertex-minimal non-three-colourable induced $S\subseteq J$.
+It has minimum degree three and maximum degree at most four.
+Write $H_S$ for its degree-four vertices and $L_S$ for its degree-three
+vertices. Every vertex of $H_S$ is high in $J$ and has all its
+$J$-neighbours in $S$.
+
+**The nearby cycles.** There are two nonadjacent members of $H_S$
+joined by a path of length two or three in $S$. This is immediate if
+some vertex sees two members of $H_S$. Otherwise $L_S$ has minimum
+internal degree two. Take an end block of a component of $L_S$ and
+colour the rest of $S$ with three colours. The lists left on the block
+have size at least the internal degree. They admit no colouring, so
+two-connectivity makes all the lists identical with size equal to the
+common degree. This follows by giving a vertex a colour absent from a
+neighbour's list and greedily finishing toward that neighbour if the
+lists differ. Brooks and triangle-freeness exclude common degree at
+least three.
+
+Now take two adjacent vertices of the block away from its attachment.
+Each has two neighbours inside and one outside, necessarily a high.
+The outside neighbours are distinct by triangle-freeness. They have the
+same colour by list equality, so are nonadjacent. This proves the
+short-path assertion. Restoring the two odd cycles gives the first
+criterion. See [Near](../proofs/k6-free/Six/Near.lean) and
+[Frame](../proofs/k6-free/Six/Frame.lean).
+
+**A second localization.** Independently of the tie-break by $h$, one can
+maximize the size of an independent set $X$ of highs over all first-cost
+optima. In any subset $S$ of this $J$, an independent set of degree-four
+vertices in $S$ has size at most $|X\cap S|$, since it could replace
+$X\cap S$ without touching $X\setminus S$. Thus $J\setminus X$ is
+subcubic, and any subset using at most one member of $X$ is
+three-colourable by the short-path assertion. A member of $X$ has at
+most one neighbour of degree three in $J\setminus X$, or two of them
+could replace it.
+
+## Applying the density input
+
+Return to the partition minimizing $h$. Write $s=|S|$, $g=|H_S|$,
+$\ell=|L_S|$, and $m_S=e(H_S)$. The published density theorem gives
+$3g\ge s+4$ by summing degrees. The theorem applies to a vertex-minimal
+obstruction by taking an edge-minimal spanning obstruction. No vertex
+can disappear by the minimality of $S$, and adding edges back only
+increases the degree sum.
+
+For nonempty independent $I\subseteq H_S$ the kernel argument gives
+
+$$ e(L_S,I)<\ell+2|I|. $$
+
+[Six.Kernel](../proofs/k6-free/Six/Kernel.lean) proves this form of
+the [Kierstead–Rabern method](https://arxiv.org/abs/1512.08130)
+using the repository's Hall and kernel proofs. A minimal violation
+would allow distinct incoming edges for one request per low and two
+per high. Bidirecting the remaining edges gives a kernel in every
+induced subgraph and permits list extension, contradicting criticality.
+
+If $m_S=0$, use all the highs as $I$. If $m_S=1$, delete one endpoint
+of the edge from $I$. The two cases give respectively $2g<\ell$ or
+$2g-3<\ell$, contradicting $2g\ge\ell+4$. Thus $m\ge m_S\ge2$.
+
+If $m_S=2$ and $g\le5$, then $\ell\le2g-4$ and
+$2e(L_S)=3\ell-4g+4\le2$. Remove a vertex covering the lone low edge
+if there is one. The other lows are independent, and the removed vertex
+together with the highs is bipartite. Indeed any odd cycle has length
+at least five, leaving at least three edges on the highs after one
+vertex is removed. This would three-colour $S$, so $g\ge6$ in this case.
+
+## Charging shared paths inside the obstruction
+
+When $m\ge3$, $h\ge3$ and the unconditional counts above suffice.
+Suppose $m=2$. Both high edges then lie in $H_S$. Every promotion sharing
+a destination sees a nonisolated high, so it belongs to $S$. It has
+degree three in $J$ and hence lies in $L_S$. For multiplicity $a\ge2$,
+
+$$ 6(a-1)\le 2a+a(a-1). $$
+
+Charge two units per participating low and one per edge in the sharing
+argument. The total satisfies $6(N-b)\le 2\ell+6m$. In particular
+$6b\ge84-2\ell\ge92-4h$ and $b\ge10$. This is the step that ties the
+global count to $S$. It is proved in [LocalCount](../proofs/k6-free/Six/LocalCount.lean).
+
+| $h$ when $m=2$ | Minimum $b$ | Minimum $n_6$ | Minimum order |
+|---|---:|---:|---:|
+| 6 | 12 | 94 | 138 |
+| 7 | 11 | 95 | 139 |
+| At least 8 | 10 | 96 | 140 |
+
+The bounds do not exclude arbitrarily large graphs. A remaining question
+is how the critical subsets in different rotations constrain each other.
+The present argument uses one critical subset and counts all promotions
+out of that state.

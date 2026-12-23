@@ -60,5 +60,6 @@ Run `bash verify-eight.sh` here to build and replay this theorem.
 
 [Six.lean](Six.lean) proves necessary conditions for a triangle-free
 counterexample at degree six. The [research note](../../docs/DEGREE_SIX.md)
-separates the Lean endpoint argument from a stronger count on paper.
-Run `bash verify-six.sh` here to check the endpoint results.
+explains the unconditional close-cycle criterion and the bounds of 138
+vertices and 94 degree-six vertices using a published density input.
+Run `bash verify-six.sh` here to check the degree-six results.

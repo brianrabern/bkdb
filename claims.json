@@ -3432,7 +3432,7 @@
   ],
   "proof": "BK9.Six.exchange_data, expansion, profile, exclusive, twice and reduction. Compare costs, then count lost and newly high vertices.",
   "source": "Lean 4.37.0 and Mathlib v4.37.0. Standard axioms only. leanchecker, lean4lean and nanoda passed locally. Cost identity adapted from proofs/k6-free-additions/Cross.lean.",
-  "notes": "Partial progress on degree six. The whole-path count in the note is a paper argument outside this claim."
+  "notes": "Partial progress on degree six. The full path argument is now covered separately by six-local-cycles-and-counts."
  },
  {
   "slug": "high-cliques-at-most-17-vertices",
@@ -3448,5 +3448,38 @@
   ],
   "source": "Konigsberg workflow 'high cliques search', run 51274714352 (bkdb commit bd83b2e), read 2026-12-23 05:15 PST: 20 jobs, each with a passing control; all seven 17-vertex cases and ten of thirteen 18-vertex cases exhausted with 0 graphs; three 18-vertex cases stopped at 19,500 s. Cliques (4,3,1) on 18 vertices: Konigsberg workflow 'high cliques search (split)', run 51353285302 (bkdb commit 29256a0), 2026-12-23 06:30 PST: 508 parts, all exhausted, 0 graphs; cover checked with high_cliques_split.py check.",
   "notes": "One SAT model, one run per case, not repeated with the first model. Uses, for a counterexample of least order: Gallai forest of lows, Lemma F, and the terminal-triangle exclusion of HIGH_CLIQUES section 5 (argued). The list of cases per order is an edge count (argued)."
+ },
+ {
+  "slug": "six-local-cycles-and-counts",
+  "status": "proved",
+  "statement": "Every finite triangle-free graph of maximum degree at most six without a five-colouring contains two disjoint induced odd cycles of degree-six vertices at distance two or three. At an optimal partition minimizing the number h of degree-four vertices in J, if there are m edges between them, G has at least 5h+28m vertices of degree six and 6|V(G)| >= 46h+234m.",
+  "depends": ["degree-six-endpoint-exchanges"],
+  "files": [
+   "docs/DEGREE_SIX.md",
+   "proofs/k6-free/Six/",
+   "proofs/k6-free/Six.lean",
+   "proofs/k6-free/SixAudit.lean",
+   "proofs/k6-free/verify-six.sh"
+  ],
+  "proof": "BK9.Six.local_cycles, five_of_no_close_cycles, count_sixes and Ledger.order. Extract a pair of nearby nonadjacent highs inside a critical subset. Count disjoint active paths, distinct promotions and the cost of sharing paths.",
+  "source": "Lean 4.37.0, Mathlib v4.37.0. Only the standard axioms. leanchecker, lean4lean and nanoda passed.",
+  "notes": "These structural results are unconditional and independent of the four-critical density hypothesis."
+ },
+ {
+  "slug": "six-order-138-of-density-four",
+  "status": "proved",
+  "statement": "Assuming the Moore and Smith-Roberge density inequality for triangle-free four-critical subgraphs, a finite triangle-free graph of maximum degree at most six without a five-colouring has at least 138 vertices, at least 94 of degree six.",
+  "depends": ["six-local-cycles-and-counts"],
+  "files": [
+   "docs/DEGREE_SIX.md",
+   "proofs/k6-free/Six/Density.lean",
+   "proofs/k6-free/Six/Kernel.lean",
+   "proofs/k6-free/Six/LocalCount.lean",
+   "proofs/k6-free/SixAudit.lean",
+   "proofs/k6-free/verify-six.sh"
+  ],
+  "proof": "BK9.Six.counterexample_bounds with explicit DensityFour hypothesis. Apply the crossing inequality and charge all shared promotions to lows in the critical subset in the two-edge case.",
+  "source": "Lean 4.37.0, Mathlib v4.37.0. Standard axioms only. All three replays passed. Density input from Moore and Smith-Roberge, arXiv:2012.01503, Theorem 1.6.",
+  "notes": "The Lean proof is of the implication. The published density theorem is external. The unrestricted degree-six conjecture remains open here."
  }
 ]

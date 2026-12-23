@@ -1,7 +1,9 @@
 import Six.Exchange
+import Six.Density
 
 /-! # Two disjoint sets of promotions in the degree-six problem
 
+See Six.Frame and Six.Density for the structural and numerical consequences.
 These are necessary conditions on a counterexample. The remaining
 three-colouring problem is open in this development.
 -/

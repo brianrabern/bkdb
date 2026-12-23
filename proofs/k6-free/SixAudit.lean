@@ -17,3 +17,31 @@ example {V : Type*} [DecidableEq V] [Fintype V] (G : _root_.SimpleGraph V)
 #print axioms BK9.Six.expansion
 #print axioms BK9.Six.exclusive
 #print axioms BK9.Six.reduction
+
+/- The density hypothesis is expanded here so the only remaining
+literature input to the numerical thresholds is visible. -/
+example {V : Type*} [DecidableEq V] [Fintype V] (G : _root_.SimpleGraph V)
+    [DecidableRel (_root_.SimpleGraph.Adj G)]
+    (d : ∀ v, _root_.SimpleGraph.degree G v ≤ 6) (free : _root_.SimpleGraph.CliqueFree G 3)
+    (density : ∀ S : Finset V, Crit G 3 S →
+      10 * S.card + 4 ≤ 3 * ∑ x ∈ S, (S.filter (G.Adj x)).card)
+    (bad : ¬ _root_.SimpleGraph.Colorable G 5) :
+    94 ≤ (Finset.univ.filter fun v => _root_.SimpleGraph.degree G v = 6).card ∧
+    138 ≤ Fintype.card V :=
+  counterexample_bounds d free (fun _ => density) bad
+
+example {V : Type*} [DecidableEq V] [Fintype V] (G : _root_.SimpleGraph V)
+    [DecidableRel (_root_.SimpleGraph.Adj G)]
+    (d : ∀ v, _root_.SimpleGraph.degree G v ≤ 6) (free : _root_.SimpleGraph.CliqueFree G 3)
+    (no : ¬ CloseCycles G) : _root_.SimpleGraph.Colorable G 5 :=
+  five_of_no_close_cycles d free no
+
+#print axioms BK9.Six.local_cycles
+#print axioms BK9.Six.one_group
+#print axioms BK9.Six.private_bound
+#print axioms BK9.Six.five_of_no_close_cycles
+#print axioms BK9.Six.count_sixes
+#print axioms BK9.Six.Ledger.order
+#print axioms BK9.Six.counterexample_bounds
+#print axioms BK9.Six.five_of_at_most_ninety_three
+#print axioms BK9.Six.five_of_order_le_137
