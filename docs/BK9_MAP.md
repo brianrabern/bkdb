@@ -94,3 +94,24 @@ None of Stage 2 or 3 has been started. The first concrete job is the question in
   nearly all of its exchange system, so the least-edges division cannot simply be swapped in. See
   `BK9_SKELETON.md`, which gives the proof in nine lines and names the graph-theoretic theorem of line 7 as
   the first target for a shorter proof.
+
+## 5. Lines of Lean per line of the skeleton (computed, `research/bk9-map/weights.py`)
+
+Each needed declaration is counted in the first block whose interface theorem depends on it.
+
+| Skeleton line | Lines of Lean | Theorems |
+|---|---|---|
+| 3. Kostochka–Yancey and critical graphs | 4,022 | 250 |
+| 2, 4. Local facts and the filled partition | 12,012 | 644 |
+| 5, 6. One side stuck; reference state; the count | 3,665 | 308 |
+| 7a. The graph-theoretic theorem | 7,810 | 536 |
+| 7b. Every witness is 5-Ore, low splits | 7,529 | 545 |
+| 8. The matching | 2,957 | 254 |
+| 9a. Inputs of the end | 4,773 | 288 |
+| 9b. The final assignment and contradiction | 4,972 | 356 |
+| Total (declarations only) | 47,740 | 3,181 |
+
+The twelve longest proofs are all local exclusion lemmas, eleven of them in `BK9/MuleLemmas.lean`
+(`no_K3_join_six` 344 lines, `no_K3_join_seven` 321, `merge` 218, `no_K9_minus_edge` 212, `eight_clique` 209).
+These are results of Cranston and Rabern's paper on minimal counterexamples re-proved for k = 9; see
+`LANDON_TRACE.md`.
