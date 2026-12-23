@@ -363,6 +363,19 @@ with the first model. It assumes a counterexample of least order, and uses three
 induce a Gallai forest (Gallai), some low has three high neighbours (Lemma F), and no two non-adjacent highs
 are both joined to a triangle of lows (§5, argued). The case list for 17 vertices is the count above (argued).
 
+**Splitting the search (23 December 2026, 06:35 PST).** `research/blockers/high_cliques_split.py` fixes the
+adjacencies between the first lows and the highs, in a fixed order, and searches each assignment ("part")
+separately. Parts that the model without the criticality clauses already refutes are dropped; the rest are
+searched with the full model, each with a hard time cap; the script then checks that the finished parts cover
+everything. Controls through this path: the one known graph for (2,2) and the two for (2,1,1) on 13 vertices
+are found.
+
+Cliques **(4,3,1) on 18 vertices: exhausted, no graph** (Konigsberg workflow "high cliques search (split)",
+run 51353285302, bkdb commit `29256a0`): 24 variables fixed, 508 parts, every one exhausted, 90,056 candidates
+tested, 10,715 seconds of computing in all, the longest part 356 seconds. As one job the same case had not
+finished in 19,700 seconds. So on 18 vertices two cases remain, (3,3,2) and (3,3,1,1); both are running in
+the same workflow, split on 16 variables.
+
 **13.2 Fours only: a reformulation (argued).** Suppose every high lies in a 4-clique of highs. Each high has
 exactly two low neighbours. Let C be the multigraph on the lows with one edge per high, joining its two low
 neighbours; each 4-clique is then a set of four pairwise disjoint edges of C, and C together with the low graph
