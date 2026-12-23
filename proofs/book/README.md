@@ -66,6 +66,10 @@ It does not invoke Wang’s final conclusion.
   and return walks. [Rows at a sink](SINK_ROWS.md) classifies the
   groups of adjacent surviving highs, including nonclear groups,
   and proves qualification and exclusion.
+* [`ThreeEdges.from_witnesses`](WitnessBoard.lean) uses `WitnessInput`.
+  [The fixed set and the simultaneous board](SIMULTANEOUS.md)
+  proves fixed-vertex closure and assembles all rows on one board.
+  The remaining alternatives concern one witness at a time.
 
 ## Reading the new proof
 
@@ -99,7 +103,7 @@ It does not invoke Wang’s final conclusion.
    neighbours, the bound is **4 + |D| ≤ |L| + deg(x)**. The two cases
    give 6 ≤ 5 and 7 ≤ 6. A separate two-vertex argument treats the nine.
 
-## What remains
+## Progress and remaining work
 
 `Construction.lean` obtains a filled primary minimum, applies the
 separation theorem, and proves that a swap initiated by a witness high
@@ -137,18 +141,20 @@ preserves colourability on the opposite side.
   and [`Ready.full`](FullRows.lean) prove exclusion and preservation
   of the full group.
 
-[`Selected.actions`](Motion.lean) constructs the finite action system
-given witness boards at its sinks. The remaining input to
-[`from_boards`](Motion.lean) is `BoardsInput`.
+* [`Pendant.before`](Pendant.lean) proves that a move cannot create
+  a single-contact tree at a fixed vertex. Removing the contact
+  vertices gives one [closed fixed set](FixedClosure.lean) throughout
+  the sink, preserving every fixed vertex of every witness.
+* [`Layout.Position.advance`](Advance.lean) updates all spare places
+  with one transposition. [`Layout.rules`](Simultaneous.lean) proves
+  the nine board rules. [`BoardWitness`](BoardWitness.lean) supplies
+  the qualifying choices and first-return walks on this board.
 
-* Assemble the simultaneous decorated positions and verify the
-  remaining `Side` and `Board.Rules` conditions, including closure
-  for the fixed vertices used on the board.
-* For each occurrence supply the Ore geometry in `Terminal` or the
-  suppression, incidence and qualification data in `Reduction` and
-  `Census.Shape`. The move system requires a clear or large high,
-  a release mate and no detachable four at the departing high.
-  The more general [`from_actions`](Crossed.lean) allows a different system.
+[`from_witnesses`](WitnessBoard.lean) now requires only `WitnessInput`.
+For each critical witness at a sink, construct either the Ore geometry
+in [`Terminal`](Walk.lean) or the suppression and census data in
+[`LocalShape`](LocalShape.lean). This last step remains open in the
+shorter proof. See the [precise scope](SIMULTANEOUS.md#exact-remaining-input).
 
 ## Checking
 
@@ -158,8 +164,8 @@ root, fetch Mathlib once, then run the script.
     (cd proofs/bk9-core && lake exe cache get)
     proofs/book/check.sh
 
-The script builds the shared dependencies and checks all 70 files
-in a temporary directory. It prints the seven conditional theorem types
+The script builds the shared dependencies and checks all 78 files
+in a temporary directory. It prints the eight conditional theorem types
 and the axiom audits. Only `propext`, `Classical.choice`
 and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)
 also runs with Lean 4.31.0 and only Std.

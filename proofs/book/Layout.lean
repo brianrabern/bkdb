@@ -1,0 +1,119 @@
+import FixedClosure
+import FullRows
+
+/-! # Maximize the number of full ready rows once, before naming the places -/
+
+namespace ThreeEdges.Support.Policy
+open Finset SimpleGraph BK9 BK9.V3.Partition
+variable {V : Type} [DecidableEq V] [Fintype V] {G : SimpleGraph V}
+    [DecidableRel G.Adj] {P : Policy V} {r s : Sides V} {b : Bool}
+    {x y w z : V} {R Q D E : Finset V}
+open BK9.V3
+variable {J : SimpleGraph V} [DecidableRel J.Adj] {W X Y C T : Finset V}
+    {K : Holds V} {u v : V}
+
+open Relation
+variable {t : Sides V} {h : P.State G r K}
+
+
+noncomputable def available (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj]
+    (r : Sides V) (K : Holds V) (s : Sides V) (b : Bool) := by
+  classical
+  exact univ.filter fun D : Finset V => ∃ T, P.Ready G r K s b (occupantsHere G s b D) D T
+
+structure Layout (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj]
+    (r : Sides V) (K : Holds V) (b : Bool) (h : P.State G r K) where
+  base : P.State G r K
+  path : ReflTransGen (P.Move G r K b) h.val base.val
+  keys : Finset (Finset V)
+  pool : Finset V → Finset V
+  start : ∀ D ∈ keys, P.Ready G r K base.val b (occupantsHere G base.val b D) D (pool D)
+  best : ∀ t : P.State G r K, ReflTransGen (P.Move G r K b) h.val t.val →
+    (P.available G r K t.val b).card ≤ keys.card
+
+theorem layout_exists (h : P.State G r K) (b : Bool) : Nonempty (P.Layout G r K b h) := by
+  classical
+  let reach := univ.filter fun t : P.State G r K => ReflTransGen (P.Move G r K b) h.val t.val
+  obtain ⟨u,hu,best⟩ := exists_max_image reach
+    (fun t => (P.available G r K t.val b).card) ⟨h,mem_filter.mpr ⟨mem_univ _,.refl⟩⟩
+  let keys := P.available G r K u.val b
+  have pick (D) (hd : D ∈ keys) : ∃ T, P.Ready G r K u.val b (occupantsHere G u.val b D) D T :=
+    (mem_filter.mp hd).2
+  choose! pool start using pick
+  exact ⟨⟨u,(mem_filter.mp hu).2,keys,pool,start,
+    fun t p => best t (mem_filter.mpr ⟨mem_univ _,p⟩)⟩⟩
+
+namespace Layout
+variable (l : P.Layout G r K b h)
+
+noncomputable def domain (D : Finset V) := occupantsHere G l.base.val b D ∪ l.pool D
+
+abbrev Place := {a : Finset V × V // a.1 ∈ l.keys ∧ a.2 ∈ l.pool a.1}
+
+abbrev label (a : l.Place) := a.val.1
+
+/-- The original names of the spare vertices serve as place indices.
+A permutation tracks their current occupants. -/
+structure Position where
+  state : P.State G r K
+  path : ReflTransGen (P.Move G r K b) h.val state.val
+  perm : Equiv.Perm V
+  ready : ∀ D ∈ l.keys, P.Ready G r K state.val b (occupantsHere G state.val b D)
+    D ((l.pool D).image perm)
+  span : ∀ D ∈ l.keys, occupantsHere G state.val b D ∪ (l.pool D).image perm = l.domain D
+
+noncomputable def initial : l.Position where
+  state := l.base
+  path := l.path
+  perm := Equiv.refl V
+  ready D hd := by simpa using l.start D hd
+  span D _ := by simp [domain]
+
+variable {l}
+namespace Position
+variable (p : l.Position)
+
+noncomputable abbrev row (D : Finset V) := occupantsHere G p.state.val b D
+noncomputable abbrev spares (D : Finset V) := (l.pool D).image p.perm
+def seat (a : l.Place) := p.perm a.val.2
+
+theorem seat_mem (a : l.Place) : p.seat a ∈ p.spares (l.label a) :=
+  mem_image_of_mem _ a.property.2
+
+theorem size (hd : D ∈ l.keys) : (p.row D).card = (l.pool D).card + 1 := by
+  rw [← (p.ready _ hd).size,card_image_of_injective _ p.perm.injective]
+
+/-- Every ready row is installed, even one first requested later. -/
+theorem complete : P.available G r K p.state.val b = l.keys := by
+  classical
+  apply Eq.symm
+  apply eq_of_subset_of_card_le _ (l.best _ p.path)
+  exact fun D hd => mem_filter.mpr ⟨mem_univ _,_,p.ready D hd⟩
+
+theorem active_key (sel : P.Selected G r K) (m : Reverse.Minimum G)
+    (j : Witness G (p.state.val b) J W) (sx : Surviving J W x) (sy : Surviving J W y)
+    (xy : J.Adj x y) (no : ¬ P.Reserved G p.state.val b J W (releaseGroup G (p.state.val b) x)) :
+    ∃ D ∈ l.keys, x ∈ p.row D ∧ y ∈ p.row D := by
+  classical
+  let s := p.state.val
+  let D := carrier G (anchors G (s (!b)) x)
+  have c := p.state.property
+  have rx : Release G (s b) x :=
+    ⟨j.sub sx.1,(j.saturated (c.1.1.1 b).1 (m.degree_le _) sx.1 sx.2.1).1⟩
+  have ry : Release G (s b) y :=
+    ⟨j.sub sy.1,(j.saturated (c.1.1.1 b).1 (m.degree_le _) sy.1 sy.2.1).1⟩
+  have id : releaseGroup G (s b) x = p.row D := sel.read_group m c rx rfl
+  obtain ⟨T,a⟩ := (sel.group_cases m c j sx sy xy).2.resolve_left no
+  refine ⟨D,?_,id.le (mem_filter.mpr ⟨rx.1,rx,.inl rfl⟩),
+    id.le (mem_filter.mpr ⟨ry.1,ry,.inr (j.edges xy)⟩)⟩
+  rw [← p.complete]
+  refine mem_filter.mpr ⟨mem_univ _,T,?_⟩
+  change P.Ready G r K s b (p.row D) D T
+  rw [← id]
+  exact a
+
+end Position
+end Layout
+#print axioms layout_exists
+#print axioms Layout.Position.active_key
+end ThreeEdges.Support.Policy

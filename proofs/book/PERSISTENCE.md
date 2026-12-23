@@ -123,8 +123,9 @@ This proves [overlap_capacity](ShoreCapacity.lean) directly.
 [Motion](Motion.lean) constructs the state space and transitions,
 and reduces the remaining input for this choice of moves to boards
 at sinks. [Rows at a sink](SINK_ROWS.md) covers the nonclear groups
-with two surviving highs, including the reserved exception. The
-construction of simultaneous positions, fixed-vertex closure and
-witness reductions remain open. These moves exclude departures at
-detachable ends. The unconditional theorem in the original proof
-is not used to construct the boards.
+with two surviving highs, including the reserved exception. [The
+simultaneous board](SIMULTANEOUS.md) proves fixed-vertex closure and
+all the board rules. The remaining alternatives concern the geometry
+of one witness. These moves exclude departures at detachable ends.
+The unconditional theorem in the original proof is not used to
+build the board.

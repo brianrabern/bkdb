@@ -94,13 +94,11 @@ still has the right number of members, so [Ready.full](FullRows.lean)
 recovers the entire group. Distinct ready carriers have disjoint
 domains. A ready row cannot be reserved.
 
-## Remaining work
+## From rows to the board
 
-These are local results for the shorter proof. An actual board must
-still put the rows and indexed spare places together simultaneously
-and prove closure for its chosen fixed vertices. The fixed set here
-contains every nonrelease on the side. The low-vertex lemma guarantees
-all edges **within the witness**, without asserting that every fixed
-side neighbour belongs to that witness. The Ore alternative and the
-criticality and counting arguments for the suppressed graph also
-remain to be constructed. [from_boards](Motion.lean) is conditional.
+[The fixed set and the simultaneous board](SIMULTANEOUS.md) puts
+the rows and their indexed places together. Removing the first
+vertices of single-contact trees gives a constant closed fixed set.
+Every fixed vertex of a witness survives this trimming.
+[`from_witnesses`](WitnessBoard.lean) states the remaining local
+input for the shorter proof.
