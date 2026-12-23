@@ -3448,7 +3448,7 @@
    "research/blockers/high_cliques_split.py"
   ],
   "source": "Konigsberg workflow 'high cliques search', run 51274714352 (bkdb commit bd83b2e), read 2026-12-23 05:15 PST: 20 jobs, each with a passing control; all seven 17-vertex cases and ten of thirteen 18-vertex cases exhausted with 0 graphs; three 18-vertex cases stopped at 19,500 s. Cliques (4,3,1) on 18 vertices: Konigsberg workflow 'high cliques search (split)', run 51353285302 (bkdb commit 29256a0), 2026-12-23 06:30 PST: 508 parts, all exhausted, 0 graphs; cover checked with high_cliques_split.py check.",
-  "notes": "One SAT model, one run per case, not repeated with the first model. Uses, for a counterexample of least order: Gallai forest of lows, Lemma F, and the terminal-triangle exclusion of HIGH_CLIQUES section 5 (argued). The list of cases per order is an edge count (argued)."
+  "notes": "One SAT model, one run per case, not repeated with the first model. Uses, for a counterexample of least order: Gallai forest of lows, Lemma F, and the terminal-triangle exclusion of HIGH_CLIQUES section 5 (argued). The list of cases per order is an edge count (argued). Extended to 18 vertices on 2026-12-23: see high-cliques-at-most-18-vertices."
  },
  {
   "slug": "six-local-cycles-and-counts",
@@ -3666,5 +3666,22 @@
   "proof": "BK9.Six.Trace.Final.packing, Family.packed, five_of_no_adjacent_packings, consecutive, Reciprocal.overlap, Reciprocal.double_contact, Reciprocal.simultaneous and Example150.witness. Two independent highs away from the final root supply cycles separated from both twin cycles. Comparing the runs gives restrictions on path intersections and simultaneous promotions.",
   "source": "Lean 4.37.0 with Mathlib v4.37.0. Standard axioms only. All three proof replays passed.",
   "notes": "The two packings need not be disjoint from one another. A three-colourable triangle-free 6-regular graph on 150 vertices realizes AdjacentPackings. It does not supply the critical exchange histories. The general degree-six case remains open."
+ },
+ {
+  "slug": "high-cliques-at-most-18-vertices",
+  "status": "argued+computed",
+  "statement": "The conjecture high-cliques-conjecture holds for every graph on at most 18 vertices, and for every graph with at most eight highs. A counterexample has at least 19 vertices and at least ten highs.",
+  "depends": [
+   "high-cliques-at-most-17-vertices"
+  ],
+  "files": [
+   "docs/HIGH_CLIQUES.md",
+   "research/blockers/high_cliques2.py",
+   "research/blockers/high_cliques_split.py",
+   "research/blockers/roots/n18_332.roots",
+   "research/blockers/roots/n18_3311.roots"
+  ],
+  "source": "Konigsberg workflow 'high cliques search', run 51274714352 (ten of the thirteen 18-vertex cases exhausted as single jobs); workflow 'high cliques search (split)', run 51353285302 (cliques (4,3,1): 508 parts exhausted; (3,3,2): 278 of 307; (3,3,1,1): 480 of 485) and run 51395635984 (the 34 parts left, split further: 581 and 80 parts, all exhausted). No graph in any part. Cover checked with high_cliques_split.py check, 2026-12-23 11:40 PST.",
+  "notes": "One SAT model, one run per case, not repeated with the first model. Uses, for a counterexample of least order: Gallai forest of lows, Lemma F, and the terminal-triangle exclusion of HIGH_CLIQUES section 5 (argued). The list of cases per order and the bound of 2h + 2 vertices are counts (argued). Controls: the split search finds the known graphs for (2,2) and (2,1,1) on 13 vertices."
  }
 ]

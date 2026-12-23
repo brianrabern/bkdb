@@ -387,6 +387,25 @@ The 34 unfinished parts are listed in `research/blockers/roots/n18_332.roots` an
 round splits each on 8 more variables (581 and 80 parts) in the same workflow. Neither case is settled until
 every part of the second round is exhausted.
 
+**Second round (Konigsberg run 51395635984, bkdb commit `41e5db4`, read 23 December 2026, 11:40 PST): every
+part exhausted, no graph.**
+
+| Cliques | Second-round parts | Exhausted | Longest part | Computing, both rounds |
+|---|---|---|---|---|
+| (3,3,2) | 581 | 581 | 978 s | 377,342 s; 564,034 candidates in the exhausted parts |
+| (3,3,1,1) | 80 | 80 | 412 s | 148,068 s; 215,788 candidates |
+
+`high_cliques_split.py check` confirms for each case that the roots file is exactly the set of parts round
+one left, and that every live part below those roots is exhausted.
+
+So all thirteen cases on 18 vertices are exhausted: **the conjecture holds for every graph on at most 18
+vertices** (claim `high-cliques-at-most-18-vertices`). A graph that is not 5-Ore with h highs has at most
+2h + 2 vertices, so this also settles every graph with at most eight highs: **a counterexample has at least
+19 vertices and at least ten highs.** With ten highs it has at most 22 vertices.
+
+This is argued and computed, not Lean: one SAT model, each case run once (three of them split into parts), and
+the lists of cases per order come from the counts above. The conjecture itself is open.
+
 **13.2 Fours only: a reformulation (argued).** Suppose every high lies in a 4-clique of highs. Each high has
 exactly two low neighbours. Let C be the multigraph on the lows with one edge per high, joining its two low
 neighbours; each 4-clique is then a set of four pairwise disjoint edges of C, and C together with the low graph
