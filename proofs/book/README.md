@@ -1,6 +1,6 @@
 # Three edges are not enough
 
-[Seven-page proof note](three-edges.pdf) · [LaTeX](three-edges.tex) · [Standalone Lean checks](ThreeEdges.lean)
+[Seven-page proof note](three-edges.pdf) · [LaTeX](three-edges.tex) · [Lean theorem](Book.lean) · [Check script](check.sh)
 
 This is a shortened endgame for Borodin–Kostochka using the partition
 lemmas of [Hongyang Wang, arXiv:2612.33470v1](https://arxiv.org/abs/2612.33470v1).
@@ -32,34 +32,84 @@ It does not invoke Wang’s final conclusion.
   needs at least four.
 * **Page 7.** The independent-set inequality and the induction on k.
 
-The repository's [complete formal proof](../bk9-core/) uses another
-partition argument. The proof note makes no claim that the new
-endgame can be substituted directly into that Lean development.
+## Two Lean statements
 
-## What Lean checks
+* [`BK9.borodin_kostochka`](../bk9-core/AllDegrees.lean) is unconditional.
+  It uses the original partition proof at nine, the strengthened kernel
+  inequality and the direct extension count above nine.
+* [`ThreeEdges.borodin_kostochka`](Book.lean) assumes `PartitionInput`.
+  This file imports neither `BK9Proof` nor `AllDegrees`. It derives the
+  conclusion for all k ≥ 9 from the partition data, including the walks
+  on both sides. The construction of those data remains open in Lean.
 
-From the repository root, with Lean 4.31.0 and no Mathlib dependency, run
+## Reading the new proof
 
-    lean +v4.31.0 proofs/book/ThreeEdges.lean
+1. [`Book.lean`](Book.lean) finds a sink by minimizing the number of
+   reachable states. A position with no witness cannot take the first
+   step of its path home. Apply this on each side in turn. During the
+   second walk a graph homomorphism at each step pulls the first
+   colouring back to the new side. Combine the two palettes.
+2. [`Endgame.lean`](Endgame.lean) proves `Board.clear`, the assertion
+   that some decorated position has no witness. An Ore witness supplies
+   a terminal move. A non-Ore witness supplies a suppressed graph and
+   choices. The next three steps rule them out.
+3. [`Exchanges.lean`](Exchanges.lean) proves the graph argument behind
+   `Board.separate`. An arrow excludes its recorded endpoint from every
+   witness. Incoming arrows at a participating group inject into the
+   members left after deleting two full members. Thus there is a path
+   start. One exchange preserves the other records, and the new edge
+   is fresh. The [path optimization](ThreeEdges.lean) handles equal
+   starts and both possible orders of two paths.
+4. [`Count.lean`](Count.lean) proves `Census.all_covered`. Degree four
+   limits a triangle vertex to two exterior neighbours. Separation
+   bounds the number of choices on a triangle and supplies the extra
+   independent high in the triple case. The checked [density
+   theorem](../bk9-core/Proof/CriticalDensity.lean) and [strict kernel
+   inequality](../bk9-core/Proof/KernelBound.lean) force every low to
+   be covered. All lows are fixed, ruling out suppression.
+5. [`Walk.lean`](Walk.lean) stops the walk at first return and uses the
+   persistent trials to exclude vertices. [`Return.lean`](Return.lean)
+   combines the row count with the [four-shift
+   lemma](../bk9-core/Proof/CriticalCut.lean). If D consists of excluded
+   neighbours, the bound is **4 + |D| ≤ |L| + deg(x)**. The two cases
+   give 6 ≤ 5 and 7 ≤ 6. A separate two-vertex argument treats the nine.
 
-* `ThreeEdges.separation` constructs an admissible diagram in which
-  no two path starts can both overwrite towards one another, including
-  the case of one start used twice. The vertex list enumerates the
-  spare places after the number of domains has been maximized.
-  Interpret `valid R` as the existence of a reachable position with
-  distinct edge records for R. Interpret `Can valid R a b` as the ability
-  to draw a → b while preserving any subset of the arrows with other
-  sources. A conflict supplies both directions by the graph argument
-  on page 5. The Lean theorem proves the optimization for any such
-  predicate and handles empty paths as contributing zero.
-* `ThreeEdges.no_uncovered` derives q = 0 from the counting
-  inequalities, including the availability of the extra independent
-  vertex when H = 3 and b ≤ 2.
-* `ThreeEdges.first_return` proves (2) for finite adjacency rows
-  from the embeddings and degree bound at the first return.
+## What remains
 
-The proof that Wang's states satisfy these hypotheses, the kernel
-argument and the application of criticality are on paper. All three
-axiom audits use only a subset of `propext`, `Classical.choice` and
-`Quot.sound`. To typeset the note, use pdfLaTeX twice on
-`three-edges.tex`.
+`PartitionInput` asks for a `Family G` for a minimum counterexample.
+This one proposition packages several substantial mathematical obligations.
+
+* Construct the finite system of optimal partitions and its allowed
+  moves, including the preservation of the opposite side.
+* In each sink, produce the decorated positions, stable supports,
+  fixed vertices, spare places and trials in `Side` and `Board.Rules`.
+  This includes the support separation for which the paper uses
+  Wang's matching. The arrow argument begins after these data exist.
+* For every occurrence, supply the Ore geometry in `Terminal` or the
+  suppression, incidence and qualification data in `Reduction` and
+  `Census.Shape`. Construct the actual walks satisfying `Walk.advance`
+  and its capacity and persistence conditions.
+
+The existing moving family in the full proof does not directly give
+these trial rules. In particular, a trial can be needed at a group
+member outside the witness. A construction using the already proved
+impossibility of a minimum counterexample would be circular as a new
+proof of BK.
+
+## Checking
+
+Use the Lean 4.37.0 toolchain pinned in `../bk9-core`. From the repository
+root, fetch Mathlib once, then run the script.
+
+    (cd proofs/bk9-core && lake exe cache get)
+    proofs/book/check.sh
+
+The script builds the shared dependencies and checks the seven files
+in a temporary directory. The final output prints the type, including
+`PartitionInput`, and the axiom audits. Only `propext`, `Classical.choice`
+and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)
+also runs with Lean 4.31.0 and only Std.
+
+To check the unconditional theorem separately, run
+
+    (cd proofs/bk9-core && lake build && lake env lean Audit.lean)
