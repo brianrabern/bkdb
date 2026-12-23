@@ -10,6 +10,10 @@ variable (p : Terminal G S P C x y)
 include p
 
 variable [DecidableRel (LowTriangle.reduced G S C x y).Adj]
+local notation "R" => LowTriangle.rest S C x y
+local notation "K" => LowTriangle.reduced G S C x y
+local notation "Z" => insert x R
+local notation "W" => traces G S P R
 
 omit [Finite V] in
 theorem high_iff : v ∈ highs K Z ↔ v ∈ R ∧ v ∈ highs G S := by
