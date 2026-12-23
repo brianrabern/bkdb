@@ -1,6 +1,6 @@
 name = "BorodinKostochka"
 version = "1.0.0"
-defaultTargets = ["BorodinKostochka"]
+defaultTargets = ["BorodinKostochka", "AllDegrees"]
 allowNonModules = true
 
 [[require]]
