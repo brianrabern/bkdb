@@ -55,12 +55,14 @@ variable (m : Reverse.Minimum G) (sel : P.Selected G r K)
     (j : Witness G (s b) J W) (ore : FiveOreOn J W)
 include m sel cur sink j ore
 
+omit sel sink ore in
 /-- Every release in the witness is isolated even among releases on the whole side.
 All side edges leaving the witness are single attachments to counted trees. -/
-theorem ore_contacts (vw : v ∈ W) (zs : z ∈ s b) (vz : G.Adj v z) :
+theorem quiet_contacts (nine : W.card = 9) (term : HasTerminal J W)
+    (none : slack G (s b) J W = ∅) (vw : v ∈ W) (zs : z ∈ s b) (vz : G.Adj v z) :
     (Release G (s b) v → ¬ Release G (s b) z) ∧ (z ∉ W → Pendant G s b v z) := by
   classical
-  obtain ⟨nine,⟨T,x,y,d,_,_⟩,none⟩ := ore_nine m sel cur sink j ore
+  obtain ⟨T,x,y,d,_,_⟩ := term
   have cap := capJ m cur j
   have high {u} (uw : u ∈ W) (ru : Release G (s b) u) : HighAt J W u := by
     have ne : degIn J W u ≠ 4 := fun e => notMem_empty u
@@ -91,6 +93,11 @@ theorem ore_contacts (vw : v ∈ W) (zs : z ∈ s b) (vz : G.Adj v z) :
   intro out
   exact pendant_of_missed m cur.1.1.1 j vw
     (mem_filter.mpr ⟨j.sub vw,fun rv => out (contact rv).1⟩) zs vz out
+
+theorem ore_contacts (vw : v ∈ W) (zs : z ∈ s b) (vz : G.Adj v z) :
+    (Release G (s b) v → ¬ Release G (s b) z) ∧ (z ∉ W → Pendant G s b v z) := by
+  obtain ⟨nine,term,none⟩ := ore_nine m sel cur sink j ore
+  exact quiet_contacts m cur j nine term none vw zs vz
 
 omit cur in
 /-- Even a departure justified by a different witness cannot remove a vertex of W. -/

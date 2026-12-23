@@ -37,10 +37,21 @@ theorem key_open (k : P.key G s b y = K) (dk : D ∈ K) (no : ¬ P.Shared G s y)
 
 variable (m : Reverse.Minimum G) (p : P.Peak G s)
 
+/-- Reserve one further partner at a fully permitted five. -/
+noncomputable def extra (G : SimpleGraph V) (i : Bool × Finset V) : ℕ := by
+  classical
+  exact if i.2.card = 5 ∧ ∀ v ∈ i.2, Permitted G i.2 v then 1 else 0
+
+omit [DecidableRel G.Adj] in
+theorem extra_spec (i : Bool × Finset V) :
+    extra G i = 0 ∨ (extra G i = 1 ∧ i.2.card = 5 ∧ ∀ v ∈ i.2, Permitted G i.2 v) := by
+  unfold extra
+  split <;> simp_all
+
 include m p in
 theorem open_count (w : P.Walk G s x t y) (k : P.key G s b y = K) (dk : D ∈ K)
     (op : P.key G s (!b) y = ∅) :
-    3 ≤ (P.group G s x b K ∩ s b).card ∧
+    3 + extra G (!b,D) ≤ (P.group G s x b K ∩ s b).card ∧
     ((P.piece G s x b K).Nonempty → (core G D).card = 6 →
       4 ≤ (P.group G s x b K ∩ s b).card) := by
   obtain ⟨f,eq,q⟩ := w.face k dk
@@ -52,8 +63,23 @@ theorem open_count (w : P.Walk G s x t y) (k : P.key G s b y = K) (dk : D ∈ K)
     exact ((w.free p (!b)).mpr op _ (insert_subset_insert _ (filter_subset ..))
       ((tight.four m).insert fun _ h => (mem_anchors.mp h).2)).elim
   rw [← w.count]
-  refine ⟨three_of_five m q (mem_insert_self ..)
-    (fun _ a ok => Walk.moves m p w k (all _ a ok)),?_⟩
+  constructor
+  · rcases extra_spec (G := G) (!b,D) with h | ⟨h,size,perm⟩
+    · rw [h]
+      exact three_of_five m q (mem_insert_self ..)
+        (fun _ a ok => Walk.moves m p w k (all _ a ok))
+    have id : F = D := eq_of_subset_of_card_le
+      (insert_subset (mem_core.mp (group_sub m p dk (w.live k))).1 inter_subset_left)
+      (size.le.trans q.card_eq.ge)
+    rw [h]
+    apply f.four.card_eq.ge.trans
+    apply card_le_card
+    intro v hv
+    have hit : v ∈ F := mem_insert_of_mem hv
+    have ne : v ≠ y := fun r => w.gap.out _ (r ▸ (mem_inter.mp hv).2)
+    apply Walk.moves m p w k (all v (mem_erase.mpr ⟨ne,hit⟩) ?_)
+    rw [id] at hit ⊢
+    exact perm _ hit
   rintro ⟨z,zp⟩ size
   obtain ⟨zg,zs⟩ := mem_piece.mp zp
   obtain ⟨l,zk⟩ := mem_filter.mp zg

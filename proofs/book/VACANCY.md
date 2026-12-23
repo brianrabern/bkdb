@@ -17,6 +17,7 @@ is arbitrary.
 | Order | Possible $p$ at a clear release | Guaranteed partners |
 |---|---:|---:|
 | 5 | 1 | 2 |
+| 5, all permitted | 1 | 3 |
 | 6 | 1 | 2 |
 | 6 | 2 | 3 |
 
@@ -128,50 +129,46 @@ it is already reachable. See [SharedSix](SharedSix.lean).
 
 ## Choose the filling
 
+Give a row a bonus $\epsilon=1$ when its carrier has order five
+and every member is permitted in it. Else put $\epsilon=0$.
 Among full minima with the fixed records minimize
 
-$$\sum_{\text{rows}}(p+1-q)_+.$$
+$$\sum_{\text{rows}}(p+1+\epsilon-q)_+.$$
 
-Assume $q\le p$ at a clear release of order five or six. Delete it and
+Assume $q\le p+\epsilon$ at a clear release of order five or six. Delete it and
 consider the groups above. This time count **only shared vertices**.
 For each group with nonempty key write $i,o$ for its shared members
 inside and outside its side at the deletion. For a group containing
 a vacancy that can fill the other side, take a carrier in the key.
 Use $p,q$ for the private counts in its row in the original full state.
 
-$$i+q\ge3,\qquad o+p\le |U|-4.$$
+$$i+q\ge3+\epsilon,\qquad o+p\le |U|-4.$$
 
-Indeed every reachable occupant is shared or private to that row.
+For the bonus case the activated five fills its carrier. All four
+occupants are permitted and hence reachable. Every reachable occupant is shared or private to that row.
 In the latter case filling the other side realizes its name.
 Shared vertices outside and private vertices on the release side
 use distinct places beyond the four occupants of $U$. This includes
 the deleted vertex in its original private count.
 See [VacancyRows](VacancyRows.lean) and [VacancyBalance](VacancyBalance.lean).
 
-At the starting group $|U|\le6$ and $q\le p$, so $i>o$.
+At the starting group $|U|\le6$ and $q\le p+\epsilon$, so $i>o$.
 The initial vacancy is private, so every shared vertex counts once
 on each side of the inequality. Some group has $o>i$. It admits an
 opening by the closed-group bound. Its shared member gives $|U|\le6$.
 If $|U|\le5$ then $o+p\le1$. If $|U|=6$ the fourth departure gives
-$i+q\ge4$. Either way **$q\ge p+3$** at that row.
+$i+q\ge4$. In the bonus case $o>i$ forces $o=1$ and $i=p=0$, whence $q\ge4$.
+In all cases **$q\ge p+3+\epsilon$** at that row.
 
 Fill there. A turn never changes the set of private members on their
 release side, since their key there is empty. Only two summands change.
 The first strictly decreases. The receiving row gains one outside
-and loses one inside, leaving $q\ge p+1$ and its summand zero.
+and loses one inside, leaving $q\ge p+1+\epsilon$ and its summand zero.
 This contradicts minimality. ∎
 
 ## Scope
 
 [ThreeEdges.from_supply](Supplied.lean) uses this argument directly.
-The earlier `SmallRoutes` hypothesis is gone. The new score is uniform
-across orders, so the family may differ from that of [the earlier
-arrow argument](SUPPLY.md). The original stronger numerical target
-$p+7-|D|$ would give three partners at order five. The result proved
-here gives two there, sufficient for separation.
-
-The shorter proof still needs a division giving the same-index
-exchanges at simultaneous bare-edge releases through a recorded
-own-side four (`Crossed`), and the sink data and walks after selection
-(`Actions`). The [unconditional proof](../bk9-core/AllDegrees.lean)
-is separate.
+The earlier `SmallRoutes` hypothesis is gone. The [extra place](SmallSupply.lean) at a fully permitted five
+gives a [second unheld trial](NinePair.lean) at a rotating nine.
+See [the current reduction](STATIONARY.md).

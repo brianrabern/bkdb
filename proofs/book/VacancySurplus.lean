@@ -18,7 +18,7 @@ class there are three departures, or four when all six places are
 available. At least three more players are inside than outside. -/
 theorem surplus (more : (P.piece G s x b K ∩ s b).card < (P.piece G s x b K \ s b).card) :
     ∃ j, (P.rows G r d).ExitAt (P.With G r) u x j ∧
-      ((P.rows G r d).outside u j).card + 3 ≤ ((P.rows G r d).inside u j).card := by
+      ((P.rows G r d).outside u j).card + 3 + extra G j ≤ ((P.rows G r d).inside u j).card := by
   obtain ⟨v,hv⟩ := card_pos.mp (Nat.zero_lt_of_lt more)
   have vp := (mem_sdiff.mp hv).1
   obtain ⟨vg,sh⟩ := mem_piece.mp vp
@@ -45,7 +45,10 @@ theorem surplus (more : (P.piece G s x b K ∩ s b).card < (P.piece G s x b K \ 
   have large := a.inside_bound m d sub (b := b) ek
   obtain ⟨three,four⟩ := open_count m a.peak w k ek op
   specialize four ⟨v,vp⟩
-  clear * - cap more small large three four
+  have ex := extra_spec (G := G) (!b,E)
+  have bound := card_le_card (show core G E ⊆ E from fun _ h => (mem_core.mp h).1)
+  simp only at ex
+  clear * - ex bound cap more small large three four
   omega
 
 /-- If a five or six lacks the extra partner, its shared vertices
@@ -53,9 +56,9 @@ strictly outnumber the shared vertices away. Count on the two sides
 to find a net importer. -/
 theorem export_class (k : D ∈ P.key G s b x) (size : D.card ≤ 6)
     (op : P.key G s (!b) x = ∅)
-    (few : ((P.rows G r d).inside u (!b,D)).card ≤ ((P.rows G r d).outside u (!b,D)).card) :
+    (few : ((P.rows G r d).inside u (!b,D)).card ≤ ((P.rows G r d).outside u (!b,D)).card + extra G (!b,D)) :
     ∃ j, (P.rows G r d).ExitAt (P.With G r) u x j ∧
-      ((P.rows G r d).outside u j).card + 3 ≤ ((P.rows G r d).inside u j).card := by
+      ((P.rows G r d).outside u j).card + 3 + extra G j ≤ ((P.rows G r d).inside u j).card := by
   have cap := (card_le_card (show core G D ⊆ D from fun _ h => (mem_core.mp h).1)).trans size
   have small := a.outside_bound m d cu sub k rfl priv
   have large := a.inside_bound m d sub (b := b) k
@@ -67,7 +70,10 @@ theorem export_class (k : D ∈ P.key G s b x) (size : D.card ≤ 6)
   have eq : (P.piece G s x b (P.key G s b x) \ s b).card =
       (P.piece G s x b (P.key G s b x) ∩ s b).card :=
     (tally a.gap (P.shared G s x) (P.key G s) bound).2 b _
-  clear * - cap small large three eq few
+  have ex := extra_spec (G := G) (!b,D)
+  have bound' := card_le_card (show core G D ⊆ D from fun _ h => (mem_core.mp h).1)
+  simp only at ex
+  clear * - ex bound' cap small large three eq few
   omega
 
 end Start
@@ -79,8 +85,8 @@ theorem improve_or_supply (d : Division V) (m : Reverse.Minimum G) (br : P.Best 
     (mob : P.mobile G u b x) (size : (carrier G (anchors G (u (!b)) x)).card ≤ 6) :
     let A := P.rows G r d
     let i := (b,carrier G (anchors G (u (!b)) x))
-    (A.outside u i).card < (A.inside u i).card ∨
-    ∃ j, A.ExitAt (P.With G r) u x j ∧ (A.outside u j).card + 3 ≤ (A.inside u j).card := by
+    (A.outside u i).card + extra G i < (A.inside u i).card ∨
+    ∃ j, A.ExitAt (P.With G r) u x j ∧ (A.outside u j).card + 3 + extra G j ≤ (A.inside u j).card := by
   intro A i
   apply or_iff_not_imp_left.mpr
   intro bad

@@ -77,6 +77,10 @@ It does not invoke Wang’s final conclusion.
 * [`ThreeEdges.from_nine`](NineOnly.lean) uses `NineInput`.
   [The last split](TWINS.md) excludes the true-twin obstruction at
   every order. Only the nine with no releasable low remains.
+* [`ThreeEdges.Support.Policy.from_rotation`](NineEndgame.lean) uses
+  `RotationInput`. [Moving a stationary nine](STATIONARY.md) gives
+  two trials at either tip and reduces the problem to a closed
+  family with exact disjoint replacements.
 
 ## Reading the new proof
 
@@ -170,8 +174,8 @@ root, fetch Mathlib once, then run the script.
     (cd proofs/bk9-core && lake exe cache get)
     proofs/book/check.sh
 
-The script builds the shared dependencies and checks all 103 files
-in a temporary directory. It prints the ten conditional theorem types
+The script builds the shared dependencies and checks all 114 files
+in a temporary directory. It prints the eleven conditional theorem types
 and the axiom audits. Only `propext`, `Classical.choice`
 and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)
 also runs with Lean 4.31.0 and only Std.

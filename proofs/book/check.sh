@@ -14,7 +14,8 @@ modules=(ThreeEdges Return Walk Exchanges Count BookEndgame Book HoldSets Suppor
          OreSlack OreWitness TwinTags SingleTip TerminalTip NineReturn OreResidue DetachFour Suppress SurvivingHighs
          HighPartition OwnedTriangles MarkRows SuppressionCensus FourLowEdges MatchingPalette
          TrianglePalette HighFork LocalGeometry TwinColour TwinWings IsolatedHigh
-         SplitBridge BlockedTip NineOnly)
+         SplitBridge BlockedTip NineOnly NineExposure OpenNine NineSeat NineLarge NineSix
+         NoBridgeAfter NineEscape NineMinimum NineShift NinePair NineEndgame)
 # Book oleans come first on LEAN_PATH. Shadowing a core dependency can
 # cause a cycle even when the book modules themselves are ordered.
 for module in "${modules[@]}"; do
@@ -24,7 +25,7 @@ for module in "${modules[@]}"; do
     fi
 done
 lake build CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit NoSecondFive LargeFive \
-    Partition.FreeOption Partition.WingRows BlockedThirteen SplitHighs PairDegrees
+    Partition.FreeOption Partition.WingRows BlockedThirteen SplitHighs PairDegrees ThreeTipsGroups DirectParent
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 deps=$(lake env printenv LEAN_PATH)

@@ -123,6 +123,5 @@ proves that the same witness survives every walk in the sink,
 even when another witness justifies a move. Every allowed departure
 requires an adjacent release.
 
-The exact open input to [from_nine](NineOnly.lean) is to exclude
-this nine under the selected partition hypotheses. An argument
-using the present moves alone cannot move one of its vertices.
+The [next step](STATIONARY.md) enlarges the move system. It allows
+either tip to leave and rules out every overlapping replacement.

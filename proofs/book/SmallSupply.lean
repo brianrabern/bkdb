@@ -11,30 +11,31 @@ variable {V I L : Type} [Fintype V] [DecidableEq V] [Fintype L] [DecidableEq I]
 
 namespace Rows
 
-/-- On a filled state the summand is the positive part of p + 1 - q.
-It is the same function for all carrier orders. -/
-def deficit (A : Rows V I L) (s : Sides V) (i : L) :=
-  2 * (A.outside s i).card + 1 - (A.pool i univ).card
+/-- On a filled state the summand is the positive part of p + 1 + bonus - q. -/
+def deficit (A : Rows V I L) (bonus : L → ℕ) (s : Sides V) (i : L) :=
+  2 * (A.outside s i).card + 1 + bonus i - (A.pool i univ).card
 
-def shortfall (A : Rows V I L) (s : Sides V) := ∑ i, A.deficit s i
+def shortfall (A : Rows V I L) (bonus : L → ℕ) (s : Sides V) := ∑ i, A.deficit bonus s i
+
+variable {bonus : L → ℕ}
 
 omit [DecidableEq L] in
 theorem shortfall_swap (dis : Disjoint (s b) (s (!b))) (hx : x ∈ s b) (hy : y ∈ s (!b))
     (same : ∀ j, A.index x ∈ A.codes j ↔ A.index y ∈ A.codes j) :
-    A.shortfall (exchange s b x y) = A.shortfall s := by
+    A.shortfall bonus (exchange s b x y) = A.shortfall bonus s := by
   apply sum_congr rfl
   intro k _
   simp only [deficit,outside_swap dis hx hy same k]
 
-/-- Move one private vacancy from a row with q ≤ p to a row with
-q ≥ p + 3. The latter still has q ≥ p + 1 after the filling. -/
+/-- Move one private vacancy from a row with q ≤ p + bonus to a row with
+q ≥ p + 3 + bonus. The latter still has q ≥ p + 1 + bonus after the filling. -/
 theorem shortfall_drop (full : ∀ b, Disjoint (s b) (s (!b)) ∧ ∀ v, v ∈ s b ∨ v ∈ s (!b))
-    (hx : x ∈ A.outside s i) (bad : (A.inside s i).card ≤ (A.outside s i).card)
-    (hy : y ∈ A.outside t j) (spare : (A.outside s j).card + 3 ≤ (A.inside s j).card)
+    (hx : x ∈ A.outside s i) (bad : (A.inside s i).card ≤ (A.outside s i).card + bonus i)
+    (hy : y ∈ A.outside t j) (spare : (A.outside s j).card + 3 + bonus j ≤ (A.inside s j).card)
     (eq : ∀ k, (A.outside t k).erase y = (A.outside s k).erase x) :
-    A.shortfall t < A.shortfall s := by
+    A.shortfall bonus t < A.shortfall bonus s := by
   have ne : i ≠ j := by rintro rfl; omega
-  have drop : A.deficit t i < A.deficit s i := by
+  have drop : A.deficit bonus t i < A.deficit bonus s i := by
     have e := eq i
     rw [unchanged hy ne] at e
     have less := congrArg card e
@@ -67,11 +68,11 @@ variable {P : Policy V} (d : Division V)
 def optimal (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj] (r : Sides V)
     (d : Division V) (s : Sides V) :=
   P.With G r s ∧ ∀ t, P.With G r t →
-    (P.rows G r d).shortfall s ≤ (P.rows G r d).shortfall t
+    (P.rows G r d).shortfall (extra G) s ≤ (P.rows G r d).shortfall (extra G) t
 
 theorem optimal_exists (br : P.Best G r) : ∃ s, P.optimal G r d s := by
   classical
-  obtain ⟨s,c,h⟩ := exists_min_image (univ.filter (P.With G r)) (P.rows G r d).shortfall
+  obtain ⟨s,c,h⟩ := exists_min_image (univ.filter (P.With G r)) ((P.rows G r d).shortfall (extra G))
     ⟨r,mem_filter.mpr ⟨mem_univ _,br.1,rfl⟩⟩
   exact ⟨s,(mem_filter.mp c).2,fun t ht => h t (mem_filter.mpr ⟨mem_univ _,ht⟩)⟩
 
@@ -102,9 +103,9 @@ theorem mobile_of_clear (c : P.With G r s) (rel : Release G (s b) x) (off : P.cl
 include m br a cs rx mob
 
 /-- No vacancy routes, bare edge or exceptional-case rules are assumed. -/
-theorem small_supply (small : (carrier G (anchors G (s (!b)) x)).card ≤ 6) :
+theorem weighted_supply (small : (carrier G (anchors G (s (!b)) x)).card ≤ 6) :
     let i := (b,carrier G (anchors G (s (!b)) x))
-    ((P.rows G r d).outside s i).card + 1 ≤ ((P.rows G r d).inside s i).card := by
+    ((P.rows G r d).outside s i).card + extra G i + 1 ≤ ((P.rows G r d).inside s i).card := by
   intro i
   by_contra! few
   rcases improve_or_supply d m br a cs.1 rx mob small with ok | ⟨j,⟨t,y,c,hy,e⟩,more⟩
@@ -112,6 +113,12 @@ theorem small_supply (small : (carrier G (anchors G (s (!b)) x)).card ≤ 6) :
   have drop := Rows.shortfall_drop cs.1.1.full (source d m br cs.1 mob rx)
     (Nat.le_of_lt_succ few) hy more e
   exact drop.not_ge (cs.2 t c)
+
+theorem small_supply (small : (carrier G (anchors G (s (!b)) x)).card ≤ 6) :
+    let i := (b,carrier G (anchors G (s (!b)) x))
+    ((P.rows G r d).outside s i).card + 1 ≤ ((P.rows G r d).inside s i).card := by
+  exact le_trans (Nat.add_le_add_right (Nat.le_add_right _ _) 1)
+    (weighted_supply m br a cs rx mob small)
 
 /-- The partners in the row give mobile releases in new optima.
 In particular five and six both have at least two distinct trials. -/
