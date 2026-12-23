@@ -23,6 +23,10 @@ degree at most six.
   with the same input. In a counterexample two adjacent vertices each
   see three pairwise anticomplete odd cycles of degree-six vertices.
   Both vertices and all their neighbours have degree six.
+* **[Five disjoint odd cycles](#four-more-cycles-outside-the-original-cycle)**
+  with the same input. Four of the cycles are pairwise anticomplete.
+  Their placement relative to the fifth cycle can be prescribed at
+  consecutive centres.
 
 Run `bash proofs/k6-free/verify-six.sh` to build, check the statements,
 and replay the exported proofs. [SixAudit.lean](../proofs/k6-free/SixAudit.lean)
@@ -678,6 +682,102 @@ See [Six.ThreeCycles](../proofs/k6-free/Six/ThreeCycles.lean),
 `Family.three_at`, `Family.adjacent_centres` and
 `five_of_independent_centres`.
 
+## Comparing the cycles at consecutive centres
+
+### Four more cycles outside the original cycle
+
+Under the four-critical density input, a counterexample contains **five
+vertex-disjoint induced odd cycles on degree-six vertices**. Four have
+no edges between them. In fact, for the same cycle $C$ as above and
+each internal position $p$, we can choose four cycles outside $C$
+with these additional properties.
+
+* Two have a neighbour of $p$ on them. These are the cycles closed by
+  the two neighbouring twins.
+* The other two have no contact with $C-p$. We get them from the
+  final critical subset $D_p$.
+
+Here is the argument for the second pair. Write $g$ for the number of
+highs in $D_p$ and $s=|D_p|$. The density bound gives $s+4\le 3g$.
+A high and one of its neighbours have disjoint neighbourhoods of
+sizes four and at least three, so $s\ge7$ and $g\ge4$. Of the three or
+more highs other than $t_p$, choose two nonadjacent ones. Each closes
+its own active path into an induced odd cycle. These two cycles are
+disjoint and anticomplete.
+
+Why do they miss the first pair? Consider the path $W$ closed by the
+neighbouring twin $t_i$. It is an inactive component in the final
+partition at $p$, since a rotation of $t_p$ promotes $t_i$ onto it.
+Thus $W$ is disjoint from every active path and no high touches $W$.
+Also $t_i$ is absent from $D_p$. A high of $D_p$ cannot see $t_i$
+because it needs all four neighbours on its side in $D_p$. Finally,
+the only neighbours of $t_i$ on the bipartite side are on $W$ or
+$C-p$. This proves the separation
+([Trace.mate_apart](../proofs/k6-free/Six/Packing.lean)).
+
+Two adjacent positions satisfy this conclusion relative to the same
+$C$. The two choices of four cycles can overlap. The graph-only
+five-colouring criterion is `five_of_no_adjacent_packings`.
+
+### What the two exchange histories add
+
+Let $p,i$ be consecutive centres and use the last cuts of both runs.
+Write $W$ for the path in $B_p$ closed by $t_i$ and $Z$ for the path
+in $B_i$ closed by $t_p$. The two paths are in different partitions.
+[Six.Consecutive](../proofs/k6-free/Six/Consecutive.lean) compares
+them without assuming that the partitions agree.
+
+* **Ends.** Both ends of $W$ belong to $D_i$, and so neither belongs
+  to $Z$. If an end touches $Z$, it is low in $D_i$ with all three
+  of its $A_i$-neighbours in $D_i$. Indeed no high in $A_i$ can touch
+  $Z$. The reverse statements hold for the ends of $Z$.
+* **Intersections.** A shared vertex $w$ must be internal to both
+  paths, have degree six and miss $C$ and both roots. It has at most
+  two neighbours in each bipartite side. This leaves at least two
+  neighbours in $A_p\cap A_i$, each of degree at most three in
+  each unrestricted side (`Reciprocal.overlap`).
+* **Contacts from both critical subsets.** Suppose $v\in D_p\cap D_i$
+  touches both paths. Then $v$ has degree six, misses $C$, and has
+  **exactly one** neighbour on each path. In particular two different
+  shared vertices cannot have a common neighbour in $D_p\cap D_i$
+  (`Reciprocal.double_contact` and `Reciprocal.distinct_contacts`).
+
+For the last assertion, $v$ is low on both sides, so it misses both
+roots. For instance $t_i$ is in $A_p$ but absent from $D_p$, and
+$v$ needs all three of its $A_p$-neighbours. Rotate $t_p$ to the
+position that promotes $t_i$ on $W$. The degree of $v$ on the
+unrestricted side stays at least three. Two contacts with $W$ would
+now contradict `no_rival`. A contact on $C-p$ would also be impossible.
+Rotating $t_p$ to that contact would make $v$ high, with its path
+necessarily $W$, forcing two contacts. The vertex $p$ itself is
+excluded since it lies in $A_p$ outside $D_p$.
+
+Rotate a second time, replacing $t_i$ by the contact on $W$. This
+promotes $v$ onto a further path that was already a component of $B_p$.
+If $w$ belongs to both paths, **the same two rotations** promote
+every neighbour of $w$ in $D_p\cap D_i$ simultaneously. These
+neighbours are independent, so the cycles they close are pairwise
+disjoint and anticomplete (`Reciprocal.simultaneous`). The argument
+works in either direction. The guaranteed neighbours in $A_p\cap A_i$
+need not lie in $D_p\cap D_i$.
+
+### A 150-vertex test of the graph configuration
+
+[Example150.witness](../proofs/k6-free/Six/Example150.lean) shows
+that the adjacent centres and even the packings of four additional
+cycles do not by themselves give a contradiction. Take the Cartesian
+product of a 5-cycle with the graph on residues modulo 30 having steps
+$\pm1,\pm3$. This is a triangle-free 6-regular graph with a
+three-colouring. For example, colour the 5-cycle in order
+$0,1,0,1,2$, add the parity of the residue and reduce modulo three.
+
+Let $C$ be the 5-cycle at residue zero. The cycles at residues
+$1,3,29$ witness the centre condition for every vertex on $C$.
+Those at $1,3,5,7$ give the four additional cycles. All four residues
+are odd, so there are no edges between these cycles. Only the first
+two see $C$. This example tests `AdjacentPackings` alone. It provides
+no critical-subset witnesses or exchange histories.
+
 ## A bipartiteness test
 
 Let $H$ be the subgraph induced by the degree-six vertices of $G$.
@@ -698,9 +798,8 @@ of the split above.
 
 ### Remaining gap
 
-The final critical subset needs an incoming neighbour from a component
-that misses both neighbouring twins at the last cut. The argument
-leaves open how to exclude this separate component, or how to rule out
-the three cycles forced at consecutive centres. The local example
-still applies to the critical subset considered in isolation.
+We have not forced the two paths from consecutive positions to meet.
+Even when they do, the two neighbours guaranteed on both unrestricted
+sides might be absent from one or both critical subsets. In that case
+the simultaneous promotions above may have no vertices to promote.
 The general degree-six case remains open.

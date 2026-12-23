@@ -148,3 +148,27 @@ example {V : Type*} [DecidableEq V] [Fintype V] (G : _root_.SimpleGraph V)
 #print axioms BK9.Six.Family.three_at
 #print axioms BK9.Six.Family.adjacent_centres
 #print axioms BK9.Six.five_of_independent_centres
+
+/- Each of the two centres has its own packing outside the same cycle. -/
+example {V : Type*} [DecidableEq V] [Fintype V] (G : _root_.SimpleGraph V)
+    [DecidableRel (_root_.SimpleGraph.Adj G)]
+    (d : ∀ v, _root_.SimpleGraph.degree G v ≤ 6) (free : _root_.SimpleGraph.CliqueFree G 3)
+    (density : ∀ S : Finset V, Crit G 3 S →
+      10 * S.card + 4 ≤ 3 * ∑ x ∈ S, (S.filter (G.Adj x)).card)
+    (no : ¬ ∃ C, SixCycle G C ∧ ∃ p ∈ C, ∃ i ∈ C, G.Adj p i ∧ Centre G p ∧ Centre G i ∧
+      PackedAt G C p ∧ PackedAt G C i) :
+    _root_.SimpleGraph.Colorable G 5 :=
+  five_of_no_adjacent_packings d free (fun _ => density) no
+
+#print axioms BK9.Six.Trace.mate_apart
+#print axioms BK9.Six.Trace.Final.packing
+#print axioms BK9.Six.Family.packed
+#print axioms BK9.Six.five_of_no_adjacent_packings
+#print axioms BK9.Six.consecutive
+#print axioms BK9.Six.Reciprocal.end_role
+#print axioms BK9.Six.Reciprocal.overlap
+#print axioms BK9.Six.Reciprocal.second
+#print axioms BK9.Six.Reciprocal.double_contact
+#print axioms BK9.Six.Reciprocal.distinct_contacts
+#print axioms BK9.Six.Reciprocal.simultaneous
+#print axioms BK9.Six.Example150.witness

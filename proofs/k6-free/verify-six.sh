@@ -52,6 +52,18 @@ lake env leanexport Six -- \
   BK9.Six.Family.three_at \
   BK9.Six.Family.adjacent_centres \
   BK9.Six.five_of_independent_centres \
+  BK9.Six.Trace.mate_apart \
+  BK9.Six.Trace.Final.packing \
+  BK9.Six.Family.packed \
+  BK9.Six.five_of_no_adjacent_packings \
+  BK9.Six.consecutive \
+  BK9.Six.Reciprocal.end_role \
+  BK9.Six.Reciprocal.overlap \
+  BK9.Six.Reciprocal.second \
+  BK9.Six.Reciprocal.double_contact \
+  BK9.Six.Reciprocal.distinct_contacts \
+  BK9.Six.Reciprocal.simultaneous \
+  BK9.Six.Example150.witness \
   BK9.Six.Example19.witness \
   BK9.Six.forced_colour \
   BK9.Six.Family.unique \
@@ -125,6 +137,18 @@ cat > "$tmp/nanoda.json" <<'JSON'
     "BK9.Six.Family.three_at",
     "BK9.Six.Family.adjacent_centres",
     "BK9.Six.five_of_independent_centres",
+    "BK9.Six.Trace.mate_apart",
+    "BK9.Six.Trace.Final.packing",
+    "BK9.Six.Family.packed",
+    "BK9.Six.five_of_no_adjacent_packings",
+    "BK9.Six.consecutive",
+    "BK9.Six.Reciprocal.end_role",
+    "BK9.Six.Reciprocal.overlap",
+    "BK9.Six.Reciprocal.second",
+    "BK9.Six.Reciprocal.double_contact",
+    "BK9.Six.Reciprocal.distinct_contacts",
+    "BK9.Six.Reciprocal.simultaneous",
+    "BK9.Six.Example150.witness",
     "BK9.Six.Example19.witness",
     "BK9.Six.forced_colour",
     "BK9.Six.Family.unique",

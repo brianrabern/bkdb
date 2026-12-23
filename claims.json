@@ -3646,5 +3646,25 @@
   "proof": "BK9.Six.Trace.recut, Trace.Final.freeze, Trace.timing, Trace.Final.arrival, Trace.Final.promote, Trace.common_unique, Family.three_at, Family.adjacent_centres and five_of_independent_centres. From the last drop onward, components meeting either neighbouring twin persist. The two missing pairs span separate paths. Closing those paths and the departing high's path gives the three cycles.",
   "source": "Lean 4.37.0 with Mathlib v4.37.0. Standard axioms only. All three proof replays passed.",
   "notes": "The structural deductions given the exchange traces do not require the density input. The forced incoming component avoids both twins at the last cut. The general degree-six case remains open."
+ },
+ {
+  "slug": "six-consecutive-packings",
+  "status": "proved",
+  "statement": "Assume the Moore and Smith-Roberge four-critical density bound. A finite triangle-free graph of maximum degree at most six that is not five-colourable has five vertex-disjoint induced odd cycles of degree-six vertices. Outside one such cycle C, each of two consecutive centres admits four mutually anticomplete cycles. Two see the centre and two miss C except possibly there.",
+  "depends": [
+   "six-last-drop-three-cycles"
+  ],
+  "files": [
+   "docs/DEGREE_SIX.md",
+   "proofs/k6-free/Six/Packing.lean",
+   "proofs/k6-free/Six/Consecutive.lean",
+   "proofs/k6-free/Six/Example150.lean",
+   "proofs/k6-free/Six.lean",
+   "proofs/k6-free/SixAudit.lean",
+   "proofs/k6-free/verify-six.sh"
+  ],
+  "proof": "BK9.Six.Trace.Final.packing, Family.packed, five_of_no_adjacent_packings, consecutive, Reciprocal.overlap, Reciprocal.double_contact, Reciprocal.simultaneous and Example150.witness. Two independent highs away from the final root supply cycles separated from both twin cycles. Comparing the runs gives restrictions on path intersections and simultaneous promotions.",
+  "source": "Lean 4.37.0 with Mathlib v4.37.0. Standard axioms only. All three proof replays passed.",
+  "notes": "The two packings need not be disjoint from one another. A three-colourable triangle-free 6-regular graph on 150 vertices realizes AdjacentPackings. It does not supply the critical exchange histories. The general degree-six case remains open."
  }
 ]

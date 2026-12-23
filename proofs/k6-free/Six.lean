@@ -4,11 +4,14 @@ import Six.Kempe
 import Six.Separation
 import Six.Example19
 import Six.ThreeCycles
+import Six.Consecutive
+import Six.Example150
 
 /-! # Two disjoint sets of promotions in the degree-six problem
 
 See Six.Frame, Six.Density, Six.Track, Six.Joint, Six.Drop, Six.Compare, Six.Layers,
-Six.Fork, Six.Kempe, Six.Separation and Six.Example19 for the structural and numerical consequences.
+Six.Fork, Six.Kempe, Six.Separation, Six.Example19, Six.Last, Six.TwinPaths,
+Six.ThreeCycles, Six.Packing and Six.Consecutive for the structural and numerical consequences.
 These are necessary conditions on a counterexample. The remaining
 three-colouring problem is open in this development.
 -/
