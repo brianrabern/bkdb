@@ -1,0 +1,79 @@
+# Borodin–Kostochka: the skeleton, best current version
+
+22 December 2026. This is the cleanest arrangement we have of the existing proof: one derivation, ten named
+lemmas. It is not yet a shorter proof. Status of every lemma is in the table below. Lean names are in
+`proofs/bk9-core`.
+
+**Claim.** For every k ≥ 9 and every finite graph G: if every vertex has at most k neighbours and G has no
+k-clique, then G has a proper colouring with k − 1 colours.
+
+**Proof.**
+
+*Part I: k = 9.*
+
+1. Assume not: some finite graph has all degrees at most 9, no 9-clique, and no 8-colouring. (Assumption)
+2. Let G be such a graph with the fewest vertices. Every proper induced subgraph of G is 8-colourable. (From 1)
+3. G has the local properties of Lemma A. (Lemma A, from 2)
+4. V(G) splits into two sides B and H, neither containing a 5-clique, of least cost. (Lemma B, from 3)
+   - 4.1 A *witness* is a subgraph of a side that is not 4-colourable and is minimal with that property.
+     It is 5-critical and has maximum degree 5.
+   - 4.2 A vertex of degree 5 in a witness (a *high*) has exactly five neighbours on its side and four on
+     the other, and those four form a clique.
+5. In every partition reachable from this one by cost-preserving exchanges, the side H has a witness, for a
+   suitable choice of which side to call H. (Lemma C)
+   - 5.1 Suppose each side could reach a 4-colourable state.
+   - 5.2 Exchanges begun on opposite sides commute, so one partition has both sides 4-colourable.
+   - 5.3 Then G is 8-colourable, contradicting 1.
+6. Fix a reachable partition as in Lemma D and a witness M on H. (From 5)
+7. In M, twice (lows − highs) equals a sum of charges, each at least 0: the highs fall into disjoint cliques,
+   a high in a clique of size s pays 4 − s, and a low seeing r highs from outside pays 2 − r. (Lemma D)
+8. M is 5-Ore.
+   - 8.1 Suppose not.
+   - 8.2 Then lows − highs ≤ 2. (Lemma E)
+   - 8.3 No 5-critical graph of maximum degree 5 has the structure of line 7 with total charge at most 4.
+     (Lemma F) Contradiction.
+9. M arises from K5 by repeatedly splitting a low into two non-adjacent highs with a common triangle of lows.
+   M is not K5, by 4. So M has a *terminal pair*: two non-adjacent highs with a common low triangle.
+   (Lemma G, from 8)
+10. Over all reachable partitions, every vertex that can change sides lies in at most one terminal pair.
+    (Lemma H)
+11. Forbid a set of vertices that blocks every terminal pair, and pass to a reachable partition with the
+    fewest forbidden vertices on H. Its witness, after contracting the triangles that cannot move, has
+    5 or 9 vertices. (Lemma I, from 10 by Hall's theorem)
+12. Neither is possible: 5 vertices would be K5, and the graph on 9 vertices is O5, excluded by the
+    blocking. (Lemma J) This contradicts 5.
+13. So no graph as in 1 exists. (1–12)
+
+*Part II: from k to k + 1, for k ≥ 9.*
+
+14. Let all degrees of G be at most k + 1, and let G have no (k + 1)-clique.
+15. Some independent set I meets every k-clique of G. (Lemma K)
+16. Enlarge I to a maximal independent set J. In G − J every degree is at most k and there is no k-clique.
+17. Colour G − J with k − 1 colours by the case k, and J with one more colour. ∎
+
+## The lemmas
+
+| | Statement in one line | Source of the idea | Lean | Short proof known? |
+|---|---|---|---|---|
+| A | In G: a vertex outside an 8-clique sees at most one of its vertices; a triangle has at most five common neighbours; no 6-clique is joined to three independent vertices; and the boundary cases. | Cranston–Rabern, mules and lists of size degree − 1 | yes (`BK9/MuleLemmas`, `Tips…`), long | Not unified. One general list lemma should do it. |
+| B | A least-cost partition with no unassigned vertex exists, with 4.1 and 4.2. | Mozhan partitions as in Cranston–Rabern; Rabern's objective | yes (`Partition.filled_exists`), long | No. |
+| C | Opposite exchanges commute; one side is stuck. | new | yes (`Histories.compelled_exists`) | The idea is short; the bookkeeping is not. |
+| D | The count of line 7 at a doubly maximal reference state. | discharging in Rabern's style; the bound on r is new | yes (`Partition.joint_exists`) | No. |
+| E | A 5-critical graph has 9·vertices − 4·edges equal to 5 if it is 5-Ore and at most 2 otherwise. | Kostochka–Yancey | yes (`CriticalOn.density_bound`) | Cited in a Book proof. |
+| F | Line 8.3. | extends Kostochka–Rabern–Stiebitz from independent highs to highs in cliques | yes (`Static.impossible`), 7,810 lines | Only when the total charge is 0 (Hall and König). **First target.** |
+| G | A 5-Ore graph of maximum degree 5 with the structure of line 7 comes from K5 by low splits. | Ore compositions; the first split is O5 | yes (`witness_descent`) | Plausibly short. |
+| H | Line 10. | new | yes (`partner_unique`) | No. |
+| I | Line 11. | new | yes (`display_inputs`, `exists_small`) | No. |
+| J | Line 12. | the graphs are those of Kostochka–Rabern–Stiebitz | yes (`MovingFamily.no_solution`) | No. |
+| K | Line 15. | Rabern, J. Graph Theory 2011 (after Kostochka) | **no, cited** | Yes: clique classes, cores, Haxell's theorem. |
+
+Lines 16 and 17 are in Lean (`Bridge.step`).
+
+## What separates this from a proof from the Book
+
+1. Lemma K in Lean, so that the claim is proved for every k under the rule of 20 December.
+2. Lemma A from one list-colouring lemma.
+3. A short proof of Lemma F.
+4. Lemmas B, C, D and H, I, J are where the length is (about 28,000 of 47,740 lines). The skeleton is short
+   because their statements are short; their proofs are not. A Book proof needs a reason why the stuck
+   side's witness cannot be an Ore graph that does not go through the matching.
