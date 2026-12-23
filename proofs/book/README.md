@@ -1,8 +1,10 @@
-# Three edges are not enough
+# A partition proof of the Borodin–Kostochka conjecture
+
+**Brian Rabern and Chris Vlessis**
 
 [Journal edition (PDF)](manuscript/paper.pdf) · [Proof skeleton (PDF)](manuscript/paper-skeleton.pdf) · [Annotated proof (PDF)](manuscript/book.pdf) · [LaTeX](manuscript/README.md)
 
-[Lean theorem](BookProof.lean) · [Audit](BookAudit.lean) · [Check script](check.sh) · [The moving nine](ROTATION.md)
+[Lean theorem](BookProof.lean) · [Lean audit](BookAudit.lean) · [Paper audit](manuscript/AUDIT.md) · [Check script](check.sh) · [The moving nine](ROTATION.md)
 
 **The Lean proof is complete.** For every integer $k\ge9$, every finite
 simple graph of maximum degree at most $k$ without a $k$-clique admits
@@ -17,7 +19,7 @@ labels and according to the seven fixed vertices of their nines.
 [The two counts](ROTATION.md) force eleven vertices that can be
 coloured last.
 
-## Earlier seven-page note
+## Earlier seven-page note · *Three edges are not enough*
 
 [PDF](three-edges.pdf) · [LaTeX](three-edges.tex) · [Conditional Lean theorem](Book.lean)
 

@@ -5,7 +5,8 @@ type: software
 authors:
   - family-names: Rabern
     given-names: Brian
-  - name: cvlessis
+  - family-names: Vlessis
+    given-names: Chris
     website: "https://github.com/cvlessis"
 repository-code: "https://github.com/brianrabern/bkdb"
 license: Apache-2.0

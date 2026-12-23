@@ -1,6 +1,12 @@
 # Notes
 
-**The proof**
+## The partition proof
+
+[**A partition proof of the Borodin–Kostochka conjecture**](../proofs/book/manuscript/paper.pdf) by Brian Rabern and Chris Vlessis
+
+[Proof skeleton](../proofs/book/manuscript/paper-skeleton.pdf) · [Lean proof](../proofs/book/README.md) · [Paper audit](../proofs/book/manuscript/AUDIT.md)
+
+## First proof, consequences and sources
 
 | Note | What |
 | --- | --- |
@@ -14,7 +20,7 @@
 | [LITERATURE.md](LITERATURE.md) | What was known and what is new |
 | [WANG_MAP.md](WANG_MAP.md) | Which results of Wang's preprint have a counterpart in the Lean proofs (first pass) |
 
-**A shorter proof (in progress)**
+## Earlier approaches to a shorter proof
 
 | Note | What |
 | --- | --- |
@@ -24,7 +30,7 @@
 | [TWO_PASSES.md](TWO_PASSES.md), [WANG_CUT.md](WANG_CUT.md) | Paper arguments for the endgame; see also `proofs/book` |
 | [GAP_TWO.md](GAP_TWO.md), [CLIQUE_HIGHS.md](CLIQUE_HIGHS.md), [SMALL_WITNESSES.md](SMALL_WITNESSES.md), [EXCHANGE_BOUNDARY.md](EXCHANGE_BOUNDARY.md), [SEVERAL_BLOCKS.md](SEVERAL_BLOCKS.md), [THREE_PARTICIPANTS.md](THREE_PARTICIPANTS.md), [LARGE_BOUNDARY.md](LARGE_BOUNDARY.md) | Notes on the gap-two case of an earlier route |
 
-**Record**
+## Record
 
 | Note | What |
 | --- | --- |

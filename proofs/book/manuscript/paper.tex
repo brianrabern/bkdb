@@ -25,7 +25,14 @@
 \subjclass[2020]{05C15}
 \keywords{Graph coloring, vertex partitions, critical graphs}
 \date{}
-\hypersetup{pdftitle={A partition proof of the Borodin--Kostochka conjecture}}
+\author{Brian Rabern}
+\author{Chris Vlessis}
+\thanks{We began with Landon Rabern's papers, dissertation and research
+notes on graph coloring. Building on this work and on Hongyang Wang's
+proof, we directed AI agents in the search for a partition proof,
+its formalization in Lean and the preparation of this manuscript.}
+\hypersetup{pdfauthor={Brian Rabern and Chris Vlessis},
+  pdftitle={A partition proof of the Borodin--Kostochka conjecture}}
 \begin{document}
 \begin{abstract}
 We give a proof that every graph $G$ with $\Delta(G)\ge 9$ satisfies
@@ -38,7 +45,7 @@ three in another $5$-critical graph. The exceptional case reduces
 to a list coloring problem on eleven vertices.
 \end{abstract}
 \maketitle
-\markboth{A partition proof of the Borodin--Kostochka conjecture}
+\markboth{Brian Rabern and Chris Vlessis}
          {A partition proof of the Borodin--Kostochka conjecture}
 
 \section{Introduction}\label{sec:intro}
@@ -2275,16 +2282,15 @@ $3\rho(H)\le0$, finishing the proof of \eqref{density}.
 
 \clearpage
 \section*{Acknowledgments}
-This paper presents the second proof in the bkdb project~\cite{bkdb},
-developed using AI agents under the direction of the contributors
-\texttt{brianrabern} and \texttt{cvlessis}. We owe a particular
-debt to Landon Rabern's work on vertex partitions, list coloring
-and the structure of minimum counterexamples, and to Hongyang Wang's
-proof~\cite{Wang}. The argument here replaces the matching step in
-support separation by the two maximal choices of
-Section~\ref{sec:selection}.
+We owe a particular debt to Landon Rabern's work on vertex
+partitions, list coloring and the structure of minimum
+counterexamples~\cite{Thesis,Notes,CR,CRbig}. Hongyang Wang's
+proof~\cite{Wang} suggested the separation of supports and the
+count of representatives. In Section~\ref{sec:selection} we obtain
+separation by two maximal choices in place of the matching argument.
 
-\subsection*{Formalization} The Lean theorem is \texttt{ThreeEdges.book}. The
+\subsection*{Formalization} This is the second Lean proof in
+the bkdb project~\cite{bkdb}. The theorem is \texttt{ThreeEdges.book}. The
 main steps are in \texttt{Crossed}, \texttt{DomainWalk},
 \texttt{NineOnly}, \texttt{NineEndgame} and \texttt{WitnessBoard}.
 In the first test of Appendix~\ref{sec:local} we follow

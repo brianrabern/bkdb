@@ -1,39 +1,64 @@
-# bkdb
+# A partition proof of the Borodin–Kostochka conjecture
 
-[![Lean proof](https://github.com/brianrabern/bkdb/actions/workflows/proof.yml/badge.svg)](https://github.com/brianrabern/bkdb/actions/workflows/proof.yml)
+**[Brian Rabern](https://github.com/brianrabern) and [Chris Vlessis](https://github.com/cvlessis)**
 
-A Lean 4 proof of the Borodin–Kostochka conjecture, with the data and the record of the search that led to it.
+[**Read the paper**](proofs/book/manuscript/paper.pdf) · [Four-page proof skeleton](proofs/book/manuscript/paper-skeleton.pdf) · [Lean proof](proofs/book/README.md) · [Audit of the paper against Lean](proofs/book/manuscript/AUDIT.md)
 
-## The theorem
+**Theorem.** For every integer $k \ge 9$, every finite simple graph of maximum degree at most $k$
+with no clique on $k$ vertices has a proper $(k-1)$-colouring.
 
-For every k ≥ 9, a finite simple graph of maximum degree at most k with no clique on k vertices has a proper
-colouring with k − 1 colours.
+The heart of the proof is the case $k=9$. We exchange vertices between two parts until each
+part can be coloured with four colours. The key observation is that a return to an earlier
+obstruction would force a cut of at most three edges in a 5-critical graph. Such a cut needs
+at least four edges.
+[The exceptional nine-vertex graph](proofs/book/ROTATION.md) leads to a list-colouring problem
+on eleven vertices.
 
-    theorem BK9.borodin_kostochka (k : ℕ) (hk : 9 ≤ k)
-        (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
-        (hdeg : ∀ v, G.degree v ≤ k) (hfree : G.CliqueFree k) : G.Colorable (k - 1)
+[LaTeX and build instructions](proofs/book/manuscript/README.md) · [Annotated edition](proofs/book/manuscript/book.pdf)
 
-The original degree-nine proof, as delivered, is in [`proofs/bk9`](proofs/bk9/README.md).
-[`proofs/bk9-core`](proofs/bk9-core/README.md) is the same proof trimmed to what the final theorem uses, plus the
-step from degree nine to every degree. The theorem above is proved there. It is checked by the Lean kernel, with
-no `sorry` and only the axioms `propext`, `Classical.choice`, `Quot.sound`.
+## How the proof came about
 
-    cd proofs/bk9-core && lake exe cache get && lake build && lake env lean Audit.lean
+We began with [Landon Rabern's papers, dissertation and research notes](docs/LANDON_TRACE.md).
+We directed AI agents in the search for the proofs, their formalisation in Lean and the
+preparation of the paper. The bkdb repository also preserves the [research record](docs/STATUS.md)
+and [graph data](docs/DATABASE.md).
 
-The proofs were found and formalised with AI agents at the direction of
-[brianrabern](https://github.com/brianrabern) and [cvlessis](https://github.com/cvlessis).
+Hongyang Wang's proof came first. It has been public since 20 December 2026 on
+[Zenodo, doi:10.5281/zenodo.25456630](https://doi.org/10.5281/zenodo.25456630) (posted 16:28 UTC) and
+[arXiv:2612.33470](https://arxiv.org/abs/2612.33470) (submitted 16:43 UTC).
+Our partition proof builds on his potential, separation of supports and count of representatives.
+The [comparison with Wang's preprint](docs/WANG_MAP.md) traces these ideas through both Lean proofs.
 
-Also in Lean, in [`Consequences.lean`](proofs/bk9-core/Consequences.lean) and [`Sharp.lean`](proofs/bk9-core/Sharp.lean):
-the usual form χ ≤ max{ω, Δ − 1}; Cranston and Rabern's Conjecture 1 for every Δ ≥ 9; Reed's conjecture when
-ω ≥ Δ − 4 and Δ ≥ 9; Brooks' theorem alongside; and that nine cannot be lowered.
+## Check the partition proof
 
-A second Lean proof, [Three edges are not enough](proofs/book/README.md), proves
-the same theorem as [`ThreeEdges.book`](proofs/book/BookProof.lean). It shares local lemmas
-and the higher-degree reduction with `bk9-core`. The [moving nine](proofs/book/ROTATION.md)
-finishes the argument at nine. Read the [paper](proofs/book/manuscript/paper.pdf),
-the [four-page proof skeleton](proofs/book/manuscript/paper-skeleton.pdf)
-or the [annotated exposition](proofs/book/manuscript/book.pdf).
-[LaTeX sources and build instructions](proofs/book/manuscript/README.md) are included. Run `proofs/book/check.sh` to check this proof.
+The theorem is [`ThreeEdges.book`](proofs/book/BookProof.lean#L146). The [Lean audit](proofs/book/BookAudit.lean)
+also gives a version for arbitrary finite vertex types. It checks that the only axioms are
+`propext`, `Classical.choice` and `Quot.sound` and that the earlier final theorems were not imported.
+
+From the repository root with Lean installed, run
+
+```sh
+(cd proofs/bk9-core && lake exe cache get)
+bash proofs/book/check.sh
+```
+
+## First Lean proof
+
+[![First Lean proof](https://github.com/brianrabern/bkdb/actions/workflows/proof.yml/badge.svg)](https://github.com/brianrabern/bkdb/actions/workflows/proof.yml)
+
+The [original degree-nine proof](proofs/bk9/README.md) and its
+[trimmed version and extension to all degrees](proofs/bk9-core/README.md) are also available.
+The two proofs share local lemmas and the reduction to degree nine. The first proof concludes with
+`BK9.borodin_kostochka`. To check it separately, run
+
+```sh
+cd proofs/bk9-core && lake exe cache get && lake build && lake env lean Audit.lean
+```
+
+[`Consequences.lean`](proofs/bk9-core/Consequences.lean) gives the usual bound χ ≤ max{ω, Δ − 1}
+for Δ ≥ 9, Cranston and Rabern's Conjecture 1 for Δ ≥ 9, Reed's conjecture when ω ≥ Δ − 4
+and Δ ≥ 9, and a comparison with Brooks' theorem for Δ ≥ 9. [`Sharp.lean`](proofs/bk9-core/Sharp.lean) shows why nine cannot
+be lowered.
 
 ## What else is here
 
@@ -47,10 +72,6 @@ or the [annotated exposition](proofs/book/manuscript/book.pdf).
   come from.
 * [Konigsberg](https://github.com/brianrabern/konigsberg): the research harness; its workflows rebuild these Lean
   packages on clean runners.
-
-Related work: Hongyang Wang's proof on paper came first. It has been public since 20 December 2026:
-[Zenodo, doi:10.5281/zenodo.25456630](https://doi.org/10.5281/zenodo.25456630) (posted 16:28 UTC) and
-[arXiv:2612.33470](https://arxiv.org/abs/2612.33470) (submitted 16:43 UTC).
 
 ## Licence
 Apache-2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). Landon Rabern's graph data in `data/rabern_graphdata/` is
