@@ -33,22 +33,26 @@ theorem same {i : L} (hx : A.index x ∈ A.codes i) (hw : A.index w ∈ A.codes 
 
 variable [Fintype V] [Fintype L]
 
+omit [DecidableEq L] [Fintype V] [Fintype L] in
+theorem outside_swap (dis : Disjoint (s b) (s (!b))) (hx : x ∈ s b) (hw : w ∈ s (!b))
+    (same : ∀ j, A.index x ∈ A.codes j ↔ A.index w ∈ A.codes j)
+    (i : L) : (A.outside (exchange s b x w) i).card = (A.outside s i).card := by
+  unfold outside exchange
+  by_cases e : A.side i = b
+  · rw [ite_eq_left e,e]
+    exact replace _ hx (disjoint_right.mp dis hw) i (same i)
+  rw [ite_eq_right e]
+  have other : A.side i = !b := Bool.eq_not_of_ne e
+  rw [other]
+  exact replace _ hw (disjoint_left.mp dis hx) i (same i).symm
+
 omit [DecidableEq L] in
 theorem score_swap (dis : Disjoint (s b) (s (!b))) (hx : x ∈ s b) (hw : w ∈ s (!b))
     (same : ∀ j, A.index x ∈ A.codes j ↔ A.index w ∈ A.codes j) :
     A.score (exchange s b x w) = A.score s := by
   apply sum_congr rfl
   intro i _
-  have eq : (A.outside (exchange s b x w) i).card = (A.outside s i).card := by
-    unfold outside exchange
-    by_cases e : A.side i = b
-    · rw [ite_eq_left e,e]
-      exact replace _ hx (disjoint_right.mp dis hw) i (same i)
-    rw [ite_eq_right e]
-    have other : A.side i = !b := Bool.eq_not_of_ne e
-    rw [other]
-    exact replace _ hw (disjoint_left.mp dis hx) i (same i).symm
-  simp only [debt,eq]
+  simp only [debt,outside_swap dis hx hw same i]
 
 end Rows
 

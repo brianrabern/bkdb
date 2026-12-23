@@ -110,6 +110,12 @@ routes. See [SevenOrMore](SevenOrMore.lean) and
 
 ## Boundary of the result
 
+**Update.** [Count the vacancy twice](VACANCY.md) proves the supply
+at orders five and six with a uniform score and shows that clearance
+implies mobility at every release. The hypotheses below describe the
+earlier `NamedInput` route. See [`SuppliedInput`](Supplied.lean) for
+the current reduction.
+
 [NamedFrame](NamedFrame.lean) proves `ThreeEdges.from_named` conditional
 on `NamedInput`. It builds the labels and the free partner tests.
 The reference is chosen by a finite maximum. No uniqueness of the
@@ -123,7 +129,7 @@ maximizing partition is claimed.
   force both carriers to be marked, and if $x$ fails permission all
   four other departures are permitted. One insertion would give a
   trial, forcing mobility.
-* At orders five and six the [vacancy routes](SUPPLY.md) remain open.
+* The earlier construction requires [vacancy routes](SUPPLY.md) at orders five and six.
   In particular one must justify the inequality for fixed occupants
   in `OpenRow`. A vertex missing one member of $Q$ lies outside
   $D(Q)$, so counting it as a spare member of that carrier would be

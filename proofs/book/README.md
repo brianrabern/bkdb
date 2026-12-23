@@ -53,6 +53,10 @@ It does not invoke Wang’s final conclusion.
   the carrier labels, identifies the permitted partners and gives a
   direct count for carriers of order seven or eight. These reductions
   go beyond the PDF.
+* [`ThreeEdges.from_supply`](Supplied.lean) uses `SuppliedInput`.
+  [Count the vacancy twice](VACANCY.md) proves the exchange supply
+  at orders five and six. The shorter proof now has the initial
+  supply at every clear release, without a vacancy-route hypothesis.
 
 ## Reading the new proof
 
@@ -90,27 +94,30 @@ It does not invoke Wang’s final conclusion.
 
 `Construction.lean` obtains a filled primary minimum, applies the
 separation theorem, and proves that a swap initiated by a witness high
-preserves colourability on the opposite side. The new reduction from
-`GeometryInput` to `LocalInput` uses the following results.
+preserves colourability on the opposite side.
 
 * [`Complete.swap_iff`](Direct.lean) reduces a direct exchange to
-  testing for a five-clique. [`Tight.no_third`](Closed.lean) rules out
-  the obstruction to the closed-label count.
-* [`Rows.supply`](Supply.lean) proves the ordinary free supply by
-  comparing two fillings. [`Eight.supply`](FreeEight.lean) handles an
-  eight with a missing pair. [`Frame.local_of_geometry`](Initial.lean)
-  produces the local exchange rules used in separation.
+  testing for a five-clique. [`Policy.labels`](CarrierLabels.lean)
+  proves the six cross-state label laws. [`Policy.trial_iff`](SameLabel.lean)
+  identifies the permitted partners from the reference partition.
+* [`Policy.extend_gap`](VacancyFill.lean) proves that a primary pair
+  with one vacancy and backed records extends, after moves, to a full
+  minimum preserving its clique records and enlarging its upper set
+  weakly. [`Policy.mobile_of_clear`](SmallSupply.lean) then reduces
+  mobility at a release to clearance.
+* [`Policy.supply_family`](Supplied.lean) provides a nonempty family
+  under the uniform score $\sum (p+1-q)_+$. At orders five and six
+  $q\ge p+1$ by [the vacancy count](VACANCY.md). At orders seven
+  and eight use the [direct count](CanonicalRows.lean). Every clear
+  release has enough permitted partners, and the exchanges stay
+  within this family.
 
-[`Policy.labels`](CarrierLabels.lean) proves the six cross-state label
-laws. [`Policy.trial_iff`](SameLabel.lean) identifies the permitted
-partners on the support from the reference partition. With the
-[large-carrier count](CanonicalRows.lean) this reduces the remaining
-input to [`NamedInput`](NamedFrame.lean).
+The remaining input to [`from_supply`](Supplied.lean) is as follows.
 
-* Supply [`Rows.Routes`](Routes.lean) for mobile releases with a bare
-  neighbour at orders five and six. Choose the subdivision of sixes
-  and the indices outside the rows so the nonmobile cases at two
-  simultaneous releases have the required exchanges and counts.
+* Choose the division and prove `Crossed`. For two simultaneous
+  releases joined by a bare edge, a vertex lying in a recorded four
+  on its own side still needs enough exchanges with members of its
+  index on the other side.
 * Construct `Actions` on the selected family or a further restriction.
   In each sink produce the decorated positions, stable supports, fixed
   vertices, spare places and trials in `Side` and `Board.Rules`.
@@ -133,8 +140,8 @@ root, fetch Mathlib once, then run the script.
     (cd proofs/bk9-core && lake exe cache get)
     proofs/book/check.sh
 
-The script builds the shared dependencies and checks all 28 files
-in a temporary directory. It prints the four conditional theorem types
+The script builds the shared dependencies and checks all 39 files
+in a temporary directory. It prints the five conditional theorem types
 and the axiom audits. Only `propext`, `Classical.choice`
 and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)
 also runs with Lean 4.31.0 and only Std.

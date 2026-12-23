@@ -1,9 +1,10 @@
 # Where the exchanges come from
 
 **Later reduction.** [Reading the labels from one partition](CARRIERS.md)
-constructs the carrier labels and the free partner tests, and proves
-the initial count directly at orders seven and eight. See
-[`NamedInput`](NamedFrame.lean) for the remaining hypotheses.
+constructs the labels and proves the large-carrier count.
+[Count the vacancy twice](VACANCY.md) handles five and six with a
+uniform score. [`SuppliedInput`](Supplied.lean) gives the remaining
+hypotheses without assuming vacancy routes.
 
 Fix the restrictions on full partitions, such as anchors, before
 prescribing any holds. For the ordinary free releases the following
