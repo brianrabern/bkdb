@@ -51,7 +51,9 @@ def kernel_violation(n, h, adj, maxsize=5):
     return None
 
 
-def search(n, sizes, tlimit=600, ncuts=4, seed=1, kernel=False, log=None, single=True, lemmaF=True, ore=True, gallai=True):
+def build(n, sizes, single=True, lemmaF=True, ore=True, gallai=True, crit=True):
+    """The SAT model. With crit=False the criticality clauses are left out (a weaker formula: if it has no
+    solution under some assumptions, neither has the full one). Returns (solver, E, e)."""
     h = sum(sizes)
     group = []
     for gi, sz in enumerate(sizes):
@@ -127,7 +129,7 @@ def search(n, sizes, tlimit=600, ncuts=4, seed=1, kernel=False, log=None, single
             s.add_clause([-E[(x, a)], -E[(x, b)], -E[(x, c)], -E[(y, a)], -E[(y, b)], -E[(y, c)],
                           -e(a, b), -e(a, c), -e(b, c)])
     # criticality: for every edge, a 4-colouring of the graph without it
-    for (i, j), eij in E.items():
+    for (i, j), eij in (E.items() if crit else ()):
         c = {(u, k): pool.id(("c", i, j, u, k)) for u in range(n) for k in range(4)}
         for u in range(n):
             s.add_clause([-eij] + [c[(u, k)] for k in range(4)])
@@ -136,6 +138,17 @@ def search(n, sizes, tlimit=600, ncuts=4, seed=1, kernel=False, log=None, single
                 continue
             for k in range(4):
                 s.add_clause([-eij, -euv, -c[(u, k)], -c[(v, k)]])
+    return s, E, e
+
+
+def search(n, sizes, tlimit=600, ncuts=4, seed=1, kernel=False, log=None, single=True, lemmaF=True, ore=True,
+           gallai=True, assume=()):
+    """assume: triples (i, j, value) fixing edge variables, used to split the search into parts
+    (high_cliques_split.py)."""
+    h = sum(sizes)
+    s, E, e = build(n, sizes, single, lemmaF, ore, gallai)
+    for i, j, val in assume:
+        s.add_clause([e(i, j) if val else -e(i, j)])
     t0 = time.time()
     tried = kcuts = 0
     found = []
