@@ -328,6 +328,11 @@ of §7, by the small-cliques theorem, or were exhausted before. These seven, and
 vertices, are running on GitHub runners (Konigsberg workflow "high cliques search") with
 `research/blockers/high_cliques2.py`.
 
+First results (run 51274714352, 23:25 PST): exhausted with no graph are all three cases with ten highs on 17
+vertices, namely (4,4,2), (4,3,3), (4,4,1,1), and on 18 vertices (4,4), (4,4,2), (4,3,3), (4,4,1,1), (4,3,2,1),
+(4,2,2,2). So on 17 vertices only eight highs remain: (4,3,1), (3,3,2), (3,3,1,1), (3,2,2,1). Those four and
+seven cases on 18 vertices were still running.
+
 **13.2 Fours only: a reformulation (argued).** Suppose every high lies in a 4-clique of highs. Each high has
 exactly two low neighbours. Let C be the multigraph on the lows with one edge per high, joining its two low
 neighbours; each 4-clique is then a set of four pairwise disjoint edges of C, and C together with the low graph
