@@ -26,52 +26,41 @@ open LowTriangle
 
 theorem twin_of_blocked (m : Reverse.Minimum G) (sel : P.Selected G r K)
     (cur : (P.chosen G r).current K s) (rx : Release G (s b) x) (ra : Release G (s b) a)
-    (e : G.Adj x a) (no : P.Movable G s b x → P.Movable G s b a → False) :
-    P.TwinEnd G s b x a ∨ P.TwinEnd G s b a x := by
-  have bad {u v} (hu : Release G (s b) u) (hv : Release G (s b) v) (uv : G.Adj u v)
-      (off : ¬ P.Movable G s b u) : P.TwinEnd G s b u v := by
-    obtain ⟨_,f,only,w,wq,tw,_⟩ := sel.twin m cur hu hv uv
-      (fun e => off (.inr e)) (fun e => off (.inl e))
-    exact ⟨off,only,f,w,wq,tw⟩
-  by_cases mx : P.Movable G s b x
-  · exact .inr (bad ra rx e.symm (no mx))
-  exact .inl (bad rx ra e mx)
+    (e : G.Adj x a) (off : ¬ P.Movable G s b x) : P.TwinEnd G s b x a := by
+  obtain ⟨_,f,only,w,wq,tw,_⟩ := sel.twin m cur rx ra e
+    (fun k => off (.inr k)) (fun k => off (.inl k))
+  exact ⟨off,only,f,w,wq,tw⟩
 
 theorem nine_blocked (m : Reverse.Minimum G) (sel : P.Selected G r K)
     (cur : (P.chosen G r).current K s) (sink : Sink (P.Move G r K b) s)
     (j : Witness G (s b) J W) (nine : W.card = 9) (d : LowTriangle J W T x y)
     (ha : a ∈ slack G (s b) J W) (xa : J.Adj x a) :
-    slack G (s b) J W = {a} ∧ (P.TwinEnd G s b x a ∨ P.TwinEnd G s b a x) := by
+    slack G (s b) J W = {a} ∧ P.TwinEnd G s b x a := by
   classical
   have cap := capJ m cur j
   have ar := (eligible_low m cur j sel ha).outside d j.critical cap
   have ra := (mem_filter.mp ha).2
   have rx := release_high m cur j (d.tip_high j.critical cap).1
   have twin := twin_of_blocked m sel cur rx ra (j.edges xa) (by
-    intro mx ma
-    obtain ⟨term⟩ := terminal_nine m sel cur j sink nine d ar ra xa mx ma
+    intro mx
+    obtain ⟨term⟩ := terminal_nine m sel cur j sink nine d ar ra xa mx
     exact term.impossible)
   refine ⟨Subset.antisymm ?_ (singleton_subset_iff.mpr ha),twin⟩
   intro v hv
   have vr := (eligible_low m cur j sel hv).outside d j.critical cap
   have rv := (mem_filter.mp hv).2
   apply mem_singleton.mpr
-  rcases twin with bad | bad
-  · exact bad.2.1 _ rv (j.edges (same_row m sel cur j nine d ar ra xa vr rv))
-  by_contra ne
-  have av := nine_clique d j.critical nine _ ar _ vr (Ne.symm ne)
-  have vx := bad.2.1 _ rv (j.edges av)
-  exact (mem_sdiff.mp vr).2 (vx.symm ▸ mem_insert_self ..)
+  exact twin.2.1 _ rv (j.edges (same_row m sel cur j nine d ar ra xa vr rv))
 
 def OreResidue (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj]
     (s : Sides V) (b : Bool) (J : SimpleGraph V) [DecidableRel J.Adj] (W : Finset V) :=
   (W.card = 9 ∧ ∃ T x y, LowTriangle J W T x y ∧
     (slack G (s b) J W = ∅ ∨ ∃ a, J.Adj x a ∧ slack G (s b) J W = {a} ∧
-      (P.TwinEnd G s b x a ∨ P.TwinEnd G s b a x))) ∨
+      P.TwinEnd G s b x a)) ∨
   (9 < W.card ∧ (slack G (s b) J W).card ≤ 1 ∧
     (∃ T x y a, LowTriangle J W T x y ∧ HighAt J W a ∧ J.Adj x a) ∧
     ∀ T x y a, LowTriangle J W T x y → HighAt J W a → J.Adj x a →
-      P.TwinEnd G s b x a ∨ P.TwinEnd G s b a x)
+      P.TwinEnd G s b x a)
 
 theorem ore_residue (m : Reverse.Minimum G) (sel : P.Selected G r K)
     (cur : (P.chosen G r).current K s) (sink : Sink (P.Move G r K b) s)
@@ -106,8 +95,8 @@ theorem ore_residue (m : Reverse.Minimum G) (sel : P.Selected G r K)
   intro T x y a d ha xa
   have hx := (d.tip_high j.critical cap).1
   apply twin_of_blocked m sel cur (release_high m cur j hx) (release_high m cur j ha) (j.edges xa)
-  intro mx ma
-  obtain ⟨term⟩ := terminal_large m sel cur j sink ore big d ha xa mx ma
+  intro mx
+  obtain ⟨term⟩ := terminal_large m sel cur j sink ore big d ha xa mx
   exact term.impossible
 
 theorem OreResidue.one (res : P.OreResidue G s b J W) :

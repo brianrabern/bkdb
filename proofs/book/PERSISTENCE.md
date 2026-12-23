@@ -134,6 +134,7 @@ with two surviving highs, including the reserved exception. [The
 simultaneous board](SIMULTANEOUS.md) proves fixed-vertex closure and
 all the board rules. [Local geometry](LOCAL_GEOMETRY.md) constructs
 the non-Ore census and uses the order-nine departure in the small
-terminal argument.
+terminal argument. [The true-twin argument](TWINS.md) lets the mate
+stay put and shows that only a stationary nine can remain.
 The unconditional theorem in the original proof is not used to
 build the board.

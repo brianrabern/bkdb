@@ -11,9 +11,10 @@ modules=(ThreeEdges Return Walk Exchanges Count BookEndgame Book HoldSets Suppor
          TreeContacts TreeDensity TreeShore ReleaseTree PairedMoves TreeBarrier PersistRelease TrialTree TrialLaw PairedTrial Persistent
          ShoreCapacity DomainWalk ActiveRow PairedRow Interior Reserved Qualification SinkRows BoardMoves FullRows Motion
          Pendant FixedClosure Layout Advance Simultaneous BoardWitness LocalShape WitnessBoard
-         OreSlack OreWitness TerminalTip NineReturn OreResidue DetachFour Suppress SurvivingHighs
+         OreSlack OreWitness TwinTags SingleTip TerminalTip NineReturn OreResidue DetachFour Suppress SurvivingHighs
          HighPartition OwnedTriangles MarkRows SuppressionCensus FourLowEdges MatchingPalette
-         TrianglePalette HighFork LocalGeometry)
+         TrianglePalette HighFork LocalGeometry TwinColour TwinWings IsolatedHigh
+         SplitBridge BlockedTip NineOnly)
 # Book oleans come first on LEAN_PATH. Shadowing a core dependency can
 # cause a cycle even when the book modules themselves are ordered.
 for module in "${modules[@]}"; do

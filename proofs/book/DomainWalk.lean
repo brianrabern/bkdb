@@ -34,7 +34,8 @@ theorem Domain.walk (m : Reverse.Minimum G) (sel : P.Selected G r K)
     (a : P.Domain G r K b D U s) (sink : Sink (P.Move G r K b) s)
     (j : Witness G (s b) J W) (xw : x ∈ W)
     (slack : ∀ v ∈ W, Release G (s b) v → v ∉ L → 5 ≤ degIn G W v)
-    (xu : x ∈ U) (yw : y ∈ W.erase x) (yu : y ∈ U)
+    (xu : x ∈ U) (yw : y ∈ W.erase x) (ry₀ : Release G (s b) y)
+    (xy : G.Adj x y) (sees : ∀ v ∈ R, v ≠ y → G.Adj v y)
     (move : P.Move G r K b s t) (out : x ∉ t b) (stay : W.erase x ⊆ t b)
     (row : R ⊆ U) (here : R ⊆ t b) :
     ∃ p : ThreeEdges.Walk G (W.erase x) L x, ∀ v ∈ R, p.trial v x := by
@@ -49,7 +50,10 @@ theorem Domain.walk (m : Reverse.Minimum G) (sel : P.Selected G r K)
   obtain ⟨reach,away,inside,remain⟩ := k
   have dom := a.along m sel reach
   have ys := inside yw
-  have ry := dom.release y yu ys
+  have ry : Release G (u b) y := by
+    classical
+    by_contra no
+    exact (mem_filter.mp (fixed_sub m sel reach (mem_filter.mpr ⟨ys,no⟩))).2 ry₀
   have xs := ((dom.cur.1.1.1 b).2 x).resolve_left away
   have path' := reach.tail e
   obtain ⟨F,dec,T,v,w,d,rfl,next⟩ := e
@@ -62,9 +66,9 @@ theorem Domain.walk (m : Reverse.Minimum G) (sel : P.Selected G r K)
   have no : v ∉ W.erase x := fun h => touch (.inr ⟨v,h,d.mem⟩)
   have diff : y ≠ v := fun e => no (e ▸ yw)
   have miss : ¬ G.Adj v y := fun h => touch (.inl (d.all_contacts m ys h).1)
-  have vr : v ∉ R := fun h => miss (dom.adjacent sel (row h) yu diff.symm)
+  have vr : v ∉ R := fun h => miss (sees _ h diff.symm)
   have wx : w ≠ x := fun e => miss ((d.meets m sel ry diff).mpr
-    (e.symm ▸ dom.adjacent sel xu yu (mem_erase.mp yw).1.symm))
+    (e.symm ▸ xy))
   left
   refine ⟨path',?_,?_,?_⟩ <;> simp only [exchange,↓reduceIte]
   · simp [wx.symm,away]

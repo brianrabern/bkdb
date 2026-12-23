@@ -42,11 +42,11 @@ theorem same_row (nine : W.card = 9) (d : LowTriangle J W T x y)
 
 theorem terminal_nine (sink : Sink (P.Move G r K b) s) (nine : W.card = 9)
     (d : LowTriangle J W T x y) (ar : a ∈ rest W T x y) (ra : Release G (s b) a)
-    (xa : J.Adj x a) (mx : P.Movable G s b x) (ma : P.Movable G s b a) :
+    (xa : J.Adj x a) (mx : P.Movable G s b x) :
     Nonempty (ThreeEdges.Terminal G (W.erase x) (slack G (s b) J W) x) := by
   classical
   have out : a ∉ T := fun h => (mem_sdiff.mp ar).2 (mem_insert_of_mem (mem_insert_of_mem h))
-  obtain ⟨p,miss⟩ := tip_walk m sel cur j sink d ra xa out (.inr nine) mx ma
+  obtain ⟨p,miss⟩ := tip_walk m sel cur j sink d ra xa out (.inr nine) mx
   have cap := capJ m cur j
   have hy := (d.tip_high j.critical cap).2
   have bound := (d.degrees j.critical (cap _ d.hx) (cap _ d.hy)).2.2.1

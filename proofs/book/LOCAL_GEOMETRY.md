@@ -2,8 +2,8 @@
 
 [ThreeEdges.from_ore](LocalGeometry.lean) proves
 `OreInput → ∀ k, 9 ≤ k → Bridge.BKat k`. The non-Ore branch of the
-[simultaneous board](SIMULTANEOUS.md) is complete. There are still
-two kinds of Ore obstruction in this shorter proof.
+[simultaneous board](SIMULTANEOUS.md) is complete. [The last split](TWINS.md)
+now reduces the Ore branch to order nine with no releasable low.
 
 Write $J$ for a 5-critical witness on $W$. A low has degree four and
 a high has degree five. All highs are releasable. A high has no room
@@ -99,8 +99,8 @@ above nine there is at most one releasable low, and an omitted host
 edge would need two. [OreWitness](OreWitness.lean) proves both facts.
 
 [TerminalTip](TerminalTip.lean) gives the first-return contradiction
-above nine whenever a tip of a low triangle and an adjacent high are
-both movable. Its three triangle neighbours rule out detaching the
+above nine whenever a movable tip of a low triangle sees a high.
+Its three triangle neighbours rule out detaching the
 tip, and the entering vertex must miss a triangle vertex. The return
 then has at most three boundary edges.
 
@@ -116,27 +116,21 @@ persistence for the enlarged move system.
 The four vertices outside the triangle and tips form a clique, two
 seeing each tip. If one of them releases, every other release in the
 four must see the same tip, by separation. Thus the opposite pair
-is fixed. When the release and its tip are movable,
+is fixed. When the tip seeing the release is movable,
 [terminal_nine](NineReturn.lean) makes the exchange. The returning
 witness loses the triangle, the opposite tip, and the fixed pair.
 At most two vertices remain, contradicting the return bound.
 
 ## What remains
 
-The exact open input is [OreInput](LocalGeometry.lean). Exclude an
-Ore witness at a sink satisfying [OreResidue](OreResidue.lean).
+[OreResidue](OreResidue.lean) shows that each terminal tip with a
+high neighbour above nine must itself be blocked. At nine the same
+holds for a tip seeing a releasable low. A blocked tip has a true
+twin across the cut, a six-clique carrier and just its mate as an
+adjacent release. Thus at most one low releases at any order, and
+[ore_induced](OreResidue.lean) shows that the witness is induced.
 
-* At nine, either no low releases, or exactly one does and its edge
-  to its tip has a nonmovable end. Indeed, two releases in the four
-  would give three mutually adjacent releases with their common tip,
-  whereas a nonmovable end has only one adjacent release.
-* Above nine some terminal tip sees a high. Every such edge has a
-  nonmovable end.
-
-In both cases a nonmovable end on the specified edge has a true twin
-across the cut, a six-clique carrier, and just its mate as an adjacent
-release. The one-low bound therefore holds at **every** order at a
-sink. [ore_induced](OreResidue.lean) concludes that every such Ore
-witness is induced. The no-release case at nine still needs a way to
-start an exchange. For the other cases the missing step is to exclude
-the twin obstruction or obtain a different move.
+[The last split](TWINS.md) rules out these blocked tips. The open
+input is now [NineInput](NineOnly.lean). Exclude the nine with no
+releasable low. Its only releases are the nonadjacent tips, and
+the witness survives every allowed move throughout the sink.

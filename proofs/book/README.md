@@ -74,6 +74,9 @@ It does not invoke Wang’s final conclusion.
   [The local witness argument](LOCAL_GEOMETRY.md) proves the full
   non-Ore census and reduces the Ore case to order nine with no
   releasable low or a true-twin obstruction at any order.
+* [`ThreeEdges.from_nine`](NineOnly.lean) uses `NineInput`.
+  [The last split](TWINS.md) excludes the true-twin obstruction at
+  every order. Only the nine with no releasable low remains.
 
 ## Reading the new proof
 
@@ -156,8 +159,8 @@ preserves colourability on the opposite side.
 
 [`nonOre_shape`](LocalGeometry.lean) now supplies [`LocalShape`](LocalShape.lean)
 for every non-Ore witness, including all choices of the two qualifying
-neighbours. [`from_ore`](LocalGeometry.lean) leaves only the
-[residual Ore cases](LOCAL_GEOMETRY.md#what-remains) at a sink.
+neighbours. [`ore_nine`](NineOnly.lean) reduces all Ore witnesses at
+a sink to [one stationary nine-vertex configuration](TWINS.md#what-remains).
 
 ## Checking
 
@@ -167,8 +170,8 @@ root, fetch Mathlib once, then run the script.
     (cd proofs/bk9-core && lake exe cache get)
     proofs/book/check.sh
 
-The script builds the shared dependencies and checks all 95 files
-in a temporary directory. It prints the nine conditional theorem types
+The script builds the shared dependencies and checks all 103 files
+in a temporary directory. It prints the ten conditional theorem types
 and the axiom audits. Only `propext`, `Classical.choice`
 and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)
 also runs with Lean 4.31.0 and only Std.

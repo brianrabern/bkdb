@@ -70,7 +70,8 @@ theorem Domain.depart (a : P.Domain G r K b D U s)
     have h := (j.saturated (a.cur.1.1.1 b).1 (m.degree_le _) xw high).2.2.1
     exact (mem_anchors.mp (h.ge (mem_anchors.mpr ⟨ys,xy⟩))).1
   refine ⟨move,a.along m sel (.single move),a.walk m sel sink j xw slack xu
-    (mem_erase.mpr ⟨ne,yw⟩) yu move ?_ ?_ inter_subset_left inter_subset_right⟩
+    (mem_erase.mpr ⟨ne,yw⟩) (a.release y yu ys) xy
+    (fun _ k => a.adjacent sel (mem_inter.mp k).1 yu) move ?_ ?_ inter_subset_left inter_subset_right⟩
   · have far : x ≠ w := fun e => Finset.disjoint_left.mp (a.cur.1.1.1 b).1.disj
       (j.sub xw) (e.symm ▸ ws)
     simp [exchange,far]
