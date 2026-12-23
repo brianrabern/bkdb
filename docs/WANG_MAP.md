@@ -2,7 +2,7 @@
 
 23 December 2026, 08:00 PST. One reading, by statement; nothing here is machine-checked as a correspondence.
 
-**What this is.** A table from the numbered results of Hongyang Wang, "A proof of the Borodin–Kostochka
+**What this is.** A table from the numbered results of Wang, "A proof of the Borodin–Kostochka
 conjecture" (Zenodo doi:10.5281/zenodo.25456630; arXiv:2612.33470v1), to declarations in the two Lean proofs
 of this repository: the first proof (`proofs/bk9-core`, main theorem `BK9.borodin_kostochka`) and the second
 (`proofs/book`, main theorem `ThreeEdges.book`). Both proofs are kernel-checked as wholes. Neither was written

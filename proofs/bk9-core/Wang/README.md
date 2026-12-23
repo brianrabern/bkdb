@@ -1,6 +1,6 @@
 # Lemma 3.4 of Wang's preprint, in Lean
 
-`Lemma34.lean` states Lemma 3.4 of Hongyang Wang, "A proof of the Borodin–Kostochka conjecture"
+`Lemma34.lean` states Lemma 3.4 of Wang, "A proof of the Borodin–Kostochka conjecture"
 (arXiv:2612.33470v1), in the preprint's own terms and proves it: `BK9.V3.WangPartition.Lemma34.part1`,
 `part2`, `part3`. The dictionary between his notation and the Lean is at the top of that file.
 

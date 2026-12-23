@@ -275,7 +275,7 @@ Every run ended either with the instance unsatisfiable or at its time limit, as 
 
 ## 11. Overlap with Wang's preprint (noted 22 December 2026, 21:30 PST)
 
-Hongyang Wang's preprint [arXiv:2612.33470v1](https://arxiv.org/abs/2612.33470v1) (20 December 2026) contains
+Wang's preprint [arXiv:2612.33470v1](https://arxiv.org/abs/2612.33470v1) (20 December 2026) contains
 several statements of this note, with earlier date.
 
 | Here | In the preprint | Remark |

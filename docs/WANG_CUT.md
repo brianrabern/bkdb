@@ -1,6 +1,6 @@
 # A cut proof of no return at an Ore witness
 
-Hongyang Wang's [A proof of the Borodin–Kostochka conjecture, v1](https://arxiv.org/abs/2612.33470v1)
+Wang's [A proof of the Borodin–Kostochka conjecture, v1](https://arxiv.org/abs/2612.33470v1)
 claims full BK. [Theorem 7.7](https://arxiv.org/pdf/2612.33470v1#page=31)
 gives a structural alternative to choosing which terminal pairs to block.
 The reverse trial, the choice of the departing high and the minimization
