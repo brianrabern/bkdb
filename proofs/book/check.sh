@@ -11,7 +11,7 @@ modules=(ThreeEdges Return Walk Exchanges Count BookEndgame Book HoldSets Suppor
          TreeContacts TreeDensity TreeShore ReleaseTree PairedMoves TreeBarrier PersistRelease TrialTree TrialLaw PairedTrial Persistent
          ShoreCapacity DomainWalk ActiveRow PairedRow Interior Reserved Qualification SinkRows BoardMoves FullRows Motion
          Pendant FixedClosure Layout Advance Simultaneous BoardWitness LocalShape WitnessBoard
-         OreSlack OreWitness TerminalTip OreResidue DetachFour Suppress SurvivingHighs
+         OreSlack OreWitness TerminalTip NineReturn OreResidue DetachFour Suppress SurvivingHighs
          HighPartition OwnedTriangles MarkRows SuppressionCensus FourLowEdges MatchingPalette
          TrianglePalette HighFork LocalGeometry)
 # Book oleans come first on LEAN_PATH. Shadowing a core dependency can

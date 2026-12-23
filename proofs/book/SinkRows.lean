@@ -45,7 +45,7 @@ theorem Ready.depart (a : P.Ready G r K s b R D T)
     let z := exchange t b x w
     P.Move G r K b t z ∧ P.Domain G r K b D (R ∪ T) z ∧
     ∃ p : ThreeEdges.Walk G (W.erase x) L x, ∀ v ∈ (R ∪ T) ∩ z b, p.trial v x :=
-  (a.domain.along m sel path).depart m sel sink j high.1 high.2.1 high.2.2 xu yu yt ne wu wt slack
+  (a.domain.along m sel path).depart m sel sink j high.1 high.2.1 (.inl high.2.2) xu yu yt ne wu wt slack
 
 theorem Selected.classify (sel : P.Selected G r K) (m : Reverse.Minimum G)
     (cur : (P.chosen G r).current K s) (j : Witness G (s b) J W)

@@ -57,7 +57,7 @@ are supplied by the same domain. -/
 theorem Domain.depart (a : P.Domain G r K b D U s)
     (m : Reverse.Minimum G) (sel : P.Selected G r K) (sink : Sink (P.Move G r K b) s)
     (j : Witness G (s b) J W) (xw : x ∈ W) (high : 5 ≤ degIn J W x)
-    (safe : ¬ Detachable J W x) (xu : x ∈ U) (yu : y ∈ U) (ys : y ∈ s b) (ne : y ≠ x)
+    (safe : (¬ Detachable J W x) ∨ W.card = 9) (xu : x ∈ U) (yu : y ∈ U) (ys : y ∈ s b) (ne : y ≠ x)
     (wu : w ∈ U) (ws : w ∈ s (!b))
     (slack : ∀ v ∈ W, Release G (s b) v → v ∉ L → 5 ≤ degIn G W v) :
     let t := exchange s b x w
@@ -98,7 +98,7 @@ theorem Selected.active (sel : P.Selected G r K) (m : Reverse.Minimum G)
   refine ⟨T,tq.trans sub,size,small,?_⟩
   intro w hw
   obtain ⟨y,hy,ne⟩ := mate
-  obtain ⟨e,_,p,trial⟩ := small.depart m sel sink j xw high safe (mem_union_left T xs)
+  obtain ⟨e,_,p,trial⟩ := small.depart m sel sink j xw high (.inl safe) (mem_union_left T xs)
     (mem_union_left T hy) (row y hy).1.1 ne (mem_union_right R hw) (mem_anchors.mp (sub (tq hw))).1 slack
   refine ⟨e,p,?_⟩
   intro v hv

@@ -6,8 +6,8 @@
 Fix a side $X$ of a selected partition. A **trial** exchanges a clear or large
 release $x$ with a vertex $w$ of its opposite four, staying in the
 selected family. A **move** also requires a witness $J$ on $W$ with
-$x$ high, another release adjacent to $x$, and no detachable four at
-$x$. Here a detachable four means the four interior vertices on the
+$x$ high, another release adjacent to $x$, and either nine vertices in $W$ or
+no detachable four at $x$. Here a detachable four means the four interior vertices on the
 split side of an ordered two-vertex separation of $J$ with $x$ in the
 separator. The proof uses the counted trees of the primary cost, the
 critical density bound and the two-shore decomposition already in
@@ -44,14 +44,21 @@ in $X'-v$ touches $v$. Look in the common graph $X-x-v$.
   leaving **two disjoint branches**. Each touches $v$ because $w$
   releases in $X'$, and then touches $x$ because $v$ released in $X$.
 
-Every such tree or branch touching $x$ contains the whole remaining
-witness $W-x-v$. Indeed, all side edges of a high are witness edges.
-If $v$ is outside the witness, connectivity and the incidence count
-rule out a tree containing $W-x$. Otherwise a proper shore would be a
-detachable four, as proved below. Thus the two branches are impossible.
+Every such tree or branch touching $x$ contains every remaining
+release mate of $x$. Indeed, all side edges of a high are witness
+edges. If $v$ is outside the witness, connectivity and the incidence
+count rule out a tree containing $W-x$. Otherwise either the tree
+contains $W-x-v$ or its intersection with this set is a detachable
+four, as proved below. The latter case is allowed only at nine.
+Then the three vertices on the other shore all see both $x$ and
+$v$. These two tips are nonadjacent, so none of the three can
+release. Thus the two disjoint branches would have to contain the
+same mate, since $v$ misses $w$ and cannot itself be the mate.
 
 In the first case the tree misses $w$. It must contain the other group
-member unless that member is $v$. This leaves adjacent $x,v$. No
+member unless that member is $v$. This leaves adjacent $x,v$, ruling
+out the separating pair and forcing the whole remainder into the tree.
+No
 common witness neighbour in the tree can exist, since it would release
 and see $w$. Likewise all remaining highs miss both ends. The resulting
 incidence bound contradicts critical density. See [TreeBarrier](TreeBarrier.lean)
@@ -125,7 +132,8 @@ and reduces the remaining input for this choice of moves to boards
 at sinks. [Rows at a sink](SINK_ROWS.md) covers the nonclear groups
 with two surviving highs, including the reserved exception. [The
 simultaneous board](SIMULTANEOUS.md) proves fixed-vertex closure and
-all the board rules. The remaining alternatives concern the geometry
-of one witness. These moves exclude departures at detachable ends.
+all the board rules. [Local geometry](LOCAL_GEOMETRY.md) constructs
+the non-Ore census and uses the order-nine departure in the small
+terminal argument.
 The unconditional theorem in the original proof is not used to
 build the board.

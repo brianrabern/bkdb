@@ -1,6 +1,6 @@
 import PairedMoves
 
-/-! # A tree meeting the departing high must contain the remaining witness -/
+/-! # A tree meeting the departing high contains every remaining mate -/
 
 namespace ThreeEdges.Support.Policy
 open Finset SimpleGraph BK9 BK9.V3.Partition
@@ -22,7 +22,7 @@ structure Departure (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj]
   movable : P.Movable G s b x
   hit : w ∈ anchors G (s (!b)) x
   mate : ∃ y, Release G (s b) y ∧ G.Adj x y
-  safe : ¬ Detachable J W x
+  safe : (¬ Detachable J W x) ∨ W.card = 9
 
 namespace Departure
 variable (d : P.Departure G r K s b x w J W) (m : Reverse.Minimum G) (sel : P.Selected G r K)
@@ -52,10 +52,12 @@ theorem meets (rv : Release G (s b) v) (ne : v ≠ x) :
   exact mem_carrier.mpr (.inr fun _ h => (mem_anchors.mp h).2)
 
 /-- If a tree touching x cuts off only part of the witness, it gives
-a detachable four at x. This is the only use of safety. -/
+a detachable four at x. At nine the three vertices left on the
+other shore see both tips, so no release mate can lie there. -/
 theorem covers (rv : Release G (s b) v) (ne : v ≠ x)
     (c : C ∈ counted G (((s b).erase x).erase v)) (uc : u ∈ C) (xu : G.Adj x u) :
-    v ∈ W ∧ (W.erase x).erase v ⊆ C := by
+    v ∈ W ∧ ((W.erase x).erase v ⊆ C ∨
+      (¬ G.Adj x v ∧ ∀ y, Release G (s b) y → G.Adj x y → y ∈ C)) := by
   have j := d.witness
   have p := (d.cur.1.1.1 b).1
   obtain ⟨cs,tree,closed⟩ := mem_counted.mp c
@@ -87,7 +89,8 @@ theorem covers (rv : Release G (s b) v) (ne : v ≠ x)
   have sub := erase_subset_erase v (erase_subset_erase x j.sub)
   have ah : A ⊆ W := (erase_subset ..).trans (erase_subset ..)
   have ut : u ∈ T := mem_inter.mpr ⟨mem_erase.mpr ⟨nv,mem_erase.mpr ⟨nx,uw⟩⟩,uc⟩
-  by_contra bad
+  apply or_iff_not_imp_left.mpr
+  intro bad
   obtain ⟨y,ya,yc⟩ := not_subset.mp bad
   have xa : x ∉ A := by simp [A]
   have va : v ∉ A := notMem_erase _ _
@@ -117,7 +120,31 @@ theorem covers (rv : Release G (s b) v) (ne : v ≠ x)
   obtain ⟨o,four,_⟩ := tree_shore j pair ((card_le_card (j.anchors_le x)).trans
     (j.upper p (m.degree_le _) d.mem)) ((card_le_card (j.anchors_le v)).trans
     (j.upper p (m.degree_le _) vw)) tree inter_subset_right (by rw [disjoint_iff_inter_eq_empty.mp empty]; simp)
-  exact d.safe ⟨v,_,_,o,four⟩
+  have nine := d.safe.resolve_left (fun h => h ⟨v,_,_,o,four⟩)
+  have far : ¬ G.Adj x v := fun e => miss (d.all_contacts m rv.1 e).2
+  refine ⟨far,?_⟩
+  intro z rz xz
+  have zv : z ≠ v := fun e => far (e ▸ xz)
+  have za : z ∈ A := mem_erase.mpr ⟨zv,mem_erase.mpr
+    ⟨xz.ne.symm,(d.all_contacts m rz.1 xz).1⟩⟩
+  by_contra out
+  have left : (A \ C).card = 3 := by
+    have count := card_union_of_disjoint (show Disjoint (A \ C) T from
+      Finset.disjoint_left.mpr fun _ h k => (mem_sdiff.mp h).2 (mem_inter.mp k).2)
+    rw [eq] at count
+    have a : A.card = 7 := by
+      rw [show A = (W.erase x).erase v from rfl,card_erase_of_mem (mem_erase.mpr ⟨ne,vw⟩),
+        card_erase_of_mem d.mem,nine]
+    omega
+  have deg := (boundary_count j.critical o ((card_le_card (j.anchors_le x)).trans
+    (j.upper p (m.degree_le _) d.mem)) ((card_le_card (j.anchors_le v)).trans
+    (j.upper p (m.degree_le _) vw))).2.1
+  have all : anchors J (A \ C) v = A \ C :=
+    eq_of_subset_of_card_le (filter_subset _ _) (left.trans deg.symm).le
+  have vz := j.edges (mem_anchors.mp (all.ge (mem_sdiff.mpr ⟨za,out⟩))).2
+  have same := (sel.separated.common s d.cur b x z (d.source m) rz xz).trans
+    (sel.separated.common s d.cur b z v rz rv vz.symm)
+  exact far ((d.meets m sel rv ne).mpr (mem_anchors.mp (same.le d.hit)).2.symm)
 
 /-- A tree avoiding w would contain the mate. This leaves just the
 case where the mate was deleted. Then the density argument applies. -/
@@ -127,6 +154,8 @@ theorem seen (rv : Release G (s b) v) (ne : v ≠ x)
   by_contra! no
   obtain ⟨vw,inc⟩ := d.covers m sel rv ne c uc xu
   obtain ⟨y,ry,xy⟩ := d.mate
+  rcases inc with inc | ⟨_,all⟩
+  case inr => exact no _ (all y ry xy) ((d.meets m sel ry xy.ne.symm).mp xy)
   have yv : y = v := by
     by_contra diff
     exact no _ (inc (mem_erase.mpr ⟨diff,mem_erase.mpr

@@ -94,20 +94,16 @@ theorem pair_domain (rx : Release G (s b) x) (ra : Release G (s b) a)
 variable (j : Witness G (s b) J W)
 include j
 
-theorem terminal_large (sink : Sink (P.Move G r K b) s)
-    (ore : FiveOreOn J W) (big : 9 < W.card)
-    (d : LowTriangle J W T x y) (ha : HighAt J W a) (xa : J.Adj x a)
+theorem tip_walk (sink : Sink (P.Move G r K b) s)
+    (d : LowTriangle J W T x y) (ra : Release G (s b) a) (xa : J.Adj x a)
+    (out : a ∉ T) (ok : (¬ Detachable J W x) ∨ W.card = 9)
     (mx : P.Movable G s b x) (ma : P.Movable G s b a) :
-    Nonempty (ThreeEdges.Terminal G (W.erase x) (slack G (s b) J W) x) := by
+    ∃ p : ThreeEdges.Walk G (W.erase x) (slack G (s b) J W) x, ∃ z ∈ T, p.Misses z := by
   classical
-  have cap := capJ m cur j
-  have hx := (d.tip_high j.critical cap).1
+  have hx := (d.tip_high j.critical (capJ m cur j)).1
   have rx := release_high m cur j hx
-  have ra := release_high m cur j ha
   have xt := j.edges xa
   obtain ⟨D,U,w,dom,xu,au,wu,ws⟩ := pair_domain m sel cur rx ra xt mx ma
-  have ok := safe_tip j.critical cap d ha xa
-  have one := ore_slack m cur j sel ore big
   obtain ⟨move,_,p,trial⟩ := dom.depart m sel sink j hx.1 hx.2.ge ok xu au ra.1
     xa.ne.symm wu ws (L := slack G (s b) J W) (by
       intro v hv rv out
@@ -134,15 +130,27 @@ theorem terminal_large (sink : Sink (P.Move G r K b) s)
       exact fun _ k => (mem_anchors.mp k).2
     have at' := (mem_insert.mp (through_movable m cur.1.1.1
       (sel.backed.transfer sel.best cur.1.1) rx mx ra.1 ca f (mem_insert_self ..))).resolve_left xa.ne.symm
-    have := (mem_filter.mp (d.low at')).2
-    have := ha.2
-    omega
+    exact out at'
   obtain ⟨z,zt,miss⟩ := no
+  exact ⟨p,⟨z,zt,w,x,back,fun e => Finset.disjoint_left.mp (cur.1.1.1 b).1.disj
+      (j.sub (mem_filter.mp (d.low zt)).1) (e.symm ▸ ws),j.edges (d.first _ zt),miss⟩⟩
+
+theorem terminal_large (sink : Sink (P.Move G r K b) s)
+    (ore : FiveOreOn J W) (big : 9 < W.card)
+    (d : LowTriangle J W T x y) (ha : HighAt J W a) (xa : J.Adj x a)
+    (mx : P.Movable G s b x) (ma : P.Movable G s b a) :
+    Nonempty (ThreeEdges.Terminal G (W.erase x) (slack G (s b) J W) x) := by
+  classical
+  have cap := capJ m cur j
+  have hx := (d.tip_high j.critical cap).1
+  obtain ⟨p,miss⟩ := tip_walk m sel cur j sink d (release_high m cur j ha) xa
+    (fun h => by have := (mem_filter.mp (d.low h)).2; have := ha.2; omega)
+    (.inl (safe_tip j.critical cap d ha xa)) mx ma
+  have one := ore_slack m cur j sel ore big
   have col : ColOn G (W.erase x) 4 := colOn_of_subgraph (j.critical.vertex _ hx.1) Subset.rfl
     (fun _ hv _ hu => induced_of_slack m cur j one (mem_of_mem_erase hv) (mem_of_mem_erase hu))
   refine ⟨⟨p,T,d.size,?_,fun _ hv _ hu ne => j.edges (d.clique _ hv _ hu ne),?_,
-    ⟨z,zt,w,x,back,fun e => Finset.disjoint_left.mp (cur.1.1.1 b).1.disj
-      (j.sub (mem_filter.mp (d.low zt)).1) (e.symm ▸ ws),j.edges (d.first _ zt),miss⟩,
+    miss,
     .inl ⟨col,one,(degIn_mono (erase_subset ..) _).trans (j.upper (cur.1.1.1 b).1
       (m.degree_le _) hx.1)⟩⟩⟩
   · exact fun _ k => mem_anchors.mpr ⟨mem_erase.mpr ⟨(d.first _ k).ne.symm,

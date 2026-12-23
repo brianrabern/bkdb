@@ -72,8 +72,8 @@ It does not invoke Wang’s final conclusion.
   The alternatives concern one witness at a time.
 * [`ThreeEdges.from_ore`](LocalGeometry.lean) uses `OreInput`.
   [The local witness argument](LOCAL_GEOMETRY.md) proves the full
-  non-Ore census and reduces the Ore case to order nine and a
-  true-twin obstruction above nine.
+  non-Ore census and reduces the Ore case to order nine with no
+  releasable low or a true-twin obstruction at any order.
 
 ## Reading the new proof
 
@@ -167,7 +167,7 @@ root, fetch Mathlib once, then run the script.
     (cd proofs/bk9-core && lake exe cache get)
     proofs/book/check.sh
 
-The script builds the shared dependencies and checks all 94 files
+The script builds the shared dependencies and checks all 95 files
 in a temporary directory. It prints the nine conditional theorem types
 and the axiom audits. Only `propext`, `Classical.choice`
 and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)

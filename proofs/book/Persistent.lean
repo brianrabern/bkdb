@@ -98,7 +98,7 @@ theorem Domain.trial (a : P.Domain G r K b D U s)
 theorem Domain.exchange_high (a : P.Domain G r K b D U s)
     (xu : x ∈ U) (wu : w ∈ U) (ws : w ∈ s (!b))
     (j : Witness G (s b) J W) (xw : x ∈ W) (hi : 5 ≤ degIn J W x)
-    (mate : ∃ y, Release G (s b) y ∧ G.Adj x y) (safe : ¬ Detachable J W x) :
+    (mate : ∃ y, Release G (s b) y ∧ G.Adj x y) (safe : (¬ Detachable J W x) ∨ W.card = 9) :
     P.Move G r K b s (exchange s b x w) := by
   have test := a.trial m sel xu (j.sub xw) wu ws
   exact ⟨J,_,W,x,w,⟨a.cur,j,xw,hi,test.movable,test.hit,mate,safe⟩,rfl,test.next⟩

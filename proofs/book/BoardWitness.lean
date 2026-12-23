@@ -82,7 +82,7 @@ theorem exchange_walk {L : Finset V} (active : l.board.active j D x)
   let a : l.Place := ⟨(D,z),hd,hz⟩
   have hw := j.pos.seat_mem a
   obtain ⟨move,_,p,test⟩ := rd.domain.depart m sel (sink_at sink j.pos.path)
-    j.witness sx.1 sx.2.1 sx.2.2 (mem_union_left _ hx) (mem_union_left _ hy)
+    j.witness sx.1 sx.2.1 (.inl sx.2.2) (mem_union_left _ hx) (mem_union_left _ hy)
     (rd.here hy) xy.ne.symm (mem_union_right _ hw) (rd.away hw) slack
   obtain ⟨q,id,seat,_,_⟩ := j.pos.advance m sel sink a hx move
   refine ⟨p,a,q,rfl,seat,?_⟩

@@ -3,7 +3,7 @@
 [ThreeEdges.from_ore](LocalGeometry.lean) proves
 `OreInput → ∀ k, 9 ≤ k → Bridge.BKat k`. The non-Ore branch of the
 [simultaneous board](SIMULTANEOUS.md) is complete. There are still
-two Ore cases in this shorter proof.
+two kinds of Ore obstruction in this shorter proof.
 
 Write $J$ for a 5-critical witness on $W$. A low has degree four and
 a high has degree five. All highs are releasable. A high has no room
@@ -86,7 +86,7 @@ the census for **any** permitted choice of two low neighbours per
 live high. [nonOre_shape](LocalGeometry.lean) removes the last degree
 hypothesis using the preceding recolouring argument.
 
-## What remains
+## The Ore return
 
 [OreSlack](OreSlack.lean) avoids enumerating the seven forms. A
 releasable low sees a clique of highs closed under high adjacency.
@@ -104,13 +104,39 @@ both movable. Its three triangle neighbours rule out detaching the
 tip, and the entering vertex must miss a triangle vertex. The return
 then has at most three boundary edges.
 
+At nine the tips are detachable. Here we can improve the move rule.
+In the [tree argument](PERSISTENCE.md) it suffices that every branch
+touching the departing tip contains its remaining release mate. When
+a branch cuts off just a four, the three vertices left over see both
+nonadjacent tips. None can release, so the mate is in the branch.
+This is [Departure.covers](TreeBarrier.lean). The two disjoint branches
+are impossible because both would contain the mate. This proves
+persistence for the enlarged move system.
+
+The four vertices outside the triangle and tips form a clique, two
+seeing each tip. If one of them releases, every other release in the
+four must see the same tip, by separation. Thus the opposite pair
+is fixed. When the release and its tip are movable,
+[terminal_nine](NineReturn.lean) makes the exchange. The returning
+witness loses the triangle, the opposite tip, and the fixed pair.
+At most two vertices remain, contradicting the return bound.
+
+## What remains
+
 The exact open input is [OreInput](LocalGeometry.lean). Exclude an
 Ore witness at a sink satisfying [OreResidue](OreResidue.lean).
 
-* At order nine the graph has a terminal triangle. The small return
-  still needs a suitable exchange and the identification of the
-  opposite fixed pair.
-* Above nine some terminal tip sees a high. **Every** such edge has a
-  nonmovable end with a true twin across the cut, a six-clique carrier,
-  and just its mate as an adjacent release. It remains to exclude this
-  obstruction or obtain a different move.
+* At nine, either no low releases, or exactly one does and its edge
+  to its tip has a nonmovable end. Indeed, two releases in the four
+  would give three mutually adjacent releases with their common tip,
+  whereas a nonmovable end has only one adjacent release.
+* Above nine some terminal tip sees a high. Every such edge has a
+  nonmovable end.
+
+In both cases a nonmovable end on the specified edge has a true twin
+across the cut, a six-clique carrier, and just its mate as an adjacent
+release. The one-low bound therefore holds at **every** order at a
+sink. [ore_induced](OreResidue.lean) concludes that every such Ore
+witness is induced. The no-release case at nine still needs a way to
+start an exchange. For the other cases the missing step is to exclude
+the twin obstruction or obtain a different move.

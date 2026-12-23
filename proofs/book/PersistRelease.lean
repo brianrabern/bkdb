@@ -68,23 +68,20 @@ private theorem no_root (rv : Release G (s b) v) (ne : v ≠ x)
   rw [eq,erase_insert_of_ne diff] at c
   obtain ⟨A,ha,B,hb,diffAB,⟨a,aa,ea⟩,⟨z,zb,ez⟩⟩ :=
     two_branches c wc (fun h => out (mem_of_mem_erase h)) deg
+  obtain ⟨t,rt,xt⟩ := d.mate
+  have tv : t ≠ v := fun e => miss (e ▸ (d.meets m sel rt xt.ne.symm).mp xt)
   have all (D) (hd : D ∈ counted G T) (y) (hy : y ∈ D) (e : G.Adj w y) :
-      (W.erase x).erase v ⊆ D := by
+      t ∈ D := by
     have h : D ∈ counted G (((exchange s b x w b).erase v).erase w) := by
       rw [eq,erase_insert_of_ne diff,erase_insert (show w ∉ T from fun h => out (mem_of_mem_erase h))]
       exact hd
     obtain ⟨k,hk,vk⟩ := also_touches m p rw h hy e
     obtain ⟨l,hl,xl⟩ := also_touches m (d.cur.1.1.1 b).1 rv hd hk vk
-    exact (d.covers m sel rv ne hd hl xl).2
-  have ax := all _ ha _ aa ea
-  have bx := all _ hb _ zb ez
-  have size := d.witness.large (d.cur.1.1.1 b).1.left
-  have num := card_erase_add_one d.mem
-  have lo := card_le_card (show W.erase x ⊆ insert v ((W.erase x).erase v) from
-    fun u h => mem_insert.mpr (or_iff_not_imp_left.mpr fun n => mem_erase.mpr ⟨n,h⟩))
-  have := card_insert_le v ((W.erase x).erase v)
-  obtain ⟨t,ht⟩ := card_pos.mp (show 0 < ((W.erase x).erase v).card by omega)
-  exact diffAB (counted_unique ha hb (ax ht) (bx ht))
+    rcases (d.covers m sel rv ne hd hl xl).2 with inc | pair
+    · exact inc (mem_erase.mpr ⟨tv,mem_erase.mpr
+        ⟨xt.ne.symm,(d.all_contacts m rt.1 xt).1⟩⟩)
+    exact pair.2 _ rt xt
+  exact diffAB (counted_unique ha hb (all _ ha _ aa ea) (all _ hb _ zb ez))
 
 theorem persists (rv : Release G (s b) v) (ne : v ≠ x) :
     Release G (exchange s b x w b) v := by

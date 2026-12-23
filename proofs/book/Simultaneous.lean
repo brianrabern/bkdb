@@ -138,7 +138,7 @@ theorem rules (l : P.Layout G r K b h) : l.board.Rules G := by
   have hw := j.pos.seat_mem a
   have move := rd.domain.exchange_high m sel (mem_union_left _ hx)
     (mem_union_right _ hw) (rd.away hw) j.witness sx.1 sx.2.1
-    ⟨y,rd.domain.release _ (mem_union_left _ hy) (rd.here hy),j.witness.edges xy⟩ sx.2.2
+    ⟨y,rd.domain.release _ (mem_union_left _ hy) (rd.here hy),j.witness.edges xy⟩ (.inl sx.2.2)
   obtain ⟨q,_,seat,other,stay⟩ := j.pos.advance m sel sink a hx move
   exact ⟨q,seat,other,stay⟩
 
