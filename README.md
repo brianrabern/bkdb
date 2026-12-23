@@ -40,7 +40,7 @@ Related work: Hongyang Wang's preprint [arXiv:2612.33470](https://arxiv.org/abs/
 
 ## Licence
 Apache-2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). Landon Rabern's graph data in `data/rabern_graphdata/` is
-not covered and remains under the terms of its source repository.
+not covered; the notice says where it comes from.
 
 ## Provenance
 Rabern graphdata semantics were read from WebGraphs/Console/FindChoosables.cs (github.com/landon/WebGraphs).

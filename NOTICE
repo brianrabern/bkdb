@@ -5,7 +5,11 @@ Licensed under the Apache License, Version 2.0 (see LICENSE).
 
 Not covered by this licence:
 
-  data/rabern_graphdata/   Landon Rabern's graph data, taken from
-                           https://github.com/landon/WebGraphs at the commit named in
-                           data/rabern_graphdata/COMMIT. These files remain under the terms
-                           of that repository.
+  data/rabern_graphdata/   Landon Rabern's graph data, reproduced unchanged from
+                           https://github.com/landon/landon.github.io
+                           (graphdata/borodinkostochka) at the commit named in
+                           data/rabern_graphdata/COMMIT. That repository states no licence.
+
+The file format of that data was read from Landon Rabern's WebGraphs
+(https://github.com/landon/WebGraphs, Console/FindChoosables.cs), which is under the
+MIT License, Copyright (c) 2014 landon.
