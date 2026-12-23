@@ -621,3 +621,9 @@ roots = [
 
 [[lean_lib]]
 name = "BorodinKostochka"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "AllDegrees"

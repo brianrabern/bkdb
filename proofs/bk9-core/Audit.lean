@@ -1,4 +1,5 @@
 import BorodinKostochka
+import AllDegrees
 
 /-! Audit of the pruned package: the three final statements, spelled out in Mathlib's terms,
 and the axioms they depend on. -/
@@ -28,3 +29,8 @@ example {V : Type*} [Fintype V] (G : _root_.SimpleGraph V) [DecidableRel G.Adj]
 #print axioms BK9.V3.Static.impossible
 #print axioms BK9.V3.Partition.MovingSystem.exists_of_minimum
 #print axioms BK9.V3.Slots.MovingFamily.impossible
+
+-- The step to every maximum degree at least nine, conditional on the hitting lemma.
+#check @BK9.borodin_kostochka_of_hitting
+#print axioms BK9.Bridge.bridge'
+#print axioms BK9.borodin_kostochka_of_hitting
