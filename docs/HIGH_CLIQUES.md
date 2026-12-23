@@ -310,3 +310,57 @@ no partition in it. Status as before: true for at most six highs and for eight h
 at large orders. If it fails in general, a weaker form that adds what a witness also satisfies (a releasable
 low sees exactly one whole high clique; fixed lows use all their edges) may still hold and would serve as well.
 
+## 13. First attack on cliques of three and four (22 December 2026, 23:20 PST): not proved
+
+**13.1 Every counterexample has at least 17 vertices and at least 8 highs (computed and argued).**
+Write h, l for the numbers of highs and lows and m_s for the number of high cliques of order s. A graph of the
+class that is not 5-Ore has l ≤ h + 2. Counting edges between highs and lows gives
+5 m1 + 8 m2 + 9 m3 + 8 m4 ≤ 4 l, and a low sees at most one member of each 4-clique of highs. The number h is
+even. For h ≤ 6 the searches of §3 are complete, since then n ≤ 2h + 2 ≤ 14. For h = 8 they are complete for
+n ≤ 16 (§9); n ≤ 13 is impossible by the count. For h = 10 and n ≤ 16 the count leaves only cliques (4,4,2) on
+16 vertices with every low seeing four highs, which is impossible: each low would see both highs of the pair,
+giving those highs six low neighbours. For h ≥ 12, n ≥ 18. So the conjecture holds for every graph on at most
+16 vertices.
+
+On 17 vertices the cases left are h = 8 with cliques (4,3,1), (3,3,2), (3,3,1,1), (3,2,2,1), and h = 10 with
+(4,4,2), (4,3,3), (4,4,1,1); the other lists are excluded by the count, by the bound l ≥ 3 m1 + 2 m2 + m3 + 1
+of §7, by the small-cliques theorem, or were exhausted before. These seven, and the thirteen cases on 18
+vertices, are running on GitHub runners (Konigsberg workflow "high cliques search") with
+`research/blockers/high_cliques2.py`.
+
+**13.2 Fours only: a reformulation (argued).** Suppose every high lies in a 4-clique of highs. Each high has
+exactly two low neighbours. Let C be the multigraph on the lows with one edge per high, joining its two low
+neighbours; each 4-clique is then a set of four pairwise disjoint edges of C, and C together with the low graph
+L is 4-regular. A colouring of the highs is a map ψ from the edges of C to four colours, injective on each
+4-clique. It extends to the lows unless some component of L is bad for the lists it leaves. For a tree
+component T the degree-list theorem makes this exact: T is bad if and only if its edges can be coloured so that
+at every vertex of T the edges of T and of C there carry all four colours once each. In particular an isolated
+low is bad exactly when its four highs get four colours, and one repeated colour at any vertex of a component
+makes that component good.
+
+**13.3 A swap at a low with four high neighbours (argued).** Let v be a low all of whose neighbours are high,
+x one of them, lying in a 4-clique Q of highs, and w the other low neighbour of x. In every 4-colouring φ of
+M − v, for each a in Q − x: either φ(w) = φ(a), or some low neighbour of a has colour φ(x). Otherwise
+exchanging the colours of x and a gives a colouring in which v sees a repeated colour. Since φ(w) is one
+colour, at least two members of Q − x have a low neighbour coloured φ(x).
+
+**13.4 What did not close it.**
+* Counting alone. The Kostochka–Yancey bound with the kernel inequality gives m1 ≤ m3 + 2 m4 and nothing for
+  fours and triangles.
+* Equalities by Shannon's theorem (§8). With triangles only, the low graph has at least 1.5 m3 − 2 components
+  and each needs two highs of its own, so nearly every high must be used; the choice need not exist.
+* A random colouring. Colouring the cliques independently, an isolated low with highs in four cliques is bad
+  with probability 3/32, and a four meets eight lows, so the first moment gives 4-colourability only for small
+  graphs and the local lemma does not apply. The same count says an obstruction made of fours and isolated
+  lows needs at least six fours.
+* Search speed. Adding the Gallai-forest clauses, Lemma F, the terminal-triangle exclusion and lazy kernel
+  cuts to the SAT model changed the time for cliques (3,3,2) on 16 vertices from 210 s to 192 s; the kernel
+  cuts alone made it slower (224 s). Controls: the new model reproduces the known lists (1, 2, 3 and 1 graphs
+  for (2,2)@13, (2,1,1)@13, (4,4)@14 without the 4-clique condition, (4)@9 without it).
+
+**13.5 Where a proof would have to work.** By Lemma F a counterexample has a low with three or four high
+neighbours, and in the charge count of `docs/STATIC_SHORT.md` such lows carry negative charge, so the number of
+exceptional places is no longer bounded and a finite case analysis like that one does not suffice. The tools
+that survive are local: swaps inside a high clique (13.3), cuts, and the exact description of bad components
+(13.2).
+

@@ -3280,5 +3280,18 @@
   ],
   "source": "Comparison of the two texts on 2026-12-22; git history of this repository; run list of brianrabern/konigsberg (workflow 'check external K7 proof (minimum order)').",
   "notes": "Whether A353 drew on the preprint cannot be told from the documents. The time at which arXiv announced the preprint was not checked; a Sunday submission is normally announced about 01:00 UTC on Tuesday."
+ },
+ {
+  "slug": "high-cliques-at-most-16-vertices",
+  "status": "argued+computed",
+  "statement": "The conjecture high-cliques-conjecture holds for every graph on at most 16 vertices: a counterexample has at least 17 vertices and at least 8 highs.",
+  "depends": [],
+  "files": [
+   "docs/HIGH_CLIQUES.md",
+   "research/blockers/high_cliques.py",
+   "research/blockers/high_cliques2.py"
+  ],
+  "source": "docs/HIGH_CLIQUES.md section 13.1, 2026-12-22: the exhaustive searches of sections 3 and 9 (at most 6 highs; 8 highs on at most 16 vertices) plus an edge count that excludes 10 or more highs on at most 16 vertices.",
+  "notes": "The searches are one implementation; high_cliques2.py is a second model with more constraints, checked on four control cases, not yet rerun on the full range."
  }
 ]
