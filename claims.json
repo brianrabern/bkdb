@@ -3065,29 +3065,32 @@
  },
  {
   "slug": "hitting-lemma-k-cliques",
-  "status": "known",
-  "statement": "For k >= 6: a graph with maximum degree at most k+1 and no (k+1)-clique has an independent set meeting every k-clique.",
+  "status": "proved",
+  "statement": "(Lean: BK9.Hit.hitting.) For k >= 9: a finite graph with all degrees at most k+1 and no (k+1)-clique has an independent set meeting every k-clique.",
   "depends": [],
   "files": [
+   "proofs/bk9-core/Hitting.lean",
+   "proofs/bk9-core/Transversal.lean",
    "docs/BRIDGE.md"
   ],
-  "source": "Special case of L. Rabern, On hitting all maximum cliques with an independent set, J. Graph Theory 66 (2011) 32-37, arXiv 0907.3705 (omega >= 3/4 (Delta+1)); relaxed by A. King, arXiv 0911.1741. The reduction of the conjecture to degree 9 is credited to Kostochka and Catlin (Cranston-Rabern, arXiv 1203.5380, Lemmas 1.5-1.9).",
-  "notes": "Not in Lean. docs/BRIDGE.md section 3 gives the argument in this special case; it needs Haxell's independent transversal theorem for maximum degree 2."
+  "source": "Konigsberg runs 51230786883 (the three files alone) and 51231271713 (bk9-core at bkdb c8d4eef), 2026-12-22: standard axioms only. The statement is a special case of L. Rabern, J. Graph Theory 66 (2011) 32-37, after Kostochka; King, arXiv 0911.1741.",
+  "notes": "The Lean proof does not use Haxell's theorem: a largest family of disjoint k-cliques, cores, and the transversal lemma by three halvings."
  },
  {
   "slug": "BK-all-degrees",
-  "status": "partial",
-  "statement": "Borodin-Kostochka for every maximum degree at least 9: a finite graph with all degrees at most k, k >= 9, and no k-clique is (k-1)-colourable.",
+  "status": "proved",
+  "statement": "(Lean: BK9.borodin_kostochka, BK9.clique_of_chromaticNumber_ge_maxDegree.) Borodin-Kostochka for every maximum degree at least 9: for k >= 9 a finite graph with all degrees at most k and no k-clique is (k-1)-colourable; equivalently a finite graph with maximum degree at least 9 and chromatic number at least its maximum degree contains a clique on that many vertices.",
   "depends": [
    "BK9",
    "bridge-nine-to-all-degrees",
    "hitting-lemma-k-cliques"
   ],
   "files": [
+   "proofs/bk9-core/AllDegrees.lean",
    "docs/BRIDGE.md"
   ],
-  "source": "docs/BRIDGE.md, 2026-12-22.",
-  "notes": "Lean modulo one published lemma (hitting-lemma-k-cliques). By the rule of 20 December this is not yet 'proved'."
+  "source": "Konigsberg run 51231271713 on bkdb c8d4eef, 2026-12-22: whole package built, audit reports only propext, Classical.choice, Quot.sound.",
+  "notes": "The case k = 9 is Chris's proof (proofs/bk9, pruned copy in proofs/bk9-core). The step from k to k+1 and the hitting lemma are ours."
  },
  {
   "slug": "landon-trace-2026-12-22",
@@ -3100,5 +3103,17 @@
   ],
   "source": "Reading of arXiv 1203.5380, 1305.3526, 1202.5855, 0907.3705, 1102.1023, Kostochka-Rabern-Stiebitz (Discrete Math.), and the abstract of Rabern's thesis, against proofs/bk9-core and its manuscript; 2026-12-22.",
   "notes": "A reading, not a theorem. Statements of the papers were checked from abstracts and the cited passages, not line by line."
+ },
+ {
+  "slug": "transversal-by-halving",
+  "status": "proved",
+  "statement": "(Lean: BK9.Transversal.independent_transversal, halve, edge_color.) Let R be a symmetric irreflexive relation on a finite type in which every element has at most two partners, and let the elements be divided into parts. If each part of a family has at least 8 elements of a set S, one element of S can be chosen from each of these parts with no two chosen elements related.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/Transversal.lean",
+   "docs/BRIDGE.md"
+  ],
+  "source": "Konigsberg run 51229735492 (the file alone) and 51231271713, 2026-12-22: standard axioms only.",
+  "notes": "Proof: the pairs split greedily into three matchings; for one matching a set can be halved inside every part with no matched pair left; three halvings. In general q matchings and parts of size 2^q. Weaker than Haxell's bound (parts of size twice the degree) but elementary."
  }
 ]

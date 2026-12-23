@@ -1,63 +1,70 @@
 # From maximum degree 9 to every maximum degree at least 9
 
-22 December 2026. Status: **the reduction is in Lean; one published lemma is a hypothesis.**
+22 December 2026, 18:55 PST. Status: **in Lean, with no hypothesis.**
 
-## 1. What is proved in Lean
+## 1. The theorems
 
-`proofs/bk9-core/Bridge.lean` (Mathlib only) and `proofs/bk9-core/AllDegrees.lean`:
+`proofs/bk9-core`, files `Bridge.lean`, `Transversal.lean`, `Hitting.lean` (Mathlib only) and `AllDegrees.lean`:
 
-    def BKat (k : ℕ) : Prop := ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
-      (∀ v, G.degree v ≤ k) → G.CliqueFree k → G.Colorable (k - 1)
+    theorem BK9.borodin_kostochka (k : ℕ) (hk : 9 ≤ k)
+        (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+        (hdeg : ∀ v, G.degree v ≤ k) (hfree : G.CliqueFree k) : G.Colorable (k - 1)
 
-    def Hitting (k : ℕ) : Prop := ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
-      (∀ v, G.degree v ≤ k + 1) → G.CliqueFree (k + 1) →
-      ∃ I : Finset V, (∀ u ∈ I, ∀ v ∈ I, ¬ G.Adj u v) ∧ ∀ Q : Finset V, G.IsNClique k Q → ∃ v ∈ Q, v ∈ I
+    theorem BK9.clique_of_chromaticNumber_ge_maxDegree … (hΔ : 9 ≤ G.maxDegree)
+        (hχ : (G.maxDegree : ℕ∞) ≤ G.chromaticNumber) : ∃ s, G.IsNClique G.maxDegree s
 
-    theorem step (k : ℕ) (hk : 1 ≤ k) (h : BKat k) (hit : Hitting k) : BKat (k + 1)
-    theorem bridge (h9 : BKat 9) (hit : ∀ k, 9 ≤ k → Hitting k) : ∀ k, 9 ≤ k → BKat k
-    theorem BK9.borodin_kostochka_of_hitting (hit : ∀ k, 9 ≤ k → Bridge.Hitting k) (k : ℕ) (hk : 9 ≤ k) … :
-      G.Colorable (k - 1)
+Check: Konigsberg run 51231271713 on bkdb `c8d4eef` (whole package built; audit prints only `propext`,
+`Classical.choice`, `Quot.sound` for both, and for `BK9.Hit.hitting` and
+`BK9.Transversal.independent_transversal`). The three new files alone: run 51230786883.
 
-Proof of `step`: take an independent set I meeting every k-clique, enlarge it to a maximal independent set
-J, delete J. Every remaining vertex lost a neighbour, so degrees are at most k; no k-clique remains. Colour
-the rest with k − 1 colours and give J one new colour.
+The case k = 9 is Chris's `BK9.borodin_kostochka_nine`. Everything on this page is the step from k to k + 1.
 
-Check: Konigsberg run 51220603308 (`Bridge.lean` alone) and run 51222243521 (the whole of `proofs/bk9-core`
-at bkdb `0824483`, with the composition with `BK9.borodin_kostochka_nine`): standard axioms only.
+## 2. The step (`Bridge.step`)
 
-## 2. The hypothesis, and where it is proved in the literature
+Let all degrees be at most k + 1 with no (k + 1)-clique. Take an independent set I meeting every k-clique
+(the hitting lemma), enlarge it to a maximal independent set J, delete J. Every remaining vertex lost a
+neighbour, so degrees are at most k; no k-clique remains. Colour the rest with k − 1 colours by the case k and
+give J one new colour.
 
-`Hitting k`: a graph with all degrees at most k + 1 and no (k + 1)-clique has an independent set meeting
-every k-clique.
+## 3. The hitting lemma (`Hit.hitting`), k ≥ 9
 
-* It is a special case of **L. Rabern, On hitting all maximum cliques with an independent set, J. Graph
-  Theory 66 (2011) 32–37 (arXiv 0907.3705)**: a graph with ω ≥ (3/4)(Δ + 1) has an independent set I with
-  ω(G − I) < ω(G). Here ω = k and Δ ≤ k + 1, and k ≥ (3/4)(k + 2) holds from k = 6 on. (If the graph has
-  no k-clique, take I empty.)
-* A. King later relaxed the condition to ω > (2/3)(Δ + 1) (arXiv 0911.1741).
-* The reduction of the conjecture to maximum degree 9 is credited to **Kostochka** and, independently,
-  **Catlin**; see Cranston and Rabern, arXiv 1203.5380, Lemmas 1.5 to 1.9, where the argument by hitting sets
-  is written out. (From memory, to be checked against their reference list: P. Catlin, PhD thesis, Ohio
-  State University, 1976; A. V. Kostochka, Metody Diskret. Analiz. 35 (1980) 45–70.)
+*A graph with all degrees at most k + 1 and no (k + 1)-clique has an independent set meeting every k-clique.*
 
-So the conjecture for all maximum degrees at least 9 now rests on: the Lean proof at degree 9, the Lean
-reduction above, and this one cited lemma. Under the rule of 20 December the general statement is **not yet
-"proved"**; it is Lean modulo one published lemma.
+This is the case needed of Rabern's lemma (J. Graph Theory 66 (2011) 32–37; dissertation §4.1), which goes
+back to Kostochka's reduction. The published proofs use Haxell's theorem on independent transversals. The
+proof formalised here does not.
 
-## 3. What it would take to remove the hypothesis (argued, not in Lean)
+1. A vertex of a k-clique has at most two neighbours outside it. (`outside_le_two`)
+2. Take a largest family F of pairwise disjoint k-cliques. Every k-clique meets a member of F.
+3. For D in F let X be the set of vertices outside D that lie in a k-clique meeting D. Then |X| ≤ 2: three
+   such vertices would have a common neighbour in D, which would then have three neighbours outside D.
+   (`ext_le_two`)
+4. The *core* of D is the set of vertices of D adjacent to all of X. It lies in every k-clique meeting D,
+   since otherwise that clique could be enlarged. (`core_subset`)
+5. The core has at least 8 vertices, or its vertices have no neighbours outside D ∪ X and hence none in
+   another member of F. (`core_big_or_closed`, `ext_not_mem`) The three cases are |X| = 0, 1, 2 with cores of
+   size at least k, k − 1, k − 4.
+6. Choose one vertex in every core of the first kind, pairwise non-adjacent, by the lemma below; choose any
+   vertex in the other cores. The chosen vertices are independent and every k-clique contains one.
 
-Let all degrees be at most k + 1, no (k + 1)-clique, k ≥ 9.
+## 4. The transversal lemma (`Transversal.independent_transversal`)
 
-1. Two different k-cliques that meet share at least k − 2 vertices (a common vertex sees their union, so the
-   union has at most k + 2 vertices). Hence "meeting" is an equivalence relation on k-cliques.
-2. Fix a class, a clique Q0 in it and the union U of the class. A vertex of U outside Q0 has at least k − 2
-   neighbours in Q0, and a vertex of Q0 has at most 2 neighbours outside Q0, so |U − Q0| ≤ 2.
-3. The *core* of the class: the vertices of Q0 adjacent to all of U − Q0. It has at least k − 4 vertices, and
-   it lies in every clique of the class (a core vertex outside a clique Q' of the class would extend Q' to a
-   (k + 1)-clique). A core vertex sees all of U, so it has at most 2 neighbours outside U.
-4. Unions of different classes are disjoint. So we need one vertex from each core, pairwise non-adjacent,
-   where every core has at least 5 vertices and every core vertex has at most 2 neighbours in other cores.
-   Haxell's theorem on independent transversals (parts of size at least twice the maximum degree) gives it.
+*Let R be a symmetric irreflexive relation in which every element has at most two partners, and let some
+parts each have at least 8 elements. Then one element can be chosen from each of these parts with no two
+chosen elements related.*
 
-Steps 1 to 3 are routine to formalise. Step 4 needs Haxell's theorem for maximum degree 2, which is the real
-work; we found no shortcut that avoids it.
+Proof. The pairs of R split into three matchings: colour the pairs greedily, a pair meets at most two others
+(`edge_color`). For one matching, every finite set S has a subset S′ with no matched pair that keeps at
+least half of every part, rounded down (`halve`): pair up the elements inside each part; choose an element,
+exclude its partner in the matching, choose the pair-mate of that partner, exclude *its* partner, and so on.
+Each excluded element is paid for by its chosen pair-mate, so every part keeps one of every two. Three
+halvings take 8 to 4 to 2 to 1. ∎
+
+In general the same argument gives: if the conflicts are a union of q matchings and every part has at least
+2^q elements, an independent transversal exists. This is weaker than Haxell's bound but needs only induction.
+
+## 5. Credit
+
+The reduction to maximum degree 9 is due to Kostochka and, independently, Catlin (see Cranston and Rabern,
+arXiv 1203.5380, Lemmas 1.5 to 1.9). The hitting lemma in the form with ω ≥ (3/4)(Δ + 1) is Rabern's; King
+relaxed it to ω > (2/3)(Δ + 1) (arXiv 0911.1741).

@@ -1,6 +1,6 @@
 # Borodin–Kostochka: the skeleton, best current version
 
-22 December 2026. This is the cleanest arrangement we have of the existing proof: one derivation, ten named
+22 December 2026. This is the cleanest arrangement we have of the existing proof: one derivation, twelve named
 lemmas. It is not yet a shorter proof. Status of every lemma is in the table below. Lean names are in
 `proofs/bk9-core`.
 
@@ -48,6 +48,12 @@ k-clique, then G has a proper colouring with k − 1 colours.
 
 14. Let all degrees of G be at most k + 1, and let G have no (k + 1)-clique.
 15. Some independent set I meets every k-clique of G. (Lemma K)
+    - 15.1 A vertex of a k-clique has at most two neighbours outside it.
+    - 15.2 Take a largest family F of pairwise disjoint k-cliques. Every k-clique meets a member of F.
+    - 15.3 For D in F, at most two vertices outside D lie in k-cliques meeting D. The vertices of D adjacent
+      to them form the *core* of D, which lies in every k-clique meeting D.
+    - 15.4 A core has at least 8 vertices, or its vertices have no neighbours in other members of F.
+    - 15.5 Choose one vertex in each core, pairwise non-adjacent. (Lemma T, from 15.1 and 15.4)
 16. Enlarge I to a maximal independent set J. In G − J every degree is at most k and there is no k-clique.
 17. Colour G − J with k − 1 colours by the case k, and J with one more colour. ∎
 
@@ -65,13 +71,14 @@ k-clique, then G has a proper colouring with k − 1 colours.
 | H | Line 10. | new | yes (`partner_unique`) | No. |
 | I | Line 11. | new | yes (`display_inputs`, `exists_small`) | No. |
 | J | Line 12. | the graphs are those of Kostochka–Rabern–Stiebitz | yes (`MovingFamily.no_solution`) | No. |
-| K | Line 15. | Rabern, J. Graph Theory 2011 (after Kostochka) | **no, cited** | Yes: clique classes, cores, Haxell's theorem. |
+| K | Line 15. | Rabern, J. Graph Theory 2011 (after Kostochka) | yes (`Hit.hitting`), 330 lines | Yes: lines 15.1 to 15.5. |
+| T | If every element has at most two conflicts and every part has at least 8 elements, one element can be chosen from each part without conflicts. | ours; replaces Haxell's theorem | yes (`Transversal.independent_transversal`), 340 lines | Yes: three matchings, then halve three times (`BRIDGE.md` §4). |
 
 Lines 16 and 17 are in Lean (`Bridge.step`).
 
 ## What separates this from a proof from the Book
 
-1. Lemma K in Lean, so that the claim is proved for every k under the rule of 20 December.
+1. ~~Lemma K in Lean.~~ Done on 22 December: the claim is now proved in Lean for every k ≥ 9 (`BK9.borodin_kostochka`).
 2. Lemma A from one list-colouring lemma.
 3. A short proof of Lemma F.
 4. Lemmas A to D and H to J are where the length is (about 28,400 of 47,740 lines; F and G take another 15,300). The skeleton is short
