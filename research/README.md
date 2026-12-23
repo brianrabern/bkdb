@@ -1,4 +1,8 @@
-# research/ — working code, runs and witnesses (Oct–Nov 2026)
+# research/ — working code, runs and witnesses
+
+**This folder is the record of the search, not the proof.** The proof is in [`../proofs`](../proofs). Most routes
+here were abandoned; `pathclub/` and `swap/`, which hold most of the files, belong to the club argument for K₆,
+which was not finished. Folders added in December 2026 are listed after the table.
 
 Imported on 2026-12-10 from `~/bk_run` on Brian's Mac. These are the research scripts as they were run, not
 packaged tools; paths inside them may assume the old `~/bk_run` layout. Status of every result is in
@@ -18,13 +22,25 @@ rebuilt by the scripts.
 | `alpha2-obs/` | α = 2 configurations and the core symmetry-breaking search. | — |
 | `radius2/` | Radius-2 barrier / orbit CEGAR (`orbit14*.py`, `orbit_ppG.py`, `qbf_pp.py`, `killer_small.c`, `mulefilter.c`), with its own README and `LOCAL_LEMMAS.md` (Two-Block and Pair-Plus-One lemmas). Multi-GB state files were not imported. | `GR2`, `GR2-symmetric-classes` |
 
+December 2026:
+
+| Folder | What |
+| --- | --- |
+| `blockers/` | Searches used in the last stage: clique blockers, least divisions, `high_cliques.py` (SAT enumeration for `docs/HIGH_CLIQUES.md`), `ore_closure.py` (all 5-Ore graphs of maximum degree 5 by composition) |
+| `bk9-map/` | Dependency graph of the degree-nine Lean proof and the script that pruned it to `proofs/bk9-core` |
+| `club-k6-lean/` | The unfinished Lean development of the club argument for K₆ (was `lean/`) |
+| `scripts/` | One-off scripts moved from `scripts/`: bundle searches, K7 censuses, partition and frame checks |
+| `named_colours/` | Search scripts for the named-colours proposal |
+| `litcheck/` | A check of one Alon–Tarsi computation from the literature |
+| `orientation/`, `check_*.py` | Checks that accompany the notes on a shorter proof (`docs/TWO_PASSES.md`, `docs/STATIC_SHORT.md` and others) |
+
 ## Not yet in this repo (known to exist elsewhere)
 
 | Asset | Where it was last seen |
 | --- | --- |
 | `bk_clublocal.tgz` — `window.py`, `clublocal.py`, `feeder.py`, `pipeline2.py`, data and rerun README for the 17,376-instance K2-club check | attachment in the Nov 10 chat "BK_K6 handoff Section 6" |
 | `eight_mules/` | 21 Dec 2026. 8-critical graphs with maximum degree ≤ 8 (`TOWARD_BK9.md` §33): `m8_lists.py` (C5[K3] with one forbidden colour per vertex), `mule8_n15.py`, `mule8_fixed.py N K7\|W SECONDS OUT` (orders 15, 16 with a fixed subgraph), `circulants.py LO HI OUT`, `mule8_cases.py N out\|in SECONDS OUT` (K7 plus an independent triple; §35), `normal_form.py K NLO NHI SECONDS OUT` (a (K−1)-clique with at most one contact per outside vertex, K-critical; §35(c)). `[CLOSURE=1] ladder.py K N SECONDS OUT [T]` (the same with contacts fixed and the edge-addition condition; §36). `level9.py N T SECONDS OUT` (an 8-clique at level 9 with the structure of the Lean lemmas fixed; §38). Need `python-sat`. | `eight-clique-order-at-least-27`, `gadget-ladder-2026-12-21`, `c5k3-not-in-minimum-counterexample`, `mules8-order-at-most-15`, `circulants-degree-8-2026-12-21`, `mules8-order-16`, `normal-form-clique-lower-degree-2026-12-21` |
-| Section 6 updates to `BK_K6_handoff.md` after Nov 8 | cloud session only (the Nov 8 version is `docs/BK_K6_handoff_2026-11-08.md`) |
+| Section 6 updates to `BK_K6_handoff.md` after Nov 8 | cloud session only (the Nov 8 version is `docs/archive/BK_K6_handoff_2026-11-08.md`) |
 | Cloud-session commits to this repo after Oct 18 (sharded α = 4 runner `run_alpha4.sh`, `gK2.py`, the session's `claims.json`) | lost with the cloud sessions; the claims are re-entered in `claims.json` from `docs/STATUS.md` |
 | 7-mule independent re-check results for n = 16–24, and α = 4 runs for n = 25–28 | iMac, `~/bk_run/mule7run/` (`run3.sh status`); code is `mule7/ga.py` |
 | Path-club v7 run (Dec 8) logs | cloud session; only `run_v7.py` is here |

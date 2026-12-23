@@ -46,7 +46,7 @@ Consequences.
    independent sets only; no optimal partition is involved.
 2. For a search for a counterexample these are necessary conditions that hold for *every* choice of the
    peeled sets, which makes them strong filters on a candidate graph.
-3. The (k, r) frame of `docs/FRAME.md` is the same thing with the r peeled sets chosen together, as the
+3. The (k, r) frame of `docs/archive/FRAME.md` is the same thing with the r peeled sets chosen together, as the
    r-colourable side of an optimal partition; "exact" is "high in J".
 
 ## 3. Why the engine of the K6 proof stops at r = 3 (argued)
@@ -79,7 +79,7 @@ with a contradiction in the count, hence the largest k).
    removable vertices. Lean tools for it exist (`proofs/k6-free-additions/Cross.lean`).
 2. **The (6,2) split with triangle marks only.** The equality case of the count leaves witnesses with degrees
    exactly 5, 2, 2. Decide whether those can be excluded; if so, extend to longer odd cycles with the odd-cycle
-   tools of `lean/BK/`.
+   tools of `research/club-k6-lean/BK/`.
 3. **The independent-set statement of §2**, attacked directly: choose I by an extremal rule and show that a
    triangle of exact vertices can be destroyed by a local exchange. One exchange was tried by hand (replace the
    unique neighbour a of an exact vertex x by x); it preserves a triangle whose three vertices have the same
@@ -221,7 +221,7 @@ H, some 8-colouring of H gives x and y the same colour (Lemma 2.14). Consequence
 are adjacent to the same triangle of Q; in the K8 case all outside neighbours of the K8 are distinct.
 
 **Step 4 (the patterns): done for the local test, and the local test does not finish.**
-`scripts/k7_census.py` (computed; output in `data/k7_census.json`). A *configuration* is Q plus m outside
+`research/scripts/k7_census.py` (computed; output in `data/k7_census.json`). A *configuration* is Q plus m outside
 vertices with 1, 2 or 3 neighbours in Q and a graph among them, standing for an induced subgraph F. It is
 *reducible* if the Alon–Tarsi criterion certifies that F can always be coloured after G − F (lists of size
 d_F(v) − 1). This is valid in every graph with Δ ≤ 9 that is not 8-colourable while G − F is; no minimality is
@@ -358,7 +358,7 @@ of Q.
   other vertex of Q has at most two.
 * Second case: F contains the K6 obtained by deleting one vertex of Q, and v has two neighbours of F outside it.
   Not analysed.
-For the first case, `scripts/k7_census_low.py` repeats the census of §9 inside F, where a low vertex keeps one
+For the first case, `research/scripts/k7_census_low.py` repeats the census of §9 inside F, where a low vertex keeps one
 more colour (computed):
 
 | outside vertices | configurations | excluded | surviving |
@@ -411,7 +411,7 @@ mule facts, which make the cliques disjoint, so Haxell's theorem can be used as 
 3·3 − 1 is exactly 8. "Every vertex in a K6" would follow in the same way from the strong colouring conjecture
 (strong chromatic number ≤ 2D) at D = 4, which is open.
 
-`scripts/dense_partition_check.py` (computed): 7,500 random graphs made of 2 to 9 disjoint K7 with up to three
+`research/scripts/dense_partition_check.py` (computed): 7,500 random graphs made of 2 to 9 disjoint K7 with up to three
 edges per vertex between them are all 8-colourable. This is a weak check: they are all 7-colourable as well, so
 random graphs do not come near the threshold. The statement rests on the quoted theorem, not on the check.
 
@@ -448,7 +448,7 @@ than distance one can touch it.
 
 ### 12(d). The census with one identification (computed)
 
-`scripts/k7_census_contract.py`. In addition to the list test: delete the configuration except a clique vertex
+`research/scripts/k7_census_contract.py`. In addition to the list test: delete the configuration except a clique vertex
 q and a non-adjacent outside vertex y with d_F(q) + d_F(y) ≥ 9, and identify q with y. The identified graph is
 smaller, has maximum degree ≤ 9 and no K9 (a K9 would be a K8 with q and y outside and adjacent to all of it),
 so q and y can be given one colour; the rest then has one more colour at every common neighbour.
@@ -495,7 +495,7 @@ Two exact targets, either of which gives the conjecture, and neither of which is
 
 ## 13. Experiment E1 done: where the K6 is, what is free, and why restricting the hole does not localise (20 December, evening)
 
-`docs/WAY_FORWARD.md` proposed to make the engine local by restricting the hole. Done on the public K6 proof.
+`docs/archive/WAY_FORWARD.md` proposed to make the engine local by restricting the hole. Done on the public K6 proof.
 
 ### 13(a). The K6 goes through the hole of an optimal state (Lean)
 
@@ -856,7 +856,7 @@ together with the frame.
 - **`rabernSeven_removable`**: let F be not 6-colourable, with a vertex whose removal leaves it 6-colourable,
   and every vertex with at most seven neighbours in F. If no three pairwise adjacent vertices have seven
   neighbours in F each *and can each be removed leaving F 6-colourable*, then F contains a K7. (This is the
-  candidate statement of `docs/FOR_ASTRA.md` §3; it is true.)
+  candidate statement of `docs/archive/FOR_ASTRA.md` §3; it is true.)
 - **`Opt.six_two_movable_triangle`** (K7-free, optimal (6,2) state): three pairwise adjacent vertices of
   A + h with exactly seven neighbours in A + h, each removable, hence each the hole of an optimal state.
 - **`k7_or_movable_triangle`**: Δ ≤ 9 and not 8-colourable ⇒ K7, or some 8-critical set has such a triangle at
@@ -996,7 +996,7 @@ plus any three not, degrees in A₀ + three of Q at most seven, all degrees at m
 
 ### 21(c). A search for the gadget (computed)
 
-A solver search (`scripts/bundle_search.py`; needs `python-sat` and `networkx`) for a *minimal*
+A solver search (`research/scripts/bundle_search.py`; needs `python-sat` and `networkx`) for a *minimal*
 bundle on |A₀| = n outside vertices: unknowns are the edges inside A₀ and between Q and A₀; conditions are those of
 21(b)(1), all degrees at most nine, degrees at most seven in every A₀ + T, a 6-colouring of A₀ plus each pair
 (encoded), no K7 and no 6-colouring of A₀ plus any triple (both added as clauses whenever a candidate violates
@@ -1005,7 +1005,7 @@ configuration) and none at n = 6, 7.
 
 - **n = 4, …, 8: no bundle** (1, 30, 49, 98, 206 candidates refuted). By 21(b)(2) this is forced for every
   n ≤ 9, so these runs confirm the encoding and add nothing.
-- **n = 10** (the first size theory allows; run with the exact degree conditions of 21(b)(2)): **no bundle.** Structured search (`scripts/bundle_n10_patterns.py`): the forced degree pattern leaves 182 patterns of edges between Q and A₀ up to permuting Q; for each, the graph on A₀ is searched and refuted (186 to 479 candidates in the patterns logged; about 100 s in all on one core). Positive control (`scripts/bundle_control.py`): with three clique vertices in place of five the same code finds the blow-up of C5 with parts 3, 2, 3, 2, 3 after 292 candidates. So a bundle has at least eleven outside vertices.
+- **n = 10** (the first size theory allows; run with the exact degree conditions of 21(b)(2)): **no bundle.** Structured search (`research/scripts/bundle_n10_patterns.py`): the forced degree pattern leaves 182 patterns of edges between Q and A₀ up to permuting Q; for each, the graph on A₀ is searched and refuted (186 to 479 candidates in the patterns logged; about 100 s in all on one core). Positive control (`research/scripts/bundle_control.py`): with three clique vertices in place of five the same code finds the blow-up of C5 with parts 3, 2, 3, 2, 3 after 292 candidates. So a bundle has at least eleven outside vertices.
 
 Also argued for n = 10: if some A₀ + T has no three independent vertices, its complement is triangle-free with
 minimum degree at least 5 on 13 vertices, hence (Häggkvist, quoted: triangle-free with minimum degree above 3n/8
@@ -1025,7 +1025,7 @@ Everything here is computed. No new theorem.
 
 ### 22(a). A better search
 
-`scripts/bundle_flat.py` (also `empirical/bundle/` in Konigsberg). One solver instance for a given number n of
+`research/scripts/bundle_flat.py` (also `empirical/bundle/` in Konigsberg). One solver instance for a given number n of
 outside vertices, with three additions to §21(c):
 
 - **Symmetry.** The 5 × n matrix of edges between Q and A₀ is required to have its rows and its columns in
@@ -1038,7 +1038,7 @@ outside vertices, with three additions to §21(c):
   k0 = 1, …, 5); the five cases cover everything.
 
 Checks of the program: at n = 10 it reports no bundle (1462 candidates, 16 s), in agreement with the 182
-patterns of §21(c), which were also re-run with a second per-pattern program (`scripts/bundle_general.py`; 182
+patterns of §21(c), which were also re-run with a second per-pattern program (`research/scripts/bundle_general.py`; 182
 refuted, 116 s) and re-counted by a second enumeration (182). Positive control: with three clique vertices in
 place of five it finds the blow-up of C5 with parts 3, 2, 3, 2, 3 (1401 candidates). Both controls run again at
 the start of every job on the runner.
@@ -1069,7 +1069,7 @@ Run 50738888614 (finished 21 December, 11:21 UTC):
 
 No job printed a bundle. The two undecided cases are the ones in which some outside vertex sees four or all five
 clique vertices; they say nothing either way. They have been split by the second row of the Q–A₀ matrix into 15
-smaller cases (6 for k0 = 5, 9 for k0 = 4; `scripts/bundle_flat.py n - tlimit k0 r1`) and started again:
+smaller cases (6 for k0 = 5, 9 for k0 = 4; `research/scripts/bundle_flat.py n - tlimit k0 r1`) and started again:
 Konigsberg `check-cvlessis-k6`, commit `20f6b17`, run 50796189732, same limit per case.
 
 Run 50796189732 (finished 21 December, 17:30 UTC), the two undecided cases split into 15 by the second row r1:

@@ -1,7 +1,7 @@
 # Path clubs as chains of K2 clubs: no handle (argued, 2026-12-16)
 
 Idea (docs/STATUS.md, untried ideas): split a path club q1 … q2k (k ≥ 2) into the edges q1q2, q3q4, … and apply the
-K2-club machinery (docs/K2_CLUB_LEMMA9P.md) edge by edge.
+K2-club machinery (docs/archive/K2_CLUB_LEMMA9P.md) edge by edge.
 
 It cannot start. Every step of that machinery (Lemma 6-S(a),(b), ping-pong, the feeder split) needs a vertex u of the
 active K4 adjacent to **both** vertices of the K2 club, and uses that the K2 club is a full component of G[P3]

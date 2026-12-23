@@ -3,7 +3,7 @@ rest of P3: any other vertex may sit in a 3-part or be hidden in P3 (a float of 
 
 Z = {a, b}; e1 enters, a leaves, e2 enters, b leaves, e3 enters (the exhausting entry).  e1 comes from part 0.
 Two entrants with the same origin part are K4-mates, so the origin parts are 001 (pattern I), 010 (II) or 011 (III);
-000 is one club sending three times, excluded by hand (docs/LEMMA9_AUDIT.md).  So one club R (the "repeated" club)
+000 is one club sending three times, excluded by hand (docs/archive/LEMMA9_AUDIT.md).  So one club R (the "repeated" club)
 sends two of the entrants, at moments m1 < m2, and another club S sends the third, at moment ms:
 
     I    R = X in part 0 sends e1, e2 (moments 1, 2);  S in part 1 sends e3
@@ -14,7 +14,7 @@ R at m1 = {e, e', g1, g2};  R at m2 = {e', g1, g2, w1} (j = 1 arrival in between
 unmoved at m1, has left; then m1 is the first activation of R and g1 is its arrival).  j = 3 would be a fourth
 activation of R.  S at ms = {e'', s1, s2, s3}.
 
-Hand inputs (all in docs/LEMMA9_AUDIT.md): no 3-part club is active four times; a club that has sent two vertices
+Hand inputs (all in docs/archive/LEMMA9_AUDIT.md): no 3-part club is active four times; a club that has sent two vertices
 into the same K2 club is never active again (used in pattern I: the members of R at moment 2 stay; switch off with
 D4=0); every sending K4 contains a moved vertex (start convention); S3F fails at each sending K4, so each unmoved
 member has at least 4 neighbours in the other 3-part.

@@ -1,0 +1,13 @@
+Skeleton.lean: exit 0, errors 0
+still sorry:
+  structure_lemma
+  no_exhaust_three
+  no_exhaust_edge
+  no_exhaust_path
+axioms:
+  'BK.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BK.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BK.Walk.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BK.too_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BK.shuffle' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BK.k6_at_nine' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

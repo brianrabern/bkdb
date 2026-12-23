@@ -1,4 +1,4 @@
-# Referee report 8: `docs/K2_HAND.md` and `docs/SENDER.md` §3, §4, §5.1
+# Referee report 8: `docs/archive/K2_HAND.md` and `docs/archive/SENDER.md` §3, §4, §5.1
 
 20 December 2026. Referee: an agent that did not write the notes. Repository read at commit `3a6433a`, read only.
 Scripts and logs of this report: `/home/claude/ref8/`. "No gap found" means: I read the line, re-derived it from

@@ -11,7 +11,7 @@ exactly 3 neighbours in the other 3-part), every vertex moves once.
 3-part where it has exactly 3 neighbours (one exists) and is counted as moved. So every active K4 contains a moved
 arrival, and every vertex entering P3 comes out of such a K4. Without this, three cases are not covered: a first K4
 whose fourth vertex is unmoved, mode II after that vertex has left, and a first entrant with no K4 behind it. Compatibility
-with the 3-part Lemma 9 and the K2-club lemma: `../../../docs/LEMMA9_AUDIT.md` §4 (argued the same night).
+with the 3-part Lemma 9 and the K2-club lemma: `../../../docs/archive/LEMMA9_AUDIT.md` §4 (argued the same night).
 
 ## 1. Two facts that hold under S3F, whatever the exit rule
 
@@ -145,7 +145,7 @@ proof outline of Theorem 2.1 of arXiv 1202.5855 (through a summarising reader).
   +1; ejecting the two common neighbours z, z′ gains 2. So in his framework too a pure twin out of a K4 is a tie,
   not a contradiction (hand count: f changes by 2 + Δ(z) + Δ(z′), each Δ ≤ −1, with equality only when z and z′
   have 4 neighbours in the twin's part). The tie then needs a second potential.
-* What the K2-club proof (`docs/K2_CLUB_LEMMA9P.md`, Theorem 5.1) did instead is a *club-local* reduction: finitely
+* What the K2-club proof (`docs/archive/K2_CLUB_LEMMA9P.md`, Theorem 5.1) did instead is a *club-local* reduction: finitely
   many clubs, finitely many event orders, each refuted. §2 above is the same reduction for a path club: under
   canonical exit the senders are E (twice), X_1, …, X_{L−1}, and the Parity Lemma is the "same part, adjacent, hence
   K4-mates" step of that proof.
@@ -389,8 +389,8 @@ neighbour of the latest entrant, so nothing else changes; every statement above 
 first.
 
 **The rule set (fixed after referee report 6, G4).** The rules are exactly those of the table in
-`../../../docs/LEMMA9_AUDIT.md` §5, with rule C′ applied at every fresh long cycle and nothing overriding it. In
-particular FE ("do not exhaust the target club", `docs/K2_CLUB_LEMMA9P.md` §3.3) is NOT a rule for exits from a
+`../../../docs/archive/LEMMA9_AUDIT.md` §5, with rule C′ applied at every fresh long cycle and nothing overriding it. In
+particular FE ("do not exhaust the target club", `docs/archive/K2_CLUB_LEMMA9P.md` §3.3) is NOT a rule for exits from a
 long cycle; it survives only as the order of P3 targets at a K4 where S3F fails. If FE overrode C′, step 3 of
 Lemma H′ would have no basis.
 
@@ -463,7 +463,7 @@ An independent agent read §1–§12 line by line (not §14, written while it wo
 1. A person's reading. The referee agent has now read §1–§12 and §14.
 2. The K2-club lemma with long cycles present: all 189 club-local cases refuted by computation (`K2X.md` §9); the case splits are by hand. What it needs now is a reader, and a second implementation.
 3. Done the same night, argued: the rules can be followed together, the start convention is compatible, and no
-   3-part club is the first to be exhausted whatever its partner (`../../../docs/LEMMA9_AUDIT.md`).
+   3-part club is the first to be exhausted whatever its partner (`../../../docs/archive/LEMMA9_AUDIT.md`).
 
 ## 16. Second referee report (agent, 2026-12-19; `../agents/referee/REPORT6_T.md`)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Referee test of the SPECIFIC K6s claimed by docs/K2_HAND.md 3b/3c.
+"""Referee test of the SPECIFIC K6s claimed by docs/archive/K2_HAND.md 3b/3c.
 K6 clause off; forbid the cliques the hand proof names for the case; expect UNSAT.
 A SAT answer means: the model has a solution in which none of the named K6s is present (hand proof wrong,
 or the model lacks a fact the hand proof uses).  usage: k6which.py OPTS_JSON CASE_ID..."""

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "bkdb: data, evidence and Lean proofs for the Borodin–Kostochka conjecture"
+type: software
+authors:
+  - family-names: Rabern
+    given-names: Brian
+  - name: cvlessis
+    website: "https://github.com/cvlessis"
+repository-code: "https://github.com/brianrabern/bkdb"
+keywords:
+  - graph colouring
+  - Borodin–Kostochka conjecture
+  - Lean 4

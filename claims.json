@@ -163,7 +163,7 @@
   "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
   "notes": "Status detail: conditional on lemma9p-path-club. Unconditional version open: path clubs. M2a (conditional on every P3 active component being a triangle) is argued. 2026-12-20 literature check (docs/LITERATURE.md): this is the Delta = 9 case of Conjecture 1 of Cranston-Rabern arXiv 1305.3526 (K_{Delta-3} whenever chi >= Delta), which they say is open for Delta in {6, 8, 9, 11, 12}; K5 is the known bound at Delta = 9 (Borodin-Kostochka; Galindo-McDonald 2024 state it as current). No K6 at Delta = 9 found in about ten searches. 2026-12-20: a complete Lean proof of this statement (Mathlib form) by a different route, a (5,3) partition, exists at github.com/cvlessis/bkdb, proofs/k6-free, commit a55194f; it was built and audited here (claim k6-at-9-five-plus-three, docs/EXTERNAL_K6.md). The status of this entry still describes the club argument of this repository, which is not complete in Lean; the owner decides whether to relabel.",
   "files": [
-   "docs/K6_REDUCTION.md",
+   "docs/archive/K6_REDUCTION.md",
    "docs/STATUS.md",
    "docs/LITERATURE.md"
   ]
@@ -176,7 +176,7 @@
   "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
   "notes": "Needs a second reading.",
   "files": [
-   "docs/K6_REDUCTION.md"
+   "docs/archive/K6_REDUCTION.md"
   ]
  },
  {
@@ -187,7 +187,7 @@
   "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
   "notes": "Needs a second reading.",
   "files": [
-   "docs/K6_REDUCTION.md"
+   "docs/archive/K6_REDUCTION.md"
   ]
  },
  {
@@ -198,7 +198,7 @@
   "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
   "notes": "Needs a second reading, together with the pigeonhole step.",
   "files": [
-   "docs/K6_REDUCTION.md"
+   "docs/archive/K6_REDUCTION.md"
   ]
  },
  {
@@ -207,10 +207,10 @@
   "statement": "Lemma 9' for a 3-part club activated 4 times: Cranston-Rabern Lemma 9 with Lemma 6 transferred to a K2 partner.",
   "depends": [],
   "source": "Cranston-Rabern arXiv:1305.3526 + this project",
-  "notes": "Line-by-line rewrite pending. 2026-12-18: superseded in scope by lemma9-3part-all-partners (docs/LEMMA9_AUDIT.md), written against the paper's text.",
+  "notes": "Line-by-line rewrite pending. 2026-12-18: superseded in scope by lemma9-3part-all-partners (docs/archive/LEMMA9_AUDIT.md), written against the paper's text.",
   "files": [
-   "docs/K2_CLUB_LEMMA9P.md",
-   "docs/K6_REDUCTION.md"
+   "docs/archive/K2_CLUB_LEMMA9P.md",
+   "docs/archive/K6_REDUCTION.md"
   ]
  },
  {
@@ -223,9 +223,9 @@
    "clublocal-17376"
   ],
   "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
-  "notes": "Status detail: one encoder. Write-up: docs/K2_CLUB_LEMMA9P.md. Lemma 7 does NOT transfer when the P3 club is active and is not used. Code (window.py, clublocal.py, feeder.py, pipeline2.py) lives in bk_clublocal.tgz, NOT yet in this repo.",
+  "notes": "Status detail: one encoder. Write-up: docs/archive/K2_CLUB_LEMMA9P.md. Lemma 7 does NOT transfer when the P3 club is active and is not used. Code (window.py, clublocal.py, feeder.py, pipeline2.py) lives in bk_clublocal.tgz, NOT yet in this repo.",
   "files": [
-   "docs/K2_CLUB_LEMMA9P.md"
+   "docs/archive/K2_CLUB_LEMMA9P.md"
   ]
  },
  {
@@ -235,7 +235,7 @@
   "depends": [],
   "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
   "files": [
-   "docs/K2_CLUB_LEMMA9P.md"
+   "docs/archive/K2_CLUB_LEMMA9P.md"
   ]
  },
  {
@@ -246,7 +246,7 @@
   "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
   "notes": "Lemma 6(b) transfer needs a second reading.",
   "files": [
-   "docs/K2_CLUB_LEMMA9P.md"
+   "docs/archive/K2_CLUB_LEMMA9P.md"
   ]
  },
  {
@@ -260,7 +260,7 @@
   "source": "this project (Oct-Dec 2026 sessions); see docs/STATUS.md",
   "notes": "Status detail: one encoder (CP-SAT, window.py). To certify: independent CNF re-encoding, kissat + drat-trim (M1 pass condition).",
   "files": [
-   "docs/K2_CLUB_LEMMA9P.md"
+   "docs/archive/K2_CLUB_LEMMA9P.md"
   ]
  },
  {
@@ -390,7 +390,7 @@
   "notes": "Status detail: proved. Route abandoned. Lemma B (research/descent-alpha3/lemB3) fed this route.",
   "files": [
    "research/descent-alpha3/lemB3/",
-   "docs/BK_K6_handoff_2026-11-08.md"
+   "docs/archive/BK_K6_handoff_2026-11-08.md"
   ]
  },
  {
@@ -843,14 +843,14 @@
  {
   "slug": "k2-club-under-size-first",
   "status": "argued",
-  "statement": "The conditional K2-club Lemma 9' (docs/K2_CLUB_LEMMA9P.md: if every active P3 component is a triangle, no K2 club is exhausted) holds for size-first partitions as well, because each ingredient it lists (Lemma 4', 5'(a), Pairing, 6-R, 6-S, [L9-3part]) is proved by a size-preserving comparison or a colouring.",
+  "statement": "The conditional K2-club Lemma 9' (docs/archive/K2_CLUB_LEMMA9P.md: if every active P3 component is a triangle, no K2 club is exhausted) holds for size-first partitions as well, because each ingredient it lists (Lemma 4', 5'(a), Pairing, 6-R, 6-S, [L9-3part]) is proved by a size-preserving comparison or a colouring.",
   "depends": [
    "size-first-potential",
    "lemma9p-K2-club"
   ],
   "files": [
    "research/swap/SIZE_FIRST.md",
-   "docs/K2_CLUB_LEMMA9P.md"
+   "docs/archive/K2_CLUB_LEMMA9P.md"
   ],
   "source": "this project, 2026-12-17",
   "notes": "Carries over the hypotheses and open readings of the original (triangle-only; section 4.2; [L9-3part] rewrite). The finite check's code is not in the repository, so that it encodes only the listed ingredients is taken from the write-up, not verified."
@@ -1117,7 +1117,7 @@
   "files": [
    "research/swap/hist/CANONICAL.md",
    "research/swap/hist/logs/LEFT_M16.log",
-   "docs/STOCKTAKE_2026-12-18.md",
+   "docs/archive/STOCKTAKE_2026-12-18.md",
    "research/swap/agents/referee/REPORT5.md"
   ],
   "source": "this project, 2026-12-18",
@@ -1134,7 +1134,7 @@
   "files": [
    "research/swap/hist/CANONICAL.md",
    "research/swap/hist/logs/H2_M18.log",
-   "docs/STOCKTAKE_2026-12-18.md",
+   "docs/archive/STOCKTAKE_2026-12-18.md",
    "research/swap/agents/referee/REPORT5.md",
    "research/swap/agents/referee/REPORT6_T.md"
   ],
@@ -1151,7 +1151,7 @@
    "canonical-exit"
   ],
   "files": [
-   "docs/LEMMA9_AUDIT.md",
+   "docs/archive/LEMMA9_AUDIT.md",
    "research/swap/agents/referee/REPORT6_L9.md"
   ],
   "source": "this project, 2026-12-18; Cranston-Rabern arXiv 1305.3526v3 read from the PDF",
@@ -1165,7 +1165,7 @@
    "canonical-exit"
   ],
   "files": [
-   "docs/LEMMA9_AUDIT.md",
+   "docs/archive/LEMMA9_AUDIT.md",
    "research/swap/hist/CANONICAL.md",
    "research/swap/agents/referee/REPORT6_L9.md"
   ],
@@ -1275,10 +1275,10 @@
    "research/swap/hist/logs/tie_selftest2.log",
    "research/swap/hist/K2X.md",
    "research/swap/agents/referee/REPORT7_NOGOODS.md",
-   "lean/BK/Exchange.lean"
+   "research/club-k6-lean/BK/Exchange.lean"
   ],
   "source": "this project, 2026-12-19; it is a legal move of Cranston-Rabern's sequence that the rules did not choose",
-  "notes": "Argued by one author, read by nobody. Self-test at depth 2 on the 8 non-8-colourable test graphs: no report on 1,787 size-maximum sigma-minimum partitions, a report on each of 4,253 size-maximum partitions that are not sigma-minimum, 68,406 moves looked at. Lemma 6(a) after a move and F6 after a tie never fired in the test (dense graphs), so the test does not exercise them; they are the same statements as the model facts 6a and F6. Decides I 4 of the K2 computation, and II 13, II 62 a second way. 2026-12-19 evening: referee report 7 (research/swap/agents/referee/REPORT7_NOGOODS.md) found four unsound clause constructions in hist.py (absent ghost or pool vertex as a mover; edge between two re-homed hidden floats; non-edges inside P3 of a tie view; a cache key without the moment), each demonstrated on a true partition of a real graph. Fixed the same day; clause self-test research/swap/hist/clause_selftest (0 of about 130,000 clauses falsified after the fix, 3,979 of 18,756 before). Refutations that needed cuts and were computed before the fix must be re-run before they are cited. 2026-12-19 night: the step from Lemma 4's conclusion to the new partition being a size-first minimum is Lean-checked (lean/BK/Exchange.lean, BK.virtual_move0, BK.virtual_move1; claim exchange-lemmas-lean). Lemma 4 itself is an input there, and so are the partition-level facts then applied to the new partition."
+  "notes": "Argued by one author, read by nobody. Self-test at depth 2 on the 8 non-8-colourable test graphs: no report on 1,787 size-maximum sigma-minimum partitions, a report on each of 4,253 size-maximum partitions that are not sigma-minimum, 68,406 moves looked at. Lemma 6(a) after a move and F6 after a tie never fired in the test (dense graphs), so the test does not exercise them; they are the same statements as the model facts 6a and F6. Decides I 4 of the K2 computation, and II 13, II 62 a second way. 2026-12-19 evening: referee report 7 (research/swap/agents/referee/REPORT7_NOGOODS.md) found four unsound clause constructions in hist.py (absent ghost or pool vertex as a mover; edge between two re-homed hidden floats; non-edges inside P3 of a tie view; a cache key without the moment), each demonstrated on a true partition of a real graph. Fixed the same day; clause self-test research/swap/hist/clause_selftest (0 of about 130,000 clauses falsified after the fix, 3,979 of 18,756 before). Refutations that needed cuts and were computed before the fix must be re-run before they are cited. 2026-12-19 night: the step from Lemma 4's conclusion to the new partition being a size-first minimum is Lean-checked (research/club-k6-lean/BK/Exchange.lean, BK.virtual_move0, BK.virtual_move1; claim exchange-lemmas-lean). Lemma 4 itself is an input there, and so are the partition-level facts then applied to the new partition."
  },
  {
   "slug": "lemma6a-colouring",
@@ -1287,18 +1287,18 @@
   "depends": [],
   "files": [
    "research/swap/hist/K2X.md",
-   "docs/LEMMA9_AUDIT.md",
-   "lean/BK/Lemma6a.lean",
-   "lean/README.md",
-   "lean/lemma6a_z3.py",
-   "lean/lemma6a_z3.log",
-   "lean/BK/Static.lean",
-   "lean/BK/K6Statement.lean",
-   "lean/check.sh",
-   "lean/check.log"
+   "docs/archive/LEMMA9_AUDIT.md",
+   "research/club-k6-lean/BK/Lemma6a.lean",
+   "research/club-k6-lean/README.md",
+   "research/club-k6-lean/lemma6a_z3.py",
+   "research/club-k6-lean/lemma6a_z3.log",
+   "research/club-k6-lean/BK/Static.lean",
+   "research/club-k6-lean/BK/K6Statement.lean",
+   "research/club-k6-lean/check.sh",
+   "research/club-k6-lean/check.log"
   ],
   "source": "Cranston and Rabern, arXiv 1305.3526, Lemmas 5(a), 6(a); this direct proof 2026-12-19",
-  "notes": "Argued by one author, read by nobody. Six lines. It is the model fact 6a, which decides the last sub-cases of the K2 computation at round 0. 2026-12-19: checked with Z3 as SMT queries over uninterpreted sorts (lean/lemma6a_z3.py: unsat, hypotheses satisfiable), in a simpler form with an arbitrary colour set. Later the same day: Lean-checked. lean/BK/Lemma6a.lean (BK.lemma_6a) and lean/BK/Static.lean (component form of Lemma 5(a), the degree bounds) compile with no error and no sorry in core Lean 4 built from source at v4.37.1 (bootstrap compiler, version string 4.37.0-pre); axioms propext, Classical.choice, Quot.sound; lean/check.log. Not yet repeated with an official release binary. This verifies these colouring lemmas only, not the K6 chain. 2026-12-20 (UTC): the same proofs, as the Konigsberg entry Literature/Coloring/CranstonRabern_PartitionColoringLemmas, compile with the official Lean 4.31.0 toolchain in that repository's CI (GitHub run 50567764190, commit b80874e: lake build of 1509 jobs and the live axiom gate, which compares #print axioms with the recorded three). The files in lean/ here have not themselves been run through an official binary. Relabelled computer-verified -> proved on 2026-12-20 under the owner's rule: a complete Lean proof is a proof, no human reading required. What is proved is the statement as given here, hypotheses included."
+  "notes": "Argued by one author, read by nobody. Six lines. It is the model fact 6a, which decides the last sub-cases of the K2 computation at round 0. 2026-12-19: checked with Z3 as SMT queries over uninterpreted sorts (research/club-k6-lean/lemma6a_z3.py: unsat, hypotheses satisfiable), in a simpler form with an arbitrary colour set. Later the same day: Lean-checked. research/club-k6-lean/BK/Lemma6a.lean (BK.lemma_6a) and research/club-k6-lean/BK/Static.lean (component form of Lemma 5(a), the degree bounds) compile with no error and no sorry in core Lean 4 built from source at v4.37.1 (bootstrap compiler, version string 4.37.0-pre); axioms propext, Classical.choice, Quot.sound; research/club-k6-lean/check.log. Not yet repeated with an official release binary. This verifies these colouring lemmas only, not the K6 chain. 2026-12-20 (UTC): the same proofs, as the Konigsberg entry Literature/Coloring/CranstonRabern_PartitionColoringLemmas, compile with the official Lean 4.31.0 toolchain in that repository's CI (GitHub run 50567764190, commit b80874e: lake build of 1509 jobs and the live axiom gate, which compares #print axioms with the recorded three). The files in research/club-k6-lean/ here have not themselves been run through an official binary. Relabelled computer-verified -> proved on 2026-12-20 under the owner's rule: a complete Lean proof is a proof, no human reading required. What is proved is the statement as given here, hypotheses included."
  },
  {
   "slug": "exchange-lemmas-lean",
@@ -1308,10 +1308,10 @@
    "lemma6a-colouring"
   ],
   "files": [
-   "lean/BK/Exchange.lean",
-   "lean/check.sh",
-   "lean/check.log",
-   "lean/README.md"
+   "research/club-k6-lean/BK/Exchange.lean",
+   "research/club-k6-lean/check.sh",
+   "research/club-k6-lean/check.log",
+   "research/club-k6-lean/README.md"
   ],
   "source": "this project, 2026-12-19; the facts are Cranston-Rabern's (arXiv 1305.3526, section 2) and Mozhan's, the injection form and the proofs are new",
   "notes": "Compiles with no error and no sorry in core Lean 4 built from source at v4.37.1 (bootstrap compiler); axioms propext, Classical.choice, Quot.sound. 2026-12-20 (UTC): the same text compiles with the pinned Lean 4.31.0 toolchain in the Konigsberg repository, first as a scratch file (CI on ea47e04), then as the library folder formal/Konigsberg/Areas/Coloring/Mozhan (CI on 48e3ed4: build of 1,511 jobs and the live axiom gate over 17 claims), together with the bridge from mathlib's Finite to DFin. What a reader still has to check is the statement: that IsMin by injections is the size-first minimum of the notes (for a finite graph it is: A injects into B iff |A| <= |B|; that equivalence is not formalised), and that Part is the partition of the notes (parts as predicates, colourings by Fin 3, Fin 3, Fin 2). Lemma 4 itself (K4 or odd cycle; needs Brooks' theorem for maximum degree 3) is not formalised. Nothing about move sequences is. Relabelled computer-verified -> proved on 2026-12-20 under the owner's rule: a complete Lean proof is a proof, no human reading required. What is proved is the statement as given here, hypotheses included."
@@ -1360,7 +1360,7 @@
   ],
   "files": [
    "research/swap/agents/implementer/REPORT.md",
-   "docs/K2_HAND.md"
+   "docs/archive/K2_HAND.md"
   ],
   "source": "this project, 2026-12-19 (implementer agent, appendix A of its report)",
   "notes": "Found by ablating the agent's solver, then written by hand by the agent. Re-read line by line by the main author (same model family): no gap found. Read by no person."
@@ -1376,7 +1376,7 @@
    "k2-witness-lemma"
   ],
   "files": [
-   "docs/K2_HAND.md"
+   "docs/archive/K2_HAND.md"
   ],
   "source": "this project, 2026-12-19/20",
   "notes": "Argued by the author in one day, read by nobody; a case analysis by exits with nested sub-cases; one empty case was found in a first version. Tools tested for consistency in the second implementation and not refuted (lemmaS.py, x2checks.py); no test checks completeness of the cases or a line of the proofs."
@@ -1387,7 +1387,7 @@
   "statement": "In a vertex-critical graph with chi = Delta = 9 and omega <= 5, a K4 has at most 3 common neighbours and they are pairwise non-adjacent (K4 v E4 is d1-choosable: Cranston-Rabern, arXiv 1203.5380, Lemma 3.3). Computed from the d1-AT catalogue: a triangle has at most 5 common neighbours, and five of them induce E5, K2+E3 or 2K2+K1.",
   "depends": [],
   "files": [
-   "docs/K2_HAND.md",
+   "docs/archive/K2_HAND.md",
    "research/swap/hist/ablate/joins.py",
    "research/swap/hist/ablate/out/joins.log",
    "research/swap/hist/ablate/out/joins2.log"
@@ -1404,7 +1404,7 @@
    "pairing-lemma"
   ],
   "files": [
-   "docs/K2_HAND.md",
+   "docs/archive/K2_HAND.md",
    "research/swap/agents/implementer/oracle/lemmaS.py",
    "research/swap/agents/implementer/oracle/out/S_I.log",
    "research/swap/agents/implementer/oracle/out/S_II.log",
@@ -1428,7 +1428,7 @@
    "lemma6a-colouring"
   ],
   "files": [
-   "docs/K2_HAND.md"
+   "docs/archive/K2_HAND.md"
   ],
   "source": "this project, 2026-12-20",
   "notes": "A detailed claim, not a proof: one author, one day, unread. Inputs: Lemma 4 under size-first, Lemma 5(a), Lemma 6(a), Pairing, 6-S(b), D4 (from Proposition L9), the start convention, the reduction to mates (K2X.md section 1). The two computations (k2-club-local-long-cycles, k2-second-implementation) refute every case independently of this argument. 2026-12-20: read line by line by an independent agent (research/swap/agents/referee/REPORT8_K2HAND.md): no error and no missing case found; four wording errors and three presentation gaps, all repaired in the text. A model agent's reading, not a person's: status stays argued."
@@ -1444,7 +1444,7 @@
    "k2-witness-lemma"
   ],
   "files": [
-   "docs/SENDER.md",
+   "docs/archive/SENDER.md",
    "research/swap/agents/implementer/oracle/u1check3.py",
    "research/swap/agents/implementer/oracle/out/u1c_a.log",
    "research/swap/agents/implementer/oracle/out/u1c_b.log"
@@ -1466,7 +1466,7 @@
  {
   "slug": "k2-hand-referee-8",
   "status": "evidence",
-  "statement": "An independent agent read docs/K2_HAND.md (all sections) and docs/SENDER.md sections 3, 4 (L = 2), 5.1 line by line and found no mathematical error and no missing case; it listed the 15 edges of every claimed K6. In the second implementation, with the K6 clause off and only the K6s named by the hand proof forbidden, all 206 cases are infeasible (the test has power on 21 cases).",
+  "statement": "An independent agent read docs/archive/K2_HAND.md (all sections) and docs/archive/SENDER.md sections 3, 4 (L = 2), 5.1 line by line and found no mathematical error and no missing case; it listed the 15 edges of every claimed K6. In the second implementation, with the K6 clause off and only the K6s named by the hand proof forbidden, all 206 cases are infeasible (the test has power on 21 cases).",
   "depends": [
    "k2-lemma-by-hand"
   ],
@@ -1480,54 +1480,54 @@
  {
   "slug": "lean-witness-layer",
   "status": "proved",
-  "statement": "Checked by the Lean kernel (core Lean, no Mathlib; lean/BK/Witness.lean, 20 December 2026): the tools (J) (Lemma 6(a) with the count), (P) Pairing and 6-S(b) (both colouring steps, the degree count as a hypothesis) for a view (one uncoloured vertex, three properly coloured sets); and, from static adjacencies plus views, the K6 of Lemma S, Lemma S', Lemma K, Lemma X = X2 and D4 of docs/K2_HAND.md. lean/BK/WitnessSanity.lean: the hypotheses of these five lemmas are jointly satisfiable (K9) and (J) fails without non-8-colourability.",
+  "statement": "Checked by the Lean kernel (core Lean, no Mathlib; research/club-k6-lean/BK/Witness.lean, 20 December 2026): the tools (J) (Lemma 6(a) with the count), (P) Pairing and 6-S(b) (both colouring steps, the degree count as a hypothesis) for a view (one uncoloured vertex, three properly coloured sets); and, from static adjacencies plus views, the K6 of Lemma S, Lemma S', Lemma K, Lemma X = X2 and D4 of docs/archive/K2_HAND.md. research/club-k6-lean/BK/WitnessSanity.lean: the hypotheses of these five lemmas are jointly satisfiable (K9) and (J) fails without non-8-colourability.",
   "depends": [],
   "files": [
-   "lean/BK/Witness.lean",
-   "lean/BK/WitnessSanity.lean",
-   "lean/check.log",
-   "lean/README.md"
+   "research/club-k6-lean/BK/Witness.lean",
+   "research/club-k6-lean/BK/WitnessSanity.lean",
+   "research/club-k6-lean/check.log",
+   "research/club-k6-lean/README.md"
   ],
-  "source": "lean/check.sh with the Lean built here from source (stage0 of v4.37.1); the same text builds in Konigsberg CI with Lean 4.31.0 and Mathlib (Mozhan/Witness.lean, lemma_S_simpleGraph), see docs/STATUS.md",
+  "source": "research/club-k6-lean/check.sh with the Lean built here from source (stage0 of v4.37.1); the same text builds in Konigsberg CI with Lean 4.31.0 and Mathlib (Mozhan/Witness.lean, lemma_S_simpleGraph), see docs/STATUS.md",
   "notes": "This is NOT a Lean proof of the K2 lemma, still less of K6 at Delta = 9. The existence of the views with the stated properties (the move sequence, Lemma 4 under size-first, the case analysis of K2_HAND sections 2 to 3c, appendices A, A', B) is not formalised. Statements not read by a person. Relabelled computer-verified -> proved on 2026-12-20 under the owner's rule: a complete Lean proof is a proof, no human reading required. What is proved is the statement as given here, hypotheses included."
  },
  {
   "slug": "lean-history-layer",
   "status": "proved",
-  "statement": "Checked by the Lean kernel (core Lean; lean/BK/History.lean, 20 December 2026): for a move sequence given as a structure Hist (parts and active component at each time; one vertex of the active component moves per step and nothing else does; Lemma 4, (V), (C) and the profile (3,4,2) as fields), Lemma S of docs/K2_HAND.md holds with no view among its hypotheses; so do Lemma S for consecutive mates, Lemma S', Lemma X = X2, Lemma K and Proposition III. lean/BK/HistorySanity.lean: a three-move sequence in K9 satisfies all fields and the hypotheses of Lemma S.",
+  "statement": "Checked by the Lean kernel (core Lean; research/club-k6-lean/BK/History.lean, 20 December 2026): for a move sequence given as a structure Hist (parts and active component at each time; one vertex of the active component moves per step and nothing else does; Lemma 4, (V), (C) and the profile (3,4,2) as fields), Lemma S of docs/archive/K2_HAND.md holds with no view among its hypotheses; so do Lemma S for consecutive mates, Lemma S', Lemma X = X2, Lemma K and Proposition III. research/club-k6-lean/BK/HistorySanity.lean: a three-move sequence in K9 satisfies all fields and the hypotheses of Lemma S.",
   "depends": [
    "lean-witness-layer"
   ],
   "files": [
-   "lean/BK/History.lean",
-   "lean/BK/HistorySanity.lean",
-   "lean/check.log",
-   "lean/README.md"
+   "research/club-k6-lean/BK/History.lean",
+   "research/club-k6-lean/BK/HistorySanity.lean",
+   "research/club-k6-lean/check.log",
+   "research/club-k6-lean/README.md"
   ],
-  "source": "lean/check.sh (Lean built here, stage0 of v4.37.1); Konigsberg CI with Lean 4.31.0 and Mathlib, see docs/STATUS.md",
+  "source": "research/club-k6-lean/check.sh (Lean built here, stage0 of v4.37.1); Konigsberg CI with Lean 4.31.0 and Mathlib, see docs/STATUS.md",
   "notes": "The fields of Hist are assumptions: that a counterexample to K6 at Delta = 9 has a sequence with these properties (Lemma 4 under size-first, the rules) is not formalised. The K2 lemma is NOT proved in Lean: the ledger cases of K2_HAND sections 2 to 3c, the appendices, the pattern classification, D4 are not written in Hist; nor are Proposition L9 and Theorem T'. Statements not read by a person. Relabelled computer-verified -> proved on 2026-12-20 under the owner's rule: a complete Lean proof is a proof, no human reading required. What is proved is the statement as given here, hypotheses included."
  },
  {
   "slug": "lean-witness-case-k2",
   "status": "proved",
-  "statement": "For every move sequence satisfying the fields of the Lean structure Hist (lean/BK/History.lean): if a club of a 3-part sends e at time m1 and n at time m2 > m1 into the bipartite part, n enters the K2 whole component {e, v}, v is in the active component in the bipartite part at some time strictly between (for consecutive mates: e entered next to v), and the K4 at m2 has a member g other than n that has never moved and is not the start vertex, then the graph has a K6 (Hist.witness_K6, Hist.witness_K6'). The structure of the two K4s is derived, not assumed (Hist.witness_structure).",
+  "statement": "For every move sequence satisfying the fields of the Lean structure Hist (research/club-k6-lean/BK/History.lean): if a club of a 3-part sends e at time m1 and n at time m2 > m1 into the bipartite part, n enters the K2 whole component {e, v}, v is in the active component in the bipartite part at some time strictly between (for consecutive mates: e entered next to v), and the K4 at m2 has a member g other than n that has never moved and is not the start vertex, then the graph has a K6 (Hist.witness_K6, Hist.witness_K6'). The structure of the two K4s is derived, not assumed (Hist.witness_structure).",
   "depends": [
    "lean-history-layer"
   ],
   "files": [
-   "lean/BK/Dynamics.lean",
-   "lean/BK/Sender.lean",
-   "lean/BK/HistorySanity.lean",
-   "lean/check.log",
-   "lean/PROGRESS.md"
+   "research/club-k6-lean/BK/Dynamics.lean",
+   "research/club-k6-lean/BK/Sender.lean",
+   "research/club-k6-lean/BK/HistorySanity.lean",
+   "research/club-k6-lean/check.log",
+   "research/club-k6-lean/PROGRESS.md"
   ],
-  "source": "lean/check.sh (Lean built here, stage0 of v4.37.1); Konigsberg CI, see docs/STATUS.md",
-  "notes": "Proved in Lean (owner's rule of 2026-12-20). A conditional statement: the fields of Hist are hypotheses, and that a counterexample to K6 at Delta = 9 has such a sequence is not formalised. This is the witness case only; the extremal cases of the K2 lemma, Proposition L9 and Theorem T' are not in Lean (lean/PROGRESS.md)."
+  "source": "research/club-k6-lean/check.sh (Lean built here, stage0 of v4.37.1); Konigsberg CI, see docs/STATUS.md",
+  "notes": "Proved in Lean (owner's rule of 2026-12-20). A conditional statement: the fields of Hist are hypotheses, and that a counterexample to K6 at Delta = 9 has such a sequence is not formalised. This is the witness case only; the extremal cases of the K2 lemma, Proposition L9 and Theorem T' are not in Lean (research/club-k6-lean/PROGRESS.md)."
  },
  {
   "slug": "k6-lean-skeleton",
   "status": "partial",
-  "statement": "In Lean (lean/BK/Skeleton.lean): K6Statement follows from four stated lemmas that are still sorry: structure_lemma (every walk has a Hist; Lemma 4 itself is proved, the assembly of the fields is not), and no exhaustion for the three kinds of active component (K4 of a 3-part; triangle of the bipartite part; longer odd cycle). Proved: critical, partition, shuffle (Walk.extend and move_exists), supply, step, walks, too_long.",
+  "statement": "In Lean (research/club-k6-lean/BK/Skeleton.lean): K6Statement follows from four stated lemmas that are still sorry: structure_lemma (every walk has a Hist; Lemma 4 itself is proved, the assembly of the fields is not), and no exhaustion for the three kinds of active component (K4 of a 3-part; triangle of the bipartite part; longer odd cycle). Proved: critical, partition, shuffle (Walk.extend and move_exists), supply, step, walks, too_long.",
   "depends": [
    "lean-lemma4",
    "lean-move-exists",
@@ -1535,41 +1535,41 @@
    "lean-witness-case-k2"
   ],
   "files": [
-   "lean/BK/Partition.lean",
-   "lean/BK/Skeleton.lean",
-   "lean/PROGRESS.md",
-   "lean/PROOF.md",
-   "lean/skeleton.log",
-   "lean/skeleton.sh"
+   "research/club-k6-lean/BK/Partition.lean",
+   "research/club-k6-lean/BK/Skeleton.lean",
+   "research/club-k6-lean/PROGRESS.md",
+   "research/club-k6-lean/PROOF.md",
+   "research/club-k6-lean/skeleton.log",
+   "research/club-k6-lean/skeleton.sh"
   ],
-  "source": "lean/skeleton.sh (Lean built here, stage0 of v4.37.1), 2026-12-20",
+  "source": "research/club-k6-lean/skeleton.sh (Lean built here, stage0 of v4.37.1), 2026-12-20",
   "notes": "Not a proof: #print axioms BK.k6_at_nine shows sorryAx. 2026-12-20: partition, move_exists (Move.lean) and Lemma 4 (Brooks.lean, Lemma4.lean: shape_of) proved; rules restated per step; canonical exit made conditional. Not yet checked: that the rules as stated are those the hand proof of Theorem T' uses. See docs/STATUS.md."
  },
  {
   "slug": "lean-partition",
   "status": "proved",
-  "statement": "In core Lean 4 (lean/BK/Partition.lean, lean/BK/Skeleton.lean): (1) for a finite graph, if a (3,3,2) partition with one vertex left out exists, then a size-first minimum one exists (exists_isMin; sizes compared by injections, which for an enumerated type is comparison of cardinalities: Enum.emb_of_cnt_le, Enum.cnt_le_of_emb); (2) in a graph with maximum degree at most 9 that has no 8-colouring, the left-out vertex of any (3,3,2) partition has at most three neighbours in one of the two 3-parts (start_fits); (3) hence a critical counterexample to the K6 statement has a walk of length 0 in the sense of the skeleton (partition); (4) a walk together with one more legal move is a walk one move longer (Walk.extend).",
+  "statement": "In core Lean 4 (research/club-k6-lean/BK/Partition.lean, research/club-k6-lean/BK/Skeleton.lean): (1) for a finite graph, if a (3,3,2) partition with one vertex left out exists, then a size-first minimum one exists (exists_isMin; sizes compared by injections, which for an enumerated type is comparison of cardinalities: Enum.emb_of_cnt_le, Enum.cnt_le_of_emb); (2) in a graph with maximum degree at most 9 that has no 8-colouring, the left-out vertex of any (3,3,2) partition has at most three neighbours in one of the two 3-parts (start_fits); (3) hence a critical counterexample to the K6 statement has a walk of length 0 in the sense of the skeleton (partition); (4) a walk together with one more legal move is a walk one move longer (Walk.extend).",
   "depends": [
    "exchange-lemmas-lean"
   ],
   "files": [
-   "lean/BK/Partition.lean",
-   "lean/BK/Skeleton.lean",
-   "lean/check.log",
-   "lean/skeleton.log"
+   "research/club-k6-lean/BK/Partition.lean",
+   "research/club-k6-lean/BK/Skeleton.lean",
+   "research/club-k6-lean/check.log",
+   "research/club-k6-lean/skeleton.log"
   ],
-  "source": "lean/check.sh and lean/skeleton.sh (Lean built here, stage0 of v4.37.1), 2026-12-20",
+  "source": "research/club-k6-lean/check.sh and research/club-k6-lean/skeleton.sh (Lean built here, stage0 of v4.37.1), 2026-12-20",
   "notes": "Proved in Lean (owner's rule of 2026-12-20): #print axioms shows propext, Classical.choice, Quot.sound only. These are two of the lemmas of the main line of the skeleton (partition) and the bookkeeping half of a third (shuffle). They do not make K6 at Delta = 9 proved: five lemmas of the skeleton are still sorry."
  },
  {
   "slug": "generalisation-plan-2026-12-20",
   "status": "evidence",
-  "statement": "A plan, not a result (docs/GENERALISE.md). Counts: the five open cases of Cranston-Rabern's Conjecture 1 (Delta in {6, 8, 9, 11, 12}) are exactly those where Delta - 1 written with parts 3 and 2 needs one bipartite part (Delta = 0 mod 3: 6, 9, 12) or two (Delta = 2 mod 3: 8, 11); a left-out vertex has exactly one unit of slack; with three parts a joined pair of components already has r_a + r_b = Delta - 1 - r_c vertices, which is why the ending at Delta = 9 is a count; a Cranston-Rabern ending with (3,3,2) gives at most K7 (Delta - 2) and no partition argument of this kind gives K9.",
+  "statement": "A plan, not a result (docs/archive/GENERALISE.md). Counts: the five open cases of Cranston-Rabern's Conjecture 1 (Delta in {6, 8, 9, 11, 12}) are exactly those where Delta - 1 written with parts 3 and 2 needs one bipartite part (Delta = 0 mod 3: 6, 9, 12) or two (Delta = 2 mod 3: 8, 11); a left-out vertex has exactly one unit of slack; with three parts a joined pair of components already has r_a + r_b = Delta - 1 - r_c vertices, which is why the ending at Delta = 9 is a count; a Cranston-Rabern ending with (3,3,2) gives at most K7 (Delta - 2) and no partition argument of this kind gives K9.",
   "depends": [
    "literature-check-2026-12-20"
   ],
   "files": [
-   "docs/GENERALISE.md",
+   "docs/archive/GENERALISE.md",
    "docs/LITERATURE.md"
   ],
   "source": "written 2026-12-20; literature facts from arXiv abstracts and search extracts",
@@ -1596,46 +1596,46 @@
  {
   "slug": "lean-lemma4",
   "status": "proved",
-  "statement": "In core Lean 4 (lean/BK/Brooks.lean, lean/BK/Lemma4.lean): (1) brooks3: if C is a set of vertices of A closed under adjacency in A, every vertex of C has exactly three neighbours in A, and every proper 3-colouring of A minus a vertex v of C gives distinct colours to distinct neighbours of v, then two neighbours of a vertex of C are adjacent (Brooks' theorem for degree three in the form needed; proof by Kempe chains obtained by walking the uncoloured vertex); (2) reg: in a size-first minimum (3,3,2) partition of a graph with no 8-colouring whose left-out vertex just fails to fit its part, every vertex of the component of the left-out vertex can be the left-out one with the same properties; (3) shape_of (Lemma 4): that component is a K4 if it lies in a 3-part, and in the bipartite part each of its vertices has exactly two neighbours in the part.",
+  "statement": "In core Lean 4 (research/club-k6-lean/BK/Brooks.lean, research/club-k6-lean/BK/Lemma4.lean): (1) brooks3: if C is a set of vertices of A closed under adjacency in A, every vertex of C has exactly three neighbours in A, and every proper 3-colouring of A minus a vertex v of C gives distinct colours to distinct neighbours of v, then two neighbours of a vertex of C are adjacent (Brooks' theorem for degree three in the form needed; proof by Kempe chains obtained by walking the uncoloured vertex); (2) reg: in a size-first minimum (3,3,2) partition of a graph with no 8-colouring whose left-out vertex just fails to fit its part, every vertex of the component of the left-out vertex can be the left-out one with the same properties; (3) shape_of (Lemma 4): that component is a K4 if it lies in a 3-part, and in the bipartite part each of its vertices has exactly two neighbours in the part.",
   "depends": [
    "exchange-lemmas-lean",
    "lean-partition"
   ],
   "files": [
-   "lean/BK/Brooks.lean",
-   "lean/BK/Lemma4.lean",
-   "lean/check.log"
+   "research/club-k6-lean/BK/Brooks.lean",
+   "research/club-k6-lean/BK/Lemma4.lean",
+   "research/club-k6-lean/check.log"
   ],
-  "source": "lean/check.sh (Lean built here, stage0 of v4.37.1), 2026-12-20",
+  "source": "research/club-k6-lean/check.sh (Lean built here, stage0 of v4.37.1), 2026-12-20",
   "notes": "Proved in Lean: #print axioms shows propext, Classical.choice, Quot.sound only. This is Lemma 4 under the size-first potential, which until now was argued. It is not yet assembled into structure_lemma of the skeleton (the fields good, deg4, deg2, tri of Hist remain to be derived from it)."
  },
  {
   "slug": "lean-move-exists",
   "status": "proved",
-  "statement": "In core Lean 4 (lean/BK/Move.lean): for a run (a walk with its decoration), if the active component has a vertex that has not moved, there are a vertex y of the active component that has not moved and a part q such that the partition with y left out is a size-first minimum, y has at most three (two) neighbours in q, and the step follows the rules (Run.move_exists); hence shuffle of the skeleton: a walk one move longer exists.",
+  "statement": "In core Lean 4 (research/club-k6-lean/BK/Move.lean): for a run (a walk with its decoration), if the active component has a vertex that has not moved, there are a vertex y of the active component that has not moved and a part q such that the partition with y left out is a size-first minimum, y has at most three (two) neighbours in q, and the step follows the rules (Run.move_exists); hence shuffle of the skeleton: a walk one move longer exists.",
   "depends": [
    "lean-partition",
    "exchange-lemmas-lean"
   ],
   "files": [
-   "lean/BK/Move.lean",
-   "lean/BK/Walk.lean",
-   "lean/BK/Skeleton.lean",
-   "lean/check.log",
-   "lean/skeleton.log"
+   "research/club-k6-lean/BK/Move.lean",
+   "research/club-k6-lean/BK/Walk.lean",
+   "research/club-k6-lean/BK/Skeleton.lean",
+   "research/club-k6-lean/check.log",
+   "research/club-k6-lean/skeleton.log"
   ],
-  "source": "lean/check.sh and lean/skeleton.sh, 2026-12-20",
+  "source": "research/club-k6-lean/check.sh and research/club-k6-lean/skeleton.sh, 2026-12-20",
   "notes": "Proved in Lean, standard axioms only. Uses the degree bound 9: three neighbours in the K4, more than three in the other 3-part, hence at most two in the bipartite part; on a cycle two, hence at most three in one 3-part."
  },
  {
   "slug": "frame-k-r-reading-2026-12-20",
   "status": "argued",
-  "statement": "Reading of the five-plus-three proof (cvlessis/bkdb a55194f) for other degrees (docs/FRAME.md): (1) its Claims 2.1, 2.2 and the first half of 2.3 hold for every split D - 1 = k + 3; the second half of Claim 2.3 and the step 'every high lies in R_0' use D = 9 as a number; (2) at D = 8 (k = 4) the marks of a tracked triangle never change, no two highs are adjacent at a reference state, and their four-colour lemma gives: a graph with maximum degree at most 8, no 7-colouring and no K5 has, at a reference state, an O5 component in G[A + h].",
+  "statement": "Reading of the five-plus-three proof (cvlessis/bkdb a55194f) for other degrees (docs/archive/FRAME.md): (1) its Claims 2.1, 2.2 and the first half of 2.3 hold for every split D - 1 = k + 3; the second half of Claim 2.3 and the step 'every high lies in R_0' use D = 9 as a number; (2) at D = 8 (k = 4) the marks of a tracked triangle never change, no two highs are adjacent at a reference state, and their four-colour lemma gives: a graph with maximum degree at most 8, no 7-colouring and no K5 has, at a reference state, an O5 component in G[A + h].",
   "depends": [
    "k6-at-9-five-plus-three"
   ],
   "files": [
-   "docs/FRAME.md",
+   "docs/archive/FRAME.md",
    "docs/EXTERNAL_K6.md"
   ],
   "source": "read and argued 2026-12-20, one reader, one sitting",
@@ -1644,16 +1644,16 @@
  {
   "slug": "sparse-highs-kostochka-yancey-2026-12-20",
   "status": "argued+computed",
-  "statement": "(docs/FOR_K6_FREE.md sections 3-5; docs/FRAME.md sections 5-8.) (a) At an optimal (k,r) state every vertex of J = A + h has at most k + 1 neighbours in J, by moving a vertex across the sides (Lean at k = 5, r = 3: claim k6-free-cross-moves-lean). (b) For k >= 5, a (k+1)-critical graph with maximum degree at most k + 1 in which every vertex of degree k + 1 has at most one neighbour of degree k + 1 is K_{k+1}; for k >= 7 the same with 'at most two'. Derived from Gallai's theorem on low vertices, the Kostochka-Yancey bound for critical graphs that are not Ore graphs, and the remark that a c-Ore graph other than K_c has a vertex of degree at least c + 1 for c >= 6. (c) A 9-critical graph with maximum degree 9 and no K9 in which every vertex of degree 9 has at most s neighbours of degree 9 has at most 18, 21, 25, 33, 57, 209 vertices for s = 1, ..., 6.",
+  "statement": "(docs/FOR_K6_FREE.md sections 3-5; docs/archive/FRAME.md sections 5-8.) (a) At an optimal (k,r) state every vertex of J = A + h has at most k + 1 neighbours in J, by moving a vertex across the sides (Lean at k = 5, r = 3: claim k6-free-cross-moves-lean). (b) For k >= 5, a (k+1)-critical graph with maximum degree at most k + 1 in which every vertex of degree k + 1 has at most one neighbour of degree k + 1 is K_{k+1}; for k >= 7 the same with 'at most two'. Derived from Gallai's theorem on low vertices, the Kostochka-Yancey bound for critical graphs that are not Ore graphs, and the remark that a c-Ore graph other than K_c has a vertex of degree at least c + 1 for c >= 6. (c) A 9-critical graph with maximum degree 9 and no K9 in which every vertex of degree 9 has at most s neighbours of degree 9 has at most 18, 21, 25, 33, 57, 209 vertices for s = 1, ..., 6.",
   "depends": [
    "frame-k-r-reading-2026-12-20"
   ],
   "files": [
-   "docs/FRAME.md",
+   "docs/archive/FRAME.md",
    "docs/FOR_K6_FREE.md",
-   "scripts/frame_arith.py"
+   "research/scripts/frame_arith.py"
   ],
-  "source": "argued 2026-12-20; arithmetic computed by scripts/frame_arith.py (exact fractions); Kostochka-Yancey (JCTB 2014; Combinatorica 2018) and Rabern's theorems quoted from abstracts and search extracts",
+  "source": "argued 2026-12-20; arithmetic computed by research/scripts/frame_arith.py (exact fractions); Kostochka-Yancey (JCTB 2014; Combinatorica 2018) and Rabern's theorems quoted from abstracts and search extracts",
   "notes": "The derivations are argued; only the arithmetic is computed, and it corrected two hand numbers (33, not 35, for s = 4; for 'at most two' only the order k + 2 survives, not 'n <= 12'). The quoted theorems were not checked against the papers. (b) does not replace the five-colour lemma of the external proof: that lemma bounds high neighbours of removable vertices of J only, (b) needs the bound at every vertex of a critical subgraph, and the two agree only if the vertices concerned are removable (open lemma, docs/FOR_K6_FREE.md section 4). (b) with 'at most one' is contained in published theorems of Rabern for k + 1 >= 7 and in the external five-colour lemma for k + 1 = 6; whether 'at most two' is in the literature was not searched."
  },
  {
@@ -1669,7 +1669,7 @@
    "docs/FOR_K6_FREE.md"
   ],
   "source": "Lean 4.37.0, Mathlib v4.37.0, on a GitHub runner: brianrabern/konigsberg, branch check-cvlessis-k6, commit b039187, run 50675320174; #print axioms of (1)-(5): propext, Classical.choice, Quot.sound",
-  "notes": "Compiled only there, on top of their commit fetched by hash; lean/check.sh of this repository has no Mathlib and does not compile it. The statements are about their definitions, which were read but are not ours. These lemmas do not shorten their proof; (1) says the degree hypothesis of their matching lemma holds at every vertex of J, (4) gives non-removable vertices of degree six a rigid triple in R."
+  "notes": "Compiled only there, on top of their commit fetched by hash; research/club-k6-lean/check.sh of this repository has no Mathlib and does not compile it. The statements are about their definitions, which were read but are not ours. These lemmas do not shorten their proof; (1) says the degree hypothesis of their matching lemma holds at every vertex of J, (4) gives non-removable vertices of degree six a rigid triple in R."
  },
  {
   "slug": "toward-bk9-after-k6-2026-12-20",
@@ -1694,15 +1694,15 @@
    "docs/TOWARD_BK9.md"
   ],
   "source": "Lean 4.37.0, Mathlib v4.37.0, GitHub runner: brianrabern/konigsberg, branch check-cvlessis-k6, commit eae7b52, run 50684412903; #print axioms: propext, Classical.choice, Quot.sound",
-  "notes": "Built inside the external project only because it has Mathlib at hand; the file imports Mathlib alone. Not compiled by lean/check.sh."
+  "notes": "Built inside the external project only because it has Mathlib at hand; the file imports Mathlib alone. Not compiled by research/club-k6-lean/check.sh."
  },
  {
   "slug": "k7-local-reducibility-census-2026-12-20",
   "status": "computed",
-  "statement": "(scripts/k7_census.py, data/k7_census.json, docs/TOWARD_BK9.md section 9.) For a K7 Q of degree-9 vertices in a graph with maximum degree 9 that is not 8-colourable while every proper induced subgraph is: among the induced configurations Q + m outside vertices (each with 1, 2 or 3 neighbours in Q, any graph among them), those certified reducible by the Alon-Tarsi criterion with lists of size d_F(v) - 1, or containing one, number 0 of 3 (m = 1), 2 of 32 (m = 2), 252 of 602 (m = 3), 19653 of 24544 (m = 4). In particular: two adjacent outside vertices with three neighbours each in Q sharing one or two of them are reducible; of the 76 configurations of three outside vertices with three neighbours each, 4 survive; of the 1509 with four such vertices, none survives. With pairwise non-adjacent outside vertices, a complete search over families of up to ten outside vertices with two or three neighbours in Q finds no minimal reducible configuration other than twelve on three vertices.",
+  "statement": "(research/scripts/k7_census.py, data/k7_census.json, docs/TOWARD_BK9.md section 9.) For a K7 Q of degree-9 vertices in a graph with maximum degree 9 that is not 8-colourable while every proper induced subgraph is: among the induced configurations Q + m outside vertices (each with 1, 2 or 3 neighbours in Q, any graph among them), those certified reducible by the Alon-Tarsi criterion with lists of size d_F(v) - 1, or containing one, number 0 of 3 (m = 1), 2 of 32 (m = 2), 252 of 602 (m = 3), 19653 of 24544 (m = 4). In particular: two adjacent outside vertices with three neighbours each in Q sharing one or two of them are reducible; of the 76 configurations of three outside vertices with three neighbours each, 4 survive; of the 1509 with four such vertices, none survives. With pairwise non-adjacent outside vertices, a complete search over families of up to ten outside vertices with two or three neighbours in Q finds no minimal reducible configuration other than twelve on three vertices.",
   "depends": [],
   "files": [
-   "scripts/k7_census.py",
+   "research/scripts/k7_census.py",
    "data/k7_census.json",
    "docs/TOWARD_BK9.md"
   ],
@@ -1726,15 +1726,15 @@
  {
   "slug": "k7-census-one-level-down-2026-12-20",
   "status": "computed",
-  "statement": "(scripts/k7_census_low.py, docs/TOWARD_BK9.md section 11.) In a 7-critical set F with all degrees 7 or 8 containing a K7 Q one of whose vertices v has degree 7 in F: among the induced configurations Q + m outside vertices (each with 1, 2 or 3 neighbours in Q; the other clique vertices with at most two outside neighbours in F), those certified reducible by the Alon-Tarsi criterion, or containing one, number 0 of 6 (m = 1), 19 of 66 (m = 2), 681 of 1078 (m = 3).",
+  "statement": "(research/scripts/k7_census_low.py, docs/TOWARD_BK9.md section 11.) In a 7-critical set F with all degrees 7 or 8 containing a K7 Q one of whose vertices v has degree 7 in F: among the induced configurations Q + m outside vertices (each with 1, 2 or 3 neighbours in Q; the other clique vertices with at most two outside neighbours in F), those certified reducible by the Alon-Tarsi criterion, or containing one, number 0 of 6 (m = 1), 19 of 66 (m = 2), 681 of 1078 (m = 3).",
   "depends": [
    "k7-local-reducibility-census-2026-12-20"
   ],
   "files": [
-   "scripts/k7_census_low.py",
+   "research/scripts/k7_census_low.py",
    "docs/TOWARD_BK9.md"
   ],
-  "source": "computed 2026-12-20 with the program of scripts/k7_census.py and exponent bounds for lists of 7 colours",
+  "source": "computed 2026-12-20 with the program of research/scripts/k7_census.py and exponent bounds for lists of 7 colours",
   "notes": "A sufficient test with worst-case list sizes (other clique vertices and all outside vertices taken of degree 8 in F). That the K7 lies in F is argued, not in Lean, and only in the case where the colour repeated at v is on two of its outside neighbours."
  },
  {
@@ -1746,10 +1746,10 @@
   ],
   "files": [
    "docs/TOWARD_BK9.md",
-   "scripts/dense_partition_check.py"
+   "research/scripts/dense_partition_check.py"
   ],
   "source": "argued 2026-12-20 from Haxell's theorem that a graph of maximum degree D is strongly (3D-1)-colourable (quoted, Combin. Probab. Comput. 13 (2004)), and from two lemmas of Cranston-Rabern arXiv 1203.5380 quoted in section 9 (no K3 v E6 in a 9-mule; a vertex outside a K8 has at most one neighbour in it)",
-  "notes": "Not in Lean (Haxell's theorem is not in Mathlib). The random check of scripts/dense_partition_check.py is weak: all 7500 graphs are 7-colourable too. The overlap analysis (cliques of size >= 7 group into disjoint K7, K8 and K8 minus an edge) is by hand. Rabern's Theorem 4.3 (arXiv 1209.3646) has K8 in place of K7 without the mule facts."
+  "notes": "Not in Lean (Haxell's theorem is not in Mathlib). The random check of research/scripts/dense_partition_check.py is weak: all 7500 graphs are 7-colourable too. The overlap analysis (cliques of size >= 7 group into disjoint K7, K8 and K8 minus an edge) is by hand. Rabern's Theorem 4.3 (arXiv 1209.3646) has K8 in place of K7 without the mule facts."
  },
  {
   "slug": "boundary-forcing-and-its-limit-2026-12-20",
@@ -1768,16 +1768,16 @@
  {
   "slug": "k7-census-identification-2026-12-20",
   "status": "computed",
-  "statement": "(scripts/k7_census_contract.py, docs/TOWARD_BK9.md section 12(d).) Configurations of a K7 of degree-9 vertices with m outside vertices in a minimum-order counterexample in which a vertex outside a K8 has at most one neighbour in it: excluded by the Alon-Tarsi list test or by one identification of a clique vertex with a non-adjacent outside vertex followed by the list test (or containing an excluded one): 0 of 3 (m = 1), 5 of 32 (m = 2), 344 of 602 (m = 3), 21834 of 24544 (m = 4). With four outside vertices of three clique neighbours each, 0 of 1509 survive; configurations with clique-neighbour counts 2,1,1,1 and 1,1,1,1 all survive.",
+  "statement": "(research/scripts/k7_census_contract.py, docs/TOWARD_BK9.md section 12(d).) Configurations of a K7 of degree-9 vertices with m outside vertices in a minimum-order counterexample in which a vertex outside a K8 has at most one neighbour in it: excluded by the Alon-Tarsi list test or by one identification of a clique vertex with a non-adjacent outside vertex followed by the list test (or containing an excluded one): 0 of 3 (m = 1), 5 of 32 (m = 2), 344 of 602 (m = 3), 21834 of 24544 (m = 4). With four outside vertices of three clique neighbours each, 0 of 1509 survive; configurations with clique-neighbour counts 2,1,1,1 and 1,1,1,1 all survive.",
   "depends": [
    "k7-local-reducibility-census-2026-12-20"
   ],
   "files": [
-   "scripts/k7_census_contract.py",
+   "research/scripts/k7_census_contract.py",
    "data/k7_census_contract.json",
    "docs/TOWARD_BK9.md"
   ],
-  "source": "computed 2026-12-20; the list-only counts 0, 2, 252, 19653 reproduce scripts/k7_census.py with an independently written tester for a clique of any size",
+  "source": "computed 2026-12-20; the list-only counts 0, 2, 252, 19653 reproduce research/scripts/k7_census.py with an independently written tester for a clique of any size",
   "notes": "Validity of the identification step is argued in the script header (degree at most 9, no K9 by the quoted lemma on K8, fewer vertices). A sufficient test only."
  },
  {
@@ -1821,10 +1821,10 @@
   ],
   "files": [
    "docs/TOWARD_BK9.md",
-   "docs/WAY_FORWARD.md"
+   "docs/archive/WAY_FORWARD.md"
   ],
   "source": "argued 2026-12-20 from the two cost identities of proofs/k6-free (cost_move_left, cost_move_right)",
-  "notes": "A statement about this method, not an impossibility theorem. It withdraws the expectation stated in docs/WAY_FORWARD.md section 2 that the frontier would consist of configurations with heavy contact to a clique."
+  "notes": "A statement about this method, not an impossibility theorem. It withdraws the expectation stated in docs/archive/WAY_FORWARD.md section 2 that the frontier would consist of configurations with heavy contact to a clique."
  },
  {
   "slug": "split-six-two-first-step-lean",
@@ -1851,7 +1851,7 @@
   ],
   "files": [
    "docs/TOWARD_BK9.md",
-   "docs/WAY_FORWARD.md"
+   "docs/archive/WAY_FORWARD.md"
   ],
   "source": "argued 2026-12-20 from section 2 of six-cliques.tex in proofs/k6-free (read, not copied); the last sentence is Lean (six_two_exists_crit) plus Brooks",
   "notes": "That K7-freeness with maximum degree 9 implying 8-colourability is beyond the published results (Reed's bound at omega = 6, Delta = 9; Cranston-Rabern reach Delta - 3 for Delta >= 13) is stated from memory and was not searched. K7 is not proved."
@@ -1987,14 +1987,14 @@
  {
   "slug": "k7-clique-bundle-search-2026-12-20",
   "status": "computed",
-  "statement": "A solver search for a minimal clique bundle with |A0| = n: none for n = 4,...,8 (1, 30, 49, 98, 206 candidates refuted), as theory already forces for n <= 9. n = 10: **no bundle.** Structured search (`scripts/bundle_n10_patterns.py`): the forced degree pattern leaves 182 patterns of edges between Q and A₀ up to permuting Q; for each, the graph on A₀ is searched and refuted (186 to 479 candidates in the patterns logged; about 100 s in all on one core). Positive control (`scripts/bundle_control.py`): with three clique vertices in place of five the same code finds the blow-up of C5 with parts 3, 2, 3, 2, 3 after 292 candidates. So a bundle has at least eleven outside vertices.",
+  "statement": "A solver search for a minimal clique bundle with |A0| = n: none for n = 4,...,8 (1, 30, 49, 98, 206 candidates refuted), as theory already forces for n <= 9. n = 10: **no bundle.** Structured search (`research/scripts/bundle_n10_patterns.py`): the forced degree pattern leaves 182 patterns of edges between Q and A₀ up to permuting Q; for each, the graph on A₀ is searched and refuted (186 to 479 candidates in the patterns logged; about 100 s in all on one core). Positive control (`research/scripts/bundle_control.py`): with three clique vertices in place of five the same code finds the blow-up of C5 with parts 3, 2, 3, 2, 3 after 292 candidates. So a bundle has at least eleven outside vertices.",
   "depends": [
    "k7-clique-bundle-reductions-2026-12-20"
   ],
   "files": [
    "docs/TOWARD_BK9.md"
   ],
-  "source": "pysat (CaDiCaL 1.5.3 for the main problem, Glucose 4 for the colouring checks), counterexample-guided: K7s and 6-colourings of A0 plus a triple are excluded by added clauses; cloud session of 20 December 2026; scripts/bundle_search.py (flat, n <= 8), scripts/bundle_n10_patterns.py (n = 10: `python3 scripts/bundle_n10_patterns.py out.log 600`, about 100 s), scripts/bundle_control.py (positive control); sanity check of the flat search with the K7 ban off finds the expected gadget at n = 5",
+  "source": "pysat (CaDiCaL 1.5.3 for the main problem, Glucose 4 for the colouring checks), counterexample-guided: K7s and 6-colourings of A0 plus a triple are excluded by added clauses; cloud session of 20 December 2026; research/scripts/bundle_search.py (flat, n <= 8), research/scripts/bundle_n10_patterns.py (n = 10: `python3 research/scripts/bundle_n10_patterns.py out.log 600`, about 100 s), research/scripts/bundle_control.py (positive control); sanity check of the flat search with the K7 ban off finds the expected gadget at n = 5",
   "notes": "The n <= 9 results carry no information beyond a check of the encoding. The n = 10 run fixes each of the 182 patterns of edges between Q and A0 (up to permuting Q) allowed by the forced degree pattern and solves for the graph on A0. It covers minimal bundles with exactly ten outside vertices only. Positive control: with three clique vertices in place of five the same code finds the blow-up of C5 with parts 3,2,3,2,3 (292 candidates)."
  },
  {
@@ -2007,10 +2007,10 @@
   ],
   "files": [
    "docs/TOWARD_BK9.md",
-   "scripts/bundle_flat.py",
-   "scripts/bundle_general.py"
+   "research/scripts/bundle_flat.py",
+   "research/scripts/bundle_general.py"
   ],
-  "source": "scripts/bundle_flat.py (pysat: CaDiCaL 1.5.3 main instance, Glucose 4 colouring checks; rows and columns of the Q-A0 matrix in lexicographic order; counterexample-guided exclusion of K7s and of 6-colourings). n = 11 whole problem: cloud session of 20 December 2026, `python3 scripts/bundle_flat.py 11 out.log 20000`, 1287 s. Cases k0 = 1, 2, 3, 5 at n = 11 and k0 = 3 at n = 12: GitHub runner, Konigsberg branch check-cvlessis-k6, commit c2f9e36, workflow 'bundle search', run 50738888614. Controls on every job: n = 10 refuted (1462 candidates); three clique vertices in place of five gives the C5 blow-up 3,2,3,2,3 (1401 candidates). Completed 21 December 2026: run 50738888614 finished; n = 11, k0 = 4 refuted (3342 candidates, 879 s); n = 12: k0 = 1 refuted (10452 candidates, 18004 s), k0 = 2 refuted (6725, 13760 s), k0 = 4 and k0 = 5 stopped at the time limit (9392 and 12471 candidates). The two undecided cases were split into 15 and restarted: commit 20f6b17, run 50796189732. Run 50796189732 finished 21 December 2026, 17:30 UTC: of the 15 sub-cases at n = 12, nine refuted (k0=5: r1=11111, 11100, 00000; k0=4: r1=11100, 11001, 11000, 10001, 00001, 00000) and six stopped at the time limit (k0=5: r1=11110, 11000, 10000; k0=4: r1=11110, 11101, 10000); no bundle printed; no further runs started.",
+  "source": "research/scripts/bundle_flat.py (pysat: CaDiCaL 1.5.3 main instance, Glucose 4 colouring checks; rows and columns of the Q-A0 matrix in lexicographic order; counterexample-guided exclusion of K7s and of 6-colourings). n = 11 whole problem: cloud session of 20 December 2026, `python3 research/scripts/bundle_flat.py 11 out.log 20000`, 1287 s. Cases k0 = 1, 2, 3, 5 at n = 11 and k0 = 3 at n = 12: GitHub runner, Konigsberg branch check-cvlessis-k6, commit c2f9e36, workflow 'bundle search', run 50738888614. Controls on every job: n = 10 refuted (1462 candidates); three clique vertices in place of five gives the C5 blow-up 3,2,3,2,3 (1401 candidates). Completed 21 December 2026: run 50738888614 finished; n = 11, k0 = 4 refuted (3342 candidates, 879 s); n = 12: k0 = 1 refuted (10452 candidates, 18004 s), k0 = 2 refuted (6725, 13760 s), k0 = 4 and k0 = 5 stopped at the time limit (9392 and 12471 candidates). The two undecided cases were split into 15 and restarted: commit 20f6b17, run 50796189732. Run 50796189732 finished 21 December 2026, 17:30 UTC: of the 15 sub-cases at n = 12, nine refuted (k0=5: r1=11111, 11100, 00000; k0=4: r1=11100, 11001, 11000, 10001, 00001, 00000) and six stopped at the time limit (k0=5: r1=11110, 11000, 10000; k0=4: r1=11110, 11101, 10000); no bundle printed; no further runs started.",
   "notes": "Rests on the reductions (argued, with Gallai's theorem quoted): at most n - 10 outside vertices lie outside each critical part. The solver's refutations are not certified by an independent proof checker. Evidence for, not a proof of, the non-existence of bundles: sizes are unbounded. n = 12 is NOT settled: after a second run six of fifteen sub-cases are undecided."
  },
  {
@@ -2286,7 +2286,7 @@
   "depends": [],
   "files": [
    "docs/TOWARD_BK9.md",
-   "docs/BRIEF_FOR_AGENTS.md"
+   "docs/archive/BRIEF_FOR_AGENTS.md"
   ],
   "source": "docs/TOWARD_BK9.md section 29",
   "notes": "Proposed as a stronger induction hypothesis. Possibly false. Two neighbouring statements are false: several forbidden colours per vertex within the slack 9 - d(v) (a centre with eight leaves), and non-independent classes (colour 1 forbidden on the 15-vertex 8-regular graph of chromatic number 8)."
@@ -2626,7 +2626,7 @@
   "depends": [],
   "files": [
    "proofs/k7-minimum-additions/Skeleton.lean",
-   "docs/PROOF_SKELETON.md"
+   "docs/archive/PROOF_SKELETON.md"
   ],
   "source": "Konigsberg branch check-cvlessis-k6, commit 25cb255, workflow run 51127519832: build succeeds, 5 theorems audited, axioms propext, Classical.choice, Quot.sound, no sorry",
   "notes": "The direction from the statement to the goals is trivial (no counterexample exists). Under the assumption of a counterexample the negation of each goal is itself a theorem (k8_alternative, k7_alternative); the goals are the two open lines of the reductio, not statements expected to hold in some model."
@@ -2649,7 +2649,7 @@
   "depends": [],
   "files": [
    "proofs/k7-minimum-additions/Skeleton.lean",
-   "docs/PROOF_SKELETON.md"
+   "docs/archive/PROOF_SKELETON.md"
   ],
   "source": "Konigsberg branch check-cvlessis-k6, commit 26d0ea5, workflow run 51134297482: SKELETON: 9 theorems audited, axioms propext, Classical.choice, Quot.sound.",
   "notes": ""
@@ -2843,7 +2843,7 @@
   "depends": [],
   "files": [
    "proofs/k7-minimum-additions/TwoSides.lean",
-   "docs/PROOF_SKELETON_SPLIT.md"
+   "docs/archive/PROOF_SKELETON_SPLIT.md"
   ],
   "source": "Konigsberg branch check-cvlessis-k6, commit 5253546 (file then named Split.lean), workflow run 51156977986: SPLIT: 4 theorems audited, axioms propext, Classical.choice, Quot.sound.",
   "notes": ""
@@ -2851,13 +2851,13 @@
  {
   "slug": "route-2-skeleton-2026-12-22",
   "status": "conjecture",
-  "statement": "docs/PROOF_SKELETON_SPLIT.md: Chris's candidate A353 v2 laid out as a 13-line skeleton with a status tag on every line (Lean / quoted / computed / read / open). Lines 6.2, 7, 9, 11, 12.1 and 12.3 are open; line 4 is in Lean; line 10 is the Kostochka-Yancey theorem.",
+  "statement": "docs/archive/PROOF_SKELETON_SPLIT.md: Chris's candidate A353 v2 laid out as a 13-line skeleton with a status tag on every line (Lean / quoted / computed / read / open). Lines 6.2, 7, 9, 11, 12.1 and 12.3 are open; line 4 is in Lean; line 10 is the Kostochka-Yancey theorem.",
   "depends": [
    "two-sides-frame-lean",
    "candidate-proof-A353-v2-first-pass"
   ],
   "files": [
-   "docs/PROOF_SKELETON_SPLIT.md",
+   "docs/archive/PROOF_SKELETON_SPLIT.md",
    "proofs/bk9-candidates/A353-v2.pdf"
   ],
   "source": "2026-12-22.",
@@ -2881,7 +2881,7 @@
   "depends": [],
   "files": [
    "docs/TOWARD_BK9.md",
-   "docs/PROOF_SKELETON_SPLIT.md"
+   "docs/archive/PROOF_SKELETON_SPLIT.md"
   ],
   "source": "Section 47(a),(b) of docs/TOWARD_BK9.md, 2026-12-22. Theorem 2.1 and Lemma 4 of arXiv 1305.3526 quoted by paraphrase from a text extraction.",
   "notes": ""
@@ -2924,7 +2924,7 @@
   ],
   "files": [
    "docs/TOWARD_BK9.md",
-   "docs/PROOF_SKELETON_SPLIT.md"
+   "docs/archive/PROOF_SKELETON_SPLIT.md"
   ],
   "source": "Section 47(e), 2026-12-22.",
   "notes": "Sharpens unconstrained-two-sides-frame: the 5-Ore members listed there are excluded by the clique lemma. Does not close the one-block case and does not treat several blocks."
@@ -2962,7 +2962,7 @@
   ],
   "files": [
    "docs/TOWARD_BK9.md",
-   "docs/PROOF_SKELETON.md"
+   "docs/archive/PROOF_SKELETON.md"
   ],
   "source": "Section 48(c), 2026-12-22. Uses Brooks' theorem and Kostochka-Yancey (quoted).",
   "notes": "Leaves open statement B5 / (P2)."
@@ -2988,7 +2988,7 @@
   ],
   "files": [
    "docs/TOWARD_BK9.md",
-   "docs/PROOF_SKELETON.md"
+   "docs/archive/PROOF_SKELETON.md"
   ],
   "source": "Section 48(d),(e), 2026-12-22.",
   "notes": "Implies the conjecture in Case B (largest clique 7). The analogue one degree down is false (C5[K3])."

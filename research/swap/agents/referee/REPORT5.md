@@ -39,7 +39,7 @@ computation: the configurations do not occur in any test graph. The must-fail te
 
 ### G1 (gap, global). The start of the sequence
 The note assumes every K4 has an arrival that has moved, so a club has three unmoved vertices and E = {u, e, n, np}
-with u moved. `docs/K2_CLUB_LEMMA9P.md` §2, §5 uses the Cranston–Rabern convention instead: the first active
+with u moved. `docs/archive/K2_CLUB_LEMMA9P.md` §2, §5 uses the Cranston–Rabern convention instead: the first active
 component has only unmoved vertices and may lie in P3 ("Z active at time 0" is a separate case there). Under that
 convention three things are uncovered.
 

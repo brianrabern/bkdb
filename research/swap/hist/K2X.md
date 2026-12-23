@@ -7,7 +7,7 @@ the whole computation was re-run on 19 December with the engine as corrected aft
 not be cited for a case that needed cuts. "CLEAN" means a candidate structure that satisfies every encoded fact; it
 is not a graph. "Refuted" means the constraint model has no solution; it is not a proof that a person has checked.
 
-Why: `docs/K2_CLUB_LEMMA9P.md` proves that no K2 club of P3 is exhausted only if every active component of P3 is a
+Why: `docs/archive/K2_CLUB_LEMMA9P.md` proves that no K2 club of P3 is exhausted only if every active component of P3 is a
 triangle, and its code is lost. Path clubs are now handled separately (`CANONICAL.md`, Theorem T′), so long cycles
 are present and the K2 statement has to hold with them. This note redoes the club-local part from nothing, in the
 history engine, without any assumption on the rest of P3.
@@ -20,7 +20,7 @@ e1 e2 e3 has no unmoved vertex. Take e1 from part 0.
 * **Mates.** If two of the entrants come from the same 3-part, the later one was unmoved in that part when the
   earlier one entered, and is adjacent to it; the earlier one's neighbours in that part were its three K4-mates.
   So they are K4-mates, sent by the same club. Three entrants, two parts: the origin parts are 001, 010 or 011
-  (patterns I, II, III); 000 is one club sending three times, a K6 (`docs/LEMMA9_AUDIT.md`, corollary).
+  (patterns I, II, III); 000 is one club sending three times, a K6 (`docs/archive/LEMMA9_AUDIT.md`, corollary).
 * **Binding.** A mate that enters second into the same component is adjacent to both of its original vertices
   (its two P3-neighbours at the first entry were the two ends of one path component). So in pattern I,
   e2 ~ a, b, and in pattern III, e3 ~ e1, b.
@@ -51,7 +51,7 @@ no size-enlarging exchange, no σ-lowering exchange of equal size, no recolourin
 * each sending K4 has a moved member (start convention);
 * a named vertex in a 3-part that is not active sits in a K3 full component (it is, was or will be in an active
   K4, so its club is full);
-* in pattern I the members of R at moment 2 never move again (corollary D4 of `docs/LEMMA9_AUDIT.md`);
+* in pattern I the members of R at moment 2 never move again (corollary D4 of `docs/archive/LEMMA9_AUDIT.md`);
 * when a (or b) is a member of the next sending K4, either that K4 is active right after the exit (the two
   partitions are consecutive: no unnamed neighbour moves, floats keep their parts) or another member arrived later.
 
@@ -490,7 +490,7 @@ CEGAR loop and keeps the facts, the hidden-bipartite check, K6 and the catalogue
 So the K2 lemma is, for 178 of the 189 cases, Lemma 4, Lemma 6(a), the counts 3 + 4 + 2 and ω ≤ 5; the
 catalogue matters for 4 cases here and for none in the second implementation.
 
-**(d) By hand.** `docs/K2_HAND.md` (argued by the author in one day, read by nobody): a hand argument for
+**(d) By hand.** `docs/archive/K2_HAND.md` (argued by the author in one day, read by nobody): a hand argument for
 every case. The reduction: two of the three entrants are K4-mates sent by one club R. Lemma S: if the K4 that
 sends the second mate has another member that never moved, the K2 component it enters is joined to that K4 (K6);
 no exits, coincidences or patterns. Otherwise R is at its third activation, and the three patterns are done by

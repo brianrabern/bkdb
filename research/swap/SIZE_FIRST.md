@@ -70,7 +70,7 @@ assumes their proof meets a P3 club only as a twice-entered partner, which depen
 > **Twin Lemma (open).** There is a rule for choosing moves under which the first refill never happens; equivalently,
 > under which no vertex is ever forced to enter the leftover of a neighbour.
 
-K6 at χ = Δ = 9 ⇐ Twin Lemma + the audit above + second readings of reduction steps 1–3 (docs/K6_REDUCTION.md).
+K6 at χ = Δ = 9 ⇐ Twin Lemma + the audit above + second readings of reduction steps 1–3 (docs/archive/K6_REDUCTION.md).
 
 ## What is known about the twin move
 
@@ -116,7 +116,7 @@ Every vertex is in a part; the "uncoloured vertex" of our notation is their spec
 
 So the only direct uses of σ-minimality in CR §2 are Lemma 4(1) and 4(2), and both keep every |S_i|.
 Consequences:
-* The ingredients listed in `docs/K2_CLUB_LEMMA9P.md` (Lemma 4′, 5′(a), Pairing, 6-R, 6-S, [L9-3part]) are all of
+* The ingredients listed in `docs/archive/K2_CLUB_LEMMA9P.md` (Lemma 4′, 5′(a), Pairing, 6-R, 6-S, [L9-3part]) are all of
   this kind, so the K2-club statement carries over to size-first partitions with its hypotheses unchanged
   (every active P3 component a triangle; second reading of §4.2 and the [L9-3part] rewrite still pending).
   The finite check itself cannot be re-run here: its code is not in the repository.

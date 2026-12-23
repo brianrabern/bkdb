@@ -9,7 +9,7 @@ Each statement carries one of four labels.
 
 * **Lean** — compiled on top of commit `a55194f` with Lean 4.37.0 and Mathlib v4.37.0; `#print axioms` gives
   `propext`, `Classical.choice`, `Quot.sound` only.
-* **computed** — exact arithmetic by `scripts/frame_arith.py` in this repository.
+* **computed** — exact arithmetic by `research/scripts/frame_arith.py` in this repository.
 * **argued** — a written argument read by one reader; not formalised.
 * **open** — not known to us.
 
@@ -90,7 +90,7 @@ For r = 3 and general k = D − 4 (**argued**, from reading §2 once closely):
   at most 5 vertices). For k ≥ 6 the natural repaired conclusion is weaker: the high neighbours of a high lie
   in one triangle.
 * r = 2: the witness count of Claim 2.1 becomes (k − 1) + 2 + 2 = D, one short of a contradiction. The small
-  side then has odd cycles as marks. `lean/BK/` in this repository (`Brooks.lean`, `Lemma4.lean`,
+  side then has odd cycles as marks. `research/club-k6-lean/BK/` in this repository (`Brooks.lean`, `Lemma4.lean`,
   `Partition.lean`; core Lean, no Mathlib) has the odd-cycle side worked out for parts of size 2.
 
 ## 4. The critical case of the k-colour lemma, and the gap
@@ -186,7 +186,7 @@ Not excluded by us. O5 is a 5-Ore graph of maximum degree 5, which is why the co
 
 * Lean: copy `proofs/k6-free-additions/Cross.lean` to `BK9/Cross.lean` in `proofs/k6-free` at `a55194f`, then
   `lake build BK9.Cross` and `#print axioms BK9.K6Free.Optimal.not_colOn_cross_of_six`.
-* Arithmetic: `python3 scripts/frame_arith.py` (standard library, a few seconds).
+* Arithmetic: `python3 research/scripts/frame_arith.py` (standard library, a few seconds).
 * Sources quoted, from abstracts and extracts rather than full texts: Kostochka–Yancey, "Ore's conjecture on
   color-critical graphs is almost true" and "A Brooks-type result for sparse critical graphs"; Rabern,
   arXiv 1102.1023 and 1202.5855; Kostochka–Rabern–Stiebitz, "Graphs with chromatic number close to maximum

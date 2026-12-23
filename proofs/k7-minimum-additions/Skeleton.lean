@@ -3,7 +3,7 @@ import Seven.Eight
 /-!
 # The proof skeleton, as one theorem
 
-`docs/PROOF_SKELETON.md` in bkdb reduces the Borodin–Kostochka statement at maximum degree 9 to two
+`docs/archive/PROOF_SKELETON.md` in bkdb reduces the Borodin–Kostochka statement at maximum degree 9 to two
 goals about a minimum-order counterexample `F`:
 
 * `GoalA` (line 6.4): if `F` has an 8-clique, then for some 8-clique `Q` some 8-colouring of `F - Q`

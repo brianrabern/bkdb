@@ -64,7 +64,7 @@ occur in a vertex-critical graph with χ = Δ):
   K_1 + K_t + K_{|B|−t−1} or E3 + K_{|B|−3}, or |B| ≤ 5 and B = E3 ∨ K_{|B|−3}. **This gives our "a triangle has at
   most 5 common neighbours" and more:** with ω(B) ≤ 2 and |B| = 5 only K1 + 2K2 and E3 + K2 remain, whereas our
   catalogue computation also left E5. So our computed statement is weaker than the published one (the catalogue
-  holds d1-AT graphs, a sufficient condition only). `docs/K2_HAND.md` §5 should cite the lemma, not the
+  holds d1-AT graphs, a sufficient condition only). `docs/archive/K2_HAND.md` §5 should cite the lemma, not the
   computation.
 * The same paper shows Borodin–Kostochka equivalent to: every graph with χ = Δ = 9 contains K3 ∨ E6 as a
   subgraph; and that a minimum counterexample contains no K4 ∨ E_{Δ−4} and (apart from three small exceptional
@@ -84,7 +84,7 @@ must-fail tests in `docs/STATUS.md` were found to have no power against the path
 2. Read Cranston–Rabern §2 and §3 line by line against `LEMMA9_AUDIT.md` (done once by the author from the PDF,
    by no one else).
 3. Done 2026-12-20 (from a second summary of the PDF): Rabern 1202.5855 Theorem 2.1 outcome (1) is as used in
-   `docs/K6_REDUCTION.md` §3: Q on d + 1 = 9 vertices splits into cliques of sizes 4, 3, 2; at least 2, 1, 1 of
+   `docs/archive/K6_REDUCTION.md` §3: Q on d + 1 = 9 vertices splits into cliques of sizes 4, 3, 2; at least 2, 1, 1 of
    their vertices are d-movable (degree d in G); every d-movable vertex is universal in Q. So F1 with two
    universal vertices outside it is a K6. The step is correct as written, given the statement.
 4. Ask Dan Cranston whether the Δ = 9 case of their Conjecture 1 has been claimed.
@@ -96,7 +96,7 @@ hdl.handle.net/10012/17820 and uwspace bitstream bb360b51; sciencedirect S001236
 
 `research/litcheck/at.py` (Alon–Tarsi, all orientations): K3 ∨ P4 and K4 ∨ E4 are d1-AT, hence d1-choosable;
 K4 ∨ E3 and K3 ∨ K_{1,3} are not d1-AT. This agrees with the classification as summarised in §3 (the last two
-are among its exceptions), and confirms the two uses in `docs/K6_REDUCTION.md` §4(b), §5 (induced K3 ∨ P4).
+are among its exceptions), and confirms the two uses in `docs/archive/K6_REDUCTION.md` §4(b), §5 (induced K3 ∨ P4).
 
 ## 7. Priority check for K6 at Δ = 9, second pass (2026-12-21)
 

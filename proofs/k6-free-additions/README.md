@@ -16,7 +16,7 @@ warnings from this file, and
     'BK9.K6Free.Optimal.not_colOn_cross_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
     'BK9.K6Free.Optimal.swap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-It is not compiled by `lean/check.sh` of this repository, which has no Mathlib.
+It is not compiled by `research/club-k6-lean/check.sh` of this repository, which has no Mathlib.
 
 ## Two patches that weaken the hypotheses of the proof, and what follows (20 December 2026)
 

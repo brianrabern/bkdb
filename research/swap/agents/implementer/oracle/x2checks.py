@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consistency tests of the X2 tools of docs/K2_HAND.md in the implementer's model (stage 2 facts, K6 clause off),
+"""Consistency tests of the X2 tools of docs/archive/K2_HAND.md in the implementer's model (stage 2 facts, K6 clause off),
 pattern II with j = 2.  F6: b ~ e3, b ~ g1(=r), b not~ g2 must be infeasible (same for a).
 S': with g2 ~ a and e3 ~ a assumed, each edge of {a,b} + {e1,e3,g1,g2} must be forced.
 usage: x2checks.py [k/n]"""

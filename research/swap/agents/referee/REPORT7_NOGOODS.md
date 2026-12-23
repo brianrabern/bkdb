@@ -257,7 +257,7 @@ Line by line: `hist.py` 36–64, 100–200, 226–358 (for the invariants the cl
 (header, `bipartite`, `Nogoods.add`: the same omission A′ is there); `pathclub/cat.py` `find_all`; `twinall.load_cat`;
 the four self-tests; `k2x.py` `build` for how parts, floats, ghosts and `comps` are set.
 Skimmed: `hist.py` 359–432 (`active_facts`), the rest of `k2x.py`, `k2x_club.py`, `K2X.md` §2, §8, §9.
-Not read: `scen.py`, `k2.py`, `twinall.py` apart from the loader, the catalogue data, `docs/LEMMA9_AUDIT.md`.
+Not read: `scen.py`, `k2.py`, `twinall.py` apart from the loader, the catalogue data, `docs/archive/LEMMA9_AUDIT.md`.
 Taken as given: Lemma 4, Lemma 6(a) (proof in `K2X.md` §9(f) read, looks right), F6, the catalogue, ω ≤ 5.
 
 ## 11. Verdict

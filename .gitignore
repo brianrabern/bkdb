@@ -12,3 +12,6 @@ research/swap/agents/referee/enum
 research/swap/agents/referee/enum2
 !research/swap/twinall/logs/
 !research/swap/hist/logs/
+
+# caches (rebuilt on demand)
+research/pathclub/cat.pkl

@@ -5,7 +5,7 @@ e3 enters: the triangle e3 e2 e1 is exhausted. Each entrant leaves an active K4 
 3 neighbours in its own former part, at least 4 in the other 3-part and exactly 2 in P3.
 The origin parts of e1, e2, e3 are, up to exchanging the 3-parts, 001 (pattern I), 010 (II) or 011 (III): two
 entrants of the same origin part are adjacent, hence K4-mates, and 000 has one K4 sending three times (K6, see
-../../../docs/LEMMA9_AUDIT.md).
+../../../docs/archive/LEMMA9_AUDIT.md).
 
 Moments P1, P2, P3: the partition at each entry (triangle active). They are not consecutive: anything may happen in
 between, which the engine absorbs in the unnamed counts. Named vertices: a, b, e1, e2, e3 and, with MATES=1, the three

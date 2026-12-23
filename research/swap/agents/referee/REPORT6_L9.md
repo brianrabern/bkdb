@@ -1,6 +1,6 @@
 # Referee report 6 (L9): Proposition L9 and the hand inputs of the K2 computation
 
-19 December 2026. Adversarial reading by an agent that had not seen the work. Scope: `docs/LEMMA9_AUDIT.md` (all),
+19 December 2026. Adversarial reading by an agent that had not seen the work. Scope: `docs/archive/LEMMA9_AUDIT.md` (all),
 `research/swap/hist/K2X.md` §8(a), (b), (d), §9(f), (g), with `SIZE_FIRST.md`, `K6_REDUCTION.md`, parts of
 `CANONICAL.md`, and section 2 of Cranston–Rabern (arXiv 1305.3526v3) first-hand.
 
@@ -9,7 +9,7 @@ conclusion survives; the text that replaced it during this review is still incom
 that is false as written (the code applies it only where it is true), one input that is vacuous, and several
 wordings that claim more than is proved.
 
-**Files changed under me.** `docs/LEMMA9_AUDIT.md` and `research/swap/hist/CANONICAL.md` were edited at 15:13 while
+**Files changed under me.** `docs/archive/LEMMA9_AUDIT.md` and `research/swap/hist/CANONICAL.md` were edited at 15:13 while
 I was working (uncommitted; another referee's `REPORT6_T.md` appeared at 15:12). I read the audit as it stood before
 that edit and then re-read the changed bullet (lines 70–76). `K2X.md`, `SIZE_FIRST.md`, `K6_REDUCTION.md` did not
 change. I did not read `REPORT6_T.md` (one grep for the label "N3" only).
@@ -216,7 +216,7 @@ fact is applied in a tie or virtual partition by the code I read.
 ## What I read
 
 * **Line by line:** the paper's section 2 in `/tmp/cr/cr.txt` lines 112–606 (Definitions 1–8, Lemmas 4–9,
-  Theorem 3), with page 9 of the PDF compared against the text; `docs/LEMMA9_AUDIT.md` (all, both versions of the
+  Theorem 3), with page 9 of the PDF compared against the text; `docs/archive/LEMMA9_AUDIT.md` (all, both versions of the
   path bullet); `K2X.md` §1, §2, §8, §9(f), (g); `SIZE_FIRST.md`; `K6_REDUCTION.md`; `CANONICAL.md` start
   convention, §1, §2, §14 rule C′; `K2_CLUB_LEMMA9P.md` §3.1–§4.2; `k2x.py` lines 1–32, 55–80, 129–164, 203–316,
   374–396; `hist.py` header, `state`, `views`, `active_facts`, `tie_fact`, `six_a`, the `vm_*` functions.

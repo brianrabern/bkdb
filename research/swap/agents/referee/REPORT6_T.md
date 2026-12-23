@@ -11,11 +11,11 @@ reading only: three readings now (author, REPORT5, this one), all by agents.
 
 ## 1. What was read
 
-* Line by line: `CANONICAL.md` (all 443 lines); `SIZE_FIRST.md`; `SAFE_SLOT.md`; `docs/LEMMA9_AUDIT.md`;
-  `docs/K6_REDUCTION.md`; `hist/K2X.md` §1, §2, §8, §9; the paper (`/tmp/cr/cr.txt`) lines 120–603: Definitions
+* Line by line: `CANONICAL.md` (all 443 lines); `SIZE_FIRST.md`; `SAFE_SLOT.md`; `docs/archive/LEMMA9_AUDIT.md`;
+  `docs/archive/K6_REDUCTION.md`; `hist/K2X.md` §1, §2, §8, §9; the paper (`/tmp/cr/cr.txt`) lines 120–603: Definitions
   1–8, Lemma 4 with proof, Lemma 5(a) with proof, Lemma 6, Lemma 7, Lemma 9 with its five claims, start of Theorem 3.
 * Skimmed: `K2X.md` §3–§7; the paper's proofs of Lemma 5(b), (c) and Lemma 8 (not used by T′);
-  `docs/STOCKTAKE_2026-12-18.md` (first 80 lines); `docs/K2_CLUB_LEMMA9P.md` §3.3–3.4 (rule FE, Pairing);
+  `docs/archive/STOCKTAKE_2026-12-18.md` (first 80 lines); `docs/archive/K2_CLUB_LEMMA9P.md` §3.3–3.4 (rule FE, Pairing);
   header and F6 code of `hist.py`; scenarios `CLO`, `LEFT` in `scen.py`.
 * Not read: REPORT.md–REPORT4.md, `twinall/`, the other agents' reports, the rest of `K2_CLUB_LEMMA9P.md`,
   `k2x.py`, the body of `hist.py`.

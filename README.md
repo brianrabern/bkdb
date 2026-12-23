@@ -29,6 +29,8 @@ Towards a shorter proof (in progress): [`proofs/book`](proofs/book/README.md)
   its own README and `verify.sh`.
 * [`claims.json`](claims.json) and [`docs/STATUS.md`](docs/STATUS.md): the ledger of claims and the log of the search.
 * [`docs/DATABASE.md`](docs/DATABASE.md): the database of reducible configurations, its commands and conventions.
+* [`docs/`](docs/README.md) and [`research/`](research/README.md): all notes, with an index, and the record of the
+  search.
 * [`docs/LANDON_TRACE.md`](docs/LANDON_TRACE.md) and [`docs/LITERATURE.md`](docs/LITERATURE.md): where the ideas
   come from.
 * [Konigsberg](https://github.com/brianrabern/konigsberg): the research harness; its workflows rebuild these Lean

@@ -93,7 +93,7 @@ colouring of the outside with no two colours each seen by all of Q and no six ve
 same three colours. Also `statement_of_goals`, `excludes_eight_of_goalA`, `excludes_seven_of_goalB`,
 `goalB_of_forall`, `colorable_of_goodEight`, `colorable_of_goodSeven`, `out_card_le_seven`. 131 lines. Checked
 at Konigsberg `25cb255`, run 51127519832 (5 theorems audited, axioms `propext`, `Classical.choice`,
-`Quot.sound`). The English version is `docs/PROOF_SKELETON.md`.
+`Quot.sound`). The English version is `docs/archive/PROOF_SKELETON.md`.
 
 Added 22 December, the spread criterion: `goodEight_of_spread` (every colour seen by at most 6 vertices of Q
 implies `GoodEight`), `goodSeven_of_spread` (at most 5, `GoodSeven`), `goalA_of_spread`, `goalB_of_spread`.
@@ -109,7 +109,7 @@ branch `check-cvlessis-k6`, commit `b5af31d`, run 50903383497: build succeeds, a
 `colorable_eight_of_split` (two 4-colourable sides give an 8-colouring), `exists_bad_side` (in a minimum-order
 counterexample every division has a side that is not 4-colourable), `GoalSplit`, `statement_of_split`, and
 `statement_iff_split : Statement ↔ GoalSplit`. 83 lines; imports `Seven.Skeleton`. This is line 4 of
-`docs/PROOF_SKELETON_SPLIT.md`. Checked at Konigsberg `5253546`, run 51156977986 (4 theorems audited, axioms
+`docs/archive/PROOF_SKELETON_SPLIT.md`. Checked at Konigsberg `5253546`, run 51156977986 (4 theorems audited, axioms
 `propext`, `Classical.choice`, `Quot.sound`), then renamed from `Split.lean` at `7c24115` without change.
 
 ## `Cut.lean`: least divisions, the own-degree bound and the clique lemma
@@ -119,7 +119,7 @@ Mathlib only (`import Mathlib`), namespace `BK9.Cut`; it does not use the rest o
 sides), `own_le` (in a least division with budgets summing to 8 and degrees at most 9, every vertex has at
 most `r (s u)` neighbours on its own side), `cross_degree` (two adjacent vertices on different sides with full
 own sides have degree 9) and `cross_adj` (the clique lemma: two neighbours across of a vertex with a full own
-side, themselves with full own sides, are adjacent). These are S2 and S4 of `docs/PROOF_SKELETON_SPLIT.md`
+side, themselves with full own sides, are adjacent). These are S2 and S4 of `docs/archive/PROOF_SKELETON_SPLIT.md`
 and hold for 4 + 4 and for 7 + 1 colours alike (`docs/TOWARD_BK9.md` §47(c), §48(a)).
 
 To check: in a copy of `proofs/k7-minimum` (for its toolchain and Mathlib version), `lake exe cache get` and

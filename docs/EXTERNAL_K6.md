@@ -39,4 +39,4 @@ and whose removable vertices of degree 6 induce a matching; a lemma, proved by i
 allowed, says such a graph contains a K6.
 
 **Relation to the club argument of this repository.** Independent. Theirs uses parts (5, 3) and no move
-sequence; ours uses parts (3, 3, 2) and a walk. Ours is not complete in Lean (`lean/PROGRESS.md`).
+sequence; ours uses parts (3, 3, 2) and a walk. Ours is not complete in Lean (`research/club-k6-lean/PROGRESS.md`).

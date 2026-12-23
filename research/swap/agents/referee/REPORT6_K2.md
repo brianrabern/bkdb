@@ -1,7 +1,7 @@
 # Referee report 6: "a K2 club is not the first club to be exhausted" (2026-12-19)
 
 Scope: `research/swap/hist/K2X.md` §1–2, 8, 9; `k2x.py` (`instances`, `build`); `k2x_club.py`; the parts of
-`hist.py` they use; `docs/LEMMA9_AUDIT.md`; `docs/K2_CLUB_LEMMA9P.md` §3–4. No repository file was changed. Scratch
+`hist.py` they use; `docs/archive/LEMMA9_AUDIT.md`; `docs/archive/K2_CLUB_LEMMA9P.md` §3–4. No repository file was changed. Scratch
 scripts and a patched copy of the engine are in `/tmp/ref6/` (outside the repository).
 
 **Bottom line.** I found no missing case in the reduction to 189 cases, none in the splits of §9(h) and §9(j), and no
@@ -110,7 +110,7 @@ Checked by constructing histories and asking whether they fall in a listed case:
 * Virtual move: the new partition is valid (u has 2 neighbours left in the part), |P3| is unchanged and σ is
   unchanged (v had exactly 2 neighbours in its part by Lemma 4). Only static facts are applied to it. I read
   `vm_moves`, `vm_view`, `six_a`, `vm_violations`, `vm_lits` and the `tf_lits` branches line by line: sound.
-* `lean/lemma6a_z3.py` run: ALL AS EXPECTED. `lean/BK/Lemma6a.lean` not compiled (no toolchain); its statement
+* `research/club-k6-lean/lemma6a_z3.py` run: ALL AS EXPECTED. `research/club-k6-lean/BK/Lemma6a.lean` not compiled (no toolchain); its statement
   `lemma_6a` matches the fact used, with a slightly different recolouring (one colour swap outside the triangle).
 
 ## 8. NOTE: what the verdicts rest on that I did not audit fully
@@ -129,10 +129,10 @@ Checked by constructing histories and asking whether they fall in a listed case:
 
 * Line by line: K2X.md (all); LEMMA9_AUDIT.md (all); `k2x.py` (all); `k2x_club.py` (all); `hist.py` lines 1–430
   (model, `traj`, `state`, `c1_facts`, `views`, `active_facts`) and 589–641, 721–760 (virtual moves, `tie_fact`,
-  `dexp`); K2_CLUB_LEMMA9P.md §3–§4; `lean/lemma6a_z3.py`; `lean/BK/Lemma6a.lean` statements and the final theorem.
+  `dexp`); K2_CLUB_LEMMA9P.md §3–§4; `research/club-k6-lean/lemma6a_z3.py`; `research/club-k6-lean/BK/Lemma6a.lean` statements and the final theorem.
 * Skimmed: `hist.py` 430–588 and 642–720 (`view_violations`, `nogood_lits`, `sigma_violations`), `run`;
   CANONICAL.md §3 (Lemma G only); earlier referee reports (headers only); logs named above.
-* Not read: `/tmp/cr/cr.txt`, `docs/K6_REDUCTION.md`, K2_CLUB_LEMMA9P.md §5–7, `twinall.py` and the catalogue,
+* Not read: `/tmp/cr/cr.txt`, `docs/archive/K6_REDUCTION.md`, K2_CLUB_LEMMA9P.md §5–7, `twinall.py` and the catalogue,
   `xch.py`, the self-test scripts, Theorem T′.
 
 ## Verdict
