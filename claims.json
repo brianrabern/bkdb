@@ -3198,5 +3198,73 @@
   ],
   "source": "Exhaustive SAT enumeration (python-sat, cloud workspace), 2026-12-22, docs/HIGH_CLIQUES.md sections 3 and 9. Orders 10 to 16, all 15 lists of clique sizes; for lists with a 4-clique at orders 15 (sizes 4,3,1) and 16 the 4-clique condition was imposed in the instance. Controls: the accelerated search (ordering of highs inside cliques, several colourings per cut) reproduces the known lists for 4 and 6 highs.",
   "notes": "Not finished at 17 vertices: sizes (4,3,1) and (3,3,2); not run: (3,3,1,1), (3,2,2,1); at 18 vertices (4,4) not finished and the rest not run. A graph with eight highs that is not 5-Ore has at most 18 vertices."
+ },
+ {
+  "slug": "wang-preprint-2612-33470",
+  "status": "evidence",
+  "statement": "Hongyang Wang's preprint 'A proof of the Borodin-Kostochka conjecture' (arXiv:2612.33470v1, submitted 20 December 2026) claims the conjecture for every maximum degree at least 9, by optimal partitions into two K5-free sides and an analysis of 5-critical witnesses. Not read by us and not refereed; recorded as an outside claim.",
+  "depends": [],
+  "files": [
+   "docs/WANG_CUT.md",
+   "proofs/book/README.md"
+  ],
+  "source": "Cited in the other contributor's notes; existence, author, date and abstract confirmed by web search on 2026-12-22 (the fetch of arxiv.org was rate-limited, so the text was not read).",
+  "notes": "The Lean proof in proofs/bk9-core was committed 22 December 2026 (1428277, c8d4eef) and uses a different argument. An unpushed reading audit by the other contributor (docs/WANG_AUDIT.md in /Users/rabern/Documents/ChatGPT/bk) reports no outstanding gap; that is a model's reading, not a referee report."
+ },
+ {
+  "slug": "clustered-ore-graphs-exactly-eight",
+  "status": "argued+computed",
+  "statement": "The 5-Ore graphs of maximum degree at most 5 whose vertices of degree 5 induce disjoint cliques are exactly eight: K5; one on 9 vertices (two isolated highs); three on 13 vertices (high cliques (2,2), and (1,1,2) twice); three on 17 vertices ((1,1,1,3), and (2,2,2) twice). Consequently high-cliques-conjecture is equivalent to: the graphs of its class are these eight.",
+  "depends": [],
+  "files": [
+   "docs/SEVEN_STATIC_GRAPHS.md",
+   "research/blockers/ore_closure.py",
+   "research/check_static_types.py"
+  ],
+  "source": "Stated in docs/SEVEN_STATIC_GRAPHS.md (other contributor, by low splits and their Lemma G). Confirmed independently on 2026-12-22 (cloud workspace, networkx): generation by general Ore compositions gives 1, 1, 5, 24, 139 5-Ore graphs of maximum degree 5 on 5..21 vertices, of which 1, 1, 3, 3, 0 have clustered highs; generation inside the class gives none on 21, 25, 29, 33 vertices; closure under decomposition then gives none beyond.",
+  "notes": "Two implementations (theirs by low splits, ours by general compositions) plus our SAT enumeration on 13 vertices (high_cliques.py: (2,2) one graph, (2,1,1) two). That seven of the eight admit static groups was run in their script only."
+ },
+ {
+  "slug": "ore-observation-terminal-triangles-tested",
+  "status": "computed",
+  "statement": "(a) In every 5-Ore graph of maximum degree 5 other than K5 on at most 21 vertices (169 graphs), each 4-clique has an outside vertex of degree 5 adjacent to three of its members, or two such vertices adjacent to disjoint pairs. (b) In every 5-Ore graph with exactly one vertex of degree 6 and none higher on at most 17 vertices (119 graphs), each 4-clique has an outside vertex of degree at least 5 adjacent to two members or a vertex of degree 4 adjacent to three. (c) Each of the 109 non-complete 5-Ore graphs of maximum degree 5 on at most 21 vertices in which every induced 4-cycle of highs meets a 4-clique has a triangle of lows with two common non-adjacent high neighbours, and contracting it gives a 5-Ore graph with the same property.",
+  "depends": [],
+  "files": [
+   "research/blockers/ore_closure.py",
+   "docs/STATIC_SHORT.md"
+  ],
+  "source": "research/blockers/ore_closure.py 21 17, cloud workspace, 2026-12-22 (219 s). One implementation.",
+  "notes": "Tests the appendix and Lemma G of docs/STATIC_SHORT.md; evidence for all orders, not a proof."
+ },
+ {
+  "slug": "static-short-paper-proof",
+  "status": "argued",
+  "statement": "docs/STATIC_SHORT.md gives a paper proof that a 5-critical graph of maximum degree 5 with groups as in Lemma F (disjoint cliques of order at most 4 covering the highs and containing every high-high edge, each low with at most two outside high neighbours, no outside vertex seeing two members of a group of order four) is 5-Ore, by a cut identity 3k + i + W + 8o = 2p(N) + 8j and counts of blocked colour swaps.",
+  "depends": [],
+  "files": [
+   "docs/STATIC_SHORT.md",
+   "docs/THREE_CONTACTS.md",
+   "research/check_static_short.py",
+   "research/check_three_contacts.py"
+  ],
+  "source": "Other contributor, commit e6b56c7, 2026-12-22. Re-read by us the same day: sections 1 and 2, the case s + D = 0 of section 3 and the case s + D = 4 of section 4 line by line, found sound; the remainder read, no error found, not re-derived.",
+  "notes": "The statement itself is proved in Lean (Static.impossible in proofs/bk9-core); this entry is about the short proof, which is not formalised."
+ },
+ {
+  "slug": "three-edges-note",
+  "status": "argued",
+  "statement": "proofs/book/three-edges.pdf gives a seven-page endgame for Borodin-Kostochka on top of the partition lemmas of Wang's preprint: at the first return of a witness after a move, the old vertices shared with the returning witness have at most three edges to the rest of it, against the four that a 5-critical graph needs.",
+  "depends": [
+   "wang-preprint-2612-33470"
+  ],
+  "files": [
+   "proofs/book/three-edges.tex",
+   "proofs/book/ThreeEdges.lean",
+   "proofs/book/README.md",
+   "docs/WANG_CUT.md",
+   "research/check_wang_cut.py"
+  ],
+  "source": "Other contributor, commit c2af939, 2026-12-22. ThreeEdges.lean compiled on a GitHub runner (Konigsberg run 51253970268): three abstract lemmas, standard axioms only.",
+  "notes": "Checked by us without Wang's text: the cut inequality (2) from the stated inputs, the arithmetic, the independent-set inequality, the count for higher degrees, and the shape claim for the six clustered Ore graphs above nine vertices. Not checked: every use of Wang's trials, spares, labels and moves. Conditional on the preprint."
  }
 ]
