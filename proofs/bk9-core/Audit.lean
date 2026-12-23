@@ -52,3 +52,7 @@ example (k : ℕ) (hk : 9 ≤ k) (V : Type) [Fintype V] [DecidableEq V] (G : _ro
 #print axioms BK9.SmallCliques.four_colourable
 #print axioms BK9.V3.CriticalOn.ore_of_small_high_cliques
 #check @BK9.V3.CriticalOn.ore_of_small_high_cliques
+
+#check @BK9.colour_class_iff
+#print axioms BK9.colour_class_iff
+#print axioms BK9.monochromatic_extension

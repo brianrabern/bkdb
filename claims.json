@@ -3293,5 +3293,52 @@
   ],
   "source": "docs/HIGH_CLIQUES.md section 13.1, 2026-12-22: the exhaustive searches of sections 3 and 9 (at most 6 highs; 8 highs on at most 16 vertices) plus an edge count that excludes 10 or more highs on at most 16 vertices.",
   "notes": "The searches are one implementation; high_cliques2.py is a second model with more constraints, checked on four control cases, not yet rerun on the full range."
+ },
+ {
+  "slug": "bk-prescribed-class",
+  "status": "proved",
+  "statement": "For D >= 10 and maximum degree at most D, an independent set dominating every degree-D vertex outside it occurs as a full class in a (D-1)-colouring iff it meets every (D-1)-clique. If there is no (D-1)-clique, any independent set can be made monochromatic.",
+  "depends": [
+   "BK-all-degrees"
+  ],
+  "proof": "BK9.colour_class_iff and BK9.monochromatic_extension. Apply BK at D-1 after deleting the prescribed class. Built and audited with the standard three axioms.",
+  "source": "docs/BK_CONSEQUENCES.md section 1",
+  "files": [
+   "docs/BK_CONSEQUENCES.md",
+   "proofs/bk9-core/Bridge.lean",
+   "proofs/bk9-core/AllDegrees.lean",
+   "proofs/bk9-core/Audit.lean"
+  ]
+ },
+ {
+  "slug": "independence-degree-gap",
+  "status": "proved",
+  "statement": "For integers g >= 1 and D >= 6g+3, every finite simple graph with maximum degree <= D and clique number <= D-g satisfies n <= (D-g) alpha. Equivalently for D >= 9 the coefficient is max(omega, ceil((5D+3)/6)). For every positive gap there is equality, and the gap bound fails at D = 6g+2.",
+  "depends": [],
+  "proof": "BK9.sharp_independence_gap, BK9.independence_gap_finite, BK9.independence_clique_degree, BK9.gap_equality and BK9.gap_obstruction. The argument counts unavailable representatives and uses partial independent transversals. The Lean kernel, Lean4Lean and Nanoda replayed the proofs with only the three standard axioms.",
+  "source": "docs/BK_CONSEQUENCES.md sections 2-6",
+  "files": [
+   "docs/BK_CONSEQUENCES.md",
+   "proofs/sharp-independence/Independence.lean",
+   "proofs/sharp-independence/BK9/",
+   "proofs/sharp-independence/Audit.lean",
+   "proofs/sharp-independence/verify.sh"
+  ]
+ },
+ {
+  "slug": "independence-small-gaps",
+  "status": "proved",
+  "statement": "The independence-degree-gap bound holds for 1 <= g <= 7 starting at D = 6g+3, the best possible threshold for each of these gaps.",
+  "depends": [
+   "independence-degree-gap"
+  ],
+  "source": "docs/BK_CONSEQUENCES.md section 2",
+  "proof": "Specialize BK9.sharp_independence_gap and BK9.gap_obstruction. The audit includes the cases (g,D) = (2,15) and (8,51).",
+  "notes": "The historical finite search fell short at g=8 and D=51. The proof for all g uses no enumeration.",
+  "files": [
+   "docs/BK_CONSEQUENCES.md",
+   "proofs/sharp-independence/Audit.lean",
+   "research/check_independence_gap.py"
+  ]
  }
 ]

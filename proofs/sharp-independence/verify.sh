@@ -8,7 +8,8 @@ lake env lean Audit.lean
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 lake env leanexport Independence -- \
-  BK9.sharp_independence \
+  BK9.sharp_independence_gap BK9.independence_clique_degree BK9.gap_obstruction \
+  BK9.gap_equality BK9.independence_gap_finite BK9.sharp_independence \
   BK9.independence_finite \
   BK9.independence_bound \
   BK9.Counterexample.card_le BK9.equality_example BK9.degree_eight_example > "$tmp/theorems.jsonl"
@@ -22,7 +23,7 @@ cat > "$tmp/nanoda.json" <<'JSON'
   "nat_extension": true,
   "string_extension": true,
   "num_threads": 2,
-  "pp_declars": ["BK9.sharp_independence", "BK9.independence_finite"],
+  "pp_declars": ["BK9.sharp_independence_gap", "BK9.independence_clique_degree", "BK9.gap_obstruction", "BK9.sharp_independence", "BK9.independence_finite"],
   "pp_to_stdout": true,
   "pp_options": {"proofs": false, "width": 100},
   "print_success_message": true

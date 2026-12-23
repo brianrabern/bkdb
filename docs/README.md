@@ -6,6 +6,7 @@
 | --- | --- |
 | [BK9_SKELETON.md](BK9_SKELETON.md) | The Lean proof at degree nine: skeleton, what is classical, what is new |
 | [BK9_MAP.md](BK9_MAP.md) | A map of that proof, made in order to simplify it |
+| [BK_CONSEQUENCES.md](BK_CONSEQUENCES.md) | Prescribed colour classes, the sharp 5/6 independence bound for all gaps and its proof |
 | [BRIDGE.md](BRIDGE.md) | From maximum degree nine to every maximum degree at least nine |
 | [EXTERNAL_K6.md](EXTERNAL_K6.md), [FOR_K6_FREE.md](FOR_K6_FREE.md) | Checks of, and notes on, the K₆ proof in `proofs/k6-free` |
 | [LANDON_TRACE.md](LANDON_TRACE.md) | Landon Rabern's work in the proof |

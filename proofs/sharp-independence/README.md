@@ -1,25 +1,40 @@
-# A sharp independence bound above degree eight
+# The sharp 5/6 independence bound
 
-**Theorem.** For every integer $D\geq9$, a finite simple graph $G$ with $\Delta(G)\leq D$ and no $K_D$ satisfies
+For every integer $g\ge1$ and every finite simple graph $G$,
 
-$$ |V(G)| \leq (D-1)\,\alpha(G). $$
+$$
+D\ge6g+3,\quad\Delta(G)\le D,\quad\omega(G)\le D-g
+\quad\Longrightarrow\quad |V(G)|\le(D-g)\alpha(G).
+$$
 
-The complete graph on $D-1$ vertices attains equality. Replacing each vertex of a five-cycle by a triangle, with all edges between consecutive triangles, gives a counterexample at $D=8$. The graph has 15 vertices and independence number two.
+Equivalently, for $D\ge9$ and $\Delta(G)\le D$,
 
-[Manuscript](sharp-independence.tex) · [Public theorem](Independence.lean) · [Audit](Audit.lean) · [Verification script](verify.sh)
+$$ |V(G)|\le\max\{\omega(G),\lceil(5D+3)/6\rceil\}\alpha(G). $$
+
+[Proof and consequences](../../docs/BK_CONSEQUENCES.md#2-the-sharp-56-independence-bound) · [Lean statements](Independence.lean) · [Audit](Audit.lean) · [Verification script](verify.sh)
+
+The theorems `BK9.sharp_independence_gap` and `BK9.independence_clique_degree`
+use Mathlib's independence number. `BK9.independence_gap_finite` works on
+any finite vertex type without decidability assumptions.
+`BK9.independence_bound_gap` gives a witnessing independent set.
+
+The threshold is best possible for each gap. The clique $K_{D-g}$ gives
+equality, and $C_5[K_{2g+1}]$ violates the inequality at $D=6g+2$.
+For $g=1$ this recovers the [original manuscript](sharp-independence.tex)
+and its degree-eight counterexample on 15 vertices.
 
 ## Proof guide
 
 | Step | Lean source | What it establishes |
 |---|---|---|
-| Representatives | [Transversal](BK9/Transversal.lean) | Failure of an independent transversal forces a small dominating set. |
-| Large cliques | [BigCliques](BK9/BigCliques.lean) | Large maximal cliques are disjoint in a smallest failure. A failed extension forces a lower bound on contacts. |
-| Private sets | [IndependenceBound](BK9/IndependenceBound.lean) | The only large private sets occur at degree nine. Their edge contribution contradicts the final count. |
-| Statement and sharpness | [Independence](Independence.lean) | The bound in Mathlib notation, the equality case and failure at degree eight. |
+| Representatives | [Transversal](BK9/Transversal.lean), [Partial](BK9/Partial.lean) | Failure with zero or one omission forces a small dominating set. |
+| Large cliques | [BigCliques](BK9/BigCliques.lean) | The extension estimate counts both clique size and available representatives. |
+| Private sets | [Exchange](BK9/Exchange.lean) | Partial transversals control exchanges that preserve maximum size. |
+| Local count | [Charge](BK9/Charge.lean) | Neighbours in selected cliques account for the excess size of each private set. |
+| Global count | [IndependenceBound](BK9/IndependenceBound.lean) | The disjoint private sets would require more charge than all selected cliques can supply. |
+| Statement and sharpness | [Independence](Independence.lean) | Both forms of the theorem, equality and failure one degree lower. |
 
-`BK9.independence_bound` gives a witnessing set. `BK9.sharp_independence` uses Mathlib’s `SimpleGraph.indepNum`. The theorem `BK9.independence_finite` needs only a finite vertex type and counts neighbours without decidability assumptions.
-
-The proof adapts the project's second independence manuscript and its Lean formalization. The bound concerns unweighted independent sets. Obtaining an eight-colouring under the BK9 hypotheses remains a separate question.
+The proof adapts the project's second independence manuscript and its Lean formalization. The bound concerns unweighted independent sets. The [ordinary BK proof](../bk9-core/README.md) is independent of this package.
 
 ## Reproduce the checks
 
@@ -32,6 +47,6 @@ bash verify.sh
 
 The [toolchain](lean-toolchain) selects Lean 4.37.0. The [manifest](lake-manifest.json) pins Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a` and records its dependencies. The script builds the source, audits the public declarations and exports the proof terms for replay by the Lean kernel, Lean4Lean and Nanoda. Nanoda permits only `propext`, `Classical.choice` and `Quot.sound`.
 
-The export includes `BK9.equality_example` and `BK9.degree_eight_example`. The finite calculation for the latter is checked in the kernel.
+The export includes `BK9.gap_equality` and `BK9.gap_obstruction` for all gaps, and the earlier gap-one results.
 
 Build the manuscript with `tectonic sharp-independence.tex` or run `pdflatex sharp-independence.tex` twice. The replays check the Lean terms. The prose is a separate exposition.

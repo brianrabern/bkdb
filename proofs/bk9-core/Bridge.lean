@@ -62,15 +62,26 @@ theorem exists_maximal {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V
   rw [card_insert_of_notMem hw] at hle
   omega
 
-/-- One step: remove a dominating independent set that meets every `k`-clique. -/
-theorem step (k : ℕ) (hk : 1 ≤ k) (h : BKat k) (hit : Hitting k) : BKat (k + 1) := by
-  intro V _ _ G _ hdeg hfree
-  obtain ⟨I, hI, hhit⟩ := hit V G hdeg hfree
-  obtain ⟨J, hIJ, hJ, hdom⟩ := exists_maximal G I hI
+/-- Keep the chosen class in the conclusion. It suffices to dominate the vertices
+of maximum possible degree. The distinguished colour is `none`. -/
+theorem prescribed (k : ℕ) (h : BKat k) {V : Type} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hdeg : ∀ v, G.degree v ≤ k + 1)
+    (J : Finset V) (hJ : ∀ u ∈ J, ∀ v ∈ J, ¬ G.Adj u v)
+    (hdom : ∀ w, w ∉ J → G.degree w = k + 1 → ∃ u ∈ J, G.Adj w u)
+    (hhit : ∀ Q : Finset V, G.IsNClique k Q → ∃ v ∈ Q, v ∈ J) :
+    ∃ C : G.Coloring (Option (Fin (k - 1))), ∀ v, C v = none ↔ v ∈ J := by
   let G' : SimpleGraph {v : V // v ∉ J} := G.comap Subtype.val
   have hdeg' : ∀ w : {v : V // v ∉ J}, G'.degree w ≤ k := by
     intro w
-    obtain ⟨u, huJ, hwu⟩ := hdom w.1 w.2
+    by_cases low : G.degree w.val ≤ k
+    · have hsub : (G'.neighborFinset w).image Subtype.val ⊆ G.neighborFinset w.val := by
+        intro x hx
+        obtain ⟨y, hy, rfl⟩ := mem_image.mp hx
+        exact (G.mem_neighborFinset w.val y.val).mpr ((G'.mem_neighborFinset w y).mp hy)
+      have hc := card_le_card hsub
+      rw [card_image_of_injective _ Subtype.val_injective] at hc
+      exact hc.trans low
+    obtain ⟨u, huJ, hwu⟩ := hdom w.1 w.2 (by have := hdeg w.1; omega)
     have hsub : (G'.neighborFinset w).image Subtype.val ⊆ (G.neighborFinset w.1).erase u := by
       intro x hx
       obtain ⟨y, hy, rfl⟩ := mem_image.mp hx
@@ -103,7 +114,7 @@ theorem step (k : ℕ) (hk : 1 ≤ k) (h : BKat k) (hit : Hitting k) : BKat (k +
         exact hQ.card_eq
     obtain ⟨v, hvQ, hvI⟩ := hhit _ hQ'
     obtain ⟨y, -, rfl⟩ := mem_image.mp hvQ
-    exact y.2 (hIJ hvI)
+    exact y.2 hvI
   have hcol' : G'.Colorable (k - 1) := h _ G' hdeg' hfree'
   obtain ⟨C⟩ := hcol'
   let f : V → Option (Fin (k - 1)) := fun v => if hv : v ∈ J then none else some (C ⟨v, hv⟩)
@@ -127,8 +138,21 @@ theorem step (k : ℕ) (hk : 1 ≤ k) (h : BKat k) (hit : Hitting k) : BKat (k +
         intro e
         have hab' : G'.Adj ⟨a, ha⟩ ⟨b, hb⟩ := hab
         exact C.valid hab' (Option.some.inj e)
+  refine ⟨SimpleGraph.Coloring.mk f hf, fun v => ?_⟩
+  change f v = none ↔ v ∈ J
+  by_cases hv : v ∈ J <;> simp [f, hv]
+
+/-- One step: remove a dominating independent set that meets every `k`-clique. -/
+theorem step (k : ℕ) (hk : 1 ≤ k) (h : BKat k) (hit : Hitting k) : BKat (k + 1) := by
+  intro V _ _ G _ hdeg hfree
+  obtain ⟨I, hI, hhit⟩ := hit V G hdeg hfree
+  obtain ⟨J, hIJ, hJ, hdom⟩ := exists_maximal G I hI
+  obtain ⟨C, -⟩ := prescribed k h G hdeg J hJ (fun w hw _ => hdom w hw) (by
+    intro Q hQ
+    obtain ⟨v, hv, hi⟩ := hhit Q hQ
+    exact ⟨v, hv, hIJ hi⟩)
   have hcol : G.Colorable (Fintype.card (Option (Fin (k - 1)))) :=
-    (SimpleGraph.Coloring.mk f hf).colorable
+    C.colorable
   rw [Fintype.card_option, Fintype.card_fin] at hcol
   have e : k + 1 - 1 = k - 1 + 1 := by omega
   rw [e]

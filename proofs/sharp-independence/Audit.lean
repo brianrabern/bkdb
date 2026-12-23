@@ -1,5 +1,26 @@
 import Independence
 
+#print axioms BK9.sharp_independence_gap
+#print axioms BK9.independence_clique_degree
+#print axioms BK9.gap_obstruction
+#print axioms BK9.gap_equality
+#print axioms BK9.independence_gap_finite
+#check @BK9.independence_gap_finite
+
+example {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (degree : ∀ v, G.degree v ≤ 15) (free : G.CliqueFree 14) :
+    Fintype.card V ≤ 13 * G.indepNum :=
+  BK9.sharp_independence_gap G (g := 2) (by decide) le_rfl degree free
+
+example {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (degree : ∀ v, G.degree v ≤ 51) (free : G.CliqueFree 44) :
+    Fintype.card V ≤ 43 * G.indepNum :=
+  BK9.sharp_independence_gap G (g := 8) (by decide) le_rfl degree free
+
+#check @BK9.sharp_independence_gap
+#check @BK9.independence_clique_degree
+#check BK9.gap_obstruction
+
 #print axioms BK9.sharp_independence
 #print axioms BK9.independence_finite
 #print axioms BK9.independence_bound

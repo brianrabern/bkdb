@@ -38,4 +38,36 @@ theorem borodin_kostochka_of_hitting (hit : ∀ k, 9 ≤ k → Bridge.Hitting k)
     (hdeg : ∀ v, G.degree v ≤ k) (hfree : G.CliqueFree k) : G.Colorable (k - 1) :=
   Bridge.bridge' borodin_kostochka_nine hit k hk V G hdeg hfree
 
+/-- In a graph of maximum degree at most k+1, an independent set dominating the
+degree-(k+1) vertices outside it is a full colour class in a k-colouring exactly
+when it hits all k-cliques. In particular the domination hypothesis holds for
+every maximal independent set. -/
+theorem colour_class_iff (k : ℕ) (hk : 9 ≤ k)
+    {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hdeg : ∀ v, G.degree v ≤ k + 1)
+    (J : Finset V) (hJ : ∀ u ∈ J, ∀ v ∈ J, ¬ G.Adj u v)
+    (hdom : ∀ w, w ∉ J → G.degree w = k + 1 → ∃ u ∈ J, G.Adj w u) :
+    (∃ C : G.Coloring (Option (Fin (k - 1))), ∀ v, C v = none ↔ v ∈ J) ↔
+      ∀ Q : Finset V, G.IsNClique k Q → ∃ v ∈ Q, v ∈ J := by
+  refine ⟨?_, Bridge.prescribed k (borodin_kostochka k hk) G hdeg J hJ hdom⟩
+  rintro ⟨C, hC⟩ Q hQ
+  have card : Fintype.card (Option (Fin (k - 1))) ≤ Q.card := by
+    rw [Fintype.card_option, Fintype.card_fin, hQ.card_eq]
+    omega
+  obtain ⟨v, hv, e⟩ := C.surjOn_of_card_le_isClique hQ.isClique card
+    (Set.mem_univ (none : Option (Fin (k - 1))))
+  exact ⟨v, hv, (hC v).mp e⟩
+
+/-- When there is no k-clique, any prescribed independent set can be made
+monochromatic in a k-colouring. -/
+theorem monochromatic_extension (k : ℕ) (hk : 9 ≤ k)
+    {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hdeg : ∀ v, G.degree v ≤ k + 1) (hfree : G.CliqueFree k)
+    (I : Finset V) (hI : ∀ u ∈ I, ∀ v ∈ I, ¬ G.Adj u v) :
+    ∃ C : G.Coloring (Option (Fin (k - 1))), ∀ v ∈ I, C v = none := by
+  obtain ⟨J, sub, ind, dom⟩ := Bridge.exists_maximal G I hI
+  obtain ⟨C, hC⟩ := (colour_class_iff k hk G hdeg J ind (fun w hw _ => dom w hw)).mpr
+    (fun Q hQ => (hfree Q hQ).elim)
+  exact ⟨C, fun v hv => (hC v).mpr (sub hv)⟩
+
 end BK9
