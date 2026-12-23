@@ -3049,5 +3049,56 @@
   ],
   "source": "Reading of proofs/bk9/borodin-kostochka-nine.tex, 2026-12-22.",
   "notes": "Proposal 1 of docs/BK9_MAP.md section 3 is withdrawn in that form."
+ },
+ {
+  "slug": "bridge-nine-to-all-degrees",
+  "status": "proved",
+  "statement": "(Lean: BK9.Bridge.bridge, BK9.borodin_kostochka_of_hitting.) If for every k >= 9 every finite graph with all degrees at most k+1 and no (k+1)-clique has an independent set meeting every k-clique (Hitting k), then for every k >= 9 every finite graph with all degrees at most k and no k-clique is (k-1)-colourable. The case k = 9 used is BK9.borodin_kostochka_nine.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/Bridge.lean",
+   "proofs/bk9-core/AllDegrees.lean",
+   "docs/BRIDGE.md"
+  ],
+  "source": "Konigsberg runs 51220603308 (Bridge.lean alone) and 51222243521 (bk9-core at bkdb 0824483 with the composition), 2026-12-22: standard axioms only.",
+  "notes": "The hitting lemma is a hypothesis of the Lean theorem, not proved in Lean."
+ },
+ {
+  "slug": "hitting-lemma-k-cliques",
+  "status": "known",
+  "statement": "For k >= 6: a graph with maximum degree at most k+1 and no (k+1)-clique has an independent set meeting every k-clique.",
+  "depends": [],
+  "files": [
+   "docs/BRIDGE.md"
+  ],
+  "source": "Special case of L. Rabern, On hitting all maximum cliques with an independent set, J. Graph Theory 66 (2011) 32-37, arXiv 0907.3705 (omega >= 3/4 (Delta+1)); relaxed by A. King, arXiv 0911.1741. The reduction of the conjecture to degree 9 is credited to Kostochka and Catlin (Cranston-Rabern, arXiv 1203.5380, Lemmas 1.5-1.9).",
+  "notes": "Not in Lean. docs/BRIDGE.md section 3 gives the argument in this special case; it needs Haxell's independent transversal theorem for maximum degree 2."
+ },
+ {
+  "slug": "BK-all-degrees",
+  "status": "partial",
+  "statement": "Borodin-Kostochka for every maximum degree at least 9: a finite graph with all degrees at most k, k >= 9, and no k-clique is (k-1)-colourable.",
+  "depends": [
+   "BK9",
+   "bridge-nine-to-all-degrees",
+   "hitting-lemma-k-cliques"
+  ],
+  "files": [
+   "docs/BRIDGE.md"
+  ],
+  "source": "docs/BRIDGE.md, 2026-12-22.",
+  "notes": "Lean modulo one published lemma (hitting-lemma-k-cliques). By the rule of 20 December this is not yet 'proved'."
+ },
+ {
+  "slug": "landon-trace-2026-12-22",
+  "status": "argued",
+  "statement": "Map of the load-bearing ideas of the Lean proof of BK9 to Landon Rabern's papers: mules and the child order, the one-neighbour lemma at an 8-clique, the triangle bound (K3 joined to six independent vertices), the classification of joins colourable from lists of size degree - 1, Mozhan partitions with a moving vertex, critical graphs with chi = Delta = 5 and the graphs K5 and O5, and the hitting lemma for the bridge. Not found in his papers: commuting exchanges on the two sides, the matching of terminal pairs, the final Hall assignment.",
+  "depends": [],
+  "files": [
+   "docs/LANDON_TRACE.md",
+   "docs/BK9_SKELETON.md"
+  ],
+  "source": "Reading of arXiv 1203.5380, 1305.3526, 1202.5855, 0907.3705, 1102.1023, Kostochka-Rabern-Stiebitz (Discrete Math.), and the abstract of Rabern's thesis, against proofs/bk9-core and its manuscript; 2026-12-22.",
+  "notes": "A reading, not a theorem. Statements of the papers were checked from abstracts and the cited passages, not line by line."
  }
 ]

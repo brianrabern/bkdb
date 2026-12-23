@@ -23,3 +23,11 @@ To rebuild: `lake exe cache get && lake build && lake env lean Audit.lean` (Lean
 
 Further simplification is meant to happen here; `proofs/bk9` stays as delivered. See `docs/BK9_MAP.md` and
 `docs/BK9_SKELETON.md`.
+
+## Added here: the step to every maximum degree
+
+`Bridge.lean` (Mathlib only) and `AllDegrees.lean` prove `BK9.borodin_kostochka_of_hitting`: the statement
+for every maximum degree k ≥ 9, on the hypothesis that an independent set meeting every k-clique exists
+(`BK9.Bridge.Hitting k`, a special case of Rabern's hitting lemma, which is not proved in Lean here). Checked
+in Konigsberg run 51222243521 on bkdb `0824483` (build of both default targets, audit, standard axioms). See
+`docs/BRIDGE.md`. With these two files the package has 609 Lean files and 62,218 lines.

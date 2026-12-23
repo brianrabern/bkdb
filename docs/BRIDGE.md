@@ -22,8 +22,8 @@ Proof of `step`: take an independent set I meeting every k-clique, enlarge it to
 J, delete J. Every remaining vertex lost a neighbour, so degrees are at most k; no k-clique remains. Colour
 the rest with k − 1 colours and give J one new colour.
 
-Check: Konigsberg run 51220603308 (`Bridge.lean` alone, standard axioms only) and the run recorded in
-`docs/STATUS.md` for the composition with `BK9.borodin_kostochka_nine`.
+Check: Konigsberg run 51220603308 (`Bridge.lean` alone) and run 51222243521 (the whole of `proofs/bk9-core`
+at bkdb `0824483`, with the composition with `BK9.borodin_kostochka_nine`): standard axioms only.
 
 ## 2. The hypothesis, and where it is proved in the literature
 
