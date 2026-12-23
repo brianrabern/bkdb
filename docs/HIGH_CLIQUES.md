@@ -376,6 +376,17 @@ tested, 10,715 seconds of computing in all, the longest part 356 seconds. As one
 finished in 19,700 seconds. So on 18 vertices two cases remain, (3,3,2) and (3,3,1,1); both are running in
 the same workflow, split on 16 variables.
 
+First round for those two (same run, read 23 December 2026, 09:35 PST), 16 variables fixed, no graph found:
+
+| Cliques | Parts | Exhausted | Stopped at the time cap | Computing |
+|---|---|---|---|---|
+| (3,3,2) | 307 | 278 | 29 (cap 2,600 s) | 283,288 s |
+| (3,3,1,1) | 485 | 480 | 5 (cap 1,650 s) | 139,728 s |
+
+The 34 unfinished parts are listed in `research/blockers/roots/n18_332.roots` and `n18_3311.roots`. A second
+round splits each on 8 more variables (581 and 80 parts) in the same workflow. Neither case is settled until
+every part of the second round is exhausted.
+
 **13.2 Fours only: a reformulation (argued).** Suppose every high lies in a 4-clique of highs. Each high has
 exactly two low neighbours. Let C be the multigraph on the lows with one edge per high, joining its two low
 neighbours; each 4-clique is then a set of four pairwise disjoint edges of C, and C together with the low graph
