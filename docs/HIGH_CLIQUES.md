@@ -12,6 +12,8 @@ extends this to 14 cliques. A counterexample in this special case would have
 at least 90 vertices. The size bounds also depend on finite checks.
 [Breaking one of the three paths](TRIANGLE_SWITCHES.md) gives a further
 exchange test and a sharp result on swaps through five triangles.
+[Alternating exchanges across a cut](TRIANGLE_CUTS.md) proves escape
+at every order for systems recursively split by cuts of at most two good rows.
 
 ## 1. The class and the operation
 

@@ -3800,5 +3800,46 @@
    "research/blockers/triangle_paths.py"
   ],
   "source": "Branch on rows spoiling a proposed sequence. The C++ search visited 18,620,969 nodes. A separate Python enumeration tests the sharpness example even allowing multiple components to swap together."
+ },
+ {
+  "slug": "triple-cut-lifting",
+  "status": "proved",
+  "statement": "In a join across at most two retained rows, reachable restrictions on the two sides can be combined in every legal alignment. If a third crossing row cannot be repaired, its three forbidden squares with the retained rows occupy a full row or column for every pair of reachable restrictions.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/TripleKempe.lean",
+   "proofs/bk9-core/TripleCuts.lean",
+   "proofs/bk9-core/TripleJoin.lean"
+  ],
+  "source": "TripleCuts.join_paths, project_left and closed_cut, Lean 4.37.0 with Mathlib, standard axioms only."
+ },
+ {
+  "slug": "triple-split-escape",
+  "status": "proved",
+  "statement": "Given a recursive two-row split certificate for the good rows, their port readings and legal decoding, a coloring with one rainbow row with two spare ports in different triangles reaches a missing path by batches fixing successively different colors.",
+  "depends": [
+   "triple-cut-lifting"
+  ],
+  "files": [
+   "proofs/bk9-core/TripleKempe.lean",
+   "proofs/bk9-core/TripleCuts.lean",
+   "proofs/bk9-core/TripleJoin.lean",
+   "proofs/bk9-core/TripleBreak.lean",
+   "docs/TRIANGLE_CUTS.md"
+  ],
+  "source": "TripleCuts.glue, escape, same_component and break_from_split. Lean 4.37.0, standard axioms only. The representation of a physical cut tree by the certificate and the spare labels is explained in the note."
+ },
+ {
+  "slug": "triple-prescribed-pair-fails",
+  "status": "proved",
+  "statement": "On three triangles with a single rainbow row and every port used twice, a specified pair of defect entries can remain different under all exchanges preserving the other rows, even though one exchange repairs another pair and a separate legal coloring matches the specified pair.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/TripleKempe.lean",
+   "proofs/bk9-core/TripleCuts.lean",
+   "proofs/bk9-core/TripleJoin.lean",
+   "proofs/bk9-core/TriplePair.lean"
+  ],
+  "source": "TripleCuts.PairExample.examples, defect and locked. Lean 4.37.0, standard axioms only. Rows and multiplicities listed in docs/TRIANGLE_CUTS.md."
  }
 ]

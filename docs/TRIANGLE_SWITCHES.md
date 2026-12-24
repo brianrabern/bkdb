@@ -16,6 +16,10 @@ at once, and a way to use it at each triangle of $r$. The tests are
 whether a sequence of component swaps always works. Conjecture 12.1
 remains open.
 
+The [two-row cut argument](TRIANGLE_CUTS.md) now settles this at every
+order when the retained system splits recursively across at most two rows.
+It also shows why one cannot prescribe which pair to repair.
+
 ## Two defects
 
 Fix color 2 for the moment. Draw the graph $H$ on triangles by joining
