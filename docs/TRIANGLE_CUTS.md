@@ -24,6 +24,11 @@ need the cut hypothesis and do not bound the number of swaps.
 
 The general question and Conjecture 12.1 remain open.
 
+[Counting fixed ports](TRIANGLE_PINS.md) extends the three-swap check
+through six triangles. In a trapped system on eight or more triangles,
+some triangle must have every port change color relative to the defect
+over the reachable colorings.
+
 ## 1. The board of six permutations
 
 Take a cut with at most two retained rows crossing it. Color each side

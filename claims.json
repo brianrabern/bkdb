@@ -3841,5 +3841,40 @@
    "proofs/bk9-core/TriplePair.lean"
   ],
   "source": "TripleCuts.PairExample.examples, defect and locked. Lean 4.37.0, standard axioms only. Rows and multiplicities listed in docs/TRIANGLE_CUTS.md."
+ },
+ {
+  "slug": "triple-pin-count",
+  "status": "proved",
+  "statement": "For a finite nonempty family with the specified row switch permutations, rooted cut and two-use incidence witnesses, 2t + 4R + 6D ≤ 15 + 20L. The regional inequality follows from the switch witnesses and regional rank and port bounds.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/TriplePins.lean",
+   "docs/TRIANGLE_PINS.md"
+  ],
+  "source": "TriplePins.local_count, region and obstruction, Lean 4.37.0 with Mathlib, standard axioms only."
+ },
+ {
+  "slug": "triple-pin-orbit",
+  "status": "argued",
+  "statement": "In a trapped one-defect orbit normalized by the defect, 2t + 4R + 6D ≤ 15 + 20L, where R and L count triangles with all and no fixed ports, and D counts rows short of saturation. Every region of u triangles with fixed ports satisfies 2u + 4R_U + 3b + 2d ≤ 3e + 8 choose(b,2).",
+  "depends": [
+   "triple-pin-count"
+  ],
+  "files": [
+   "proofs/bk9-core/TriplePins.lean",
+   "docs/TRIANGLE_PINS.md"
+  ],
+  "source": "The note constructs witnesses by choosing a hinge in each free component of each link graph."
+ },
+ {
+  "slug": "triple-six-repair",
+  "status": "argued+computed",
+  "statement": "On at most six triangles with each port used at most twice, any single rainbow row can be repaired by at most three single-component swaps preserving all other rows.",
+  "depends": [],
+  "files": [
+   "research/blockers/triangle_six.cpp",
+   "docs/TRIANGLE_PINS.md"
+  ],
+  "source": "Branch on extensions that spoil a proposed repair up to symmetry. The C++ search visited 1,165,536,549 nodes with assertions enabled."
  }
 ]

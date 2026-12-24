@@ -20,6 +20,11 @@ The [two-row cut argument](TRIANGLE_CUTS.md) now settles this at every
 order when the retained system splits recursively across at most two rows.
 It also shows why one cannot prescribe which pair to repair.
 
+[Counting fixed ports](TRIANGLE_PINS.md) extends the three-swap check
+through six triangles. In a trapped system on eight or more triangles,
+some triangle must have every port change color relative to the defect
+over the reachable colorings.
+
 ## Two defects
 
 Fix color 2 for the moment. Draw the graph $H$ on triangles by joining
