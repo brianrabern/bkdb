@@ -29,6 +29,11 @@ fixed port must grow at least as fast as $(2t-15)/20$.
 The proof counts how often a row has to be monochromatic if we can
 switch two of its entries independently.
 
+[Moving the third entries](TRIANGLE_FREEDOM.md) strengthens the count
+using the number of reachable permutations at each triangle. It also
+gives a cut theorem at every order when the third entries of the rows
+can move independently of the agreeing pairs.
+
 ## Choosing the switches
 
 Call a triangle with one fixed port a *hinge* of type $x$, where $x$

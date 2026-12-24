@@ -3876,5 +3876,74 @@
    "docs/TRIANGLE_PINS.md"
   ],
   "source": "Branch on extensions that spoil a proposed repair up to symmetry. The C++ search visited 1,165,536,549 nodes with assertions enabled."
+ },
+ {
+  "slug": "triple-steer",
+  "status": "proved",
+  "statement": "A clear cut with specified target ports respecting the stationary agreeing pairs yields a sequence of component exchanges repairing the defect. If the relevant third entries are free, failure forces a whole triangle of crossing demands. Two covers with the terminal capacities force the five-row incidence pattern.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/TripleKempe.lean",
+   "proofs/bk9-core/TripleSteer.lean",
+   "docs/TRIANGLE_FREEDOM.md"
+  ],
+  "source": "TripleKempe.Steer.repair, blocked and five. Lean 4.37.0, standard axioms only."
+ },
+ {
+  "slug": "triple-guard",
+  "status": "proved",
+  "statement": "In a labeled multigraph with maximum degree four, terminals of degree at most three and one port per selector carrying at most one edge, if every separating cut is blocked then all edges at both terminals have the same selector.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/TripleGuard.lean",
+   "docs/TRIANGLE_FREEDOM.md"
+  ],
+  "source": "TripleGuard.Board.advance and common. Lean 4.37.0, standard axioms only."
+ },
+ {
+  "slug": "triple-selector-escape",
+  "status": "argued",
+  "statement": "When each retained row has a selector outside all agreeing pairs and terminals, a trap requires, for each color, a selector with six rows whose pair colors all avoid that color. This requires at least two saturated selectors besides the three terminal selectors and at least 15 triangles.",
+  "depends": [
+   "triple-steer",
+   "triple-guard"
+  ],
+  "files": [
+   "proofs/bk9-core/TripleKempe.lean",
+   "proofs/bk9-core/TripleSteer.lean",
+   "proofs/bk9-core/TripleGuard.lean",
+   "docs/TRIANGLE_FREEDOM.md"
+  ],
+  "source": "Apply the cut lemma to the active pairs and compare the two covers at each terminal. The note gives the translation and the counting argument."
+ },
+ {
+  "slug": "triple-freedom-count",
+  "status": "proved",
+  "statement": "Given the narrow-box switch, root and port certificates, each nonempty box B contains a state f with 10t + 6D ≤ 15 + 4(2e_B(f) + sum of local support sizes in B). This implies the global support bound and the conditional two-setting bound.",
+  "depends": [
+   "triple-pin-count"
+  ],
+  "files": [
+   "proofs/bk9-core/TripleKempe.lean",
+   "proofs/bk9-core/TriplePins.lean",
+   "proofs/bk9-core/TripleFreedom.lean",
+   "docs/TRIANGLE_FREEDOM.md"
+  ],
+  "source": "TripleFreedom.Orbit.slice, any_box, obstruction, controllers and Actual.exchanges. Lean 4.37.0, standard axioms only."
+ },
+ {
+  "slug": "triple-freedom-orbit",
+  "status": "argued",
+  "statement": "In a normalized one-defect trap with k_v reachable permutations at triangle v, 10t + 6D ≤ 15 + 4 sum k_v. If fixing b triangles in some attainable way leaves at most two settings on each other triangle, 2t + 6D ≤ 15 + 20b.",
+  "depends": [
+   "triple-freedom-count"
+  ],
+  "files": [
+   "proofs/bk9-core/TripleKempe.lean",
+   "proofs/bk9-core/TriplePins.lean",
+   "proofs/bk9-core/TripleFreedom.lean",
+   "docs/TRIANGLE_FREEDOM.md"
+  ],
+  "source": "The note constructs narrow-box certificates by setting aside components whose switch leaves the box."
  }
 ]

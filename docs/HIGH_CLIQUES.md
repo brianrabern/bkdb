@@ -20,6 +20,11 @@ through six triangles. In a trapped system on eight or more triangles,
 some triangle must have every port change color relative to the defect
 over the reachable colorings.
 
+[Moving the third entries](TRIANGLE_FREEDOM.md) strengthens the count
+using the number of reachable permutations at each triangle. It also
+gives a cut theorem at every order when the third entries of the rows
+can move independently of the agreeing pairs.
+
 ## 1. The class and the operation
 
 Let 𝒞 be the class of 5-critical graphs of maximum degree 5 in which the vertices of degree 5 (the *highs*)
