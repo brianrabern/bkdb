@@ -1,8 +1,13 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
-22 December 2026, 19:15 PST. Status: **conjecture; settled by exhaustive search for graphs with at most six
-highs, and for eight highs on at most 16 vertices; reduced to 3-connected graphs (section 5, argued) and proved in Lean for
-cliques of at most two highs (section 6).** The conjecture itself is not proved. The purpose is to name the statement a proof from the Book would turn on.
+**Open.** Section 5 reduces the conjecture to 3-connected graphs. Section 6
+settles cliques of order at most two in Lean. The searches in §13.1 reach
+18 vertices and eight highs (argument and computation).
+
+For the special case of independent lows and high cliques all of order four,
+[choosing the fourth color first](PRIVATE_TRIPLES.md) excludes up to 12
+such cliques and gives a density restriction at every order. Its packing
+inequality is checked in Lean. The size bound also depends on a finite check.
 
 ## 1. The class and the operation
 

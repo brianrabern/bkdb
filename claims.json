@@ -3683,5 +3683,31 @@
   ],
   "source": "Konigsberg workflow 'high cliques search', run 51274714352 (ten of the thirteen 18-vertex cases exhausted as single jobs); workflow 'high cliques search (split)', run 51353285302 (cliques (4,3,1): 508 parts exhausted; (3,3,2): 278 of 307; (3,3,1,1): 480 of 485) and run 51395635984 (the 34 parts left, split further: 581 and 80 parts, all exhausted). No graph in any part. Cover checked with high_cliques_split.py check, 2026-12-23 11:40 PST.",
   "notes": "One SAT model, one run per case, not repeated with the first model. Uses, for a counterexample of least order: Gallai forest of lows, Lemma F, and the terminal-triangle exclusion of HIGH_CLIQUES section 5 (argued). The list of cases per order and the bound of 2h + 2 vertices are counts (argued). Controls: the split search finds the known graphs for (2,2) and (2,1,1) on 13 vertices."
+ },
+ {
+  "slug": "private-pair-packing",
+  "status": "proved",
+  "statement": "For a finite family of pairs minimizing union size and then the number of singly covered elements under subset switches, c rows with disjoint-from-own-row alternatives on singly covered elements force |P| + 4c <= 2m, where P denotes all singly covered elements and m the number of rows.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/PrivateTriples.lean"
+  ],
+  "source": "PrivateTriples.packing, Lean 4.37.0, checked locally with only propext, Classical.choice and Quot.sound."
+ },
+ {
+  "slug": "high-fours-independent-lows-12",
+  "status": "argued+computed",
+  "statement": "When the highs are disjoint four-cliques, the lows are independent, and every low sees at most one member of each high clique, the graph is 4-colorable for at most twelve high cliques (degrees five and four respectively).",
+  "depends": [
+   "private-pair-packing",
+   "literature:arXiv:1209.1173"
+  ],
+  "files": [
+   "docs/PRIVATE_TRIPLES.md",
+   "research/blockers/private_triples.py",
+   "proofs/bk9-core/PrivateTriples.lean"
+  ],
+  "source": "Choose color four first, then apply the Kostochka-Yancey bound for four colors to a spanning critical subgraph of a minimal residual obstruction. Checked 42,063,984 port assignments with labeled coverage counts and a direct check of each surviving coloring.",
+  "notes": "PrivateTriples.core_bound checks the last count conditional on the reduction, density and finite exclusions. The general high-cliques conjecture stays open."
  }
 ]
