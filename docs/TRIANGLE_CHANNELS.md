@@ -196,8 +196,8 @@ This is precisely the impossible system of §1.
 Thus $s=15$ is impossible, $s=16$ requires $p\ge93$ and $v\ge32$,
 and $s\ge17$ already gives $s+v\ge17+31$. In all cases a trap
 requires at least 48 triangles. An extra selector with three uses
-can meet all three ports. The argument above does not eliminate
-such a selector, or settle Conjecture 12.1.
+can meet all three ports. [The three-use argument](TRIANGLE_SLACK.md)
+now deals with this case and raises the bound to 49 triangles.
 
 ## 6. Verification and scope
 

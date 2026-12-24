@@ -34,6 +34,12 @@ every order when the one-color links come from the same guards.
 This raises the bound to **48 triangles** in the independent selector
 case (argument and local computation).
 
+[One extra selector with three uses](TRIANGLE_SLACK.md) allows one
+more selector with a single edge per port, even if a guard has a
+split port. A trap in the independent selector case now needs at
+least **94 retained rows and 49 triangles**. The proof uses a local
+integer certificate.
+
 ## 1. The class and the operation
 
 Let 𝒞 be the class of 5-critical graphs of maximum degree 5 in which the vertices of degree 5 (the *highs*)

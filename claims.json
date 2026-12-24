@@ -4058,5 +4058,50 @@
    "proofs/bk9-core/TripleChannels.lean"
   ],
   "source": "Section 5. A spare selector used at most twice can always choose an empty port. The earlier split-port argument then still applies to the same twelve nonterminal guards."
+ },
+ {
+  "slug": "triple-slack-check",
+  "status": "proved",
+  "statement": "Given certified guard and group charges on the same items, 25 times the number of outside paths is at least seven times the number of guards. Eleven guards and at most three outside paths are impossible. The colorwise slot inequalities with 94 rows and 16 selectors imply 49 triangles.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/TripleSlack.lean",
+   "docs/TRIANGLE_SLACK.md"
+  ],
+  "source": "TripleSlack.checked, slack, impossible, four_endpoints, shrink, one_split and order. Kernel arithmetic and conditional theorems in Lean 4.37.0. The assignment of charges to actual profiles is external."
+ },
+ {
+  "slug": "triple-three-use",
+  "status": "argued+computed",
+  "statement": "On the three simultaneous boards of section 1, allowing split ports and one extra selector with a single edge per port, some choice disconnects the demands on some board at every finite order.",
+  "depends": [
+   "triple-slack-check",
+   "triple-path-cut",
+   "triple-channels",
+   "triple-selector-paths"
+  ],
+  "files": [
+   "docs/TRIANGLE_SLACK.md",
+   "proofs/bk9-core/TripleSlack.lean",
+   "research/blockers/channel_slack.py",
+   "research/blockers/channel_prices.json",
+   "research/blockers/triangle_channels.py"
+  ],
+  "source": "Sections 1–4. The extra selector or the exceptional split guard can block at most three paths. The written reduction and enumeration of 5457 ordinary profiles, 3018 vertex groups, 1617 matched types and 15 split shapes complement the Lean check."
+ },
+ {
+  "slug": "triple-selector-49",
+  "status": "argued+computed",
+  "statement": "In the independent selector case a trapped coloring requires at least 94 retained rows and 49 triangles.",
+  "depends": [
+   "triple-three-use",
+   "triple-selector-48"
+  ],
+  "files": [
+   "docs/TRIANGLE_SLACK.md",
+   "docs/TRIANGLE_SATURATED.md",
+   "proofs/bk9-core/TripleSlack.lean"
+  ],
+  "source": "Section 5. Below 94 rows only one extra selector can have all ports used. Count the spare stationary slots separately by color."
  }
 ]

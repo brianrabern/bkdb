@@ -31,7 +31,7 @@ def fits(own, clients=()):
     return max(used.values()) <= 2
 
 
-def shapes():
+def shapes(require_opposite=True):
     for i, j in combinations_with_replacement((0, 1), 2):
         for k in (0, 1):
             for s in partitions():
@@ -45,7 +45,9 @@ def shapes():
                     local[u, a] += 1
                     local[u, b] += 1
                     local[v, b] += 1
-                if all(local[u, 1-b] + local[v, 1-b] <= 1 for a, b, u, v in paths):
+                if not require_opposite or all(
+                    local[u, 1-b] + local[v, 1-b] <= 1 for a, b, u, v in paths
+                ):
                     yield paths
 
 
