@@ -13,6 +13,8 @@ four selectors must each occur in six rows whose pair colors are exactly
 that set. These twelve selectors are in addition to the three terminal
 selectors. The restrictions on the colors hold at every order.
 
+[The path argument](TRIANGLE_CHANNELS.md) now raises this bound to **48 triangles**.
+
 Thus even arbitrarily many saturated selectors do no harm if one of
 the three two-color sets occurs this way on fewer than four selectors.
 The general question is open. The selector hypothesis is stronger than
@@ -189,11 +191,11 @@ ports on those guards. Thus $s=0$. This proves the claim. The same
 argument works at any order in a reduced graph satisfying the properties
 at the start of the proof.
 
-This leaves a concrete case even at order 46. For each target there
+This gives a concrete case at order 46. For each target there
 are four demands, each with three choices of a two-edge path. The
 remaining selectors with only one active pair color can still connect
-different paths. We have no proof that some choice disconnects the
-demands.
+different paths. The [three-board argument](TRIANGLE_CHANNELS.md) shows
+that some choice disconnects the demands on at least one board.
 
 ## 6. Verification
 

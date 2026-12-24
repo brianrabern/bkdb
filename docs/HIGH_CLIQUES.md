@@ -28,7 +28,11 @@ can move independently of the agreeing pairs.
 [Removing saturated selectors](TRIANGLE_SATURATED.md) strengthens
 the result when every retained row has a selector. Any trap in this
 class needs at least 46 triangles, with four saturated selectors for
-each of the three two-color sets.
+each of the three two-color sets. [Four demands and three choices of
+path](TRIANGLE_CHANNELS.md) excludes the resulting path system at
+every order when the one-color links come from the same guards.
+This raises the bound to **48 triangles** in the independent selector
+case (argument and local computation).
 
 ## 1. The class and the operation
 

@@ -4001,5 +4001,62 @@
    "docs/TRIANGLE_SATURATED.md"
   ],
   "source": "Section 5 of the note. A disjoint pair requires a distinct supporting guard which in turn has at least two disjoint pairs."
+ },
+ {
+  "slug": "triple-path-cut",
+  "status": "proved",
+  "statement": "On the labeled board the cut around a demand and its chosen two-edge path has a unique blocker if another forced demand lies outside. A monochromatic blocker under the two-use bound meets both non-demand vertices, has color different from the last edge and leaves at most one incidence of its color across the pair.",
+  "depends": [
+   "triple-saturated-descent"
+  ],
+  "files": [
+   "proofs/bk9-core/TriplePathCut.lean",
+   "proofs/bk9-core/TripleSaturated.lean",
+   "docs/TRIANGLE_CHANNELS.md"
+  ],
+  "source": "TripleSaturated.Board.PathPort.unique_blocker and opposite. Lean 4.37.0, standard axioms only."
+ },
+ {
+  "slug": "triple-channels-check",
+  "status": "proved",
+  "statement": "No nonempty finite family satisfies TripleChannels.Data for the supplied rooms and profile tables. The conditional selector size inequalities imply at least 48 triangles.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/TripleChannels.lean",
+   "docs/TRIANGLE_CHANNELS.md"
+  ],
+  "source": "TripleChannels.no_four, tight, impossible and size. Lean with kernel reduction. Construction of Data from graphs is outside Lean."
+ },
+ {
+  "slug": "triple-channels",
+  "status": "argued+computed",
+  "statement": "For three simultaneous boards with at least four demands each as in section 1, each guard offering three two-edge paths at its own demand and all background links obtained by erasing edges by color from these paths, some board admits a choice disconnecting its demands at any finite order.",
+  "depends": [
+   "triple-channels-check",
+   "triple-path-cut"
+  ],
+  "files": [
+   "docs/TRIANGLE_CHANNELS.md",
+   "proofs/bk9-core/TripleChannels.lean",
+   "research/blockers/triangle_channels.py",
+   "research/blockers/channel_tables.py"
+  ],
+  "source": "Cut argument in section 2, then 29 shapes, 50 profiles and two rounds of vertex compatibility. The generation of the tables and their graph interpretation are external to Lean."
+ },
+ {
+  "slug": "triple-selector-48",
+  "status": "argued+computed",
+  "statement": "In the independent selector case a trapped coloring needs at least 48 triangles. It needs at least 16 selectors and if there are exactly 16, at least 93 retained rows.",
+  "depends": [
+   "triple-selector-46",
+   "triple-selector-paths",
+   "triple-channels"
+  ],
+  "files": [
+   "docs/TRIANGLE_CHANNELS.md",
+   "docs/TRIANGLE_SATURATED.md",
+   "proofs/bk9-core/TripleChannels.lean"
+  ],
+  "source": "Section 5. A spare selector used at most twice can always choose an empty port. The earlier split-port argument then still applies to the same twelve nonterminal guards."
  }
 ]
