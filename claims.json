@@ -4190,5 +4190,50 @@
    "proofs/bk9-core/TripleGrowth.lean"
   ],
   "source": "Section 5. Apply the cut lemma after minimizing each board. Two full selectors are required outside the three guard families and the terminal guards. Count stationary uses separately by color."
+ },
+ {
+  "slug": "triple-mono-check",
+  "status": "proved",
+  "statement": "The supplied ordinary cut masks pass the shortage or overlap test. Two certified profiles with disjoint mixed-middle masks give at most eleven units and ten clients. With the stated charges, 2N ≤ 11e. The mixed-board count and the 22-row boundary deduction hold under their incidence hypotheses.",
+  "depends": [],
+  "files": [
+   "docs/TRIANGLE_MONO.md",
+   "proofs/bk9-core/TripleMono.lean"
+  ],
+  "source": "TripleMono.ordinary, certified, eleven, budget, ten, mixed and boundary. Lean 4.37.0 with standard axioms. Profile generation is external."
+ },
+ {
+  "slug": "triple-mono",
+  "status": "argued+computed",
+  "statement": "In the simultaneous three-board model with N ordinary guards and e six-use monochromatic extras, a trap requires 2N ≤ 11e. This excludes two monochromatic extras at every finite order.",
+  "depends": [
+   "triple-mono-check"
+  ],
+  "files": [
+   "docs/TRIANGLE_MONO.md",
+   "proofs/bk9-core/TripleMono.lean",
+   "research/blockers/channel_mono.py",
+   "research/blockers/channel_double.py",
+   "research/blockers/triangle_channels.py"
+  ],
+  "source": "Sections 1–4. Enlarge cuts through disjoint ports, count second clients by common tips, and combine local profiles across the two boards of each extra."
+ },
+ {
+  "slug": "triple-mixed-boundary",
+  "status": "argued+computed",
+  "statement": "In the independent selector case at 52 triangles the extra palettes must be {0} and {1,2} up to renaming. The monochromatic extra must block seven to ten paths across boards 1 and 2. In the two-extra board model with these palettes the demand counts satisfy n₁+n₂ ≤ n₀+6.",
+  "depends": [
+   "triple-mono",
+   "triple-selector-52"
+  ],
+  "files": [
+   "docs/TRIANGLE_MONO.md",
+   "proofs/bk9-core/TripleMono.lean",
+   "research/blockers/channel_mono.py",
+   "research/blockers/channel_double.py",
+   "research/blockers/triangle_channels.py",
+   "docs/TRIANGLE_GROWTH.md"
+  ],
+  "source": "Section 5. Count the proper projections on the two monochromatic boards and charge color zero at the boundary. The mixed case remains open."
  }
 ]

@@ -162,8 +162,10 @@ Thus $102\le\sum_i p_i\le3v-3$, giving $v\ge35$ and at least
 
 At equality there are exactly 17 selectors, each used six times, and
 34 pairs of each color. The two extra selectors must have disjoint
-color sets, so at least one is monochromatic. This case remains open,
-as does Conjecture 12.1.
+color sets, so at least one is monochromatic. [Two monochromatic selectors](TRIANGLE_MONO.md)
+rules out the case where both are monochromatic. The remaining
+palettes are $\{0\},\{1,2\}$ up to renaming colors. Conjecture 12.1
+remains open.
 
 ## 6. What Lean checks
 

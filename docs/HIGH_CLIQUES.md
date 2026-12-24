@@ -50,6 +50,12 @@ the independent selector case to **102 retained rows and 52 triangles**.
 Lean checks the path case and the count under the stated hypotheses.
 The reduction for disjoint edges is a paper proof.
 
+[Two monochromatic selectors](TRIANGLE_MONO.md) excludes this pair
+at every order by an argument and a finite local check. At 52 triangles
+the extra palettes must be $\{0\},\{1,2\}$ up to renaming. The first
+extra must block seven to ten demand paths on the two boards where
+it survives.
+
 ## 1. The class and the operation
 
 Let 𝒞 be the class of 5-critical graphs of maximum degree 5 in which the vertices of degree 5 (the *highs*)
