@@ -3945,5 +3945,61 @@
    "docs/TRIANGLE_FREEDOM.md"
   ],
   "source": "The note constructs narrow-box certificates by setting aside components whose switch leaves the box."
+ },
+ {
+  "slug": "triple-saturated-descent",
+  "status": "proved",
+  "statement": "For the labeled degree-four boards, two forced terminals with distinct guards and j,i clean ports respectively (both at least two) force at least j+i distinct other saturated guards. In the reduced board each second edge has a separating cut witness with the demand edge internal and the other selectors clear.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/TripleSaturated.lean",
+   "docs/TRIANGLE_SATURATED.md"
+  ],
+  "source": "TripleSaturated.Board.reduce, essential, saturated and many_guards. Lean 4.37.0, standard axioms only."
+ },
+ {
+  "slug": "triple-palette-count",
+  "status": "proved",
+  "statement": "Given three trapped boards and the terminal, pair-color and incidence data in Scene, four full selectors per target omit exactly that color, the families are disjoint, and the size bounds are 90 retained rows and 46 triangles.",
+  "depends": [
+   "triple-saturated-descent"
+  ],
+  "files": [
+   "proofs/bk9-core/TripleSaturated.lean",
+   "proofs/bk9-core/TriplePalette.lean",
+   "docs/TRIANGLE_SATURATED.md"
+  ],
+  "source": "TripleSaturated.Scene.unique, families, rows and order. Lean 4.37.0, standard axioms only."
+ },
+ {
+  "slug": "triple-selector-46",
+  "status": "argued",
+  "statement": "In the independent selector case a trapped coloring needs at least 90 retained rows and 46 triangles. For each pair of colors at least four selectors must have six uses with pair colors exactly that set.",
+  "depends": [
+   "triple-steer",
+   "triple-selector-escape",
+   "triple-palette-count"
+  ],
+  "files": [
+   "proofs/bk9-core/TripleSaturated.lean",
+   "proofs/bk9-core/TriplePalette.lean",
+   "proofs/bk9-core/TripleSteer.lean",
+   "docs/TRIANGLE_SATURATED.md"
+  ],
+  "source": "Build the three boards and their Scene data from the stationary pairs and the terminal pattern. This bound only applies when each retained row has a selector."
+ },
+ {
+  "slug": "triple-selector-paths",
+  "status": "argued",
+  "statement": "In the selector case at order 46 each port of each of the twelve nonterminal selectors would give a two-edge path for its omitted color.",
+  "depends": [
+   "triple-selector-46"
+  ],
+  "files": [
+   "proofs/bk9-core/TripleSaturated.lean",
+   "proofs/bk9-core/TriplePalette.lean",
+   "docs/TRIANGLE_SATURATED.md"
+  ],
+  "source": "Section 5 of the note. A disjoint pair requires a distinct supporting guard which in turn has at least two disjoint pairs."
  }
 ]

@@ -25,6 +25,11 @@ using the number of reachable permutations at each triangle. It also
 gives a cut theorem at every order when the third entries of the rows
 can move independently of the agreeing pairs.
 
+[Removing saturated selectors](TRIANGLE_SATURATED.md) strengthens
+the result when every retained row has a selector. Any trap in this
+class needs at least 46 triangles, with four saturated selectors for
+each of the three two-color sets.
+
 ## 1. The class and the operation
 
 Let 𝒞 be the class of 5-critical graphs of maximum degree 5 in which the vertices of degree 5 (the *highs*)

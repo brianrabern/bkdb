@@ -10,6 +10,11 @@ triangles can move independently. The second bounds how much freedom
 is necessary in **any** trapped orbit, even when the triangles have
 to move together. Neither requires a [two-row cut](TRIANGLE_CUTS.md).
 
+[Removing saturated selectors](TRIANGLE_SATURATED.md) strengthens
+the result when every retained row has a selector. Any trap in this
+class needs at least 46 triangles, with four saturated selectors for
+each of the three two-color sets.
+
 ## 1. Moving a link
 
 In each retained row choose two entries that agree. Keep their triangles
