@@ -14,3 +14,14 @@ keywords:
   - graph colouring
   - Borodin–Kostochka conjecture
   - Lean 4
+preferred-citation:
+  type: article
+  title: "A partition proof of the Borodin–Kostochka conjecture"
+  authors:
+    - family-names: Rabern
+      given-names: Brian
+    - family-names: Vlessis
+      given-names: Chris
+  year: 2026
+  journal: "arXiv preprint arXiv:2612.39535"
+  url: "https://arxiv.org/abs/2612.39535"

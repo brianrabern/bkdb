@@ -2,7 +2,7 @@
 
 **[Brian Rabern](https://github.com/brianrabern) and [Chris Vlessis](https://github.com/cvlessis)**
 
-[**Read the paper**](proofs/book/manuscript/paper.pdf) · [Four-page proof skeleton](proofs/book/manuscript/paper-skeleton.pdf) · [Lean proof](proofs/book/README.md) · [Audit of the paper against Lean](proofs/book/manuscript/AUDIT.md)
+[**Read the paper**](https://arxiv.org/abs/2612.39535) (arXiv:2612.39535; [PDF in this repository](proofs/book/manuscript/paper.pdf)) · [Four-page proof skeleton](proofs/book/manuscript/paper-skeleton.pdf) · [Lean proof](proofs/book/README.md) · [Audit of the paper against Lean](proofs/book/manuscript/AUDIT.md)
 
 **Theorem.** For every integer $k \ge 9$, every finite simple graph of maximum degree at most $k$
 with no clique on $k$ vertices has a proper $(k-1)$-colouring.
