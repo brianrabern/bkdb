@@ -38,7 +38,9 @@ case (argument and local computation).
 more selector with a single edge per port, even if a guard has a
 split port. A trap in the independent selector case now needs at
 least **94 retained rows and 49 triangles**. The proof uses a local
-integer certificate.
+integer certificate. [Two single ports and a double](TRIANGLE_DOUBLE.md)
+extends the argument to an extra selector with four uses and raises
+the minimum to **95 retained rows**, still with 49 triangles.
 
 ## 1. The class and the operation
 

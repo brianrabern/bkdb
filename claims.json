@@ -4103,5 +4103,51 @@
    "proofs/bk9-core/TripleSlack.lean"
   ],
   "source": "Section 5. Below 94 rows only one extra selector can have all ports used. Count the spare stationary slots separately by color."
+ },
+ {
+  "slug": "triple-double-check",
+  "status": "proved",
+  "statement": "For the 215 supplied layouts, every feasible coloring in the packed incidence model gives a short cut, an overlap or the specified common-tip pattern. The 41 supplied residual triples pass the cut bounds. Given certified guard and group charges and the three outside-client cases, the price inequality yields a contradiction.",
+  "depends": [
+   "triple-slack-check"
+  ],
+  "files": [
+   "proofs/bk9-core/TripleDouble.lean",
+   "docs/TRIANGLE_DOUBLE.md"
+  ],
+  "source": "TripleDouble.checked, all_colors, split_cuts, single_edge, far_end and exclude. Lean 4.37.0, kernel reduction and standard axioms only. Generation and the graph interpretation of the tables are external."
+ },
+ {
+  "slug": "triple-four-use",
+  "status": "argued+computed",
+  "statement": "On the three simultaneous boards, allowing split guards and a single extra selector with four uses distributed 2,1,1, some choice disconnects the demands at some target at every finite order.",
+  "depends": [
+   "triple-double-check",
+   "triple-three-use",
+   "triple-path-cut"
+  ],
+  "files": [
+   "docs/TRIANGLE_DOUBLE.md",
+   "proofs/bk9-core/TripleDouble.lean",
+   "research/blockers/channel_double.py",
+   "research/blockers/channel_slack.py",
+   "research/blockers/triangle_channels.py"
+  ],
+  "source": "Sections 1–4. Stable cuts bound the extra selector to one client per ordinary board. At most one split guard must be set aside. The local checks retain at most three outside clients in all."
+ },
+ {
+  "slug": "triple-selector-95-rows",
+  "status": "argued+computed",
+  "statement": "A trap in the independent selector case requires at least 95 retained rows and 49 triangles.",
+  "depends": [
+   "triple-four-use",
+   "triple-selector-49"
+  ],
+  "files": [
+   "docs/TRIANGLE_DOUBLE.md",
+   "docs/TRIANGLE_SLACK.md",
+   "docs/TRIANGLE_SATURATED.md"
+  ],
+  "source": "Section 5. At 94 retained rows only one extra selector can have all ports occupied. Its two single ports prevent it from guarding a demand."
  }
 ]

@@ -297,8 +297,8 @@ $94\le\sum_i p_i\le3v-3$ and $v\ge33$. This gives **49 triangles**.
 
 The next possibility at 94 rows has a fourth use on the extra
 selector, with multiplicities $2,1,1$. A port can now carry two
-disjoint links. The three-single-edge argument does not cover this
-case or the general conjecture.
+disjoint links. [Two single ports and a double](TRIANGLE_DOUBLE.md)
+now excludes this case, giving 95 retained rows.
 
 ## 6. Reproduction and proof status
 
