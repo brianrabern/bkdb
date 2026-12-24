@@ -3709,5 +3709,58 @@
   ],
   "source": "Choose color four first, then apply the Kostochka-Yancey bound for four colors to a spanning critical subgraph of a minimal residual obstruction. Checked 42,063,984 port assignments with labeled coverage counts and a direct check of each surviving coloring.",
   "notes": "PrivateTriples.core_bound checks the last count conditional on the reduction, density and finite exclusions. The general high-cliques conjecture stays open."
+ },
+ {
+  "slug": "triple-kempe-paths",
+  "status": "proved",
+  "statement": "In an uncolorable system of triples on triangles, a coloring with one rainbow row forces reachability between each pair of its groups via links labeled by the third color. No row can link for two different colors.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/TripleKempe.lean"
+  ],
+  "source": "TripleKempe.forced_path, avoids_defect and unique_label. Lean 4.37.0 with Mathlib, standard axioms only."
+ },
+ {
+  "slug": "triple-defect-multiplicity",
+  "status": "argued",
+  "statement": "For a finite uncolorable system minimal under row deletion on t triangles and p rows, deleting any one row leaves at least (3/2) times 2 to the power 2(3t-p+1)/3 colorings.",
+  "depends": [],
+  "files": [
+   "docs/TRIANGLE_EXCHANGES.md"
+  ],
+  "source": "Count the choices of the two nonfixed colors on each component and compare the three products of fiber sizes."
+ },
+ {
+  "slug": "triangles-six-groups",
+  "status": "argued+computed",
+  "statement": "For at most six disjoint triangles and rows using one vertex from each of three different triangles, each vertex in at most two rows, proper triangle colorings exist with no rainbow row.",
+  "depends": [
+   "literature:arXiv:1209.1173"
+  ],
+  "files": [
+   "docs/PRIVATE_TRIPLES.md",
+   "docs/TRIANGLE_EXCHANGES.md",
+   "research/blockers/private_triples.py",
+   "research/blockers/triangle_instances.py",
+   "research/blockers/triangle_extensions.cpp"
+  ],
+  "source": "Reduce to a vertex-minimal graph obstruction. Use the earlier checks up to five groups. Pad six-group cores to four maximal degree sequences and check 1,204 incidence orbits, 7,330,095,000 assignments of ports."
+ },
+ {
+  "slug": "high-fours-independent-lows-14",
+  "status": "argued+computed",
+  "statement": "For independent degree-four lows and degree-five highs in disjoint four-cliques, each low seeing at most one high in each clique, any obstruction to four colors needs at least 15 cliques (90 vertices).",
+  "depends": [
+   "private-pair-packing",
+   "triangles-six-groups",
+   "high-fours-independent-lows-12"
+  ],
+  "files": [
+   "docs/TRIANGLE_EXCHANGES.md",
+   "proofs/bk9-core/PrivateTriples.lean",
+   "research/blockers/triangle_instances.py",
+   "research/blockers/triangle_extensions.cpp"
+  ],
+  "source": "PrivateTriples.extended_bound checks the final inequality, conditional on the graph counts, density bound and finite exclusions. Additional checks cover 17,907 seven-group and 48,641 eight-group incidence orbits in the listed degree sequences only."
  }
 ]

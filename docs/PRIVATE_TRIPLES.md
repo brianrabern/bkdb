@@ -2,6 +2,9 @@
 
 A special case of [Conjecture 12.1](https://arxiv.org/abs/2612.39535) and
 [HIGH_CLIQUES §13.2](HIGH_CLIQUES.md). The general conjecture is open.
+A [subsequent argument and check](TRIANGLE_EXCHANGES.md) improves the
+78-vertex bound below to 90 and gives a necessary condition at every order
+for the triple problem raised at the end of this note.
 
 **Result (argument and finite check).** Suppose the vertices of a finite simple
 graph are partitioned into an independent set of degree-four vertices (lows)

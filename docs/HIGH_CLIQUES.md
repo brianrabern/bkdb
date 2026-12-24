@@ -7,7 +7,9 @@ settles cliques of order at most two in Lean. The searches in §13.1 reach
 For the special case of independent lows and high cliques all of order four,
 [choosing the fourth color first](PRIVATE_TRIPLES.md) excludes up to 12
 such cliques and gives a density restriction at every order. Its packing
-inequality is checked in Lean. The size bound also depends on a finite check.
+inequality is checked in Lean. [Three paths around a rainbow triple](TRIANGLE_EXCHANGES.md)
+extends this to 14 cliques. A counterexample in this special case would have
+at least 90 vertices. The size bounds also depend on finite checks.
 
 ## 1. The class and the operation
 

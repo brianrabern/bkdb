@@ -176,6 +176,24 @@ theorem core_bound {P : Finset V} (priv : P ⊆ single G a)
     (by omega) small exception exceptionSeven
   omega
 
+include sub two opt alt in
+/-- Stronger bound after the six-group check and the restricted checks
+for seven and eight groups in TRIANGLE_EXCHANGES.md. -/
+theorem extended_bound {P : Finset V} (priv : P ⊆ single G a)
+    {t q n e : ℕ}
+    (vertices : n + q = P.card + 3*t) (edges : e + 2*q = 3*P.card + 3*t)
+    (density : 5*n ≤ 3*e + 2)
+    (contacts : 3*P.card ≤ 3*(t-C.card) + 6*C.card) (active : C.card ≤ t)
+    (small : 7 ≤ t)
+    (seven : t = 7 → P.card = 10 → C.card ≠ 3 ∧ C.card ≠ 4)
+    (sevenMore : t = 7 → P.card = 11 → C.card ≠ 4)
+    (eight : t = 8 → P.card = 12 → C.card ≠ 4) :
+    15 ≤ G.card := by
+  have le := card_le_card priv
+  have bound := packing sub two opt alt
+  omega
+
+#print axioms extended_bound
 #print axioms packing
 #print axioms core_bound
 end PrivateTriples

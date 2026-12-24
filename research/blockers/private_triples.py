@@ -38,6 +38,16 @@ def instances(t, p, target):
     """Sorted multisets, modulo relabeling. Check each degree sequence."""
     rows = list(combinations(range(t), 3))
     deg = [0] * t
+    # A sorted prefix of a least multiset must itself be least: sorting
+    # in the remaining rows can only decrease its image lexicographically.
+    # Precompute row relabelings for the fixed degree searches.
+    tables = []
+    if target:
+        index = {r: i for i, r in enumerate(rows)}
+        blocks = [list(v) for _, v in groupby(range(t), target.__getitem__)]
+        for parts in product(*(permutations(b) for b in blocks)):
+            perm = sum(parts, ())
+            tables.append([index[tuple(sorted(perm[v] for v in r))] for r in rows])
 
     def extend(k, prev, prefix):
         if target:
@@ -45,6 +55,10 @@ def instances(t, p, target):
             if any(not 0 <= target[j] - deg[j] <= (0 if j < lo else k)
                    for j in range(t)):
                 return
+            if len(prefix) in (1, 3, 6):
+                ids = [index[r] for r in prefix]
+                if any(sorted(tab[i] for i in ids) < ids for tab in tables):
+                    return
         if not k:
             yield tuple(prefix)
             return
@@ -71,15 +85,22 @@ def instances(t, p, target):
         ds = tuple(sum(x in r for r in rr) for x in range(t))
         blocks = [list(v) for _, v in groupby(range(t), ds.__getitem__)]
 
-        def rename(pm):
-            return tuple(sorted(tuple(sorted(pm[x] for x in r)) for r in rr))
+        if tables:
+            ids = [index[r] for r in rr]
+            images = (sorted(tab[i] for i in ids) for tab in tables)
+            ref = ids
+        else:
+            def rename(pm):
+                return tuple(sorted(tuple(sorted(pm[x] for x in r)) for r in rr))
+            images = (rename(sum(parts, ())) for parts in
+                      product(*(permutations(b) for b in blocks)))
+            ref = rr
 
         aut = 0
-        for parts in product(*(permutations(b) for b in blocks)):
-            renamed = rename(sum(parts, ()))
-            if renamed < rr:
+        for renamed in images:
+            if renamed < ref:
                 break
-            aut += renamed == rr
+            aut += renamed == ref
         else:
             orbit = prod(factorial(len(b)) for b in blocks) // aut
             orderings = factorial(p) // prod(factorial(x) for x in Counter(rr).values())
