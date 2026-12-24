@@ -7,6 +7,10 @@ on each triangle such that no row gets three different colors. The
 [reduction from Conjecture 12.1](PRIVATE_TRIPLES.md) gives at most two uses
 of any port. The first two arguments here need no such bound.
 
+[Breaking one of the three paths](TRIANGLE_SWITCHES.md) proves a
+two-defect repair criterion in Lean and checks that three component
+swaps suffice from every one-defect coloring through five triangles.
+
 ## Fix one color
 
 Choose a red port in each triangle. A row with no red or at least two reds

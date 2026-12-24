@@ -10,6 +10,8 @@ such cliques and gives a density restriction at every order. Its packing
 inequality is checked in Lean. [Three paths around a rainbow triple](TRIANGLE_EXCHANGES.md)
 extends this to 14 cliques. A counterexample in this special case would have
 at least 90 vertices. The size bounds also depend on finite checks.
+[Breaking one of the three paths](TRIANGLE_SWITCHES.md) gives a further
+exchange test and a sharp result on swaps through five triangles.
 
 ## 1. The class and the operation
 

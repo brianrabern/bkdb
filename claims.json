@@ -3762,5 +3762,43 @@
    "research/blockers/triangle_extensions.cpp"
   ],
   "source": "PrivateTriples.extended_bound checks the final inequality, conditional on the graph counts, density bound and finite exclusions. Additional checks cover 17,907 seven-group and 48,641 eight-group incidence orbits in the listed degree sequences only."
+ },
+ {
+  "slug": "triple-two-defect-repair",
+  "status": "proved",
+  "statement": "With at most two rainbow rows, fixing one color permits simultaneous repair exactly when each rainbow row's two remaining entries lie in distinct components of the good-row link graph for that color.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/TripleKempe.lean",
+   "proofs/bk9-core/TripleSwitch.lean"
+  ],
+  "source": "TripleKempe.repair_iff and flip_iff. Lean 4.37.0 with Mathlib, standard axioms only."
+ },
+ {
+  "slug": "triple-turn-paths",
+  "status": "proved",
+  "statement": "With each port used at most twice, at every endpoint of a single rainbow row a turn can protect the old port and leave at most two defects. In an uncolorable system each such turn forces an outside pair joined by good rows after the turn. Separation of all new outside pairs in the union of the old and new link graphs allows component flips followed by a solving turn.",
+  "depends": [
+   "triple-two-defect-repair"
+  ],
+  "files": [
+   "proofs/bk9-core/TripleKempe.lean",
+   "proofs/bk9-core/TripleSwitch.lean"
+  ],
+  "source": "TripleKempe.safe_turn, new_defect, reroute, trial_iff, isolates and break_path. Fixed color normalized to 2 and target to 0 for break_path. Lean 4.37.0 with Mathlib, standard axioms only."
+ },
+ {
+  "slug": "triple-orbits-five",
+  "status": "argued+computed",
+  "statement": "On at most five triangles with every port used at most twice, every proper triangle coloring with one rainbow row can be repaired in at most three component swaps keeping all other rows good. Three are sometimes necessary.",
+  "depends": [
+   "triple-kempe-paths"
+  ],
+  "files": [
+   "docs/TRIANGLE_SWITCHES.md",
+   "research/blockers/triangle_orbits.cpp",
+   "research/blockers/triangle_paths.py"
+  ],
+  "source": "Branch on rows spoiling a proposed sequence. The C++ search visited 18,620,969 nodes. A separate Python enumeration tests the sharpness example even allowing multiple components to swap together."
  }
 ]
