@@ -4149,5 +4149,46 @@
    "docs/TRIANGLE_SATURATED.md"
   ],
   "source": "Section 5. At 94 retained rows only one extra selector can have all ports occupied. Its two single ports prevent it from guarding a demand."
+ },
+ {
+  "slug": "triple-growth",
+  "status": "proved",
+  "statement": "In the marked degree-four path model four or more demands can be separated if every background label has a port supported on at most two vertices. For three path boards with the projection and palette data, one full extra cannot suffice. With the terminal and slot hypotheses a trap requires 102 rows, 17 selectors and 35 stationary vertices.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/TripleGrowth.lean",
+   "docs/TRIANGLE_GROWTH.md"
+  ],
+  "source": "TripleGrowth.Board.overlap, grow and separate, Scene.common, one_extra and bounds. Lean 4.37.0 with the standard axioms. No order cutoff."
+ },
+ {
+  "slug": "triple-short-port",
+  "status": "argued",
+  "statement": "On a degree-four board with at least four distinct demands and their own guards, a port of size at most one on each background label suffices for separation. Guard ports may be split. Thus a single extra selector of any multiplicity, including 2,2,1 and 2,2,2, cannot keep all three boards connected.",
+  "depends": [
+   "triple-growth"
+  ],
+  "files": [
+   "docs/TRIANGLE_GROWTH.md",
+   "proofs/bk9-core/TripleGrowth.lean",
+   "docs/TRIANGLE_SATURATED.md"
+  ],
+  "source": "Sections 1–4. Suppress the neighbor of a split port if it is blocked by a background label. Otherwise the split ports inject into guards each having at least two splits. This reduction is on paper."
+ },
+ {
+  "slug": "triple-selector-52",
+  "status": "argued",
+  "statement": "A trap in the independent selector case needs at least 102 retained rows and 52 triangles. Each reduced board needs a full background selector omitting the target. At 52 triangles the two extra selectors have disjoint palettes.",
+  "depends": [
+   "triple-short-port",
+   "triple-selector-46"
+  ],
+  "files": [
+   "docs/TRIANGLE_GROWTH.md",
+   "docs/TRIANGLE_SATURATED.md",
+   "docs/TRIANGLE_FREEDOM.md",
+   "proofs/bk9-core/TripleGrowth.lean"
+  ],
+  "source": "Section 5. Apply the cut lemma after minimizing each board. Two full selectors are required outside the three guard families and the terminal guards. Count stationary uses separately by color."
  }
 ]

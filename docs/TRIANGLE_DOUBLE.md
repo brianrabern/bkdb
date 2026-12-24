@@ -10,6 +10,9 @@ In particular a trap in the independent selector case needs **at least
 95 retained rows**. The triangle bound stays at 49. The proof combines
 a cut argument with two finite local checks.
 
+[Growing a cut](TRIANGLE_GROWTH.md) now gives a shorter proof
+without the local checks and handles both remaining multiplicities.
+
 Recall the rules. Each demand has a distinct guard with three ports.
 Each port gives a first edge from the demand and a second edge missing
 it. If the edges are disjoint call the port split. Otherwise they give

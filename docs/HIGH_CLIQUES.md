@@ -42,6 +42,14 @@ integer certificate. [Two single ports and a double](TRIANGLE_DOUBLE.md)
 extends the argument to an extra selector with four uses and raises
 the minimum to **95 retained rows**, still with 49 triangles.
 
+[Growing a cut](TRIANGLE_GROWTH.md) replaces the local computations
+in these selector bounds with a structural argument. It handles
+$2,2,1$ and $2,2,2$ at every order. Each reduced board needs a full
+background selector omitting its target. This raises the bound in
+the independent selector case to **102 retained rows and 52 triangles**.
+Lean checks the path case and the count under the stated hypotheses.
+The reduction for disjoint edges is a paper proof.
+
 ## 1. The class and the operation
 
 Let 𝒞 be the class of 5-critical graphs of maximum degree 5 in which the vertices of degree 5 (the *highs*)
