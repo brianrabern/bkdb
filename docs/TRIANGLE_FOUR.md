@@ -420,6 +420,10 @@ another color, and some three-color patterns, for instance a
 repeated singleton color with the other two colors on the double.
 The general independent selector problem remains open.
 
+[Replaying a path](TRIANGLE_REPLAY.md) now settles all these
+four-use patterns by working on a single board. It does not use
+the projection computations.
+
 ## 6. What is formalized
 
 [TripleFour.lean](../proofs/bk9-core/TripleFour.lean) proves the

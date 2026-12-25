@@ -78,6 +78,15 @@ therefore needs $N\le3e$. This rules out three full monochromatic
 extras. The note also treats a four-use label alongside two full
 extras for several palette patterns.
 
+[Replaying a path](TRIANGLE_REPLAY.md) proves that a board with
+at most two incidences per background label at each vertex needs
+at least two full background labels to be trapped. This rules out
+two full extras and a four-use selector of **any** palette. The
+independent selector case now requires **107 retained rows and
+55 triangles**. Lean checks the new cut argument on marked path
+boards given the five-incidence lemma. That lemma and the reductions
+are on paper. No enumeration is needed.
+
 ## 1. The class and the operation
 
 Let 𝒞 be the class of 5-critical graphs of maximum degree 5 in which the vertices of degree 5 (the *highs*)

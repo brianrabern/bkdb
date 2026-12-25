@@ -4406,5 +4406,50 @@
    "docs/TRIANGLE_MONO.md"
   ],
   "source": "Section 5. Combine the monochromatic load with the family count on the remaining board. Suppressing a short support releases enough units for the original split projections."
+ },
+ {
+  "slug": "triple-replay-check",
+  "status": "proved",
+  "statement": "On a marked path board with at least four demands, paired background marks, the two-contact bound and the five-incidence hypothesis under a trap, a single full background label with two loopless edges per port and otherwise short labels cannot trap the board. The terminal and slot arithmetic gives 55 triangles under the stated row hypotheses.",
+  "depends": [
+   "triple-growth"
+  ],
+  "files": [
+   "proofs/bk9-core/TripleReplay.lean",
+   "docs/TRIANGLE_REPLAY.md"
+  ],
+  "source": "TripleReplay.singleton, replay, eight, drift, second, first, impossible, target, boundary and order. Lean 4.37.0 with the standard axioms. Five is an explicit input."
+ },
+ {
+  "slug": "triple-replay",
+  "status": "argued",
+  "statement": "With four or more demands on a degree-four board, if each background label has at most two incidences per vertex, a trap needs two full background labels. Two full extras and any one four-use selector cannot trap the three simultaneous boards at any order.",
+  "depends": [
+   "triple-replay-check",
+   "triple-short-port"
+  ],
+  "files": [
+   "docs/TRIANGLE_REPLAY.md",
+   "proofs/bk9-core/TripleReplay.lean",
+   "docs/TRIANGLE_MONO.md",
+   "docs/TRIANGLE_GROWTH.md"
+  ],
+  "source": "Sections 1–5. The five-incidence argument, exclusion of split guards, palette choice and contraction of a three-edge star are on paper. No projection tests."
+ },
+ {
+  "slug": "triple-selector-55",
+  "status": "argued",
+  "statement": "In the independent selector case a trap requires at least 107 retained rows, 37 stationary triangles and 18 selectors, hence at least 55 triangles.",
+  "depends": [
+   "triple-replay",
+   "triple-selector-52"
+  ],
+  "files": [
+   "docs/TRIANGLE_REPLAY.md",
+   "proofs/bk9-core/TripleReplay.lean",
+   "docs/TRIANGLE_SATURATED.md",
+   "docs/TRIANGLE_FREEDOM.md"
+  ],
+  "source": "Section 5. A nonfull terminal increases the demand count on two boards. At most 106 rows would leave at most four uses outside three full terminals, twelve full guards and the two necessary full extras."
  }
 ]
