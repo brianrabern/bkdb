@@ -70,6 +70,14 @@ edges each, after removing empty-port labels. The proof uses no
 enumeration. There are also split and three-board versions. The
 general case with arbitrarily many extra selectors is open.
 
+[Two singleton ports revisited](TRIANGLE_FOUR.md) gives a
+structural bound of two units for a four-edge label on a board
+with monochromatic background. The bound for six edges is three.
+A trap with $N$ ordinary guards and $e$ monochromatic extras
+therefore needs $N\le3e$. This rules out three full monochromatic
+extras. The note also treats a four-use label alongside two full
+extras for several palette patterns.
+
 ## 1. The class and the operation
 
 Let 𝒞 be the class of 5-critical graphs of maximum degree 5 in which the vertices of degree 5 (the *highs*)

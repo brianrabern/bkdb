@@ -12,6 +12,8 @@ a cut argument with two finite local checks.
 
 [Growing a cut](TRIANGLE_GROWTH.md) now gives a shorter proof
 without the local checks and handles both remaining multiplicities.
+[Two singleton ports revisited](TRIANGLE_FOUR.md) studies a four-use
+selector in the presence of two additional full selectors.
 
 Recall the rules. Each demand has a distinct guard with three ports.
 Each port gives a first edge from the demand and a second edge missing

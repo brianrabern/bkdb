@@ -20,6 +20,9 @@ This statement is color-free. It counts every background label, including
 a projection from another board. Section 5 separates out those projections
 in the three-board setting. Section 6 treats split guards.
 
+[Two singleton ports revisited](TRIANGLE_FOUR.md) improves the
+count on boards where each background label has just one color.
+
 ## 1. When another demand intervenes
 
 Put one demand and one path $dmt$ of its guard $P$ inside. A label

@@ -4345,5 +4345,66 @@
    "research/blockers/channel_mono.py"
   ],
   "source": "Sections 5–6. Use the five-incidence analysis to exclude unchosen clients at the ordinary pair tests. Sum the strict charges over the mixed family and count projections on the other two boards."
+ },
+ {
+  "slug": "triple-four-check",
+  "status": "proved",
+  "statement": "The marked growth theorem excludes a four-use extra when the full extras share a color. Under the stated trial and contact hypotheses the four choices force one blocker and finite descent excludes a bonus. The load and three-board counts follow from their incidence bounds.",
+  "depends": [
+   "triple-growth"
+  ],
+  "files": [
+   "docs/TRIANGLE_FOUR.md",
+   "proofs/bk9-core/TripleFour.lean"
+  ],
+  "source": "TripleFour.short, Trials.common, Trials.descent, noBonus, smallLabel, fourClients, load, monoFamily, allMono, mixed and twoMono. Lean with standard axioms. Construction of the states and verification of the extension hypotheses on graphs are external."
+ },
+ {
+  "slug": "triple-four-load",
+  "status": "argued",
+  "statement": "On a trapped board with at least four distinct demand guards and monochromatic background labels, a background label has at most three direct clients including same-guard mixed common-tip bonuses. At most four edges permit at most two units.",
+  "depends": [
+   "triple-four-check"
+  ],
+  "files": [
+   "docs/TRIANGLE_FOUR.md",
+   "proofs/bk9-core/TripleFour.lean",
+   "docs/TRIANGLE_MONO.md",
+   "docs/TRIANGLE_GROWTH.md"
+  ],
+  "source": "Sections 1–4. A path middle cannot be a tip. Count three ends per client in a proposed overload, rule out equality by an adjacent client and iterate four trials for two singleton ports. Uses the paper five-incidence lemma."
+ },
+ {
+  "slug": "triple-four-mono",
+  "status": "argued+computed",
+  "statement": "With N ordinary guards and e monochromatic extra selectors, trapping the three simultaneous boards requires N ≤ 3e. In particular three full monochromatic extras cannot suffice.",
+  "depends": [
+   "triple-four-load",
+   "triple-mono"
+  ],
+  "files": [
+   "docs/TRIANGLE_FOUR.md",
+   "proofs/bk9-core/TripleFour.lean",
+   "docs/TRIANGLE_MONO.md"
+  ],
+  "source": "Section 5. The ordinary projection tests and charging of the common-tip bonus give 2N ≤ 6e."
+ },
+ {
+  "slug": "triple-four-extra",
+  "status": "argued+computed",
+  "statement": "Two full extras and a 2,1,1 extra Z cannot trap the simultaneous boards when Z is monochromatic. This also holds if Z uses two colors and the full extras are both monochromatic or one has the same two colors as Z. The indicated distinct-singleton extensions are in the note.",
+  "depends": [
+   "triple-four-mono",
+   "triple-family-palettes",
+   "triple-mixed"
+  ],
+  "files": [
+   "docs/TRIANGLE_FOUR.md",
+   "proofs/bk9-core/TripleFour.lean",
+   "docs/TRIANGLE_FAMILY.md",
+   "docs/TRIANGLE_MIXED.md",
+   "docs/TRIANGLE_MONO.md"
+  ],
+  "source": "Section 5. Combine the monochromatic load with the family count on the remaining board. Suppressing a short support releases enough units for the original split projections."
  }
 ]
