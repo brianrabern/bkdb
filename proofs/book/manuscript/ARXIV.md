@@ -2,7 +2,7 @@
 
 [Source archive](bk-arxiv.zip) · [PDF preview](paper.pdf) · [Build instructions](README.md#building-the-pdfs)
 
-This archive includes the revisions to §§4.3, 9.3 and Appendix B since [arXiv v1](https://arxiv.org/abs/2612.39535v1). The [original archive](https://github.com/brianrabern/bkdb/blob/4791a42/proofs/book/manuscript/bk-arxiv.zip) remains available.
+This archive includes the revisions to §§4.3, 9.2–9.3 and Appendix B since [arXiv v1](https://arxiv.org/abs/2612.39535v1). The [original archive](https://github.com/brianrabern/bkdb/blob/4791a42/proofs/book/manuscript/bk-arxiv.zip) remains available.
 
 The archive contains one file, `paper.tex`. It includes both TikZ figures, all three appendices and the bibliography. Choose pdfLaTeX for compilation. The separate handout, annotated edition and Lean sources are outside the submission.
 
@@ -22,5 +22,5 @@ We give a proof, formalized in Lean 4, that every finite simple graph $G$ with $
 
 ## Formalizations
 
-The paper cites the [first Lean proof](https://github.com/brianrabern/bkdb/tree/c8d4eef1e4d7485fb934286d2e9fc2df88d08602/proofs/bk9-core) and the [Lean proof presented here](https://github.com/brianrabern/bkdb/tree/83c6cbd45b581fc941421390fb1b71852c964baf/proofs/book) at fixed revisions.
+The paper cites the [first Lean proof](https://github.com/brianrabern/bkdb/tree/c8d4eef1e4d7485fb934286d2e9fc2df88d08602/proofs/bk9-core) and the [Lean proof presented here](https://github.com/brianrabern/bkdb/tree/1264a9301a30fd9bcdb41c44a7c5c96097e99572/proofs/book) at fixed revisions.
 The [comparison with Wang](../../../docs/WANG_MAP.md) describes the separate verification of Lemma 3.4 and the scope of the authors’ review of the session records.

@@ -1525,24 +1525,28 @@ If there is a blocked member, reserve the pair and designate one
 blocked end. By Lemma~\ref{block} it has a triangle of fixed
 neighbors. Otherwise the whole group has a domain with $p-1$
 spares opposite by Section~\ref{sec:selection}. Call a carrier
-with such a whole group and pool available. Use only the two kinds
-of domains constructed there, with $p\ge2$.
+with such a whole group and pool \emph{available}, whether or not
+a witness uses it. Take $p\ge2$ throughout.
 
-Choose a position maximizing the number of available carriers.
-Give each one $p-1$ permanent places, each initially occupied by
-one spare. A move using a spare puts the departing high in its
-place. Different domains are disjoint. Their members here are
-different release groups and their opposite occupants belong to
-disjoint supports by rigidity. The full group stays full because every recorded
+Start anywhere in the sink. Choose one domain for each available
+carrier, giving its $p-1$ spares permanent places. These domains
+and places form our \emph{board}. A move on the board exchanges
+a high with a spare in its domain. The high takes the spare's place.
+
+Domains of distinct carriers are disjoint. Here they belong to
+different release groups, and opposite they lie in disjoint
+supports by rigidity. Each group has constant size. Indeed its
 carrier has four opposite occupants and a constant set of fixed
-members here. Every release here belonging to the carrier completes its
-four opposite occupants, so has that support. Conversely every
-release with that support is in the carrier. Thus the size of each
-group stays constant, and exchanging inside a domain retains all
-of its members here or in its spare places. Thus after any such move all the chosen
-domains are still available. By maximality these places suffice
-for every subsequent witness, even if it asks for a different
-group. We call the resulting system of domains and spare places a \emph{board}.
+vertices here. The remaining vertices here are precisely the group,
+since each release in the carrier completes the opposite four.
+Thus each chosen domain still contains the whole group after a move.
+
+No new carrier can become available. Its domain would miss every
+chosen domain, so all its vertices would be on their original sides.
+Return to the start by ordinary moves in the sink. The domain
+persists by Section~\ref{sec:selection} and Lemma~\ref{persist}.
+Since the group size is constant, the same group and spares were
+available at the start.
 
 A neighbor in $F$ outside $D$ \emph{qualifies} for a row if at
 most $p$ of its $2p-1$ domain members see it. Each surviving high
@@ -1731,7 +1735,7 @@ Given a selected partition $(X,Y)$, there is a sequence of trials
 on $X$ ending in a partition whose first part is $4$-colorable.
 \end{proposition}
 \begin{proof}
-Go to the maximum of Section~\ref{sec:board}. If there is a witness
+Go to the position of Lemma~\ref{paths}. If there is a witness
 $J$, apply Lemma~\ref{covered} to the graph $J_0$ obtained from it.
 Every low of $J_0$ is therefore fixed. A suppression would leave a former
 high among these lows, so there were none. Hence $J=J_0$, every
@@ -2487,7 +2491,8 @@ Four of them, its triangle and its body can be colored last.
 
 \parthead{I. The case of nine. Non-Ore witnesses}
 \begin{steps}[start=14]
-\item Choose a board in this sink with the most available carriers.
+\item At any position in the sink, choose one domain per available carrier.
+Moves on this board preserve the set of available carriers.
 Add loops while possible, then grow paths backwards one at a time.
 Fix a position realizing the diagram. \why{H, from 13}
 \item Suppose some witness $J$ on $W$ occurs at that position.
@@ -2592,8 +2597,8 @@ the other potential.
 \begin{thebibliography}{99}
 \bibitem{bkdb}
 bkdb contributors, \emph{Three edges are not enough},
-\href{https://github.com/brianrabern/bkdb/tree/83c6cbd45b581fc941421390fb1b71852c964baf/proofs/book}{Lean sources, revision \texttt{83c6cbd}}
-and \href{https://github.com/brianrabern/bkdb/blob/deac689b03b14b0b540e14195a5b97b7d2a4593c/proofs/book/manuscript/book.pdf}{annotated manuscript}.
+\href{https://github.com/brianrabern/bkdb/tree/1264a9301a30fd9bcdb41c44a7c5c96097e99572/proofs/book}{Lean sources, revision \texttt{1264a93}}
+and \href{https://github.com/brianrabern/bkdb/blob/85dd4407f209027292b341a95feb3cba9e2433bf/proofs/book/manuscript/book.pdf}{annotated manuscript}.
 
 \bibitem{first}
 B. Rabern and C. Vlessis,

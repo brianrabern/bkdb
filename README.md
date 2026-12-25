@@ -17,7 +17,7 @@ on eleven vertices.
 [Revised source archive](proofs/book/manuscript/bk-arxiv.zip) · [LaTeX and build instructions](proofs/book/manuscript/README.md) · [Annotated edition](proofs/book/manuscript/book.pdf)
 
 The [revision since v1](docs/WANG_LEAN.md) separates supports with one choice of holds.
-In §9.3 we [grow paths greedily](proofs/book/ThreeEdges.lean) on the simultaneous board.
+In §9 we [start the board anywhere in the sink](proofs/book/SIMULTANEOUS.md#make-all-choices-at-once) and [grow paths greedily](proofs/book/ThreeEdges.lean).
 Following Wang’s grouping of the vertices outside four-cliques, Appendix B now ends
 by counting the edges of a single cut from both sides.
 
