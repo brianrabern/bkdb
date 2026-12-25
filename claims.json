@@ -4297,5 +4297,53 @@
    "docs/TRIANGLE_SATURATED.md"
   ],
   "source": "Section 6. Up to 104 rows silence unused ports, recover simultaneous guard families just after terminal deletion and apply the two-extra exclusions. TripleMixed.order checks the final arithmetic."
+ },
+ {
+  "slug": "triple-family-check",
+  "status": "proved",
+  "statement": "Given the local incidence, reservation and cut extension data, a label with r positive uses satisfies 2f+3(e+b) ≤ 2r and f+e+b < r. The bounds sum over arbitrary finite families. The one-board and three-board counts and stopping rules follow under their stated hypotheses.",
+  "depends": [
+   "triple-mixed-check"
+  ],
+  "files": [
+   "docs/TRIANGLE_FAMILY.md",
+   "proofs/bk9-core/TripleFamily.lean"
+  ],
+  "source": "TripleFamily.Account.strict, family, oneBoard, threeBoards, allSplits and manyMixed. Lean with standard axioms. The account hypotheses include Relay and FromTip in the equality case."
+ },
+ {
+  "slug": "triple-family",
+  "status": "argued",
+  "statement": "On one path board of maximum degree four with a ≥ 3 distinct demands and distinct guards, every trap requires 3a ≤ ∑(rᵢ−1) over background labels without empty ports. With split guards and a ≥ 4, add twice the number of six-edge background labels to the right side.",
+  "depends": [
+   "triple-family-check",
+   "triple-short-port"
+  ],
+  "files": [
+   "docs/TRIANGLE_FAMILY.md",
+   "proofs/bk9-core/TripleFamily.lean",
+   "docs/TRIANGLE_GROWTH.md",
+   "docs/TRIANGLE_MIXED.md"
+  ],
+  "source": "Sections 1–4 and 6. Assign demand-blocked paths to distinct stars and enlarge at a fully charged label. The construction of the incidence data is on paper."
+ },
+ {
+  "slug": "triple-family-palettes",
+  "status": "argued+computed",
+  "statement": "On simultaneous boards with a ≥ 4 guards on board zero, n on the other two (at least four each), k full extras of palette {1,2} and x of palette {0}, a trap requires a+2n ≤ 8k+11x for path guards. With splits and k ≥ 2 it requires a+2n ≤ 10k+11x.",
+  "depends": [
+   "triple-family",
+   "triple-mixed",
+   "triple-mono"
+  ],
+  "files": [
+   "docs/TRIANGLE_FAMILY.md",
+   "proofs/bk9-core/TripleFamily.lean",
+   "docs/TRIANGLE_MIXED.md",
+   "docs/TRIANGLE_MONO.md",
+   "research/blockers/channel_mixed.py",
+   "research/blockers/channel_mono.py"
+  ],
+  "source": "Sections 5–6. Use the five-incidence analysis to exclude unchosen clients at the ordinary pair tests. Sum the strict charges over the mixed family and count projections on the other two boards."
  }
 ]

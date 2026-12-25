@@ -23,6 +23,10 @@ edges. For paths the point is that $Y$ must spend its twelve edge
 ends both on paths it blocks itself and on paths it helps other
 labels block. A small local check supplies the costs.
 
+[Five charges per selector](TRIANGLE_FAMILY.md) gives a strict
+form of the count for arbitrary families and shortens the last
+step of the path case here.
+
 ## 1. Three demands and two removed vertices
 
 **Three-demand lemma.** Suppose every background label has a port

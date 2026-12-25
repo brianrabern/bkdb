@@ -63,6 +63,13 @@ independent selector case now requires **105 retained rows and 54
 triangles**. Lean checks the three-demand path lemma, local cut tables
 and counting inequalities. The reductions and enumeration are external.
 
+[Five charges per selector](TRIANGLE_FAMILY.md) extends the count
+to arbitrary families. On one path board with $a$ demands, a trap
+requires $3a\le\sum_i(r_i-1)$ over background labels with $r_i$
+edges each, after removing empty-port labels. The proof uses no
+enumeration. There are also split and three-board versions. The
+general case with arbitrarily many extra selectors is open.
+
 ## 1. The class and the operation
 
 Let 𝒞 be the class of 5-critical graphs of maximum degree 5 in which the vertices of degree 5 (the *highs*)
