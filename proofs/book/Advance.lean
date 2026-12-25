@@ -51,20 +51,8 @@ private theorem read_after (hd : D ∈ l.keys)
     (path : ReflTransGen (P.Move G r K b) h.val t)
     (new : P.Ready G r K t b R D T) (size : T.card = (l.pool D).card) :
     R = occupantsHere G t b D := by
-  have req : P.has G r (!b) D := by
-    obtain ⟨v,hv⟩ := card_pos.mp (show 0 < R.card by rw [← new.size]; omega)
-    rcases new.domain.roster with ⟨_,n⟩ | ⟨_,_,d,_⟩
-    · exact (name_spec (n v (mem_union_left _ hv))).1
-    exact d
-  have count {u} (c : P.With G r u) :=
-    count_here c.1 (With.transfer ⟨sel.best.1,rfl⟩ c req)
-  have before := count l.base.property.1.1
-  have after := count new.domain.cur.1.1
-  rw [fixed_eq m sel sink l.path] at before
-  rw [fixed_eq m sel sink path] at after
-  apply eq_of_subset_of_card_le (new.subset_here m sel)
-  rw [← new.size,size,(l.start _ hd).size]
-  omega
+  apply (l.start D hd).full_row m sel (fixed_eq m sel sink path) rfl new
+  rw [← new.size,size,(l.start D hd).size]
 
 /-- The only changing spare is the selected one. Membership persists
 for every other occupant, even when tracking a carrier outside the list. -/
@@ -110,7 +98,17 @@ theorem advance (a : l.Place) (hx : x ∈ p.row (l.label a))
       Finset.disjoint_left.mp dis (mem_union_right _ k) (mem_union_right _ ws)
     rw [swap_off (far _ hd) wo]
     exact ⟨_,old.untouched m sel move xo wo,rfl⟩
-  let q : l.Position := ⟨⟨t,cur⟩,path,perm,fun D hd => (install D hd).1,fun D hd => (install D hd).2⟩
+  have outside (v) (out : ∀ D ∈ l.keys, v ∉ l.domain D) (c) (hv : v ∈ t c) : v ∈ h.val c := by
+    have miss := out (l.label a) a.property.1
+    rw [← p.span _ a.property.1] at miss
+    have nx : v ≠ x := fun e => miss (mem_union_left _ (e.symm ▸ hx))
+    have nw : v ≠ w := fun e => miss (mem_union_right _ (e.symm ▸ ws))
+    apply p.outside v out c
+    by_cases eq : c = b
+    · simpa [t,exchange,eq,nw,nx] using hv
+    · simpa [t,exchange,eq,Bool.eq_not_of_ne eq,nx,nw] using hv
+  let q : l.Position := ⟨⟨t,cur⟩,path,outside,perm,fun D hd => (install D hd).1,
+    fun D hd => (install D hd).2⟩
   refine ⟨q,rfl,Equiv.swap_apply_right x w,?_,?_⟩
   · intro c ne
     exact Equiv.swap_apply_of_ne_of_ne

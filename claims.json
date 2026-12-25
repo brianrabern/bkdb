@@ -3551,6 +3551,21 @@
   "source": "BK9.V3.CriticalOn.density_cut. The two structural hypotheses are supplied in the density minimum argument. Both bkdb final theorems use this lemma on this branch."
  },
  {
+  "slug": "book-carrier-invariance",
+  "status": "proved",
+  "statement": "In a sink start at any position and choose one ready domain for each available carrier. At every board position the available carriers are exactly the original ones. The board preserves each chosen domain as a full row with spares and keeps vertices outside their union on their original sides.",
+  "depends": [],
+  "files": [
+   "proofs/book/FullRows.lean",
+   "proofs/book/Layout.lean",
+   "proofs/book/Advance.lean",
+   "proofs/book/BoardWitness.lean",
+   "proofs/book/CompareAudit.lean",
+   "proofs/book/SIMULTANEOUS.md"
+  ],
+  "source": "ThreeEdges.Support.Policy.Layout.Position.complete, advance and active_key. The dependency audit checks that ThreeEdges.book uses complete."
+ },
+ {
   "slug": "book-greedy-board",
   "status": "proved",
   "statement": "For any finite set of places and any family of admissible arrow relations containing the empty relation, there is an admissible relation in which no two places with no incoming arrow admit both overwrites, including a place paired with itself. An overwrite may discard any other arrows and replaces all arrows from its source. On a witness board this gives simultaneous separation by adding loops and growing paths greedily.",

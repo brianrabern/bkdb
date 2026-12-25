@@ -40,7 +40,7 @@ theorem choices (live : P.Live G j.pos.state.val b j.graph j.vertices x) :
       ∀ z ∈ T, l.board.Pick G D x z := by
   classical
   obtain ⟨sx,⟨y,sy,xy⟩,no⟩ := live
-  obtain ⟨D,hd,hx,hy⟩ := j.pos.active_key sel m j.witness sx sy xy no
+  obtain ⟨D,hd,hx,hy⟩ := j.pos.active_key sel m sink j.witness sx sy xy no
   have rd := j.pos.ready D hd
   obtain ⟨v,vf,w,wf,ne,xv,xw,vd,wd,lv,lw⟩ :=
     rd.qualifies m sel .refl (mem_union_left _ hx) (rd.here hx)

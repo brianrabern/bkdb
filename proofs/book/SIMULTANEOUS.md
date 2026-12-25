@@ -61,26 +61,33 @@ This proof uses only the counted trees already present in the cost.
 
 At a position call a carrier available if its **whole** row of
 releases admits a ready domain as in [Rows at a sink](SINK_ROWS.md).
-Maximize the number of available carriers over the reachable
-positions. Choose one pool of spares for each carrier at a maximizing
-position. A permanent place is a pair consisting of the carrier and
-the original occupant of a spare.
+Start at **any position in the sink**. For every available carrier
+choose one such domain. Give each spare a permanent place named by
+the carrier and the original spare.
 
-A position on [the board](Layout.lean) records a reachable partition
-and one permutation of vertices. For each chosen carrier the images
-of its original spares must still form a ready pool with its current
-row, and the union must still be the original domain. The identity
-permutation works initially. Every such position has all the original
-carriers available. Maximality rules out any additional available
-carrier, so a nonreserved group first requested there already has
-its places.
+A [board position](Layout.lean) records a reachable partition and a
+permutation tracking the spares. Each chosen domain must still be
+the union of its full row and its current spares. Outside the chosen
+domains every vertex must be on its original side. The identity
+permutation works initially.
 
-To move $x$ into the place occupied by $w$, compose with the
-transposition of $x$ and $w$. The chosen row exchanges them. Distinct
-ready domains are disjoint, so every other spare stays put. Each
-row is still full by the count of four opposite occupants and the
-constant fixed set. [Position.advance](Advance.lean) checks this
-simultaneously for all places.
+To use a spare, exchange it with the departing high. This preserves
+the domain. Distinct carriers have disjoint ready domains, so all
+other places stay put. Four opposite occupants and the constant
+fixed set determine each row size. Hence every chosen row stays
+full. [Position.advance](Advance.lean) verifies these facts and
+preserves the sides of all vertices outside the domains.
+
+**No new carrier becomes available.** Its domain would be disjoint
+from every chosen domain. Thus its entire row and its spares are
+on their original sides. Follow a return walk in the sink. By
+[domain persistence](Persistent.lean) the same domain works at the
+start, and [the row size](FullRows.lean) is unchanged, so this was
+already the whole row. We would have chosen that carrier.
+
+[Position.complete](Layout.lean) proves equality of the available
+sets for board positions. The return walk can use ordinary moves.
+Only the endpoints of that walk need agree outside the chosen domains.
 
 A report is an actual critical witness at a position. A surviving
 high is active in a listed row if it has an adjacent surviving high

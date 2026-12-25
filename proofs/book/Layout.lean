@@ -1,7 +1,7 @@
 import FixedClosure
 import FullRows
 
-/-! # Maximize the number of full ready rows once, before naming the places -/
+/-! # Start the board at any position in the sink -/
 
 namespace ThreeEdges.Support.Policy
 open Finset SimpleGraph BK9 BK9.V3.Partition
@@ -23,30 +23,23 @@ noncomputable def available (P : Policy V) (G : SimpleGraph V) [DecidableRel G.A
 
 structure Layout (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj]
     (r : Sides V) (K : Holds V) (b : Bool) (h : P.State G r K) where
-  base : P.State G r K
-  path : ReflTransGen (P.Move G r K b) h.val base.val
-  keys : Finset (Finset V)
   pool : Finset V → Finset V
-  start : ∀ D ∈ keys, P.Ready G r K base.val b (occupantsHere G base.val b D) D (pool D)
-  best : ∀ t : P.State G r K, ReflTransGen (P.Move G r K b) h.val t.val →
-    (P.available G r K t.val b).card ≤ keys.card
+  start : ∀ D ∈ P.available G r K h.val b, P.Ready G r K h.val b
+    (occupantsHere G h.val b D) D (pool D)
 
 theorem layout_exists (h : P.State G r K) (b : Bool) : Nonempty (P.Layout G r K b h) := by
   classical
-  let reach := univ.filter fun t : P.State G r K => ReflTransGen (P.Move G r K b) h.val t.val
-  obtain ⟨u,hu,best⟩ := exists_max_image reach
-    (fun t => (P.available G r K t.val b).card) ⟨h,mem_filter.mpr ⟨mem_univ _,.refl⟩⟩
-  let keys := P.available G r K u.val b
-  have pick (D) (hd : D ∈ keys) : ∃ T, P.Ready G r K u.val b (occupantsHere G u.val b D) D T :=
-    (mem_filter.mp hd).2
+  have pick (D) (hd : D ∈ P.available G r K h.val b) :
+      ∃ T, P.Ready G r K h.val b (occupantsHere G h.val b D) D T := (mem_filter.mp hd).2
   choose! pool start using pick
-  exact ⟨⟨u,(mem_filter.mp hu).2,keys,pool,start,
-    fun t p => best t (mem_filter.mpr ⟨mem_univ _,p⟩)⟩⟩
+  exact ⟨⟨pool,start⟩⟩
 
 namespace Layout
 variable (l : P.Layout G r K b h)
 
-noncomputable def domain (D : Finset V) := occupantsHere G l.base.val b D ∪ l.pool D
+noncomputable abbrev keys (_l : P.Layout G r K b h) := P.available G r K h.val b
+
+noncomputable def domain (D : Finset V) := occupantsHere G h.val b D ∪ l.pool D
 
 abbrev Place := {a : Finset V × V // a.1 ∈ l.keys ∧ a.2 ∈ l.pool a.1}
 
@@ -57,14 +50,16 @@ A permutation tracks their current occupants. -/
 structure Position where
   state : P.State G r K
   path : ReflTransGen (P.Move G r K b) h.val state.val
+  outside : ∀ v, (∀ D ∈ l.keys, v ∉ l.domain D) → ∀ c, v ∈ state.val c → v ∈ h.val c
   perm : Equiv.Perm V
   ready : ∀ D ∈ l.keys, P.Ready G r K state.val b (occupantsHere G state.val b D)
     D ((l.pool D).image perm)
   span : ∀ D ∈ l.keys, occupantsHere G state.val b D ∪ (l.pool D).image perm = l.domain D
 
 noncomputable def initial : l.Position where
-  state := l.base
-  path := l.path
+  state := h
+  path := .refl
+  outside _ _ _ hv := hv
   perm := Equiv.refl V
   ready D hd := by simpa using l.start D hd
   span D _ := by simp [domain]
@@ -83,14 +78,32 @@ theorem seat_mem (a : l.Place) : p.seat a ∈ p.spares (l.label a) :=
 theorem size (hd : D ∈ l.keys) : (p.row D).card = (l.pool D).card + 1 := by
   rw [← (p.ready _ hd).size,card_image_of_injective _ p.perm.injective]
 
-/-- Every ready row is installed, even one first requested later. -/
-theorem complete : P.available G r K p.state.val b = l.keys := by
+/-- A new domain would miss every installed domain. Its vertices
+would therefore be on their original sides. Carry it back along a
+return walk: it was already a full ready row at the start. -/
+theorem complete (sel : P.Selected G r K) (m : Reverse.Minimum G)
+    (sink : Sink (P.Move G r K b) h.val) : P.available G r K p.state.val b = l.keys := by
   classical
-  apply Eq.symm
-  apply eq_of_subset_of_card_le _ (l.best _ p.path)
-  exact fun D hd => mem_filter.mpr ⟨mem_univ _,_,p.ready D hd⟩
+  refine Subset.antisymm ?_ (fun D hd => mem_filter.mpr ⟨mem_univ _,_,p.ready D hd⟩)
+  intro D hd
+  by_contra missing
+  obtain ⟨T,d⟩ := (mem_filter.mp hd).2
+  have unchanged (v) (hv : v ∈ p.row D ∪ T) : ∀ c, v ∈ p.state.val c → v ∈ h.val c := by
+    apply p.outside
+    intro E he
+    rw [← p.span E he]
+    exact Finset.disjoint_left.mp (d.separate m sel (p.ready E he)
+      (fun eq => missing (eq.symm ▸ he))) hv
+  have back : P.Ready G r K h.val b (p.row D) D T :=
+    ⟨d.domain.along m sel (sink _ p.path),
+     fun _ hv => unchanged _ (mem_union_left _ hv) _ (d.here hv),
+     fun _ hv => unchanged _ (mem_union_right _ hv) _ (d.away hv),d.size,d.width⟩
+  have eq := d.full_row m sel (fixed_eq m sel sink p.path).symm rfl back rfl
+  apply missing
+  exact mem_filter.mpr ⟨mem_univ _,T,eq ▸ back⟩
 
 theorem active_key (sel : P.Selected G r K) (m : Reverse.Minimum G)
+    (sink : Sink (P.Move G r K b) h.val)
     (j : Witness G (p.state.val b) J W) (sx : Surviving J W x) (sy : Surviving J W y)
     (xy : J.Adj x y) (no : ¬ P.Reserved G p.state.val b J W (releaseGroup G (p.state.val b) x)) :
     ∃ D ∈ l.keys, x ∈ p.row D ∧ y ∈ p.row D := by
@@ -106,7 +119,7 @@ theorem active_key (sel : P.Selected G r K) (m : Reverse.Minimum G)
   obtain ⟨T,a⟩ := (sel.group_cases m c j sx sy xy).2.resolve_left no
   refine ⟨D,?_,id.le (mem_filter.mpr ⟨rx.1,rx,.inl rfl⟩),
     id.le (mem_filter.mpr ⟨ry.1,ry,.inr (j.edges xy)⟩)⟩
-  rw [← p.complete]
+  rw [← p.complete sel m sink]
   refine mem_filter.mpr ⟨mem_univ _,T,?_⟩
   change P.Ready G r K s b (p.row D) D T
   rw [← id]
@@ -115,5 +128,6 @@ theorem active_key (sel : P.Selected G r K) (m : Reverse.Minimum G)
 end Position
 end Layout
 #print axioms layout_exists
+#print axioms Layout.Position.complete
 #print axioms Layout.Position.active_key
 end ThreeEdges.Support.Policy

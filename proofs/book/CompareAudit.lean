@@ -25,6 +25,7 @@ run_cmd do
   let first := [``BK9.V3.Partition.joint_exists, ``BK9.V3.Partition.Joint.start_separation,
     ``BK9.V3.Partition.Joint.witness_ore]
   let second := [``ThreeEdges.Holds.avoid, ``ThreeEdges.Support.System.separate,
+    ``ThreeEdges.Support.Policy.Layout.Position.complete,
     ``ThreeEdges.separation, ``ThreeEdges.Board.separate,
     ``ThreeEdges.Census.all_covered, ``ThreeEdges.Support.Policy.no_ore_minimum]
   for (root, required, excluded) in [(``BK9.borodin_kostochka, first, second),

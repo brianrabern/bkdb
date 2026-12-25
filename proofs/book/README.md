@@ -21,7 +21,10 @@ The [comparison with Wang’s Lean release](../../docs/WANG_LEAN.md)
 explains the new cut and support proofs. Run `bash check.sh --compare`
 from this directory to check the dependencies of both bkdb proofs.
 
-The simultaneous board now uses a [greedy choice of arrows](ThreeEdges.lean).
+Start the [simultaneous board](SIMULTANEOUS.md#make-all-choices-at-once)
+at any position in the sink. A newly available carrier would have a
+domain disjoint from all the exchanges, so it was available all along.
+The [choice of arrows](ThreeEdges.lean) is greedy.
 Add loops while possible. Then grow each path backwards from unused places
 until it cannot be extended. If a later path could point to the start of
 an earlier one, forget the later arrows. We could have extended the

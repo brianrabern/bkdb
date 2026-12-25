@@ -69,12 +69,12 @@ theorem Ready.subset_here (a : P.Ready G r K s b R D T)
 
 /-- No comparison of the intervening moves is necessary. The carrier
 has four opposite occupants throughout, and fixed vertices cannot change. -/
-theorem Ready.full (a : P.Ready G r K s b R D T)
+theorem Ready.full_row (a : P.Ready G r K s b R D T)
     (m : Reverse.Minimum G) (sel : P.Selected G r K)
-    (sink : Sink (P.Move G r K b) s) (path : ReflTransGen (P.Move G r K b) s t)
-    (old : R = occupantsHere G s b D)
-    (now : P.Ready G r K t b A D B) (size : A.card = R.card) (hx : x ∈ A) :
-    A = releaseGroup G (t b) x := by
+    (same : fixed G t b = fixed G s b) (old : R = occupantsHere G s b D)
+    (now : P.Ready G r K t b A D B) (size : A.card = R.card) :
+    A = occupantsHere G t b D := by
+  obtain ⟨x,hx⟩ := card_pos.mp (show 0 < A.card by rw [← now.size]; omega)
   have req : P.has G r (!b) D := by
     rcases now.domain.roster with ⟨_,n⟩ | ⟨_,_,d,_⟩
     · exact (name_spec (n x (mem_union_left _ hx))).1
@@ -83,13 +83,21 @@ theorem Ready.full (a : P.Ready G r K s b R D T)
     count_here c.1 (With.transfer ⟨sel.best.1,rfl⟩ c req)
   have before := count a.domain.cur.1.1
   have after := count now.domain.cur.1.1
-  rw [fixed_eq m sel sink path] at after
-  have h := mem_union_left B hx
-  rw [sel.read_group m now.domain.cur (now.domain.release _ h (now.here hx))
-    ((now.domain.support sel m h).2.2 (now.here hx))]
+  rw [same] at after
   apply eq_of_subset_of_card_le (now.subset_here m sel)
   rw [size,old]
   omega
+
+theorem Ready.full (a : P.Ready G r K s b R D T)
+    (m : Reverse.Minimum G) (sel : P.Selected G r K)
+    (sink : Sink (P.Move G r K b) s) (path : ReflTransGen (P.Move G r K b) s t)
+    (old : R = occupantsHere G s b D)
+    (now : P.Ready G r K t b A D B) (size : A.card = R.card) (hx : x ∈ A) :
+    A = releaseGroup G (t b) x := by
+  have h := mem_union_left B hx
+  rw [sel.read_group m now.domain.cur (now.domain.release _ h (now.here hx))
+    ((now.domain.support sel m h).2.2 (now.here hx))]
+  exact a.full_row m sel (fixed_eq m sel sink path) old now size
 
 #print axioms Selected.read_group
 #print axioms Ready.full
