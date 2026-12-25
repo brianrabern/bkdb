@@ -4234,6 +4234,68 @@
    "research/blockers/triangle_channels.py",
    "docs/TRIANGLE_GROWTH.md"
   ],
-  "source": "Section 5. Count the proper projections on the two monochromatic boards and charge color zero at the boundary. The mixed case remains open."
+  "source": "Section 5. Count the proper projections on the two monochromatic boards and charge color zero at the boundary. The mixed case is treated in triple-mixed."
+ },
+ {
+  "slug": "triple-three-demand",
+  "status": "proved",
+  "statement": "In the marked path model, three or more demands can be separated if the background is light and satisfies the two connected-port support conditions. A cut extends over two deleted vertices with the prescribed attachments.",
+  "depends": [
+   "triple-growth"
+  ],
+  "files": [
+   "docs/TRIANGLE_MIXED.md",
+   "proofs/bk9-core/TripleThree.lean"
+  ],
+  "source": "TripleThree.BoardProof.separate, five and TripleThree.lift. Lean with standard axioms. The split reduction is on paper."
+ },
+ {
+  "slug": "triple-mixed-check",
+  "status": "proved",
+  "statement": "The supplied projection, pair and triple masks pass the cut tests. Under the stated incidence conditions 2f+3e ≤ 12, with mixed degree at most two when f = 6. The collision, local degree and three-board counts exclude the resulting equality case given the charge and incidence hypotheses.",
+  "depends": [
+   "triple-mono-check"
+  ],
+  "files": [
+   "docs/TRIANGLE_MIXED.md",
+   "proofs/bk9-core/TripleMixed.lean"
+  ],
+  "source": "TripleMixed.projection, second, third, twelve, collision, meeting, shared and exclude. Lean with standard axioms. Enumeration and realization of charges are external."
+ },
+ {
+  "slug": "triple-mixed",
+  "status": "argued+computed",
+  "statement": "With at least four distinct demand guards per board and two full extra selectors of palettes {0} and {1,2}, the simultaneous three-board model has a clear cut on some board at every finite order.",
+  "depends": [
+   "triple-three-demand",
+   "triple-mixed-check",
+   "triple-mono"
+  ],
+  "files": [
+   "docs/TRIANGLE_MIXED.md",
+   "proofs/bk9-core/TripleMixed.lean",
+   "proofs/bk9-core/TripleThree.lean",
+   "research/blockers/channel_mixed.py",
+   "research/blockers/channel_mono.py",
+   "research/blockers/channel_double.py",
+   "research/blockers/triangle_channels.py"
+  ],
+  "source": "Sections 1–5. Delete the supported split, or charge direct clients and second clients to the twelve edge ends of the mixed selector. Equality would require at least eight direct clients instead of six."
+ },
+ {
+  "slug": "triple-selector-54",
+  "status": "argued+computed",
+  "statement": "A trap in the independent selector case requires at least 105 retained rows and 54 triangles, including at least 18 selectors and 36 stationary triangles.",
+  "depends": [
+   "triple-mixed",
+   "triple-selector-52"
+  ],
+  "files": [
+   "docs/TRIANGLE_MIXED.md",
+   "proofs/bk9-core/TripleMixed.lean",
+   "docs/TRIANGLE_GROWTH.md",
+   "docs/TRIANGLE_SATURATED.md"
+  ],
+  "source": "Section 6. Up to 104 rows silence unused ports, recover simultaneous guard families just after terminal deletion and apply the two-extra exclusions. TripleMixed.order checks the final arithmetic."
  }
 ]

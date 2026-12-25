@@ -16,6 +16,8 @@ it is $\{0\},\{1,2\}$. In particular this is necessary at the
 [52-triangle boundary](TRIANGLE_GROWTH.md#5-counting-the-selectors).
 The mixed selector is a two-color background label on board 0, where
 the argument below needs a one-color blocker.
+[The mixed selector on board zero](TRIANGLE_MIXED.md) takes up
+this last case and excludes it at every order.
 
 ## 1. Counting a second client
 

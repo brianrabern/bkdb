@@ -56,6 +56,13 @@ the extra palettes must be $\{0\},\{1,2\}$ up to renaming. The first
 extra must block seven to ten demand paths on the two boards where
 it survives.
 
+[The mixed selector on board zero](TRIANGLE_MIXED.md) excludes that
+last pattern at every finite order. Remove a split and its supporting
+vertex, or count the twelve edge ends of the mixed selector. The
+independent selector case now requires **105 retained rows and 54
+triangles**. Lean checks the three-demand path lemma, local cut tables
+and counting inequalities. The reductions and enumeration are external.
+
 ## 1. The class and the operation
 
 Let 𝒞 be the class of 5-critical graphs of maximum degree 5 in which the vertices of degree 5 (the *highs*)
