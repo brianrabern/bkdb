@@ -2,7 +2,7 @@
 \section{Reading the formal proof}\label{sec:notes}
 The theorem at the head of this paper is
 \lean{book/BookProof}{\texttt{ThreeEdges.book}}. The links throughout
-refer to bkdb revision \texttt{e3e25de}. Read the following chain
+refer to bkdb revision \texttt{fc2e749}. Read the following chain
 backwards from the theorem, or forwards from a least counterexample.
 
 \medskip
@@ -34,7 +34,7 @@ The formal proof imports its initial filled position separately.
 The board argument is presented after the quiet nine so that the
 reader need only consider one kind of witness at a time.
 For the formal dependency and axiom checks see the repository's
-\href{https://github.com/brianrabern/bkdb/blob/e3e25def3e80efa27ac98379c74ecfb4031080b3/proofs/book/check.sh}{check script}.
+\href{https://github.com/brianrabern/bkdb/blob/fc2e749cd04ef23cdb999d3c5af68626adb57026/proofs/book/check.sh}{check script}.
 
 \term{Credits}
 The two Lean proofs in bkdb were developed with AI agents under
@@ -42,10 +42,10 @@ the direction of \href{https://github.com/brianrabern}{Brian Rabern}
 and \href{https://github.com/cvlessis}{Chris Vlessis}, drawing on
 Landon Rabern's papers, dissertation and research notes.
 Appendix~\ref{sec:local} adapts the local arguments in
-\href{https://github.com/brianrabern/bkdb/blob/e3e25def3e80efa27ac98379c74ecfb4031080b3/proofs/bk9/borodin-kostochka-nine.tex}{A353 v2, Parts I--III}.
+\href{https://github.com/brianrabern/bkdb/blob/fc2e749cd04ef23cdb999d3c5af68626adb57026/proofs/bk9/borodin-kostochka-nine.tex}{A353 v2, Parts I--III}.
 The exposure argument uses the order-nine display from Part XIV.
 The cut, path diagram and count adapt the earlier
-\href{https://github.com/brianrabern/bkdb/blob/e3e25def3e80efa27ac98379c74ecfb4031080b3/proofs/book/three-edges.tex}{seven-page note}.
+\href{https://github.com/brianrabern/bkdb/blob/fc2e749cd04ef23cdb999d3c5af68626adb57026/proofs/book/three-edges.tex}{seven-page note}.
 
 We learned of Wang's preprint after verifying our first
 proof in Lean. Our \href{https://github.com/brianrabern/bkdb/blob/main/docs/WANG_MAP.md\#review-of-the-agent-logs}{review of the project files and 648 recorded
@@ -61,8 +61,11 @@ Wang's preprint is available on
 Particularly relevant are his extension count in \S2.1, the
 separation argument in \S5, the representative count in \S6,
 the terminal move and colour repetitions in \S7, and the
-neighbour choices in \S8. The two maxima of
-Section~\ref{sec:selection} replace the matching step.
+neighbour choices in \S8. In Section~\ref{sec:selection} we replace the matching
+step by a single choice of holds. The grouping of vertices outside
+all fours in Appendix~\ref{sec:density} comes from
+\href{https://doi.org/10.5281/zenodo.25596892}{Wang's Lean proof,
+density guide, \S7}.
 The density estimate is the five-colour case of
 \href{https://arxiv.org/abs/1408.0846}{Kostochka and Yancey, Theorem 6}.
 Section~\ref{sec:finish} proves the required case of Rabern's

@@ -95,35 +95,37 @@ two sixes meeting in four, hence a seven by Appendix~\ref{sec:local}.
 Thus $A+w$ would be omitted against the represented six, impossible.
 \end{proof}
 
-\subsection{Two maxima}
-For each index keep the difference $d_i$ of holds on the two
-sides between $-1$ and $1$. Require at least one position to respect
-them. A conflict is a bare edge whose ends either release together
+\subsection{Choosing the prescribed vertices}
+Give the two sides signs. The \emph{balance} of an index is the sum
+of the signs prescribed at that index. Require each balance to lie
+between $-1$ and $1$ and some position to respect all holds.
+A conflict is a bare edge whose ends either release together
 on a side or each release clearly on that side in possibly different
 respecting positions. Both ends are unheld. Conflicts only disappear
 as holds accumulate.
 
 We may prescribe opposite sides to the ends in either order whenever
-the new differences are allowed. Start where the end $x$ to be sent
+the new balances are allowed. Start where the end $x$ to be sent
 across releases. Its bare neighbour is here. If the pool of
 Lemma~\ref{room} were all held, after prescription the other side
 would have at least $|R|+1$ holds in $I$ against at most $|P|-1$
 here. This exceeds the permitted difference $|I|$. So exchange
 with an unheld partner.
 
-Call holds safe if all remaining conflicts have neutral indices
-($d_i=0$) at both ends. Take a largest safe set $H$, starting
-with none. If a conflict remains, take a largest feasible extension
-$M$ satisfying
-\[
-              d(M)=d(H)+e_i-e_j
-\]
-for some two indices neutral at $H$, possibly equal. Prescribing
-that conflict shows $|M|>|H|$. Any conflict at $M$ was present
-at $H$. If an end has index $i$, prescribe it negative and the
-other positive. This simply replaces $i$ by the other index,
-contradicting maximality. Similarly for $j$. Thus $M$ is safe,
-also impossible. Fix the resulting conflict-free family.
+Call an index \emph{live} if it occurs on a remaining conflict.
+Choose as many holds as possible with at most one live index of
+balance $1$ and at most one of balance $-1$. The empty set qualifies.
+
+Suppose a conflict remains. If some live index has balance $1$,
+take a conflict at that index. Give this end a minus and the other
+a plus. If the indices differ, the surplus moves to the other index
+or cancels a deficit. Otherwise the balances are unchanged. For a deficit
+reverse the signs. If all live balances vanish, take any conflict
+in either order. In each case the balances stay in bounds, so we
+can add both holds. Since no new index becomes live, the extra condition
+still holds, contrary to maximality.
+
+Fix the resulting conflict-free family.
 
 \begin{lemma}[Separation]\label{sep}
 On either side adjacent releases have the same support. Releases
@@ -166,4 +168,4 @@ read the same two records, whose four occupants on each recorded
 side determine the current fours. These statements hold also for
 subsets of a domain.
 \where{\bk{CrossFree}, \bk{CrossFaces}, \bk{CrossSwap}, \bk{CrossCount},
-\bk{CrossTriple}, \bk{Crossed}, \bk{Support}, \bk{CarrierLabels}, \bk{RowMoves}, \bk{PairedRow}.}
+\bk{CrossTriple}, \bk{Crossed}, \bk{HoldSets}, \bk{Support}, \bk{Separation}, \bk{CarrierLabels}, \bk{RowMoves}, \bk{PairedRow}.}

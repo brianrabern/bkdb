@@ -122,6 +122,8 @@ was proved above. For the triangle, each vertex has two contacts
 in $R$ and hence at least two colours left. Failure requires three
 identical two-element lists, so the contacts use only two colours.
 
+\where{\core{DensityContract}, \core{DensityGap}, \core{DensityFour}, \core{DensityExterior}.}
+
 \subsection{Twins and cloning}
 Suppose adjacent lows $x,y$ have the same three other neighbours.
 There is at most one edge among the three, by the outsider bound,
@@ -158,15 +160,21 @@ So $J$ is Ore and $R$ has no extra edges. Avoid the clone to find
 a four of lows. At most two lie on the border, leaving two lows
 in $H$, impossible. Thus $J=K_5$ and $x$ lies on a four.
 
-\term{The balance}
-Every high except a degree-five vertex outside all fours sends
-one unit to each neighbour. Compare net receipts at degree $d$
-with $3(9-2d)$. For $d\ge6$ even $-d$ suffices. On a four each
-high receives at least two and each low three. Outside the fours
-the lows $A$ are independent, and only the degree-five vertices
-$B$ do not send among the highs. The total deficit there is at
-most $e(A,B)-|A|-3|B|\le0$ by Lemma~\ref{inc}. Thus
-$3\rho(H)\le0$, finishing the proof of \eqref{density}.
-\where{\core{DensityMinimum}, \core{DensityContract}, \core{DensityGap},
-\core{DensityFour}, \core{DensityExterior}, \core{DensityCloning},
-\core{DensityArithmetic}.}
+\term{Counting a cut} Following \href{https://doi.org/10.5281/zenodo.25596892}{Wang (density guide, \S7)}, group the vertices on no four
+by degree. Let $A$ be the lows among them and $B$ those of degree
+five. For the set $L$ of all lows put $D=L\cup B$ and $U=V(H)\setminus D$.
+
+Each low on a four has at least three neighbours in $U$. Each low
+in $A$ has all four neighbours in $U\cup B$. Thus $A$ is independent
+and Lemma~\ref{inc} gives
+\[
+ e(D,U)\ge 3|L|+|A|-e(A,B)\ge 3|L|-2|B|.
+\]
+A vertex of degree five in $U$ has at least two neighbours in $U$ on its
+four. For $d\ge6$ we have $d\le3(2d-9)$. Hence
+\[
+ e(D,U)\le 3\sum_{u\in U}(2d(u)-9)
+         =3\bigl(|L|-|B|-\rho(H)\bigr).
+\]
+Thus $3\rho(H)+|B|\le0$, contrary to $\rho(H)\ge3$.
+\where{\core{DensityMinimum}, \core{DensityCloning}, \core{KernelBound}, \core{Discharging}, \core{CriticalDensity}.}
