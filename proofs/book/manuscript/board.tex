@@ -19,6 +19,7 @@ minus $x,v$. This remainder is connected, since $v$ if present
 is low. The component would therefore contain the stationary
 release mate, impossible. Thus attachments only disappear.
 Return in the sink gives equality.
+\where{\bk{FixedClosure}, \bk{SinkRows}, \bk{Qualification}, \bk{FullRows}.}
 
 \subsection{Rows of spare places}
 In any witness call a high \emph{surviving} if it is no endpoint
@@ -68,54 +69,60 @@ Its trial against that spare excludes $z$ from \emph{every}
 witness by Lemma~\ref{trial}. The same holds for each neighbour
 of $z$ in $F$ by closure.
 
-\subsection{Lengthen the longer path}
-Draw disjoint directed paths and loops on all the places, counting
-an unused place as a path of order one. An arrow $a\to b$ records
-an edge $uw$ from a current member of the row of $b$ to $w\in F$.
-The spare in $a$ must see a qualifying vertex $z$ for its own row
-with $z=w$ or $zw$ an edge. Use distinct recorded edges.
-Over all board positions and such diagrams maximize first the
-number of loops, then the sum of squares of the path orders.
+\subsection{Growing the paths}
+An arrow $a\to b$ records an edge $uw$ from a current member
+$u$ of the row of $b$ to $w\in F$. The spare in $a$ must see a
+qualifying vertex $z$ for its own row with $z=w$ or $zw$ an edge.
+A diagram is possible if some position realises its arrows with
+distinct records. We may erase arrows freely or change the realisation.
+
+Add loops at unused places while possible. Then start at any unused place and
+prepend unused places one by one until the path cannot be extended.
+Repeat until all places are used, allowing one-place paths. Fix a
+position realising the diagram.
 
 \begin{lemma}\label{paths}
-In any witness at this maximum, distinct surviving highs in
+In any witness at this position, distinct surviving highs in
 nonreserved components of size at least two cannot have qualifying
 neighbours that coincide or are adjacent.
 \end{lemma}
 \begin{proof}
 Every recorded edge leaves the witness at its fixed end whenever
-its group is participating. Thus by \eqref{out} each participating
-row has a place without an incoming arrow. For two offending highs
-$x,u$ with neighbours $z,w$ choose such starts $a,b$, the same
-one for the same row. Order them by path sizes $r\le s'$.
+its group participates. Thus by \eqref{out} each participating row
+has a place without an incoming arrow. For two offending highs
+$x,u$ with neighbours $z,w$, choose such starts $a,b$, the same
+one for the same row. If distinct, let the path starting at $b$
+be the earlier one.
 
 Exchange $x$ for the spare at $a$. Erase any arrow out of $a$
-and draw $a\to b$ recording $uw$. The new spare $x$ sees $z$,
-still qualifying. Every retained arrow keeps its spare, and its
-recorded group member could not have left since $x$ used all its
-edges in the witness. The new edge is fresh for the same reason
-at $u$.
-\begin{center}
-\begin{tikzpicture}[>=Stealth,scale=.86, every node/.style={font=\small}]
-\foreach \k in {0,7}{
-\foreach \x/\y in {0/1,1/1,2/1,0/0,1/0,2/0,3/0}
-{\fill[ink] (\k+\x,\y) circle(2.8pt);}
-\foreach \x in {0,1,2}{\draw[->,thick,shorten >=3pt,shorten <=3pt] (\k+\x,0)--++(1,0);}
-\draw[->,thick,shorten >=3pt,shorten <=3pt] (\k+1,1)--++(1,0);
-\node[left] at (\k-.08,1) {$a$}; \node[left] at (\k-.08,0) {$b$};}
-\draw[->,thick,rust,dashed,shorten >=3pt,shorten <=3pt] (0,1)--(1,1);
-\draw[->,very thick,sea,shorten >=3pt,shorten <=3pt] (7,1)--(7,0);
-\node at (5,.5) {\Large $\Longrightarrow$};
-\end{tikzpicture}
-\end{center}
-If $a=b$ this adds a loop. Otherwise the orders become $r-1,s'+1$,
-gaining $2(s'-r+1)>0$ in the sum of squares. Both are impossible.
+and draw $a\to b$ recording $uw$. The new spare $x$ sees $z$, still
+qualifying. The other arrows keep their spares and records.
+Indeed $x$ uses all its edges in the witness, so no record uses
+$x$. Similarly $uw$ is fresh.
+
+If $a=b$, the new loop is possible together with all the original
+loops, contrary to our stopping rule. Otherwise discard the paths
+built after the one starting at $b$, retaining the new arrow
+$a\to b$. When we stopped growing that path,
+$a$ was unused. We could have prepended it.
 \end{proof}
-\where{\bk{FixedClosure}, \bk{SinkRows}, \bk{Qualification}, \bk{FullRows},
-\bk{Layout}, \bk{Advance}, \bk{Simultaneous}, \bk{BoardWitness}.}
+{\centering
+\begin{tikzpicture}[>=Stealth,scale=.79,every node/.style={font=\small}]
+\foreach \k in {0,7}{
+\foreach \x in {0,1,2,3}{\fill (\k+\x,0) circle(2.8pt);}
+\foreach \x in {0,1,2}{\draw[->,thick,shorten >=3pt,shorten <=3pt] (\k+\x,0)--++(1,0);}
+\node[left] at (\k-.08,1) {$a$}; \node[left] at (\k-.08,0) {$b$};}
+\foreach \x in {0,1,2}{\fill (\x,1) circle(2.8pt);}
+\foreach \x in {0,1}{\draw[->,thick,shorten >=3pt,shorten <=3pt] (\x,1)--++(1,0);}
+\fill (7,1) circle(2.8pt);
+\foreach \x in {8,9}{\draw (\x,1) circle(2.8pt);}
+\draw[->,very thick,sea,dashed,shorten >=3pt,shorten <=3pt] (7,1)--(7,0);
+\node at (5,.5) {\Large $\Longrightarrow$};
+\end{tikzpicture}\par}
+\where{\bk{Layout}, \bk{Advance}, \bk{Simultaneous}, \bk{BoardWitness}, \bk{ThreeEdges}, \bk{Exchanges}.}
 
 \section{Every low is accounted for}\label{sec:census}
-Suppose a witness $J$ remains at the maximum. For every high in
+Suppose a witness $J$ remains at this position. For every high in
 Lemma~\ref{paths} choose two qualifying neighbours. Call such
 a high \emph{live}. Choices from different highs are distinct
 and nonadjacent.

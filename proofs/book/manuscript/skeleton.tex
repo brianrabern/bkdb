@@ -109,9 +109,9 @@ Together with its triangle and four they can be coloured last.
 
 \parthead{I\quad The case of nine}{Discharge the non-Ore alternative}
 \begin{steps}[start=14]
-\item Choose a simultaneous board in this sink, maximizing first
-the number of available carriers, then loops, then the sum of
-squared path orders. \why{H, from 13}
+\item Choose a board in this sink with the most available carriers.
+Add loops while possible, then grow paths backwards one at a time.
+Fix a position realising the diagram. \why{H, from 13}
 \item Suppose some witness $J$ on $W$ occurs at that position.
 \why{Assumption for reductio}
 \begin{steps}
@@ -183,7 +183,7 @@ no $(k-1)$-clique. \why{20--21}
 \hfill \S6
 \item Representative count and eleven-vertex list extension.
 \hfill \S7
-\item Fixed closure, simultaneous domains and path maximum.
+\item Fixed closure, simultaneous domains and greedy paths.
 \hfill \S8
 \item Suppression and existence of a high with two high neighbours.
 \hfill \S9
