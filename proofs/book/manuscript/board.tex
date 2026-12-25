@@ -37,21 +37,22 @@ If there is a blocked member, reserve the pair and designate one
 blocked end. By Lemma~\ref{block} it has a triangle of fixed
 neighbours. Otherwise the whole group has a domain with $p-1$
 spares opposite by Section~\ref{sec:selection}. Call a carrier
-with such a whole group and pool available. Use only the two kinds
-of domains constructed there, with $p\ge2$.
+with such a whole group and pool \emph{available}, whether or not
+a witness uses it. Take $p\ge2$ throughout.
 
-Choose a position maximizing the number of available carriers.
-Give each one $p-1$ permanent places, each initially occupied by
-one spare. A move using a spare puts the departing high in its
-place. Different domains are disjoint. Their members here are
-different release groups and their opposite occupants belong to
-disjoint supports. The full group stays full because every recorded
-carrier has four opposite occupants and a constant set of fixed
-members here. The remaining members here are precisely its
-releases, by rigidity. Thus after any such move all the chosen
-domains are still available. By maximality these places suffice
-for every subsequent witness, even if it asks for a different
-group. This is the simultaneous board.
+Start anywhere in the sink. Choose one domain per available carrier,
+giving its $p-1$ spares permanent places. On this \emph{board} move
+only within a chosen domain. The departing high takes the spare's place.
+
+Domains of distinct carriers are disjoint by separation here and
+rigidity opposite. Each carrier has four opposite occupants and a
+constant set of fixed vertices here. The rest here form its release
+group. Thus every chosen domain still contains its whole group.
+
+A new carrier's domain would miss all chosen domains. Its vertices
+would be on their original sides. Return by ordinary moves in the sink.
+The domain persists and the group size is constant, so this carrier
+was available at the start.
 
 A neighbour in $F$ outside $D$ \emph{qualifies} for a row if at
 most $p$ of its $2p-1$ domain members see it. Each surviving high
