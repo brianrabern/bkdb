@@ -21,6 +21,13 @@ The [comparison with Wang’s Lean release](../../docs/WANG_LEAN.md)
 explains the new cut and support proofs. Run `bash check.sh --compare`
 from this directory to check the dependencies of both bkdb proofs.
 
+The simultaneous board now uses a [greedy choice of arrows](ThreeEdges.lean).
+Add loops while possible. Then grow each path backwards from unused places
+until it cannot be extended. If a later path could point to the start of
+an earlier one, forget the later arrows. We could have extended the
+earlier path when we stopped. The [exchange lemma](Exchanges.lean)
+turns this observation into separation for every witness at one position.
+
 For the last step, [free the two tips](STATIONARY.md) of a stationary
 nine. Count all the tips that can appear, according to their exchange
 labels and according to the seven fixed vertices of their nines.
@@ -132,8 +139,8 @@ It does not invoke Wang’s final conclusion.
    witness. Incoming arrows at a participating group inject into the
    members left after deleting two full members. Thus there is a path
    start. One exchange preserves the other records, and the new edge
-   is fresh. The [path optimization](ThreeEdges.lean) handles equal
-   starts and both possible orders of two paths.
+   is fresh. The [greedy lemma](ThreeEdges.lean) excludes a loop at a
+   start and an arrow from any later start to an earlier one.
 4. [`Count.lean`](Count.lean) proves `Census.all_covered`. Degree four
    limits a triangle vertex to two exterior neighbours. Separation
    bounds the number of choices on a triangle and supplies the extra

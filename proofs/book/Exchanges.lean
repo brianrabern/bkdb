@@ -15,18 +15,6 @@ open Finset SimpleGraph
 variable {A I S J V : Type} [Fintype A] [DecidableEq I] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj]
 
-omit [Fintype A] in
-private theorem start {l slots : List A} {ps : List (List A)} {a : A}
-    (cov : Covers slots l ps) (ha : a ∈ slots) (free : ∀ b, ¬ Arrows l ps b a) :
-    ∃ p, a :: p ∈ ps := by
-  rcases List.mem_append.mp (cov.mem_iff.mpr ha) with h | h
-  · exact (free a (.inl ⟨rfl,h⟩)).elim
-  obtain ⟨p,hp,m⟩ := List.mem_flatten.mp h
-  obtain ⟨u,v,rfl⟩ := List.append_of_mem m
-  rcases List.eq_nil_or_concat u with rfl | ⟨t,b,rfl⟩
-  · exact ⟨v,hp⟩
-  · exact (free b (.inr ⟨_,hp,t,v,by simp⟩)).elim
-
 structure Board (A I S J V : Type) where
   group : A → I
   member : S → I → Finset V
@@ -197,15 +185,13 @@ theorem separate [Nonempty S] [Nonempty V] : ∃ s, B.Separated G s := by
     obtain ⟨s⟩ := ‹Nonempty S›
     obtain ⟨v⟩ := ‹Nonempty V›
     exact ⟨s,fun _ _ => (v,v),fun nope => nope.elim,fun nope => nope.elim⟩
-  obtain ⟨l,ps,cov,⟨s,f,d⟩,opt⟩ := separation slots (nodup_toList _) _ init
+  obtain ⟨R,⟨s,f,d⟩,done⟩ := separation slots (nodup_toList _) _ init
   refine ⟨s,?_⟩
   intro j i k x u z w h hx hu ne hz hw
   obtain ⟨a,ha,fa⟩ := free_place r h hx d
   obtain ⟨b,hb,fb⟩ := free_place r h hu d
-  obtain ⟨p,hp⟩ := start cov (by simp [slots]) fa
-  obtain ⟨q,hq⟩ := start cov (by simp [slots]) fb
   have deny (cl : z = w ∨ G.Adj z w) : False :=
-    opt a b p q hp hq (overwrite r h d hx hu ne hz hw cl ha hb)
+    done a (by simp [slots]) b (by simp [slots]) fa fb (overwrite r h d hx hu ne hz hw cl ha hb)
       (overwrite r h d hu hx ne.symm hw hz (cl.imp Eq.symm Adj.symm) hb ha)
   exact ⟨fun e => deny (.inl e),fun e => deny (.inr e)⟩
 

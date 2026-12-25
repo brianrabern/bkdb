@@ -1,218 +1,110 @@
 import Std
 
 /-!
-Independent checks for Three edges are not enough.  Only Std is used.
+# Greedy separation, the count, and first return
 
-An arrow relation is admissible when it has simultaneous, distinct records in some
-allowed position.  The graph-specific availability and retention of the records
-are mathematical inputs.  The optimization works over all such relations at once.
+An arrow relation is admissible if some board position realizes its records
+simultaneously. Only the arrows are fixed. Their realizing position may change.
 -/
 namespace ThreeEdges
 
 abbrev Rel (V : Type) := V → V → Prop
 variable {V : Type}
 
-def Link (p : List V) (x y : V) : Prop :=
-  ∃ a b, p = a ++ x :: y :: b
-
-def Arrows (loops : List V) (paths : List (List V)) : Rel V :=
-  fun x y => (x = y ∧ x ∈ loops) ∨ ∃ p ∈ paths, Link p x y
-
-def Score (paths : List (List V)) :=
-  (paths.map (fun p => p.length * p.length)).sum
-
-def Covers (slots loops : List V) (paths : List (List V)) :=
-  (loops ++ paths.flatten).Perm slots
-
-/-- We may overwrite the arrow out of a, leaving any subset of the other arrows. -/
+/-- Overwrite the arrow out of a and retain any subset of the other arrows. -/
 def Can (valid : Rel V → Prop) (old : Rel V) (a b : V) :=
   ∀ new : Rel V, (∀ x y, new x y → (x = a ∧ y = b) ∨ (x ≠ a ∧ old x y)) → valid new
 
-private theorem prepend {x y a : V} {p : List V} (h : Link p x y) :
-    Link (a :: p) x y := by
-  obtain ⟨s,t,rfl⟩ := h
-  exact ⟨a :: s,t,rfl⟩
+variable {valid : Rel V → Prop} {R S : Rel V} {a b : V}
 
-private theorem strip {a b x y : V} {p : List V} (h : Link (a :: b :: p) x y) :
-    (x = a ∧ y = b) ∨ Link (b :: p) x y := by
-  obtain ⟨s,t,h⟩ := h
-  cases s with
-  | nil => simp at h; exact .inl ⟨h.1.symm,h.2.1.symm⟩
-  | cons u s => exact .inr ⟨s,t,(List.cons.inj h).2⟩
+/-- A later overwrite was available earlier: discard the intervening arrows. -/
+private theorem earlier (sub : ∀ x y, R x y → S x y) (h : Can valid S a b) :
+    Can valid R a b :=
+  fun T keep => h T (fun x y e => (keep x y e).imp_right (fun p => ⟨p.1,sub x y p.2⟩))
 
-private theorem source {x y : V} {l : List V} {ps : List (List V)}
-    (h : Arrows l ps x y) : x ∈ l ++ ps.flatten := by
-  rw [List.mem_append]
-  rcases h with h | ⟨p,hp,s,t,rfl⟩
-  · exact .inl h.2
-  · exact .inr (List.mem_flatten.mpr ⟨_,hp,by simp⟩)
+private def Fresh (R : Rel V) (a : V) := ∀ y, ¬ R a y
 
-private theorem score_bound (ps : List (List V)) :
-    Score ps ≤ ps.flatten.length * ps.flatten.length := by
-  induction ps with
-  | nil => simp [Score]
-  | cons p ps ih =>
-    simp only [Score, List.map_cons, List.sum_cons, List.flatten_cons,
-      List.length_append, Nat.add_mul, Nat.mul_add] at *
-    omega
+private def Settled (valid : Rel V → Prop) (R : Rel V) (xs : List V) :=
+  ∀ a ∈ xs, ∀ b ∈ xs, (∀ c, ¬ R c a) → (∀ c, ¬ R c b) →
+    Can valid R a b → Can valid R b a → False
 
-private theorem maximum {A : Type} (P : A → Prop) (f : A → Nat)
-    (init : ∃ x, P x) (n : Nat) (bound : ∀ x, P x → f x ≤ n) :
-    ∃ x, P x ∧ ∀ y, P y → f y ≤ f x := by
-  induction n with
+/-- Take loops while possible, then build paths one at a time. The first
+remaining place is the head of the current path. Every other place is
+unused. Each step removes one place from consideration. -/
+private theorem greedy (n : Nat) (xs : List V) (nd : xs.Nodup) (len : xs.length ≤ n)
+    (ok : valid R) (tail : ∀ a ∈ xs.tail, Fresh R a)
+    (phase : (∀ a ∈ xs, Fresh R a) ∨ (∀ a ∈ xs, ¬ Can valid R a a)) :
+    ∃ S, valid S ∧ (∀ x y, R x y → S x y) ∧ Settled valid S xs := by
+  classical
+  induction n generalizing xs R with
   | zero =>
-    obtain ⟨x,hx⟩ := init
-    exact ⟨x,hx,fun y hy => Nat.le_trans (bound y hy) (Nat.zero_le _)⟩
+    have : xs = [] := List.eq_nil_of_length_eq_zero (by omega)
+    exact ⟨R,ok,fun _ _ h => h,by simp [Settled,this]⟩
   | succ n ih =>
-    by_cases h : ∃ x, P x ∧ f x = n+1
-    · obtain ⟨x,hx,hf⟩ := h
-      exact ⟨x,hx,fun y hy => hf.symm ▸ bound y hy⟩
-    · apply ih
-      intro x hx
-      have b := bound x hx
-      have ne : f x ≠ n+1 := fun e => h ⟨x,hx,e⟩
-      omega
+    -- An arrow into b settles b. Keep its source first if it is still in play.
+    have draw (a b : V) (ys : List V) (perm : xs.Perm (b :: ys))
+        (fresh : Fresh R a) (can : Can valid R a b)
+        (rest : ∀ c ∈ ys.tail, c ≠ a ∧ Fresh R c)
+        (next : (∀ c ∈ ys, c ≠ a ∧ Fresh R c) ∨ (∀ c ∈ xs, ¬ Can valid R c c)) :
+        ∃ S, valid S ∧ (∀ x y, R x y → S x y) ∧ Settled valid S xs := by
+      let T : Rel V := fun x y => (x = a ∧ y = b) ∨ R x y
+      have good : valid T := can T fun x y e =>
+        e.imp_right fun h => ⟨fun eq => fresh y (eq ▸ h),h⟩
+      have unused (c) (h : c ≠ a ∧ Fresh R c) : Fresh T c :=
+        fun y e => e.elim (fun f => h.1 f.1) (h.2 y)
+      have step : ∀ x y, R x y → T x y := fun _ _ h => .inr h
+      have size := perm.length_eq
+      simp only [List.length_cons] at size
+      obtain ⟨S,v,sub,done⟩ := ih ys (List.nodup_cons.mp (perm.nodup nd)).2
+        (by omega) good (fun c hc => unused c (rest c hc))
+        (next.imp (fun h c hc => unused c (h c hc)) fun h c hc t =>
+          h c (perm.mem_iff.mpr (.tail _ hc)) (earlier step t))
+      have keep (c) (hc : c ∈ xs) (free : ∀ x, ¬ S x c) : c ∈ ys :=
+        (List.mem_cons.mp (perm.mem_iff.mp hc)).resolve_left
+          (fun eq => free a (sub a c (.inl ⟨rfl,eq⟩)))
+      exact ⟨S,v,fun x y h => sub x y (step x y h),fun c hc d hd fc fd =>
+        done c (keep c hc fc) d (keep d hd fd) fc fd⟩
+    by_cases loop : ∃ a ∈ xs, Can valid R a a
+    · obtain ⟨a,ha,can⟩ := loop
+      have all := phase.resolve_right (fun no => no a ha can)
+      have perm := List.perm_cons_erase ha
+      have f (c) (hc : c ∈ xs.erase a) : c ≠ a ∧ Fresh R c :=
+        ⟨fun eq => (List.nodup_cons.mp (perm.nodup nd)).1 (eq ▸ hc),
+         all c (List.mem_of_mem_erase hc)⟩
+      exact draw a a _ perm (all a ha) can (fun c h => f c (List.mem_of_mem_tail h)) (.inl f)
+    have no (a) (h : a ∈ xs) (t : Can valid R a a) := loop ⟨a,h,t⟩
+    cases xs with
+    | nil => exact ⟨R,ok,fun _ _ h => h,by simp [Settled]⟩
+    | cons b ys =>
+      simp only [List.tail_cons] at tail
+      by_cases ext : ∃ a ∈ ys, Can valid R a b
+      · obtain ⟨a,ha,can⟩ := ext
+        have perm := List.perm_cons_erase ha
+        refine draw a b _ (perm.cons _) (tail a ha) can ?_ (.inr no)
+        intro c hc
+        have free := (List.nodup_cons.mp (perm.nodup (List.nodup_cons.mp nd).2)).1
+        exact ⟨fun eq => free (eq ▸ hc),tail c (List.mem_of_mem_erase hc)⟩
+      -- Stop this path. No later head can point to b, even after an overwrite.
+      obtain ⟨S,v,sub,done⟩ := ih ys (List.nodup_cons.mp nd).2 (by simpa using len)
+        ok (fun c hc => tail c (List.mem_of_mem_tail hc)) (.inl tail)
+      have stop (c) (hc : c ∈ b :: ys) (t : Can valid S c b) : False := by
+        rcases List.mem_cons.mp hc with rfl | h
+        · exact no _ (.head _) (earlier sub t)
+        · exact ext ⟨c,h,earlier sub t⟩
+      refine ⟨S,v,sub,?_⟩
+      intro c hc d hd fc fd cd dc
+      exact done c ((List.mem_cons.mp hc).resolve_left (fun e => stop d hd (e ▸ dc)))
+        d ((List.mem_cons.mp hd).resolve_left (fun e => stop c hc (e ▸ cd))) fc fd cd dc
 
-private theorem improve (r s : Nat) (h : r ≤ s) :
-    (r+1)*(r+1) + (s+1)*(s+1) < r*r + (s+1+1)*(s+1+1) := by
-  simp only [Nat.mul_succ, Nat.succ_mul]
-  omega
-
-private theorem extend {valid : Rel V → Prop} {l slots : List V}
-    {ps qs : List (List V)} {a b : V} {p q : List V}
-    (nd : slots.Nodup) (cov : Covers slots l ps)
-    (perm : ps.Perm ((a :: p) :: (b :: q) :: qs))
-    (can : Can valid (Arrows l ps) a b) :
-    Covers slots l (p :: (a :: b :: q) :: qs) ∧
-    valid (Arrows l (p :: (a :: b :: q) :: qs)) := by
-  have all := (perm.flatten.append_left l).symm.trans cov
-  simp only [List.flatten_cons,List.cons_append] at all
-  have free : a ∉ l ++ (p ++ b :: (q ++ qs.flatten)) := by
-    exact (List.nodup_cons.mp (List.perm_middle.nodup (all.symm.nodup nd))).1
-  constructor
-  · unfold Covers
-    simp only [List.flatten_cons,List.cons_append]
-    exact (List.perm_middle.append_left l).trans all
-  apply can
-  intro x y h
-  have keep (hh : Arrows l (p :: (b :: q) :: qs) x y) :
-      x ≠ a ∧ Arrows l ps x y := by
-    have mem := source hh
-    simp only [List.flatten_cons,List.cons_append] at mem
-    refine ⟨fun e => free (e ▸ mem), ?_⟩
-    rcases hh with loop | ⟨z,hz,link⟩
-    · exact Or.inl loop
-    rcases List.mem_cons.mp hz with rfl | rest
-    · exact Or.inr ⟨_,perm.mem_iff.mpr (.head _),prepend link⟩
-    · exact Or.inr ⟨_,perm.mem_iff.mpr (.tail _ rest),link⟩
-  rcases h with loop | ⟨z,hz,link⟩
-  · exact Or.inr (keep (.inl loop))
-  simp only [List.mem_cons] at hz
-  rcases hz with rfl | rfl | rest
-  · exact Or.inr (keep (.inr ⟨_,.head _,link⟩))
-  · rcases strip link with first | tail
-    · exact .inl first
-    · exact Or.inr (keep (.inr ⟨_,.tail _ (.head _),tail⟩))
-  · exact Or.inr (keep (.inr ⟨_,.tail _ (.tail _ rest),link⟩))
-
-private theorem close {valid : Rel V → Prop} {l slots : List V}
-    {ps qs : List (List V)} {a : V} {p : List V}
-    (nd : slots.Nodup) (cov : Covers slots l ps)
-    (perm : ps.Perm ((a :: p) :: qs))
-    (can : Can valid (Arrows l ps) a a) :
-    Covers slots (a :: l) (p :: qs) ∧ valid (Arrows (a :: l) (p :: qs)) := by
-  have all := (perm.flatten.append_left l).symm.trans cov
-  simp only [List.flatten_cons,List.cons_append] at all
-  have new := List.perm_middle.symm.trans all
-  constructor
-  · exact new
-  apply can
-  intro x y h
-  have keep (hh : Arrows l (p :: qs) x y) :
-      x ≠ a ∧ Arrows l ps x y := by
-    have free := (List.nodup_cons.mp (new.symm.nodup nd)).1
-    have mem := source hh
-    rw [List.flatten_cons] at mem
-    refine ⟨fun e => free (e ▸ mem), ?_⟩
-    rcases hh with loop | ⟨z,hz,link⟩
-    · exact .inl loop
-    rcases List.mem_cons.mp hz with rfl | rest
-    · exact .inr ⟨_,perm.mem_iff.mpr (.head _),prepend link⟩
-    · exact .inr ⟨_,perm.mem_iff.mpr (.tail _ rest),link⟩
-  rcases h with ⟨rfl,h⟩ | h
-  · rcases List.mem_cons.mp h with rfl | hx
-    · exact .inl ⟨rfl,rfl⟩
-    · exact .inr (keep (.inl ⟨rfl,hx⟩))
-  · exact .inr (keep (.inr h))
-
-/-- In some admissible diagram no two path starts allow both overwrites.
-    The two starts may coincide. Empty paths are ignored. -/
+/-- No pair of places without incoming arrows admits both overwrites.
+The two places may coincide. -/
 theorem separation (slots : List V) (nd : slots.Nodup) (valid : Rel V → Prop)
     (empty : valid (fun _ _ => False)) :
-    ∃ l ps, Covers slots l ps ∧ valid (Arrows l ps) ∧
-      ∀ a b p q, a :: p ∈ ps → b :: q ∈ ps →
-        Can valid (Arrows l ps) a b → Can valid (Arrows l ps) b a → False := by
-  classical
-  let D := List V × List (List V)
-  let good (d : D) := Covers slots d.1 d.2 ∧ valid (Arrows d.1 d.2)
-  have init : ∃ d, good d := by
-    let ps := slots.map (fun v => [v])
-    have eq : ps.flatten = slots := by
-      unfold ps
-      clear nd good ps
-      induction slots with
-      | nil => rfl
-      | cons a l ih => simp only [List.map_cons,List.flatten_cons,ih]; rfl
-    have zero : Arrows [] ps = fun _ _ => False := by
-      funext x y
-      apply propext
-      refine ⟨?_, False.elim⟩
-      rintro (⟨_,h⟩ | ⟨p,h,s,t,e⟩)
-      · cases h
-      obtain ⟨v,_,rfl⟩ := List.mem_map.mp h
-      have f := congrArg List.length e
-      simp at f
-      omega
-    refine ⟨([],ps),?_,zero.symm ▸ empty⟩
-    simp [Covers, eq]
-  have size (d : D) (h : good d) : d.1.length + d.2.flatten.length = slots.length := by
-    simpa using h.1.length_eq
-  obtain ⟨d,hd,best⟩ := maximum good (fun d => d.1.length) init slots.length
-    (fun d h => Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq (size d h)))
-  obtain ⟨⟨l,ps⟩,⟨⟨cov,ok⟩,loops⟩,opt⟩ := maximum
-    (fun e => good e ∧ e.1.length = d.1.length) (fun e => Score e.2)
-    ⟨d,hd,rfl⟩ (slots.length * slots.length) (by
-      intro e h
-      have z := size e h.1
-      exact Nat.le_trans (score_bound _) (Nat.mul_le_mul (by omega) (by omega)))
-  change l.length = d.1.length at loops
-  refine ⟨l,ps,cov,ok,?_⟩
-  have grow {a b : V} {p q : List V} {qs : List (List V)}
-      (perm : ps.Perm ((a :: p) :: (b :: q) :: qs))
-      (le : p.length ≤ q.length) (can : Can valid (Arrows l ps) a b) : False := by
-    have hh := extend nd cov perm can
-    have noninc : Score (p :: (a :: b :: q) :: qs) ≤ Score ps :=
-      opt (_,_) ⟨hh,loops⟩
-    have eq : Score ps = Score ((a :: p) :: (b :: q) :: qs) :=
-      (perm.map _).sum_nat
-    rw [eq] at noninc
-    simp only [Score,List.map_cons,List.sum_cons,List.length_cons] at noninc
-    have h := improve _ _ le
-    omega
-  intro a b p q ha hb ab ba
-  have perm := List.perm_cons_erase ha
-  by_cases same : a = b
-  · subst b
-    have h := close nd cov perm ab
-    have le : (a :: l).length ≤ d.1.length := best (_,_) h
-    rw [List.length_cons] at le
-    omega
-  have rest := (List.mem_cons.mp (perm.mem_iff.mp hb)).resolve_left
-    (fun e => same (List.cons.inj e).1.symm)
-  have both := perm.trans ((List.perm_cons_erase rest).cons _)
-  rcases Nat.le_total p.length q.length with le | le
-  · exact grow both le ab
-  · exact grow (both.trans (.swap _ _ _)) le ba
+    ∃ R, valid R ∧ ∀ a ∈ slots, ∀ b ∈ slots, (∀ c, ¬ R c a) → (∀ c, ¬ R c b) →
+      Can valid R a b → Can valid R b a → False := by
+  obtain ⟨R,v,_,done⟩ := greedy slots.length slots nd (Nat.le_refl _) empty
+    (fun _ _ _ h => h) (.inl (fun _ _ _ h => h))
+  exact ⟨R,v,done⟩
 
 /-- The kernel and density inequalities force every low to be counted. -/
 theorem no_uncovered (H b n t lows d q : Nat)

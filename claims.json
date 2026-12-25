@@ -3551,6 +3551,18 @@
   "source": "BK9.V3.CriticalOn.density_cut. The two structural hypotheses are supplied in the density minimum argument. Both bkdb final theorems use this lemma on this branch."
  },
  {
+  "slug": "book-greedy-board",
+  "status": "proved",
+  "statement": "For any finite set of places and any family of admissible arrow relations containing the empty relation, there is an admissible relation in which no two places with no incoming arrow admit both overwrites, including a place paired with itself. An overwrite may discard any other arrows and replaces all arrows from its source. On a witness board this gives simultaneous separation by adding loops and growing paths greedily.",
+  "depends": [],
+  "files": [
+   "proofs/book/ThreeEdges.lean",
+   "proofs/book/Exchanges.lean",
+   "proofs/book/CompareAudit.lean"
+  ],
+  "source": "ThreeEdges.separation and ThreeEdges.Board.separate. The final theorem ThreeEdges.book uses both. The proof inducts on the number of places still to process."
+ },
+ {
   "slug": "book-live-indices",
   "status": "proved",
   "statement": "Under the hypotheses of ThreeEdges.Holds.Rules one maximum over feasible balanced prescriptions suffices for simultaneous separation. Restrict the net vector to indices of remaining conflict ends and require it to be the restriction of a difference of two unit vectors.",
