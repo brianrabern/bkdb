@@ -1,10 +1,10 @@
 # Three Lean proofs of Borodin–Kostochka
 
-The book proof can choose its holds by **one maximum**. The last
-discharging step in the density proof can be written as **one edge
-cut counted from both sides**. The changes on this branch preserve the
-statements of the two final theorems. They leave the submitted paper
-and the historical revisions alone.
+The [revised paper](../proofs/book/manuscript/paper.pdf) chooses the holds
+by **one maximum** in §4.3. Appendix B ends by **counting a single cut
+from both sides**, using Wang’s grouping of the vertices on no four.
+The [Lean revision](https://github.com/brianrabern/bkdb/commit/fc2e749)
+preserves both final theorem statements.
 
 ## Which proofs?
 
@@ -64,7 +64,7 @@ Wang's formalization to substitute into the book's census.
   and twins have already been excluded in every such minimum.
   This saves a third minimization.
 
-### A replacement for the end of Appendix B
+### The cut in Appendix B
 
 Section 7 of Wang's `docs/DensityProof.md` groups the vertices outside all fours and uses the
 incidence bound $e(A,B)\le |A|+2|B|$. The original bkdb proof
@@ -128,7 +128,7 @@ possibly different states. Both tests become weaker as the
 respecting family shrinks, in the precise sense that every surviving
 conflict was already present. This is the key to a shorter proof.
 
-### A replacement for the selection paragraph
+### The choice in §4.3
 
 > Call an index live if it occurs on a remaining conflict. Choose
 > a largest feasible balanced set of holds for which, on the live
@@ -173,8 +173,8 @@ this proof in his library. No change to his formalization is claimed.
 
 ## 3. Scope and checks
 
-The historical revisions above identify the starting points. On this
-branch both final bkdb declarations use the new cut. Only the second
+The historical revisions above identify the starting points. In the
+revision both final bkdb declarations use the new cut. Only the second
 uses the new choice of holds. The [book audit](../proofs/book/BookAudit.lean)
 also checks that the original BK theorem is absent from its environment.
 The [comparison trace](../proofs/book/CompareAudit.lean) is a separate

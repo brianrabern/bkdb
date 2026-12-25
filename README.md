@@ -2,7 +2,7 @@
 
 **[Brian Rabern](https://github.com/brianrabern) and [Chris Vlessis](https://github.com/cvlessis)**
 
-[**Read the paper**](https://arxiv.org/abs/2612.39535) (arXiv:2612.39535; [PDF in this repository](proofs/book/manuscript/paper.pdf)) · [Four-page proof skeleton](proofs/book/manuscript/paper-skeleton.pdf) · [Lean proof](proofs/book/README.md) · [Audit of the paper against Lean](proofs/book/manuscript/AUDIT.md)
+[**Read the revised paper**](proofs/book/manuscript/paper.pdf) · [arXiv:2612.39535](https://arxiv.org/abs/2612.39535) · [Four-page proof skeleton](proofs/book/manuscript/paper-skeleton.pdf) · [Lean proof](proofs/book/README.md) · [Audit of the paper against Lean](proofs/book/manuscript/AUDIT.md)
 
 **Theorem.** For every integer $k \ge 9$, every finite simple graph of maximum degree at most $k$
 with no clique on $k$ vertices has a proper $(k-1)$-colouring.
@@ -14,7 +14,11 @@ at least four edges.
 [The exceptional nine-vertex graph](proofs/book/ROTATION.md) leads to a list-colouring problem
 on eleven vertices.
 
-[arXiv source archive](proofs/book/manuscript/bk-arxiv.zip) · [LaTeX and build instructions](proofs/book/manuscript/README.md) · [Annotated edition](proofs/book/manuscript/book.pdf)
+[Revised source archive](proofs/book/manuscript/bk-arxiv.zip) · [LaTeX and build instructions](proofs/book/manuscript/README.md) · [Annotated edition](proofs/book/manuscript/book.pdf)
+
+The [revision since v1](docs/WANG_LEAN.md) separates supports with one choice of holds.
+Following Wang’s grouping of the vertices outside four-cliques, Appendix B now ends
+by counting the edges of a single cut from both sides.
 
 Section 12 proposes a [structural conjecture](docs/HIGH_CLIQUES.md) that would let us omit
 the non-Ore case. Appendix C gives the four-page proof skeleton with references to the lemmas.

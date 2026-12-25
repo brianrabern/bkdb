@@ -775,34 +775,36 @@ Thus $|P|=1$, and $w$ alone suffices.
 \end{proof}
 
 \subsection{Choosing the prescribed vertices}
-For each index keep the difference $d_i$ of holds on the two
-sides between $-1$ and $1$. Require at least one position to respect
-them. A conflict is a bare edge whose ends either release together
+Give the two sides signs. The \emph{balance} of an index is the sum
+of the signs prescribed at that index. Require each balance to lie
+between $-1$ and $1$ and some position to respect all holds.
+A conflict is a bare edge whose ends either release together
 on a side or each release clearly on that side in possibly different
 respecting positions. Both ends are unheld. Conflicts only disappear
 as holds accumulate.
 
 We may prescribe opposite sides to the ends in either order whenever
-the new differences are allowed. Start where the end $x$ to be sent
+the new balances are allowed. Start where the end $x$ to be sent
 across releases. Its bare neighbor is here. If the pool of
 Lemma~\ref{room} were all held, after prescription the other side
 would have at least $|R|+1$ holds in $I$ against at most $|P|-1$
 here. This exceeds the permitted difference $|I|$. So exchange
 with an unheld partner.
 
-Call holds safe if all remaining conflicts have neutral indices
-($d_i=0$) at both ends. Take a largest safe set $H$, starting
-with none. If a conflict remains, take a largest feasible extension
-$M$ satisfying
-\[
-              d(M)=d(H)+e_i-e_j
-\]
-for some two indices neutral at $H$, possibly equal. Prescribing
-that conflict shows $|M|>|H|$. Any conflict at $M$ was present
-at $H$. If an end has index $i$, prescribe it negative and the
-other positive. This simply replaces $i$ by the other index,
-contradicting maximality. Similarly for $j$. Thus $M$ is safe,
-also impossible. Fix the resulting conflict-free family. We call
+Call an index \emph{live} if it occurs on a remaining conflict.
+Choose as many holds as possible with at most one live index of
+balance $1$ and at most one of balance $-1$. The empty set qualifies.
+
+Suppose a conflict remains. If some live index has balance $1$,
+take a conflict at that index. Give this end a minus and the other
+a plus. If the indices differ, the surplus moves to the other index
+or cancels a deficit. Otherwise the balances are unchanged. For a deficit
+reverse the signs. If all live balances vanish, take any conflict
+in either order. In each case the balances stay in bounds, so we
+can add both holds. Since no new index becomes live, the extra condition
+still holds, contrary to maximality.
+
+Fix the resulting conflict-free family. We call
 its members \emph{selected partitions}.
 
 \begin{lemma}[Separation]\label{sep}
@@ -2361,16 +2363,24 @@ and $R$ has no extra edges. Avoid the clone to find
 a four of lows. At most two lie on the border, leaving two lows
 in $H$, impossible. Thus $J=K_5$ and $x$ lies on a four.
 
-\subsection{Discharging}
-Every high except a degree-five vertex outside all fours sends
-one unit to each neighbor. Compare net receipts at degree $d$
-with $3(9-2d)$. For $d\ge6$ even $-d$ suffices. On a four each
-high receives at least two and each low three. Outside the fours
-the lows $A$ are independent, and only the degree-five vertices
-$B$ do not send among the highs. Each such low lacks at most its number of neighbors
-in $B$ minus one, and each vertex of $B$ has surplus at least
-three. The total deficit there is at most $e(A,B)-|A|-3|B|\le0$ by Lemma~\ref{inc}. Thus
-$3\rho(H)\le0$, finishing the proof of \eqref{density}.
+\subsection{Counting a cut}
+Following Wang~\cite[density guide, \S7]{WangLean}, group the vertices on no four
+by degree. Let $A$ be the lows among them and $B$ those of degree
+five. For the set $L$ of all lows put $D=L\cup B$ and $U=V(H)\setminus D$.
+
+Each low on a four has at least three neighbors in $U$. Each low
+in $A$ has all four neighbors in $U\cup B$. Thus $A$ is independent
+and Lemma~\ref{inc} gives
+\[
+ e(D,U)\ge 3|L|+|A|-e(A,B)\ge 3|L|-2|B|.
+\]
+A vertex of degree five in $U$ has at least two neighbors in $U$ on its
+four. For $d\ge6$ we have $d\le3(2d-9)$. Hence
+\[
+ e(D,U)\le 3\sum_{u\in U}(2d(u)-9)
+         =3\bigl(|L|-|B|-\rho(H)\bigr).
+\]
+Thus $3\rho(H)+|B|\le0$, contrary to $\rho(H)\ge3$.
 
 \clearpage
 \section{Logical structure of the proof}\label{sec:skeleton}
@@ -2391,7 +2401,9 @@ into two five-free sides. \why{A--C, from 2}
 \item Minimize internal edges plus counted tree components plus
 five per vacancy. Fill the vacancies. \why{B}
 \item Call a vertex a release if deletion saves five on its side.
-Use carrier records and balanced holds to separate supports.
+Use the carrier records to index the vertices. Maximize the number
+of balanced holds subject to at most one surplus and one deficit
+among indices on remaining conflicts. No conflict remains.
 \why{B--C}
 \end{steps}
 \item Fix an arbitrary selected position and name its sides $X,Y$.
@@ -2534,22 +2546,23 @@ no $(k-1)$-clique. \why{20--21}
 \item Representatives and the eleven vertices. \hfill Proposition~\ref{noore}
 \item Simultaneous choices of neighbors. \hfill Section~\ref{sec:board} and Lemma~\ref{paths}
 \item Suppression and a high with two high neighbors. \hfill Section~\ref{sec:suppress} and Lemma~\ref{fork}
-\item Density and the incidence inequality. \hfill Appendix~\ref{sec:density} and Lemma~\ref{inc}
+\item Density by counting a cut. \hfill Appendix~\ref{sec:density} and Lemma~\ref{inc}
 \item Coverage of lows and the cut. \hfill Lemma~\ref{covered} and Proposition~\ref{onepart}
 \item An independent set meeting every $(k-1)$-clique. \hfill Lemma~\ref{hit}
 \end{enumerate}
 
-\clearpage
 \section*{Acknowledgments}
 We owe a particular debt to Landon Rabern's work on vertex
 partitions, list coloring and the structure of minimum
-counterexamples~\cite{Thesis,Notes,CR,CRbig}. We thank Wang for his preprint~\cite{Wang}. In particular, his reverse
-trials and color repetitions suggested how to simplify our
-treatment of the terminal triangles.
+counterexamples~\cite{Thesis,Notes,CR,CRbig}. We thank Wang for his
+preprint~\cite{Wang} and Lean formalization~\cite{WangLean}.
+His reverse trials and color repetitions suggested how to simplify
+our treatment of the terminal triangles. His grouping of the vertices
+outside all fours suggested the cut at the end of Appendix~\ref{sec:density}.
 
 \subsection*{Formalization} This is the second Lean proof in
 the bkdb project~\cite{bkdb}. The theorem is \texttt{ThreeEdges.book}. The
-main steps are in \texttt{Crossed}, \texttt{DomainWalk},
+main steps are in \texttt{Crossed}, \texttt{HoldSets}, \texttt{DomainWalk},
 \texttt{NineOnly}, \texttt{NineEndgame} and \texttt{WitnessBoard}.
 In the first test of Appendix~\ref{sec:local} we follow
 \texttt{PairLists} and \texttt{OneMissing}.
@@ -2566,11 +2579,12 @@ Lemma~3.1 as the definition of the potential on a side. We did
 not formalize that identity or check either full proof with
 the other potential.
 
+\clearpage
 \begin{thebibliography}{99}
 \bibitem{bkdb}
 bkdb contributors, \emph{Three edges are not enough},
-\href{https://github.com/brianrabern/bkdb/tree/e3e25def3e80efa27ac98379c74ecfb4031080b3/proofs/book}{Lean sources, revision \texttt{e3e25de}}
-and \href{https://github.com/brianrabern/bkdb/blob/e944dddf99619d93a0069699e01157bbbf54ccb9/proofs/book/manuscript/book.pdf}{annotated manuscript}.
+\href{https://github.com/brianrabern/bkdb/tree/fc2e749cd04ef23cdb999d3c5af68626adb57026/proofs/book}{Lean sources, revision \texttt{fc2e749}}
+and \href{https://github.com/brianrabern/bkdb/blob/94abaef612c64acdca03dbb24f7bef50bd1a67e3/proofs/book/manuscript/book.pdf}{annotated manuscript}.
 
 \bibitem{first}
 B. Rabern and C. Vlessis,
@@ -2689,5 +2703,10 @@ February 28, 2017.
 \bibitem{Wang}
 H. Wang, \emph{A proof of the Borodin--Kostochka conjecture},
 \href{https://arxiv.org/abs/2612.33470v1}{arXiv:2612.33470v1} (2026).
+
+\bibitem{WangLean}
+H. Wang, \emph{The Borodin--Kostochka conjecture in Lean 4},
+v1.0.0, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25596892}{doi:10.5281/zenodo.25596892}.
+See \texttt{docs/DensityProof.md}, \S7.
 \end{thebibliography}
 \end{document}

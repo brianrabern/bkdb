@@ -58,7 +58,9 @@ into two five-free sides. \why{A--C, from 2}
 \item Minimize internal edges plus counted tree components plus
 five per vacancy. Fill the vacancies. \why{B}
 \item Call a vertex a release if deletion saves five on its side.
-Use carrier records and balanced holds to separate supports.
+Use the carrier records to index the vertices. Maximize the number
+of balanced holds subject to at most one surplus and one deficit
+among indices on remaining conflicts. No conflict remains.
 \why{B--C}
 \end{steps}
 \item Fix an arbitrary selected position and name its sides $X,Y$.
@@ -202,7 +204,7 @@ no $(k-1)$-clique. \why{20--21}
 \item Representatives and the eleven vertices. \hfill Proposition 8.1
 \item Simultaneous choices of neighbors. \hfill Section 9 and Lemma 9.1
 \item Suppression and a high with two high neighbors. \hfill Section 10.1 and Lemma 10.1
-\item Density and the incidence inequality. \hfill Appendix B and Lemma B.1
+\item Density by counting a cut. \hfill Appendix B and Lemma B.1
 \item Coverage of lows and the cut. \hfill Lemma 10.2 and Proposition 10.3
 \item An independent set meeting every $(k-1)$-clique. \hfill Lemma 11.1
 \end{enumerate}

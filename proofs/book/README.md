@@ -2,7 +2,7 @@
 
 **Brian Rabern and Chris Vlessis**
 
-[arXiv manuscript (PDF)](manuscript/paper.pdf) · [Submission files](manuscript/ARXIV.md) · [Proof skeleton (PDF)](manuscript/paper-skeleton.pdf) · [Annotated proof (PDF)](manuscript/book.pdf) · [LaTeX](manuscript/README.md)
+[Revised paper (PDF)](manuscript/paper.pdf) · [Submission files](manuscript/ARXIV.md) · [Proof skeleton (PDF)](manuscript/paper-skeleton.pdf) · [Annotated proof (PDF)](manuscript/book.pdf) · [LaTeX](manuscript/README.md)
 
 [Lean theorem](BookProof.lean) · [Lean audit](BookAudit.lean) · [Paper audit](manuscript/AUDIT.md) · [Check script](check.sh) · [The moving nine](ROTATION.md)
 

@@ -2,9 +2,11 @@
 
 **Brian Rabern and Chris Vlessis**
 
-## arXiv manuscript
+## Revised manuscript
 
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Source archive](bk-arxiv.zip) · [Submission metadata](ARXIV.md) · [Audit against Lean](AUDIT.md)
+
+Since [arXiv v1](https://arxiv.org/abs/2612.39535v1), §4.3 uses a single maximum and Appendix B ends with a cut count. The [comparison of the three Lean proofs](../../../docs/WANG_LEAN.md) explains which idea comes from Wang’s formalization.
 
 The 35-page paper gives the proof in Sections 1–11. Section 12 asks whether the [structure of the degree-five vertices](../../../docs/HIGH_CLIQUES.md) would let us omit the non-Ore case. Appendices A and B prove the local coloring tests and the density estimate. Appendix C (pp. 31–34) lays out the argument in 25 numbered steps with a key to the lemmas.
 
@@ -14,7 +16,7 @@ The same derivation is available as a [four-page handout](paper-skeleton.pdf) ([
 
 [Complete proof](book.pdf) · [Proof skeleton](skeleton.pdf) · [Lean theorem](../BookProof.lean) · [Formal audit](../BookAudit.lean)
 
-The [manuscript](book.tex) follows the second proof of Borodin–Kostochka in bkdb. The first ten sections give the argument. Appendices A and B supply the local colouring tests and the critical density theorem. Appendix C maps the exposition to Lean, records the treatment of the initial filling, and gives credits. The source links point to revision [e3e25de](https://github.com/brianrabern/bkdb/tree/e3e25def3e80efa27ac98379c74ecfb4031080b3/proofs/book).
+The [manuscript](book.tex) follows the second proof of Borodin–Kostochka in bkdb. The first ten sections give the argument. Appendices A and B supply the local colouring tests and the critical density theorem. Appendix C maps the exposition to Lean, records the treatment of the initial filling, and gives credits. The source links point to revision [fc2e749](https://github.com/brianrabern/bkdb/tree/fc2e749cd04ef23cdb999d3c5af68626adb57026/proofs/book).
 
 The [skeleton](skeleton.tex) is a separate derivation. Each line carries its justification. Decimal numbers indicate subproofs. The last page indexes lemmas A–L by section of the paper.
 
