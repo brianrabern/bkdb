@@ -3539,6 +3539,31 @@
   "notes": "Written by the other contributor; not read by us. Size from the import graph: 123 + 288 files, 48,946 lines, against 610 files and 62,861 lines for the first proof. No workflow in this repository rebuilds proofs/book on later pushes, so the check holds for commit 888c8cd only."
  },
  {
+  "slug": "book-density-cut",
+  "status": "proved",
+  "statement": "Let J be 5-critical. If every four-clique has at most one low and every low adjacent to a low belongs to a four-clique, then 3(9|V(J)| − 4|E(J)|) + |B| ≤ 0, where B consists of the degree-five vertices outside all four-cliques.",
+  "depends": [],
+  "files": [
+   "proofs/bk9-core/Proof/Discharging.lean",
+   "proofs/book/CompareAudit.lean",
+   "docs/WANG_LEAN.md"
+  ],
+  "source": "BK9.V3.CriticalOn.density_cut. The two structural hypotheses are supplied in the density minimum argument. Both bkdb final theorems use this lemma on this branch."
+ },
+ {
+  "slug": "book-live-indices",
+  "status": "proved",
+  "statement": "Under the hypotheses of ThreeEdges.Holds.Rules one maximum over feasible balanced prescriptions suffices for simultaneous separation. Restrict the net vector to indices of remaining conflict ends and require it to be the restriction of a difference of two unit vectors.",
+  "depends": [],
+  "files": [
+   "proofs/book/HoldSets.lean",
+   "proofs/book/Separation.lean",
+   "proofs/book/CompareAudit.lean",
+   "proofs/book/SUPPORT.md"
+  ],
+  "source": "ThreeEdges.Holds.avoid and ThreeEdges.Support.System.separate. Checked locally on Lean 4.37.0. The book uses this selection step after obtaining exchange supply."
+ },
+ {
   "slug": "six-compare-critical-subsets",
   "status": "proved",
   "statement": "Assume the Moore and Smith-Roberge four-critical density bound. In a finite triangle-free graph of maximum degree at most six, if the degree-six vertices having at least five degree-six neighbours induce a bipartite graph, then the graph is five-colourable.",

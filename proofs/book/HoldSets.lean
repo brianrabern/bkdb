@@ -8,9 +8,8 @@ import Mathlib.Tactic
 # Separating conflicts by maximal sets of holds
 
 A hold prescribes a side for a vertex. No edge set is chosen.
-Adding holds can only remove conflicts. A set is safe if all
-remaining conflicts have neutral indices. We maximize twice, first among safe
-sets and then allowing just one new surplus and one new deficit.
+Adding holds can only remove conflicts. On the indices still involved in
+conflicts allow at most one surplus and one deficit. One maximum suffices.
 -/
 
 namespace ThreeEdges
@@ -38,27 +37,6 @@ theorem net_add (index : V → I) (hx : (x,true) ∉ H) (hy : (y,false) ∉ H) (
     sum_insert hy, Bool.false_eq_true, ↓reduceIte]
   omega
 
-/-- An extension is allowed to have one new surplus and one new deficit,
-both at previously neutral indices. They can cancel. -/
-private def Layer (index : V → I) (H K : Holds V) :=
-  ∃ a b, net index H a = 0 ∧ net index H b = 0 ∧
-    ∀ i, net index K i = net index H i + unit a i - unit b i
-
-omit [DecidableEq V] in
-private theorem Layer.balanced (h : Layer index H K) (b : Balanced index H) :
-    Balanced index K := by
-  obtain ⟨a,c,ha,hc,eq⟩ := h
-  intro i
-  rw [eq]
-  by_cases ia : i = a
-  · subst i
-    simp only [ha,unit]
-    split_ifs <;> omega
-  by_cases ic : i = c
-  · subst i
-    simp [hc,unit,ia]
-  simpa [unit,ia,ic] using b i
-
 /-- Conflicts can disappear as holds are added. Any remaining conflict
 can be prescribed either way, provided balance is preserved. -/
 structure Rules (index : V → I) (real : Holds V → Prop) (bad : Holds V → V → V → Prop) : Prop where
@@ -71,70 +49,69 @@ structure Rules (index : V → I) (real : Holds V → Prop) (bad : Holds V → V
 
 variable {real : Holds V → Prop} {bad : Holds V → V → V → Prop} (r : Rules index real bad)
 
-private def Safe (index : V → I) (real : Holds V → Prop) (bad : Holds V → V → V → Prop)
-    (H : Holds V) :=
-  real H ∧ Balanced index H ∧
-    ∀ x y, bad H x y → net index H (index x) = 0
+/-- Only the net on remaining conflict ends matters. -/
+private def Live (index : V → I) (bad : Holds V → V → V → Prop) (H : Holds V) :=
+  ∃ a b, ∀ x y, bad H x y →
+    net index H (index x) = unit a (index x) - unit b (index x)
 
 include r
-private theorem grow (h : Safe index real bad H)
-    (k : real K) (bk : Balanced index K) (e : bad K x y)
-    (l : Layer index H (add K x y)) :
-    real (add K x y) ∧ K.card < (add K x y).card := by
-  have fresh := r.fresh k bk e true
-  exact ⟨r.extend k bk e (l.balanced h.2.1),
-    card_lt_card ⟨fun _ m => mem_insert_of_mem (mem_insert_of_mem m),
-      fun back => fresh (back (mem_insert_self ..))⟩⟩
 
-/-- No matching, ordering of conflicts or decomposition into trails is required. -/
+/-- Move an active surplus or deficit. If both have stopped occurring,
+start at any remaining conflict. -/
 theorem avoid [Fintype V] :
     ∃ H, real H ∧ Balanced index H ∧ ∀ x y, ¬ bad H x y := by
   classical
-  have init : Safe index real bad ∅ := ⟨r.empty,by simp [Balanced,net],by simp [net]⟩
-  obtain ⟨H,hH,maxH⟩ := exists_max_image (univ.filter (Safe index real bad)) card
-    ⟨∅,mem_filter.mpr ⟨mem_univ _,init⟩⟩
-  have h := (mem_filter.mp hH).2
-  refine ⟨H,h.1,h.2.1,?_⟩
+  have zero : Balanced index ∅ := by simp [Balanced,net]
+  by_cases first : ∃ x y, bad ∅ x y
+  swap
+  · exact ⟨∅,r.empty,zero,by simpa using first⟩
+  obtain ⟨w,_,_⟩ := first
+  let options := univ.filter (fun H => real H ∧ Balanced index H ∧ Live index bad H)
+  have start : ∅ ∈ options := mem_filter.mpr ⟨mem_univ _,r.empty,zero,
+    index w,index w,by simp [net]⟩
+  obtain ⟨H,h,best⟩ := exists_max_image options card ⟨∅,start⟩
+  obtain ⟨ok,bal,a,b,eq⟩ := (mem_filter.mp h).2
+  have step {x y : V} (edge : bad H x y) (u v : I)
+      (next : ∀ s t, bad H s t → net index H (index s) + unit (index x) (index s) -
+        unit (index y) (index s) = unit u (index s) - unit v (index s)) : False := by
+    have out := r.fresh ok bal edge true
+    have delta := net_add index out (r.fresh ok bal (r.symm edge) false)
+    have roll (s t) (e : bad H s t) := (delta (index s)).trans (next s t e)
+    have good (s t) (e : bad H s t) :
+        -1 ≤ net index (add H x y) (index s) ∧ net index (add H x y) (index s) ≤ 1 := by
+      rw [roll s t e]
+      unfold unit
+      split_ifs <;> omega
+    have bound : Balanced index (add H x y) := by
+      intro i
+      by_cases ix : i = index x
+      · exact ix.symm ▸ good x y edge
+      by_cases iy : i = index y
+      · exact iy.symm ▸ good y x (r.symm edge)
+      rw [delta]
+      simpa [unit,ix,iy] using bal i
+    have sub : H ⊆ add H x y := fun _ m => mem_insert_of_mem (mem_insert_of_mem m)
+    have more := card_lt_card (show H ⊂ add H x y from
+      ⟨sub,fun back => out (back (mem_insert_self ..))⟩)
+    exact more.not_ge (best _ (mem_filter.mpr ⟨mem_univ _,r.extend ok bal edge bound,
+      bound,u,v,fun s t e => roll s t (r.mono sub e)⟩))
+  refine ⟨H,ok,bal,?_⟩
   intro x y e
-  have neutral := h.2.2
-  have first : Layer index H (add H x y) :=
-    ⟨_,_,neutral x y e,neutral y x (r.symm e),
-      net_add index (r.fresh h.1 h.2.1 e true) (r.fresh h.1 h.2.1 (r.symm e) false)⟩
-  obtain ⟨ok,more⟩ := grow r h h.1 h.2.1 e first
-  let options := univ.filter fun K => H ⊆ K ∧ real K ∧ Layer index H K
-  have mem : add H x y ∈ options := mem_filter.mpr ⟨mem_univ _,
-    fun _ m => mem_insert_of_mem (mem_insert_of_mem m),ok,first⟩
-  obtain ⟨M,m,best⟩ := exists_max_image options card ⟨_,mem⟩
-  obtain ⟨sub,realM,layer⟩ := (mem_filter.mp m).2
-  have bal := layer.balanced h.2.1
-  have larger := more.trans_le (best _ mem)
-  apply larger.not_ge
-  apply maxH M
-  refine mem_filter.mpr ⟨mem_univ _, realM,bal,?_⟩
-  intro u v uv
-  have nu := h.2.2 u v (r.mono sub uv)
-  have nv := h.2.2 v u (r.mono sub (r.symm uv))
-  obtain ⟨a,b,ha,hb,eq⟩ := layer
-  have increase {w z : V} (edge : bad M w z) (l : Layer index H (add M w z)) : False := by
-    obtain ⟨ok,lt⟩ := grow r h realM bal edge l
-    exact lt.not_ge (best _ (mem_filter.mpr ⟨mem_univ _,
-      fun _ i => mem_insert_of_mem (mem_insert_of_mem (sub i)),ok,l⟩))
-  have newNet {w z : V} (edge : bad M w z) := net_add index
-    (r.fresh realM bal edge true) (r.fresh realM bal (r.symm edge) false)
-  by_cases ua : index u = a
-  · apply (increase (r.symm uv) _).elim
-    refine ⟨index v,b,nv,hb,?_⟩
-    intro i
-    rw [newNet (r.symm uv),eq,ua]
-    omega
-  by_cases ub : index u = b
-  · apply (increase uv _).elim
-    refine ⟨a,index v,ha,nv,?_⟩
-    intro i
-    rw [newNet uv,eq,ub]
-    omega
-  rw [eq,nu]
-  simp [unit,ua,ub]
+  by_cases active : ∃ s t, bad H s t ∧ (index s = a ∨ index s = b)
+  · obtain ⟨s,t,f,h|h⟩ := active
+    · apply step (r.symm f) (index t) b
+      intro i j g
+      rw [eq i j g,h]
+      omega
+    · apply step f a (index t)
+      intro i j g
+      rw [eq i j g,h]
+      omega
+  apply step e (index x) (index y)
+  intro s t f
+  have h : ¬ (index s = a ∨ index s = b) := fun z => active ⟨s,t,f,z⟩
+  rw [eq s t f]
+  simp [unit,(not_or.mp h).1,(not_or.mp h).2]
 
 #print axioms avoid
 end Holds

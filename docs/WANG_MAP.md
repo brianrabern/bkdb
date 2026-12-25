@@ -15,6 +15,8 @@ only in the sense that the same statement, or a statement doing the same job, ha
 certify one of his lemmas as he states it, it has to be stated in Lean in his terms and derived; that has
 been done for Lemma 3.4 only (§6a).
 
+See also [the comparison with Wang’s Lean release](WANG_LEAN.md) for density, support separation and two shorter arguments.
+
 ## Timeline
 
 The authors report that they learned of Wang's preprint **after** completing their first Lean proof of the full conjecture. The dates below distinguish public posting, verification, and the authors' subsequent comparison. Dates for bkdb are Pacific time. The commit links identify the versions of the arguments, including the first version of the higher-degree step.

@@ -17,6 +17,10 @@ We learned of Wang's preprint after completing the first Lean proof for every
 degree at least nine. This second proof combines ideas from his endgame with ours.
 See the [timeline and source revisions](../../docs/WANG_MAP.md#timeline).
 
+The [comparison with Wang’s Lean release](../../docs/WANG_LEAN.md)
+explains the new cut and support proofs. Run `bash check.sh --compare`
+from this directory to check the dependencies of both bkdb proofs.
+
 For the last step, [free the two tips](STATIONARY.md) of a stationary
 nine. Count all the tips that can appear, according to their exchange
 labels and according to the seven fixed vertices of their nines.
@@ -72,8 +76,8 @@ It does not invoke Wang’s final conclusion.
   conclusion for all k ≥ 9 from the partition data, including the walks
   on both sides. The final proof bypasses this input by minimizing Ore supports before using the board.
 * [`ThreeEdges.from_local`](Construction.lean) reduces that input further
-  to `LocalInput`. The new [support argument](SUPPORT.md) uses two
-  maxima over sets of prescribed vertices. It proves separation from
+  to `LocalInput`. The new [support argument](SUPPORT.md) uses one
+  maximum over sets of prescribed vertices. It proves separation from
   local exchange and carrier hypotheses, without choosing a matching.
 * [`ThreeEdges.from_geometry`](Construction.lean) uses `GeometryInput`.
   The [initial supply argument](SUPPLY.md) chooses the family before

@@ -126,8 +126,8 @@ of that index must pass the same tests.
 
 [Frame.separate](Initial.lean) starts with a minimum counterexample
 and `Frame.Geometry`. It chooses the full minimizers, proves the supply
-and the preservation of the score, and applies the two-maxima
-selection. It assumes no lower bound on the pool at an ordinary free
+and the preservation of the score, and selects the holds by
+[one maximum](SUPPORT.md#one-maximum). It assumes no lower bound on the pool at an ordinary free
 release. The construction still has to provide the following data.
 
 1. A nonempty family with fixed label assignments and the stated

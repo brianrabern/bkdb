@@ -27,6 +27,11 @@ for module in "${modules[@]}"; do
 done
 lake build CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit NoSecondFive LargeFive \
     Partition.FreeOption Partition.WingRows BlockedThirteen SplitHighs PairDegrees ThreeTipsGroups DirectParent
+# Compare only after the standalone audit. Neither proof imports CompareAudit.
+if [[ "${1:-}" == "--compare" ]]; then
+    lake build AllDegrees
+    modules+=(CompareAudit)
+fi
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 deps=$(lake env printenv LEAN_PATH)

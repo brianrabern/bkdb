@@ -16,7 +16,7 @@ two separation conclusions on a nonempty family of full states. Its
 hypotheses differ from Wang's. In particular, obtaining the supply of
 direct exchanges **before** selection is a separate problem.
 
-## Two maxima
+## One maximum
 
 Give each vertex an index. A hold prescribes a sign for a vertex.
 Write $d_i$ for the number of positive holds of index $i$ minus the
@@ -29,22 +29,26 @@ the new counts satisfy the bound.
 
 **Claim.** Some feasible balanced set has no conflict.
 
-Call a set safe if all remaining conflicts have both indices neutral
-($d_i=0$). Take a largest safe feasible balanced set $H$. The empty
-set was a candidate. Suppose a conflict remains.
+Call an index live if it occurs at an end of a remaining conflict.
+Take a largest feasible balanced set of holds for which, on the live
+indices, the differences have the form
 
-Among feasible extensions of $H$ take a largest $M$ satisfying
+$$d_i=\mathbf 1_{i=a}-\mathbf 1_{i=b}.$$
 
-$$d(M) = d(H) + e_a - e_b,$$
+Either index may have ceased to be live. Initially take $a=b$.
+Suppose a conflict remains.
 
-where $a,b$ were neutral in $H$ and may coincide. All candidates are
-balanced. Prescribing the two ends of our conflict shows $|M|>|H|$.
+* If an end of index $a$ occurs, give it a minus and the other
+  end a plus. This replaces $a$ by the other index.
+* Otherwise, if an end of index $b$ occurs, reverse the signs.
+  This replaces $b$ by the other index.
+* Otherwise all live differences vanish. Prescribe any conflict
+  either way, taking its two indices for the new $a,b$.
 
-Any conflict left at $M$ was present at $H$, so its indices were
-neutral there. If one end has index $a$, give it a minus and the other
-end a plus. This simply replaces $a$ in the display by the other index,
-contradicting maximality of $M$. Similarly for $b$. Hence $M$ itself
-is safe, contradicting maximality of $H$. ∎
+The formula holds on all previously live indices, so balance holds
+there. The other differences are unchanged. The prescription is
+therefore feasible, and no new index becomes live. This contradicts
+maximality. ∎
 
 [Holds.avoid](HoldSets.lean) needs no matching, order on conflicts,
 or record of the edges used to obtain a set.
