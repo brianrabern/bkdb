@@ -1,8 +1,31 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
-22 December 2026, 19:15 PST. Status: **conjecture; settled by exhaustive search for graphs with at most six
-highs, and for eight highs on at most 16 vertices; reduced to 3-connected graphs (section 5, argued) and proved in Lean for
-cliques of at most two highs (section 6).** The conjecture itself is not proved. The purpose is to name the statement a proof from the Book would turn on.
+**Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/2d987cbd0bf73521c69348b824e7a82ea56bc39b/docs/HIGH_CLIQUES.md)
+for the later searches and exchange arguments. Sections 5 and 6 below
+give the reduction to 3-connected graphs and the Lean result for high
+components of order at most two.
+
+### Progress on independent selectors
+
+[Two stars force the same edge](https://github.com/brianrabern/bkdb/blob/2d987cbd0bf73521c69348b824e7a82ea56bc39b/docs/TRIANGLE_FIVE.md)
+rules out two full extra selectors and one further selector with at
+most five uses at every order. In the last case, a blockage on both
+candidate boards forces two distinct vertices to be the ends of
+a single edge. Identifying them leaves degree at most three,
+enough to extend a separating cut.
+
+The [independent selector case](https://github.com/brianrabern/bkdb/blob/2d987cbd0bf73521c69348b824e7a82ea56bc39b/docs/TRIANGLE_FREEDOM.md)
+therefore needs **at least 108 retained rows and 55 triangles** for
+a trap. At equality every selector is full. These counts concern
+the exchange problem in that special case. They give no general
+order bound for a counterexample to the conjecture.
+
+[TripleReplay](https://github.com/brianrabern/bkdb/blob/2d987cbd0bf73521c69348b824e7a82ea56bc39b/proofs/bk9-core/TripleReplay.lean) and
+[TripleFive](https://github.com/brianrabern/bkdb/blob/2d987cbd0bf73521c69348b824e7a82ea56bc39b/proofs/bk9-core/TripleFive.lean)
+check the argument on marked path boards given the five-incidence
+lemma, together with the local contraction and counting lemmas.
+The graph reductions and the full row bound are argued on paper.
 
 ## 1. The class and the operation
 
