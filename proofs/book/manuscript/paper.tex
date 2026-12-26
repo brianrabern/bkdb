@@ -1,6 +1,6 @@
 % Self-contained source. Run pdflatex twice, or use latexmk -pdf.
 \documentclass[11pt,reqno]{amsart}
-\usepackage[letterpaper,textwidth=6.15in,textheight=9in,centering,headsep=16pt]{geometry}
+\usepackage[letterpaper,textwidth=6.20in,textheight=9in,centering,headsep=16pt]{geometry}
 \usepackage{amssymb,microtype,enumitem}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
@@ -115,7 +115,8 @@ If $d_{A\cup V(K)}(v)\le d_J(v)$ for all $v\in S$, then
 \[
        e_K(S,V(K)\minus S)\le |S\cap N_J(x)|.
 \]
-Thus, if $K$ is not contained in $A$, it must contain at least
+Indeed the $d_{J-x}(v)$ old neighbors of $v$ still occupy places in $A$.
+If $K$ is not contained in $A$, it must contain at least
 four neighbors of $x$, since every $5$-critical graph is
 $4$-edge-connected. It suffices to keep two of the five out of $K$.
 
@@ -157,7 +158,7 @@ respectively.
 
 We use Hall's theorem~\cite{Hall} for finite lists. Distinct representatives
 can be chosen if each subfamily has union at least as large as
-the subfamily. To see this, induct on the number of lists.
+the subfamily. Induct from the empty family.
 If a proper nonempty subfamily has equality, choose its
 representatives and delete them from all remaining lists.
 Apply induction again, adjoining the tight subfamily to check
@@ -219,8 +220,9 @@ of one graph, split a vertex of another into two nonadjacent vertices
 partitioning its neighborhood into two nonempty parts, and identify the two split
 vertices one-to-one with the ends of the deleted edge. A graph
 built from $K_5$ by these compositions is \emph{Ore}. Such a graph
-cannot be $4$-colored, by induction using the incompatible demands
-at the two ends. Write
+cannot be $4$-colored. Inductively the edge side forces the ends
+alike (else restore the edge), the split side different (else
+identify them). Write
 \[
   \rho(J)=9|V(J)|-4|E(J)|.
 \]
@@ -288,13 +290,13 @@ five. Vacating a vertex costs $5-g_S(v)\ge0$.
 At equality the resulting pair is primary, and restoring $v$ is
 a feasible insertion. It uses five edges, leaving just four opposite.
 
-Let $W=V(J)\subseteq S$. No counted tree contains $J$, since it
-is $4$-colorable. For $v\in W$, the connected graph $J-v$ lies
+Let $W=V(J)\subseteq S$. A counted tree is $4$-colorable
+by permuting colors across bridges, so cannot contain $J$. For $v\in W$, the connected graph $J-v$ lies
 in one component of $S-v$. If counted, this component costs at most
 one unit, and every other component newly counted costs an extra
 edge at $v$. So $g_S(v)\ge d_J(v)-1$. Even six contacts are impossible,
-since equality at five would give side degree five. A single node
-containing $J-v$ forces a five. Otherwise take the end nodes of the
+since equality at five would give side degree five. If $J-v$ fits in one node, minimum degree
+four forces a five. Otherwise take the end nodes of the
 smallest subtree spanning $J-v$. Each contains all four vertices of
 its node in $J-v$ since at most one vertex has an exit
 in $J-v$ and every vertex there needs three neighbors.
@@ -321,8 +323,8 @@ if it lies in a seven.
 For the eight and triangle bounds compare Cranston and
 Rabern~\cite[Corollary 2.11 and Lemma 2.16]{CR}.
 \begin{enumerate}[label=\textup{G\arabic*},leftmargin=2.25em]
-\item\label{g:miss} A vertex missing two members of a clique sees at
-most three. Outsiders missing just one member of a clique of size
+\item\label{g:miss} An outsider missing at least two members of a clique sees at
+most three of its members. Outsiders missing just one member of a clique of size
 at least five all miss the same member. This also holds for two
 adjacent outsiders at a four.
 \item\label{g:tri} An eight has at most one contact from any outsider.
@@ -336,8 +338,8 @@ no edge from a completion to the four belongs to a second five
 whose three additional vertices are outside this six-vertex set.
 \item\label{g:wing} For a five and six meeting in an edge, the
 ends are true twins (equal closed neighborhoods). The two wings
-are anticomplete, and their one common neighbor outside the
-wings sees at most one wing vertex. At intersection three, if the six contains no large vertex, the wings are anticomplete. The six exterior contacts
+are anticomplete. The ends have just one neighbor outside the
+union, and it sees at most one wing vertex. At intersection three, if the six contains no large vertex, the wings are anticomplete. The six exterior contacts
 of the central triangle are distinct and miss both wings.
 \end{enumerate}
 
@@ -471,20 +473,18 @@ while retaining the recorded clique carriers and enlarging the
 upper set weakly.
 \end{lemma}
 \begin{proof}
-Fix the set of all other vacancies. Here we seek a position,
-so the maximization need not be restricted to positions reachable
-by turns from the initial pair. Among primary positions with
-one moving vacancy subject to the two retention requirements,
-maximize the size of the upper set. All turns now preserve the records exactly.
+Freeze all other vacancies. Among primary pairs with these vacancies
+and one more, impose the retention requirements and maximize the
+size of the upper set. From this point every turn preserves all records.
 Indeed each lost representative has a recorded replacement with
 smaller or equal carrier, so neither the required clique carriers
 nor any member of the upper set can be lost. Equality of upper
 sets recovers the records. Feasible insertion preserves old represented fours
-and ends the search. We count the vertices reached before any insertion, allowing
-all sequences of turns, even when an insertion is available.
+and ends the search.
 
-Let $H$ consist of all vertices that can be vacant by turns from
-the maximizing position. For each side $S$, group them by the set
+Let $H$ consist of all locations of the moving vacancy reachable
+by turns from this maximum, including its starting vertex. Allow
+turns even when insertion is possible. Every turn exchanges two members of $H$. For each side $S$, group them by the set
 of records on $S$ containing them, called their \emph{key} there.
 A nonempty key at a vacancy supplies a represented four
 completed by that vacancy. Conversely if insertion makes a five,
@@ -514,12 +514,11 @@ hence coincide. The exchange five plus this member and the
 opposite four plus the two ends are sixes meeting in three vertices,
 contrary to G2. At least one occupant exists by the turn itself.
 
-If no reachable vacancy can be filled, all members of $H$
-are shared. Sum the
-italicized inequality over both sides. Every placed member counts
-once on each side of the inequality, and the vacancy counts twice
-off. This contradiction proves the assertion. Recording everything
-and repeating fills all vacancies.
+If no turn sequence permits insertion, all members of $H$ are shared.
+Sum the italicized inequality over the groups on both sides. We
+obtain $|H|-1\ge |H|+1$, since the moving vacancy counts twice
+outside and each other member once inside and once outside.
+This proves the lemma. Record everything and repeat to fill all vacancies.
 \end{proof}
 
 \subsection{The choice of records}
@@ -546,8 +545,9 @@ vacancy in the activated five. For a proposed replacement omitted by the frozen 
 its five contains the old four and the vacancy, giving the same
 contradiction. The supporting six is on the unchanged side. A strict improvement
 would therefore survive filling, contradicting the full maximum.
-Consequently the deletion itself is a maximum. In particular $x$
-is universal in $D$, or equivalently is permitted in $Q+x$.
+Thus the deletion itself is a maximum. Turn $x$ into $Q$.
+As an occupant it is universal in the unchanged $D$, or equivalently
+permitted in $Q+x$.
 
 \subsection{Exchange partners}
 Read the records in any one reference partition. A vertex with just
@@ -555,8 +555,8 @@ one record, say $D$ on $Y$, is a \emph{player} of row $(X,D)$ if
 it belongs to $U(D)$ and is permitted in a five inside $D$ containing
 it. Each clear release $x$ is a player. On $Y$ every record containing
 it must use $Q$, and on $X$ there is none. Conversely a release
-with this row name is clear. Every release, even if not clear, sees
-all of its opposite carrier. For if it is in a recorded four $A$,
+with this row name is clear. Every release, even if not clear, is
+universal in its opposite carrier. For if it is in a recorded four $A$,
 any completion $w$ of $A$ lies in $Q$. A completion of $Q$ missed
 by $x$ would lie outside $A$, giving G4 on the edge $xw$.
 
@@ -583,8 +583,8 @@ and passes the permission test.
 \end{proof}
 
 Let $p,q$ count the players of a row on $X,Y$ respectively.
-For each row let $\epsilon=1$ for a five in which all vertices are permitted,
-and zero otherwise. Write $t_+=\max\{t,0\}$. Restrict the family further by minimizing
+Set $\epsilon=1$ if $D$ itself is a five with every member
+permitted, and $\epsilon=0$ otherwise. Write $t_+=\max\{t,0\}$. Restrict the family further by minimizing
 \[
                  \sum_{\text{rows}} (p+1+\epsilon-q)_+ .
 \]
@@ -640,7 +640,8 @@ Here an opening means a member with empty key on the other
 side. The group has a shared member $w$ since $o>0$. This gives $|U(D)|\le6$.
 
 When $|U(D)|=6$ all four occupants are reachable. Indeed vacate
-$w$. Its five across meets $U(D)$ in one or two vertices. At two,
+$w$. Its five across contains $w$ and avoids the four
+occupants of $D$, so meets $U(D)$ in one or two vertices. At two,
 G1 and G5 imply that any outsider sees at most three of the six
 (the common extra neighbor sees at most one wing vertex, and
 the common edge has no other neighbors). At one, test permission
@@ -775,9 +776,9 @@ Thus $|P|=1$, and $w$ alone suffices.
 \end{proof}
 
 \subsection{Choosing the prescribed vertices}
-Give the two sides signs. The \emph{balance} of an index is the sum
-of the signs prescribed at that index. Require each balance to lie
-between $-1$ and $1$ and some position to respect all holds.
+Sign the two sides $+1,-1$. At each index the \emph{balance} is
+the sum of the prescribed signs. Require every balance to lie in
+$[-1,1]$ and at least one position to respect all holds.
 A conflict is a bare edge whose ends either release together
 on a side or each release clearly on that side in possibly different
 respecting positions. Both ends are unheld. Conflicts only disappear
@@ -821,10 +822,13 @@ An edge of releases belongs to a five, which must meet the other
 side. Rigidity identifies the supports. The converse follows from
 universality. A high uses every side edge.
 
-For clear releases with different carriers, each support misses the
-entire other carrier by rigidity, since both records are represented
-throughout. If adjacent, take a five on the edge. The opposite
-occupants of the five in the two positions are disjoint nonempty
+Now let $x,y$ release clearly in possibly different positions,
+with distinct opposite carriers. In each position the two recorded
+fours are disjoint by rigidity at the support. Thus the support
+is disjoint from the other carrier, which has only its four occupants
+across. If adjacent, both ends are here in both positions,
+since an end across would belong to the other's support. Since the edge is not bare, take a five containing it.
+Its opposite occupants in the two positions are disjoint nonempty
 subsets of the three remaining places. One is a singleton $u$.
 The four here must be omitted by clearness, so its backing six
 has opposite four containing $u$, necessarily the support. Hence
@@ -874,11 +878,11 @@ $a$ in its group, and
 \end{itemize}
 
 \subsection{Counted trees}
-For $t>0$ vertices in a counted tree the internal degree sum is
+Any $t>0$ vertices of a counted tree have internal degree sum
 at most $4t-4$, at most $4t-6$ for $t\ge5$, and at most $4t-8$
 for $t\ge9$ or when some vertex has five internal neighbors.
-Indeed split at a bridge separating the vertices. Only two incidences
-cross. In the last case we may put at least five vertices on one
+Induct by splitting at a bridge separating the vertices.
+At most two incidences cross. In the last case we may put at least five vertices on one
 side (at a vertex of degree five cut off one incident branch
 leaving four neighbors). Inside a single node count directly.
 Compare throughout with the critical lower bound
@@ -924,12 +928,13 @@ If the component misses $w$, use the component itself. Otherwise
 $w$ has four neighbors left, so use its one branch off its own
 node. The branch touches $v$ by reverse release. Either choice
 gives a counted component $C$ of $X-x-v$. If $x\in W$, no common
-witness vertex seeing $x,v$ lies in $C$. It would release and see
-$w$, and complete the reverse support. In the branch case the
-preceding four observation puts it in the root node, impossible.
+witness vertex seeing $x,v$ lies in $C$. It would release and see $w$, impossible in a component
+missing $w$. In the branch case it completes the reverse support,
+so the four through $w$ at the root must contain it, again impossible.
 
 Thus $C$ misses $W$. Indeed if $x\notin W$ a meeting puts all
-$W-v$ there by connectivity, too many incidences since $|W|\ge6$.
+$W-v$ there by connectivity. For $t=|W|-1\ge5$ this gives
+$2\sum d_J\le 2(4t-6+8)<9t+4$.
 Otherwise $v$ is low, so $x,v$ cannot separate. Putting all
 $t=|W|-2$ remaining vertices there requires $r=d_J(x)+4$
 distinct contacts, so $t\ge r$. The internal sum is at most
@@ -957,7 +962,7 @@ contains $W-x-v$ or cuts off a proper shore. In the latter case
 $x,v$ are nonadjacent highs. A common contact on the shore would
 release, impossible by separation. Thus on the edge shore the
 six contacts require $t\ge6$ vertices. Restoring the edge gives
-a critical graph with degree sum at most $(4t-6)+14$, impossible.
+a critical graph with $2\sum d\le2(4t-6+14)<9(t+2)-5$.
 On the split shore the four contacts and minimum degree four force
 $t=4$ by the same tree bound. Our move therefore has order nine.
 The three vertices on the other shore see both ends and cannot
@@ -1017,7 +1022,8 @@ connected since a low cannot be in a separating pair of $J$.
 It contains the release $a$. If the two
 components differ, $A-v$ contributes at least one additional unit,
 even in a counted component by the two-contact observation.
-This would give a fifth saving. In particular
+This would give a fifth saving. Thus both remainders lie
+in the same uncounted component and every contact counts. Hence
 \[
  d_{A\cup V(K)}(v)\le d_J(v)+\mathbf1_{v\in L}.
 \] Thus all old edges
@@ -1139,7 +1145,7 @@ enter for $x$, since it completes the recorded four of $a$.
 Each of $x,a,z$ sees an outside triangle. Thus if the index splits,
 the other three places are the center. All partners have one
 index and outnumber the players here by Lemma~\ref{supply}.
-Since $x$ is unheld, at least one is free.
+Since $x$ is unheld, balance leaves at least one partner free.
 
 This trial $x\to w$ is a move. If $|W|>9$, then $x$ cannot be an endpoint of a detachable four. Indeed each of its three triangle neighbors sees two
 highs and $a$ is high, leaving at most one possible interior
@@ -1187,9 +1193,10 @@ both twins blank. Two repetitions leave two colors for the twins.
 
 For $|W|=9$ either neighbor of $y$ in the body gives the second
 configuration. For $|W|>9$ undo the last split, calling the merged
-low $q$. Now $a$ is isolated among the remaining highs. Any high
-neighbor would have seen $x$ by clustering, but $a$ was its
-only high neighbor. In particular $p$ is low, and the lows $q,p$ are adjacent.
+low $q$. By Lemma~\ref{block} the group of $x$ was just $x,a$,
+so $p$ is low. Any remaining high neighbor of $a$ would also have
+seen $x$ by clustering. Thus $a$ is isolated among the highs,
+and the lows $q,p$ are adjacent.
 Recall that low components are complete. Any common
 neighbor of $q,a$ other than $p$ is low, hence sees $p$, and
 must go to $y$, the second configuration. If $q$ lies in the
@@ -1530,7 +1537,7 @@ a witness uses it. Take $p\ge2$ throughout.
 
 Start anywhere in the sink. Choose one domain for each available
 carrier, giving its $p-1$ spares permanent places. These domains
-and places form our \emph{board}. A move on the board exchanges
+and places form our \emph{board}. Allow ordinary moves exchanging
 a high with a spare in its domain. The high takes the spare's place.
 
 Domains of distinct carriers are disjoint. Here they belong to
@@ -1541,12 +1548,13 @@ vertices here. The remaining vertices here are precisely the group,
 since each release in the carrier completes the opposite four.
 Thus each chosen domain still contains the whole group after a move.
 
-No new carrier can become available. Its domain would miss every
-chosen domain, so all its vertices would be on their original sides.
-Return to the start by ordinary moves in the sink. The domain
-persists by Section~\ref{sec:selection} and Lemma~\ref{persist}.
-Since the group size is constant, the same group and spares were
-available at the start.
+No new carrier can become available on the board. Its domain
+would be disjoint from every chosen domain, so none of its vertices
+has changed sides. Follow ordinary moves back to the start in the
+sink. This walk need not stay on the board. The domain persists by
+Section~\ref{sec:selection} and Lemma~\ref{persist}. At the start
+its members are on the same sides as now, and the group has the
+same size. Hence it was already available.
 
 A neighbor in $F$ outside $D$ \emph{qualifies} for a row if at
 most $p$ of its $2p-1$ domain members see it. Each surviving high
@@ -1939,7 +1947,7 @@ forces \(t\le3\).
 vertices the exterior contact colors on each member of $F$ are the same \(8-k\)
 distinct colors. Indeed each $F$ list has size at least $k$ and each tip list
 size at least \(k-1\). Unless the $F$ lists are identical of size $k$, Hall
-permits avoiding any one color on $F$. The tip lists must therefore be disjoint.
+permits avoiding any one color on $F$. The tip lists must therefore be disjoint, else avoid a shared color.
 Every feasible palette on $F$ must contain one entire tip list, and each of the
 two possibilities occurs by avoiding one color of the other list. Between two
 feasible palettes one can move by single color changes of the palette, switching
@@ -2284,7 +2292,9 @@ This proves the assertion. But $R$ has at least three border vertices,
 since one or two would separate. They are forced alike.
 Choose two of them as the forced pair instead of $u,v$.
 Minimality still applies, so adding the edge between these two
-again gives an Ore graph. The third contradicts the assertion. Consequently
+again gives an Ore graph. The third contradicts the assertion. Now any proper set of
+order at least five and potential at most nine would force its
+border monochromatic by contraction. Thus
 \[
              \rho(R)\ge10\qquad(5\le |R|<|H|).
 \]
@@ -2383,7 +2393,7 @@ five. For the set $L$ of all lows put $D=L\cup B$ and $U=V(H)\setminus D$.
 
 Each low on a four has at least three neighbors in $U$. Each low
 in $A$ has all four neighbors in $U\cup B$. Thus $A$ is independent
-and Lemma~\ref{inc} gives
+and Lemma~\ref{inc} (or $e(A,B)=0$ if both are empty) gives
 \[
  e(D,U)\ge 3|L|+|A|-e(A,B)\ge 3|L|-2|B|.
 \]
@@ -2577,7 +2587,7 @@ outside all fours suggested the cut at the end of Appendix~\ref{sec:density}.
 \subsection*{Formalization} This is the second Lean proof in
 the bkdb project~\cite{bkdb}. The theorem is \texttt{ThreeEdges.book}. The
 main steps are in \texttt{Crossed}, \texttt{HoldSets}, \texttt{DomainWalk},
-\texttt{NineOnly}, \texttt{NineEndgame} and \texttt{WitnessBoard}.
+\texttt{NineOnly}, \texttt{NineEndgame}, \texttt{Exchanges} and \texttt{BookEndgame}.
 In the first test of Appendix~\ref{sec:local} we follow
 \texttt{PairLists} and \texttt{OneMissing}.
 Here we use the vacancy count of Section~\ref{sec:vacancy} also for
