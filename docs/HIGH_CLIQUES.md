@@ -87,6 +87,13 @@ independent selector case now requires **107 retained rows and
 boards given the five-incidence lemma. That lemma and the reductions
 are on paper. No enumeration is needed.
 
+[Two stars force the same edge](TRIANGLE_FIVE.md) weakens the
+two-incidence condition to the absence of a background label
+meeting a vertex on all three ports. This excludes the remaining
+five-use selector and raises the count to **108 retained rows**.
+At 55 triangles all selectors must be full. Section 3 of the note
+lists the remaining palettes. The conjecture is open.
+
 ## 1. The class and the operation
 
 Let 𝒞 be the class of 5-critical graphs of maximum degree 5 in which the vertices of degree 5 (the *highs*)

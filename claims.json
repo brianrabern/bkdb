@@ -4451,5 +4451,36 @@
    "docs/TRIANGLE_FREEDOM.md"
   ],
   "source": "Section 5. A nonfull terminal increases the demand count on two boards. At most 106 rows would leave at most four uses outside three full terminals, twelve full guards and the two necessary full extras."
+ },
+ {
+  "slug": "triple-five-check",
+  "status": "proved",
+  "statement": "On marked path boards with the five-incidence hypothesis, the one-full-label replay needs only that every background label clears singleton cuts. For the two indicated projections of a five-use label, the two forced stars are the distinct endpoints of the common singleton. The local degree, cut lifting and row arithmetic lemmas hold.",
+  "depends": [
+   "triple-growth"
+  ],
+  "files": [
+   "proofs/bk9-core/TripleReplay.lean",
+   "proofs/bk9-core/TripleFive.lean",
+   "docs/TRIANGLE_FIVE.md"
+  ],
+  "source": "TripleReplay.gained, Thin.noStar, impossible, target and TripleFive.Fork.forcedEdge, residual, pull, restore, boundary, order. Lean 4.37.0 with standard axioms. Five is an explicit hypothesis."
+ },
+ {
+  "slug": "triple-selector-108",
+  "status": "argued",
+  "statement": "In the independent selector case two full extras and one additional selector with at most five uses cannot trap the three boards at any order. At least 108 retained rows and 55 triangles are necessary.",
+  "depends": [
+   "triple-five-check",
+   "triple-replay",
+   "triple-selector-55"
+  ],
+  "files": [
+   "docs/TRIANGLE_FIVE.md",
+   "docs/TRIANGLE_REPLAY.md",
+   "docs/TRIANGLE_GROWTH.md",
+   "docs/TRIANGLE_SATURATED.md"
+  ],
+  "source": "Sections 1–3. The split and five-incidence proofs, board reductions and terminal count are on paper. The further restrictions at equality also use the earlier monochromatic projection tests."
  }
 ]

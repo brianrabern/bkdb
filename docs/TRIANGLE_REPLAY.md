@@ -281,7 +281,8 @@ colors if some candidate occurs twice or occupies the singleton.
 Thus for two full extras and one five-use selector it remains
 to treat the distribution $3,1,1$ with the two candidate colors
 once each, both on double ports. They may be on the same double
-port or on different ones.
+port or on different ones. [Two stars force the same edge](TRIANGLE_FIVE.md)
+handles both alternatives and weakens the two-incidence hypothesis.
 
 ### The new boundary
 
@@ -331,9 +332,10 @@ on the specified board. The final arithmetic is in `boundary` and
 hypothesis `Five` under a trap. Its proof in §1 is on paper.
 The translation to marked path boards,
 exclusion of split guards, star contraction, target choice,
-and terminal reduction are also on paper. In particular `Thin`
-records the two-contact consequence of monochromaticity. We
-do not infer `Five` in Lean from `Thin` alone.
+and terminal reduction are also on paper. In the strengthened version `Thin`
+records the two-contact consequence of monochromaticity. The proof now accepts
+`NoStar`, which follows from `Thin`. We do not infer `Five` in Lean
+from either condition alone.
 
     cd proofs/bk9-core
     lake env bash -c '

@@ -1,7 +1,8 @@
 import TripleGrowth
 
 /-! Replay of a path inside a larger cut. See TRIANGLE_REPLAY.md.
-The five-incidence lemma for monochromatic boards is an input. -/
+The five-incidence lemma is an input. A background label may have
+more than two contacts at a vertex if some port misses that vertex. -/
 namespace TripleReplay
 open TripleGrowth Finset
 open scoped Classical
@@ -24,13 +25,6 @@ structure Rules (B : Board V L) (X : L) : Prop where
     ∃ w ∉ S, 1 ≤ B.useAt l w ∧ B.Inside l (insert w S)
 
 variable {K J : Finset L} {S T : Finset V} {l d : L} {v : V}
-
-theorem old (h : B.used l S ≤ 2)
-    (b : ¬ B.Clear l (insert v S)) (out : v ∉ S) : 0 < B.useAt l v := by
-  have g := B.three b
-  unfold Board.used at *
-  rw [sum_insert out] at g
-  omega
 
 theorem mono_used (st : S ⊆ T) (l : L) : B.used l S ≤ B.used l T :=
   sum_le_sum_of_subset st
@@ -82,16 +76,32 @@ theorem fresh (a : 4 ≤ ∑ i ∈ J, B.useAt i v) (K : Finset L) :
   rw [sum_insert out] at this
   omega
 
-/-- Follow the small cut inside the large one. At each step there
-are at most two old contacts per potential blocker in the small cut. -/
+/-- A newly blocked cut must have gained a contact at the new vertex. -/
+theorem gained (a : B.Clear l S) (c : ¬ B.Clear l (insert v S)) :
+    0 < B.useAt l v := by
+  obtain ⟨p,h⟩ := a
+  by_contra! no
+  apply c
+  refine ⟨p,fun i w hw m => ?_⟩
+  have ws : w ∈ S := by
+    rcases mem_insert.mp hw with rfl | j
+    · have := B.port_le l p w
+      unfold Board.wt at this
+      cases i <;> omega
+    exact j
+  obtain ⟨u,hu,e,k⟩ := h i w ws m
+  exact ⟨u,mem_insert_of_mem hu,e,k⟩
+
+/-- Follow a small cut inside a large one. Background labels were
+clear before the last step of the small cut, even at the initial tip. -/
 theorem replay (r : Rules B X) (K : Finset L) (S : Finset V)
     (J : Finset L) (T : Finset V) (v : V)
     (a : Ready B K (insert v S)) (b : Ready B J T)
-    (o : v ∉ S) (st : insert v S ⊆ T) (x : X ∉ J)
-    (low : ∀ l ∈ K, l ∉ B.demands → B.used l S ≤ 2) (sm : B.room K (insert v S) ≤ 5)
+    (st : insert v S ⊆ T) (x : X ∉ J)
+    (low : ∀ l ∈ K, l ∉ B.demands → B.Clear l S) (sm : B.room K (insert v S) ≤ 5)
     (big : B.room J T ≤ 6) (f : Fresh B K J v) : False := by
   obtain ⟨l,hl,nd,c⟩ := nextBlock r a sm
-  have hj := f l hl (old (low l hl nd) c o)
+  have hj := f l hl (gained (low l hl nd) c)
   obtain ⟨w,out,u,i⟩ := r.short l nd (by rintro rfl; contradiction) _ c
   have t := B.three c
   have lt := t.trans (mono_used st l)
@@ -115,8 +125,8 @@ theorem replay (r : Rules B X) (K : Finset L) (S : Finset V)
     intro m hm um
     exact mem_erase.mpr ⟨(mem_erase.mp hm).1,
       fresh (B := B) (J := J) (v := w) (by omega) _ m hm um⟩
-  exact replay r _ _ _ _ w a' b' out sub x'
-    (by intro y hy _; have := B.erase_room hy (insert v S); omega)
+  exact replay r _ _ _ _ w a' b' sub x'
+    (by intro y hy _; by_contra no; have := B.erase_room hy (insert v S); have := B.three no; omega)
     (by rw [B.insert_room _ out]; omega) (by rw [B.insert_room _ inside]; omega) f'
 termination_by K.card
 decreasing_by exact card_erase_lt_of_mem hl
@@ -179,9 +189,20 @@ theorem start (many : 4 ≤ B.demands.card) (hd : d ∈ B.demands)
 This is immediate for a monochromatic label. -/
 def Thin (B : Board V L) : Prop := ∀ l, l ∉ B.demands → ∀ v, B.useAt l v ≤ 2
 
+/-- The incidence bound can be replaced by a local cut condition. -/
+def NoStar (B : Board V L) : Prop := ∀ l, l ∉ B.demands → ∀ v, B.Clear l {v}
+
+theorem Thin.noStar (thin : Thin B) : NoStar B := by
+  intro l nd v
+  by_contra c
+  have h := B.three c
+  simp only [Board.used,sum_singleton] at h
+  have := thin l nd v
+  omega
+
 /-- The overlap lemma needs no demand inside before its first trial.
 Thus even a demand guard cannot block on a single vertex alone. -/
-theorem singleton (trap : B.Trapped) (many : 2 ≤ B.demands.card) (thin : Thin B)
+theorem singleton (trap : B.Trapped) (many : 2 ≤ B.demands.card) (free : NoStar B)
     (v : V) (l : L) : B.Clear l {v} := by
   by_contra c
   by_cases hd : l ∈ B.demands
@@ -190,13 +211,10 @@ theorem singleton (trap : B.Trapped) (many : 2 ≤ B.demands.card) (thin : Thin 
       ⟨d,mem_inter.mpr ⟨mem_erase.mpr ⟨ne,mem_univ _⟩,h⟩⟩
       (by intro k hk; simp at hk) ?_ c
     simpa [Board.room,Board.used] using B.degree_le univ v
-  have h := B.three c
-  simp only [Board.used,sum_singleton] at h
-  have := thin l hd v
-  omega
+  exact c (free l hd v)
 
 /-- After X, a first guard cannot block even with seven contacts. -/
-theorem guard (r : Rules B X) (many : 4 ≤ B.demands.card) (thin : Thin B)
+theorem guard (r : Rules B X) (many : 4 ≤ B.demands.card) (free : NoStar B)
     (a : Ready B K S) (far : 3 ≤ (K ∩ B.demands).card) (x : X ∉ K)
     (cap : B.room K S ≤ 7) (k : d ∈ K) (hd : d ∈ B.demands)
     (block : ¬ B.Clear d S) : False := by
@@ -248,21 +266,21 @@ theorem guard (r : Rules B X) (many : 4 ≤ B.demands.card) (thin : Thin B)
     intro l hl w
     exact mem_erase.mpr ⟨(mem_erase.mp hl).1,
       fresh (B := B) (J := K) (v := m) (by omega) _ l hl w⟩
-  exact replay r _ {t} _ _ m a' b (by simpa using P.ne) (by simp [j]) x'
-    (by intro y _ ny; simpa [Board.used] using thin y ny t)
+  exact replay r _ {t} _ _ m a' b (by simp [j]) x'
+    (fun y _ ny => free y ny t)
     cap' (by rw [B.insert_room _ out]; omega) fr
 
-theorem eight (r : Rules B X) (many : 4 ≤ B.demands.card) (thin : Thin B)
+theorem eight (r : Rules B X) (many : 4 ≤ B.demands.card) (free : NoStar B)
     (K : Finset L) (S : Finset V) (a : Ready B K S)
     (far : 3 ≤ (K ∩ B.demands).card) (x : X ∉ K) : 8 ≤ B.room K S := by
   by_contra! h
   obtain ⟨l,hl,b⟩ := B.block r.trap a.1 a.2.1 (card_pos.mp (by omega))
-  have nd : l ∉ B.demands := fun hd => guard r many thin a far x (by omega) hl hd b
+  have nd : l ∉ B.demands := fun hd => guard r many free a far x (by omega) hl hd b
   obtain ⟨w,o,u,i⟩ := r.short l nd (by rintro rfl; contradiction) S b
   have eq : K.erase l ∩ B.demands = K ∩ B.demands := by
     ext y
     by_cases e : y = l <;> simp [e,nd]
-  have z := eight r many thin (K.erase l) (insert w S)
+  have z := eight r many free (K.erase l) (insert w S)
     (nextReady a (subset_insert _ _) i (.inl nd)) (by rwa [eq])
     (fun m => x (mem_of_mem_erase m))
   rw [B.insert_room _ o] at z
@@ -517,7 +535,7 @@ theorem trials (a : Wait B X K S D) (hd : d ∈ B.demands)
 /-- Each middle with both spare slots live forces a live contact
 at its own tip. Distinct tips make the charges disjoint. -/
 theorem Trials.charge (A : Trials B d S D) (r : Rules B X) (many : 4 ≤ B.demands.card)
-    (thin : Thin B) (ex : Exact B) (hd : d ∈ B.demands) (k : d ∈ K)
+    (free : NoStar B) (ex : Exact B) (hd : d ∈ B.demands) (k : d ∈ K)
     (full : ∀ i ∈ A.safe, 2 ≤ ∑ l ∈ K.erase d, B.useAt l (A.q i)) :
     A.safe.card ≤ B.room (K.erase d) S := by
   have each (i) (hi : i ∈ A.safe) :
@@ -527,8 +545,8 @@ theorem Trials.charge (A : Trials B d S D) (r : Rules B X) (many : 4 ≤ B.deman
     obtain ⟨l,hl,n,c⟩ := nextBlock r a h
     have z := B.three c
     simp only [Board.used,sum_pair P.ne] at z
-    have := thin l n (A.u i)
-    have := thin l n (A.q i)
+    have atMid := gained (v := A.q i) (free l n (A.u i)) c
+    have atTip := gained (v := A.u i) (free l n (A.q i)) (by rwa [pair_comm])
     have := B.erase_at k (A.q i)
     have := full i hi
     have := P.mid
@@ -553,7 +571,7 @@ def Loaded (B : Board V L) (K : Finset L) (D : Finset V) : Prop :=
 
 /-- Two demands outside, still waiting. In the four-contact case
 one end of D already carries a retired middle. -/
-theorem second (r : Rules B X) (many : 4 ≤ B.demands.card) (thin : Thin B)
+theorem second (r : Rules B X) (many : 4 ≤ B.demands.card) (free : NoStar B)
     (a : Wait B X K S D) (cap : B.room K S ≤ 4)
     (eq : B.room K S = 4 → Exact B ∧ Loaded B K D) : False := by
   rcases drift r K S a with ⟨J,T,j,x,_,h⟩|⟨J,T,d,j,sub,_,h,k,hd,c⟩
@@ -606,14 +624,14 @@ theorem second (r : Rules B X) (many : 4 ≤ B.demands.card) (thin : Thin B)
   have := B.erase_at k (A.q i)
   have z : B.room K S = 4 := by omega
   have := one z
-  have := A.charge r many thin (eq z).1 hd k (fun y hy => by have := trial y hy; omega)
+  have := A.charge r many free (eq z).1 hd k (fun y hy => by have := trial y hy; omega)
   omega
 
-theorem first (r : Rules B X) (many : 4 ≤ B.demands.card) (thin : Thin B)
+theorem first (r : Rules B X) (many : 4 ≤ B.demands.card) (free : NoStar B)
     (a : Wait B X K S D) (far : 3 ≤ (K ∩ B.demands).card)
     (cap : B.room K S ≤ 5) (eq : B.room K S = 5 → Exact B) : False := by
   rcases drift r K S a with ⟨J,T,j,x,f,h⟩|⟨J,T,d,j,_,f,h,k,hd,c⟩
-  · have := eight r many thin J T j (by rwa [f]) x
+  · have := eight r many free J T j (by rwa [f]) x
     have := a.total
     omega
   obtain ⟨A⟩ := trials j hd k c
@@ -649,7 +667,7 @@ theorem first (r : Rules B X) (many : 4 ≤ B.demands.card) (thin : Thin B)
     have := B.erase_at k (A.q i)
     have := (A.path i).mid
     by_contra no
-    apply second r many thin b (by rw [B.insert_room _ o]; omega)
+    apply second r many free b (by rw [B.insert_room _ o]; omega)
     intro z
     rw [B.insert_room _ o] at z
     have p : 0 < A.hit.card := by omega
@@ -666,7 +684,7 @@ theorem first (r : Rules B X) (many : 4 ≤ B.demands.card) (thin : Thin B)
   have := (A.path i).mid
   have := B.degree_le J (A.q i)
   have := B.erase_at k (A.q i)
-  have := A.charge r many thin (eq (by omega)) hd k (fun y hy => by
+  have := A.charge r many free (eq (by omega)) hd k (fun y hy => by
     have := (trial y hy).1
     omega)
   omega
@@ -745,7 +763,7 @@ theorem splitPort (dbl : Double B X) (c : ¬ B.Clear X S) (low : B.used X S ≤ 
     · subst q
       exact ⟨z,st (mem_insert_of_mem hz),ne.symm,a⟩
 
-theorem cross (r : Rules B X) (many : 4 ≤ B.demands.card) (thin : Thin B)
+theorem cross (r : Rules B X) (many : 4 ≤ B.demands.card) (free : NoStar B)
     (dbl : Double B X) (a : Ready B K S) (far : 3 ≤ (K ∩ B.demands).card)
     (cap : B.room K S ≤ 5) (eq : B.room K S = 5 → Exact B) : False := by
   obtain ⟨J,T,j,f,x,c,h⟩ := reach r _ _ a far cap
@@ -760,7 +778,7 @@ theorem cross (r : Rules B X) (many : 4 ≤ B.demands.card) (thin : Thin B)
   have := B.degree_le J w
   by_cases m : w ∈ D
   · rw [show insert w T ∪ D = T ∪ D by ext v; simp; grind] at on
-    have z := eight r many thin _ _ (nextReady j subset_union_left on (.inl r.bg)) far' out
+    have z := eight r many free _ _ (nextReady j subset_union_left on (.inl r.bg)) far' out
     rw [merge dis] at z
     obtain ⟨y,hy⟩ := card_eq_one.mp
       (show (D.erase w).card = 1 by have := card_erase_add_one m; omega)
@@ -785,20 +803,20 @@ theorem cross (r : Rules B X) (many : 4 ≤ B.demands.card) (thin : Thin B)
     exact ⟨p,fun v hv => mem_insert_of_mem (hp v hv)⟩
   have waiting : Wait B X (J.erase X) (insert w T) D :=
     ⟨ready,out,sz,by simp [m,dis],ed,off,on⟩
-  exact first r many thin waiting far' (by rw [B.insert_room _ o]; omega)
+  exact first r many free waiting far' (by rw [B.insert_room _ o]; omega)
     (fun z => eq (by rw [B.insert_room _ o] at z; omega))
 
-theorem impossible (r : Rules B X) (many : 4 ≤ B.demands.card) (thin : Thin B)
+theorem impossible (r : Rules B X) (many : 4 ≤ B.demands.card) (free : NoStar B)
     (dbl : Double B X) : False := by
   have ex : Exact B := by
     intro d hd p m t P
     obtain ⟨a,f,h,_⟩ := start many hd P
     by_contra bad
-    exact cross r many thin dbl a f h (fun e => (bad e).elim)
+    exact cross r many free dbl a f h (fun e => (bad e).elim)
   obtain ⟨d,hd⟩ := card_pos.mp (show 0 < B.demands.card by omega)
   obtain ⟨m,t,P⟩ := path hd 0
   obtain ⟨a,f,h,_⟩ := start many hd P
-  exact cross r many thin dbl a f h (fun _ => ex)
+  exact cross r many free dbl a f h (fun _ => ex)
 
 /-- Background marks come from loopless edges. -/
 def Paired (B : Board V L) : Prop :=
@@ -826,7 +844,7 @@ survive full. In particular choose z = 1 when the palettes of the
 two full extras are {0} and {1,2} and Z mixes 0 and 1. -/
 theorem target (D : Scene V L) (z : C) (X : L)
     (unique : ∀ l, D.Extra l → ¬ D.palette l z → l = X)
-    (dbl : Double (D.board z) X) (thin : Thin (D.board z)) (paired : Paired (D.board z))
+    (dbl : Double (D.board z) X) (free : NoStar (D.board z)) (paired : Paired (D.board z))
     (five : (D.board z).Trapped → Five (D.board z)) :
     ∃ K S, (D.board z).Separates K S := by
   by_contra! trap
@@ -842,7 +860,7 @@ theorem target (D : Scene V L) (z : C) (X : L)
   push Not at all
   obtain ⟨l,nd,hard⟩ := all
   have bg : X ∉ (D.board z).demands := full l nd hard ▸ nd
-  refine impossible ⟨trap,five trap,bg,?_⟩ (D.many z) thin dbl
+  refine impossible ⟨trap,five trap,bg,?_⟩ (D.many z) free dbl
   intro k nk ne S c
   exact shortStep paired nk (by by_contra h; exact ne (full k nk h)) c
 
