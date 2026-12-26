@@ -3535,8 +3535,8 @@
    "proofs/book/BookAudit.lean",
    "proofs/book/check.sh"
   ],
-  "source": "Konigsberg workflow 'check book proof (second Lean proof of BK)', run 51367052048, 2026-12-23, bkdb commit 888c8cd: 123 book modules compiled with our own commands, no error, no sorry; our own statement file gives axioms [propext, Classical.choice, Quot.sound].",
-  "notes": "Written by the other contributor; not read by us. Size from the import graph: 123 + 288 files, 48,946 lines, against 610 files and 62,861 lines for the first proof. No workflow in this repository rebuilds proofs/book on later pushes, so the check holds for commit 888c8cd only."
+  "source": "Konigsberg workflow 'check book proof (second Lean proof of BK)', run 51367052048, 2026-12-23, bkdb commit 888c8cd: 123 book modules compiled with our own commands, no error, no sorry; our own statement file gives axioms [propext, Classical.choice, Quot.sound]. Re-checked after the revision of 2026-12-25: run 51875865574 at bkdb commit 2748e59, same result.",
+  "notes": "Written by the other contributor; not read by us. Size from the import graph: 123 + 288 files, 48,946 lines, against 610 files and 62,861 lines for the first proof. No workflow in this repository rebuilds proofs/book on later pushes, so each check holds for its commit only (888c8cd, 2748e59)."
  },
  {
   "slug": "book-density-cut",
