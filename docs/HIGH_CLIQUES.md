@@ -125,6 +125,16 @@ remain. The note also repairs the continuing-edge cases in the
 earlier proofs. The graph argument uses the projection tests.
 Lean checks local implications and counts given their inputs.
 
+[The two ends of the last singleton](TRIANGLE_FIFTH.md) rules
+out the five-use selector at every order in the resulting model.
+Every extra charge needs one end of the same edge. A double
+charge at one end forces two free background contacts at the
+other. This leaves **114 retained rows** as the only possibility
+at 58 triangles. All 19 selectors are saturated. Four are full
+extras, at most two of them mixed. Lean checks the local bounds
+and numerical deductions from the stated data. The argument
+also uses the extended projection tests.
+
 ## 1. The class and the operation
 
 Let 𝒞 be the class of 5-critical graphs of maximum degree 5 in which the vertices of degree 5 (the *highs*)

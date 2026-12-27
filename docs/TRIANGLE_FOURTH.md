@@ -14,7 +14,8 @@ occupied by one of its clients. That end cannot also pay for a
 client of $Z$ or for a second receipt on an ordinary projection.
 
 This excludes **112 retained rows** in the independent selector
-case. At 58 triangles the cases of 113 and 114 rows remain.
+case. [The five-use argument](TRIANGLE_FIFTH.md) now leaves
+only 114 rows at 58 triangles.
 
 ## 1. The bill
 

@@ -58,12 +58,12 @@ def private_slots(ports, clients, data):
     assert found
 
 
-def generate():
+def generate(broad=False):
     rows = {name:set() for name in ['goodCuts','pairs','triples']}
     tally = Counter()
-    for strict in (False,True):
+    for strict in ((False,) if broad else (False,True)):
         for paths in shapes(strict):
-            for size in ([2,3] if strict else [2]):
+            for size in ([2,3] if strict or broad else [2]):
                 for group in combinations_with_replacement(candidates(paths),size):
                     if not fits(paths,tuple(p[:4] for p in group)):
                         continue
@@ -80,12 +80,12 @@ def generate():
                     assert outcome in ('short','overlap')
                     if outcome == 'overlap':
                         assert overlap_covers(data, clients)
-                    if not strict:
+                    if not strict and not broad:
                         rows['goodCuts'].add(data)
                         tally['good '+outcome] += 1
                         continue
                     rows['pairs' if size == 2 else 'triples'].add(data)
-                    if all(a != b for a,b,m,t in paths):
+                    if strict and all(a != b for a,b,m,t in paths):
                         assert any(sum(r) < 3 for r in residual(data))
                     if outcome == 'overlap':
                         assert size == 2
@@ -108,6 +108,12 @@ def generate():
 
 if __name__ == '__main__':
     data = generate()
+    if '--broad' in sys.argv:
+        extended = generate(broad=True)
+        assert extended['pairs'] == data['goodCuts']
+        print('Broad pairs and triples:', len(extended['pairs']), len(extended['triples']),
+              file=sys.stderr)
+        data = {'moreTriples': extended['triples'] - data['triples']}
     if '--lean' in sys.argv:
         for name, group in data.items():
             print('def '+name+' : List Cut := [')
