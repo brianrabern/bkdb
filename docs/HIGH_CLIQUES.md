@@ -1,10 +1,23 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/669f314f7bd7ece6d409d27e91977da49adf4379/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/8b363acaffea00ccd490d13f79299fce3fa28a3e/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Three mixed stationary rows
+
+[Turning connected groups of agreeing ends](https://github.com/brianrabern/bkdb/blob/8b363acaffea00ccd490d13f79299fce3fa28a3e/docs/TRIANGLE_GROUPS.md)
+proves repair at every finite order with one marked terminal,
+and with three marked terminals when the three agreeing pairs
+form a connected graph. With two marked terminals the owner
+tree has at most four vertices. That case and the disconnected
+three-terminal case remain open.
+
+Lean checks the [group turn and incidence census](https://github.com/brianrabern/bkdb/blob/8b363acaffea00ccd490d13f79299fce3fa28a3e/proofs/bk9-core/TripleGroups.lean)
+and [local exchanges and forest bounds](https://github.com/brianrabern/bkdb/blob/8b363acaffea00ccd490d13f79299fce3fa28a3e/proofs/bk9-core/TripleCluster.lean)
+on normalized data. The reduction to those data is a paper argument.
 
 ### Two mixed stationary rows
 
