@@ -7,16 +7,20 @@ from collections import deque
 from random import Random
 
 
-def validate(rows):
-    m = len(rows) // 2
-    assert len(rows) == 2*m and m >= 4
+def validate(rows, m=None):
+    regular = m is None
+    if regular:
+        m = len(rows) // 2
+        assert len(rows) == 2*m and m >= 4
     uses = [[0]*4 for _ in range(m)]
     for row in rows:
         assert len(row) == len({i for i, p in row}) == 4
         for i, p in row:
             assert 0 <= i < m and 0 <= p < 4
             uses[i][p] += 1
-    assert uses == [[2]*4 for _ in range(m)]
+    assert all(k <= 2 for group in uses for k in group)
+    if regular:
+        assert uses == [[2]*4 for _ in range(m)]
     return m
 
 
@@ -141,9 +145,9 @@ def solve(A, rhs, indices):
     return x
 
 
-def paint(rows):
+def paint(rows, m=None):
     """Try the displayed port labeling. A failure here is not a disproof."""
-    m = validate(rows)
+    m = validate(rows, m)
     T, _ = matrices(rows, m)
     W = [T[x] | sum((p & 1) << (i+m) for i, p in row)
          for x, row in enumerate(rows)]
@@ -197,6 +201,22 @@ def rearrange(rows):
     if direct is not None:
         return direct, None
     m = validate(rows)
+    selected, obstruction = max_pack(rows, m)
+    if obstruction is not None:
+        return None, obstruction
+    # Switch the two coordinates where the high-bit column was chosen.
+    swap = {i for i, k in selected if k == 0}
+    relabeled = [[(i, 2*(p & 1)+(p >> 1) if i in swap else p) for i, p in row]
+                 for row in rows]
+    high, low = paint(relabeled)
+    for i in swap:
+        high[i][1], high[i][2] = high[i][2], high[i][1]
+    assert all(low[x] != high[i][p] for x, row in enumerate(rows) for i, p in row)
+    return (high, low), None
+
+
+def max_pack(rows, m):
+    """Return the selected columns even on failure, for parity repair."""
     T, B = matrices(rows, m)
 
     def oracle(columns):
@@ -238,17 +258,9 @@ def rearrange(rows):
             value, X = oracle({(i, k) for i in J for k in range(2)})
             assert value + m - len(J) == reached < len(rows)
             assert X is not None
-            return None, (sorted(X), sorted(J))
+            return selected, (sorted(X), sorted(J))
 
-    # Switch the two coordinates where the high-bit column was chosen.
-    swap = {i for i, k in selected if k == 0}
-    relabeled = [[(i, 2*(p & 1)+(p >> 1) if i in swap else p) for i, p in row]
-                 for row in rows]
-    high, low = paint(relabeled)
-    for i in swap:
-        high[i][1], high[i][2] = high[i][2], high[i][1]
-    assert all(low[x] != high[i][p] for x, row in enumerate(rows) for i, p in row)
-    return (high, low), None
+    return selected, None
 
 
 def cyclic(m):

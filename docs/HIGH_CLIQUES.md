@@ -4,6 +4,20 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**Repeated colors.** [The pair and rank arguments](PAIR_RANK.md)
+rule out rank two for a maximum shortfall in a reduced counterexample.
+At any rank, no violating set can pair its cliques so that each low
+sees two complete pairs. A stronger test adds the option of forcing
+equal colors by translating cliques while preserving both parities.
+Lean checks [the pair calculations](../proofs/bk9-core/PairCover.lean),
+[the pivot count and adaptive coloring](../proofs/bk9-core/PairRank.lean)
+and [the translations](../proofs/bk9-core/ParityShift.lean).
+The graph reductions and matrix arguments remain partly on paper.
+[The repair script](../research/blockers/pair_rank.py) and
+[the translation solver](../research/blockers/parity_shift.py)
+check their output colorings. Unpaired witnesses of rank at least
+three remain open.
+
 **Two bits at every order.** [A binary rank criterion](TWO_BITS.md)
 gives a sufficient condition for independent lows and four-cliques
 of highs. A counterexample must contain a set of lows with
