@@ -1,14 +1,31 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/990de1b28ac66888ff8ab7eb35a3db008cea72df/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/5144a6f6ab311b9fce6c035043a6306f0fdc4b7f/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
 
+### Stationary third entries
+
+[How many turns must the stationary rows forbid?](https://github.com/brianrabern/bkdb/blob/5144a6f6ab311b9fce6c035043a6306f0fdc4b7f/docs/TRIANGLE_BOUNDARY.md)
+extends the forest argument below. Allow rows entirely on stationary
+triangles. Let $k$ count those using two colors. Each marks the two
+triangles whose entries agree. Let $t$ count how many of the three
+terminals of the rainbow row receive a mark.
+
+A trap requires **$t\le k$ and $k+t\ge4$**. One mixed stationary
+row never suffices. With two, a trap would need exactly two marked
+terminals. Monochromatic stationary rows are unrestricted.
+
+[TripleBoundary.lean](https://github.com/brianrabern/bkdb/blob/5144a6f6ab311b9fce6c035043a6306f0fdc4b7f/proofs/bk9-core/TripleBoundary.lean)
+checks local color choices, counts and the equality argument on
+normalized data. Deriving those data from the triangle system and
+assembling the exchanges remain paper arguments.
+
 ### Independent selectors at every finite order
 
-[Returning along a branch](https://github.com/brianrabern/bkdb/blob/990de1b28ac66888ff8ab7eb35a3db008cea72df/docs/TRIANGLE_RETURN.md)
+[Returning along a branch](https://github.com/brianrabern/bkdb/blob/5144a6f6ab311b9fce6c035043a6306f0fdc4b7f/docs/TRIANGLE_RETURN.md)
 proves that component exchanges can repair a single rainbow row
 whenever every retained row has an agreeing stationary pair and
 an independent selector. The two-use bound includes the rainbow
@@ -21,12 +38,11 @@ edge, or only doubled edges arrive. There a failed exchange either
 extends the forest or gives a way to return to a root. The key
 move is to turn an earlier selector together with its owner.
 
-[TripleReturn.lean](https://github.com/brianrabern/bkdb/blob/990de1b28ac66888ff8ab7eb35a3db008cea72df/proofs/bk9-core/TripleReturn.lean)
+[TripleReturn.lean](https://github.com/brianrabern/bkdb/blob/5144a6f6ab311b9fce6c035043a6306f0fdc4b7f/proofs/bk9-core/TripleReturn.lean)
 checks the forest count, local color choices, iteration on normalized
 stages and the timing of simultaneous turns. Translating the original
 system into these stages and assembling the certificates into a repair
-remain paper arguments. Rows with stationary third entries are outside
-this result.
+remain paper arguments.
 
 ## 1. The class and the operation
 
