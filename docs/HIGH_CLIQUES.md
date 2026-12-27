@@ -1,16 +1,32 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/b9e3e67da55d64ad3c48c3326b422c58d57de9c2/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/69fae05b4f572e88ffa2939e19b80c7d99eaf696/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
 
+### Reopening fourth-color choices
+
+[The new exchange argument](https://github.com/brianrabern/bkdb/blob/69fae05b4f572e88ffa2939e19b80c7d99eaf696/docs/TRIANGLE_REOPEN.md)
+proves the independent-low, four-clique case through 55 cliques.
+A counterexample would need **at least 56 cliques and 336 vertices**.
+
+We can change several earlier fourth-color choices simultaneously.
+To reopen a fixed choice, first minimize the number of cliques
+where all four ports are allowed. This permits a switch that
+enlarges the cover. At equality we can restore the old cover size,
+forcing more distinct outside neighbors than there are lows left.
+
+Lean checks [the simultaneous exchanges](https://github.com/brianrabern/bkdb/blob/69fae05b4f572e88ffa2939e19b80c7d99eaf696/proofs/bk9-core/TripleReopen.lean)
+and [the cover count and equality lemmas](https://github.com/brianrabern/bkdb/blob/69fae05b4f572e88ffa2939e19b80c7d99eaf696/proofs/bk9-core/TripleFixed.lean).
+The graph reductions and some counting remain on paper. The bound
+uses four-critical density and earlier finite checks.
+
 ### Counting the fourth-color choices together
 
 [The cumulative bound](https://github.com/brianrabern/bkdb/blob/b9e3e67da55d64ad3c48c3326b422c58d57de9c2/docs/TRIANGLE_LEDGER.md)
-raises the minimum counterexample in the independent-low, four-clique
-case to **33 cliques and 198 vertices**. At every order, if no pair of
+gave the previous minimum of **33 cliques and 198 vertices**. At every order, if no pair of
 rows can lower the Hall deficiency $D$, previously chosen cliques
 must still meet the obstruction in at least $6D$ contacts.
 
