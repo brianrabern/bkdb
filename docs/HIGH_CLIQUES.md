@@ -4,8 +4,20 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**Reopening fourth-color choices.** [The exchange argument](TRIANGLE_REOPEN.md)
+raises the minimum for independent lows and four-cliques of highs to
+**56 cliques and 336 vertices**. Several earlier marks can be changed
+at once. Minimizing the number of cliques with four allowed ports
+lets us change even a fixed mark at the cost of enlarging the cover.
+At equality we can drop both old ends and stay optimal, which
+forces too many distinct neighbors outside the cover.
+Lean checks [the Hall exchanges](../proofs/bk9-core/TripleReopen.lean)
+and [the cover count](../proofs/bk9-core/TripleFixed.lean) on finite
+data. The proof also uses graph arguments on paper, four-critical
+density and earlier finite checks. The all-orders case remains open.
+
 **Cumulative cost.** [Counting the fourth-color choices together](TRIANGLE_LEDGER.md)
-raises the bound for independent lows and four-cliques of highs to
+gave the previous minimum of
 **33 cliques and 198 vertices**. At a stop with Hall deficiency $D$,
 previously chosen cliques must still have at least $6D$ contacts
 in the obstruction. The proof also rules out equality in the
