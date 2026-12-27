@@ -1,36 +1,32 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/de291c531e8bce040e5a42be969ea1b62d145f18/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/dd52f345b1d3fb5d77590575dda2cd02ee49744a/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
 
 ### Progress on independent selectors
 
-[A selector visible on one board](https://github.com/brianrabern/bkdb/blob/de291c531e8bce040e5a42be969ea1b62d145f18/docs/TRIANGLE_ISOLATED.md)
-rules out the remaining three-use selector at 57 triangles. Its
-three ports use two colors. Erasing either color leaves an empty
-port, so only the third board needs a new argument.
+A trap with **independent selectors** needs at least **113 retained
+rows and 58 triangles**. At 58 triangles this leaves 39 stationary
+triangles, 19 selectors and either 113 or 114 rows.
 
-The [previous bound](https://github.com/brianrabern/bkdb/blob/de291c531e8bce040e5a42be969ea1b62d145f18/docs/TRIANGLE_STARS.md) leaves three
-full monochromatic extras, one of each color. The two boards
-where the short selector disappears can account for twelve
-charges together. On the third board the full extras can take
-four each and the short selector at most three. This gives 23
-where at least 24 are required. A star on the short selector
-is handled separately by contracting its minority-color edge.
+After the [three-use case](https://github.com/brianrabern/bkdb/blob/dd52f345b1d3fb5d77590575dda2cd02ee49744a/docs/TRIANGLE_ISOLATED.md),
+[What a fourth charge costs](https://github.com/brianrabern/bkdb/blob/dd52f345b1d3fb5d77590575dda2cd02ee49744a/docs/TRIANGLE_FOURTH.md)
+rules out the four-use selector with port sizes 2,1,1 at every
+order in the resulting three-board model. The key case requires
+both full labels on the exceptional board to receive four charges.
+Each fourth charge costs the short selector a different edge end.
+Six ends remain, and its other obligations need at least seven.
+The note treats stars separately and corrects the earlier argument
+for ports whose second edge continues the first.
 
-A trap with **independent selectors** therefore needs **at least
-112 retained rows and 58 triangles**. This bound concerns only
-the exchange problem in that special case.
-
-[TripleIsolated](https://github.com/brianrabern/bkdb/blob/de291c531e8bce040e5a42be969ea1b62d145f18/proofs/bk9-core/TripleIsolated.lean)
-checks the new local cut arguments from the marked-board data
-and the counting deductions. The graph reductions and construction
-of those data remain on paper. The full bound also uses the
-[monochromatic bound](https://github.com/brianrabern/bkdb/blob/de291c531e8bce040e5a42be969ea1b62d145f18/docs/TRIANGLE_FOUR.md)
-and earlier local projection tests.
+[TripleIsolated](https://github.com/brianrabern/bkdb/blob/dd52f345b1d3fb5d77590575dda2cd02ee49744a/proofs/bk9-core/TripleIsolated.lean)
+and [TripleFourth](https://github.com/brianrabern/bkdb/blob/dd52f345b1d3fb5d77590575dda2cd02ee49744a/proofs/bk9-core/TripleFourth.lean)
+check local cut arguments and counts given the marked-board data.
+The bound also uses the [projection tests](https://github.com/brianrabern/bkdb/blob/dd52f345b1d3fb5d77590575dda2cd02ee49744a/docs/TRIANGLE_MIXED.md)
+and paper arguments constructing the data and reducing the graph.
 
 ## 1. The class and the operation
 
