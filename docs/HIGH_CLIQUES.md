@@ -4,6 +4,18 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**Two bits at every order.** [A binary rank criterion](TWO_BITS.md)
+gives a sufficient condition for independent lows and four-cliques
+of highs. A counterexample must contain a set of lows with
+$2|X|\ge 3r(X)+b(X)+2$ even after removing duplicate lows and
+groups of six or more lows seeing the same four cliques.
+[Lean checks the representative theorem](../proofs/bk9-core/RankChoice.lean)
+and [the coloring construction and finite estimates](../proofs/bk9-core/TwoBit.lean).
+The matrix argument and the probabilistic extension are on paper.
+[The constructive test](../research/blockers/two_bits.py) returns
+a coloring or a rank obstruction. The latter can occur in colorable
+graphs. The unrestricted case remains open.
+
 **Reopening fourth-color choices.** [The exchange argument](TRIANGLE_REOPEN.md)
 raises the minimum for independent lows and four-cliques of highs to
 **56 cliques and 336 vertices**. Several earlier marks can be changed
