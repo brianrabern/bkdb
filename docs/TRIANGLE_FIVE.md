@@ -155,16 +155,18 @@ Here are further restrictions at equality.
   board. In the third the three-color label must have a star on
   each of the two candidate boards of §2.
 
-These are necessary conditions only. The 55-triangle case and
-Conjecture 12.1 remain open.
+**Update.** [Two full labels on every board](TRIANGLE_STARS.md)
+excludes these three families and raises the bound to 57 triangles.
+Conjecture 12.1 remains open.
 
 ## 4. Verification boundary
 
 [TripleReplay.lean](../proofs/bk9-core/TripleReplay.lean) proves
-the marked path-board argument under the weaker condition
-`NoStar` (every background label clears each singleton).
+the marked path-board argument used here under `NoStar`
+(every background label clears each singleton). The later
+version needs only `ShortFree`, which follows by `NoStar.short`.
 `Thin.noStar` recovers the old hypothesis as a sufficient condition.
-`Five` is still a hypothesis. Its graph proof, including the
+The five-contact lemma is an input here. Its graph proof, including the
 three-trial change in §1, and the reduction of splits are on paper.
 
 [TripleFive.lean](../proofs/bk9-core/TripleFive.lean) checks the

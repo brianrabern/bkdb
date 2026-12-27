@@ -92,7 +92,20 @@ two-incidence condition to the absence of a background label
 meeting a vertex on all three ports. This excludes the remaining
 five-use selector and raises the count to **108 retained rows**.
 At 55 triangles all selectors must be full. Section 3 of the note
-lists the remaining palettes. The conjecture is open.
+lists three remaining palette families.
+
+[Two full labels on every board](TRIANGLE_STARS.md) rules out
+all three families at once. A single full background label can
+have stars anywhere. At a tip reached through another retired
+label the star and a live guard would need five incidences.
+Thus each target needs two full extras omitting it. Three full
+extras would have to be monochromatic, one of each color.
+Using the earlier monochromatic bound gives **111 retained rows
+and 57 triangles** in the independent selector case. At equality
+a further selector has three uses of two colors. The path argument
+is checked in Lean given the five-contact lemma with no full
+background live. The graph reductions and full bound are argued.
+The conjecture is open.
 
 ## 1. The class and the operation
 

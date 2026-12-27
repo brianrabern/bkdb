@@ -70,7 +70,7 @@ structure Test (B : Board V L) (X z : L) (star : V → Prop) : Prop where
 theorem Test.forced {B : Board V L} {X z : L} {star : V → Prop}
     (h : Test B X z star) : ∃ v, star v := by
   by_contra! none
-  refine TripleReplay.impossible h.rules h.many (noStar h.others ?_) h.dbl
+  refine TripleReplay.impossible h.rules h.many (noStar h.others ?_).short h.dbl
   intro v
   by_contra! all
   exact none v (h.support v (fun p => Nat.pos_of_ne_zero (all p)))

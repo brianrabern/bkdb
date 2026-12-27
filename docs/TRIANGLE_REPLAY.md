@@ -333,9 +333,10 @@ hypothesis `Five` under a trap. Its proof in §1 is on paper.
 The translation to marked path boards,
 exclusion of split guards, star contraction, target choice,
 and terminal reduction are also on paper. In the strengthened version `Thin`
-records the two-contact consequence of monochromaticity. The proof now accepts
-`NoStar`, which follows from `Thin`. We do not infer `Five` in Lean
-from either condition alone.
+records the two-contact consequence of monochromaticity. The later
+[star argument](TRIANGLE_STARS.md) needs only `ShortFree`, which follows
+from `NoStar` and hence from `Thin`. It uses the weaker `Staged`
+version of `Five` and proves the case with the full label live.
 
     cd proofs/bk9-core
     lake env bash -c '
