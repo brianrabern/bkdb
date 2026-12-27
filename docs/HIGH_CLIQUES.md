@@ -1,10 +1,27 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/7f458599029f860659c0ff70cfbb1a0c44605cc6/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/187aee7aa8d2bb610ec7bf6e7b3f7a99832b91af/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Repeated colors and the rank-two obstruction
+
+[The new proof](https://github.com/brianrabern/bkdb/blob/187aee7aa8d2bb610ec7bf6e7b3f7a99832b91af/docs/PAIR_RANK.md)
+excludes a maximum rank-test shortfall of incidence rank two in a
+reduced counterexample. It also rules out paired supports at every
+rank. The stronger test lets us force a pair of equal colors while
+preserving both coordinate parities at every low.
+
+Lean checks [the local extensions](https://github.com/brianrabern/bkdb/blob/187aee7aa8d2bb610ec7bf6e7b3f7a99832b91af/proofs/bk9-core/PairCover.lean),
+[the pivot argument and twin repair](https://github.com/brianrabern/bkdb/blob/187aee7aa8d2bb610ec7bf6e7b3f7a99832b91af/proofs/bk9-core/PairRank.lean)
+and [the simultaneous translations](https://github.com/brianrabern/bkdb/blob/187aee7aa8d2bb610ec7bf6e7b3f7a99832b91af/proofs/bk9-core/ParityShift.lean).
+The graph reductions and matrix arguments remain partly on paper.
+The [repair script](https://github.com/brianrabern/bkdb/blob/187aee7aa8d2bb610ec7bf6e7b3f7a99832b91af/research/blockers/pair_rank.py)
+and [translation solver](https://github.com/brianrabern/bkdb/blob/187aee7aa8d2bb610ec7bf6e7b3f7a99832b91af/research/blockers/parity_shift.py)
+verify their output colorings. The general case with unpaired
+supports of rank at least three remains open.
 
 ### Two bits at every order
 
