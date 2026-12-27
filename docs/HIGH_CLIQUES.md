@@ -1,10 +1,27 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/69fae05b4f572e88ffa2939e19b80c7d99eaf696/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/7f458599029f860659c0ff70cfbb1a0c44605cc6/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Two bits at every order
+
+[The binary rank test](https://github.com/brianrabern/bkdb/blob/7f458599029f860659c0ff70cfbb1a0c44605cc6/docs/TWO_BITS.md)
+gives a sufficient condition for four-colorability in the independent-low,
+four-clique case. It splits the lows between two linear systems. An
+extension lemma removes six or more lows seeing the same four cliques.
+Any counterexample must still violate the rank test after these reductions.
+
+[The solver](https://github.com/brianrabern/bkdb/blob/7f458599029f860659c0ff70cfbb1a0c44605cc6/research/blockers/two_bits.py)
+constructs colorings and reports rank obstructions. A rank obstruction
+can occur in a colorable graph, as the six-clique example illustrates.
+
+Lean checks [the representative theorem and selection steps](https://github.com/brianrabern/bkdb/blob/7f458599029f860659c0ff70cfbb1a0c44605cc6/proofs/bk9-core/RankChoice.lean)
+and [the coloring construction and local estimates](https://github.com/brianrabern/bkdb/blob/7f458599029f860659c0ff70cfbb1a0c44605cc6/proofs/bk9-core/TwoBit.lean).
+The matrix interpretation, determinant argument and probabilistic
+extension remain on paper.
 
 ### Reopening fourth-color choices
 
