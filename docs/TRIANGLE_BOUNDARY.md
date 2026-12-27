@@ -40,7 +40,8 @@ order, with arbitrarily many monochromatic stationary rows.
 * Three mixed stationary rows with no terminal among their agreeing ends.
 
 With just two mixed rows, a trap would therefore have exactly two
-marked terminals. The theorem extends [the independent selector argument](TRIANGLE_RETURN.md).
+marked terminals. [Turning the agreeing ends together](TRIANGLE_TWO_ROWS.md)
+excludes that remaining case. The theorem here extends [the independent selector argument](TRIANGLE_RETURN.md).
 It leaves open both the general triangle problem and Conjecture 12.1.
 
 ## 1. Count internal edges, not all the owners

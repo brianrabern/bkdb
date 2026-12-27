@@ -4,6 +4,15 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**Two mixed rows, all finite orders.** [Turning the agreeing ends
+together](TRIANGLE_TWO_ROWS.md) closes the case of two mixed stationary
+rows marking exactly two terminals. A trap now requires at least
+three mixed stationary rows. A sharper count leaves only the root,
+and two failed single turns force a joint turn.
+[Lean](../proofs/bk9-core/TripleTwoRows.lean) checks the local
+restrictions, the count on normalized data and the final exchanges.
+The reduction to those data remains a paper argument.
+
 **Stationary third entries.** [How many turns must the stationary
 rows forbid?](TRIANGLE_BOUNDARY.md) extends the forest argument.
 Let $k$ count mixed stationary rows and $t$ the terminals among their
