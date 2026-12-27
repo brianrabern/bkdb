@@ -1,33 +1,29 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/7f4bba7055b325efdda63fed751f602125a24f3c/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/999b03f18f49946a9dcea7ea5a2b5b03c2358f79/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
 
 ### Progress on independent selectors
 
-A trap with **independent selectors** needs at least **114 retained
-rows and 58 triangles**. At 58 triangles every selector must use
-all six slots. There are 39 stationary triangles, 19 selectors and
-38 retained pairs of each color. Four selectors are full extras,
-at most two of them mixed.
+A trap with **independent selectors** needs at least **252 retained
+rows and 127 triangles**. This rules out the saturated 58-triangle case.
 
-[The two ends of the last singleton](https://github.com/brianrabern/bkdb/blob/7f4bba7055b325efdda63fed751f602125a24f3c/docs/TRIANGLE_FIFTH.md)
-rules out the five-use selector at every order in the resulting
-three-board model. It sharpens the [fourth-charge argument](https://github.com/brianrabern/bkdb/blob/7f4bba7055b325efdda63fed751f602125a24f3c/docs/TRIANGLE_FOURTH.md).
-Every extra charge needs an end of the same edge. When one end
-pays twice, a cut forces two background contacts at the other
-end, preventing it from paying twice too. Across the three boards
-the count gives at most 23 charges where at least 24 are needed.
+[Change the fixed color at the neighbor](https://github.com/brianrabern/bkdb/blob/999b03f18f49946a9dcea7ea5a2b5b03c2358f79/docs/TRIANGLE_CASCADE.md)
+tries two ways to exchange colors on the original rows. If both fail, each of the
+twelve doubled terminal rows leads to a new guard with five edges
+in all three colors. If two neighbors share a guard, at least
+four edges join them. Two fill one port, allowing a simultaneous exchange.
+Thus twelve different three-color selectors are needed beyond the
+terminal guards. Four full extras cannot suffice at any order.
 
-[TripleFifth.lean](https://github.com/brianrabern/bkdb/blob/7f4bba7055b325efdda63fed751f602125a24f3c/proofs/bk9-core/TripleFifth.lean)
-checks the local cut and counting implications and the extended
-[projection tests](https://github.com/brianrabern/bkdb/blob/7f4bba7055b325efdda63fed751f602125a24f3c/research/blockers/channel_mixed.py)
-on the supplied masks. The bound also uses paper arguments for
-the graph reductions, construction of the local data and
-completeness of the enumeration.
+[TripleCascade.lean](https://github.com/brianrabern/bkdb/blob/999b03f18f49946a9dcea7ea5a2b5b03c2358f79/proofs/bk9-core/TripleCascade.lean)
+checks the exchange and distinctness arguments on normalized row
+data and the arithmetic of the bound. Passing from a trapped coloring
+to the local tests and combining two rounds of demand deletion with
+the earlier omission bound are paper arguments.
 
 ## 1. The class and the operation
 
