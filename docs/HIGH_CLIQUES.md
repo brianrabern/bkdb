@@ -1,10 +1,29 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/187aee7aa8d2bb610ec7bf6e7b3f7a99832b91af/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/69f52740fc400740098672d54037d488654300af/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Saving a color at many vertices
+
+[The argument](https://github.com/brianrabern/bkdb/blob/69f52740fc400740098672d54037d488654300af/docs/SPARE.md)
+extends the two-neighbor step in Brooks' theorem to many last vertices.
+For independent lows and high four-cliques it gives a forest test and
+an obstruction with at most two unused internal edge ends.
+A second argument colors every instance where lows can be grouped
+by the four cliques and the pairs of ports they read, with each clique
+serving at most two groups. The original two-bit rank test can fall
+arbitrarily far short on this family. The unrestricted case is open.
+
+Lean checks [the simultaneous choices](https://github.com/brianrabern/bkdb/blob/69f52740fc400740098672d54037d488654300af/proofs/bk9-core/Spare.lean),
+[the Brooks step](https://github.com/brianrabern/bkdb/blob/69f52740fc400740098672d54037d488654300af/proofs/bk9-core/SpareBrooks.lean),
+[the test and obstruction](https://github.com/brianrabern/bkdb/blob/69f52740fc400740098672d54037d488654300af/proofs/bk9-core/SpareFour.lean),
+[the local exchanges](https://github.com/brianrabern/bkdb/blob/69f52740fc400740098672d54037d488654300af/proofs/bk9-core/SpareExchange.lean)
+and [the grouped case](https://github.com/brianrabern/bkdb/blob/69f52740fc400740098672d54037d488654300af/proofs/bk9-core/SpareGroups.lean).
+The global exchange argument is partly on paper.
+[The examples](https://github.com/brianrabern/bkdb/blob/69f52740fc400740098672d54037d488654300af/research/blockers/spare.py) check both constructions.
 
 ### Repeated colors and the rank-two obstruction
 
