@@ -4,6 +4,15 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**A fourth-color matching.** [Choosing the fourth color by Hall's theorem](TRIANGLE_MARRIAGE.md)
+gives a sufficient condition at every order for independent lows and
+four-cliques of highs. In that class a counterexample now needs at least
+**18 cliques and 108 vertices**. [Lean](../proofs/bk9-core/TripleMarriage.lean)
+checks the coloring theorem on port data. [The deficit lemmas](../proofs/bk9-core/TripleDeficit.lean)
+check the tight-set argument and numerical implications. The bound
+also uses paper arguments, four-critical density and the earlier
+six-triangle computation.
+
 **Three mixed rows.** [Three mixed rows marking two terminals](TRIANGLE_OWNERS.md)
 proves repair at every finite order in the two-terminal case. A
 second turn at a singly marked terminal sharpens the forest count.
@@ -48,8 +57,8 @@ For the special case of independent lows and high cliques all of order four,
 [choosing the fourth color first](PRIVATE_TRIPLES.md) excludes up to 12
 such cliques and gives a density restriction at every order. Its packing
 inequality is checked in Lean. [Three paths around a rainbow triple](TRIANGLE_EXCHANGES.md)
-extends this to 14 cliques. A counterexample in this special case would have
-at least 90 vertices. The size bounds also depend on finite checks.
+extends this to 14 cliques. The [matching argument](TRIANGLE_MARRIAGE.md) now supersedes
+that size bound. The size bounds also depend on finite checks.
 [Breaking one of the three paths](TRIANGLE_SWITCHES.md) gives a further
 exchange test and a sharp result on swaps through five triangles.
 [Alternating exchanges across a cut](TRIANGLE_CUTS.md) proves escape
