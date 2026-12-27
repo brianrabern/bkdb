@@ -4,13 +4,14 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
-**Latest result for independent selectors.** [Change the fixed color at
-the neighbor](TRIANGLE_CASCADE.md) rules out four full extras at every
-order. A trap needs twelve distinct three-color selectors besides
-the terminal guards. Two rounds of demand deletion give at least
-**252 retained rows and 127 triangles** using the earlier board lemma.
-Lean checks the local exchanges, the injection and the conditional
-arithmetic. The graph reductions remain paper arguments.
+**Independent selectors, all finite orders.** [Returning along a
+branch](TRIANGLE_RETURN.md) repairs a single rainbow row whenever
+every retained row has an agreeing stationary pair and an independent
+selector. A turn of the guard with its owner controls earlier contacts.
+A forest count gives a choice of two turns when one is forbidden.
+[Lean](../proofs/bk9-core/TripleReturn.lean) checks the local turns,
+count, iteration on normalized forests and timing lemma. The translation
+to and from the original triangle system remains a paper argument.
 
 For the special case of independent lows and high cliques all of order four,
 [choosing the fourth color first](PRIVATE_TRIPLES.md) excludes up to 12
@@ -32,6 +33,12 @@ over the reachable colorings.
 using the number of reachable permutations at each triangle. It also
 gives a cut theorem at every order when the third entries of the rows
 can move independently of the agreeing pairs.
+
+### Earlier bounds for independent selectors
+
+The argument above supersedes these size bounds. The earlier
+fixed-color tests also apply to abstract boards without the full
+exchange structure.
 
 [Removing saturated selectors](TRIANGLE_SATURATED.md) strengthens
 the result when every retained row has a selector. Any trap in this
@@ -142,6 +149,11 @@ at 58 triangles. All 19 selectors are saturated. Four are full
 extras, at most two of them mixed. Lean checks the local bounds
 and numerical deductions from the stated data. The argument
 also uses the extended projection tests.
+
+[Change the fixed color at the neighbor](TRIANGLE_CASCADE.md) first
+gave the five-edge pattern at each of twelve new vertices, raising
+the bound to 127 triangles. [Returning along a branch](TRIANGLE_RETURN.md)
+iterates the argument.
 
 ## 1. The class and the operation
 

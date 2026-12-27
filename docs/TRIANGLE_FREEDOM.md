@@ -1,5 +1,9 @@
 # Breaking a path by moving the third entries
 
+**Update.** [Returning along a branch](TRIANGLE_RETURN.md) now proves
+repair at every finite order when every retained row has an independent
+selector.
+
 Take a coloring with just one rainbow row $r$. Each row reads a port
 on each of three different triangles. A port occurs at most twice,
 including its occurrence in $r$. The other rows must stay good throughout.

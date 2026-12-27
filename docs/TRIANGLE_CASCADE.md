@@ -1,5 +1,9 @@
 # Change the fixed color at the neighbor
 
+**Update.** [Returning along a branch](TRIANGLE_RETURN.md) now proves
+repair at every finite order when every retained row has an independent
+selector.
+
 In the [independent selector problem](TRIANGLE_FREEDOM.md), a trap
 requires **twelve distinct selectors using all three colors**, besides
 the three terminal guards. Each of the twelve occurs at least five
