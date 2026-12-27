@@ -1,10 +1,24 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/5144a6f6ab311b9fce6c035043a6306f0fdc4b7f/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/669f314f7bd7ece6d409d27e91977da49adf4379/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Two mixed stationary rows
+
+[Turning the agreeing ends together](https://github.com/brianrabern/bkdb/blob/669f314f7bd7ece6d409d27e91977da49adf4379/docs/TRIANGLE_TWO_ROWS.md)
+rules out the last two-row case at every finite order. Count each
+turn lost to an earlier guard as an extra mark. The count leaves
+just the root. If neither marked terminal can turn first, the
+positions of their remaining contacts allow a joint turn.
+
+[TripleTwoRows.lean](https://github.com/brianrabern/bkdb/blob/669f314f7bd7ece6d409d27e91977da49adf4379/proofs/bk9-core/TripleTwoRows.lean)
+checks local restrictions, the count on normalized data and the
+final turns. The translation from the original rows remains a
+paper argument. A trap now requires **at least three mixed
+stationary rows**.
 
 ### Stationary third entries
 
@@ -15,8 +29,8 @@ triangles whose entries agree. Let $t$ count how many of the three
 terminals of the rainbow row receive a mark.
 
 A trap requires **$t\le k$ and $k+t\ge4$**. One mixed stationary
-row never suffices. With two, a trap would need exactly two marked
-terminals. Monochromatic stationary rows are unrestricted.
+row never suffices. With two, this bound leaves only the case of two
+marked terminals, settled above. Monochromatic stationary rows are unrestricted.
 
 [TripleBoundary.lean](https://github.com/brianrabern/bkdb/blob/5144a6f6ab311b9fce6c035043a6306f0fdc4b7f/proofs/bk9-core/TripleBoundary.lean)
 checks local color choices, counts and the equality argument on
