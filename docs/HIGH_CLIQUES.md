@@ -1,29 +1,32 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/999b03f18f49946a9dcea7ea5a2b5b03c2358f79/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/990de1b28ac66888ff8ab7eb35a3db008cea72df/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
 
-### Progress on independent selectors
+### Independent selectors at every finite order
 
-A trap with **independent selectors** needs at least **252 retained
-rows and 127 triangles**. This rules out the saturated 58-triangle case.
+[Returning along a branch](https://github.com/brianrabern/bkdb/blob/990de1b28ac66888ff8ab7eb35a3db008cea72df/docs/TRIANGLE_RETURN.md)
+proves that component exchanges can repair a single rainbow row
+whenever every retained row has an agreeing stationary pair and
+an independent selector. The two-use bound includes the rainbow
+row. This supersedes the earlier 127-triangle lower bound.
 
-[Change the fixed color at the neighbor](https://github.com/brianrabern/bkdb/blob/999b03f18f49946a9dcea7ea5a2b5b03c2358f79/docs/TRIANGLE_CASCADE.md)
-tries two ways to exchange colors on the original rows. If both fail, each of the
-twelve doubled terminal rows leads to a new guard with five edges
-in all three colors. If two neighbors share a guard, at least
-four edges join them. Two fill one port, allowing a simultaneous exchange.
-Thus twelve different three-color selectors are needed beyond the
-terminal guards. Four full extras cannot suffice at any order.
+The proof grows a forest from the three terminals. Each owner has
+four edges on doubled ports and just one single edge. Somewhere
+outside the forest, more than three doubled edges arrive per single
+edge, or only doubled edges arrive. There a failed exchange either
+extends the forest or gives a way to return to a root. The key
+move is to turn an earlier selector together with its owner.
 
-[TripleCascade.lean](https://github.com/brianrabern/bkdb/blob/999b03f18f49946a9dcea7ea5a2b5b03c2358f79/proofs/bk9-core/TripleCascade.lean)
-checks the exchange and distinctness arguments on normalized row
-data and the arithmetic of the bound. Passing from a trapped coloring
-to the local tests and combining two rounds of demand deletion with
-the earlier omission bound are paper arguments.
+[TripleReturn.lean](https://github.com/brianrabern/bkdb/blob/990de1b28ac66888ff8ab7eb35a3db008cea72df/proofs/bk9-core/TripleReturn.lean)
+checks the forest count, local color choices, iteration on normalized
+stages and the timing of simultaneous turns. Translating the original
+system into these stages and assembling the certificates into a repair
+remain paper arguments. Rows with stationary third entries are outside
+this result.
 
 ## 1. The class and the operation
 
