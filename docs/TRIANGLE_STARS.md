@@ -218,7 +218,8 @@ color gives at most one client on each of two boards by the
 There is no common-tip bonus for a label with at most one client.
 This would give $24\le 3\cdot 6+2$. Thus the three spare rows
 must use **two colors**, and the selector matters on just one
-board. Whether this configuration can persist is open.
+board. [A selector visible on one board](TRIANGLE_ISOLATED.md)
+now rules out this configuration and raises the bound to 58 triangles.
 Conjecture 12.1 remains open.
 
 ## 6. Verification boundary

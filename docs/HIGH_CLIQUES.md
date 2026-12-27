@@ -105,7 +105,16 @@ and 57 triangles** in the independent selector case. At equality
 a further selector has three uses of two colors. The path argument
 is checked in Lean given the five-contact lemma with no full
 background live. The graph reductions and full bound are argued.
-The conjecture is open.
+
+[A selector visible on one board](TRIANGLE_ISOLATED.md) excludes
+this last pattern at every order. The two boards where the
+selector disappears can pay twelve charges together. On the third, two full extras can pay four each
+and the three-use selector at most three. This falls one short
+of the required 24. A trap with independent selectors therefore
+needs **112 retained rows and 58 triangles**. The proof uses
+the earlier local projection tests. Lean checks the new local
+cut arguments given their incidence data and the counting
+deductions. Conjecture 12.1 remains open.
 
 ## 1. The class and the operation
 
