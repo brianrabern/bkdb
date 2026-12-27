@@ -82,8 +82,16 @@ def Singles (B : Board V L) (Z : L) : Prop :=
   ∀ p, ∃ u v, u ≠ v ∧ (∀ w, 0 < B.mark Z p w false ↔ w = u ∨ w = v) ∧
     ∀ w, B.mark Z p w true = 0
 
+/-- One singleton suffices to join two disjoint trials. -/
+def OneSingle (B : Board V L) (Z : L) : Prop :=
+  ∃ p, ∀ w, B.mark Z p w true = 0
+
+theorem Singles.one (s : Singles B Z) : OneSingle B Z := by
+  obtain ⟨_,_,_,_,h⟩ := s 0
+  exact ⟨0,h⟩
+
 theorem join {T U : Finset V} {t : V}
-    (single : Singles B Z) (dis : Disjoint S T) (off : B.useAt Z t = 0)
+    (single : OneSingle B Z) (dis : Disjoint S T) (off : B.useAt Z t = 0)
     (sub : S ∪ T ⊆ U) (s : ¬ B.Clear Z (insert t S)) (r : ¬ B.Clear Z (insert t T)) :
     B.Clear Z U := by
   have hit (D : Finset V) (b : ¬ B.Clear Z (insert t D)) (p : C) :
@@ -93,12 +101,12 @@ theorem join {T U : Finset V} {t : V}
     · have := B.port_le Z p w
       omega
     exact ⟨w,h,a⟩
-  obtain ⟨x,hx,ax⟩ := hit S s 0
-  obtain ⟨y,hy,ay⟩ := hit T r 0
+  obtain ⟨p,z⟩ := single
+  obtain ⟨x,hx,ax⟩ := hit S s p
+  obtain ⟨y,hy,ay⟩ := hit T r p
   have ne : x ≠ y := by rintro rfl; exact disjoint_left.mp dis hx hy
-  obtain ⟨_,_,_,_,z⟩ := single 0
   simp only [Board.wt,z,add_zero] at ax ay
-  refine ⟨0,?_⟩
+  refine ⟨p,?_⟩
   intro i w _ m
   cases i
   · by_cases eq : w = x
@@ -120,7 +128,7 @@ structure Twins (B : Board V L) (Z : L) where
   mono : ∀ i l, l ∈ K → l ≠ Z → l ∉ B.demands → B.used l (arm i) ≤ 2
   guard : ∀ i l, l ∈ K → l ∈ B.demands → B.Clear l (insert t (arm i))
 
-theorem twins (trap : B.Trapped) (single : Singles B Z) (A : Twins B Z) : False := by
+theorem twins (trap : B.Trapped) (single : OneSingle B Z) (A : Twins B Z) : False := by
   have tip (l) (m : l ∈ A.K) : B.useAt l A.t = 0 := by
     have := B.erase_room m {A.t}
     rw [A.tip,Board.used,sum_singleton] at this
@@ -177,7 +185,7 @@ structure Fork (B : Board V L) (Z : L) (rest bonus : ℕ) where
   both : bonus = 1 → ∀ m n, m ∈ others → n ∈ others →
     far (pick m) ≠ far (pick n) → Nonempty (Twins B Z)
 
-theorem fork (trap : B.Trapped) (single : Singles B Z) {r b : ℕ} (A : Fork B Z r b) :
+theorem fork (trap : B.Trapped) (single : OneSingle B Z) {r b : ℕ} (A : Fork B Z r b) :
     r ≤ 2 ∧ (b = 1 → r ≤ 1) := by
   have diff (m n) (hm : m ∈ A.others) (hn : n ∈ A.others) (ne : m ≠ n) :
       A.far (A.pick m) ≠ A.far (A.pick n) := by
@@ -270,7 +278,7 @@ theorem localCost (t : V) (ht : t ∈ A.tips) :
   simp only [mem_insert,mem_singleton] at hv
   rcases hv with rfl|rfl <;> omega
 
-theorem four (trap : B.Trapped) (single : Singles B Z) : A.paths ≤ 4 := by
+theorem four (trap : B.Trapped) (single : OneSingle B Z) : A.paths ≤ 4 := by
   by_contra! bad
   have each (t) (ht : t ∈ A.tips) : 5 * (A.mids t).card ≤ 2 * A.cost t := by
     rcases A.localCost t ht with h|⟨two,one⟩
@@ -284,7 +292,7 @@ theorem four (trap : B.Trapped) (single : Singles B Z) : A.paths ≤ 4 := by
   unfold paths at bad
   omega
 
-theorem load (trap : B.Trapped) (single : Singles B Z) : A.paths + A.bonuses ≤ 4 := by
+theorem load (trap : B.Trapped) (single : OneSingle B Z) : A.paths + A.bonuses ≤ 4 := by
   have p := A.four trap single
   have each (t) (ht : t ∈ A.tips) : 2 * A.bonus t ≤ (A.mids t).card := by
     obtain ⟨small,b⟩ := A.paid t ht
@@ -315,6 +323,25 @@ theorem load (trap : B.Trapped) (single : Singles B Z) : A.paths + A.bonuses ≤
 end Clients
 
 #print axioms Clients.load
+
+/-- At a middle which is also a tip the two clients cannot
+be partitioned into disjoint groups. TRIANGLE_FOURTH §3 bounds that
+load directly. Use the fork argument for all larger loads. -/
+structure Full (B : Board V L) (X Z : L) where
+  paths : ℕ
+  bonuses : ℕ
+  groups : 2 < paths + bonuses →
+    ∃ U : Clients B X Z, U.paths = paths ∧ U.bonuses = bonuses
+
+theorem Full.load (U : Full B X Z) (trap : B.Trapped) (single : OneSingle B Z) :
+    U.paths + U.bonuses ≤ 4 := by
+  by_cases e : 2 < U.paths + U.bonuses
+  · obtain ⟨D,h,k⟩ := U.groups e
+    rw [← h,← k]
+    exact D.load trap single
+  omega
+
+#print axioms Full.load
 
 /-- In the projection using the minority first color the edges are
 ab, cd, ef. Here a,c are the two majority middles, b,d their tips,
@@ -372,15 +399,15 @@ theorem noShared (trap : B.Trapped) (single : Singles B Z)
 /-- A direct client spends all its middle contacts and, when there
 is just one, one tip contact. The projection tests reserve three
 contacts per second client. -/
-structure Short (B : Board V L) (Z : L) where
+structure Short (B : Board V L) (Z : L) (budget : ℕ := 6) where
   sites : Finset V
   mid : Finset V
   tip : V → V
   lock : V → ℕ
   extra : ℕ
-  ends : B.used Z sites ≤ 6
+  ends : B.used Z sites ≤ budget
   inside : mid ⊆ sites
-  reach : ∀ m ∈ mid, tip m ∈ sites ∧ tip m ∉ mid
+  reach : ∀ m ∈ mid, B.useAt Z m = 1 → tip m ∈ sites ∧ tip m ∉ mid
   small : ∀ m ∈ mid, 1 ≤ B.useAt Z m ∧ B.useAt Z m ≤ 2
   cost : ∀ m ∈ mid, 3 ≤ B.useAt Z m + B.useAt Z (tip m)
   twice : ∀ t ∈ sites, (mid.filter fun m => tip m = t).card ≤ 2
@@ -388,7 +415,7 @@ structure Short (B : Board V L) (Z : L) where
   reserved : ∀ v ∈ sites, 0 < lock v → lock v ≤ B.useAt Z v ∧ v ∉ mid ∧
     ∀ m ∈ mid, tip m = v → B.useAt Z m = 2
 
-theorem short (A : Short B Z) : 2 * A.mid.card + 3 * A.extra ≤ 6 := by
+theorem short {budget : ℕ} (A : Short B Z budget) : 2 * A.mid.card + 3 * A.extra ≤ budget := by
   let f := A.mid.filter fun m => B.useAt Z m = 1
   let t (v) := (f.filter fun m => A.tip m = v).card
   have total : ∑ v ∈ A.sites, t v = f.card := by
@@ -398,7 +425,7 @@ theorem short (A : Short B Z) : 2 * A.mid.card + 3 * A.extra ≤ 6 := by
     simp_rw [e]
     rw [sum_comm]
     have g (m) (hm : m ∈ f) : (∑ v ∈ A.sites, if A.tip m = v then 1 else 0) = 1 := by
-      simp [(A.reach m (mem_filter.mp hm).1).1]
+      simp [(A.reach m (mem_filter.mp hm).1 (mem_filter.mp hm).2).1]
     rw [sum_congr rfl g]
     simp
   have each (v) (hv : v ∈ A.sites) :
@@ -409,7 +436,7 @@ theorem short (A : Short B Z) : 2 * A.mid.card + 3 * A.extra ≤ 6 := by
       obtain ⟨mi,y⟩ := mem_filter.mp mf
       have z := A.cost m mi
       rw [e] at z
-      have out := (A.reach m mi).2
+      have out := (A.reach m mi y).2
       rw [e] at out
       rw [ite_eq_right out]
       have free : A.lock v = 0 := by
@@ -504,14 +531,14 @@ theorem lower (good bonuses paths paid : ℕ)
   omega
 
 theorem exclude {Y : L} (trap : B.Trapped) (single : Singles B Z)
-    (U : Clients B X Z) (W : Clients B Y Z) (D : Short B Z)
+    (U : Full B X Z) (W : Full B Y Z) (D : Short B Z)
     (good bonuses : ℕ) (bound : good + bonuses ≤ 4 * 3)
     (all : 3 * A.guards.card ≤ A.ordinary + good + (U.paths + W.paths + D.mid.card))
     (pairs : A.both ≤ bonuses + (U.bonuses + W.bonuses))
     (reserved : A.extra ≤ D.extra) : False := by
   have := A.lower _ _ _ _ all pairs bound
-  have := U.load trap single
-  have := W.load trap single
+  have := U.load trap single.one
+  have := W.load trap single.one
   have := short D
   omega
 
@@ -540,7 +567,7 @@ theorem suppress (major minor x y : ℕ)
 unique target on which all three singleton ports survive. -/
 def Projected (V L : Type) [Fintype L] : Prop :=
   ∃ (A : Receipts L) (good bonuses : ℕ), good + bonuses ≤ 4 * 3 ∧
-    ((∃ (B : Board V L) (X Y Z : L) (U : Clients B X Z) (W : Clients B Y Z)
+    ((∃ (B : Board V L) (X Y Z : L) (U : Full B X Z) (W : Full B Y Z)
         (D : Short B Z), B.Trapped ∧ Singles B Z ∧
         3 * A.guards.card ≤ A.ordinary + good + (U.paths + W.paths + D.mid.card) ∧
         A.both ≤ bonuses + (U.bonuses + W.bonuses) ∧ A.extra ≤ D.extra) ∨

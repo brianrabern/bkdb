@@ -56,17 +56,16 @@ board 0, if the blocker is $Z$, each middle needs the two ports
 missing the tip. Those two singleton edges would have to meet
 three distinct middles, which is impossible.
 
-A middle cannot be a tip either. Here is the
-[earlier argument](TRIANGLE_FOUR.md#a-middle-cannot-be-another-paths-tip)
-without the color assumption. Suppose a path through $q$ ends
-at the middle $m$ of a path ending at $t$. The one remaining
-incidence at $m$ forces the same blocker for both paths, with
-two contacts at $q$ and two at $t$. Its port at $m$ misses both
-$q,t$. Take the first path and follow this port from $m$ to
-$w$. Only the guard of the second path can block, using its port
-at $m$ and two more ports at $w$. A single vertex cannot supply
-three ports. Add that demand and $t$. There is at most one spare
-incidence at each of $t,w$, giving a clear cut.
+**Correction.** We need a slightly weaker statement about
+a middle that is also a tip. The
+[two-port argument](TRIANGLE_FOURTH.md#3-when-a-middle-is-a-tip)
+shows that its blocker is monochromatic with just those two
+clients and no bonus. In the three-singleton case a singleton
+joining the first middle to the last tip immediately excludes
+$Z$ as blocker. The coincidence cannot occur within a guard
+consisting of mixed paths. Thus it causes no difficulty for the
+minority projection, the direct charges to $Z$, or the grouping
+of clients in §3 (set aside labels already bounded by two).
 
 ## 2. Where a second receipt goes
 
@@ -272,8 +271,8 @@ the theorem.
 A trap in the independent selector case therefore needs **at
 least 112 retained rows**. From $r\le3v-3$ and $r\le6s$ we get
 **39 stationary triangles and 19 selectors**, hence **58
-triangles**. At 58 the row count is 112, 113 or 114. The present
-argument does not decide those cases or Conjecture 12.1.
+triangles**. At 58 the row count is 112, 113 or 114. The [four-use argument](TRIANGLE_FOURTH.md) now excludes 112.
+Conjecture 12.1 remains open.
 
 ## 7. What is checked
 

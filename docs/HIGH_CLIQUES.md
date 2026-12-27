@@ -116,6 +116,15 @@ the earlier local projection tests. Lean checks the new local
 cut arguments given their incidence data and the counting
 deductions. Conjecture 12.1 remains open.
 
+[What a fourth charge costs](TRIANGLE_FOURTH.md) treats the
+four-use selector at every order. Two fourth charges would leave
+six ends for the short selector's remaining obligations, which
+take at least seven. This raises the independent-selector bound
+to **113 retained rows**. At 58 triangles only 113 and 114 rows
+remain. The note also repairs the continuing-edge cases in the
+earlier proofs. The graph argument uses the projection tests.
+Lean checks local implications and counts given their inputs.
+
 ## 1. The class and the operation
 
 Let 𝒞 be the class of 5-critical graphs of maximum degree 5 in which the vertices of degree 5 (the *highs*)

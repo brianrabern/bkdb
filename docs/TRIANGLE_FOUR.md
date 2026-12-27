@@ -53,29 +53,20 @@ $$f+d_X\le3,\qquad f+d_X\le2\quad\text{if }X\text{ has at most four edges}.$$
 This improves the [edge-end count](TRIANGLE_FAMILY.md) on this
 kind of board. It allows arbitrarily many other background labels.
 
-### A middle cannot be another path's tip
+### When a middle is a tip
 
-At a tip every incident demand path needs an opposite-color
-background contact. In particular three tips cannot coincide. A
-middle of colors $y,y$ has no remaining $y$ slot, either for a $y$
-tip or for the blocker of an $x$ tip. At a middle $m$ of colors
-$x,y$ the only remaining slot after $X$ is of color $y$.
-A path ending there would itself need $X$, with two contacts of
-$X$ at its middle $q$.
-
-Put this last path inside and use the edge $mw$ of $X$. Its port
-misses $q$ and the original tip $t$, since each path needs three
-different crossing ports and has exactly three contacts. Include
-$w$. The other edge of the port, if present, stays outside. There
-is no room at $q$. Only the original guard can block, by its path
-through $m$ and two other ports at $w$. Indeed a blocker at $w$
-alone would need a monochromatic star or three tips. Retire this
-guard by adding its demand and $t$. At most one incidence remains
-at $w$ and one at $t$, so the cut is clear. This also handles
-coincident guards, when the second blocker was already retired.
-
-In particular different paths have distinct middles, since two
-middles at one vertex would also leave no blocking contact there.
+There is a correction to the original proof here. Following an
+edge out of the middle can require following a second edge as well.
+The [two-port argument](TRIANGLE_FOURTH.md#3-when-a-middle-is-a-tip)
+gives exactly what we need. If the tip of a path is the middle of
+another, their common blocker has just those two clients. The
+incoming path is unmixed, so there is no bonus for the pair.
+This proves both bounds for that label. For all other labels, none
+of their clients' middles is a tip, or conversely. Different
+middles are distinct and no three tips coincide by the two-use
+bound and the opposite-color rule. In applying the bonus argument
+to an ordinary guard receiving on both boards, all its paths
+are mixed, so no such coincidence occurs within that guard.
 
 ## 2. Following one edge
 
@@ -120,11 +111,15 @@ Group them by tip. A singleton group occupies at least three ends.
 Here are all the possibilities for a double group.
 
 1. **The tip has $X$-degree one.** Both middles then have
-   $X$-degree two. Put the two clients inside and follow the sole
-   edge at the tip. This uses a port missing both middles. Only one
-   old incidence is spare, of color $x$, and the new vertex already
-   has an $x$ edge. No background label can block. A demand guard
-   can only block at the new vertex alone, also impossible.
+   $X$-degree two. Each of the two ports missing the tip must
+   meet both middles. If one joins them by an edge or through
+   a common neighbor, include both paths and the connection.
+   Only one old slot remains, of color $x$. A common neighbor
+   has no $x$ slot and at most two of the other color. No demand
+   can block by overlap. Otherwise use the one-edge test at
+   both middles on either of these disjoint ports. Its two far
+   vertices cannot be occupied, so there is no third client.
+   This version also covers a two-edge path out of the tip.
 2. **Both middles have $X$-degree one.** The two edges at the
    tip use different ports. Both middles need the remaining port
    $C$. An edge joining them clears the cut with both clients
@@ -238,9 +233,20 @@ each old vertex and one at the new vertex. Follow the same edge
 back from the other client. The common contacts force the same
 label. Put both paths inside. The $X$ edge is internal and its
 port misses the union elsewhere. The new label has four contacts
-on three ports. Use a port with just one contact and add its
-far vertex. Nothing is left at the old vertices and one new
-vertex cannot block. This finishes the proof of $f\le3$.
+on three ports. The two vertices of each client have distinct
+ports. Each reached vertex has the port missing from the
+opposite client. So the two vertices **not** on the traversed
+edge share the third port.
+
+This repeated port needs two disjoint edges. An internal edge
+or a path through one new vertex would clear the union. At each
+of the reached vertices, by contrast, the port with just one
+contact has to continue for a second edge. Otherwise add just
+the far vertex, which cannot block alone. Now traverse an edge
+of $X$ incident to either of the two vertices of the repeated
+port. The blocker is the same since the two old slots of the
+client determine it. That port would have to continue, contradicting
+disjointness. This finishes the proof of $f\le3$.
 
 ## 4. Two singletons prohibit the bonus
 
@@ -249,8 +255,8 @@ each need one edge of $X$ on the same port, and those edges
 cannot join the middles. The two ports at the common tip are
 therefore singletons $ta_0,ta_1$. For each $i,j$ try the cut
 containing the demand, its path through $m_i$ and $a_j$.
-A middle cannot be a tip, the guard itself is retired, and
-a new vertex cannot block alone.
+Neither middle can be a tip by the two-port argument. The guard
+itself is retired and a new vertex cannot block alone.
 
 Here is the general step behind these four trials. There are
 two choices of a left vertex and two choices of a right vertex.

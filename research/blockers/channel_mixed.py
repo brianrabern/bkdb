@@ -32,6 +32,32 @@ def overlap_covers(data, clients):
     return False
 
 
+def private_slots(ports, clients, data):
+    """A private free slot identifies the projection opposite its color.
+
+    Check both possible overlaps, including any alternative pair of tests.
+    Used for a disjoint trial leading to the unique star in TRIANGLE_FOURTH.
+    """
+    projection = Counter(v for port in ports for edge in port for v in edge)
+    first = Counter(m for a, m, t in clients if a == 0)
+    a,b,sets = data
+    def spare(z, r):
+        return sum((z >> i) & 3 for i in range(0,50,5) if r & (1 << i))
+    found = False
+    for x,y in [(a,b),(b,a)]:
+        for r,s in combinations(sets, 2):
+            if (spare(x,r) == spare(x,s) == 3 and spare(x,r & s) == 2
+                    and spare(y,r | s) == 0):
+                assert x == b
+                found = True
+                for v in projection:
+                    bit = mask({v})
+                    if bit & (r ^ s) and spare(b, bit):
+                        assert projection[v] > 0
+                        assert v == 0 or projection[v] + first[v] == 2
+    assert found
+
+
 def generate():
     rows = {name:set() for name in ['goodCuts','pairs','triples']}
     tally = Counter()
@@ -63,6 +89,7 @@ def generate():
                         assert any(sum(r) < 3 for r in residual(data))
                     if outcome == 'overlap':
                         assert size == 2
+                        private_slots(ports, clients, data)
                         tally['overlap'] += 1
                         continue
                     cap = min(residual(data), key=lambda r:(sum(r),r))
