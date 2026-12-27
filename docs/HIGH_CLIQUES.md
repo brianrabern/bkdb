@@ -1,31 +1,36 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/2d987cbd0bf73521c69348b824e7a82ea56bc39b/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/0b26da203af9b17f23ffa767669757883531d315/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
 
 ### Progress on independent selectors
 
-[Two stars force the same edge](https://github.com/brianrabern/bkdb/blob/2d987cbd0bf73521c69348b824e7a82ea56bc39b/docs/TRIANGLE_FIVE.md)
-rules out two full extra selectors and one further selector with at
-most five uses at every order. In the last case, a blockage on both
-candidate boards forces two distinct vertices to be the ends of
-a single edge. Identifying them leaves degree at most three,
-enough to extend a separating cut.
+[Two full labels on every board](https://github.com/brianrabern/bkdb/blob/0b26da203af9b17f23ffa767669757883531d315/docs/TRIANGLE_STARS.md)
+rules out all three remaining palette families at 55 triangles.
+Each target needs two full background labels omitting that color.
+This requires six omissions in total. Three extra selectors can
+supply six omissions only if each uses a single color.
 
-The [independent selector case](https://github.com/brianrabern/bkdb/blob/2d987cbd0bf73521c69348b824e7a82ea56bc39b/docs/TRIANGLE_FREEDOM.md)
-therefore needs **at least 108 retained rows and 55 triangles** for
-a trap. At equality every selector is full. These counts concern
-the exchange problem in that special case. They give no general
-order bound for a counterexample to the conjecture.
+The key observation is local. A tip that entered the cut through
+a retired label cannot also meet a live guard and all three ports
+of a different label. That would require five incidences at a
+vertex of degree at most four.
 
-[TripleReplay](https://github.com/brianrabern/bkdb/blob/2d987cbd0bf73521c69348b824e7a82ea56bc39b/proofs/bk9-core/TripleReplay.lean) and
-[TripleFive](https://github.com/brianrabern/bkdb/blob/2d987cbd0bf73521c69348b824e7a82ea56bc39b/proofs/bk9-core/TripleFive.lean)
-check the argument on marked path boards given the five-incidence
-lemma, together with the local contraction and counting lemmas.
-The graph reductions and the full row bound are argued on paper.
+Together with the [monochromatic bound](https://github.com/brianrabern/bkdb/blob/0b26da203af9b17f23ffa767669757883531d315/docs/TRIANGLE_FOUR.md),
+this gives **at least 111 retained rows and 57 triangles** for a
+trap with [independent selectors](https://github.com/brianrabern/bkdb/blob/0b26da203af9b17f23ffa767669757883531d315/docs/TRIANGLE_FREEDOM.md).
+At 57 the three spare rows must belong to one selector using
+two colors. These bounds concern only this exchange problem.
+
+[TripleReplay](https://github.com/brianrabern/bkdb/blob/0b26da203af9b17f23ffa767669757883531d315/proofs/bk9-core/TripleReplay.lean) and
+[TripleStars](https://github.com/brianrabern/bkdb/blob/0b26da203af9b17f23ffa767669757883531d315/proofs/bk9-core/TripleStars.lean) check the
+path-board argument, palette inequality and numerical deductions
+in Lean. The five-contact lemma when no full background label is
+live, the graph reductions and the earlier monochromatic bound
+remain inputs. The full 111-row bound is argued on paper.
 
 ## 1. The class and the operation
 
