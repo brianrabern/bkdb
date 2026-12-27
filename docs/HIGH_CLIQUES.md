@@ -4,6 +4,20 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**Saving a color.** [A simultaneous Brooks step](SPARE.md) gives a
+forest test for independent lows and four-cliques at every order.
+A two-clique exchange forces disjoint contacts outside a smallest
+overload after removing isolated agreements. A separate greedy order
+proves the case in which lows read fixed pairs in groups and each
+clique serves at most two groups. This includes a family with
+unbounded shortfall in the original two-bit test. Lean checks
+[the choice theorem](../proofs/bk9-core/Spare.lean),
+[the Brooks step](../proofs/bk9-core/SpareBrooks.lean),
+[the four-clique test](../proofs/bk9-core/SpareFour.lean),
+[the local exchanges](../proofs/bk9-core/SpareExchange.lean)
+and [the grouped theorem](../proofs/bk9-core/SpareGroups.lean).
+The general case is open.
+
 **Repeated colors.** [The pair and rank arguments](PAIR_RANK.md)
 rule out rank two for a maximum shortfall in a reduced counterexample.
 At any rank, no violating set can pair its cliques so that each low
