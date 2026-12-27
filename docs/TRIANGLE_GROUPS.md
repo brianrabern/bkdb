@@ -20,8 +20,9 @@ the three edges form a connected graph. Parallel edges are allowed.
   owners**, counting the root. This is a bound on the tree only.
 
 The [earlier bound](TRIANGLE_BOUNDARY.md) excludes $t=0$.
-The cases $t=2$ and disconnected $t=3$ remain open, as does
-Conjecture 12.1. The number of monochromatic stationary rows is
+[Three mixed rows marking two terminals](TRIANGLE_OWNERS.md)
+now excludes $t=2$. The disconnected case with $t=3$ remains
+open, as does Conjecture 12.1. The number of monochromatic stationary rows is
 unrestricted throughout.
 
 ## 1. Which vertices can turn together?

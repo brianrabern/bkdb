@@ -4,15 +4,18 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
-**Three mixed rows.** [Turning connected groups of agreeing
-ends](TRIANGLE_GROUPS.md) proves repair at every finite order
-for one marked terminal, and for three marked terminals when
-the three agreeing pairs form a connected graph. With two
-marked terminals the owner tree has at most four vertices.
-That case and disconnected groups with three marked terminals
-remain open. The [group lemma and census](../proofs/bk9-core/TripleGroups.lean)
-and [local turns and counts](../proofs/bk9-core/TripleCluster.lean)
-are checked in Lean on normalized data.
+**Three mixed rows.** [Three mixed rows marking two terminals](TRIANGLE_OWNERS.md)
+proves repair at every finite order in the two-terminal case. A
+second turn at a singly marked terminal sharpens the forest count.
+In the root-only case one auxiliary selector models all other
+guards. [Lean checks the count](../proofs/bk9-core/TripleOwners.lean)
+and [replays the final plans](../proofs/bk9-core/TripleOwnerCases.lean).
+The reduction uses a mathematical argument and a
+[Python enumeration](../research/blockers/one_owner.py).
+
+Together with [the group argument](TRIANGLE_GROUPS.md), this leaves
+only the disconnected case with all three terminals marked among
+systems with three mixed stationary rows.
 
 **Two mixed rows, all finite orders.** [Turning the agreeing ends
 together](TRIANGLE_TWO_ROWS.md) closes the case of two mixed stationary
