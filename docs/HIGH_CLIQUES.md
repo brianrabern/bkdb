@@ -1,32 +1,33 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/dd52f345b1d3fb5d77590575dda2cd02ee49744a/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/7f4bba7055b325efdda63fed751f602125a24f3c/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
 
 ### Progress on independent selectors
 
-A trap with **independent selectors** needs at least **113 retained
-rows and 58 triangles**. At 58 triangles this leaves 39 stationary
-triangles, 19 selectors and either 113 or 114 rows.
+A trap with **independent selectors** needs at least **114 retained
+rows and 58 triangles**. At 58 triangles every selector must use
+all six slots. There are 39 stationary triangles, 19 selectors and
+38 retained pairs of each color. Four selectors are full extras,
+at most two of them mixed.
 
-After the [three-use case](https://github.com/brianrabern/bkdb/blob/dd52f345b1d3fb5d77590575dda2cd02ee49744a/docs/TRIANGLE_ISOLATED.md),
-[What a fourth charge costs](https://github.com/brianrabern/bkdb/blob/dd52f345b1d3fb5d77590575dda2cd02ee49744a/docs/TRIANGLE_FOURTH.md)
-rules out the four-use selector with port sizes 2,1,1 at every
-order in the resulting three-board model. The key case requires
-both full labels on the exceptional board to receive four charges.
-Each fourth charge costs the short selector a different edge end.
-Six ends remain, and its other obligations need at least seven.
-The note treats stars separately and corrects the earlier argument
-for ports whose second edge continues the first.
+[The two ends of the last singleton](https://github.com/brianrabern/bkdb/blob/7f4bba7055b325efdda63fed751f602125a24f3c/docs/TRIANGLE_FIFTH.md)
+rules out the five-use selector at every order in the resulting
+three-board model. It sharpens the [fourth-charge argument](https://github.com/brianrabern/bkdb/blob/7f4bba7055b325efdda63fed751f602125a24f3c/docs/TRIANGLE_FOURTH.md).
+Every extra charge needs an end of the same edge. When one end
+pays twice, a cut forces two background contacts at the other
+end, preventing it from paying twice too. Across the three boards
+the count gives at most 23 charges where at least 24 are needed.
 
-[TripleIsolated](https://github.com/brianrabern/bkdb/blob/dd52f345b1d3fb5d77590575dda2cd02ee49744a/proofs/bk9-core/TripleIsolated.lean)
-and [TripleFourth](https://github.com/brianrabern/bkdb/blob/dd52f345b1d3fb5d77590575dda2cd02ee49744a/proofs/bk9-core/TripleFourth.lean)
-check local cut arguments and counts given the marked-board data.
-The bound also uses the [projection tests](https://github.com/brianrabern/bkdb/blob/dd52f345b1d3fb5d77590575dda2cd02ee49744a/docs/TRIANGLE_MIXED.md)
-and paper arguments constructing the data and reducing the graph.
+[TripleFifth.lean](https://github.com/brianrabern/bkdb/blob/7f4bba7055b325efdda63fed751f602125a24f3c/proofs/bk9-core/TripleFifth.lean)
+checks the local cut and counting implications and the extended
+[projection tests](https://github.com/brianrabern/bkdb/blob/7f4bba7055b325efdda63fed751f602125a24f3c/research/blockers/channel_mixed.py)
+on the supplied masks. The bound also uses paper arguments for
+the graph reductions, construction of the local data and
+completeness of the enumeration.
 
 ## 1. The class and the operation
 
