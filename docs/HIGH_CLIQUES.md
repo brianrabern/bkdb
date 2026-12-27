@@ -1,17 +1,30 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/b3a701ec3d7e2108a764bab9c925472f2a5bec25/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/b9e3e67da55d64ad3c48c3326b422c58d57de9c2/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Counting the fourth-color choices together
+
+[The cumulative bound](https://github.com/brianrabern/bkdb/blob/b9e3e67da55d64ad3c48c3326b422c58d57de9c2/docs/TRIANGLE_LEDGER.md)
+raises the minimum counterexample in the independent-low, four-clique
+case to **33 cliques and 198 vertices**. At every order, if no pair of
+rows can lower the Hall deficiency $D$, previously chosen cliques
+must still meet the obstruction in at least $6D$ contacts.
+
+Lean checks [the tight-set argument and numerical bounds](https://github.com/brianrabern/bkdb/blob/b9e3e67da55d64ad3c48c3326b422c58d57de9c2/proofs/bk9-core/TripleLedger.lean)
+and [the Ore boundary calculation](https://github.com/brianrabern/bkdb/blob/b9e3e67da55d64ad3c48c3326b422c58d57de9c2/proofs/bk9-core/TripleFragments.lean).
+The result also uses graph arguments on paper, the Kostochka–Yancey
+theorem and the earlier finite checks.
 
 ### Choosing the fourth color
 
 [Choosing the fourth color by Hall's theorem](https://github.com/brianrabern/bkdb/blob/b3a701ec3d7e2108a764bab9c925472f2a5bec25/docs/TRIANGLE_MARRIAGE.md)
 gives a coloring criterion at every order in the special case of
-independent lows and four-cliques of highs. A counterexample in
-this class needs at least **18 cliques and 108 vertices**, up from 90.
+independent lows and four-cliques of highs. The original argument gave a
+minimum of **18 cliques and 108 vertices**, up from 90.
 
 Lean checks [the coloring theorem on port data](https://github.com/brianrabern/bkdb/blob/b3a701ec3d7e2108a764bab9c925472f2a5bec25/proofs/bk9-core/TripleMarriage.lean)
 and [the tight-set lemmas and numerical implications](https://github.com/brianrabern/bkdb/blob/b3a701ec3d7e2108a764bab9c925472f2a5bec25/proofs/bk9-core/TripleDeficit.lean).
