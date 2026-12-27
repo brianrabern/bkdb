@@ -4,6 +4,15 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**Stationary third entries.** [How many turns must the stationary
+rows forbid?](TRIANGLE_BOUNDARY.md) extends the forest argument.
+Let $k$ count mixed stationary rows and $t$ the terminals among their
+agreeing ends. A trap requires $t\le k$ and $k+t\ge4$ at every
+order. Monochromatic stationary rows are unrestricted. The
+[Lean checks](../proofs/bk9-core/TripleBoundary.lean) cover the local
+tests, forest balance and equality arguments on normalized data.
+The translation from actual exchanges remains a paper argument.
+
 **Independent selectors, all finite orders.** [Returning along a
 branch](TRIANGLE_RETURN.md) repairs a single rainbow row whenever
 every retained row has an agreeing stationary pair and an independent

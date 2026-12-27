@@ -15,8 +15,9 @@ This lets us pass a single contact with an earlier selector. Two
 contacts can still matter, but then the degree bound gives us a choice
 of turns at the end of the branch.
 
-A retained row whose third entry is itself stationary lies outside
-this result. Conjecture 12.1 remains open.
+[Counting forbidden turns](TRIANGLE_BOUNDARY.md) now allows stationary
+third entries as well, subject to a bound on the mixed rows and the
+terminals they mark. Conjecture 12.1 remains open.
 
 ## 1. The forest
 
