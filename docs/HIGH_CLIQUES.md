@@ -1,19 +1,30 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/8b363acaffea00ccd490d13f79299fce3fa28a3e/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/4fd57f264a891cec47442a8ff2ae6b9dd661bccc/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
 
 ### Three mixed stationary rows
 
+[Three mixed rows marking two terminals](https://github.com/brianrabern/bkdb/blob/4fd57f264a891cec47442a8ff2ae6b9dd661bccc/docs/TRIANGLE_OWNERS.md)
+proves repair in that case at every finite order. A second turn
+at a singly marked terminal sharpens the forest count. In the
+last case a single auxiliary selector represents all selectors
+other than the root guard.
+
+Lean checks the [two-owner count](https://github.com/brianrabern/bkdb/blob/4fd57f264a891cec47442a8ff2ae6b9dd661bccc/proofs/bk9-core/TripleOwners.lean)
+and [replays the final repair plans](https://github.com/brianrabern/bkdb/blob/4fd57f264a891cec47442a8ff2ae6b9dd661bccc/proofs/bk9-core/TripleOwnerCases.lean).
+The reduction to these data uses a paper argument and a
+[Python enumeration](https://github.com/brianrabern/bkdb/blob/4fd57f264a891cec47442a8ff2ae6b9dd661bccc/research/blockers/one_owner.py).
+
 [Turning connected groups of agreeing ends](https://github.com/brianrabern/bkdb/blob/8b363acaffea00ccd490d13f79299fce3fa28a3e/docs/TRIANGLE_GROUPS.md)
 proves repair at every finite order with one marked terminal,
 and with three marked terminals when the three agreeing pairs
-form a connected graph. With two marked terminals the owner
-tree has at most four vertices. That case and the disconnected
-three-terminal case remain open.
+form a connected graph. Among systems with three mixed stationary
+rows, only the disconnected case with all three terminals marked
+remains open.
 
 Lean checks the [group turn and incidence census](https://github.com/brianrabern/bkdb/blob/8b363acaffea00ccd490d13f79299fce3fa28a3e/proofs/bk9-core/TripleGroups.lean)
 and [local exchanges and forest bounds](https://github.com/brianrabern/bkdb/blob/8b363acaffea00ccd490d13f79299fce3fa28a3e/proofs/bk9-core/TripleCluster.lean)
