@@ -4,9 +4,20 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**Cumulative cost.** [Counting the fourth-color choices together](TRIANGLE_LEDGER.md)
+raises the bound for independent lows and four-cliques of highs to
+**33 cliques and 198 vertices**. At a stop with Hall deficiency $D$,
+previously chosen cliques must still have at least $6D$ contacts
+in the obstruction. The proof also rules out equality in the
+four-critical density estimate for triangle systems.
+[Lean checks the charging lemmas](../proofs/bk9-core/TripleLedger.lean)
+and [the Ore boundary calculation](../proofs/bk9-core/TripleFragments.lean).
+The graph reductions and part of the counting are on paper. The
+numerical bound uses the Kostochka–Yancey theorem and earlier finite checks.
+
 **A fourth-color matching.** [Choosing the fourth color by Hall's theorem](TRIANGLE_MARRIAGE.md)
 gives a sufficient condition at every order for independent lows and
-four-cliques of highs. In that class a counterexample now needs at least
+four-cliques of highs. That argument gave the earlier minimum of
 **18 cliques and 108 vertices**. [Lean](../proofs/bk9-core/TripleMarriage.lean)
 checks the coloring theorem on port data. [The deficit lemmas](../proofs/bk9-core/TripleDeficit.lean)
 check the tight-set argument and numerical implications. The bound
