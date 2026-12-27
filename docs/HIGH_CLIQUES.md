@@ -4,6 +4,14 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**Latest result for independent selectors.** [Change the fixed color at
+the neighbor](TRIANGLE_CASCADE.md) rules out four full extras at every
+order. A trap needs twelve distinct three-color selectors besides
+the terminal guards. Two rounds of demand deletion give at least
+**252 retained rows and 127 triangles** using the earlier board lemma.
+Lean checks the local exchanges, the injection and the conditional
+arithmetic. The graph reductions remain paper arguments.
+
 For the special case of independent lows and high cliques all of order four,
 [choosing the fourth color first](PRIVATE_TRIPLES.md) excludes up to 12
 such cliques and gives a density restriction at every order. Its packing
@@ -129,7 +137,7 @@ Lean checks local implications and counts given their inputs.
 out the five-use selector at every order in the resulting model.
 Every extra charge needs one end of the same edge. A double
 charge at one end forces two free background contacts at the
-other. This leaves **114 retained rows** as the only possibility
+other. This left **114 retained rows** as the only possibility
 at 58 triangles. All 19 selectors are saturated. Four are full
 extras, at most two of them mixed. Lean checks the local bounds
 and numerical deductions from the stated data. The argument

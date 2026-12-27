@@ -16,6 +16,10 @@ rows**. At 58 triangles this leaves just the saturated case.
 The argument uses finite tests on single projections. The scope
 of the Lean checks is described in §8.
 
+[Changing the fixed color at the neighbor](TRIANGLE_CASCADE.md)
+now excludes the remaining saturated case in the original
+independent selector problem.
+
 ## 1. How much is needed
 
 Suppose all boards are trapped. Start with path guards. Section 7
