@@ -4,6 +4,16 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**One blank.** [Two proofs of Brooks](BLANK.md) give a sliding
+puzzle on arbitrary labels and a proof of Catlin's theorem.
+Lean checks [the first proof](../proofs/bk9-core/Blank.lean)
+and [the puzzle and color counts](../proofs/bk9-core/Slides.lean).
+[The same return move](SIX_DOORS.md) colors the independent-low
+four-clique problem when each clique has at most six contacts with
+lows. Lean checks [the return argument](../proofs/bk9-core/SixDoors.lean)
+and [the theorem for local constraints](../proofs/bk9-core/SixRules.lean).
+The reduction from graphs is on paper. Seven and eight contacts remain open.
+
 **Saving a color.** [A simultaneous Brooks step](SPARE.md) gives a
 forest test for independent lows and four-cliques at every order.
 A two-clique exchange forces disjoint contacts outside a smallest
