@@ -4,6 +4,16 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**Three mixed rows.** [Turning connected groups of agreeing
+ends](TRIANGLE_GROUPS.md) proves repair at every finite order
+for one marked terminal, and for three marked terminals when
+the three agreeing pairs form a connected graph. With two
+marked terminals the owner tree has at most four vertices.
+That case and disconnected groups with three marked terminals
+remain open. The [group lemma and census](../proofs/bk9-core/TripleGroups.lean)
+and [local turns and counts](../proofs/bk9-core/TripleCluster.lean)
+are checked in Lean on normalized data.
+
 **Two mixed rows, all finite orders.** [Turning the agreeing ends
 together](TRIANGLE_TWO_ROWS.md) closes the case of two mixed stationary
 rows marking exactly two terminals. A trap now requires at least

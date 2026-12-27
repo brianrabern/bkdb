@@ -309,7 +309,8 @@ The translation of a system to the local tests, extraction of the
 counting and overlap data, and assembly into component exchanges
 are paper arguments. The theorem is not formalized end to end.
 The next possible case has three mixed rows and at least one
-marked terminal. Conjecture 12.1 remains open.
+marked terminal. [Turning connected groups of agreeing ends](TRIANGLE_GROUPS.md)
+settles some of these cases. Conjecture 12.1 remains open.
 
     cd proofs/bk9-core
     lake env bash -c '
