@@ -1,5 +1,12 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**[What would finish Conjecture 12.1?](AGREEMENT_SCORES.md)**
+Stiebitz's component inequality limits the distinct representatives
+argument to equality. A signed sum of pairwise color agreements gives
+an exact extension score for every low component. The note gives a
+polynomial formulation, the failure of the highest-degree shortcut
+and the remaining global question. These are paper calculations.
+
 **[Simultaneous repetitions by Brooks](DISTINCT_CLIQUES.md).**
 Choose a mixed triple of high neighbors in each low component and
 assign each triple a different high clique that it meets. Then all
