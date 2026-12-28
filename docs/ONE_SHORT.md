@@ -131,6 +131,11 @@ This proves the parity assertion.
 
 ### An agreement at the center for Conjecture 12.1 (written proof)
 
+**Update.** In a least counterexample the [leaf swap](DIRECT_CONTACTS.md)
+shows that all three paths are single edges and that there is no fourth
+contact. It gives a direct Lean proof of the agreement below. The older
+argument records what one can deduce from the path description.
+
 Now take $k=4$ and assume a least counterexample. For each vertex of
 $Q$ let $z_i$ be its unique neighbor off the paths and triangle. In
 **every** coloring of the exterior of $T+x$ the three $z_i$ have the
@@ -179,7 +184,9 @@ into any one low component.
 proves the change-of-membership lemma as `Column.three`, the
 three-neighbor step as `twoChoices`, the list theorem as `oneShort`,
 and the critical graph form for arbitrary $k$ as `contactTriangle`.
-The path geometry and the agreement at the center are written arguments.
+The general path description above is a written argument.
+[AgreementTrio](../proofs/bk9-core/AgreementTrio.lean) now proves
+the agreement at the center for Conjecture 12.1 directly.
 The list theorem is stated contrapositively. Failure produces a
 three-clique away from $x$. Run `lake build LowSplit ForcedEdge`
 then `lake env bash verify-agreement.sh` in `proofs/bk9-core`.

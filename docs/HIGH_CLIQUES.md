@@ -1,5 +1,18 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**[Three contacts land on a triangle](DIRECT_CONTACTS.md).** In a
+least counterexample an outside vertex sees at most three vertices
+of any connected set of lows. At three, the contacts themselves form
+a triangle. With no high four-clique, three contacts from a high
+[force the entire low component to be this triangle](../proofs/bk9-core/AgreementComponent.lean).
+Deleting the resulting four-clique forces agreement
+between two highs with exactly four neighbors left. Neither high
+can reach the deleted clique again through lows. The note also
+proves that after any nonempty deletion a single coloring can
+separate an arbitrary matching on vertices of remaining degree at
+most three. [Lean](../proofs/bk9-core/AgreementTrio.lean).
+The general conjecture remains open.
+
 **One vertex a color short.** [A degree-list theorem](ONE_SHORT.md)
 allows a single vertex of degree at least three to have one fewer
 color than its degree if deleting it leaves a connected triangle-free

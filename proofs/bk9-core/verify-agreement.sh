@@ -18,7 +18,9 @@ for f in Fork Layer JointWidth RainbowDoor RainbowSearch RainbowWall RainbowCoun
   lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
 done
 for f in AgreementFrame AgreementPeel AgreementOre AgreementTest AgreementBoundary AgreementBridge \
-    AgreementCommon AgreementTwins AgreementDiamond AgreementGrid AgreementCriterion AgreementFuse AgreementParity; do
+    AgreementCommon AgreementTwins AgreementDiamond AgreementGrid AgreementCriterion AgreementFuse AgreementParity \
+    AgreementEnds AgreementSwitch AgreementDirect AgreementCap AgreementMatching AgreementLowPort AgreementTrio \
+    AgreementChoice AgreementComponent; do
   echo "$f"
   lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
 done
@@ -26,6 +28,11 @@ cat > "$work/Audit.lean" <<'LEAN'
 import AgreementBridge
 import AgreementFuse
 import AgreementParity
+import AgreementMatching
+import AgreementLowPort
+import AgreementTrio
+import AgreementChoice
+import AgreementComponent
 open BK9.V3.Agreement
 #print Frame
 #print Smaller
@@ -80,5 +87,43 @@ open BK9.V3.Agreement
 #print axioms oneShort
 #check contactTriangle
 #print axioms contactTriangle
+#check markedEnd
+#print axioms markedEnd
+#check leafTurn
+#print axioms leafTurn
+#check Turn.apart
+#print axioms Turn.apart
+#check Turn.leaf
+#print axioms Turn.leaf
+#check Least.noTurn
+#print axioms Least.noTurn
+#check Least.direct
+#print axioms Least.direct
+#check Least.threeContacts
+#print axioms Least.threeContacts
+#check Least.capContacts
+#print axioms Least.capContacts
+#check Least.contactClique
+#print axioms Least.contactClique
+#check Least.simultaneous
+#print axioms Least.simultaneous
+#check Least.lowPort
+#print axioms Least.lowPort
+#check Fan.once
+#print axioms Fan.once
+#check Fan.agree
+#print axioms Fan.agree
+#check Fan.cover
+#print axioms Fan.cover
+#check Least.trio
+#print axioms Least.trio
+#check Fan.choice
+#print axioms Fan.choice
+#check Witness.closed
+#print axioms Witness.closed
+#check Witness.remote
+#print axioms Witness.remote
+#check Least.whole
+#print axioms Least.whole
 LEAN
 lean -DwarningAsError=true "$work/Audit.lean"
