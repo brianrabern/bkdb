@@ -1,5 +1,15 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**Simultaneous exchanges.** [How agreements can vary together](PAIR_CLOSURE.md)
+shows that after pairing the colors, one condition on two contacts
+protects a whole low component. One parity condition on four contacts
+can preserve two different solutions. In **every** vertex-critical
+five-chromatic graph of maximum degree five, deleting a low component
+with $b>0$ contacts leaves at least $2^{(h+b)/3}$ colorings on the $h$
+highs. From each we can change between one and five highs and still
+extend outside the deleted component. [Lean checks the graph theorems](../proofs/bk9-core/PairGraph.lean).
+It remains to force an exchange which breaks the omitted obstruction.
+
 **Colorings across a cut.** [What must a cut remember?](CUT_PALETTES.md)
 compares all colorings on both shores. With five crossing edges in a
 5-critical graph, one shore is always monochromatic on the cut or
