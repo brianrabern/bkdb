@@ -4,6 +4,15 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**Persistent walks.** [An eight-row example and a two-row improvement
+theorem](PERSISTENT.md) show why we may have to reopen an agreement.
+A walk can survive all clique permutations and all attempted repairs
+on differing rows alone. For $n$ lows, stability under two-row changes
+forces at least $(n-4)/23$ agreements, or $(n-4)/7$ when the remaining
+cliques share at most one row per pair. Lean checks [the example](../proofs/bk9-core/Persistent.lean),
+[the exchange](../proofs/bk9-core/Pressure.lean) and
+[the crossing and counting arguments](../proofs/bk9-core/Marks.lean).
+
 **When a repair branches.** [The two shapes and a splice test](FORK.md)
 show that a single blank can get stuck at a failed clique only if
 all six rows on the other three ports agree. With a prescribed support
