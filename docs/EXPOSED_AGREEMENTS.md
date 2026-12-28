@@ -174,6 +174,10 @@ finish by coloring toward it. The other contacts can be arbitrarily
 far away in $T$.
 [Least.rainbow, Least.together and Least.scattered](../proofs/bk9-core/AgreementFuse.lean)
 
+The [one-short list theorem](ONE_SHORT.md) also applies to either
+high individually. Three contacts into a connected low set force a
+triangle in the set, regardless of the other high cliques.
+
 ## Verification
 
 In `proofs/bk9-core` run `lake build LowSplit ForcedEdge` followed by

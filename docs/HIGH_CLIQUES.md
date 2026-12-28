@@ -1,5 +1,11 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**One vertex a color short.** [A degree-list theorem](ONE_SHORT.md)
+allows a single vertex of degree at least three to have one fewer
+color than its degree if deleting it leaves a connected triangle-free
+graph. Thus every high has at most two neighbors in any connected
+triangle-free set of lows. [Lean proof for all palettes](../proofs/bk9-core/AgreementParity.lean).
+
 **A local test.** [Three common neighbors](EXPOSED_AGREEMENTS.md)
 reduces the conjecture to finding two nonadjacent vertices whose common
 neighborhood contains a three-vertex path. If both vertices are high,

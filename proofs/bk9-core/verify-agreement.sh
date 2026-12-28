@@ -6,14 +6,26 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 export LEAN_PATH="$work:${LEAN_PATH:?run with lake env bash verify-agreement.sh}"
 lean --version
+for f in Fork Layer JointWidth RainbowDoor RainbowSearch RainbowWall RainbowCount \
+    Veto VetoCount VetoTrail VetoChange VetoBranch VetoTurn \
+    ClearSlide ClearExit ClearCount ClearRepair ClearGraph \
+    LowSlide LowMark LowExit LowCompare LowLeaf LowCount LowBoundary LowShape LowGraph \
+    TriPeel TriForce TriExtend TriDouble TriBlank TriFork TriLift TriCore \
+    TriTour TriNinth TriTransport TriSplit TriGuard TriFirst TriClaim TriPrice TriBalance TriEscape \
+    TriGate TriBill TriCut TriTen TriReserve TriSecond \
+    TriPalette; do
+  echo "$f"
+  lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
+done
 for f in AgreementFrame AgreementPeel AgreementOre AgreementTest AgreementBoundary AgreementBridge \
-    AgreementCommon AgreementTwins AgreementDiamond AgreementGrid AgreementCriterion AgreementFuse; do
+    AgreementCommon AgreementTwins AgreementDiamond AgreementGrid AgreementCriterion AgreementFuse AgreementParity; do
   echo "$f"
   lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
 done
 cat > "$work/Audit.lean" <<'LEAN'
 import AgreementBridge
 import AgreementFuse
+import AgreementParity
 open BK9.V3.Agreement
 #print Frame
 #print Smaller
@@ -60,5 +72,13 @@ open BK9.V3.Agreement
 #print axioms Least.together
 #check Least.scattered
 #print axioms Least.scattered
+#check Column.three
+#print axioms Column.three
+#check twoChoices
+#print axioms twoChoices
+#check oneShort
+#print axioms oneShort
+#check contactTriangle
+#print axioms contactTriangle
 LEAN
 lean -DwarningAsError=true "$work/Audit.lean"
