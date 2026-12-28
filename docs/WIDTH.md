@@ -10,8 +10,10 @@ prescribed allowance for extra changes can fail.
 Here is an exact test at every order. It applies to unrestricted
 repairs. It also gives an upper bound of
 $n/10+O(\sqrt{n\log n})$ blanks for $n$ low rows in the fully occupied
-case, **assuming a solution exists**. Whether a constant suffices
-without a restriction on the rows used remains open.
+case, **assuming a solution exists**. [One extra blank](ONE_EXTRA_BLANK.md) now gives the
+constant bound of two blanks from any one-blank start, with no size or
+distance restriction. It also proves existence. The exact width-one
+question remains open.
 
 ## Rules
 

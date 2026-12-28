@@ -1,5 +1,8 @@
 # Eliminating one rainbow
 
+[One extra blank](ONE_EXTRA_BLANK.md) now gives repair through
+two blanks at every order. Here we impose the stricter bound of one.
+
 Start with one rainbow. Allow at most one at a time, and at most two
 rows seeing all four colors between consecutive witnesses. Use the
 [width-one moves](WIDTH.md#the-exact-test). We consider the fully

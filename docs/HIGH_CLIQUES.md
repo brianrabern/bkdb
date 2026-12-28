@@ -1,8 +1,20 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
-**Open.** Section 5 reduces the conjecture to 3-connected graphs. Section 6
+**The independent-low, four-clique case is proved at every order.**
+[One extra blank](ONE_EXTRA_BLANK.md) gives a direct four-coloring
+under the single-contact hypothesis. [Lean checks the graph theorem](../proofs/bk9-core/ClearGraph.lean).
+Starting with one rainbow, [two blanks suffice](../proofs/bk9-core/ClearRepair.lean).
+The stronger requirement of one blank throughout remains open.
+
+**The general conjecture remains open.** Section 5 reduces it to 3-connected graphs. Section 6
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
+
+### Earlier work on the four-clique case
+
+The coloring theorem above supersedes the finite lower bounds and
+the sufficient conditions for existence in this case. The earlier
+one-blank results use a stricter limit on intermediate colorings.
 
 **Kempe exchanges.** [A support cannot transpose the vetoes of a wall](WALL_KEMPE.md).
 At every order, a movable support has an exchange on one or three
@@ -26,7 +38,7 @@ with the wall row in exactly one of the two. Lean checks
 row–clique incidence graph has no cycle of length at most 36.
 [The first-visit argument](RAINBOW.md) forces two disjoint wall
 panels in a trap. We keep at most one rainbow and two exceptional
-rows per switch. The general repair problem remains open.
+rows per switch. The general width-one repair problem remains open.
 
 **Simultaneous blanks.** [How many branches must stay open?](WIDTH.md)
 gives an [exact unrestricted test](../proofs/bk9-core/JointWidth.lean)

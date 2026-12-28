@@ -19,7 +19,9 @@ another support. The difficulty is to continue along that other
 branch. We give a local example below.
 
 These statements hold at every order in the fully occupied model.
-The general one-rainbow repair problem and Conjecture 12.1 remain open.
+[One extra blank](ONE_EXTRA_BLANK.md) now proves colorability and
+width-two repair in this model. Width-one repair and the full
+Conjecture 12.1 remain open.
 
 ## The setting
 
