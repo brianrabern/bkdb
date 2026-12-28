@@ -1,5 +1,13 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**High triangles.** [Moving a blank through a high triangle](TRIANGLE_SLIDES.md)
+proves an all-orders case with common low neighbors and reduces
+the coloring problem to triangles with at most one common neighbor.
+[Lean checks the coloring and critical theorems](../proofs/bk9-core/TriCore.lean).
+There is also an [exact obstruction to a slide](../proofs/bk9-core/TriBlank.lean)
+and a [two-exit lemma](../proofs/bk9-core/TriFork.lean) under single
+contact. The full triangle case remains open.
+
 **The four-clique case is proved at every order, including edges among lows.**
 [Moving a blank through the low vertices](LOW_SLIDES.md) shows that
 when all high components are four-cliques with single contact,
