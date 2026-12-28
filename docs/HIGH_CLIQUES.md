@@ -1,10 +1,24 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/81cec4fb7eb4739dc21a8a3ec9204da18326c891/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/21673ac0504afa137f252c5ef95dcc8b78caf2d6/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Kempe exchanges at a wall
+
+[A support cannot transpose the vetoes of a wall](https://github.com/brianrabern/bkdb/blob/21673ac0504afa137f252c5ef95dcc8b78caf2d6/docs/WALL_KEMPE.md).
+In the fully occupied four-clique model, any single recoloring of a
+support between trapped minima preserves every outside veto on every
+wall panel. A movable support has a choice of Kempe exchange on just
+one or three vertices, after choosing the initial clique permutations.
+
+On a shortest route to such a row, the exchange releases the last
+veto. If repair fails, an earlier link breaks at a clique that keeps
+its permutation, its veto color and another support. We still need to
+continue along that other branch. See the [Lean proof](https://github.com/brianrabern/bkdb/blob/21673ac0504afa137f252c5ef95dcc8b78caf2d6/proofs/bk9-core/KempePanel.lean)
+and the [local example](https://github.com/brianrabern/bkdb/blob/21673ac0504afa137f252c5ef95dcc8b78caf2d6/research/blockers/kempe_fork.py).
 
 ### Where a veto chain must branch
 
