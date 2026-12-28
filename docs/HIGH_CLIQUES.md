@@ -1,5 +1,14 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**[Enough pairs, even for the nonlinear tests](PAIR_SLOTS.md).**
+One test per low component can always be assigned distinct pairs of
+positions for all its derivatives. Every subfamily of requests has at
+least 6/5 as many available pairs. [Lean](../proofs/bk9-core/AgreementSlots.lean)
+checks the counting and matching step from local bounds. This gives
+a nonzero summand. A 30-vertex example defeats every local choice
+of linear tests by cancellation. Quadratics repair that example.
+Nonvanishing of the full sum remains open.
+
 **[What would finish Conjecture 12.1?](AGREEMENT_SCORES.md)**
 Stiebitz's component inequality limits the distinct representatives
 argument to equality. A signed sum of pairwise color agreements gives
