@@ -1,5 +1,13 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**Colorings across a cut.** [What must a cut remember?](CUT_PALETTES.md)
+compares all colorings on both shores. With five crossing edges in a
+5-critical graph, one shore is always monochromatic on the cut or
+two fixed positions can exchange roles. Both patterns occur in Ore
+graphs. [Lean](../proofs/bk9-core/CutPalette.lean) checks the cut
+theorem. The note also derives a fourteen-edge bound and its equality
+case for the least-counterexample argument at degree nine.
+
 **Repeated contacts.** [Counting repeated contacts on high triangles](TRIANGLE_PORTS.md)
 gives two results at every order. If the low components are edges
 meeting at most two high triangles each, [four colors suffice](../proofs/bk9-core/TriEdgeColor.lean)
