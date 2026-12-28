@@ -1,10 +1,27 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/aa0dc80dbd25650ffa719b9d52373be0b0244a15/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/81cec4fb7eb4739dc21a8a3ec9204da18326c891/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Where a veto chain must branch
+
+[Branching and copying](https://github.com/brianrabern/bkdb/blob/81cec4fb7eb4739dc21a8a3ec9204da18326c891/docs/VETO_BRANCH.md)
+give single-rainbow repair through **39 fully occupied four-cliques**.
+A unique support survives a single edit elsewhere that keeps the veto
+and creates no wall. Even with several supports, at least one survives
+if the forbidden color stays the same.
+
+At a wall panel, losing every old support requires two cliques to
+exchange the colors they forbid. The edited row and the panel row
+share a port in exactly one of those cliques. Lean checks
+[the branching lemma](https://github.com/brianrabern/bkdb/blob/81cec4fb7eb4739dc21a8a3ec9204da18326c891/proofs/bk9-core/VetoBranch.lean),
+[the swap](https://github.com/brianrabern/bkdb/blob/81cec4fb7eb4739dc21a8a3ec9204da18326c891/proofs/bk9-core/VetoTurn.lean)
+and [the repair bound](https://github.com/brianrabern/bkdb/blob/81cec4fb7eb4739dc21a8a3ec9204da18326c891/proofs/bk9-core/VetoCopy.lean).
+[A local example](https://github.com/brianrabern/bkdb/blob/81cec4fb7eb4739dc21a8a3ec9204da18326c891/research/blockers/veto_swap.py)
+realizes the exchange. The general case remains open.
 
 ### Following a veto back to a wall
 
