@@ -9,6 +9,9 @@ with degrees at most three and four. Repeated contacts are allowed.
 [Lean](../proofs/bk9-core/AgreementStep.lean) proves this without
 criticality. In a least counterexample the three mates below therefore
 [exclude such a pair of sets](../proofs/bk9-core/AgreementIntersection.lean).
+For any two high mates,
+[two separated induced paths of lows](EXTERIOR_PATHS.md) avoiding the
+third mate must meet every further low path internally.
 
 **[Three contacts land on a triangle](DIRECT_CONTACTS.md).** In a
 least counterexample an outside vertex sees at most three vertices

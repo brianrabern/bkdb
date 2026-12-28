@@ -23,7 +23,8 @@ for f in AgreementFrame AgreementPeel AgreementOre AgreementTest AgreementBounda
     AgreementChoice AgreementComponent AgreementSignal AgreementBundle AgreementPalette AgreementDescent AgreementReopen \
     AgreementGate AgreementWeight AgreementReverse AgreementRoot AgreementLift \
     AgreementBarrier AgreementAvoid AgreementMinority AgreementSolo AgreementThree AgreementTripod \
-    AgreementTree AgreementSeparate AgreementTight AgreementStep AgreementIntersection; do
+    AgreementTree AgreementSeparate AgreementTight AgreementStep AgreementIntersection AgreementThird AgreementReach AgreementIsolation \
+    AgreementAppend AgreementOutside AgreementExhaust; do
   echo "$f"
   lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
 done
@@ -36,7 +37,7 @@ import AgreementLowPort
 import AgreementTrio
 import AgreementChoice
 import AgreementComponent
-import AgreementIntersection
+import AgreementExhaust
 open BK9.V3.Agreement
 #print Frame
 #print Smaller
@@ -194,5 +195,29 @@ open BK9.V3.Agreement
 #print axioms Least.intersection
 #check Fan.intersection
 #print axioms Fan.intersection
+#check Bundle.twoFree
+#print axioms Bundle.twoFree
+#check Bundle.prescribe
+#print axioms Bundle.prescribe
+#check Bundle.third
+#print axioms Bundle.third
+#check Bundle.reach
+#print axioms Bundle.reach
+#check Bundle.noThird
+#print axioms Bundle.noThird
+#check Bundle.fixedNeighbor
+#print axioms Bundle.fixedNeighbor
+#check Bundle.isolation
+#print axioms Bundle.isolation
+#check Bundle.append
+#print axioms Bundle.append
+#check Bundle.noFurther
+#print axioms Bundle.noFurther
+#check Bundle.noCommonOutside
+#print axioms Bundle.noCommonOutside
+#check Bundle.remote
+#print axioms Bundle.remote
+#check Bundle.exhaust
+#print axioms Bundle.exhaust
 LEAN
 lean -DwarningAsError=true "$work/Audit.lean"

@@ -210,6 +210,11 @@ Two further restrictions hold in a least counterexample.
   extends across $u$, so deleting the link must preserve agreement.
   [Lean](../proofs/bk9-core/AgreementGate.lean)
 
+There is also a [stronger path theorem](EXTERIOR_PATHS.md) when
+a third vertex agrees. Once two separated induced low paths avoid
+the third vertex, every further low path between their ends must
+meet one of them internally, even if there are edges between paths.
+
 These are conditional results. We have no proof that a pair of
 separated sets reaching all three must exist. One connected region,
 connections through vertices of remaining degree five, and graphs
