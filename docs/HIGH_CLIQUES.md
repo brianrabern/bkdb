@@ -1,10 +1,31 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/bd48cb7805b28faa3bf2e1d6e084924665b7555b/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/89f14e2250439731b89eb1f8737a29b343afdd51/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Repeated contacts and mixed families
+
+[Counting repeated contacts on high triangles](https://github.com/brianrabern/bkdb/blob/89f14e2250439731b89eb1f8737a29b343afdd51/docs/TRIANGLE_PORTS.md)
+gives two more results at every order. Let $G$ be $K_5$-free with
+maximum degree at most five and with highs inducing disjoint triangles.
+
+* When the low components are edges and each meets at most two
+  high triangles, $G$ is four-colorable. The [Lean proof](https://github.com/brianrabern/bkdb/blob/89f14e2250439731b89eb1f8737a29b343afdd51/proofs/bk9-core/TriEdgeColor.lean)
+  allows arbitrary repeated contacts and uses no density input.
+  Different high triangles can omit different colors.
+* Under 3-connectivity, the [mixed theorem](https://github.com/brianrabern/bkdb/blob/89f14e2250439731b89eb1f8737a29b343afdd51/docs/TRIANGLE_PORTS.md#a-mixed-three-color-theorem)
+  permits paired leaves with one contact in each of three triangles
+  or two contacts in one and one in another, together with certain
+  two-triangle pieces without leaves. Lean takes the four-critical
+  density bound as an explicit hypothesis.
+
+The [examples](https://github.com/brianrabern/bkdb/blob/89f14e2250439731b89eb1f8737a29b343afdd51/research/blockers/mixed_masks.py) show why
+three colors on the highs can fail even without common neighbors,
+and why varying one triangle can be insufficient.
+[Replay script](https://github.com/brianrabern/bkdb/blob/89f14e2250439731b89eb1f8737a29b343afdd51/proofs/bk9-core/verify-mixed.sh)
 
 ### Coloring through cycles of high triangles
 
