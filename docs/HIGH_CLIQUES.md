@@ -1,10 +1,28 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/ca5aa91cdb57abc7b0633f818f9299831f644661/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/aa0dc80dbd25650ffa719b9d52373be0b0244a15/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Following a veto back to a wall
+
+[Counting the rows that hold vetoes in place](https://github.com/brianrabern/bkdb/blob/aa0dc80dbd25650ffa719b9d52373be0b0244a15/docs/VETO.md)
+gives a single-rainbow repair through **28 fully occupied four-cliques**
+and at every order when the row–clique incidence graph has no cycle
+of length at most 36. The same limits of one rainbow at a time and
+two exceptional rows per switch apply.
+
+Even with short cycles, chains from wall panels in a trapped minimum
+reach at least six rows that can each change color with the walls
+unchanged. A change at the end of a shortest chain lifts the last
+veto, but an earlier veto must lose one support and retain another.
+The general repair problem remains open. Lean checks
+[the local changes](https://github.com/brianrabern/bkdb/blob/aa0dc80dbd25650ffa719b9d52373be0b0244a15/proofs/bk9-core/Veto.lean),
+[the count](https://github.com/brianrabern/bkdb/blob/aa0dc80dbd25650ffa719b9d52373be0b0244a15/proofs/bk9-core/VetoCount.lean),
+[the short return](https://github.com/brianrabern/bkdb/blob/aa0dc80dbd25650ffa719b9d52373be0b0244a15/proofs/bk9-core/VetoTrail.lean)
+and [the lost link](https://github.com/brianrabern/bkdb/blob/aa0dc80dbd25650ffa719b9d52373be0b0244a15/proofs/bk9-core/VetoChange.lean).
 
 ### Eliminating one rainbow
 
