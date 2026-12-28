@@ -122,3 +122,6 @@ Together with [the fourth-place argument](MIXED_LEAF.md), this
 leaves one or two components offering mixed triples if there are
 exactly three components. A component with no such triple may still
 have mixed pairs, or be colorable without any repeated high colors.
+
+If two offer triples, the third [has a cut vertex](THREE_PINS.md)
+and [a leaf seeing a whole high triangle](THREE_ENDS.md).

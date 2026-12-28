@@ -7,8 +7,12 @@ the repetitions can be realized together, for any number of components.
 [Lean](../proofs/bk9-core/AgreementMarriage.lean) gives a Hall
 obstruction and confines all mixed pairs to two high cliques when
 three components all offer triples. [Counting the remaining contacts](THREE_OFFERS.md)
-rules out that case on paper. A component offering no triple and
-larger deficient families still need to be handled.
+rules out that case on paper. With two mixed triples in different
+components, the [local pin lemma](../proofs/bk9-core/AgreementLocalPins.lean)
+rules out [long cycles](../proofs/bk9-core/AgreementPinCover.lean)
+as the third component. The [two-connected case](THREE_PINS.md)
+and [end blocks](THREE_ENDS.md) force a leaf seeing a whole high
+triangle on paper. The general deficient families remain open.
 
 **[The fourth place and the third component](MIXED_LEAF.md).**
 A least counterexample has at least three low components, and a low

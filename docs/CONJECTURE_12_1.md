@@ -85,7 +85,11 @@ one member of it. Then $G$ is 5-Ore.
    This [Hall obstruction](../proofs/bk9-core/AgreementMarriage.lean)
    holds for arbitrary order and number of components. If there are
    exactly three, [at least one offers nothing](THREE_OFFERS.md)
-   by a further paper argument.
+   by a further paper argument. If two offer triples, the third
+   [cannot be a long cycle](../proofs/bk9-core/AgreementPinCover.lean).
+   The [local argument](THREE_PINS.md) and
+   [end blocks](THREE_ENDS.md) further force a leaf seeing a whole
+   high triangle on paper.
 
 7. **Open.** Rule out this irredundant cover. In concrete terms, assign
    the four colors injectively on each high clique so that **each**

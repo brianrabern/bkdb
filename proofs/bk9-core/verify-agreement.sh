@@ -32,7 +32,7 @@ for f in AgreementFrame AgreementPeel AgreementOre AgreementTest AgreementBounda
     AgreementCommonColour AgreementUnique AgreementObstruction \
     AgreementTileGlue AgreementWholeBlocks AgreementTileTest AgreementIsolated AgreementTileCover \
     AgreementFrozen AgreementRequests AgreementPeers AgreementForkSide AgreementUniform AgreementCyclePacking \
-    AgreementTrim AgreementCubic AgreementMerge AgreementOwners AgreementMarriage; do
+    AgreementTrim AgreementCubic AgreementMerge AgreementOwners AgreementMarriage AgreementLocalPins AgreementPinCover; do
   echo "$f"
   lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
 done
@@ -50,7 +50,7 @@ import AgreementCenter
 import AgreementTwoLow
 import AgreementTileCover
 import AgreementCyclePacking
-import AgreementMarriage
+import AgreementPinCover
 open BK9.V3.Agreement
 #print Frame
 #print Smaller
@@ -408,5 +408,15 @@ open BK9.V3.Agreement
 #print axioms Least.escape
 #check Least.threeNarrow
 #print axioms Least.threeNarrow
+#check Least.localPins
+#print axioms Least.localPins
+#check Least.leaveOne
+#print axioms Least.leaveOne
+#check Least.pinCover
+#print axioms Least.pinCover
+#check Least.fourPins
+#print axioms Least.fourPins
+#check Least.noLongCycle
+#print axioms Least.noLongCycle
 LEAN
 lean -DwarningAsError=true "$work/Audit.lean"
