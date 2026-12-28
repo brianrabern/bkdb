@@ -1,29 +1,36 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/ffa4cba986f607337b77c25d361f1b01c8e10443/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/615ec9e1c349fbdc19f125cfa5041bfd1a4b3efe/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
 
 ### Brooks with one blank
 
-[Two proofs of Brooks](https://github.com/brianrabern/bkdb/blob/ffa4cba986f607337b77c25d361f1b01c8e10443/docs/BLANK.md)
-use a circuit that forces two labels to agree. The second proves a
-sliding puzzle for arbitrary labels. With a proper partial coloring,
-slides preserve every color count. This gives the Kostochka–Nakprasit
-strengthening and Catlin's theorem. Lean checks
-[the first proof](https://github.com/brianrabern/bkdb/blob/ffa4cba986f607337b77c25d361f1b01c8e10443/proofs/bk9-core/Blank.lean)
-and [the puzzle and both consequences](https://github.com/brianrabern/bkdb/blob/ffa4cba986f607337b77c25d361f1b01c8e10443/proofs/bk9-core/Slides.lean).
+[The literature comparison](https://github.com/brianrabern/bkdb/blob/615ec9e1c349fbdc19f125cfa5041bfd1a4b3efe/docs/BROOKS_ROUTES.md)
+distinguishes Landon's short proofs, covers the seven proofs in the
+survey with Cranston, and traces earlier sliding arguments to Srinivasan
+and to Panconesi and Srinivasan.
 
-[The same return move](https://github.com/brianrabern/bkdb/blob/ffa4cba986f607337b77c25d361f1b01c8e10443/docs/SIX_DOORS.md)
-colors the independent-low four-clique instance at every order if each
-clique has at most six edges to lows. Lean checks
-[the return argument](https://github.com/brianrabern/bkdb/blob/ffa4cba986f607337b77c25d361f1b01c8e10443/proofs/bk9-core/SixDoors.lean)
-and [the theorem for local constraints](https://github.com/brianrabern/bkdb/blob/ffa4cba986f607337b77c25d361f1b01c8e10443/proofs/bk9-core/SixRules.lean).
-The reduction from graphs is on paper, with
-[exhaustive checks of the local cases](https://github.com/brianrabern/bkdb/blob/ffa4cba986f607337b77c25d361f1b01c8e10443/research/blockers/six_doors.py).
-Seven and eight contacts remain open.
+[Two proofs of Brooks](https://github.com/brianrabern/bkdb/blob/615ec9e1c349fbdc19f125cfa5041bfd1a4b3efe/docs/BLANK.md)
+lead to [a path lemma for lists](https://github.com/brianrabern/bkdb/blob/615ec9e1c349fbdc19f125cfa5041bfd1a4b3efe/docs/CHASE.md).
+Every inclusion-minimal repair of a one-blank degree-list coloring
+can be carried out by sliding along a simple path. Lean checks
+[the first Brooks proof](https://github.com/brianrabern/bkdb/blob/615ec9e1c349fbdc19f125cfa5041bfd1a4b3efe/proofs/bk9-core/Blank.lean),
+[the puzzle and Catlin](https://github.com/brianrabern/bkdb/blob/615ec9e1c349fbdc19f125cfa5041bfd1a4b3efe/proofs/bk9-core/Slides.lean),
+[the repair lemma](https://github.com/brianrabern/bkdb/blob/615ec9e1c349fbdc19f125cfa5041bfd1a4b3efe/proofs/bk9-core/Chase.lean),
+[list domination](https://github.com/brianrabern/bkdb/blob/615ec9e1c349fbdc19f125cfa5041bfd1a4b3efe/proofs/bk9-core/Dominate.lean)
+and [the local form](https://github.com/brianrabern/bkdb/blob/615ec9e1c349fbdc19f125cfa5041bfd1a4b3efe/proofs/bk9-core/ChaseLists.lean).
+The logarithmic length estimate is on paper.
+
+[The six-contact argument](https://github.com/brianrabern/bkdb/blob/615ec9e1c349fbdc19f125cfa5041bfd1a4b3efe/docs/SIX_DOORS.md)
+now allows lists and gives a [precoloring test](https://github.com/brianrabern/bkdb/blob/615ec9e1c349fbdc19f125cfa5041bfd1a4b3efe/research/blockers/precolor.py)
+for some families with seven or eight contacts, including fully
+occupied examples. Lean checks [the return argument](https://github.com/brianrabern/bkdb/blob/615ec9e1c349fbdc19f125cfa5041bfd1a4b3efe/proofs/bk9-core/SixDoors.lean)
+and [the theorem for local constraints](https://github.com/brianrabern/bkdb/blob/615ec9e1c349fbdc19f125cfa5041bfd1a4b3efe/proofs/bk9-core/SixRules.lean).
+The graph reduction and precoloring applications are on paper.
+The unrestricted case remains open.
 
 ### Saving a color at many vertices
 
