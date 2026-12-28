@@ -9,7 +9,9 @@ variable {V Q : Type*} [DecidableEq V]
 
 structure Rules (V Q : Type*) [DecidableEq V] where
   incident : V → Finset Q
-  degree : ∀ i, (incident i).card ≤ 4
+  palette : V → Finset Color
+  avail : ∀ i, (palette i).Nonempty
+  degree : ∀ i, (incident i).card ≤ (palette i).card
   bad : Q → (V → Color) → Prop
   outside : ∀ {i q}, q ∉ incident i → ∀ f b, bad q (update f i b) ↔ bad q f
   thin : ∀ {i q f a b}, (∃ t, ¬ bad q (update f i t)) →
@@ -23,10 +25,11 @@ structure Rules (V Q : Type*) [DecidableEq V] where
 namespace Rules
 variable (R : Rules V Q)
 
-def hole (i) (f : V → Color) := ∀ q, ∃ b, ¬ R.bad q (update f i b)
+def hole (i) (f : V → Color) :=
+  (∀ j, j ≠ i → f j ∈ R.palette j) ∧ ∀ q, ∃ b, ¬ R.bad q (update f i b)
 
 structure Critical : Prop where
-  no : ∀ f, ∃ q, R.bad q f
+  no : ∀ f, (∀ j, f j ∈ R.palette j) → ∃ q, R.bad q f
   start : ∀ i, ∃ f, R.hole i f
 
 noncomputable def block (i : V) (q : Q) (f : V → Color) : Color := by
@@ -40,43 +43,53 @@ theorem value {i q f b} (live : R.hole i f) (bad : R.bad q (update f i b)) :
   have e : ∃ t, R.bad q (update f i t) := ⟨b,bad⟩
   unfold block
   rw [dite_eq_left e]
-  exact R.thin (live q) e.choose_spec bad
+  exact R.thin (live.2 q) e.choose_spec bad
 
 include h
-theorem full {i f} (live : R.hole i f) (b) :
+theorem full {i f} (live : R.hole i f) (b) (mb : b ∈ R.palette i) :
     ∃ q ∈ R.incident i, R.bad q (update f i b) := by
-  obtain ⟨q,bad⟩ := h.no (update f i b)
+  obtain ⟨q,bad⟩ := h.no (update f i b) (by
+    intro j
+    by_cases e : j = i
+    · subst j; rwa [update_self]
+    rw [update_of_ne e]; exact live.1 j e)
   refine ⟨q,?_,bad⟩
   by_contra miss
-  obtain ⟨t,ok⟩ := live q
+  obtain ⟨t,ok⟩ := live.2 q
   exact ok ((R.outside miss f t).mpr ((R.outside miss f b).mp bad))
 
+theorem covered {i f} (live : R.hole i f) :
+    R.palette i ⊆ (R.incident i).image (fun q => R.block i q f) := by
+  intro b mb
+  obtain ⟨q,m,bad⟩ := full h live b mb
+  exact mem_image.mpr ⟨q,m,value live bad⟩
+
 theorem unique {i f} (live : R.hole i f) :
-    Set.InjOn (fun q => R.block i q f) (R.incident i) := by
-  have all : (R.incident i).image (fun q => R.block i q f) = univ := by
-    apply eq_univ_of_forall
-    intro b
-    obtain ⟨q,m,bad⟩ := full h live b
-    exact mem_image.mpr ⟨q,m,value live bad⟩
-  apply card_image_iff.mp
-  refine le_antisymm card_image_le ?_
-  rw [all,card_univ,Fintype.card_fin]
-  exact R.degree i
+    Set.InjOn (fun q => R.block i q f) (R.incident i) :=
+  card_image_iff.mp (le_antisymm card_image_le
+    ((R.degree i).trans (card_le_card (covered h live))))
+
+theorem allowed {i q f} (live : R.hole i f) (m : q ∈ R.incident i) :
+    R.block i q f ∈ R.palette i := by
+  rw [eq_of_subset_of_card_le (covered h live) (card_image_le.trans (R.degree i))]
+  exact mem_image.mpr ⟨q,m,rfl⟩
 
 theorem forced {i q f} (live : R.hole i f) (m : q ∈ R.incident i) :
     R.bad q (update f i (R.block i q f)) := by
-  obtain ⟨p,n,bad⟩ := full h live (R.block i q f)
+  obtain ⟨p,n,bad⟩ := full h live (R.block i q f) (allowed h live m)
   rwa [unique h live n m (value live bad)] at bad
 
 noncomputable def board (h : R.Critical) : Board V Q where
+  palette := R.palette
+  avail := R.avail
   live := R.hole
   atRow i q := q ∈ R.incident i
   block := R.block
   arc := R.arc
   can := R.can
   start := h.start
-  full := fun live b => by
-    obtain ⟨q,m,bad⟩ := full h live b
+  full := fun live b mb => by
+    obtain ⟨q,m,bad⟩ := full h live b mb
     exact ⟨q,m,value live bad⟩
   diff := fun live _m _n => unique h live _m _n
   valid := R.valid
@@ -86,6 +99,11 @@ noncomputable def board (h : R.Critical) : Board V Q where
     have bad := forced h live (R.ends e).1
     let g := update f i (R.block i q f)
     have hj : R.hole j g := by
+      constructor
+      · intro v _
+        by_cases vi : v = i
+        · subst v; unfold g; rw [update_self]; exact allowed h live (R.ends e).1
+        unfold g; rw [update_of_ne vi]; exact live.1 v vi
       intro p
       by_cases pq : p = q
       · subst p
@@ -95,7 +113,7 @@ noncomputable def board (h : R.Critical) : Board V Q where
       intro wrong
       by_cases m : p ∈ R.incident i
       · exact pq (unique h live m (R.ends e).1 (value live wrong))
-      obtain ⟨t,ok⟩ := live p
+      obtain ⟨t,ok⟩ := live.2 p
       exact ok ((R.outside m f t).mpr ((R.outside m f _).mp wrong))
     refine ⟨hj,value hj ?_⟩
     have eq : g j = f j := update_of_ne (R.ends e).2.2.symm _ _
@@ -128,7 +146,7 @@ theorem singles {q T} (s : R.Star q T) : Singles (board h) q T := by
   refine ⟨s.two,s.touches,s.arcs,?_,?_⟩
   · intro i m f hf j mj ne
     have g := forced h hf m
-    obtain ⟨b,ok⟩ := hf q
+    obtain ⟨b,ok⟩ := hf.2 q
     have e := s.agree i m _ g ⟨b,by rwa [update_idem]⟩ j mj
     rw [update_self,update_of_ne ne.symm] at e
     exact e
@@ -164,9 +182,10 @@ theorem paired {q i j Y} (p : R.Pair q i j Y) :
   exact e
 
 theorem no_critical [Fintype V] [Nonempty V]
+    (few : SparseShort (board h))
     (forms : ∀ q, (∃ T, R.Star q T) ∨
       ∀ i, q ∈ R.incident i → ∃ j Y, R.Pair q i j Y) : False := by
-  apply impossible (board h)
+  refine impossible (board h) ?_ few
   intro q
   rcases forms q with ⟨T,s⟩|p
   · exact .inl ⟨T,singles h s⟩

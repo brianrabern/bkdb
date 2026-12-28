@@ -29,7 +29,7 @@ Maximize what is still reachable from the starting point r upon deletion
 of x. An unseen neighbor would be a better deletion. -/
 omit [DecidableEq V] [DecidableRel G.Adj] in
 theorem pivot (hr : r ∈ H) (ne : ∃ a ∈ H, G.Adj r a) :
-    ∃ x ∈ H, Route G ↑H r x ∧
+    ∃ x ∈ H, x ≠ r ∧ Route G ↑H r x ∧
       ∀ w ∈ H, G.Adj x w → ∀ y ∈ H, G.Adj x y → Route G (Away H x) w y := by
   classical
   let A := H.filter fun x => x ≠ r ∧ Route G ↑H r x
@@ -68,7 +68,7 @@ theorem pivot (hr : r ∈ H) (ne : ∃ a ∈ H, G.Adj r a) :
       (fun q => (endpoint q root).2 rfl)⟩
     exact (best w (mem_filter.mpr ⟨mw,wr,p.tail ⟨ew,mw⟩⟩)).not_gt
       (card_lt_card ⟨inc,fun s => out (s seen)⟩)
-  exact ⟨x,mx,p,fun w mw ew y my ey => (back (see w mw ew) root).trans (see y my ey)⟩
+  exact ⟨x,mx,xr,p,fun w mw ew y my ey => (back (see w mw ew) root).trans (see y my ey)⟩
 
 variable {Live : V → (V → Fin k) → Prop} (T : Trap G H Live)
 include T
@@ -157,7 +157,7 @@ theorem rigidity (three : 3 ≤ k) (hr : r ∈ H) (h : Live r c) :
     ∃ D, G.IsNClique (k+1) D := by
   have ne : (N G H r).Nonempty := card_pos.mp (by rw [(T.full hr h).1]; omega)
   obtain ⟨a,ma⟩ := ne
-  obtain ⟨x,hx,p,joined⟩ := pivot hr ⟨a,mem_filter.mp ma⟩
+  obtain ⟨x,hx,_,p,joined⟩ := pivot hr ⟨a,mem_filter.mp ma⟩
   obtain ⟨d,hd,_⟩ := walk T (S := ↑H) (fun _ m => m) h hr p
   exact ⟨_,clique_of_sealed T hx hd (fun my e => slide_sealed T three hx hd joined my e)⟩
 
@@ -190,33 +190,36 @@ theorem play (three : 3 ≤ k) (bound : ∀ a ∈ H, (N G H a).card ≤ k)
   obtain ⟨D,hD⟩ := rigidity closed three hr stuck
   exact free D hD
 
+section
+omit T
+variable {C : Type*} [DecidableEq C] {f : V → C}
+
 /-- Population of a named color on the occupied vertices. -/
-def pop (S : Finset V) (f : V → Fin k) (b : Fin k) :=
+def pop (S : Finset V) (f : V → C) (b : C) :=
   (S.filter fun i => f i = b).card
 
-omit T [DecidableRel G.Adj] in
-theorem pop_split (hx : x ∈ H) (b : Fin k) :
-    pop H c b = pop (H.erase x) c b + if c x = b then 1 else 0 := by
+theorem pop_split (hx : x ∈ H) (b : C) :
+    pop H f b = pop (H.erase x) f b + if f x = b then 1 else 0 := by
   unfold pop
   conv => lhs; rw [← insert_erase hx, filter_insert]
   split
   · exact card_insert_of_notMem (by simp)
   · simp
 
-omit T [DecidableRel G.Adj] in
-theorem pop_erase (t b : Fin k) :
-    pop (H.erase x) (Function.update c x t) b = pop (H.erase x) c b := by
+theorem pop_erase (t b : C) :
+    pop (H.erase x) (Function.update f x t) b = pop (H.erase x) f b := by
   unfold pop
   congr 1
   apply filter_congr
   intro i m
   rw [Function.update_of_ne (mem_erase.mp m).1]
 
-omit T [DecidableRel G.Adj] in
-theorem pop_slide (hx : x ∈ H) (hy : y ∈ H) (ne : x ≠ y) (b : Fin k) :
-    pop (H.erase y) (Function.update c x (c y)) b = pop (H.erase x) c b := by
+theorem pop_slide (hx : x ∈ H) (hy : y ∈ H) (ne : x ≠ y) (b : C) :
+    pop (H.erase y) (Function.update f x (f y)) b = pop (H.erase x) f b := by
   rw [pop_split (mem_erase.mpr ⟨ne,hx⟩), pop_erase, Function.update_self,
     erase_right_comm, ← pop_split (mem_erase.mpr ⟨ne.symm,hy⟩)]
+
+end
 
 omit T in
 /-- Kostochka–Nakprasit: slides preserve every population and the

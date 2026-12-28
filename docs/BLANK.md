@@ -1,5 +1,10 @@
 # Brooks with one blank
 
+See [the comparison with Landon’s proofs and earlier work](BROOKS_ROUTES.md)
+and [the simple-path refinement](CHASE.md). The latter gives a
+logarithmic bound and treats vertex lists. The argument below is
+self-contained.
+
 Put a label from $1,\ldots,k$ on every vertex but one. If a label
 is missing from the neighbors of the blank, we win. Otherwise slide
 any neighboring label into the blank, leaving its old vertex blank.
@@ -121,7 +126,10 @@ uses this idea when the blank moves between independent low vertices
 and a whole clique takes the place of an edge.
 
 See also [Landon Rabern's inductive proof in Lean](../proofs/bk9-core/BrooksLean/Brooks.lean).
-Moving a missing vertex by shifting colors has precedents, for instance
+The closest precedent for the circuit argument is
+[Srinivasan’s 1992 report, Lemmas 4–5](https://hdl.handle.net/1813/6188).
+[Panconesi and Srinivasan (1995)](https://doi.org/10.1007/BF01200759)
+already gave logarithmic augmenting paths for ordinary coloring. See also
 the shifting operation before Proposition 11 of
 [On DP-coloring of digraphs](https://onlinelibrary.wiley.com/doi/full/10.1002/jgt.22535).
 We make no claim of priority for these arguments.
@@ -143,13 +151,16 @@ To replay both proofs and the four-clique lemmas in a configured
 `proofs/bk9-core` checkout, run
 
 ```sh
+lake build BK9.GallaiForest
 work=$(mktemp -d)
 lake env bash -ec '
   export LEAN_PATH="$1:$LEAN_PATH"
-  for f in Blank Slides SixDoors SixRules; do
+  for f in Blank Slides SixDoors SixRules Chase Dominate ChaseLists; do
     lean -DwarningAsError=true -o "$1/$f.olean" "$f.lean"
   done
 ' bash "$work"
+python3 ../../research/blockers/chase.py
 python3 ../../research/blockers/blank.py
 python3 ../../research/blockers/six_doors.py
+python3 ../../research/blockers/precolor.py
 ```

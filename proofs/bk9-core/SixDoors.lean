@@ -9,13 +9,15 @@ abbrev Color := Fin 4
 variable {V Q : Type*} [DecidableEq V]
 
 structure Board (V Q : Type*) [DecidableEq V] where
+  palette : V → Finset Color
+  avail : ∀ i, (palette i).Nonempty
   live : V → (V → Color) → Prop
   atRow : V → Q → Prop
   block : V → Q → (V → Color) → Color
   arc : V → Q → V → Prop
   can : V → Q → V → Prop
   start : ∀ i, ∃ f, live i f
-  full : ∀ {i f}, live i f → ∀ b, ∃ q, atRow i q ∧ block i q f = b
+  full : ∀ {i f}, live i f → ∀ b ∈ palette i, ∃ q, atRow i q ∧ block i q f = b
   diff : ∀ {i f q p}, live i f → atRow i q → atRow i p →
     block i q f = block i p f → q = p
   valid : ∀ {i q j}, arc i q j → can i q j
@@ -208,10 +210,10 @@ incoming neighbors, can have changed when the blank comes back. -/
 theorem route {S : Finset V} (s : Sink B S) (six : Six B) {i : V} {q : Q}
     (hi : i ∈ S) (touch : B.atRow i q)
     (join : ∀ w ∈ S, (links B).Adj i w → ∀ y ∈ S, (links B).Adj i y →
-      Blank.Route (links B) (Blank.Away S i) w y) {f} (hf : B.live i f) (t : Color) :
+      Blank.Route (links B) (Blank.Away S i) w y) {f} (hf : B.live i f) (t : Color) (mt : t ∈ B.palette i) :
     ∃ g, B.live i g ∧ B.block i q g = t ∧ (∀ v ∉ S, g v = f v) ∧
       ∃ j, ∀ v, B.arc v q i → v ≠ j → g v = f v := by
-  obtain ⟨p,tp,e⟩ := B.full hf t
+  obtain ⟨p,tp,e⟩ := B.full hf t mt
   obtain ⟨w,iw,wi⟩ := (local_rule B six s hi tp).1
   obtain ⟨y,iy,yi⟩ := (local_rule B six s hi touch).1
   have mw := s.2.1 i hi p w iw
@@ -254,31 +256,45 @@ theorem route {S : Finset V} (s : Sink B S) (six : Six B) {i : V} {q : Q}
   intro v a n
   rw [Function.update_of_ne n,rest _ a]
 
-theorem impossible [Fintype V] [Nonempty V] (six : Six B) : False := by
+/-- Every connected set of reversible moves contains at most one
+row with fewer than three available colors. -/
+def SparseShort (B : Board V Q) : Prop :=
+  ∀ r i, (B.palette r).card < 3 → (B.palette i).card < 3 →
+    Blank.Route (links B) Set.univ r i → i = r
+
+theorem impossible [Fintype V] [Nonempty V] (six : Six B) (few : SparseShort B) : False := by
   obtain ⟨S,s⟩ := sink B
-  obtain ⟨r,mr⟩ := s.1
+  obtain ⟨r,mr,least⟩ := exists_min_image S (fun a => (B.palette a).card) s.1
   obtain ⟨_,h⟩ := B.start r
-  obtain ⟨p,tp,_⟩ := B.full h 0
+  obtain ⟨d,md⟩ := B.avail r
+  obtain ⟨p,tp,_⟩ := B.full h d md
   obtain ⟨w,rw,wr⟩ := (local_rule B six s mr tp).1
-  obtain ⟨i,hi,_,join⟩ := Blank.pivot (G := links B) mr ⟨w,s.2.1 _ mr _ _ rw,p,rw,wr⟩
+  obtain ⟨i,hi,ir,path,join⟩ := Blank.pivot (G := links B) mr ⟨w,s.2.1 _ mr _ _ rw,p,rw,wr⟩
+  have large : 3 ≤ (B.palette i).card := by
+    by_contra! small
+    apply ir
+    apply few r i ((least _ hi).trans_lt small) small
+    exact Relation.ReflTransGen.mono (fun _ _ e => ⟨e.1,Set.mem_univ _⟩) _ _ path
   obtain ⟨f,hf⟩ := B.start i
-  obtain ⟨q,tq,zero⟩ := B.full hf 0
+  obtain ⟨z,mz⟩ := B.avail i
+  obtain ⟨q,tq,zero⟩ := B.full hf z mz
   have send := route B s six hi tq join hf
   rcases (local_rule B six s hi tq).2 with ⟨a,b,ne,ai,bi,force⟩|⟨a,b,na,nb,force⟩
-  · obtain ⟨g,hg,one,_,j,fix⟩ := send 1
+  · obtain ⟨t,mt,nt⟩ := exists_mem_notMem_of_card_lt_card
+      (show ({z} : Finset Color).card < (B.palette i).card by rw [card_singleton]; omega)
+    obtain ⟨g,hg,one,_,j,fix⟩ := send t mt
     have eq : B.block i q g = B.block i q f := by
       by_cases e : a = j
       · subst j
         rw [← (force g hg).2,← (force f hf).2,fix b bi ne.symm]
       rw [← (force g hg).1,← (force f hf).1,fix a ai e]
-    exact one_ne_zero (one.symm.trans (eq.trans zero))
-  obtain ⟨t,_,n⟩ := exists_mem_notMem_of_card_lt_card
-    (show ({f a,f b} : Finset Color).card < (univ : Finset Color).card by
+    exact nt (mem_singleton.mpr (one.symm.trans (eq.trans zero)))
+  obtain ⟨t,mt,n⟩ := exists_mem_notMem_of_card_lt_card
+    (show ({f a,f b} : Finset Color).card < (B.palette i).card by
       have le := card_insert_le (f a) ({f b} : Finset Color)
       rw [card_singleton] at le
-      rw [card_univ,Fintype.card_fin]
       omega)
-  obtain ⟨g,hg,e,fix,_⟩ := send t
+  obtain ⟨g,hg,e,fix,_⟩ := send t mt
   have eq := force g hg
   rw [fix a na,fix b nb,e] at eq
   exact n (by simpa using eq)

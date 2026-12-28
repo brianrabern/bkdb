@@ -4,15 +4,21 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
-**One blank.** [Two proofs of Brooks](BLANK.md) give a sliding
-puzzle on arbitrary labels and a proof of Catlin's theorem.
-Lean checks [the first proof](../proofs/bk9-core/Blank.lean)
-and [the puzzle and color counts](../proofs/bk9-core/Slides.lean).
-[The same return move](SIX_DOORS.md) colors the independent-low
-four-clique problem when each clique has at most six contacts with
-lows. Lean checks [the return argument](../proofs/bk9-core/SixDoors.lean)
+**One blank and lists.** [Landon's Brooks proofs and earlier sliding
+arguments](BROOKS_ROUTES.md) put [the two blank proofs](BLANK.md)
+in context. [A smallest repair is a path](CHASE.md) proves that every
+inclusion-minimal completion of a one-blank degree-list coloring follows
+a simple path. Lean checks [the path theorem](../proofs/bk9-core/Chase.lean),
+[domination](../proofs/bk9-core/Dominate.lean) and
+[the local form](../proofs/bk9-core/ChaseLists.lean).
+
+[The six-contact theorem](SIX_DOORS.md) now allows one short list per
+connected group of lows. This gives a [precoloring test](../research/blockers/precolor.py)
+for seven and eight contacts, including some fully occupied families.
+Lean checks [the return argument](../proofs/bk9-core/SixDoors.lean)
 and [the theorem for local constraints](../proofs/bk9-core/SixRules.lean).
-The reduction from graphs is on paper. Seven and eight contacts remain open.
+The graph reduction and precoloring applications are on paper.
+The unrestricted case remains open.
 
 **Saving a color.** [A simultaneous Brooks step](SPARE.md) gives a
 forest test for independent lows and four-cliques at every order.
