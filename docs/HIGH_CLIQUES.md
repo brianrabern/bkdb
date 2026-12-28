@@ -1,5 +1,15 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**[Conjecture 12.1, a contradiction proof with the open step marked](CONJECTURE_12_1.md).**
+A low component blocks a coloring precisely when each color separately
+passes a test on its contacts and whole blocks. This gives an
+[irredundant cover on the highs](../proofs/bk9-core/AgreementTileCover.lean).
+Excluding the cover remains open. A least counterexample must have
+disconnected lows. If any low is isolated among them, there must be
+at least three low components.
+[Bridge argument](LOW_BRIDGES.md) ·
+[Lean exclusion](../proofs/bk9-core/AgreementIsolated.lean)
+
 **[A connected separator gives a smaller triple](CONNECTED_SEPARATOR.md).**
 Suppose two exposed vertices always agree. If one connected set of
 remaining degree at most four separates them, deleting part of that set

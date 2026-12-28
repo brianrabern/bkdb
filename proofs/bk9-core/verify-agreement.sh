@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run from proofs/bk9-core after lake build LowSplit ForcedEdge.
+# Run from proofs/bk9-core after lake build LowSplit ForcedEdge StaticColour.
 set -euo pipefail
 cd "$(dirname "$0")"
 work=$(mktemp -d)
@@ -26,7 +26,11 @@ for f in AgreementFrame AgreementPeel AgreementOre AgreementTest AgreementBounda
     AgreementTree AgreementSeparate AgreementTight AgreementStep AgreementIntersection AgreementThird AgreementReach AgreementIsolation \
     AgreementAppend AgreementOutside AgreementExhaust \
     AgreementCross AgreementReplace AgreementCenter AgreementDistrict AgreementTerritory AgreementZones AgreementBranches \
-    AgreementShore AgreementNarrow AgreementCascade AgreementDetour AgreementBypass AgreementTwoLow; do
+    AgreementShore AgreementNarrow AgreementCascade AgreementDetour AgreementBypass AgreementTwoLow \
+    AgreementStart AgreementCutEdge AgreementEdgeRows AgreementBalanced AgreementEdgeResult AgreementNeighbour \
+    AgreementShared AgreementDiagonal AgreementRecombine AgreementOneColour AgreementCover AgreementBudget \
+    AgreementCommonColour AgreementUnique AgreementObstruction \
+    AgreementTileGlue AgreementWholeBlocks AgreementTileTest AgreementIsolated AgreementTileCover; do
   echo "$f"
   lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
 done
@@ -42,6 +46,7 @@ import AgreementComponent
 import AgreementExhaust
 import AgreementCenter
 import AgreementTwoLow
+import AgreementTileCover
 open BK9.V3.Agreement
 #print Frame
 #print Smaller
@@ -283,5 +288,73 @@ open BK9.V3.Agreement
 #print axioms Fan.detour
 #check MinimalPins.twoLow
 #print axioms MinimalPins.twoLow
+#check Least.fork
+#print axioms Least.fork
+#check LowBridge.outcome
+#print axioms LowBridge.outcome
+#check Least.bridgeCases
+#print axioms Least.bridgeCases
+#check Least.bridgePins
+#print axioms Least.bridgePins
+#check RainbowOn.balanced
+#print axioms RainbowOn.balanced
+#check balancedNeighbours
+#print axioms balancedNeighbours
+#check Least.aroundOrPins
+#print axioms Least.aroundOrPins
+#check Least.shared
+#print axioms Least.shared
+#check Least.disconnectedLows
+#print axioms Least.disconnectedLows
+#check Column.sized
+#print axioms Column.sized
+#check Column.recombine
+#print axioms Column.recombine
+#check Piece.oneColour
+#print axioms Piece.oneColour
+#check cover_iff
+#print axioms cover_iff
+#check reserveColours
+#print axioms reserveColours
+#check Least.budget
+#print axioms Least.budget
+#check Least.cost
+#print axioms Least.cost
+#check Least.twoLimited
+#print axioms Least.twoLimited
+#check TwoPieces.only
+#print axioms TwoPieces.only
+#check TwoPieces.free
+#print axioms TwoPieces.free
+#check TwoPieces.fixed
+#print axioms TwoPieces.fixed
+#check irredundant
+#print axioms irredundant
+#check Least.obstruction
+#print axioms Least.obstruction
+#check of_no_obstruction
+#print axioms of_no_obstruction
+#check Column.splice
+#print axioms Column.splice
+#check Column.layout
+#print axioms Column.layout
+#check Column.Layout.fits
+#print axioms Column.Layout.fits
+#check Column.Layout.realize
+#print axioms Column.Layout.realize
+#check Column.exactTest
+#print axioms Column.exactTest
+#check criticalBox
+#print axioms criticalBox
+#check Least.threeClasses
+#print axioms Least.threeClasses
+#check Least.isolated
+#print axioms Least.isolated
+#check criticalCover
+#print axioms criticalCover
+#check Least.tileObstruction
+#print axioms Least.tileObstruction
+#check of_no_tile_cover
+#print axioms of_no_tile_cover
 LEAN
 lean -DwarningAsError=true "$work/Audit.lean"
