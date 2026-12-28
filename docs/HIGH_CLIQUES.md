@@ -1,5 +1,15 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**Persistent agreements.** [When an agreement forces an Ore separation](AGREEMENT_ORE.md)
+gives an equivalent coloring test. Outside $K_5$, can we find two highs
+that must agree in color after deleting two neighbors of one and one
+neighbor of the other? [Lean checks the equivalence](../proofs/bk9-core/AgreementTest.lean).
+In a least counterexample every agreeing pair of high contacts uses
+just one edge each across the deletion. Adding the edge between them
+forces a smaller non-Ore critical graph with a single extra edge
+joining high cliques. [Lean proof](../proofs/bk9-core/AgreementBridge.lean).
+The existence of a pair passing the test is open.
+
 **Simultaneous exchanges.** [How agreements can vary together](PAIR_CLOSURE.md)
 shows that after pairing the colors, one condition on two contacts
 protects a whole low component. One parity condition on four contacts
