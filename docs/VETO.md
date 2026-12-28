@@ -1,5 +1,8 @@
 # What holds a veto in place?
 
+[The branching argument](VETO_BRANCH.md) now gives repair through
+39 four-cliques and describes how a veto can change color.
+
 In the [single-rainbow problem](RAINBOW.md), a repair exists if
 **there are at most 28 four-cliques**, or if **the row–clique incidence
 graph has no cycle of length at most 36**, with no restriction on order.

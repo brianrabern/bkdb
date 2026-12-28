@@ -90,20 +90,22 @@ theorem paid (H : Minimum B f) (nw : ¬Wall (view B f q)) {π}
 
 /-- The number of distinct helpers of a clique outside the walls
 pays for the objections in P. A near wall costs one unit of capacity. -/
-theorem expansion (H : Minimum B f) (P : W → Prop) (q : Q) :
-    #(tax B f q) + 2 * #((tax B f q).filter P) ≤
+theorem outletBound (H : Minimum B f) (P : W → Prop) (q : Q) :
+    (#(tax B f q) + 2 * #((tax B f q).filter P) ≤
       4 + 3 * #(outputs B f P q) + (if Wall (view B f q) then 2 else 0) ∧
-    #((tax B f q).filter P) ≤ 2 * #(outputs B f P q) + (if Wall (view B f q) then 2 else 0) := by
+    #((tax B f q).filter P) ≤ 2 * #(outputs B f P q) + (if Wall (view B f q) then 2 else 0)) ∧
+    (¬Wall (view B f q) → #((tax B f q).filter P) ≤ #(outputs B f P q) ∨
+      #(outputs B f P q) = 1) := by
   have small := capacity H q
   have le : #((tax B f q).filter P) ≤ #(tax B f q) := card_le_card (filter_subset _ _)
   by_cases wall : Wall (view B f q)
   · rw [ite_eq_left wall] at small ⊢
-    constructor <;> omega
-  simp only [wall,↓reduceIte,Nat.add_zero] at small ⊢
+    grind
+  simp only [wall,↓reduceIte,Nat.add_zero,not_false_eq_true,true_implies] at small ⊢
   by_cases v : ∃ x ∈ (tax B f q).filter P, ∃ i a, Near B f q i a x
   · obtain ⟨x,m,i,a,n⟩ := v
     have := nearHelp H m n
-    constructor <;> omega
+    grind
   have cover : ((tax B f q).filter P) ⊆ (asked B f P q ×ˢ (univ : Finset Bool)).image (B q) := by
     intro x m
     rcases fixedOrNear H (mem_filter.mp m).1 with p|n
@@ -114,7 +116,7 @@ theorem expansion (H : Minimum B f) (P : W → Prop) (q : Q) :
   have many := (card_le_card cover).trans card_image_le
   rw [card_product,card_univ,Fintype.card_bool] at many
   by_cases zero : #(asked B f P q) = 0
-  · constructor <;> omega
+  · grind
   obtain ⟨i,mi⟩ := card_pos.mp (Nat.pos_of_ne_zero zero)
   obtain ⟨π,ok⟩ := H.live q
   have payI := card_le_card (paid H wall ok mi)
@@ -136,8 +138,8 @@ theorem expansion (H : Minimum B f) (P : W → Prop) (q : Q) :
       have sub := image_union (f := B q) (pay (view B f q) (π k)) (pay (view B f q) (π i))
       have bound := card_le_card (sub.subset.trans (union_subset (paid H wall ok mk) (paid H wall ok mi)))
       rw [card_image_of_injective _ (H.simple q),card_union_of_disjoint dis] at bound
-      constructor <;> omega
-    constructor <;> omega
+      grind
+    grind
   have only : asked B f P q ⊆ {i} := fun j mj => mem_singleton.mpr
     (Classical.byContradiction fun d => second ⟨j,d,(mem_filter.mp mj).2.1⟩)
   have one := card_le_card only
@@ -154,7 +156,13 @@ theorem expansion (H : Minimum B f) (P : W → Prop) (q : Q) :
         exact mem_image.mpr ⟨s.2,mem_univ _,by rw [← si]⟩
       exact (n ⟨l,c,x,h⟩).elim
     exact (card_le_card sub).trans (card_image_le.trans (by simp))
-  constructor <;> omega
+  grind
+
+theorem expansion (H : Minimum B f) (P : W → Prop) (q : Q) :
+    #(tax B f q) + 2 * #((tax B f q).filter P) ≤
+      4 + 3 * #(outputs B f P q) + (if Wall (view B f q) then 2 else 0) ∧
+    #((tax B f q).filter P) ≤ 2 * #(outputs B f P q) + (if Wall (view B f q) then 2 else 0) :=
+  (outletBound H P q).1
 
 theorem localPrice (H : Minimum B f) (q : Q) :
     #(tax B f q) + 2 * #(targets B f q) ≤

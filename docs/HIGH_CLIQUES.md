@@ -4,17 +4,20 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
-**One rainbow.** [Counting the rows that support vetoes](VETO.md)
-gives a repair through **28 four-cliques** and at every order if the
-row–clique incidence graph has no cycle of length at most 36. We use
-the fully occupied case and keep at most one rainbow and two exceptional
-rows per switch. [The first-visit argument](RAINBOW.md) forces two
-disjoint wall panels in a trap. Chains from those panels reach at
-least six rows that can each be recolored. Lean checks
-[the bound](../proofs/bk9-core/VetoCount.lean),
-[the short return](../proofs/bk9-core/VetoTrail.lean)
-and [what breaks on a shortest chain](../proofs/bk9-core/VetoChange.lean).
-The general single-rainbow problem remains open.
+**One rainbow.** [Where a veto chain must branch](VETO_BRANCH.md)
+proves repair through **39 fully occupied four-cliques**. If a wall
+row loses every support for a veto in one recoloring, two cliques
+must exchange the colors they forbid. The edited row shares a port
+with the wall row in exactly one of the two. Lean checks
+[the branching lemma](../proofs/bk9-core/VetoBranch.lean),
+[the swap](../proofs/bk9-core/VetoTurn.lean) and
+[the count](../proofs/bk9-core/VetoCopy.lean).
+
+[Following vetoes](VETO.md) also gives repair at every order if the
+row–clique incidence graph has no cycle of length at most 36.
+[The first-visit argument](RAINBOW.md) forces two disjoint wall
+panels in a trap. We keep at most one rainbow and two exceptional
+rows per switch. The general repair problem remains open.
 
 **Simultaneous blanks.** [How many branches must stay open?](WIDTH.md)
 gives an [exact unrestricted test](../proofs/bk9-core/JointWidth.lean)

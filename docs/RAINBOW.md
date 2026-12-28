@@ -9,7 +9,8 @@ rows.
 
 [Counting the supports of vetoes](VETO.md) improves the bound below
 to 28 cliques and gives a repair at every order in incidence girth
-greater than 36.
+greater than 36. [Branching and copying](VETO_BRANCH.md) raise the
+unconditional repair bound to 39 cliques.
 
 **Results.** Choose a missing color for each nonrainbow row. Leave
 the rainbow blank. Call a clique a *wall* if three of its ports
