@@ -1,10 +1,30 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/b39ba2f57c7f184a10e756f696e71ef7759433b9/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/3400c09b2df7d62bf96763ded384700979cb1633/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### The ninth contact
+
+In a hypothetical $K_5$-free 5-critical graph of maximum degree
+five whose highs induce disjoint triangles, start with any
+four-coloring except for one low blank. Ordinary slides can
+reach a wall or an entry with at least four departure edges,
+including the return. If each outside vertex meets a triangle
+at most once, this forces **three distinct new lows** on
+separate runs with the same first slide.
+
+[Paying for the ninth contact](https://github.com/brianrabern/bkdb/blob/3400c09b2df7d62bf96763ded384700979cb1633/docs/NINTH_CONTACT.md)
+explains why the two-exit case cannot persist. Forbidding two
+moves keeps four contacts out of reach. Two disjoint low
+components supply eight units of boundary against seven.
+The fourth departure can disrupt the swaps that separate
+the components. The full triangle case remains open.
+
+[Lean theorems](https://github.com/brianrabern/bkdb/blob/3400c09b2df7d62bf96763ded384700979cb1633/proofs/bk9-core/TriEscape.lean) and
+[verification script](https://github.com/brianrabern/bkdb/blob/3400c09b2df7d62bf96763ded384700979cb1633/proofs/bk9-core/verify-nine.sh).
 
 ### High triangles
 
