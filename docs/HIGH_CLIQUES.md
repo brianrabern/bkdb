@@ -1,10 +1,29 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/87c19c704dab18de05a51792baaec6ec97fb5a2b/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/8b8b0bae9606a8d82d1bc3dad7942f0b0f4d9ed2/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Simultaneous blanks
+
+[How many branches must stay open?](https://github.com/brianrabern/bkdb/blob/8b8b0bae9606a8d82d1bc3dad7942f0b0f4d9ed2/docs/WIDTH.md)
+gives an [exact test in Lean](https://github.com/brianrabern/bkdb/blob/8b8b0bae9606a8d82d1bc3dad7942f0b0f4d9ed2/proofs/bk9-core/JointWidth.lean)
+for reaching a specified coloring with at most $k$ blanks.
+[The layered examples](https://github.com/brianrabern/bkdb/blob/8b8b0bae9606a8d82d1bc3dad7942f0b0f4d9ed2/proofs/bk9-core/BranchWidth.lean)
+need only the initial blank. A grid family shows that insisting on
+the fewest changed agreements can force arbitrarily many simultaneous
+blanks, even when a one-blank detour exists. Lean checks
+[the grid obstruction](https://github.com/brianrabern/bkdb/blob/8b8b0bae9606a8d82d1bc3dad7942f0b0f4d9ed2/proofs/bk9-core/GridWidth.lean)
+under local hypotheses. The construction and schedules are on paper.
+
+For $n$ independent lows in the fully occupied case, given a full
+solution, a random intermediate coloring gives a route to it with
+at most $n/10+O(\sqrt{n\log n})$ blanks. The
+[local estimate](https://github.com/brianrabern/bkdb/blob/8b8b0bae9606a8d82d1bc3dad7942f0b0f4d9ed2/proofs/bk9-core/Tenth.lean) is in Lean.
+The probability argument is on paper. A constant bound for unrestricted
+repairs remains open.
 
 ### One agreement for two
 
