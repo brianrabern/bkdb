@@ -126,14 +126,15 @@ counterexample.
 
 ## If a low and a high agree
 
-Let $u$ be low and $v$ high. Suppose both touch a connected set $T$
-of lows, and they agree in every coloring outside $T$.
+Let $u$ be low and $v$ high. Delete any set of other vertices so that
+both lose at least one neighbor. Suppose they agree in every coloring
+of the remaining graph.
 
 > Then $v$ belongs to a high four-clique and $u$ already sees another
 > vertex of that clique.
 
-Add $uv$ outside $T$ and take a critical subgraph $H$. It uses the
-edge. The vertex $u$ is low in $H$. Every high of $H$ is an old high,
+Add $uv$ in the remaining graph and take a critical subgraph $H$.
+It uses the edge. The vertex $u$ is low in $H$. Every high of $H$ is an old high,
 and adjacencies among them are unchanged. Indeed, every high except
 possibly $v$ keeps its whole star. Unless we have the asserted double
 contact on a high four-clique, $H$ is in the class and hence 5-Ore.
@@ -145,11 +146,11 @@ have three common neighbors in the original graph, impossible for two
 [nonadjacent highs](EXPOSED_AGREEMENTS.md#four-choices).
 
 So $v$ is a tip and $u$ is on the triangle, say $uab$. Both $a,b$
-are low in the original graph since they see both tips. All four of
-their neighbors are accounted for in $H$. But $T+u+a+b$ is connected
-and low. The high $v$ sees $a,b$ and a vertex in $T$. By the three
-contacts theorem these form a triangle, forcing an edge from $a$ to
-$T$, a contradiction.
+are low in the original graph since they see both tips. Thus $uab$ is a
+triangle of lows with the other high tip as common neighbor. Now $v$ is a mate of both $a$
+and $b$ in the original graph, contradicting the no-repetition
+argument above. This works even when the deleted set is disconnected
+or contains highs.
 
 If one of the three mates above is low, each of the
 other two lies in a high four-clique already touched by the low mate.
@@ -186,8 +187,10 @@ remain connected. This proves the assertion.
 The conjecture remains open. The three contacts theorem supplies
 a forced agreement with residual degrees $(4,4)$. The induction
 [needs $(3,4)$](AGREEMENT_ORE.md#a-test-on-three-deletions).
-The matching theorem concerns degrees at most three. It does not
-show that a further deletion preserves the agreement. We also need
+[One more deletion](ONE_MORE_DELETION.md)
+now makes this step when two disjoint connected sets with no edges
+between them both reach all three mates and have remaining degrees
+at most four. Existence of those sets remains open. We also need
 to handle graphs where each high has at most two neighbors in each
 low component.
 
@@ -197,7 +200,8 @@ Run `lake build LowSplit ForcedEdge` and then
 * [Ends](../proofs/bk9-core/AgreementEnds.lean) and [Switch](../proofs/bk9-core/AgreementSwitch.lean) prove the leaf and swap lemmas.
 * [Direct](../proofs/bk9-core/AgreementDirect.lean) and [Cap](../proofs/bk9-core/AgreementCap.lean) prove `Least.contactClique`.
 * [Matching](../proofs/bk9-core/AgreementMatching.lean) proves `Least.simultaneous`.
-* [LowPort](../proofs/bk9-core/AgreementLowPort.lean) proves `Least.lowPort`.
-* [Trio](../proofs/bk9-core/AgreementTrio.lean) proves `Fan.once`, `Fan.agree`, `Fan.cover` and `Least.trio`.
+* [Fan](../proofs/bk9-core/AgreementFan.lean) proves `Fan.once` and `Fan.agree`.
+* [LowPort](../proofs/bk9-core/AgreementLowPort.lean) proves `Least.mixed` and `Least.lowPort`.
+* [Trio](../proofs/bk9-core/AgreementTrio.lean) proves `Fan.cover` and `Least.trio`.
 * [Choice](../proofs/bk9-core/AgreementChoice.lean) proves `Fan.choice` and the general separation `Witness.remote`.
 * [Component](../proofs/bk9-core/AgreementComponent.lean) proves `Least.whole` when there is no high four-clique.

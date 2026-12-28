@@ -1,5 +1,15 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**[One more deletion](ONE_MORE_DELETION.md).** Suppose three vertices
+of remaining degree at most four always agree in a four-colorable graph.
+If two disjoint connected sets of vertices of degree at most four each
+reach all three, avoid the three vertices themselves and have no edge
+between the sets, one can delete a single neighbor and keep an agreement
+with degrees at most three and four. Repeated contacts are allowed.
+[Lean](../proofs/bk9-core/AgreementStep.lean) proves this without
+criticality. In a least counterexample the three mates below therefore
+[exclude such a pair of sets](../proofs/bk9-core/AgreementIntersection.lean).
+
 **[Three contacts land on a triangle](DIRECT_CONTACTS.md).** In a
 least counterexample an outside vertex sees at most three vertices
 of any connected set of lows. At three, the contacts themselves form

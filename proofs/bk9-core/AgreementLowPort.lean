@@ -1,6 +1,6 @@
-import AgreementMatching
+import AgreementFan
 
-/-! A forced agreement of a low and a high across a connected low deletion
+/-! A forced agreement of a low and a high across any deletion
 must make a double contact on a high four-clique. -/
 namespace BK9.V3.Agreement
 open Finset SimpleGraph GallaiForest
@@ -91,11 +91,10 @@ theorem oneFrame (no : ¬ DoubleAt G S x y) : Frame H X := by
 end Join
 
 namespace Join
-variable (j : Join G H (S \ T) X x y) (h : Least G S)
-  (sub : S \ T ⊂ S) (dx : degIn G (S \ T) x ≤ 3) (hy : HighAt G S y)
-  (low : T ⊆ lowPart G 4 S) (cn : ConnOn G T)
-  (lx : x ∈ lowPart G 4 S) (tx : 0 < degIn G T x) (ty : 0 < degIn G T y)
-include j h sub dx hy low cn lx tx ty
+variable (j : Join G H R X x y) (h : Least G S)
+  (sub : R ⊂ S) (dx : degIn G R x ≤ 3) (hy : HighAt G S y)
+  (lx : x ∈ lowPart G 4 S)
+include j h sub dx hy lx
 
 theorem noTip (d : LowTriangle H X D y v) (xt : x ∈ D)
     (u : HighAt H X y) (w : HighAt H X v) : False := by
@@ -121,37 +120,22 @@ theorem noTip (d : LowTriangle H X D y v) (xt : x ∈ D)
     have a : i ≠ y := fun e => d.x_out (e ▸ m)
     have c : k ≠ y := fun e => d.x_out (e ▸ t)
     exact (j.back (tm m) (tm t) (d.clique _ m _ t b)).resolve_right (by tauto)
-  obtain ⟨p,mp,xp⟩ := degIn_pos_iff.mp tx
-  obtain ⟨q,mq,yq⟩ := degIn_pos_iff.mp ty
-  have cc : ConnOn G (D ∪ T) := by
-    apply connOn_of_root (mem_union_left _ xt)
+  have f : Fan G S D v := ⟨dl,d.size,cl,mem_sdiff.mpr ⟨hv.1,d.y_out⟩,by
     intro i m
-    rcases mem_union.mp m with l|r
-    · exact Reach.mono ((clique_two_conn cl).1 _ xt _ l) subset_union_left
-    exact Reach.mono ((connInsert cn mp xp) x (mem_insert_self ..) i (mem_insert_of_mem r))
-      (insert_subset (mem_union_left _ xt) subset_union_right)
-  have out : q ∉ D := fun m => (mem_sdiff.mp (j.sub (tm m))).2 mq
-  have inside : insert q (D.erase x) ⊆ anchors G (D ∪ T) y := by
-    apply insert_subset (mem_anchors.mpr ⟨mem_union_right _ mq,yq⟩)
-    intro i m
-    obtain ⟨n,l⟩ := mem_erase.mp m
-    exact mem_anchors.mpr ⟨mem_union_left _ l,edge l n⟩
-  have big := card_le_card inside
-  rw [card_insert_of_notMem (fun k => out (mem_erase.mp k).2),card_erase_of_mem xt,d.size] at big
-  have c := (h.contactClique (union_subset dl low) cc
-    (mem_sdiff.mpr ⟨hy.1,fun k => (mem_union.mp k).elim d.x_out (mem_sdiff.mp (j.sub u.1)).2⟩) big).2
+    exact (j.back d.hy (tm m) (d.second _ m)).resolve_right
+      (by have := d.ne; have := d.x_out; grind)⟩
+  have inc : D.erase x ⊆ anchors G D y := fun i m =>
+    mem_anchors.mpr ⟨(mem_erase.mp m).2,edge (mem_erase.mp m).2 (mem_erase.mp m).1⟩
+  have big := card_le_card inc
+  rw [card_erase_of_mem xt,d.size] at big
   obtain ⟨i,m,n⟩ := exists_mem_ne (show 1 < D.card by rw [d.size]; decide) x
-  have iq := c i (inside (mem_insert_of_mem (mem_erase.mpr ⟨n,m⟩))) q
-    (inside (mem_insert_self ..)) (fun e => out (e ▸ m))
-  have eq := eq_of_subset_of_card_le (old m n)
-    (((mem_filter.mp (dl m)).2.trans (mem_filter.mp (d.low m)).2.symm).le)
-  have hit : q ∈ anchors G S i := mem_anchors.mpr ⟨(mem_filter.mp (low mq)).1,iq⟩
-  rw [← eq] at hit
-  exact (mem_sdiff.mp (j.sub (mem_anchors.mp hit).1)).2 mq
-
+  have mate : y ∈ mates G S D v := mem_erase.mpr ⟨d.ne,
+    mem_biUnion.mpr ⟨i,m,mem_anchors.mpr ⟨mem_sdiff.mpr ⟨hy.1,d.x_out⟩,(edge m n).symm⟩⟩⟩
+  have k : #(anchors G D y) = 1 := f.once h mate
+  omega
 
 theorem obstruction (ch : CriticalOn H X) (ne : x ≠ y) (no : ¬ G.Adj x y)
-    (dy : degIn G (S \ T) y ≤ 4) : DoubleAt G S x y := by
+    (dy : degIn G R y ≤ 4) : DoubleAt G S x y := by
   by_contra clean
   have f := j.oneFrame h sub dx dy hy clean
   have s := j.sub.trans sub.1
@@ -172,8 +156,8 @@ theorem obstruction (ch : CriticalOn H X) (ne : x ≠ y) (no : ¬ G.Adj x y)
   have tm {i} (m : i ∈ A) := (mem_filter.mp (t.low m)).1
   by_cases e : x ∈ A ∧ (a = y ∨ b = y)
   · rcases e with ⟨xt,rfl|rfl⟩
-    · exact j.noTip h sub dx hy low cn lx tx ty t xt ha hb
-    exact j.noTip h sub dx hy low cn lx tx ty t.swap xt hb ha
+    · exact j.noTip h sub dx hy lx t xt ha hb
+    exact j.noTip h sub dx hy lx t.swap xt hb ha
   have atx := (j.liftOne h sub dx hy ha).2.1
   have btx := (j.liftOne h sub dx hy hb).2.1
   have common : Common G S A a b := ⟨fun _ p => s (tm p),t.size,s t.hx,s t.hy,t.ne,
@@ -184,20 +168,11 @@ theorem obstruction (ch : CriticalOn H X) (ne : x ≠ y) (no : ¬ G.Adj x y)
     (j.liftOne h sub dx hy ha).1 (j.liftOne h sub dx hy hb).1)
 end Join
 
-/-- A low and a high touching the same connected low deletion can only
-agree if the low already sees another member of the high's four-clique. -/
-theorem Least.lowPort (h : Least G S) (low : T ⊆ lowPart G 4 S) (cn : ConnOn G T)
-    (lx : x ∈ lowPart G 4 S) (hy : HighAt G S y)
-    (tx : 0 < degIn G T x) (ty : 0 < degIn G T y) (a : ForcedPair G (S \ T) x y) :
-    DoubleAt G S x y := by
+/-- Arbitrary omitted vertices, including highs and disconnected sets. -/
+theorem Least.mixed (h : Least G S) (sub : R ⊂ S) (lx : x ∈ lowPart G 4 S)
+    (hy : HighAt G S y) (dx : degIn G R x ≤ 3) (dy : degIn G R y ≤ 4)
+    (a : ForcedPair G R x y) : DoubleAt G S x y := by
   classical
-  have s := low.trans (filter_subset ..)
-  obtain ⟨i,m,_⟩ := degIn_pos_iff.mp tx
-  have sub := sdiff_ssubset s ⟨i,m⟩
-  have sum (v) := degIn_union (G := G) (disjoint_sdiff (s := T) (t := S)) v
-  simp only [union_sdiff_of_subset s] at sum
-  have dx : degIn G (S \ T) x ≤ 3 := by have := (mem_filter.mp lx).2; have := sum x; omega
-  have dy : degIn G (S \ T) y ≤ 4 := by have := hy.2; have := sum y; omega
   have e := a.missing (h.crit.colour_proper sub)
   obtain ⟨X,xr,H,le,ch,_⟩ := exists_criticalOn (e.bad a)
   have back {u v} (k : u ∈ X) (n : v ∈ X) (g : H.Adj u v) :=
@@ -208,6 +183,21 @@ theorem Least.lowPort (h : Least G S) (low : T ⊆ lowPart G 4 S) (cn : ConnOn G
     apply colOn_of_subgraph (h.crit.colour_proper sub) xr
     intro u k v n g
     exact (back k n g).resolve_right (by grind)
-  exact Join.obstruction ⟨xr,both.1,both.2,back⟩ h sub dx hy low cn lx tx ty ch e.ne e.missing dy
+  exact Join.obstruction ⟨xr,both.1,both.2,back⟩ h sub dx hy lx ch e.ne e.missing dy
+
+/-- A low and a high touching the same connected low deletion can only
+agree if the low already sees another member of the high's four-clique. -/
+theorem Least.lowPort (h : Least G S) (low : T ⊆ lowPart G 4 S) (_cn : ConnOn G T)
+    (lx : x ∈ lowPart G 4 S) (hy : HighAt G S y)
+    (tx : 0 < degIn G T x) (ty : 0 < degIn G T y) (a : ForcedPair G (S \ T) x y) :
+    DoubleAt G S x y := by
+  have s := low.trans (filter_subset ..)
+  obtain ⟨i,m,_⟩ := degIn_pos_iff.mp tx
+  have sub := sdiff_ssubset s ⟨i,m⟩
+  have sum (v) := degIn_union (G := G) (disjoint_sdiff (s := T) (t := S)) v
+  simp only [union_sdiff_of_subset s] at sum
+  have dx : degIn G (S \ T) x ≤ 3 := by have := (mem_filter.mp lx).2; have := sum x; omega
+  have dy : degIn G (S \ T) y ≤ 4 := by have := hy.2; have := sum y; omega
+  exact h.mixed sub lx hy dx dy a
 
 end BK9.V3.Agreement

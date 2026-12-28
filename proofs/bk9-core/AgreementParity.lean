@@ -57,9 +57,9 @@ theorem split (p : SplitAt G T A B z) (conn : ConnOn G T)
   omega
 
 
-theorem three [Fintype V] (s : Stuck G T L) (t : Stuck G T M) (conn : ConnOn G T)
+theorem sharp [Fintype V] (s : Stuck G T L) (t : Stuck G T M) (conn : ConnOn G T)
     (c : ℕ) (odd : count T L M c = 1 ∨ count T L M c = 3) :
-    ∃ D ⊆ T, D.card = 3 ∧ CliqueOn G D := by
+    count T L M c = 3 ∧ ∃ D ⊆ T, D.card = 3 ∧ CliqueOn G D := by
   induction T using Finset.strongInduction generalizing L M with
   | H T ih =>
     have ne : T.Nonempty := by
@@ -73,10 +73,11 @@ theorem three [Fintype V] (s : Stuck G T L) (t : Stuck G T M) (conn : ConnOn G T
         unfold count
         rw [sum_congr rfl (g := fun _ => if (c ∈ U ↔ c ∈ W) then (0 : ℕ) else 1)
           (fun j n => by simp [bit,(u j n).1,(w j n).1]),sum_const,smul_eq_mul]
-      rw [eq] at odd
+      rw [eq] at odd ⊢
       split at odd
       · simp at odd
-      simp only [mul_one] at odd
+      rename_i changeBit
+      simp only [ite_eq_right changeBit,mul_one] at odd ⊢
       rcases odd with single|size
       · have d : degIn G T i = 0 := by
           obtain ⟨j,g⟩ := card_eq_one.mp single
@@ -85,9 +86,8 @@ theorem three [Fintype V] (s : Stuck G T L) (t : Stuck G T M) (conn : ConnOn G T
         have a : U = ∅ := card_eq_zero.mp ((u i m).2.symm.trans d)
         have b : W = ∅ := card_eq_zero.mp ((w i m).2.symm.trans d)
         subst U W
-        rename_i g
-        exact (g Iff.rfl).elim
-      refine ⟨T,Finset.Subset.refl _,size,?_⟩
+        exact (changeBit Iff.rfl).elim
+      refine ⟨size,T,Finset.Subset.refl _,size,?_⟩
       intro a ma b mb ab
       obtain ⟨j,n,no⟩ := exists_mem_notMem_of_card_lt_card
         ((card_pair ab).trans_lt (show 2 < T.card by omega))
@@ -115,13 +115,25 @@ theorem three [Fintype V] (s : Stuck G T L) (t : Stuck G T M) (conn : ConnOn G T
     have r : T \ region G (T.erase v) x ⊂ T :=
       ⟨p.rev.sub,fun k => (mem_sdiff.mp (k (mem_erase.mp a).2)).2 (inRegion.mpr .refl)⟩
     have q := split p conn s t c
-    by_contra! no
-    have left := mt (ih _ l (s.side p conn) (t.side p conn) (p.conn conn))
-      (fun ⟨D,k,sz,cl⟩ => no D (k.trans l.1) sz cl)
-    have right := mt (ih _ r (s.side p.rev conn) (t.side p.rev conn) (p.rev.conn conn))
-      (fun ⟨D,k,sz,cl⟩ => no D (k.trans r.1) sz cl)
     dsimp only at q
-    omega
+    let A := insert v (region G (T.erase v) x)
+    by_cases leftOdd : count A (restrictAt G A L v) (restrictAt G A M v) c = 1 ∨
+        count A (restrictAt G A L v) (restrictAt G A M v) c = 3
+    · obtain ⟨n,D,k,sz,cl⟩ := ih _ l (s.side p conn) (t.side p conn) (p.conn conn) leftOdd
+      exact ⟨by omega,D,k.trans l.1,sz,cl⟩
+    let B := T \ region G (T.erase v) x
+    have rightOdd : count B (restrictAt G B L v) (restrictAt G B M v) c = 1 ∨
+        count B (restrictAt G B L v) (restrictAt G B M v) c = 3 := by
+      dsimp only [A] at leftOdd
+      dsimp only [B]
+      omega
+    obtain ⟨n,D,k,sz,cl⟩ := ih _ r (s.side p.rev conn) (t.side p.rev conn) (p.rev.conn conn) rightOdd
+    exact ⟨by omega,D,k.trans r.1,sz,cl⟩
+
+theorem three [Fintype V] (s : Stuck G T L) (t : Stuck G T M) (conn : ConnOn G T)
+    (c : ℕ) (odd : count T L M c = 1 ∨ count T L M c = 3) :
+    ∃ D ⊆ T, D.card = 3 ∧ CliqueOn G D := by
+  exact (sharp s t conn c odd).2
 
 end Column
 

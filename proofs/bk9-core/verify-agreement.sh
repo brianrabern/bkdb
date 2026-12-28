@@ -19,8 +19,11 @@ for f in Fork Layer JointWidth RainbowDoor RainbowSearch RainbowWall RainbowCoun
 done
 for f in AgreementFrame AgreementPeel AgreementOre AgreementTest AgreementBoundary AgreementBridge \
     AgreementCommon AgreementTwins AgreementDiamond AgreementGrid AgreementCriterion AgreementFuse AgreementParity \
-    AgreementEnds AgreementSwitch AgreementDirect AgreementCap AgreementMatching AgreementLowPort AgreementTrio \
-    AgreementChoice AgreementComponent; do
+    AgreementEnds AgreementSwitch AgreementDirect AgreementCap AgreementMatching AgreementFan AgreementLowPort AgreementTrio \
+    AgreementChoice AgreementComponent AgreementSignal AgreementBundle AgreementPalette AgreementDescent AgreementReopen \
+    AgreementGate AgreementWeight AgreementReverse AgreementRoot AgreementLift \
+    AgreementBarrier AgreementAvoid AgreementMinority AgreementSolo AgreementThree AgreementTripod \
+    AgreementTree AgreementSeparate AgreementTight AgreementStep AgreementIntersection; do
   echo "$f"
   lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
 done
@@ -33,6 +36,7 @@ import AgreementLowPort
 import AgreementTrio
 import AgreementChoice
 import AgreementComponent
+import AgreementIntersection
 open BK9.V3.Agreement
 #print Frame
 #print Smaller
@@ -125,5 +129,70 @@ open BK9.V3.Agreement
 #print axioms Witness.remote
 #check Least.whole
 #print axioms Least.whole
+#check Column.sharp
+#print axioms Column.sharp
+#check Least.mixed
+#print axioms Least.mixed
+#check Piece.single
+#print axioms Piece.single
+#check Piece.signal_eq
+#print axioms Piece.signal_eq
+#check Bundle.budget
+#print axioms Bundle.budget
+#check Bundle.palette
+#print axioms Bundle.palette
+#check Bundle.trace
+#print axioms Bundle.trace
+#check Bundle.atMostTwo
+#print axioms Bundle.atMostTwo
+#check Bundle.reopen
+#print axioms Bundle.reopen
+#check Bundle.noShared
+#print axioms Bundle.noShared
+#check trim
+#print axioms trim
+#check twoPieces
+#print axioms twoPieces
+#check Least.gate
+#print axioms Least.gate
+#check Piece.balance
+#print axioms Piece.balance
+#check Bundle.reverseFail
+#print axioms Bundle.reverseFail
+#check Bundle.equalLoad
+#print axioms Bundle.equalLoad
+#check unitLoad
+#print axioms unitLoad
+#check Bundle.uniqueDiagonal
+#print axioms Bundle.uniqueDiagonal
+#check Bundle.lift
+#print axioms Bundle.lift
+#check Bundle.oneOf
+#print axioms Bundle.oneOf
+#check Piece.barrier
+#print axioms Piece.barrier
+#check Bundle.avoid
+#print axioms Bundle.avoid
+#check Column.noSolo
+#print axioms Column.noSolo
+#check Piece.three
+#print axioms Piece.three
+#check Bundle.noTripods
+#print axioms Bundle.noTripods
+#check TreeOfThree.needed
+#print axioms TreeOfThree.needed
+#check Trio.separate
+#print axioms Trio.separate
+#check Bundle.tight
+#print axioms Bundle.tight
+#check Apart.tight
+#print axioms Apart.tight
+#print Step
+#check singleDeletion
+#print axioms singleDeletion
+#check Least.intersection
+#print axioms Least.intersection
+#check Fan.intersection
+#print axioms Fan.intersection
 LEAN
 lean -DwarningAsError=true "$work/Audit.lean"
