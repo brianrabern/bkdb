@@ -1,10 +1,30 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/a06d900575b6aea17b40fda5aeb7429c8c450151/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/bd48cb7805b28faa3bf2e1d6e084924665b7555b/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Coloring through cycles of high triangles
+
+[Two results at every order and two examples](https://github.com/brianrabern/bkdb/blob/bd48cb7805b28faa3bf2e1d6e084924665b7555b/docs/TRIANGLE_RINGS.md).
+Consider a 3-connected $K_5$-free graph of maximum degree at most five
+whose highs induce disjoint triangles. On each tiled low component
+assume each vertex meets each high triangle at most once.
+
+* If each tiled component meets at most two high triangles, the graph
+  is four-colorable. The [Lean proof](https://github.com/brianrabern/bkdb/blob/bd48cb7805b28faa3bf2e1d6e084924665b7555b/proofs/bk9-core/TriTwo.lean)
+  allows arbitrary overlaps between cycles.
+* If each tiled component meets at most three high triangles and has
+  at least two leaves, the graph is four-colorable. The [Lean reduction](https://github.com/brianrabern/bkdb/blob/bd48cb7805b28faa3bf2e1d6e084924665b7555b/proofs/bk9-core/TriPairs.lean)
+  takes the four-critical density bound of Kostochka and Yancey as an
+  explicit hypothesis.
+
+These conditions are separate. A [15-vertex example](https://github.com/brianrabern/bkdb/blob/bd48cb7805b28faa3bf2e1d6e084924665b7555b/research/blockers/ring_examples.py)
+shows why a simultaneous choice of agreements can fail even with
+3-connectivity. The full triangle case remains open.
+[Replay script](https://github.com/brianrabern/bkdb/blob/bd48cb7805b28faa3bf2e1d6e084924665b7555b/proofs/bk9-core/verify-ring.sh)
 
 ### Shared contacts in the triangle case
 
