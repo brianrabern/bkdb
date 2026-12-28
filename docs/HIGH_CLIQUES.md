@@ -1,5 +1,15 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**Cycles of agreements.** [Coloring through cycles of high triangles](TRIANGLE_RINGS.md)
+proves four-colorability for 3-connected $K_5$-free graphs of maximum
+degree five with high triangles, when each tiled low component meets
+at most two triangles and each of its vertices meets each triangle
+at most once. Cycles can overlap arbitrarily. The [Lean theorem](../proofs/bk9-core/TriTwo.lean)
+uses no density input. The [three-triangle result](../proofs/bk9-core/TriPairs.lean)
+requires two leaves in each tiled component and uses the published
+four-critical density bound as an explicit hypothesis. The full
+triangle case remains open.
+
 **Shared contacts.** [What a blocked low component tells us](SIGNED_CONTACTS.md)
 tracks a single color through the cut vertices. With three colors
 on the highs, every tree piece without a perfect matching extends.
