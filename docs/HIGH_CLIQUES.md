@@ -1,10 +1,22 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/28b622d246a19851cffe6f50f0667b6c807f35ad/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/35c3f58f49d010248d0d6061c536e5289f55c89d/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Persistent walks
+
+[An eight-row example and a two-row improvement theorem](https://github.com/brianrabern/bkdb/blob/35c3f58f49d010248d0d6061c536e5289f55c89d/docs/PERSISTENT.md)
+show why a repair may have to reopen an agreement. A directed walk
+survives all clique permutations in the example. In the fully occupied
+case, if two repairs agree on fewer than $(n-4)/23$ of the $n$ lows,
+changing at most two differing rows suffices to gain an agreement.
+The threshold improves to $(n-4)/7$ if any two remaining cliques
+share at most one low. Lean checks [the example](https://github.com/brianrabern/bkdb/blob/35c3f58f49d010248d0d6061c536e5289f55c89d/proofs/bk9-core/Persistent.lean),
+[the local exchange](https://github.com/brianrabern/bkdb/blob/35c3f58f49d010248d0d6061c536e5289f55c89d/proofs/bk9-core/Pressure.lean)
+and [the two bounds](https://github.com/brianrabern/bkdb/blob/35c3f58f49d010248d0d6061c536e5289f55c89d/proofs/bk9-core/Marks.lean).
 
 ### When a repair branches
 
