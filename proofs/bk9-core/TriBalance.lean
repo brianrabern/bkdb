@@ -66,49 +66,70 @@ theorem Entry.member (A : Entry G f r Q) (H : Search G f r)
 noncomputable def Entry.land (A : Entry G f r Q) :=
   A.own.biUnion (region G (field G f r))
 
-theorem Entry.eight (A : Entry G f r Q) (H : Search G f r)
+theorem Entry.eight (A : Entry G f r Q) (H : Search G f r) (quiet : Quiet G f r Q)
     (K : Crit G 4 univ) (free : G.CliqueFree 5) :
     8 ≤ ∑ z ∈ A.land, (4 - degIn G (field G f r) z) := by
   have dis : (↑A.own : Set V).PairwiseDisjoint (region G (field G f r)) :=
-    fun _ m _ l d => disjointRegions (A.member H l) (A.apart H m l d)
+    fun _ m _ l d => disjointRegions (A.member H l) (A.apart H quiet m l d)
   rw [land,sum_biUnion dis]
   apply le_trans _ (sum_le_sum (fun _ l => regionCost K free (A.member H l) (fun _ => fieldLow)))
-  rw [sum_const,smul_eq_mul,A.size H]
+  rw [sum_const,smul_eq_mul,A.size H quiet]
 
-theorem Entry.disjoint (A : Entry G f r Q) (D : Entry G f r R) (H : Search G f r)
+theorem Entry.disjoint (A : Entry G f r Q) (D : Entry G f r R) (H : Search G f r) (quiet : Quiet G f r R)
     (ne : Q ≠ R) (le : A.n ≤ D.n) : Disjoint A.land D.land := by
   apply Finset.disjoint_left.mpr
   intro z l t
   obtain ⟨x,m,a⟩ := mem_biUnion.mp l
   obtain ⟨y,k,b⟩ := mem_biUnion.mp t
-  exact Finset.disjoint_left.mp (disjointRegions (D.member H k) (A.before D H ne le m k)) a b
+  exact Finset.disjoint_left.mp (disjointRegions (D.member H k) (A.before D H quiet ne le m k)) a b
 
-theorem Search.impossible (H : Search G f r) (K : Crit G 4 univ) (free : G.CliqueFree 5) : False := by
-  let L := liveQ G f r
+/-- The same counting argument works with arbitrary unguarded
+triangles and a reserve disjoint from all the guarded claims. -/
+theorem Search.claims (H : Search G f r) (K : Crit G 4 univ) (free : G.CliqueFree 5)
+    (L : Finset (Finset V)) (active : L ⊆ liveQ G f r) (quiet : ∀ Q ∈ L, Quiet G f r Q)
+    (subU : U ⊆ field G f r)
+    (sep : ∀ Q, ∀ m : Q ∈ L, Disjoint U (entry (active m)).land) :
+    #L * 8 + (∑ z ∈ U, (4 - degIn G (field G f r) z)) ≤ LowEdge.cost G (field G f r) := by
   let S := field G f r
-  let Y := fun Q => if m : Q ∈ L then (entry m).land else ∅
+  let Y := fun Q => if m : Q ∈ L then (entry (active m)).land else ∅
   have dis : (↑L : Set (Finset V)).PairwiseDisjoint Y := by
     intro Q m R l d
     change Disjoint (Y Q) (Y R)
     change Q ∈ L at m
     change R ∈ L at l
     simp only [Y,dite_eq_left m,dite_eq_left l]
-    rcases le_total (entry m).n (entry l).n with b|b
-    · exact (entry m).disjoint (entry l) H d b
-    exact ((entry l).disjoint (entry m) H d.symm b).symm
+    rcases le_total (entry (active m)).n (entry (active l)).n with b|b
+    · exact (entry (active m)).disjoint (entry (active l)) H (quiet _ l) d b
+    exact ((entry (active l)).disjoint (entry (active m)) H (quiet _ m) d.symm b).symm
   have sub : L.biUnion Y ⊆ S := by
     intro x h
     obtain ⟨Q,m,k⟩ := mem_biUnion.mp h
     simp only [Y,dite_eq_left m] at k
     obtain ⟨_,l,t⟩ := mem_biUnion.mp k
-    exact regionSub ((entry m).member H l) t
+    exact regionSub ((entry (active m)).member H l) t
   have p (Q) (m : Q ∈ L) : 8 ≤ ∑ z ∈ Y Q, (4 - degIn G S z) := by
     simp only [Y,dite_eq_left m]
-    exact (entry m).eight H K free
+    exact (entry (active m)).eight H (quiet _ m) K free
   have min := sum_le_sum p
   rw [sum_const,smul_eq_mul,← sum_biUnion dis] at min
-  have a : #L * 8 ≤ LowEdge.cost G S := min.trans (sum_le_sum_of_subset sub)
-  have b : LowEdge.cost G S ≤ #L * 7 := upper H
+  have apart : Disjoint (L.biUnion Y) U := by
+    apply Finset.disjoint_left.mpr
+    intro z l t
+    obtain ⟨Q,m,k⟩ := mem_biUnion.mp l
+    simp only [Y,dite_eq_left m] at k
+    exact Finset.disjoint_left.mp (sep Q m) t k
+  have le := sum_le_sum_of_subset (f := fun z => 4 - degIn G S z) (union_subset sub subU)
+  rw [sum_union apart] at le
+  exact (Nat.add_le_add_right min _).trans le
+
+theorem Search.impossible (H : Search G f r) (K : Crit G 4 univ) (free : G.CliqueFree 5)
+    (all : ∀ Q, Triple G Q → Quiet G f r Q) : False := by
+  let L := liveQ G f r
+  let S := field G f r
+  have a : #L * 8 ≤ LowEdge.cost G S := by
+    simpa using H.claims K free L (Subset.refl _) (fun _ m => all _ (entry m).T)
+      (empty_subset _) (by simp)
+  have b : LowEdge.cost G S ≤ #L * 7 := upper H all
   have mr : r ∈ S := mem_filter.mpr ⟨mem_univ _,H.low,_,_,Trace.start⟩
   have c : 4 ≤ LowEdge.cost G S :=
     (regionCost K free mr (fun _ => fieldLow)).trans (sum_le_sum_of_subset (regionSub mr))

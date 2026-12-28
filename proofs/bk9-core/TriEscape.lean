@@ -70,8 +70,8 @@ theorem escape (K : Crit G 4 univ) (free : G.CliqueFree 5) (cap : Cap G)
     have l := T.low cap ⟨out,i,m,e.symm⟩
     have a := (enter bad T cap (p.valid h) out m e).1
     exact by_contra fun n => no ⟨g,x,p,p.valid h,l,Q,T,.inr ⟨i,m,e,(ninth bad T m a).mpr n⟩⟩
-  apply Search.impossible (G := G) (f := f) (r := r) _ K free
-  refine ⟨bad,cap,cov,?_,small,h,lo⟩
+  apply Search.impossible (G := G) (f := f) (r := r) _ K free (fun Q T => small Q T)
+  refine ⟨bad,cap,cov,?_,h,lo⟩
   intro Q T g x p out
   apply (allThin bad T cap (p.valid h) out (fun i m => small Q T i m p out)).resolve_right
   intro w

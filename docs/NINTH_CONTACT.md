@@ -186,6 +186,10 @@ the theorem.
 
 ## The remaining problem
 
+**Update.** [Four departures force ten boundary edges](THIRD_EXIT.md)
+counts the exits together, including the return, and forces a second
+distinct triangle admitting four departures under single contact.
+
 At a fourth departure the two protected ports need no longer
 exist. Even with single contact we have proved that three other
 low vertices are available, without proving that their components

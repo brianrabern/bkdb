@@ -57,11 +57,11 @@ theorem Entry.reached (A : Entry G f r Q) (H : Search G f r)
 noncomputable def Entry.own (A : Entry G f r Q) :=
   (Q.erase A.i).biUnion (donors G Q A.g A.i)
 
-theorem Entry.read (A : Entry G f r Q) (H : Search G f r) (mj : j ∈ Q.erase A.i)
+theorem Entry.read (A : Entry G f r Q) (H : Search G f r) (quiet : Quiet G f r Q) (mj : j ∈ Q.erase A.i)
     (d : y ∈ donors G Q A.g A.i j) : ∃ b, Mark G f r Q j y b := by
-  obtain ⟨a,b,s⟩ := A.mark H (mem_erase.mp mj).2 (mem_erase.mp mj).1
+  obtain ⟨a,b,s⟩ := A.mark H quiet (mem_erase.mp mj).2 (mem_erase.mp mj).1
   obtain ⟨_,_,n,g,p⟩ := mem_filter.mp (A.reached H d)
-  have eq := (s.protect H A.T p).2.2 (mem_sdiff.mpr ⟨(mem_neighborFinset ..).mpr
+  have eq := (s.protect H quiet A.T p).2.2 (mem_sdiff.mpr ⟨(mem_neighborFinset ..).mpr
     (exits d),(donor_iff.mp d).1⟩)
   exact ⟨b,eq.symm ▸ s⟩
 
@@ -69,9 +69,9 @@ theorem fieldSingle (H : Search G f r) (T : Triple G Q) (m : x ∈ field G f r) 
   obtain ⟨_,l,_,_,w⟩ := mem_filter.mp m
   exact H.single Q T w.slides (T.off l)
 
-theorem Entry.size (A : Entry G f r Q) (H : Search G f r) : #A.own = 2 := by
+theorem Entry.size (A : Entry G f r Q) (H : Search G f r) (quiet : Quiet G f r Q) : #A.own = 2 := by
   have h := A.trace.hole H
-  have t := A.thin H
+  have t := A.thin H quiet
   have one := (sharp H.bad A.T A.mi h (t.few A.T A.mi h)).2.2.1
   have dis : (↑(Q.erase A.i) : Set V).PairwiseDisjoint (donors G Q A.g A.i) := by
     intro a ma b mb d
@@ -90,12 +90,12 @@ theorem fieldPath (m : x ∈ field G f r) (l : y ∈ field G f r)
   | refl => exact .rfl
   | tail e k ih => exact (ih (Reach.mem e m)).trans (SimpleGraph.Adj.reachable k.1)
 
-theorem Entry.apart (A : Entry G f r Q) (H : Search G f r)
+theorem Entry.apart (A : Entry G f r Q) (H : Search G f r) (quiet : Quiet G f r Q)
     (a : x ∈ A.own) (b : y ∈ A.own) (d : x ≠ y) : ¬Reach G (field G f r) x y := by
   obtain ⟨u,mu,s⟩ := mem_biUnion.mp a
   obtain ⟨v,mv,t⟩ := mem_biUnion.mp b
   have h := A.trace.hole H
-  have thin := A.thin H
+  have thin := A.thin H quiet
   have l := (mem_erase.mp mu).2
   have w := (mem_erase.mp mv).2
   have ne : u ≠ v := by
@@ -126,12 +126,12 @@ theorem Entry.avoids (A : Entry G f r Q) (D : Entry G f r R)
         (fun z => off _ m (z.symm ▸ mk)) e
   exact ⟨_,(travel p).step (fun z => nx (z.symm ▸ mj)) (fun z => nx (z.symm ▸ mk)) b⟩
 
-theorem Entry.before (A : Entry G f r Q) (D : Entry G f r R) (H : Search G f r)
+theorem Entry.before (A : Entry G f r Q) (D : Entry G f r R) (H : Search G f r) (quiet : Quiet G f r R)
     (ne : Q ≠ R) (le : A.n ≤ D.n) (a : x ∈ A.own) (b : y ∈ D.own) :
     ¬Reach G (field G f r) x y := by
   obtain ⟨u,_,s⟩ := mem_biUnion.mp a
   obtain ⟨v,mv,t⟩ := mem_biUnion.mp b
-  obtain ⟨_,l,⟨z,m,d,tw⟩,_⟩ := D.read H mv t
+  obtain ⟨_,l,⟨z,m,d,tw⟩,_⟩ := D.read H quiet mv t
   obtain ⟨g,p⟩ := A.avoids D ne le l m a H
   have k := A.reached H s
   have o := D.reached H t

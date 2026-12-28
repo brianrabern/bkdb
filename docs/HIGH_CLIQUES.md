@@ -1,5 +1,14 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**The third exit.** [Four departures force ten boundary edges](THIRD_EXIT.md)
+proves that under single contact, the union of the exit components
+pays at least ten even when all four departures (including the return)
+land together. By forbidding moves only at triangles with uniformly
+thin entries we force a **second distinct triangle** with four
+departures. [Local theorem](../proofs/bk9-core/TriTen.lean) ·
+[Global theorem](../proofs/bk9-core/TriSecond.lean).
+The two claims may overlap and repeated contacts remain open.
+
 **The ninth contact.** [Paying for the ninth contact](NINTH_CONTACT.md)
 shows that every low blank can reach a wall or a triangle with
 at least four departure edges, including the return. Under single

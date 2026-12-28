@@ -31,10 +31,12 @@ structure Search (G : SimpleGraph V) [DecidableRel G.Adj] (f : V → C) (r : V) 
   cap : Cap G
   cov : ∀ i, G.degree i = 5 → ∃ Q, i ∈ Q ∧ Triple G Q
   single : ∀ Q, Triple G Q → ∀ {g x}, Slides G f r g x → x ∉ Q → Single G Q x
-  small : ∀ Q, Triple G Q → ∀ i ∈ Q, ∀ {g x}, Slides G f r g x → x ∉ Q → G.Adj x i →
-    Thin G Q (update g x (g i)) i
   hole : Hole G f r
   low : G.degree r ≤ 4
+
+/-- Only triangles whose reachable entries are all thin need guards. -/
+def Quiet (G : SimpleGraph V) [DecidableRel G.Adj] (f : V → C) (r : V) (Q : Finset V) :=
+  ∀ i ∈ Q, ∀ {g x}, Slides G f r g x → x ∉ Q → G.Adj x i → Thin G Q (update g x (g i)) i
 
 def Mark (G : SimpleGraph V) [DecidableRel G.Adj] (f : V → C) (r : V) (Q : Finset V)
     (j y : V) (b : C) :=
@@ -42,7 +44,7 @@ def Mark (G : SimpleGraph V) [DecidableRel G.Adj] (f : V → C) (r : V) (Q : Fin
     y ∈ Rest G Q j ∧ f y ≠ b ∧ ∀ z ∈ Rest G Q j, z ≠ y → f z = b
 
 def Allow (G : SimpleGraph V) [DecidableRel G.Adj] (f : V → C) (r x : V) (a : C) :=
-  ∀ Q, Triple G Q → ∀ j, ¬Mark G f r Q j x a
+  ∀ Q, Triple G Q → Quiet G f r Q → ∀ j, ¬Mark G f r Q j x a
 
 inductive Trace (G : SimpleGraph V) [DecidableRel G.Adj] (f : V → C) (r : V) :
     ℕ → (V → C) → V → Prop
@@ -74,11 +76,11 @@ theorem Triple.same (T : Triple G Q) (A : Triple G R) (m : i ∈ Q) (l : i ∈ R
   exact A.closed _ l a (T.high _ h) (T.clique m h e)
 
 theorem allowHigh (_H : Search G f r) (hi : G.degree x = 5) (a : C) : Allow G f r x a := by
-  rintro Q T j ⟨m,_,s,_⟩
+  rintro Q T _ j ⟨m,_,s,_⟩
   obtain ⟨e,n⟩ := mem_sdiff.mp s
   exact n (T.closed j m x hi ((mem_neighborFinset ..).mp e))
 
-theorem sameMates (H : Search G f r) (T : Triple G Q) (path : Slides G f r g x)
+theorem sameMates (H : Search G f r) (quiet : Quiet G f r Q) (T : Triple G Q) (path : Slides G f r g x)
     (m : j ∈ Q) (a : x ∈ Rest G Q j) (b : y ∈ Rest G Q j) (c : z ∈ Rest G Q j)
     (yx : y ≠ x) (zx : z ≠ x) : g y = g z := by
   obtain ⟨e,out⟩ := mem_sdiff.mp a
@@ -86,7 +88,7 @@ theorem sameMates (H : Search G f r) (T : Triple G Q) (path : Slides G f r g x)
   have h := path.valid H.hole
   have step := lowSlide H.bad h (T.low H.cap ⟨out,j,m,e⟩) e.symm
   let w := update g x (g j)
-  have thin : Thin G Q w j := H.small Q T j m path out e.symm
+  have thin : Thin G Q w j := quiet j m path out e.symm
   have sz := spare_size T m (step.slide h)
   have sub : ({w x,w y,w z} : Finset C) ⊆ sparePair Q w j := by
     rw [← thin j m]
@@ -104,7 +106,7 @@ theorem sameMates (H : Search G f r) (T : Triple G Q) (path : Slides G f r g x)
   change #(sparePair Q w j) = 2 at sz
   omega
 
-theorem Mark.protect {b : C} (a : Mark G f r Q j y b) (H : Search G f r)
+theorem Mark.protect {b : C} (a : Mark G f r Q j y b) (H : Search G f r) (quiet : Quiet G f r Q)
     (T : Triple G Q) (p : Trace G f r n g x) :
     g y ≠ b ∧ (∀ z ∈ Rest G Q j, z ≠ y → g z = b) ∧ (x ∈ Rest G Q j → x = y) := by
   have m := a.1
@@ -115,7 +117,7 @@ theorem Mark.protect {b : C} (a : Mark G f r Q j y b) (H : Search G f r)
     obtain ⟨z,mz,k⟩ := exists_mem_notMem_of_card_lt_card
       (show #({x,y} : Finset V) < #(Rest G Q j) by rw [card_pair ne,Rest,T.outside m]; decide)
     simp only [mem_insert,mem_singleton,not_or] at k
-    exact d ((sameMates H T h m mx l mz (Ne.symm ne) k.1).trans (all _ mz k.2))
+    exact d ((sameMates H quiet T h m mx l mz (Ne.symm ne) k.1).trans (all _ mz k.2))
   have hold : g y ≠ b ∧ (∀ z ∈ Rest G Q j, z ≠ y → g z = b) := by
     induction p with
     | start => exact a.2.2.2
@@ -123,7 +125,7 @@ theorem Mark.protect {b : C} (a : Mark G f r Q j y b) (H : Search G f r)
       constructor
       · by_cases eq : y = x
         · subst x; rw [update_self]
-          exact fun e => pass Q T j (e.symm ▸ a)
+          exact fun e => pass Q T quiet j (e.symm ▸ a)
         rw [update_of_ne eq]; exact ih.1
       intro z mz ne
       rw [update_of_ne (show z ≠ x by rintro rfl; exact ne (hit prev.slides ih.1 ih.2 mz))]

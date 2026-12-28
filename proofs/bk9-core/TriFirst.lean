@@ -61,7 +61,7 @@ theorem highOld (p : Trace G f r n g x) (m : i ∈ Q)
     rw [update_of_ne ne]
     exact ih fun t e => (Nat.le_succ _).trans (before t e)
 
-theorem buildMark (H : Search G f r) (T : Triple G Q) (p : Trace G f r n g x)
+theorem buildMark (H : Search G f r) (quiet : Quiet G f r Q) (T : Triple G Q) (p : Trace G f r n g x)
     (out : x ∉ Q) (mi : i ∈ Q) (e : G.Adj i x) (mj : j ∈ Q) (mk : k ∈ Q)
     (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k)
     (first : ∀ t z w, Trace G f r t w z → Touch G Q z → n ≤ t) :
@@ -72,7 +72,7 @@ theorem buildMark (H : Search G f r) (T : Triple G Q) (p : Trace G f r n g x)
     exact (first d z u tr h).trans sm.le
   let w := update g x (g i)
   have h : Hole G w i := (lowSlide H.bad (p.hole H) (T.low H.cap ⟨out,i,mi,e⟩) e.symm).slide (p.hole H)
-  have thin := H.small Q T i mi p.slides out e.symm
+  have thin := quiet i mi p.slides out e.symm
   have old (a) (l : a ∈ Q) : w a = f a :=
     (update_of_ne (show a ≠ x by rintro rfl; contradiction) (g i) g).trans (highOld p l before)
   have same (a) (l : a ∈ Q) (d : a ≠ i) (z) (nz : z ∉ Q) (s : G.Adj a z) :
@@ -145,13 +145,13 @@ structure Entry (G : SimpleGraph V) [DecidableRel G.Adj] (f : V → C) (r : V)
   trace : Trace G f r n g i
   least : ∀ t, At G f r Q t → n ≤ t
 
-theorem Entry.thin (A : Entry G f r Q) (H : Search G f r) : Thin G Q A.g A.i := by
+theorem Entry.thin (A : Entry G f r Q) (H : Search G f r) (quiet : Quiet G f r Q) : Thin G Q A.g A.i := by
   obtain ⟨T,n,g,i,m,p,b⟩ := A
   cases p with
   | start => exact (T.off H.low m).elim
   | @step n g x y w s _ =>
     have out : x ∉ Q := fun l => Nat.not_succ_le_self n (b n ⟨x,l,g,w⟩)
-    exact H.small Q T _ m w.slides out s.1
+    exact quiet _ m w.slides out s.1
 
 theorem Entry.fixed (A : Entry G f r Q) (H : Search G f r) (mk : k ∈ Q) (ne : A.i ≠ k) :
     ¬Twins G f r A.i k := by
@@ -164,7 +164,7 @@ theorem Entry.fixed (A : Entry G f r Q) (H : Search G f r) (mk : k ∈ Q) (ne : 
     exact excluded H T m mk ne tw (routeBefore w m mk
       (fun t h => (Nat.le_succ _).trans (b t h)) out) out s.1.symm
 
-theorem Entry.mark (A : Entry G f r Q) (H : Search G f r) (mj : j ∈ Q) (d : j ≠ A.i) :
+theorem Entry.mark (A : Entry G f r Q) (H : Search G f r) (quiet : Quiet G f r Q) (mj : j ∈ Q) (d : j ≠ A.i) :
     ∃ y b, Mark G f r Q j y b := by
   classical
   obtain ⟨a,_,x,h,g,w⟩ := approached H A.T A.trace A.mi
@@ -180,10 +180,10 @@ theorem Entry.mark (A : Entry G f r Q) (H : Search G f r) (mj : j ∈ Q) (d : j 
     have r : k ∈ Q.erase u := mem_erase.mpr ⟨ku,mk⟩
     rw [eq] at r
     rcases mem_insert.mp r with rfl|q
-    · exact buildMark H A.T p o l e mb.2 mc.2 mb.1.symm mc.1.symm bc first
+    · exact buildMark H quiet A.T p o l e mb.2 mc.2 mb.1.symm mc.1.symm bc first
     have := mem_singleton.mp q
     subst k
-    exact buildMark H A.T p o l e mc.2 mb.2 mc.1.symm mb.1.symm bc.symm first
+    exact buildMark H quiet A.T p o l e mc.2 mb.2 mc.1.symm mb.1.symm bc.symm first
   have same : A.i = u := by
     by_contra no
     obtain ⟨_,_,_,⟨k,mk,n,t⟩,_⟩ := mark _ A.mi no
