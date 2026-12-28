@@ -1,10 +1,30 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/21673ac0504afa137f252c5ef95dcc8b78caf2d6/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/667d0d9c9cf99b6922e68449273234ef462586d3/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### One extra blank
+
+**The independent-low, four-clique case is proved at every order.**
+Let $G$ have maximum degree at most five. Suppose the vertices of degree
+at most four are independent and the degree-five vertices induce a
+disjoint union of four-cliques. If each vertex outside each such clique
+has at most one neighbor in it, then $G$ is four-colorable.
+
+[The argument](https://github.com/brianrabern/bkdb/blob/667d0d9c9cf99b6922e68449273234ef462586d3/docs/ONE_EXTRA_BLANK.md) starts a search at
+each of the six rows on a wall. If every search fails, the count
+allows at most two starts per wall. The same argument gives a repair
+from one rainbow with at most two blanks. The stronger requirement
+of one blank throughout remains open.
+
+Lean checks the [finite-graph theorem](https://github.com/brianrabern/bkdb/blob/667d0d9c9cf99b6922e68449273234ef462586d3/proofs/bk9-core/ClearGraph.lean)
+and the [repair theorem](https://github.com/brianrabern/bkdb/blob/667d0d9c9cf99b6922e68449273234ef462586d3/proofs/bk9-core/ClearRepair.lean).
+The [verification script](https://github.com/brianrabern/bkdb/blob/667d0d9c9cf99b6922e68449273234ef462586d3/proofs/bk9-core/verify-clear.sh)
+includes replays with Lean, Lean4Lean and Nanoda.
+This supersedes the earlier size bounds for colorability in this case.
 
 ### Kempe exchanges at a wall
 
@@ -49,7 +69,7 @@ Even with short cycles, chains from wall panels in a trapped minimum
 reach at least six rows that can each change color with the walls
 unchanged. A change at the end of a shortest chain lifts the last
 veto, but an earlier veto must lose one support and retain another.
-The general repair problem remains open. Lean checks
+The general width-one repair problem remains open. Lean checks
 [the local changes](https://github.com/brianrabern/bkdb/blob/aa0dc80dbd25650ffa719b9d52373be0b0244a15/proofs/bk9-core/Veto.lean),
 [the count](https://github.com/brianrabern/bkdb/blob/aa0dc80dbd25650ffa719b9d52373be0b0244a15/proofs/bk9-core/VetoCount.lean),
 [the short return](https://github.com/brianrabern/bkdb/blob/aa0dc80dbd25650ffa719b9d52373be0b0244a15/proofs/bk9-core/VetoTrail.lean)
