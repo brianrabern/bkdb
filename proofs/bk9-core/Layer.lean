@@ -169,8 +169,8 @@ theorem gateOK (w : Rows V F → C) (d : F → T → C)
 
 def child (l : F → C) (z : Next F) := other (l z.1) z.2.1
 
-theorem layer (S : Seed V F Q n) :
-    Nonempty (Seed (Rows V F) (Next F) (More Q F) (n+2)) := by
+def growSeed (S : Seed V F Q n) :
+    Seed (Rows V F) (Next F) (More Q F) (n+2) := by
   let a := fun i => S.g (.inr (i,false))
   let d := fun i => other (a i) 0
   let f := extend S.f S.l
@@ -178,8 +178,8 @@ theorem layer (S : Seed V F Q n) :
   let p := fun b => Sum.elim (S.p b) (fun z : F × T => rot (other (S.l z.1) z.2))
   let g := Sum.elim S.g (fun z : Next F × Bool => d z.1.1)
   let r := Sum.elim S.r (fun z : F × T => rot (d z.1))
-  refine ⟨⟨grow S.net,simpleGrow S.simple,?_,newDegree _,.inl S.root,f,l,p,?_,g,r,?_,
-    fun _ _ => rfl,?_⟩⟩
+  refine ⟨grow S.net,simpleGrow S.simple,?_,newDegree _,.inl S.root,f,l,p,?_,g,r,?_,
+    fun _ _ => rfl,?_⟩
   · intro w
     rw [growDegree]
     cases w with
@@ -220,6 +220,9 @@ theorem layer (S : Seed V F Q n) :
   · exact (ok.2 q (0,false) (m.trans e).symm).elim
   refine ⟨(i,t,k),fun b => ?_⟩
   exact fun eq => ok.2 q (port k,b) (eq.trans m.symm)
+
+theorem layer (S : Seed V F Q n) :
+    Nonempty (Seed (Rows V F) (Next F) (More Q F) (n+2)) := ⟨growSeed S⟩
 
 abbrev Leaf := C × T
 
@@ -267,9 +270,9 @@ theorem baseForce {h : Rows Bool Leaf → C} {π} (ok : Good base h π) :
 
 set_option maxRecDepth 4000 in
 set_option maxHeartbeats 1000000 in
-theorem seed : Nonempty (Seed Bool Leaf C 0) := by
-  refine ⟨⟨base,?_,?_,?_,0,start,oldLeaf,init,?_,goal,answer,?_,fun _ _ => rfl,
-    fun _ _ ok => ⟨Nat.zero_le _,baseForce ok⟩⟩⟩
+def firstSeed : Seed Bool Leaf C 0 := by
+  refine ⟨base,?_,?_,?_,0,start,oldLeaf,init,?_,goal,answer,?_,fun _ _ => rfl,
+    fun _ _ ok => ⟨Nat.zero_le _,baseForce ok⟩⟩
   · unfold Simple Injective; decide
   · intro v
     have m : ∀ v q, ∃ s, base q s = .inl v := by decide
@@ -280,5 +283,7 @@ theorem seed : Nonempty (Seed Bool Leaf C 0) := by
     exact ⟨z.1.1,by ext; simp [Meets,m]⟩
   · unfold Repairs Injective; decide
   · unfold Good Injective; decide
+
+theorem seed : Nonempty (Seed Bool Leaf C 0) := ⟨firstSeed⟩
 
 end Reopen

@@ -218,5 +218,6 @@ above, independently of those tests.
 These examples are colorable. They obstruct a local strategy starting
 from a prescribed pair. They do not disprove [Conjecture 12.1](HIGH_CLIQUES.md)
 or rule out choosing the repairs together from the start. The bound
-concerns the total number of old values changed, with no claim about
-how many rows must be left blank simultaneously.
+concerns the total number of old values changed, with no claim here
+about simultaneous blanks. [The follow-up](WIDTH.md) shows that
+one blank suffices for the paired construction.

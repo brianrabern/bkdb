@@ -4,6 +4,18 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**Simultaneous blanks.** [How many branches must stay open?](WIDTH.md)
+gives an [exact unrestricted test](../proofs/bk9-core/JointWidth.lean)
+and an [ordering criterion](../proofs/bk9-core/Frontier.lean).
+[One blank suffices](../proofs/bk9-core/BranchWidth.lean) in the
+layered examples. On grids, restricting the number of disturbed
+agreements can force unbounded width despite a one-blank detour.
+Lean checks [the grid obstruction](../proofs/bk9-core/GridWidth.lean)
+under local hypotheses. A random intermediate coloring gives an
+upper bound $n/10+O(\sqrt{n\log n})$ when a solution exists.
+The [local estimate](../proofs/bk9-core/Tenth.lean) is in Lean.
+The concentration argument is on paper.
+
 **One agreement for two.** [A local trade and its limits](REOPEN.md)
 show that a double mark on an agreeing row buys two new agreements
 unless a 4- or 6-cycle passes through that row in the remaining
