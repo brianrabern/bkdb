@@ -16,7 +16,7 @@ variable {J : SimpleGraph V} [DecidableRel J.Adj] {W X Y C T : Finset V}
 if one of its witness vertices sees both. -/
 theorem trial_tree (m : Reverse.Minimum G) (p : Primary G X Y)
     (j : Witness G X J W) (vw : v ∈ W) (low : degIn J W v = 4)
-    (ne : x ≠ v) (miss : ¬ G.Adj x v)
+    (ne : x ≠ v)
     (c : C ∈ counted G ((X.erase x).erase v))
     (apart : x ∈ W → ∀ u ∈ C, u ∈ W → G.Adj x u → ¬ G.Adj v u) : Disjoint C W := by
   obtain ⟨sub,tree,closed⟩ := mem_counted.mp c
@@ -69,28 +69,9 @@ theorem trial_tree (m : Reverse.Minimum G) (p : Primary G X Y)
       exact (mem_sdiff.mp hl).2 (closed t (mem_inter.mp ht).2 l
         (erase_subset_erase v (erase_subset_erase x j.sub) (mem_sdiff.mp hl).1) (j.edges e).symm)
     have five := (tree_shore j pair dx (by omega) tree inter_subset_right
-      (by rw [disjoint_iff_inter_eq_empty.mp (dis inter_subset_right inter_subset_left)]; simp)).2.2
+      (dis inter_subset_right inter_subset_left)).2.2
     omega
-  have sum : degIn J A x + degIn J A v ≤ A.card := by
-    unfold degIn
-    rw [← card_union_of_disjoint (dis inc Subset.rfl)]
-    exact card_le_card (union_subset (filter_subset ..) (filter_subset ..))
-  have ox : x ∉ insert v A := by simp [ne,ax]
-  have xv : ¬ J.Adj x v := fun e => miss (j.edges e)
-  have vx : ¬ J.Adj v x := fun e => xv e.symm
-  have lo := j.critical.min_degree xw
-  rw [cov,add_degree ox,add_degree av] at dx lo low
-  simp [xv,vx] at dx lo low
-  have den := j.critical.potential_le_five
-  rw [potential_degreeSum] at den
-  change 9 * (W.card : ℤ) - 2 * (incidences J W : ℤ) ≤ 5 at den
-  rw [cov,card_insert_of_notMem ox,card_insert_of_notMem av,incidence_insert ox,
-    incidence_insert av,add_degree av,ite_eq_right xv] at den
-  have le : incidences J A ≤ incidences G A := sum_le_sum fun z _ => inside_degree j A z
-  have small := (tree.sparse inc ⟨u,ut⟩).2 (by omega)
-  have big : 9 ≤ A.card → incidences G A + 8 ≤ 4 * A.card :=
-    fun h => sparse_eight tree inc ut (.inl h)
-  omega
+  exact no_cover j p.left tree inc cov ax av ne dx (by omega) (dis inc Subset.rfl)
 
 #print axioms trial_tree
 end ThreeEdges.Support.Policy

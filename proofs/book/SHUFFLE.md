@@ -26,7 +26,9 @@ the entire witness. These two facts suffice for the non-Ore endgame.
 This argument replaces the endgame of §§9–10 on this branch.
 It uses the common trials of §4, the trial test and persistence of
 §5, the blocked pair of §6 and the elimination of Ore witnesses in
-§§6–8. The fork, density and strict incidence bounds are still used.
+§§6–8. The [bridge coloring](PERSISTENCE.md#precolouring-two-vertices-outside-a-tree)
+removes critical density from §5. The fork, density and strict
+incidence bounds are still used later.
 For antecedents of the trials, fork and count see
 [Wang, §§6–8](https://arxiv.org/abs/2612.33470).
 
@@ -87,6 +89,100 @@ containing these possible exits.
 For the application below **one releasing low is harmless**.
 It cannot even prevent $G[A]$ from being 4-colorable, since every
 omitted edge of $J$ would need two distinct releasing lows.
+
+## When only two edges remain
+
+There is a useful fact about any 5-critical graph $K$. Suppose
+$K-w$ has a two-edge cut between $S$ and $B$, and $d_K(w)\le5$.
+Then **$w$ has degree five, and neither end of either edge is
+adjacent to $w$**. In particular, deleting a low leaves a
+3-edge-connected graph.
+
+Indeed $w$ has at least two neighbors on each shore. Say it has
+exactly two on $B$. The cut between $S+w$ and $B$ has size four.
+By the [four-cut lemma](../bk9-core/Proof/FourCut.lean), in every
+4-coloring of one shore the four ends have the same color, and on
+the other shore they have four different colors. The repeated end
+$w$ tells us which is which. The two exit edges therefore start at
+vertices of the same color as $w$ and finish at vertices distinct
+from both neighbors of $w$ in $B$. This proves nonadjacency.
+
+If $w$ had just two neighbors in $S$ as well, the other four-cut
+would force the starts of the two exits to have **different** colors
+in every 4-coloring of $S$. Restrict a coloring of $S+w$ to $S$.
+This is impossible. See [TwoExits](TwoExits.lean).
+
+At first return, if $w$ is absent we need four exits. If there
+are exactly two, the degree bound on the host inside $V(K)$ means
+that $w$ uses all its host edges there. Both old ends therefore
+miss $w$ in the host, and by the reverse trial they miss $x$ too.
+In particular neither belongs to the departing release group.
+[Walk.remote](Walk.lean) says that either there are at least three
+possible sources or at least two sources outside both neighborhoods.
+
+## Where the exits lead
+
+**Every exit leads to an old neighbor outside $W$.** Start just
+after the departure. Until first return each move has a witness
+disjoint from $A$. Its departing high cannot see a release $v$ left
+in $A$, since all its side neighbors belong to its witness. Its
+replacement cannot see $v$ either, since the two see the same
+releases. Thus the entire side neighborhood of $v$ stays unchanged.
+
+Suppose $v$ sees an old high $y$ and exits to $z$. If $z$ released
+originally, $y,v,z$ would be in the same release group. Then $y$
+would see $z$ and put it in $W$. So $z$ is fixed, and stays fixed
+in the sink. If both exits ended at $z$, deleting $w,z$ would
+disconnect the returning witness. Indeed $z$ needs another neighbor
+outside $S+w$ by minimum degree. But a fixed vertex of a witness
+is low, and a separating pair in a 5-critical graph of maximum
+degree five consists of two highs. This proves the following
+restriction from [ExitStar](ExitStar.lean).
+
+**If two exits share a target, neither source sees any old high.**
+Here and above “two exits” means exactly two edges between $S$ and
+$B$.
+
+There is a second restriction. If the target $z$ is high in $K$,
+it releases now and so it released originally. Every old release
+neighbor $y$ of $v$ in $W$ was in the group of $z$. Hence $y$ sees
+$z$. It cannot have been high, so in particular $y\ne x$. Thus
+$y$ stayed here, and $z$ being high puts $yz$ in $K$. **A high
+target takes the entire old release group of its source in $W$.**
+
+In particular, with two distinct targets, a source leading to a
+high target had no release neighbor in $W$. For a common target,
+the separating pair forces that target high. The sources then see
+each other and no other old release in $W$. Each has three fixed
+neighbors in $J$, since its exterior contact leaves room for only
+four neighbors in $W$.
+
+These are separate lemmas about an actual walk. The unconditional
+proof still uses only the lower bound on the number of sources.
+
+### Why the two cuts alone cannot finish the proof
+
+Here is an example with two non-Ore critical witnesses. It obeys
+the local capacity and reverse trial tests. It fails the release
+condition just proved. It is not a partition counterexample.
+
+Start with the complement of the blow-up of a pentagon with parts
+$\{0\},\{1,2\},\{3,4\},\{5,6\},\{7,8\}$ in this cyclic order.
+Delete the edge $03$. Add a triangle on $10,11,12$, joining $0$
+to $10$ and $3$ to $11,12$. Complete this common graph twice.
+Each time add a five minus an edge $pq$, join $p$ to $0,10$ and
+$q$ to $11,12$. Use $13,\ldots,17$ with $(p,q)=(13,14)$ for $J$
+and $18,\ldots,22$ with $(p,q)=(18,19)$ for $K$. Take their union
+and add the edge $13\,18$.
+
+Each witness has 17 vertices and 38 edges, so its potential is
+one. The [exhaustive check](check_two_exits.py) tests failure of
+4-colorability and every single vertex and edge deletion. Put
+$x=13$, $w=18$ and take the high $0$ as the stationary mate.
+The reverse trials from $w$ and $0$ both pass. The only two
+vertices needing slack are $11,12$. Their exits both end at $19$.
+Both see the old high $3$, while $19$ is high in $K$. This is
+precisely what the fixed-target argument excludes.
 
 ## What to hold
 
@@ -212,7 +308,14 @@ old remainder for which at most one old releasing low can send an
 edge into $B$ at first return. Lows outside the overlap and contacts
 with the replacement are irrelevant. A separate argument would
 still be needed to obtain a departure without the fork lemma.
-The earlier trial and Ore arguments also use critical density.
+The Ore argument still uses critical density. The trial and
+persistence arguments are now independent of it.
+
+The first unresolved alternatives with exactly two exits are a
+common high target receiving an adjacent pair with three fixed
+neighbors each, and two distinct targets. For instance the
+argument allows two different fixed targets. A local exclusion of
+exactly two would still leave returns with three or more exits.
 
 ## Why some high sees two highs
 

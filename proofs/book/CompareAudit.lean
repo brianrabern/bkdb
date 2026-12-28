@@ -1,4 +1,5 @@
 import BookAudit
+import ExitStar
 import AllDegrees
 
 /-! Compare the two bkdb routes after BookAudit has checked the
@@ -22,12 +23,20 @@ run_cmd do
   let env ← getEnv
   let shared := [``BK9.V3.CriticalOn.density_cut, ``BK9.V3.CriticalOn.density_bound,
     ``BK9.V3.CriticalOn.non_ore_bound, ``BK9.V3.CriticalOn.ore_iff, ``BK9.V3.Partition.cost]
+  for root in [``ThreeEdges.Support.Policy.Trial.sees, ``ThreeEdges.Support.Policy.Departure.persists,
+      ``ThreeEdges.Support.Policy.Departure.high_target,
+      ``ThreeEdges.Support.Policy.Departure.other_target, ``ThreeEdges.Return.two_cuts] do
+    let (_, used) := (visit env root).run {}
+    if used.contains ``BK9.V3.CriticalOn.density_bound then
+      throwError "Unexpected density dependency of {root}"
+    logInfo m!"{root} avoids critical density"
   let first := [``BK9.V3.Partition.joint_exists, ``BK9.V3.Partition.Joint.start_separation,
     ``BK9.V3.Partition.Joint.witness_ore]
   let second := [``ThreeEdges.Holds.avoid, ``ThreeEdges.Support.System.separate,
     ``ThreeEdges.Support.Policy.rules, ``ThreeEdges.Support.Policy.Report.choices,
     ``ThreeEdges.separation, ``ThreeEdges.Board.separate,
     ``ThreeEdges.Support.Policy.four_marks, ``ThreeEdges.Return.two_cuts,
+    ``ThreeEdges.TwoExits.avoids, ``ThreeEdges.Support.Policy.Paint.colour,
     ``ThreeEdges.Census.slack, ``ThreeEdges.Support.Policy.no_ore_minimum]
   for (root, required, excluded) in [(``BK9.borodin_kostochka, first, second),
       (``ThreeEdges.book, second, first)] do

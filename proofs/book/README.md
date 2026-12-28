@@ -25,7 +25,12 @@ from this directory to check the dependencies of both bkdb proofs.
 
 [Count the cut twice](SHUFFLE.md#two-cuts-at-first-return), once
 on each side of the replacement. A return requires two releasing
-lows. [Hold one high across](SIMULTANEOUS.md) whenever two active
+lows. With [exactly two exits](SHUFFLE.md#when-only-two-edges-remain)
+both must miss the departing high and its replacement. The
+[bridge colouring](PERSISTENCE.md#precolouring-two-vertices-outside-a-tree)
+removes critical density from the trial test and persistence.
+
+[Hold one high across](SIMULTANEOUS.md) whenever two active
 highs mark the same vertex. This disables the other high. Once
 the marks are distinct, [two places per low](Count.lean) leave room
 for at most one releasing low. This step still uses critical density.

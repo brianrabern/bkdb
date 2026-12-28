@@ -10,7 +10,7 @@ $x$ high, another release adjacent to $x$, and either nine vertices in $W$ or
 no detachable four at $x$. Here a detachable four means the four interior vertices on the
 split side of an ordered two-vertex separation of $J$ with $x$ in the
 separator. The proof uses the counted trees of the primary cost, the
-critical density bound and the two-shore decomposition already in
+bridge colouring below and the two-shore decomposition already in
 the Lean library. It addresses the trial and move questions in
 [the proof note](three-edges.tex), pages 1–2 and 4.
 
@@ -58,37 +58,49 @@ same mate, since $v$ misses $w$ and cannot itself be the mate.
 In the first case the tree misses $w$. It must contain the other group
 member unless that member is $v$. This leaves adjacent $x,v$, ruling
 out the separating pair and forcing the whole remainder into the tree.
-No
-common witness neighbour in the tree can exist, since it would release
-and see $w$. Likewise all remaining highs miss both ends. The resulting
-incidence bound contradicts critical density. See [TreeBarrier](TreeBarrier.lean)
+A common witness neighbour in the tree would release and see $w$.
+So the contacts of $x,v$ in the tree are disjoint. The following
+colouring now contradicts criticality. See [TreeBarrier](TreeBarrier.lean)
 and [PersistRelease](PersistRelease.lean).
 
-## The small counting argument
+## Precolouring two vertices outside a tree
 
-For $t$ vertices in one counted tree their degree sum is at most
-$4t-4$, at most $4t-6$ for $t\ge5$, and at most $4t-8$ for $t\ge9$
-or if one has five neighbours among them. Split at a bridge.
-Only two incidences cross. In the last case one part has at least
-five vertices. See [TreeContacts](TreeContacts.lean).
+Give the two vertices colours 0 and 1, whether or not they are adjacent.
+Each forbids its colour at at most five vertices of the tree. The two
+sets of bans are disjoint. Neither covers a whole four, since this
+would give a five on the original side. We can colour the whole tree
+and then restrict to the witness.
+
+**Charge one for each original ban and three for each extra ban.**
+Allow a total of five for each colour separately. Split the tree at
+a bridge. For colour 0 some side has spent at most two. Forbid 0
+at its end of the bridge. Do the same for 1, possibly on the other
+side. Colour the two trees recursively. The bridge can now have
+a conflict only in colours 2 or 3. Interchange them on one side.
+
+On a single four each colour has an available vertex. Indeed, with
+an extra ban there can be at most two original bans of that colour.
+At most two vertices forbid both colours, since each such vertex
+needs an extra ban. Thus we can put 0 and 1 at distinct vertices
+and use 2 and 3 on the others. See [TreePaint](TreePaint.lean).
 
 A common witness neighbour of the two deleted vertices in a tree
 releases. Its three block mates count even if they lie outside the
 witness. After deleting this neighbour, a counted component at the
 remaining triangle would have to complete the triangle again. It
 cannot use either deleted vertex, by the witness remainder lemma,
-and inside the original tree the four is unique.
+and inside the original tree the four is unique. See [TreeContacts](TreeContacts.lean).
 
-Consider a proper shore lying in a tree and having at most one common
-contact. At a separating pair the degree cap forces three contacts
-per end on the edge side and two on the split side. The edge side
-would have at least five interior vertices. Restoring the edge adds
-at most fourteen incidences to their degree sum. For $t\ge5$ this
-gives at most $4t+8$, below the critical bound
-$2\sum d\ge9(t+2)-5$. On the split side four contacts suffice only
-for four interior vertices. See [TreeShore](TreeShore.lean).
-[TreeDensity](TreeDensity.lean) treats the adjacent case without a
-separation.
+Now suppose only a proper shore lies in the tree, still with
+disjoint contacts. At a separating pair the degree cap forces
+three contacts per end on the edge side and two on the split side.
+If the tree contains the edge side, restore the edge. Each end
+forbids its colour just three times, so the same argument colours
+the restored critical graph. On the split side, $t\ge5$ vertices
+in a tree have internal degree sum at most $4t-6$ by splitting
+at a bridge. Four more contacts cannot give minimum degree four.
+Hence the split side has just four interior vertices. See
+[TreeShore](TreeShore.lean).
 
 ## Why trials exclude a missed vertex
 
@@ -103,7 +115,7 @@ $w$ otherwise. This gives a tree in the common graph touching $v$.
 No common witness neighbour of $x,v$ can lie in it. Such a neighbour
 would release and see $w$, and in the branch case it would have to
 lie in the root four. A proper shore would force $v$ high. The
-whole remainder is too dense by [TrialTree](TrialTree.lean).
+whole remainder would extend the two colours by [TrialTree](TrialTree.lean).
 Thus each tree costs a distinct contact beyond the five already
 listed. Reinsertion saves five, so $v$ now releases. Separation at
 the new state forces it to see $x$, a contradiction. See

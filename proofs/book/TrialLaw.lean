@@ -104,12 +104,12 @@ private theorem charge (j : Witness G (s b) J W) (vw : v ∈ W)
       rcases mem_insert.mp (mem_of_mem_erase hz) with rfl | k
       · exact xu.symm
       exact (mem_anchors.mp (same.le k)).2
-    have far := trial_tree m p j vw low ne miss hd (fun h => (xw h).elim)
+    have far := trial_tree m p j vw low ne hd (fun h => (xw h).elim)
     exact (Finset.disjoint_left.mp far hu uw).elim
   have pay (D) (hd : D ∈ counted G T) (inc : D ⊆ C) (u) (hu : u ∈ D) (e : G.Adj v u)
       (away : ∀ z ∈ D, z ∈ W → G.Adj x z → ¬ G.Adj v z) :
       ∃ y ∈ C, G.Adj v y ∧ y ∉ insert w (anchors J W v) := by
-    have far := trial_tree m p j vw low ne miss hd (fun _ => away)
+    have far := trial_tree m p j vw low ne hd (fun _ => away)
     refine ⟨u,inc hu,e,fun h => ?_⟩
     have diff : u ≠ w := fun d => fresh (d ▸ (mem_counted.mp hd).1 hu)
     exact Finset.disjoint_left.mp far hu

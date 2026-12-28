@@ -34,7 +34,7 @@ structure Walk (G : SimpleGraph V) [DecidableRel G.Adj] (A L : Finset V) (x : V)
     ∃ T K W, CriticalOn K T ∧ K ≤ G ∧ T ⊆ ordinary s ∧
       (mate ∈ T ∨ ∃ v ∈ A, v ∈ T) ∧
       A ⊆ W ∧ T ⊆ W ∧ (∀ v, trial v x → v ∈ W) ∧
-      (∀ [DecidableRel K.Adj], ∀ v ∈ T, degIn K T v ≤ 5) ∧
+      (∀ v ∈ T, degIn G T v ≤ 5) ∧
       (∀ v ∈ A ∩ T, degIn G W v ≤
         degIn G (insert x A) v + if v ∈ L then 1 else 0) ∧
       ∀ v w, trial v w → ∀ z ∈ T, z ≠ v → G.Adj w z → G.Adj v z
@@ -42,11 +42,11 @@ structure Walk (G : SimpleGraph V) [DecidableRel G.Adj] (A L : Finset V) (x : V)
 /-- The first return retains the replacement even if the witness omits it. -/
 theorem Walk.first (p : Walk G A L x) :
     ∃ W T K, Return G K A T W L x ∧ (∀ v, p.trial v x → v ∈ W) ∧
-      (∀ [DecidableRel K.Adj], ∀ v ∈ T, degIn K T v ≤ 5) ∧
+      (∀ v ∈ T, degIn G T v ≤ 5) ∧
       ∀ v w, p.trial v w → ∀ z ∈ T, z ≠ v → G.Adj w z → G.Adj v z := by
   suffices aux : ∀ s, Relation.ReflTransGen p.step s p.home → p.kept s →
       ∃ W T K, Return G K A T W L x ∧ (∀ v, p.trial v x → v ∈ W) ∧
-        (∀ [DecidableRel K.Adj], ∀ v ∈ T, degIn K T v ≤ 5) ∧
+        (∀ v ∈ T, degIn G T v ≤ 5) ∧
         ∀ v w, p.trial v w → ∀ z ∈ T, z ≠ v → G.Adj w z → G.Adj v z from aux p.start p.path p.initial
   intro s path
   induction path using Relation.ReflTransGen.head_induction_on with
@@ -73,13 +73,22 @@ theorem Walk.stop (p : Walk G A L x) (miss : ∀ z ∈ D, p.Misses z) :
   obtain ⟨v,w,ok,ne,adj,no⟩ := miss z hz
   exact no (law _ _ ok _ hin ne adj)
 
-theorem Walk.two_lows (p : Walk G A L x) {w : V} (test : p.trial w x)
-    (out : w ∉ A) (few : degIn G A w ≤ 3) (col : ColOn G A 4) : 2 ≤ L.card := by
+theorem Walk.remote (p : Walk G A L x) {w : V} (test : p.trial w x)
+    (out : w ∉ A) (few : degIn G A w ≤ 3) (col : ColOn G A 4) :
+    3 ≤ L.card ∨ 2 ≤ (L.filter fun v => ¬ G.Adj x v ∧ ¬ G.Adj w v).card := by
   classical
   obtain ⟨W,T,K,r,here,cap,law⟩ := p.first
-  apply le_trans _ (card_le_card (show (A ∩ T) ∩ L ⊆ L from inter_subset_right))
-  exact r.two_cuts col out (here w test) (fun v h => law w x test v (mem_inter.mp h).2
-    (fun e => out (e ▸ (mem_inter.mp h).1))) few (cap w)
+  have sub : (A ∩ T) ∩ L ⊆ L := inter_subset_right
+  rcases r.two_cuts col out (here w test) (fun v h => law w x test v (mem_inter.mp h).2
+    (fun e => out (e ▸ (mem_inter.mp h).1))) few (cap w) with many | ⟨_,_,far⟩
+  · exact .inl (many.trans (card_le_card sub))
+  exact .inr (far.trans (card_le_card (filter_subset_filter _ sub)))
+
+theorem Walk.two_lows (p : Walk G A L x) {w : V} (test : p.trial w x)
+    (out : w ∉ A) (few : degIn G A w ≤ 3) (col : ColOn G A 4) : 2 ≤ L.card := by
+  rcases p.remote test out few col with many | far
+  · omega
+  exact far.trans (card_le_card (filter_subset ..))
 
 namespace Return
 variable (r : Return G K A T W L x)

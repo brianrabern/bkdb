@@ -12,54 +12,6 @@ variable {J : SimpleGraph V} [DecidableRel J.Adj] {W X Y C T : Finset V}
     {K : Holds V} {u v : V}
 
 
-omit [Fintype V] [DecidableEq V] in
-private theorem cross_one {A B : Finset V} (h : Partition.Bridge G A B u v)
-    (sub : D ⊆ B) (xa : x ∈ A) : degIn G D x ≤ 1 := by
-  apply card_le_one.mpr
-  intro y hy z hz
-  obtain ⟨yd,xy⟩ := mem_anchors.mp hy
-  obtain ⟨zd,xz⟩ := mem_anchors.mp hz
-  exact (h.only x xa y (sub yd) xy).2.trans (h.only x xa z (sub zd) xz).2.symm
-
-omit [Fintype V] in
-/-- Nine vertices or five contacts inside a tree require at least three occupied blocks. -/
-theorem sparse_eight (tree : Partition.Tree G C) (inc : T ⊆ C) (xt : x ∈ T)
-    (many : 9 ≤ T.card ∨ 5 ≤ degIn G T x) : incidences G T + 8 ≤ 4 * T.card := by
-  induction tree with
-  | node four =>
-    have := deg_le_erase (G := G) xt
-    have := (card_le_card inc).trans four.card_eq.le
-    omega
-  | @join A B p q a d h ih jh =>
-    by_cases l : T ⊆ A
-    · exact ih l
-    by_cases r : T ⊆ B
-    · exact jh r
-    obtain ⟨y,yt,na⟩ := not_subset.mp l
-    obtain ⟨z,zt,nb⟩ := not_subset.mp r
-    have left : (T ∩ A).Nonempty :=
-      ⟨_,mem_inter.mpr ⟨zt,(mem_union.mp (inc zt)).resolve_right nb⟩⟩
-    have right : (T ∩ B).Nonempty :=
-      ⟨_,mem_inter.mpr ⟨yt,(mem_union.mp (inc yt)).resolve_left na⟩⟩
-    have eq : T ∩ A ∪ T ∩ B = T := by rw [← inter_union_distrib_left,inter_eq_left.mpr inc]
-    have dis : Disjoint (T ∩ A) (T ∩ B) := h.disj.mono inter_subset_right inter_subset_right
-    have size := card_union_of_disjoint dis
-    have bound := h.incidence_bound (C := T ∩ A) (D := T ∩ B) inter_subset_right inter_subset_right
-    rw [eq] at size bound
-    have deg := degIn_union (G := G) dis x
-    rw [eq] at deg
-    obtain ⟨al,ah⟩ := a.sparse inter_subset_right left
-    obtain ⟨bl,bh⟩ := d.sparse inter_subset_right right
-    rcases many with big | five
-    · omega
-    rcases mem_union.mp (inc xt) with xa | xb
-    · have := cross_one h (show T ∩ B ⊆ B from inter_subset_right) xa
-      have := deg_le_erase (G := G) (mem_inter.mpr ⟨xt,xa⟩)
-      omega
-    have := cross_one h.symm (show T ∩ A ⊆ A from inter_subset_right) xb
-    have := deg_le_erase (G := G) (mem_inter.mpr ⟨xt,xb⟩)
-    omega
-
 /-- A common neighbour in the witness is a release. Its three block
 mates need not themselves be in the witness. After deleting the neighbour,
 a counted tree would have to complete their triangle a second time. -/

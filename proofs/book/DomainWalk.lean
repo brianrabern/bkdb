@@ -62,12 +62,7 @@ theorem Domain.walk (m : Reverse.Minimum G) (sel : P.Selected G r K)
     refine ⟨T,F,W.erase x ∪ R ∪ T,d.witness.critical,d.witness.edges,d.witness.sub,touch,
       subset_union_left.trans subset_union_left,subset_union_right,
       fun _ h => mem_union_left _ (mem_union_right _ h.1),
-      by
-        intro dec v h
-        have eq : dec = dec₀ := Subsingleton.elim ..
-        subst dec
-        exact (card_le_card (d.witness.anchors_le v)).trans
-          (d.witness.upper (dom.cur.1.1.1 b).1 (m.degree_le _) h),
+      fun _ h => d.witness.upper (dom.cur.1.1.1 b).1 (m.degree_le _) h,
       fun _ h => overlap_capacity m sel a.cur dom.cur sink reach j xw slack inside yw ry remain sees d.witness h,?_⟩
     rintro l _ ⟨hl,rfl⟩ z hz ne adj
     exact (dom.trial m sel (row hl) (remain hl) xu xs).sees m sel d.witness hz ne adj

@@ -119,7 +119,7 @@ theorem covers (rv : Release G (s b) v) (ne : v ≠ x)
       (mem_anchors.mp ((xt'.trans common).le d.hit)).2.symm)).2
   obtain ⟨o,four,_⟩ := tree_shore j pair ((card_le_card (j.anchors_le x)).trans
     (j.upper p (m.degree_le _) d.mem)) ((card_le_card (j.anchors_le v)).trans
-    (j.upper p (m.degree_le _) vw)) tree inter_subset_right (by rw [disjoint_iff_inter_eq_empty.mp empty]; simp)
+    (j.upper p (m.degree_le _) vw)) tree inter_subset_right empty
   have nine := d.safe.resolve_left (fun h => h ⟨v,_,_,o,four⟩)
   have far : ¬ G.Adj x v := fun e => miss (d.all_contacts m rv.1 e).2
   refine ⟨far,?_⟩
@@ -147,7 +147,7 @@ theorem covers (rv : Release G (s b) v) (ne : v ≠ x)
   exact far ((d.meets m sel rv ne).mpr (mem_anchors.mp (same.le d.hit)).2.symm)
 
 /-- A tree avoiding w would contain the mate. This leaves just the
-case where the mate was deleted. Then the density argument applies. -/
+case where the mate was deleted. Then the tree extends both colours. -/
 theorem seen (rv : Release G (s b) v) (ne : v ≠ x)
     (c : C ∈ counted G (((s b).erase x).erase v)) (uc : u ∈ C) (xu : G.Adj x u) :
     ∃ t ∈ C, G.Adj w t := by
@@ -163,7 +163,6 @@ theorem seen (rv : Release G (s b) v) (ne : v ≠ x)
   subst y
   have j := d.witness
   have p := (d.cur.1.1.1 b).1
-  have xv := (d.all_contacts m rv.1 xy).2
   let T := (W.erase x).erase v
   have sub : T ⊆ W := (erase_subset ..).trans (erase_subset ..)
   have avoid (t) (ht : t ∈ T) (rt : Release G (s b) t) :
@@ -172,9 +171,9 @@ theorem seen (rv : Release G (s b) v) (ne : v ≠ x)
     have vx := sel.separated.common s d.cur b x v (d.source m) rv xy
     exact ⟨fun e => wt ((d.meets m sel rt e.ne.symm).mp e),fun e =>
       wt (mem_anchors.mp ((vx.trans (sel.separated.common s d.cur b v t rv rt e)).le d.hit)).2.symm⟩
-  apply no_cover j (mem_counted.mp c).2.1 inc
+  apply no_cover j p.left (mem_counted.mp c).2.1 inc
     (by rw [insert_erase (mem_erase.mpr ⟨ne,vw⟩),insert_erase d.mem])
-    (by simp) (notMem_erase _ _) xv
+    (by simp) (notMem_erase _ _) ne.symm
     ((card_le_card (j.anchors_le x)).trans (j.upper p (m.degree_le _) d.mem))
     ((card_le_card (j.anchors_le v)).trans (j.upper p (m.degree_le _) vw))
   · apply Finset.disjoint_left.mpr
@@ -183,10 +182,6 @@ theorem seen (rv : Release G (s b) v) (ne : v ≠ x)
     have rt := shared_release m p j d.mem vw ne.symm c (inc ht) (sub ht)
       (j.edges xt).symm (j.edges (mem_anchors.mp b).2).symm
     exact (avoid t ht rt).1 (j.edges xt)
-  intro t ht hi
-  have tw := sub ht
-  have rt : Release G (s b) t := ⟨j.sub tw,(j.saturated p (m.degree_le _) tw hi).1⟩
-  exact ⟨fun e => (avoid t ht rt).1 (j.edges e).symm,fun e => (avoid t ht rt).2 (j.edges e).symm⟩
 
 #print axioms seen
 end Departure

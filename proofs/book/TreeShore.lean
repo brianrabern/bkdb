@@ -1,4 +1,4 @@
-import TreeDensity
+import TreePaint
 
 /-! # The only possible separated shore in a tree is a detachable four -/
 
@@ -40,51 +40,48 @@ omit [Fintype V] in
 private theorem incidences_le (j : Witness G X J W) (S : Finset V) :
     incidences J S ≤ incidences G S := sum_le_sum fun v _ => inside_degree j S v
 
-/-- On the edge side each deleted vertex needs three contacts.
-With at most one common contact that side has at least five vertices.
-Restoring the edge would produce a critical graph below the density bound. -/
+omit [Fintype V] [DecidableRel G.Adj] in
+/-- Restore the missing edge. Each endpoint bans its colour only three times. -/
 private theorem not_edge (j : Witness G X J W) (p : OrderedShores J W T R x v)
     (dx : degIn J W x ≤ 5) (dv : degIn J W v ≤ 5)
     (tree : Partition.Tree G C) (inc : T ⊆ C)
-    (one : (anchors J T x ∩ anchors J T v).card ≤ 1) : False := by
+    (apart : Disjoint (anchors J T x) (anchors J T v)) : False := by
   classical
   obtain ⟨a,d,_⟩ := boundary_count j.critical p dx dv
-  have num := card_union_add_card_inter (anchors J T x) (anchors J T v)
-  have bound : (anchors J T x ∪ anchors J T v).card ≤ T.card :=
-    card_le_card (union_subset (filter_subset ..) (filter_subset ..))
-  have sz : 5 ≤ T.card := by unfold degIn at a d; omega
-  have sparse := (tree.sparse inc p.left).2 sz
   let F := J ⊔ edge x v
-  have eq (u : V) : degIn F T u = degIn J T u := by
-    unfold degIn
-    congr 1
-    ext z
-    rw [mem_anchors,mem_anchors]
-    refine and_congr_right fun hz => ?_
+  have same (u z : V) (hz : z ∈ T) : F.Adj u z ↔ J.Adj u z := by
     unfold F; rw [p.restored_adj]
     have zx : z ≠ x := fun e => p.swap.x_not (e ▸ hz)
     have zv : z ≠ v := fun e => p.swap.y_not (e ▸ hz)
     simp [zx,zv]
-  have le : incidences F T ≤ incidences G T := by
-    unfold incidences
-    simp_rw [eq]
-    exact incidences_le j _
-  have ox : x ∉ insert v T := by simp [p.ne,p.swap.x_not]
-  have den := (p.edge_critical j.critical).potential_le_five
-  rw [potential_degreeSum,card_insert_of_notMem ox,card_insert_of_notMem p.swap.y_not] at den
-  change 9 * _ - 2 * (incidences F (insert x (insert v T)) : ℤ) ≤ 5 at den
-  have xv : F.Adj x v := (p.restored_adj ..).mpr (.inr (.inl ⟨rfl,rfl⟩))
-  rw [incidence_insert ox,incidence_insert p.swap.y_not,add_degree p.swap.y_not,
-    ite_eq_left xv,eq,eq,a,d] at den
-  omega
+  have eq (u : V) : anchors F T u = anchors J T u := by
+    ext z
+    rw [mem_anchors,mem_anchors]
+    exact and_congr_right (same u z)
+  have no {u} (h : degIn J T u = 3) (Q) (four : G.IsNClique 4 Q)
+      (sub : Q ⊆ anchors F T u) : False := by
+    rw [eq] at sub
+    have le := card_le_card sub
+    rw [four.card_eq] at le
+    unfold degIn at h
+    omega
+  apply Paint.exclude tree inc (p.edge_critical j.critical) p.ne p.swap.x_not p.swap.y_not
+    (fun u _ z hz e => j.edges ((same u z hz).mp e)) _ _ _ (no a) (no d)
+  · change (anchors F T x).card ≤ 5
+    rw [eq]; exact a.le.trans (by decide)
+  · change (anchors F T v).card ≤ 5
+    rw [eq]; exact d.le.trans (by decide)
+  change Disjoint (anchors F T x) (anchors F T v)
+  rwa [eq,eq]
 
+omit [Fintype V] in
 theorem tree_shore (j : Witness G X J W) (p : PairShores J W R T x v)
     (dx : degIn J W x ≤ 5) (dv : degIn J W v ≤ 5)
     (tree : Partition.Tree G C) (inc : T ⊆ C)
-    (one : (anchors J T x ∩ anchors J T v).card ≤ 1) :
+    (apart : Disjoint (anchors J T x) (anchors J T v)) :
     OrderedShores J W R T x v ∧ T.card = 4 ∧ degIn J W v = 5 := by
   classical
-  have o := (p.order j.critical).resolve_right fun e => not_edge j e dx dv tree inc one
+  have o := (p.order j.critical).resolve_right fun e => not_edge j e dx dv tree inc apart
   obtain ⟨_,_,a,d,_,five⟩ := boundary_count j.critical o dx dv
   have lo := (o.split_critical j.critical).order_ge
   rw [card_insert_of_notMem p.x_not] at lo

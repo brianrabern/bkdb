@@ -2,14 +2,14 @@
 # Use the same Lean toolchain and compiled dependencies as the full theorem.
 set -euo pipefail
 cd "$(dirname "$0")/../bk9-core"
-modules=(ThreeEdges Return Walk Exchanges Count BookEndgame Book HoldSets Support
+modules=(ThreeEdges TwoExits Return Walk Exchanges Count BookEndgame Book HoldSets Support
          Separation Labels Direct Flow Supply Closed Routes FreeEight Initial Construction
          Carriers RegisterFour ReadFour EightPlaces CarrierLabels SameLabel SevenOrMore
          CanonicalRows NamedFrame Vacancy VacancyTurns VacancyClass VacancyBounds
          SharedSix VacancyFill VacancyRows VacancyBalance VacancySurplus SmallSupply Supplied
          CrossFree CrossFaces CrossSwap CrossIndex CrossSeed CrossCount CrossTriple Crossed RowMoves
-         TreeContacts TreeDensity TreeShore ReleaseTree PairedMoves TreeBarrier PersistRelease TrialTree TrialLaw PairedTrial Persistent
-         ShoreCapacity DomainWalk ActiveRow PairedRow Interior Reserved Qualification SinkRows BoardMoves FullRows Motion
+         TreeContacts TreePaint TreeShore ReleaseTree PairedMoves TreeBarrier PersistRelease TrialTree TrialLaw PairedTrial Persistent
+         ShoreCapacity ExitStar DomainWalk ActiveRow PairedRow Interior Reserved Qualification SinkRows BoardMoves FullRows Motion
          Pendant Simultaneous BoardWitness LocalShape WitnessBoard
          OreSlack OreWitness TwinTags SingleTip TerminalTip NineReturn OreResidue
          HighPartition MarkRows DirectCensus FourLowEdges MatchingPalette
@@ -25,7 +25,7 @@ for module in "${modules[@]}"; do
         exit 1
     fi
 done
-lake build CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit NoSecondFive LargeFive HighSquares \
+lake build FourCut NoBridge CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit NoSecondFive LargeFive HighSquares \
     Partition.FreeOption Partition.WingRows BlockedThirteen SplitHighs PairDegrees ThreeTipsGroups DirectParent
 # Compare only after the standalone audit. Neither proof imports CompareAudit.
 if [[ "${1:-}" == "--compare" ]]; then
