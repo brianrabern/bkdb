@@ -4,6 +4,17 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**One rainbow.** [The first-visit count](RAINBOW.md) proves that
+a single rainbow can always be removed through nine four-cliques,
+with at most one rainbow and two exceptional rows per switch.
+At every order a trap requires two disjoint six-row panels with
+five forced rows apiece in a reachable state. Lean checks
+[the transfer](../proofs/bk9-core/RainbowDoor.lean),
+[the exit count](../proofs/bk9-core/RainbowSearch.lean),
+[simultaneous rigidity](../proofs/bk9-core/RainbowWall.lean)
+and [the fixed contacts](../proofs/bk9-core/RainbowCount.lean).
+The unrestricted single-rainbow problem remains open.
+
 **Simultaneous blanks.** [How many branches must stay open?](WIDTH.md)
 gives an [exact unrestricted test](../proofs/bk9-core/JointWidth.lean)
 and an [ordering criterion](../proofs/bk9-core/Frontier.lean).

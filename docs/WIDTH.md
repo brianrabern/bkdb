@@ -67,6 +67,10 @@ question is connectivity among witnesses with at most one rainbow,
 allowing at most **two** rows with no common safe color per step.
 The test eliminates all choices of colors on the low rows.
 
+[The one-rainbow argument](RAINBOW.md) now proves that this
+connection to a full coloring exists through nine four-cliques and
+gives a sufficient condition at every order.
+
 ## When the two endpoint permutations suffice
 
 Here is a second test, often smaller. Fix old low colors $f$ off
