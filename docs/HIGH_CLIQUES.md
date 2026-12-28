@@ -4,6 +4,16 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**One agreement for two.** [A local trade and its limits](REOPEN.md)
+show that a double mark on an agreeing row buys two new agreements
+unless a 4- or 6-cycle passes through that row in the remaining
+incidence graph. At girth at least eight, local improvements reach
+at least $(n-4)/4$ agreements. In general, settling even one of two
+disagreements can require changing arbitrarily many previously agreed
+values. Lean checks [the trade and count](../proofs/bk9-core/Trade.lean),
+[the construction](../proofs/bk9-core/Layer.lean) and
+[the fully occupied examples](../proofs/bk9-core/CloseLayer.lean).
+
 **Persistent walks.** [An eight-row example and a two-row improvement
 theorem](PERSISTENT.md) show why we may have to reopen an agreement.
 A walk can survive all clique permutations and all attempted repairs
