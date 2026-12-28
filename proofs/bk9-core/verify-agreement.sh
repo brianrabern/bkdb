@@ -6,12 +6,14 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 export LEAN_PATH="$work:${LEAN_PATH:?run with lake env bash verify-agreement.sh}"
 lean --version
-for f in AgreementFrame AgreementPeel AgreementOre AgreementTest AgreementBoundary AgreementBridge; do
+for f in AgreementFrame AgreementPeel AgreementOre AgreementTest AgreementBoundary AgreementBridge \
+    AgreementCommon AgreementTwins AgreementDiamond AgreementGrid AgreementCriterion AgreementFuse; do
   echo "$f"
   lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
 done
 cat > "$work/Audit.lean" <<'LEAN'
 import AgreementBridge
+import AgreementFuse
 open BK9.V3.Agreement
 #print Frame
 #print Smaller
@@ -36,5 +38,27 @@ open BK9.V3.Agreement
 #print axioms Witness.nonOre
 #print axioms Witness.single
 #print axioms Witness.neighbor
+#check Least.twins
+#print axioms Least.twins
+#check Least.noDiamond
+#print axioms Least.noDiamond
+#check Least.flexible
+#print axioms Least.flexible
+#check Grid.four
+#print axioms Grid.four
+#check Common.highClique
+#print axioms Common.highClique
+#check Common.toTest
+#print axioms Common.toTest
+#check Least.noOverlap
+#print axioms Least.noOverlap
+#check overlapCriterion
+#print axioms overlapCriterion
+#check Least.rainbow
+#print axioms Least.rainbow
+#check Least.together
+#print axioms Least.together
+#check Least.scattered
+#print axioms Least.scattered
 LEAN
 lean -DwarningAsError=true "$work/Audit.lean"

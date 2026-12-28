@@ -1,5 +1,14 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**A local test.** [Three common neighbors](EXPOSED_AGREEMENTS.md)
+reduces the conjecture to finding two nonadjacent vertices whose common
+neighborhood contains a three-vertex path. If both vertices are high,
+any three common neighbors automatically form a triangle. In a least
+counterexample two vertices with at most three neighbors each left
+can be colored differently, regardless of their original degrees.
+[Lean equivalence](../proofs/bk9-core/AgreementCriterion.lean).
+The existence of the path is open.
+
 **Persistent agreements.** [When an agreement forces an Ore separation](AGREEMENT_ORE.md)
 gives an equivalent coloring test. Outside $K_5$, can we find two highs
 that must agree in color after deleting two neighbors of one and one
