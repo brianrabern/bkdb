@@ -4,6 +4,15 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**Kempe exchanges.** [A support cannot transpose the vetoes of a wall](WALL_KEMPE.md).
+At every order, a movable support has an exchange on one or three
+vertices after choosing the initial clique permutations. On a
+shortest route to such a row the first lost link leaves the same
+veto, a common permutation and another common support.
+[Lean](../proofs/bk9-core/KempePanel.lean) proves this alternative
+to repair. [One clique](../research/blockers/kempe_fork.py) shows
+the remaining difficulty.
+
 **One rainbow.** [Where a veto chain must branch](VETO_BRANCH.md)
 proves repair through **39 fully occupied four-cliques**. If a wall
 row loses every support for a veto in one recoloring, two cliques

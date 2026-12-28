@@ -198,9 +198,10 @@ $18m\ge74+318w\ge710$, so $m\ge40$.
 
 ## What remains
 
-A common support across one change may lead to a different chain.
-We still need to carry a release back to a panel, or show how to
-use the two cliques of a swap together. The general repair problem
+[The Kempe argument](WALL_KEMPE.md) now excludes the swap in §3
+for every recoloring of a support between trapped minima. A common
+support across one change may lead to a different chain. We still
+need to carry a release back to a panel. The general repair problem
 and Conjecture 12.1 remain open.
 
 The Lean statements are in the namespace `Reopen.Door`.
