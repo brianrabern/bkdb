@@ -69,6 +69,79 @@ theorem budget (col : ColOn G A 4)
   unfold degIn
   omega
 
+/-- Count the cut both before and after adjoining the replacement w.
+All edges except those through w cost slack. The two cuts together
+use at most five edges at w, so they need two other edges. -/
+theorem two_cuts {w : V} (col : ColOn G A 4) (outside : w ∉ A) (here : w ∈ W)
+    (reverse : ∀ v ∈ A ∩ T, G.Adj x v → G.Adj w v)
+    (few : degIn G A w ≤ 3) (cap : w ∈ T → degIn K T w ≤ 5) :
+    2 ≤ ((A ∩ T) ∩ L).card := by
+  let S := A ∩ T
+  let B := (T \ S).erase w
+  have sub : S ⊆ T := inter_subset_right
+  have off : w ∉ S := fun h => outside (mem_inter.mp h).1
+  have pay (v) (hv : v ∈ S) : degIn K B v ≤ if v ∈ L then 1 else 0 := by
+    have inc : anchors K B v ⊆ anchors G ((W \ A).erase w) v := by
+      intro u hu
+      obtain ⟨k,e⟩ := mem_anchors.mp hu
+      obtain ⟨ne,g⟩ := mem_erase.mp k
+      obtain ⟨ut,out⟩ := mem_sdiff.mp g
+      exact mem_anchors.mpr ⟨mem_erase.mpr ⟨ne,mem_sdiff.mpr
+        ⟨r.inside ut,fun h => out (mem_inter.mpr ⟨h,ut⟩)⟩⟩,r.host e⟩
+    have le : degIn K B v ≤ degIn G ((W \ A).erase w) v := card_le_card inc
+    have eq := K6Free.degIn_insert_of_notMem (G := G) (x := v) (notMem_erase w (W \ A))
+    rw [insert_erase (mem_sdiff.mpr ⟨here,outside⟩)] at eq
+    have h := r.capacity v hv
+    rw [K6Free.degIn_insert_of_notMem r.left,← union_sdiff_of_subset r.stays,
+      degIn_union disjoint_sdiff,eq] at h
+    have imp : G.Adj v x → G.Adj v w := fun e => (reverse v hv e.symm).symm
+    split_ifs at * <;> first | omega | tauto
+  have cost : crossing K B S ≤ (S ∩ L).card := by
+    have t := sum_le_sum pay
+    rw [← card_filter,filter_mem_eq_inter] at t
+    exact t
+  have proper : S ⊂ T := by
+    refine ⟨sub,fun h => r.critical.bad ?_⟩
+    exact colOn_of_subgraph col (h.trans inter_subset_left) (fun _ _ _ _ e => r.host e)
+  have left := r.critical.cut_sdiff proper r.meets
+  rw [crossing_comm] at left
+  by_cases wt : w ∈ T
+  · have cov : T \ S = insert w B := (insert_erase (mem_sdiff.mpr ⟨wt,off⟩)).symm
+    have all : T = S ∪ insert w B := by rw [← cov,union_sdiff_of_subset sub]
+    have dis : Disjoint S (insert w B) := by rw [← cov]; exact disjoint_sdiff
+    have degree : degIn K T w = degIn K S w + degIn K B w := by
+      rw [all,degIn_union dis,K6Free.degIn_insert_of_notMem (show w ∉ B from notMem_erase w (T \ S))]
+      simp
+    have lt : degIn K S w ≤ 3 := le_trans (card_le_card (show anchors K S w ⊆ anchors G A w by
+      intro u hu
+      obtain ⟨k,e⟩ := mem_anchors.mp hu
+      exact mem_anchors.mpr ⟨(mem_inter.mp k).1,r.host e⟩)) few
+    have pos : B.Nonempty := by
+      have lo := r.critical.min_degree wt
+      by_contra! no
+      rw [no] at degree
+      simp [degIn,anchors] at degree
+      unfold degIn anchors at lo lt
+      omega
+    have full : T = insert w S ∪ B := by rw [all,insert_union]; simp [union_insert]
+    have right := r.critical.cut_lower full
+      (disjoint_insert_left.mpr ⟨notMem_erase w (T \ S), dis.mono_right (subset_insert ..)⟩)
+      (insert_nonempty ..) pos
+    rw [cov,crossing_comm] at left
+    rw [crossing_comm] at right
+    have sum {D E : Finset V} (h : w ∉ E) :
+        crossing K D (insert w E) = degIn K D w + crossing K D E := by
+      rw [crossing,sum_insert h]; rfl
+    rw [sum (show w ∉ B from notMem_erase w (T \ S)),crossing_comm] at left
+    rw [sum off] at right
+    have := cap wt
+    change 2 ≤ (S ∩ L).card
+    omega
+  have eq : B = T \ S := erase_eq_of_notMem (fun m => wt (mem_sdiff.mp m).1)
+  rw [eq] at cost
+  change 2 ≤ (S ∩ L).card
+  omega
+
 /-- A small returning shore need not be colourable. If it has just two
 possible vertices, even two outward edges per vertex do not suffice. -/
 theorem tiny (size : (A ∩ T).card ≤ 2) : False := by
@@ -81,6 +154,7 @@ theorem tiny (size : (A ∩ T).card ≤ 2) : False := by
   split_ifs at outer <;> omega
 
 end Return
+#print axioms Return.two_cuts
 #print axioms Return.budget
 #print axioms Return.tiny
 end ThreeEdges

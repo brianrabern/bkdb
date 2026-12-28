@@ -114,11 +114,12 @@ the new state forces it to see $x$, a contradiction. See
 The fixed set can only shrink along moves, so it is constant in a
 sink. Let $A=W-x$ and let $T$ be the witness at first contact. The
 return calculation needs the degree bound only at $v\in A\cap T$
-and only inside $A\cup T$. This is the capacity condition used by
-[Walk.stop](Walk.lean).
+inside $A\cup R\cup T$, where $R$ consists of the vertices retained for
+reverse trials, including the replacement. See [Walk.first](Walk.lean).
 
 If $v$ is fixed, it was low in the old witness, so $A-v$ is connected.
-It contains the unchanged group mate, still a release. A counted tree
+It contains the unchanged group mate, still a release. Every other vertex
+of $R$ sees that mate, so adjoining $R$ preserves connectivity. A counted tree
 after deleting $v$ that meets $A-v$ contains this mate and must touch
 $v$ twice. Otherwise a branch at the mate would obstruct its release.
 Hence any contact beyond the four returning witness edges would make
@@ -130,9 +131,8 @@ This proves [overlap_capacity](ShoreCapacity.lean) directly.
 [Motion](Motion.lean) constructs the state space and transitions,
 and reduces the remaining input for this choice of moves to boards
 at sinks. [Rows at a sink](SINK_ROWS.md) covers the nonclear groups
-with two surviving highs, including the reserved exception. [The
-simultaneous board](SIMULTANEOUS.md) proves fixed-vertex closure and
-all the board rules. [Local geometry](LOCAL_GEOMETRY.md) constructs
+with two highs, including the reserved exception. [Local choices](SIMULTANEOUS.md)
+give the board rules. [Local geometry](LOCAL_GEOMETRY.md) constructs
 the non-Ore census and uses the order-nine departure in the small
 terminal argument. [The true-twin argument](TWINS.md) lets the mate
 stay put and shows that only a stationary nine can remain.

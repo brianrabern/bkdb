@@ -28,6 +28,10 @@ run_cmd do
   for n in [`BK9.no_order_minimum, `BK9.borodin_kostochka_nine, `BK9.borodin_kostochka] do
     if env.contains n then
       throwError "Imported the previous proof at {n}"
+  if env.contains `ThreeEdges.Support.Policy.Layout then
+    throwError "Imported the simultaneous choice of domains"
+  if env.contains `ThreeEdges.Board.Together then
+    throwError "Imported the comparison of triangle membership"
   if env.contains `ThreeEdges.Can then
     throwError "Imported the path diagram argument"
   if env.contains `ThreeEdges.Support.Policy.boardFixed then

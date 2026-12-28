@@ -70,15 +70,5 @@ theorem separation (symm : ∀ {s i k}, bad s i k → bad s k i)
       exact ⟨s,fun i k e => any ⟨i,k,e⟩⟩
   exact run r w inside (fun i _ _ => by specialize paid i; split <;> omega)
 
-/-- The kernel and density inequalities force every low to be counted. -/
-theorem no_uncovered (H b n t lows d q : Nat)
-    (large : 3 ≤ H) (collisions : d ≤ 2*b)
-    (count : lows + d = 2*H + 3*b + q)
-    (density : lows ≤ H + 2*b + n + 2)
-    (kernel : 5*n + 4*b + 3*t + d < 2*(n+b+t) + lows)
-    (triple : H = 3 → b ≤ 2 → t = 1) : q = 0 := by
-  omega
-
 #print axioms separation
-#print axioms no_uncovered
 end ThreeEdges

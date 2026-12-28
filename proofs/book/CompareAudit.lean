@@ -25,11 +25,10 @@ run_cmd do
   let first := [``BK9.V3.Partition.joint_exists, ``BK9.V3.Partition.Joint.start_separation,
     ``BK9.V3.Partition.Joint.witness_ore]
   let second := [``ThreeEdges.Holds.avoid, ``ThreeEdges.Support.System.separate,
-    ``ThreeEdges.Support.Policy.Layout.Position.complete,
+    ``ThreeEdges.Support.Policy.rules, ``ThreeEdges.Support.Policy.Report.choices,
     ``ThreeEdges.separation, ``ThreeEdges.Board.separate,
-    ``ThreeEdges.Support.Policy.fixed_triangle,
-    ``ThreeEdges.Support.Policy.four_marks, ``ThreeEdges.Census.no_four,
-    ``ThreeEdges.Census.all_covered, ``ThreeEdges.Support.Policy.no_ore_minimum]
+    ``ThreeEdges.Support.Policy.four_marks, ``ThreeEdges.Return.two_cuts,
+    ``ThreeEdges.Census.slack, ``ThreeEdges.Support.Policy.no_ore_minimum]
   for (root, required, excluded) in [(``BK9.borodin_kostochka, first, second),
       (``ThreeEdges.book, second, first)] do
     let (_, seen) := (visit env root).run {}

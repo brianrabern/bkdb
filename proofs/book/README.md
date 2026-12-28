@@ -23,15 +23,13 @@ The [comparison with Wang’s Lean release](../../docs/WANG_LEAN.md)
 explains the new cut and support proofs. Run `bash check.sh --compare`
 from this directory to check the dependencies of both bkdb proofs.
 
-Start the [simultaneous board](SIMULTANEOUS.md#make-all-choices-at-once)
-at any position in the sink. A newly available carrier would have a
-domain disjoint from all the exchanges, so it was available all along.
-Use the [holds argument](ThreeEdges.lean) again. Move one of two
-conflicting highs across and hold it there. The other one can never
-be high again while the prescription stands. Counting these disabled
-members gives [simultaneous separation](Exchanges.lean). Count the
-marks in the original witness, using private contacts for the endpoints
-of detachable fours. [Four such lows cannot fit](Count.lean).
+[Count the cut twice](SHUFFLE.md#two-cuts-at-first-return), once
+on each side of the replacement. A return requires two releasing
+lows. [Hold one high across](SIMULTANEOUS.md) whenever two active
+highs mark the same vertex. This disables the other high. Once
+the marks are distinct, [two places per low](Count.lean) leave room
+for at most one releasing low. This step still uses critical density.
+The argument uses local common trials and has no permanent spare places.
 
 For the last step, [free the two tips](STATIONARY.md) of a stationary
 nine. Count all the tips that can appear, according to their exchange
@@ -113,8 +111,8 @@ It does not invoke Wang’s final conclusion.
   groups of adjacent highs, including nonclear groups,
   and proves qualification and exclusion.
 * [`ThreeEdges.from_witnesses`](WitnessBoard.lean) uses `WitnessInput`.
-  [The fixed set and the simultaneous board](SIMULTANEOUS.md)
-  proves fixed-vertex closure and assembles all rows on one board.
+  [Local choices](SIMULTANEOUS.md) give the exchange rules directly
+  on the reachable positions in the sink.
   The alternatives concern one witness at a time.
 * [`ThreeEdges.from_ore`](LocalGeometry.lean) uses `OreInput`.
   [The local witness argument](LOCAL_GEOMETRY.md) proves the full
@@ -136,29 +134,24 @@ It does not invoke Wang’s final conclusion.
    second walk a graph homomorphism at each step pulls the first
    colouring back to the new side. Combine the two palettes.
 2. [`BookEndgame.lean`](BookEndgame.lean) proves `Board.clear`, the assertion
-   that some decorated position has no witness. An Ore witness supplies
+   that some reachable position has no witness. An Ore witness supplies
    a terminal move. A non-Ore witness supplies a partition of its highs
    and marks on its lows. The next three steps rule them out.
-3. [`Exchanges.lean`](Exchanges.lean) proves the graph argument behind
-   `Board.separate`. Classify fixed vertices by the witnesses that
-   contain them. The three vertices of a fixed triangle always occur
-   together. Hold one spare to disable a second high whenever two
-   distinct active highs have qualifying neighbors in the same class.
+3. [Exchanges](Exchanges.lean) proves simultaneous separation. Holding
+   one high across excludes its marked contact from every respecting
+   witness. This disables another high marking that same contact.
    [One outstanding debt](ThreeEdges.lean) suffices.
-4. [`Count.lean`](Count.lean) proves `Census.all_covered`. Degree four
-   limits a triangle vertex to two exterior neighbours. Separation
-   bounds the number of choices on a triangle and supplies the extra
-   independent high in the triple case. The checked [density
-   theorem](../bk9-core/Proof/CriticalDensity.lean) and [strict kernel
-   inequality](../bk9-core/Proof/KernelBound.lean) force every low to
-   be covered. The same estimates rule out four lows each seeing at
-   most one high. Hence no detachable four occurs and all lows are fixed.
-5. [`Walk.lean`](Walk.lean) stops the walk at first return and uses the
-   persistent trials to exclude vertices. [`Return.lean`](Return.lean)
-   combines the row count with the [four-shift
-   lemma](../bk9-core/Proof/CriticalCut.lean). If D consists of excluded
-   neighbours, the bound is **4 + |D| ≤ |L| + deg(x)**. The two cases
-   give 6 ≤ 5 and 7 ≤ 6. A separate two-vertex argument treats the nine.
+4. [Count](Count.lean) uses [critical density](../bk9-core/Proof/CriticalDensity.lean)
+   and the [strict incidence inequality](../bk9-core/Proof/KernelBound.lean).
+   A low has two places. A mark uses one, seeing the independent set
+   uses one and on a designated triangle each designated neighbor
+   uses one. At most one low outside the triangles can be unmarked.
+   At most two lows can have at most one high neighbor each.
+5. [Walk](Walk.lean) stops at the first return. [Return.two_cuts](Return.lean)
+   counts both cuts around the replacement. Together they need eight
+   edges, at most five of which can meet the replacement. Each
+   releasing low contributes at most two. The Ore cases still use the
+   one-cut bound and a separate argument for a two-vertex shore.
 
 ## Building the partitions and finishing the proof
 
@@ -194,17 +187,15 @@ preserves colourability on the opposite side.
   bound on the overlap of the old and returning witnesses.
 * [`Selected.group_cases`](SinkRows.lean) starts with an edge of
   highs and gives the reserved triangle or a persistent
-  domain with one fewer spare than members. [`Ready.qualifies`](SinkRows.lean)
+  domain with one fewer spare than members. [`Ready.qualifies`](Qualification.lean)
   supplies two qualifying contacts. [`Ready.excludes`](BoardMoves.lean)
-  and [`Ready.full`](FullRows.lean) prove exclusion and preservation
+  and [`Ready.full_row`](FullRows.lean) prove exclusion and preservation
   of the full group.
 
-* [`fixed_triangle`](Pendant.lean) proves that every witness meeting
-  a fixed triangle contains all three vertices.
-* [`Layout.Position.advance`](Advance.lean) updates all spare places
-  with one transposition. [`Layout.rules`](Simultaneous.lean) proves
-  the seven board rules. [`BoardWitness`](BoardWitness.lean) supplies
-  the qualifying choices and first-return walks on this board.
+* [Simultaneous](Simultaneous.lean) uses ordinary positions in the sink.
+  [BoardWitness](BoardWitness.lean) constructs the marks and proves
+  that a return requires two releasing lows if the old remainder is
+  four-colorable.
 
 [`nonOre_shape`](LocalGeometry.lean) now supplies [`LocalShape`](LocalShape.lean)
 for every non-Ore witness. A live high marks two private neighbors if it

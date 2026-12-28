@@ -82,7 +82,7 @@ theorem turn (hx : x ∈ R) (hw : w ∈ T)
   have count : (insert w (R.erase x)).card = R.card := by
     rw [card_insert_of_notMem (fun h => Finset.disjoint_right.mp dis hw (mem_of_mem_erase h)),
       card_erase_add_one hx]
-  refine ⟨⟨?_,?_,?_,?_,?_⟩,eq⟩
+  refine ⟨⟨?_,?_,?_,?_⟩,eq⟩
   · rw [eq]
     exact a.domain.along m sel (.single move)
   · simp only [exchange,↓reduceIte]
@@ -91,12 +91,10 @@ theorem turn (hx : x ∈ R) (hw : w ∈ T)
     exact insert_subset_insert _ (erase_subset_erase _ a.away)
   · rw [count,card_insert_of_notMem (fun h => Finset.disjoint_left.mp dis hx (mem_of_mem_erase h)),
       card_erase_add_one hw,a.size]
-  rw [count]
-  exact a.width
 
 theorem untouched (move : P.Move G r K b s (exchange s b x w))
     (out : x ∉ R) (far : w ∉ T) : P.Ready G r K (exchange s b x w) b R D T := by
-  refine ⟨a.domain.along m sel (.single move),?_,?_,a.size,a.width⟩
+  refine ⟨a.domain.along m sel (.single move),?_,?_,a.size⟩
   · simp only [exchange,↓reduceIte]
     exact fun _ h => mem_insert_of_mem (mem_erase.mpr ⟨fun e => out (e ▸ h),a.here h⟩)
   have diff : (!b) ≠ b := by cases b <;> decide

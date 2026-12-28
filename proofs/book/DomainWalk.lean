@@ -56,11 +56,19 @@ theorem Domain.walk (m : Reverse.Minimum G) (sel : P.Selected G r K)
     exact (mem_filter.mp (fixed_sub m sel reach (mem_filter.mpr ⟨ys,no⟩))).2 ry₀
   have xs := ((dom.cur.1.1.1 b).2 x).resolve_left away
   have path' := reach.tail e
-  obtain ⟨F,dec,T,v,w,d,rfl,next⟩ := e
+  obtain ⟨F,dec₀,T,v,w,d,rfl,next⟩ := e
   by_cases touch : y ∈ T ∨ ∃ z ∈ W.erase x, z ∈ T
   · right
-    refine ⟨T,F,d.witness.critical,d.witness.edges,d.witness.sub,touch,
-      fun _ h => overlap_capacity m sel a.cur dom.cur sink reach j xw slack inside yw ry d.witness h,?_⟩
+    refine ⟨T,F,W.erase x ∪ R ∪ T,d.witness.critical,d.witness.edges,d.witness.sub,touch,
+      subset_union_left.trans subset_union_left,subset_union_right,
+      fun _ h => mem_union_left _ (mem_union_right _ h.1),
+      by
+        intro dec v h
+        have eq : dec = dec₀ := Subsingleton.elim ..
+        subst dec
+        exact (card_le_card (d.witness.anchors_le v)).trans
+          (d.witness.upper (dom.cur.1.1.1 b).1 (m.degree_le _) h),
+      fun _ h => overlap_capacity m sel a.cur dom.cur sink reach j xw slack inside yw ry remain sees d.witness h,?_⟩
     rintro l _ ⟨hl,rfl⟩ z hz ne adj
     exact (dom.trial m sel (row hl) (remain hl) xu xs).sees m sel d.witness hz ne adj
   have no : v ∉ W.erase x := fun h => touch (.inr ⟨v,h,d.mem⟩)

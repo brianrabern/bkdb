@@ -64,22 +64,21 @@ theorem colour_or_rotate (b : Bool) (cur : (P.chosen G r).current K s) :
   | inr inhabited =>
     obtain ⟨t,path,sink⟩ := terminal_exists (P.Move G r K b) u
     let h : P.State G r K := ⟨t,reach_current few.1 (move_allowed path)⟩
-    obtain ⟨l⟩ := layout_exists h b
-    let : Nonempty l.Position := ⟨l.initial⟩
-    have rules := l.rules m sel sink
-    obtain ⟨a,sep⟩ := Board.separate rules
+    let : Nonempty (Position h b) := ⟨⟨h,.refl⟩⟩
+    have law : (board h b).Rules G := rules m sel sink
+    obtain ⟨pres,a,ok,sep⟩ := Board.separate law
     have walk := path.trans a.path
     refine ⟨a.state.val,p.trans (move_allowed walk),?_⟩
     by_contra fail
     obtain ⟨W,sub,J,le,crit,_⟩ := exists_criticalOn fail
-    let j : l.Report := ⟨a,J,Classical.decRel _,W,sub,le,crit⟩
+    let j : Report h b := ⟨a,J,Classical.decRel _,W,sub,le,crit⟩
     by_cases ore : FiveOreOn j.graph j.vertices
     · obtain ⟨F,dec,q,o⟩ := sink_pool m sel few.1 walk (sink_at sink a.path)
         (mem_ores.mpr ⟨_,j.dec,j.witness,ore⟩)
       exact pos ⟨_,mem_ores.mpr ⟨F,dec,q.1,o⟩⟩
     obtain ⟨data⟩ := nonOre_shape m sel a.state.property j.witness ore
-    obtain ⟨red⟩ := j.reduce m sel sink data
-    exact red.impossible rules (show l.board.occurs a j from rfl) sep
+    obtain ⟨red⟩ := j.reduce m sel sink (p := pres) ok data
+    exact red.impossible (show (board h b).occurs a j from rfl) sep
 
 omit sel in
 theorem preserve_other {t} (cur : (P.chosen G r).current K s)

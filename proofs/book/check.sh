@@ -10,9 +10,9 @@ modules=(ThreeEdges Return Walk Exchanges Count BookEndgame Book HoldSets Suppor
          CrossFree CrossFaces CrossSwap CrossIndex CrossSeed CrossCount CrossTriple Crossed RowMoves
          TreeContacts TreeDensity TreeShore ReleaseTree PairedMoves TreeBarrier PersistRelease TrialTree TrialLaw PairedTrial Persistent
          ShoreCapacity DomainWalk ActiveRow PairedRow Interior Reserved Qualification SinkRows BoardMoves FullRows Motion
-         Pendant Layout Advance Simultaneous BoardWitness LocalShape WitnessBoard
+         Pendant Simultaneous BoardWitness LocalShape WitnessBoard
          OreSlack OreWitness TwinTags SingleTip TerminalTip NineReturn OreResidue
-         HighPartition OwnedTriangles MarkRows DirectCensus FourLowEdges MatchingPalette
+         HighPartition MarkRows DirectCensus FourLowEdges MatchingPalette
          TrianglePalette HighFork LocalGeometry TwinColour TwinWings IsolatedHigh
          SplitBridge BlockedTip NineOnly NineExposure OpenNine NineSeat NineLarge NineSix
          NoBridgeAfter NineEscape NineMinimum NineShift NinePair NineEndgame

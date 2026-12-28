@@ -1,6 +1,7 @@
+import Reserved
 import PairedRow
 
-/-! # Two excess contacts have three common neighbours -/
+/-! # One triangle bounds all shared contacts -/
 
 namespace ThreeEdges.Support.Policy
 open Finset SimpleGraph BK9 BK9.V3.Partition
@@ -11,7 +12,7 @@ open BK9.V3
 variable {J : SimpleGraph V} [DecidableRel J.Adj] {W X Y C T : Finset V}
     {K : Holds V} {u v : V}
 
-variable {U B : Finset V} {p : ℕ}
+variable {U : Finset V}
 
 /-- The same argument reads either kind of domain at any position. -/
 theorem Domain.support (a : P.Domain G r K b D U s) (sel : P.Selected G r K)
@@ -32,76 +33,25 @@ theorem Domain.support (a : P.Domain G r K b D U s) (sel : P.Selected G r K)
     exact release_sees m sel cs (a.release _ xu xs)
   exact fun _ h => f.sees (mem_inter.mpr ⟨ref.2,xs⟩) (id.ge h)
 
-/-- In a domain of size 2p-1, any two sets of more than p contacts
-overlap in at least three places. At p=2 all such sets are identical. -/
-theorem excess_bound (m : Reverse.Minimum G) (sub : U ⊆ D)
-    (all : ∀ v ∈ U, ∀ z ∈ D, z ≠ v → G.Adj v z)
-    (size : U.card + 1 = 2*p) (large : p + 4 ≤ D.card) (cap : D.card ≤ 8)
-    (dis : Disjoint D B) (bad : ∀ z ∈ B, p < degIn G U z) :
-    D.card + B.card ≤ 8 := by
-  rw [← card_union_of_disjoint dis]
-  have bound (F : Finset V) (inc : F ⊆ U) (three : 3 ≤ F.card)
-      (hits : ∀ z ∈ B, F ⊆ anchors G U z) : (D ∪ B).card ≤ 8 := by
-    apply BK9.F.Parts.small m (inc.trans (sub.trans subset_union_left)) three
-    intro v h z k ne
-    rcases mem_union.mp k with a | a
-    · exact all v (inc h) z a ne
-    exact (mem_anchors.mp (hits z a h)).2.symm
-  by_cases empty : B = ∅
-  · simpa [empty] using cap
-  obtain ⟨x,hx⟩ := ne_empty_iff_nonempty.mp empty
-  have one := bad x hx
-  unfold degIn at one
-  have ax : anchors G U x ⊆ U := filter_subset ..
-  have le := card_le_card ax
-  by_cases low : p ≤ 2
-  · apply bound U Subset.rfl (by omega)
-    intro v hv
-    have h := bad v hv
-    unfold degIn at h
-    exact (eq_of_subset_of_card_le (show anchors G U v ⊆ U from filter_subset ..) (by omega)).ge
-  have small : D.card + 1 ≤ 8 := by
-    rw [← card_insert_of_notMem (Finset.disjoint_right.mp dis hx)]
-    apply BK9.F.Parts.small m (ax.trans (sub.trans (subset_insert ..))) (by omega)
-    intro v h z k ne
-    rcases mem_insert.mp k with rfl | a
-    · exact (mem_anchors.mp h).2.symm
-    exact all v (ax h) z a ne
-  suffices B.card ≤ 1 by rw [card_union_of_disjoint dis]; omega
-  by_contra! many
-  obtain ⟨v,hv,w,hw,ne⟩ := one_lt_card.mp many
-  let F := anchors G U v ∩ anchors G U w
-  have inc : F ⊆ U := inter_subset_left.trans (filter_subset ..)
-  have three : 3 ≤ F.card := by
-    have a := bad v hv
-    have b := bad w hw
-    unfold degIn at a b
-    have h := card_union_add_card_inter (anchors G U v) (anchors G U w)
-    have l := card_le_card (union_subset (show anchors G U v ⊆ U from filter_subset ..)
-      (show anchors G U w ⊆ U from filter_subset ..))
-    unfold F
-    omega
-  have two : (insert v (insert w D)).card ≤ 8 := by
-    apply BK9.F.Parts.small m (inc.trans (sub.trans
-      ((subset_insert w D).trans (subset_insert ..)))) three
-    intro u h z k diff
-    rcases mem_insert.mp k with rfl | a
-    · exact (mem_anchors.mp (mem_inter.mp h).1).2.symm
-    rcases mem_insert.mp a with rfl | a
-    · exact (mem_anchors.mp (mem_inter.mp h).2).2.symm
-    exact all u (inc h) z a diff
-  rw [card_insert_of_notMem (by simp [ne,Finset.disjoint_right.mp dis hv]),
-    card_insert_of_notMem (Finset.disjoint_right.mp dis hw)] at two
-  omega
+structure Ready (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj]
+    (r : Sides V) (K : Holds V) (s : Sides V) (b : Bool) (R D T : Finset V) : Prop where
+  domain : P.Domain G r K b D (R ∪ T) s
+  here : R ⊆ s b
+  away : T ⊆ s (!b)
+  size : T.card + 1 = R.card
 
-/-- This applies at every position where x is here. No witness and
-no hypothesis about later trials is needed. -/
-theorem Domain.qualify (a : P.Domain G r K b D U s) (sel : P.Selected G r K)
-    (m : Reverse.Minimum G) (size : U.card + 1 = 2*p) (large : p + 4 ≤ D.card)
-    (xu : x ∈ U) (xs : x ∈ s b) :
+/-- All exterior witness contacts seen by a replacement share one
+universal triangle. For a pair use its unique replacement as the third vertex. -/
+theorem Ready.qualifies (rd : P.Ready G r K s b R D T)
+    (m : Reverse.Minimum G) (sel : P.Selected G r K)
+    (j : Witness G (s b) J W) (high : HighAt J W x) (hx : x ∈ R) (many : 1 < R.card) :
     ∃ v ∈ fixed G s b, ∃ w ∈ fixed G s b, v ≠ w ∧ G.Adj x v ∧ G.Adj x w ∧
-      v ∉ D ∧ w ∉ D ∧ degIn G U v ≤ p ∧ degIn G U w ≤ p := by
+      v ∉ D ∧ w ∉ D ∧ degIn G (R ∪ T) v ≤ R.card ∧ degIn G (R ∪ T) w ≤ R.card := by
   classical
+  let U := R ∪ T
+  have a := rd.domain
+  have xu := mem_union_left T hx
+  have xs := rd.here hx
   let A := anchors G (s b) x
   let Q := anchors G (s (!b)) x
   have c := a.cur.1.1.1
@@ -110,7 +60,6 @@ theorem Domain.qualify (a : P.Domain G r K b D U s) (sel : P.Selected G r K)
   have support := a.support sel m xu
   have eq : D = carrier G Q := support.2.2 xs
   have five : A.card = 5 := ((c b).1.opposite (m.degree_le _) xs rx.2).1
-  have cap : D.card ≤ 8 := by rw [eq]; exact (q.size m).2
   have dis : Disjoint (A ∩ D) (insert x Q) := by
     apply Finset.disjoint_left.mpr
     intro v h k
@@ -120,32 +69,60 @@ theorem Domain.qualify (a : P.Domain G r K b D U s) (sel : P.Selected G r K)
     (insert_subset support.1 ((contained G Q).trans eq.ge)))
   rw [card_union_of_disjoint dis,card_insert_of_notMem
     (show x ∉ Q from fun h => (mem_anchors.mp h).2.ne rfl),q.four.card_eq] at le
-  let B := (A \ D).filter fun z => p < degIn G U z
-  have bound := excess_bound m (U := U) (D := D) (B := B)
-    (fun _ h => (a.support sel m h).1) (fun _ h => (a.support sel m h).2.1)
-    size large cap (Finset.disjoint_left.mpr fun _ h k => (mem_sdiff.mp (mem_filter.mp k).1).2 h)
-    (fun _ h => (mem_filter.mp h).2)
+  let B := (A \ D).filter fun z => ∃ w ∈ T, G.Adj w z
+  have bd : Disjoint D B := Finset.disjoint_left.mpr fun _ h k =>
+    (mem_sdiff.mp (mem_filter.mp k).1).2 h
+  have common (z) (k : z ∈ B) (v) (hv : v ∈ R) : G.Adj v z := by
+    obtain ⟨inA,w,hw,e⟩ := mem_filter.mp k
+    have sat := (j.saturated (c b).1 (m.degree_le _) high.1 high.2.ge).2.2.1
+    have zw := (mem_anchors.mp (sat.ge (mem_sdiff.mp inA).1)).1
+    have h := mem_union_left T hv
+    have ne : z ≠ v := fun eq => (mem_sdiff.mp inA).2 (eq.symm ▸ (a.support sel m h).1)
+    exact (a.trial m sel h (rd.here hv) (mem_union_right _ hw) (rd.away hw)).sees m sel j zw ne e
+  have bound : D.card + B.card ≤ 8 := by
+    rw [← card_union_of_disjoint bd]
+    suffices ∃ F ⊆ U, 3 ≤ F.card ∧ ∀ z ∈ B, ∀ v ∈ F, G.Adj v z by
+      obtain ⟨F,sub,size,all⟩ := this
+      apply BK9.F.Parts.small m (sub.trans (show U ⊆ D from
+        fun _ h => (a.support sel m h).1) |>.trans subset_union_left) size
+      intro v h z k ne
+      exact (mem_union.mp k).elim (fun d => (a.support sel m (sub h)).2.1 z d ne)
+        (fun d => all z d v h)
+    by_cases big : 3 ≤ R.card
+    · exact ⟨R,subset_union_left,big,common⟩
+    have size := rd.size
+    refine ⟨U,Subset.rfl,?_,?_⟩
+    · rw [show U = R ∪ T from rfl,card_union_of_disjoint ((c b).1.disj.mono rd.here rd.away)]
+      omega
+    intro z k v hv
+    rcases mem_union.mp hv with h | h
+    · exact common z k v h
+    obtain ⟨w,hw,e⟩ := (mem_filter.mp k).2
+    exact (card_le_one.mp (show T.card ≤ 1 by omega) w hw v h) ▸ e
   have many : 1 < ((A \ D) \ B).card := by
     rw [card_sdiff_of_subset (show B ⊆ A \ D from filter_subset ..)]
     have := card_sdiff_add_card_inter A D
     omega
   have good (v) (h : v ∈ (A \ D) \ B) :
-      v ∈ fixed G s b ∧ G.Adj x v ∧ v ∉ D ∧ degIn G U v ≤ p := by
+      v ∈ fixed G s b ∧ G.Adj x v ∧ v ∉ D ∧ degIn G U v ≤ R.card := by
     obtain ⟨k,no⟩ := mem_sdiff.mp h
     obtain ⟨va,out⟩ := mem_sdiff.mp k
     obtain ⟨vs,e⟩ := mem_anchors.mp va
-    refine ⟨mem_filter.mpr ⟨vs,?_⟩,e,out,le_of_not_gt (fun h => no (mem_filter.mpr ⟨k,h⟩))⟩
-    intro rv
-    apply out
-    rw [eq]
-    unfold Q
-    rw [sel.separated.common s a.cur b x v rx rv e]
-    exact mem_carrier.mpr (.inr fun _ l => (mem_anchors.mp l).2)
+    refine ⟨mem_filter.mpr ⟨vs,?_⟩,e,out,?_⟩
+    · intro rv
+      apply out
+      rw [eq]
+      unfold Q
+      rw [sel.separated.common s a.cur b x v rx rv e]
+      exact mem_carrier.mpr (.inr fun _ l => (mem_anchors.mp l).2)
+    apply card_le_card
+    intro w hw
+    obtain ⟨m,n⟩ := mem_anchors.mp hw
+    exact (mem_union.mp m).resolve_right fun t => no (mem_filter.mpr ⟨k,w,t,n.symm⟩)
   obtain ⟨v,hv,w,hw,ne⟩ := one_lt_card.mp many
   obtain ⟨vf,ev,ov,lv⟩ := good v hv
   obtain ⟨wf,ew,ow,lw⟩ := good w hw
   exact ⟨v,vf,w,wf,ne,ev,ew,ov,ow,lv,lw⟩
 
-#print axioms excess_bound
-#print axioms Domain.qualify
+#print axioms Ready.qualifies
 end ThreeEdges.Support.Policy

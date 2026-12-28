@@ -47,28 +47,5 @@ theorem pendant_of_missed (m : Reverse.Minimum G) (c : Complete G s)
   unfold degIn at lo
   exact (mem_filter.mp f).2 ⟨j.sub vw,le_antisymm (p.saving (j.sub vw)) (by omega)⟩
 
-/-- A fixed triangle meets a witness in all or none of its vertices.
-A missed vertex and the third vertex would give two contacts. -/
-theorem fixed_triangle (m : Reverse.Minimum G) (c : Complete G s)
-    (j : Witness G (s b) J W) (tri : G.IsNClique 3 T) (f : T ⊆ fixed G s b)
-    (vt : v ∈ T) (zt : z ∈ T) (vw : v ∈ W) : z ∈ W := by
-  classical
-  by_contra out
-  have ne : v ≠ z := fun e => out (e ▸ vw)
-  obtain ⟨_,_,C,hc,zc,only⟩ := pendant_of_missed m c j vw (f vt)
-    (mem_filter.mp (f zt)).1 (tri.1 vt zt ne) out
-  have sub : T ⊆ {v,z} := by
-    intro u ut
-    by_cases uv : u = v
-    · simp [uv]
-    by_cases uz : u = z
-    · simp [uz]
-    have uc := (mem_counted.mp hc).2.2 z zc u
-      (mem_erase.mpr ⟨uv,(mem_filter.mp (f ut)).1⟩) (tri.1 zt ut (Ne.symm uz))
-    exact (uz (only u uc (tri.1 vt ut (Ne.symm uv)))).elim
-  have le := card_le_card sub
-  rw [tri.2,card_pair ne] at le
-  omega
-
-#print axioms fixed_triangle
+#print axioms pendant_of_missed
 end ThreeEdges.Support.Policy

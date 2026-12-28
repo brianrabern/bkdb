@@ -1,4 +1,4 @@
-import OwnedTriangles
+import HighPartition
 
 /-! # Read the partition of the highs directly from the release rows -/
 
@@ -11,6 +11,12 @@ open BK9.V3
 variable {J : SimpleGraph V} [DecidableRel J.Adj] {W X Y C T : Finset V}
     {K : Holds V} {u v : V}
 
+
+structure Marking (F : SimpleGraph V) [DecidableRel F.Adj] (X Z B : Finset V)
+    (tri : V → Finset V) : Prop where
+  marked : Z ⊆ tops F X
+  data : ∀ z ∈ Z, tri z ⊆ lowsOf F X ∧ tri z ⊆ B ∧ F.IsNClique 3 (tri z) ∧
+    ∀ v ∈ tri z, F.Adj z v
 
 theorem Reserved.mark (d : P.Reserved G s b J W R) :
     ∃ x T, (∃ y, R = {x,y} ∧ x ≠ y ∧ HighAt J W x ∧ HighAt J W y) ∧

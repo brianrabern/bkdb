@@ -16,15 +16,17 @@ def Alternatives (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj] (r : Si
       (∃ L x, Nonempty (ThreeEdges.Terminal G (W.erase x) L x)) ∨
         Nonempty (P.LocalShape G s b J W)
 
-theorem Layout.inputs (l : P.Layout G r K b h) (m : Reverse.Minimum G)
+theorem inputs (m : Reverse.Minimum G)
     (sel : P.Selected G r K) (sink : Sink (P.Move G r K b) h.val)
-    (alt : P.Alternatives G r K) : l.board.Inputs G := by
-  refine ⟨l.rules m sel sink,?_⟩
-  intro _ j _
+    (alt : P.Alternatives G r K) : (board h b).Inputs G := by
+  refine ⟨rules m sel sink,?_⟩
+  intro p s j ok occ
+  change j.pos = s at occ
+  subst s
   rcases alt b _ j.pos.state.property (sink_at sink j.pos.path) _ _ j.witness with term | shape
   · exact .inl term
   obtain ⟨d⟩ := shape
-  exact .inr (j.reduce m sel sink d)
+  exact .inr (j.reduce m sel sink ok d)
 
 /-- All critical subgraphs occur. Every move has such a witness, and
 failure of four-colourability supplies one by minimality. -/
@@ -32,9 +34,8 @@ theorem Selected.boards (sel : P.Selected G r K) (m : Reverse.Minimum G)
     (alt : P.Alternatives G r K) : P.Boards G r K := by
   classical
   intro b h sink
-  obtain ⟨l⟩ := layout_exists h b
-  refine ⟨⟨l.Place,Finset V,l.Position,l.Report,inferInstance,inferInstance,⟨l.initial⟩,
-    l.board,l.inputs m sel sink alt,Layout.Position.state,?_,?_,?_⟩⟩
+  refine ⟨⟨Finset V,Position h b,Report h b,inferInstance,inferInstance,⟨⟨h,.refl⟩⟩,
+    board h b,inputs m sel sink alt,Position.state,?_,?_,?_⟩⟩
   · intro p
     obtain ⟨c,e⟩ := lift_path h.property p.path
     exact e

@@ -2,7 +2,7 @@
 
 [ThreeEdges.from_ore](LocalGeometry.lean) proves
 `OreInput → ∀ k, 9 ≤ k → Bridge.BKat k`. The non-Ore branch of the
-[simultaneous board](SIMULTANEOUS.md) is complete. [The last split](TWINS.md)
+[local exchange argument](SIMULTANEOUS.md) is complete. [The last split](TWINS.md)
 now reduces the Ore branch to order nine with no releasable low.
 
 Write $J$ for a 5-critical witness on $W$. A low has degree four and
@@ -64,16 +64,14 @@ The independent set consists of the other ends and the isolates.
 All remaining highs are live. A high with two high neighbours lies
 in this last class together with both neighbours, giving the required
 three live highs. [HighPartition](HighPartition.lean) accounts for the
-partners and the degree bound in the equality case.
+partners.
 
-At a low shared by triangles of two different designated ends, the
-two ends leave just two contacts for both triangles. Thus the triangles
-coincide. A third end cannot fit. [OwnedTriangles](OwnedTriangles.lean)
-counts distinct triangles by the size of their sets of owners.
-[DirectCensus](DirectCensus.lean) verifies every field of
-the census for **any** permitted choice of two low neighbours per
-live high. [nonOre_shape](LocalGeometry.lean) removes the last degree
-hypothesis using the preceding recolouring argument.
+A low in the union of designated triangles already has two low
+neighbors. Charge every contact with a designated end at such a
+vertex. Each designated end contributes at least three. This handles
+all overlaps at once. [DirectCensus](DirectCensus.lean) verifies the
+hypotheses of [the count](Count.lean) for any permitted marks.
+[nonOre_shape](LocalGeometry.lean) supplies the fork.
 
 ## The Ore return
 

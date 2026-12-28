@@ -96,18 +96,6 @@ theorem partners [Nonempty V] : ∃ R ⊆ I, R.card = Z.card ∧ ∀ x ∈ I,
       exact no (mem_image.mpr ⟨y,yz,(only _ yz _ (d.base hx) xy.symm).symm⟩)
     omega
 
-theorem triple (size : A.card = 3) (hx : x ∈ A) :
-    (∀ y ∈ I, ¬ F.Adj x y) ∧ 3 ≤ degIn F L x := by
-  refine ⟨fun _ hy e => disjoint_left.mp d.distinct (d.closed _ hx _ (d.base hy) e) hy,?_⟩
-  have sub : anchors F H x ⊆ A.erase x := by
-    intro y hy
-    obtain ⟨yh,xy⟩ := mem_anchors.mp hy
-    exact mem_erase.mpr ⟨xy.ne.symm,d.closed _ hx y yh xy⟩
-  have bound : degIn F H x ≤ (A.erase x).card := card_le_card sub
-  rw [card_erase_of_mem hx,size] at bound
-  have := split x (d.active hx)
-  omega
-
 omit split d in
 theorem large (p : HighPartition F (tops F X) A I Z) (fork : Fork F X) : 3 ≤ A.card := by
   obtain ⟨x,hx,y,hy,z,hz,ne,xy,xz⟩ := fork

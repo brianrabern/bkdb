@@ -60,25 +60,19 @@ to move to certify this triangle.
 
 ## Two qualifying neighbours
 
-Write $D$ for the opposite carrier, $s=|D|$, and $U$ for the domain
-of $2p-1$ vertices. Every domain member sees all other vertices in
-$D$. We have $p+4\le s\le8$. Call an outside vertex bad if it sees
-more than $p$ domain members.
+Write $D$ for the opposite carrier, $s=|D|$. A high $x$ sees
+at least $10-s$ vertices outside $D$ on its own side, all in the
+witness. If any chosen replacement sees such a contact, every member
+here sees it by the trial test. All such contacts share a universal
+triangle in $D$. Use three members here when possible, and for a pair
+use its one chosen replacement as third vertex. Thus at most $8-s$
+of the contacts can be seen by any chosen replacement.
 
-**Two bad vertices have at least three common contacts in $U$.**
-Indeed $2(p+1)-(2p-1)=3$. These three vertices see everything else
-in $D$ and both bad vertices. The eight-vertex bound for a universal
-triangle gives $s+2\le8$. For $p\ge3$ this is impossible. Even
-one bad vertex requires $s+1\le8$. For $p=2$ every bad vertex
-sees the same domain triangle, so the bound applies to all of them
-at once. In every case at most $8-s$ outside vertices are bad.
-
-A release has five side neighbours, at most $s-5$ in $D$ since
-$Q+x$ already takes five places. Thus at least
-$(10-s)-(8-s)=2$ outside neighbours qualify. Both are fixed by
-separation. If a spare sees such a vertex, some row member misses
-it. Trying that member against the spare excludes the vertex from
-every witness at the position.
+[Ready.qualifies](Qualification.lean) gives two fixed neighbors
+missed by all the chosen replacements. At most $p$ members and
+replacements combined see each. Conversely, if a replacement sees
+a contact outside $D$ satisfying this bound, some member here misses
+it. The trial test excludes the contact from every witness here.
 
 ## Keeping a whole row
 
@@ -86,13 +80,9 @@ At a sink a recorded $D$ has four occupants opposite and a constant
 set of fixed occupants here. All remaining occupants here form the
 release group. Its size is therefore constant. A domain updated by
 [turn](BoardMoves.lean) or left unchanged by moves of disjoint groups
-still has the right number of members, so [Ready.full](FullRows.lean)
+still has the right number of members, so [Ready.full_row](FullRows.lean)
 recovers the entire group. Distinct ready carriers have disjoint
 domains. A ready row cannot be reserved.
 
-## From rows to the board
-
-[The fixed set and the simultaneous board](SIMULTANEOUS.md) puts
-the rows and their indexed places together. At every position a
-witness meeting a fixed triangle contains all three of its vertices.
-This suffices for [separation](SHUFFLE.md).
+[Local choices](SIMULTANEOUS.md) use these facts for one step at
+a time. Only the prescribed vertices and contacts are remembered.

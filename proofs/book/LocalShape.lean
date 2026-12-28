@@ -25,7 +25,7 @@ structure LocalShape (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj]
   shape : ∀ pick : V → Finset V,
     (∀ x ∈ C.high, (pick x).card = 2 ∧ pick x ⊆ C.low ∧ ∀ z ∈ pick x, J.Adj x z) →
     ({C with pick := pick} : Census V).Shape J
-  triangles : C.once ∪ C.twice ⊆ W ∩ fixed G s b
+  triangles : C.triangles ⊆ W ∩ fixed G s b
 
 /- The four interior vertices each see at most one high. An endpoint
 can pay its two marks here without being allowed to move. -/
@@ -53,22 +53,34 @@ theorem four_marks (h : CriticalOn J W) (cap : ∀ u ∈ W, degIn J W u ≤ 5)
   rw [union_sdiff_of_subset (show lowPart J 4 W ⊆ W from filter_subset ..),interior_low h cap v ⟨_,_,_,_,p,four,hv⟩] at total
   omega
 
-namespace Layout.Report
-variable {l : P.Layout G r K b h} (j : l.Report)
+namespace Report
+variable (j : Report h b) {p : Board.Bans (Finset V) V}
     (m : Reverse.Minimum G) (sel : P.Selected G r K)
     (sink : Sink (P.Move G r K b) h.val)
 include m sel sink
 
-theorem reduce (d : P.LocalShape G j.pos.state.val b j.graph j.vertices) :
-    Nonempty (ThreeEdges.Reduction l.board G j) := by
+theorem reduce (ok : (board h b).Keeps p j.pos) (d : P.LocalShape G j.pos.state.val b j.graph j.vertices) :
+    Nonempty (ThreeEdges.Reduction (board h b) G p j.pos j) := by
   classical
   have c := j.pos.state.property.1.1.1
   have cap (v) (vw : v ∈ j.vertices) :=
     (card_le_card (j.witness.anchors_le v)).trans (j.witness.upper (c b).1 (m.degree_le _) vw)
+  have eq := fixed_eq m sel sink j.pos.path
+  have fixed_now {v} (f : v ∈ (board h b).fixed) : v ∈ fixed G j.pos.state.val b :=
+    eq.ge f
+  have slack (v) (vw : v ∈ j.vertices) (rv : Release G (j.pos.state.val b) v)
+      (out : v ∉ d.C.low \ (board h b).fixed) : 5 ≤ degIn G j.vertices v := by
+    have no : v ∉ d.C.low := fun low => out (mem_sdiff.mpr
+      ⟨low,fun f => (mem_filter.mp (fixed_now f)).2 rv⟩)
+    have ne : degIn j.graph j.vertices v ≠ 4 :=
+      fun e => no (d.lows.ge (mem_filter.mpr ⟨vw,e⟩))
+    have := j.witness.critical.min_degree vw
+    exact (show 5 ≤ degIn j.graph j.vertices v by omega).trans (card_le_card (j.witness.anchors_le v))
   have give (x) (hx : x ∈ d.C.high) :
       ∃ D T, (#T = 2 ∧ T ⊆ d.C.low ∧ ∀ v ∈ T, j.graph.Adj x v) ∧
         ((∃ U ⊆ d.C.low, #U = 4 ∧ T ⊆ U ∧ ∀ v ∈ U, d.C.Thin j.graph v) ∨
-          l.board.active j D x ∧ ∀ z ∈ T, l.board.Pick G D x z) := by
+          (board h b).active j D x ∧ (∀ z ∈ T, (board h b).Pick G p j.pos D x z) ∧
+            (ColOn G (j.vertices.erase x) 4 → 2 ≤ (d.C.low \ (board h b).fixed).card)) := by
     by_cases e : Detachable j.graph j.vertices x
     · obtain ⟨U,sub,size,two,few⟩ := four_marks j.witness.critical cap e
       rw [← d.lows] at sub
@@ -77,29 +89,16 @@ theorem reduce (d : P.LocalShape G j.pos.state.val b j.graph j.vertices) :
         .inl ⟨U,sub,size,inc,?_⟩⟩
       unfold Census.Thin
       rwa [d.same,d.lows]
-    obtain ⟨D,T,a,g,z⟩ := j.choices m sel sink (d.live x hx) e
-    refine ⟨D,T,⟨g.1,?_,fun v k => (g.2 v k).2.2.1⟩,.inr ⟨a,z⟩⟩
+    obtain ⟨D,T,a,g,z,walk⟩ := j.choices m sel sink ok (d.live x hx) e slack
+    refine ⟨D,T,⟨g.1,?_,fun v k => (g.2 v k).2.2.1⟩,.inr ⟨a,z,walk⟩⟩
     rw [d.lows]
     exact fun v k => mem_filter.mpr ⟨(g.2 v k).2.1,(g.2 v k).2.2.2⟩
   choose! key pick data mark using give
   let C : Census V := {d.C with pick := pick}
-  have eq := fixed_eq m sel sink j.pos.path
-  have fixed_now {v} (f : v ∈ l.board.fixed) : v ∈ fixed G j.pos.state.val b :=
-    eq.ge f
   have same : C.vertices = j.vertices := d.same
   have shape : C.Shape j.graph := d.shape pick data
-  refine ⟨⟨C,j.graph,j.dec,shape,key,mark,?_,?_,same,?_,?_⟩⟩
+  refine ⟨⟨C,j.graph,j.dec,shape,key,mark,?_,same,?_⟩⟩
   · exact fun _ hz => eq.le (mem_inter.mp (d.triangles hz)).2
-  · intro T ht v vt w wt _ k _
-    have tri := shape.triangles T (mem_union_left _ ht)
-    have cl : G.IsNClique 3 T :=
-      ⟨fun _ a _ b ne => j.witness.edges (tri.2.2 a b ne),tri.2.1⟩
-    have f : T ⊆ fixed G k.pos.state.val b := by
-      rw [fixed_eq m sel sink k.pos.path,← eq]
-      exact fun z zt => (mem_inter.mp (d.triangles
-        (mem_union_left _ (mem_biUnion.mpr ⟨T,ht,zt⟩)))).2
-    exact ⟨fixed_triangle m k.pos.state.property.1.1.1 k.witness cl f vt wt,
-      fixed_triangle m k.pos.state.property.1.1.1 k.witness cl f wt vt⟩
   · intro v hv w hw e miss
     have vw := same.le hv
     have om := j.witness.omitted (c b).1 (m.degree_le _) vw (same.le hw) e miss
@@ -107,15 +106,7 @@ theorem reduce (d : P.LocalShape G j.pos.state.val b j.graph j.vertices) :
     change v ∈ d.C.low
     rw [d.lows]
     exact mem_filter.mpr ⟨vw,om.1⟩
-  intro x hx act
-  apply j.exchange_walk m sel sink act
-  intro v vw rv out
-  have no : v ∉ C.low := fun low => out (mem_sdiff.mpr
-    ⟨low,fun f => (mem_filter.mp (fixed_now f)).2 rv⟩)
-  have hi := shape.other v (mem_sdiff.mpr ⟨same.ge vw,no⟩)
-  rw [same] at hi
-  exact hi.ge.trans (card_le_card (j.witness.anchors_le v))
 
 #print axioms reduce
-end Layout.Report
+end Report
 end ThreeEdges.Support.Policy

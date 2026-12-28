@@ -1,6 +1,6 @@
-import Advance
+import Pendant
 
-/-! # The exchange rules on one simultaneous board -/
+/-! # Local replacements on the ordinary positions of the sink -/
 
 namespace ThreeEdges.Support.Policy
 open Finset SimpleGraph BK9 BK9.V3.Partition
@@ -14,12 +14,16 @@ variable {J : SimpleGraph V} [DecidableRel J.Adj] {W X Y C T : Finset V}
 open Relation
 variable {t : Sides V} {h : P.State G r K}
 
-namespace Layout
-variable (l : P.Layout G r K b h)
 
+structure Position (h : P.State G r K) (b : Bool) where
+  state : P.State G r K
+  path : ReflTransGen (P.Move G r K b) h.val state.val
 
-structure Report where
-  pos : l.Position
+noncomputable abbrev Position.row (q : Position h b) (D : Finset V) :=
+  occupantsHere G q.state.val b D
+
+structure Report (h : P.State G r K) (b : Bool) where
+  pos : Position h b
   graph : SimpleGraph V
   dec : DecidableRel graph.Adj
   vertices : Finset V
@@ -27,45 +31,23 @@ structure Report where
 
 attribute [instance] Report.dec
 
-def Active (j : l.Report) (D : Finset V) (x : V) :=
-  D ∈ l.keys ∧ x ∈ j.pos.row D ∧ Surviving j.graph j.vertices x ∧
-    ∃ y ∈ j.pos.row D, HighAt j.graph j.vertices y ∧ j.graph.Adj x y
-
-noncomputable def board : Board l.Place (Finset V) l.Position l.Report V where
-  group := l.label
+noncomputable def board (h : P.State G r K) (b : Bool) :
+    Board (Finset V) (Position h b) (Report h b) V where
   member := Position.row
-  spare := Position.seat
+  pool q D T := P.Ready G r K q.state.val b (q.row D) D T
   fixed := fixed G h.val b
-  qualifies D z := z ∉ D ∧ degIn G (l.domain D) z ≤ (l.pool D).card + 1
+  qualifies q D T z := z ∉ D ∧ degIn G (q.row D ∪ T) z ≤ (q.row D).card
   occurs p j := j.pos = p
   vertices := Report.vertices
-  active := l.Active
+  active j D x := x ∈ j.pos.row D ∧ Surviving j.graph j.vertices x ∧
+    ∃ y ∈ j.pos.row D, HighAt j.graph j.vertices y ∧ j.graph.Adj x y
 
-theorem places (hd : D ∈ l.keys) : (l.board.places D).card = (l.pool D).card := by
-  classical
-  let f (a : l.Place) := a.val.2
-  have key {a : l.Place} (ha : a ∈ l.board.places D) : a.val.1 = D := (mem_filter.mp ha).2
-  have inj : Set.InjOn f ↑(l.board.places D) := by
-    intro a ha c hc eq
-    exact Subtype.ext (Prod.ext ((key ha).trans (key hc).symm) eq)
-  rw [← card_image_of_injOn inj]
-  congr 1
-  ext v
-  constructor
-  · intro hv
-    obtain ⟨a,ha,rfl⟩ := mem_image.mp hv
-    rw [← key ha]
-    exact a.property.2
-  intro hv
-  exact mem_image.mpr ⟨⟨(D,v),hd,hv⟩,mem_filter.mpr ⟨mem_univ _,rfl⟩,rfl⟩
-
-variable {l}
 variable (m : Reverse.Minimum G) (sel : P.Selected G r K)
     (sink : Sink (P.Move G r K b) h.val)
 include m sel sink
 
-theorem Report.full (j : l.Report) (xw : x ∈ j.vertices) (hi : 5 ≤ degIn j.graph j.vertices x) :
-    l.board.Full G j x := by
+theorem Report.full (j : Report h b) (xw : x ∈ j.vertices) (hi : 5 ≤ degIn j.graph j.vertices x) :
+    (board h b).Full G j x := by
   classical
   intro z hz e
   have f := (fixed_eq m sel sink j.pos.path).ge hz
@@ -73,55 +55,66 @@ theorem Report.full (j : l.Report) (xw : x ∈ j.vertices) (hi : 5 ≤ degIn j.g
   have sat := j.witness.saturated (j.pos.state.property.1.1.1 b).1 (m.degree_le _) xw hi
   exact (mem_anchors.mp (sat.2.2.1.ge (mem_anchors.mpr ⟨zs,e⟩))).1
 
-theorem rules (l : P.Layout G r K b h) : l.board.Rules G := by
+theorem rules : (board h b).Rules G := by
   classical
   constructor
-  · intro p a hx
-    have rd := p.ready _ a.property.1
-    exact Finset.disjoint_left.mp (p.state.property.1.1.1 b).1.disj
-      (rd.here hx) (rd.away (p.seat_mem a))
-  · intro p a z hz
-    let D := l.label a
-    change ((insert (p.seat a) (p.row D)).filter (G.Adj z)).card ≤ (p.row D).card
-    rw [p.size a.property.1]
-    apply le_trans _ hz.2
-    apply card_le_card
-    apply filter_subset_filter
-    change insert (p.seat a) (p.row D) ⊆ l.domain D
-    rw [← p.span D a.property.1]
-    exact insert_subset (mem_union_right _ (p.seat_mem a)) subset_union_left
-  · intro p j a z occurs f zw e u hu
+  · rintro p j D x occurs ⟨hx,sx,y,hy,sy,e⟩
     change j.pos = p at occurs
     subst p
-    have rd := j.pos.ready _ a.property.1
-    have hw := j.pos.seat_mem a
-    have tr := rd.domain.trial m sel (mem_union_left _ hu) (rd.here hu)
-      (mem_union_right _ hw) (rd.away hw)
-    have fixed := (fixed_eq m sel sink j.pos.path).ge f
-    exact tr.sees m sel j.witness zw (fun eq => (mem_filter.mp fixed).2 (eq.symm ▸ tr.rel)) e
-  · intro p j D x occurs act
+    exact ⟨hx,j.full m sel sink sx.1 sx.2.1,y,hy,e.ne.symm,j.full m sel sink sy.1 sy.2.ge⟩
+  · exact fun a => a.size.symm
+  · intro p D T x a hx hit
+    exact Finset.disjoint_left.mp (p.state.property.1.1.1 b).1.disj (a.here hx) (a.away hit)
+  · intro p j D T x z occurs rd hx qual e
     change j.pos = p at occurs
     subst p
-    exact ⟨act.2.1,j.full m sel sink act.2.2.1.1 act.2.2.1.2.1⟩
-  · intro p j D x occurs act
-    change j.pos = p at occurs
-    subst p
-    obtain ⟨y,hy,sy,e⟩ := act.2.2.2
-    exact ⟨y,hy,e.ne.symm,j.full m sel sink sy.1 sy.2.ge⟩
-  · intro p j D x _ act
-    exact (p.size act.1).trans (congrArg (· + 1) (l.places act.1).symm)
-  intro p j D x occurs act a eq
+    exact rd.excludes m sel hx qual.1 e qual.2 j.witness
+  intro p j D T x w occurs act rd hw
   change j.pos = p at occurs
-  subst p D
-  obtain ⟨hd,hx,sx,y,hy,_,xy⟩ := act
-  have rd := j.pos.ready _ hd
-  have hw := j.pos.seat_mem a
+  subst p
+  obtain ⟨hx,sx,y,hy,_,xy⟩ := act
+  change P.Ready G r K j.pos.state.val b (j.pos.row D) D T at rd
   have move := rd.domain.exchange_high m sel (mem_union_left _ hx)
     (mem_union_right _ hw) (rd.away hw) j.witness sx.1 sx.2.1
     ⟨y,rd.domain.release _ (mem_union_left _ hy) (rd.here hy),j.witness.edges xy⟩ (.inl sx.2.2)
-  obtain ⟨q,_,seat,other,stay⟩ := j.pos.advance m sel sink a hx move
-  exact ⟨q,seat,other,stay⟩
+  let t := exchange j.pos.state.val b x w
+  have cur : (P.chosen G r).current K t := by
+    obtain ⟨_,_,_,_,_,_,_,next⟩ := move
+    exact next
+  let q : Position h b := ⟨⟨t,cur⟩,j.pos.path.tail move⟩
+  have same : fixed G t b = fixed G j.pos.state.val b :=
+    (fixed_eq m sel sink q.path).trans (fixed_eq m sel sink j.pos.path).symm
+  obtain ⟨next,eq⟩ := rd.turn m sel hx hw move
+  have size : (insert w ((j.pos.row D).erase x)).card = (j.pos.row D).card := by
+    rw [card_insert_of_notMem (fun h => Finset.disjoint_right.mp
+      (j.pos.state.property.1.1.1 b).1.disj (rd.away hw) (rd.here (mem_of_mem_erase h))),
+      card_erase_add_one hx]
+  have row : insert w ((j.pos.row D).erase x) = q.row D :=
+    rd.full_row m sel same rfl next size
+  refine ⟨q,?_,?_,?_,?_⟩
+  · intro E v hv ne
+    obtain ⟨k,no⟩ := mem_sdiff.mp hv
+    obtain ⟨vd,vs⟩ := mem_inter.mp k
+    refine mem_sdiff.mpr ⟨mem_inter.mpr ⟨vd,?_⟩,fun z => no (same.le z)⟩
+    change v ∈ exchange j.pos.state.val b x w b
+    simp [exchange,vs,ne]
+  · intro E U ne old
+    change P.Ready G r K j.pos.state.val b (j.pos.row E) E U at old
+    have dis := old.separate m sel rd ne
+    have fresh := old.untouched m sel move
+      (fun k => Finset.disjoint_left.mp dis (mem_union_left _ k) (mem_union_left _ hx))
+      (fun k => Finset.disjoint_left.mp dis (mem_union_right _ k) (mem_union_right _ hw))
+    have sameRow : j.pos.row E = q.row E := old.full_row m sel same rfl fresh rfl
+    refine ⟨?_,fun z v => ?_⟩
+    · change P.Ready G r K t b (q.row E) E U
+      rwa [← sameRow]
+    exact ⟨v.1,by rw [← sameRow]; exact v.2⟩
+  · change P.Ready G r K t b (q.row D) D (insert x (T.erase w))
+    rwa [← row]
+  intro z v
+  refine ⟨v.1,?_⟩
+  rw [← row,eq,size]
+  exact v.2
 
 #print axioms rules
-end Layout
 end ThreeEdges.Support.Policy

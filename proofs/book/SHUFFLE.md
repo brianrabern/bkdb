@@ -14,192 +14,205 @@ nor preserved by a move? Suppose a high $x$ leaves a 5-critical graph
 $J$. A new critical graph can meet the old remainder in just a *part*
 of it. But it needs four edges out of that part. Where can they go?
 
-If every low of $J$ is fixed, the only room comes from the five edges
-that went to $x$. So we want to keep two of its neighbors out of the
-returning graph. The useful fact about the shuffle is that **holding
-one vertex across can prevent a second vertex from being high**. This lets us
-choose the two neighbors for many highs at once. The resulting count
-will tell us that every low was fixed.
+Call the vertex replacing $x$ in the shuffle $w$. Count the cut first with
+$w$ on one side, then with $w$ on the other. The two cuts need eight
+edges between them. At most five can come from $w$. Where do the
+other three come from?
 
-Here is a replacement for the non-Ore endgame in §§9–10. It uses
-the trials and first return of §§4–5, the blocked pair of §6 and
-the elimination of Ore witnesses in §§6–8. We keep the qualifying
-neighbor argument, the fork, density and the strict incidence bound. For
-the antecedents of the trials, fork and count see
+**A first return needs at least two releasing lows on the returning
+shore.** The holds of §4 let us find a position with at most one in
+the entire witness. These two facts suffice for the non-Ore endgame.
+
+This argument replaces the endgame of §§9–10 on this branch.
+It uses the common trials of §4, the trial test and persistence of
+§5, the blocked pair of §6 and the elimination of Ore witnesses in
+§§6–8. The fork, density and strict incidence bounds are still used.
+For antecedents of the trials, fork and count see
 [Wang, §§6–8](https://arxiv.org/abs/2612.33470).
 
-## What we have to separate
+## Two cuts at first return
 
-Work on one side of a sink with no Ore witness. A witness is a
-5-critical subgraph of this side. In a witness the highs have degree
-five and the lows degree four. A high sees all its side neighbors
-in the witness. The fixed vertices (nonreleases) are the same
-throughout the sink.
+Work on one side of a sink with no Ore witness. Let $J$ on $W$ be a
+5-critical witness. Highs have degree five, lows four. Every high
+releases and uses every side edge. Write $L$ for the releasing lows.
+Suppose $x$ is high with a stationary mate and $x\to w$ is a move.
+Put $A=W-x$. Assume $G[A]$ is 4-colorable and $w$ has at most three
+neighbors in $A$.
 
-Call two fixed vertices *equivalent* if every witness at every
-position under consideration contains both or neither. In particular
-**the three vertices of a fixed triangle are equivalent**. Indeed if
-a witness contains $v$ and misses $z$ on this triangle, the observation
-in §6 puts $z$ in a component of the side minus $v$ having just one
-contact with $v$. The third vertex of the triangle gives a second.
+Follow a path back, stopping at the first witness $K$ of §5 that
+meets $A$, with $A$ and $w$ still here and $x$ across. Write
+$S=A\cap V(K)$ and $B=V(K)\setminus(S\cup\{w\})$.
 
-Consider a nonsingleton component of the graph induced by the highs. The highs form a clique
-and belong to one release group. If the group has a blocked member,
-§6 gives a pair of highs. Reserve the pair and designate a blocked
-end. It sees a triangle of fixed lows. Otherwise the group has $p$
-members here and $p-1$ common spares opposite. Call a high in this
-second case *active* if it is not an endpoint of a detachable four.
-**Its high mate may be such an endpoint.** Only the departing high
-has to move.
+**Every edge from $S$ to $B$ uses a different vertex of $L$.**
+Indeed the capacity argument of §5 gives, for $v\in S$,
 
-Here is the part of §9.2 we need. Start anywhere
-in the sink and choose one full domain for every carrier admitting
-one. Use only exchanges within these domains, the departing high
-taking the place of the spare. Different domains are disjoint. Each
-chosen carrier has four vertices opposite and a constant set of fixed vertices
-here, so its group has constant size. A newly available carrier would
-have its domain disjoint from those used. All its members would be
-on their original sides. Domain persistence on a walk back in the
-sink would make it available at the start.
+$$
+d_{A\cup\{w\}\cup V(K)}(v)\le d_{G[W]}(v)+\mathbf1_{v\in L}.
+$$
 
-A fixed vertex outside the carrier *qualifies* if at most $p$ of
-the $2p-1$ domain members see it. Each active high has at least
-two such neighbors. Indeed for a carrier of order $s$ there are
-at least $10-s$ neighbors outside it, fixed by separation. At most
-$8-s$ fail the test. Two failures have at least three common domain
-neighbors, forming a universal triangle in the carrier enlarged by
-these two vertices. By G2 this requires $s+2\le8$. For $p\ge3$
-we have $s\ge p+4\ge7$, and even a single failure requires
-$s+1\le8$. For $p=2$ every failure sees the same domain triangle,
-so G2 bounds all failures together.
+We include $w$ even if $K$ omits it. For a releasing vertex the
+five-place bound is unchanged. For a fixed vertex $v$, $A-v$ is
+connected and contains the stationary mate, which releases and
+sees $w$. Adjoining $w$ therefore keeps the connected remainder
+used in the fixed-vertex argument. Now if $v$ lost $x$, it sees
+$w$ by the reverse trial test. This uses up the place vacated by
+$x$. All old neighbors in $A$ still use their places too. Only
+$v\in L$ can send an edge to $B$, and then only one.
 
-**If a spare sees a qualifying vertex, every witness at this
-position misses that vertex.** Some member here misses it, by the definition of qualifying.
-Apply the trial test of §5 to that member and the spare.
+If $w\notin K$, the proper nonempty shore $S$ needs four such
+edges. Otherwise $B$ is nonempty since $w$ needs four neighbors
+and has at most three in $A$. Cut off $S$, then $B$. Thus
 
-## Use the holds of §4 a second time
+$$
+8 \le |\delta_K(S)|+|\delta_K(B)|
+   = 2e_K(S,B)+d_K(w) \le 2|L\cap S|+5.
+$$
 
-**Claim.** There is one position at which, in every witness, distinct
-active highs have no equivalent qualifying neighbors.
+In general, deleting one vertex $w$ of degree at most $\Delta$
+from a $k$-edge-connected graph leaves every nontrivial cut of size
+at least $\lceil(2k-\Delta)/2\rceil$, by exactly this addition. The
+point of the reverse trial is to identify who can pay for the edges
+of this cut in $K-w$.
 
-Fix the equivalence relation using all board positions, once and for
-all. Starting with no prescriptions, we will prescribe occupants of
-spare places and require certain disabled members to stay here. Consider *all* positions respecting the prescriptions. A
-conflict is a pair of groups, possibly equal, in which the claim
-fails at some such position. Adding prescriptions can only remove
-conflicts. At least one position must always remain.
+There is a useful refinement. Count only releasing lows that had
+a side neighbor outside $W$ before the move. A release already
+using five places inside $W$ cannot pay for an edge to $B$, even
+if the witness omitted one of its edges. We can ensure $G[A]$ is
+4-colorable independently by choosing $W$ inclusion-minimal among
+vertex sets inducing a graph that needs five colors, then taking an
+edge-minimal witness on $W$. Thus **two distinct old exits are
+necessary** for such a return. The Lean walk accepts any slack set
+containing these possible exits.
 
-Suppose $x,u$ are distinct active highs witnessing a conflict,
-via equivalent neighbors $z,w$, respectively. Exchange $x$ with a
-free spare in its group. Hold $x$ in that place and keep $u$ here.
-Now $z$ is excluded from every respecting witness, hence so is $w$.
-Thus $u$ can never again be high, since it sees $w$. We call such
-a member disabled. Old prescriptions survive the exchange since
-$x$ was high and hence could not have been disabled.
+For the application below **one releasing low is harmless**.
+It cannot even prevent $G[A]$ from being 4-colorable, since every
+omitted edge of $J$ would need two distinct releasing lows.
 
-For each group subtract the number of disabled members held here
-from the number of prescribed spare places. Call the difference its
-debt. A group occurring in a conflict has two highs in some respecting
-position, hence at most $p-2$ disabled members. **If its debt is
-nonpositive, one of its $p-1$ spare places is free.**
+## What to hold
 
-First settle conflicts within groups. This adds one prescription
-on either side of the same group. All debts remain nonpositive.
-For conflicts between groups keep at most one positive debt, of
-size one, among groups still occurring in conflicts. If there is
-one, use a conflict involving that group and keep its end here.
-The other group can supply the spare. If there is none, orient any
-conflict either way. A group which drops out can be forgotten,
-since the set of possible conflicts only shrinks. Each step prescribes
-a fresh spare place, so we finish. This proves the claim.
+Consider a nonsingleton component of the graph induced by the highs.
+Its vertices form a clique in one release group. If the group contains
+a blocked member, §6 gives a pair of highs. Reserve the pair and
+designate a blocked end. It sees a triangle of fixed lows. In all
+other such components call a high active if it is not an endpoint
+of a detachable four. Its high mate may be such an endpoint.
+
+For a group of $p$ releases with an active high $x$, take any $p-1$
+common replacements supplied by §4. Write $D$ for its carrier and
+$s=|D|$. Call a side neighbor of $x$ outside $D$ eligible if at most $p$ of
+the members and replacements combined see it. It is fixed by separation.
+
+**At least two neighbors are eligible, and every replacement misses
+both.** Indeed $x$ has at least $10-s$ side neighbors outside $D$.
+They all belong to the witness. If a replacement sees any of them,
+every member here sees it by the trial test. This accounts for all
+ineligible neighbors. They share a universal triangle in $D$. Use
+three members here, or, when $p=2$, use the two members and their
+unique chosen replacement. G2 therefore bounds their number by $8-s$.
+The forward trial test also gives $N(w)\cap A\subseteq N(x)$, so
+**any** of these replacements has at most three neighbors in $A$.
+
+We claim that in some position the active highs in each witness can
+mark two eligible neighbors apiece with no repetitions. Start with
+no prescriptions. A prescription $(D,x,z)$ holds $x$ across to exclude
+$z$. At a respecting position each prescribed group must admit some
+set of $p-1$ replacements containing its held vertices and keeping all
+its prescribed contacts eligible. No choices are recorded for other
+groups. Even for a prescribed group the replacements can be chosen
+afresh. If a held $x$ sees $z$, some member here misses $z$ by the
+bound of $p$. Its trial with $x$ excludes $z$ from **every** witness.
+
+Consider all respecting positions that keep previously disabled
+members here. A conflict occurs when two distinct active highs $x,u$
+in one witness have the same eligible neighbor $z$, using any choices
+allowed by the prescriptions. Exchange $x$ for an unheld replacement
+from its choice. Prescribe $(D,x,z)$ and keep $u$ here. The combined
+set of members and replacements of that choice is unchanged, so it
+certifies every old prescription in the group and the new one.
+Other prescribed groups can reuse their choices. Indeed if a member
+here belongs to both, it reads the same carrier. A replacement common
+to both lies in both opposite fours, which coincide by rigidity.
+Group sizes stay constant since the fixed vertices stay put and
+each carrier has four vertices opposite.
+We still have a respecting position. Now $u$ is disabled, since a
+high seeing $z$ would put $z$ in a witness. No disabled member had
+to move. The possible conflicting pairs of groups can only decrease.
+
+Subtract the number of disabled members kept here from the number
+held across in each group. A group in a conflict has at least two
+highs, hence at most $p-2$ disabled members. If the difference is
+nonpositive, an unheld replacement is available. First resolve all
+conflicts internal to a group. This keeps every difference nonpositive.
+Then allow one difference of one among groups still in conflict.
+Whenever there is such a group, use a conflict involving it and keep
+its end here. Otherwise orient any conflict either way. Each step
+holds a fresh vertex across, so we finish. This proves the claim.
 
 ## Count in the original witness
 
-Suppose a witness $J$ remains. Apply the fork lemma of §10 directly
-to $J$. Some high sees two highs (a proof is given below). Write $n$ for the number of
-isolated vertices in the graph induced by the highs, $b$ for the number of reserved pairs, $H$ for the number of
-remaining highs and $\ell$ for the number of lows. Thus $H\ge3$.
-Let $I$ consist of the isolates and the undesignated ends of the
-reserved pairs. It is independent. Non-Ore density gives
+Suppose a witness remains. Let $n$ count isolated highs, $b$ reserved
+pairs and $H$ all other highs. Write $I$ for the isolates and the
+undesignated ends of the pairs, $i=|I|=n+b$, and $\ell$ for the number
+of lows. The fork lemma below gives $H\ge3$. Non-Ore density gives
 
 $$
-\ell\le H+2b+n+2.
+\ell\le H+b+i+2.
 $$
 
-Mark the three vertices of each designated triangle on behalf of its
-owner. Each of the $H$ remaining highs makes two marks. An active
-high marks two qualifying neighbors. **If one of these $H$ highs is an endpoint of a detachable
-four, it marks its two neighbors inside any one such four.** These are
-private to it. Each vertex of the four is low and already has three
-low neighbors inside, so it sees at most one high.
+Each of the $H$ highs marks two low neighbors. Active highs use the
+claim. An endpoint of a detachable four marks its two neighbors in
+that four. These are private since each already has three low
+neighbors. Thus the $2H$ marks are distinct. In particular $i>0$,
+since otherwise $2H\le\ell\le H+2$.
 
-Marks of different two-mark highs are disjoint, by privacy or the
-claim. Designated triangles meeting at a vertex coincide, as the
-two owners leave only two places there for low neighbors. A triangle
-with two owners admits no further mark. A triangle with one owner
-can receive additional marks from at most one high, by equivalence.
-Hence no low gets more than two marks. With $q$ unmarked and $d$
-doubly marked lows we have
+Give each low two places. Charge one for a mark, one for seeing
+$I$ and one for each adjacent designated end if the low belongs to
+a designated triangle. Off the triangles only the first two charges
+apply. On a triangle each charge uses a different high neighbor and
+there are at most two. Every low with at most one high neighbor leaves
+a free place. So does every unmarked low outside the triangles.
 
-$$
-\ell+d=2H+3b+q,\qquad d\le2b,\qquad H+q\le n+b+2.
-$$
-
-In particular $I$ is nonempty. Give each low two places. Charge
-one per mark and one if it sees $I$, however many times it sees
-$I$. A doubly marked low has two triangle neighbors and the two
-highs that marked it, so it misses $I$. Thus no low is overcharged.
-Let $r$ be the number of unused places. Each unmarked low leaves
-at least one. So does each low with at most one high neighbor,
-since the marking highs are outside $I$.
-
-Write $N$ for the low neighbors of $I$. The strict incidence
-inequality of Appendix B gives
+Let $r$ count free places and $N$ be the low neighbors of $I$.
+By the strict incidence inequality of Appendix B,
+$5i-b<2i+|N|$. Hence
 
 $$
-5n+4b<2(n+b)+|N|.
+2H+3b+3i-b+r < 2H+3b+|N|+r \le 2\ell \le 2H+2b+2i+4.
 $$
 
-Consequently
+Thus $i+r\le3$. No detachable four can occur, since it would leave
+four free places. All marks are therefore fixed. If two lows release,
+then $r\ge2$, so $i=1$. Neither low is marked, whence
 
 $$
-2H+3b+3n+2b+r < 2H+3b+|N|+r=2\ell\le 2H+4b+2n+4,
+2H+2\le\ell\le H+b+3.
 $$
 
-so **$n+b+r\le3$**. This rules out every detachable four at once.
-Its four vertices would leave at least four unused places.
+Since $H\ge3$ and $b\le1$, equality forces $H=3,b=1$. There would
+be exactly five vertices of odd degree, impossible.
 
-If $q>0$, then $H+q\le n+b+2$ and $n+b+q\le3$ force
-$H=3$, $n+b=2$, $q=1$. The three remaining highs form a triangle, and
-at most two of them mark on designated triangles. Add one that
-does not to $I$. The enlarged set is independent. The added high
-misses every doubly marked low, since a high outside the designated
-ends seeing such a low must itself have marked it on a triangle.
-The same count therefore applies, with each unmarked low still leaving at
-least one place. We gain three incidences at a
-cost of two on the right of the incidence inequality. This gives
-$n+b+q+1\le3$, a contradiction.
+Thus at most one low releases. Any of the $H$ highs now gives a
+move contradicting the two cuts. Applying the side argument twice
+and using the usual homomorphism on the opposite side finishes the
+degree-nine step. The higher-degree reduction is unchanged.
 
-Thus every low is marked, and all marks are fixed. The witness
-is induced, since an omitted edge requires two releasing lows.
+## Where density still enters
 
-## First return
+The two-cut lemma only uses the local capacity, the reverse trial,
+the degree cap and criticality. Removing density from the next step
+requires new information. For example the numbers
+$H=3$, $b=0$, $i=1$, $\ell=8$, $|N|=5$ allow six distinct marks,
+two unmarked lows, an even number of highs and the strict incidence
+bound. These numbers illustrate the limitation of the inequalities.
+They do not describe a critical graph.
 
-Release the auxiliary prescriptions. Exchange any active high
-$x$ with a spare and stop at the first return of §5. For each
-marked neighbor of $x$, some domain member now here misses that
-neighbor and can still try $x$ at return. Thus the returning witness
-misses both. Write $K$ for this returning witness and $S=V(K)\cap (V(J)\setminus\{x\})$.
-First return gives $S\ne\varnothing$, and $S\ne V(K)$ since $J-x$
-is 4-colorable. The first-return inequality now gives
-
-$$
-4\le |\delta_K(S)|\le 5-2=3.
-$$
-
-So no witness remains. Repeat on the other side, preserving the first
-coloring by the exchange homomorphism. This proves the degree-nine
-step. The higher-degree reduction is unchanged.
+There is a more specific target than bounding the total number of
+lows. It would suffice to find one legal departure with a colorable
+old remainder for which at most one old releasing low can send an
+edge into $B$ at first return. Lows outside the overlap and contacts
+with the replacement are irrelevant. A separate argument would
+still be needed to obtain a departure without the fork lemma.
+The earlier trial and Ore arguments also use critical density.
 
 ## Why some high sees two highs
 
@@ -230,18 +243,14 @@ pairs, giving a low endpoint at least five neighbors, a contradiction.
 
 ## Lean
 
-* [ThreeEdges](ThreeEdges.lean) proves the abstract argument about
-  debts using only Std. [Exchanges](Exchanges.lean) applies it to
-  equality of witness membership. [Pendant](Pendant.lean) proves
-  the fixed triangle observation.
-* [MarkRows](MarkRows.lean) and [DirectCensus](DirectCensus.lean)
-  partition the original highs. [LocalShape](LocalShape.lean)
-  supplies the two private marks.
-* [Count](Count.lean) proves coverage first, then excludes four lows
-  with at most one high neighbor each. It applies the strict bound to
-  all lows except double marks, and removes the four in the second
-  application. This is the unused-place calculation above in the
-  opposite order. [BookEndgame](BookEndgame.lean) finishes the return.
-* [BookAudit](BookAudit.lean) checks the unconditional theorem and
-  rejects imports of the old path, attachment history and suppression
-  arguments. No instance of Conjecture 12.1 is assumed.
+* [Return.two_cuts](Return.lean) and [Walk.two_lows](Walk.lean)
+  prove the lower bound. [ShoreCapacity](ShoreCapacity.lean) includes
+  the replacement in the connected remainder.
+* [Qualification](Qualification.lean) and [BoardWitness](BoardWitness.lean)
+  bound the replacement's degree into the old shore. [Exchanges](Exchanges.lean)
+  proves separation with local choices, using [the debt lemma](ThreeEdges.lean).
+* [Count](Count.lean) bounds both the number of unmarked lows outside
+  triangles and the number of lows seeing at most one high. [BookEndgame](BookEndgame.lean)
+  combines this with the two cuts. [BookAudit](BookAudit.lean) checks the
+  unconditional theorem. [CompareAudit](CompareAudit.lean) checks that
+  the actual degree-nine proof uses these results.

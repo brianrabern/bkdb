@@ -88,17 +88,6 @@ theorem Ready.full_row (a : P.Ready G r K s b R D T)
   rw [size,old]
   omega
 
-theorem Ready.full (a : P.Ready G r K s b R D T)
-    (m : Reverse.Minimum G) (sel : P.Selected G r K)
-    (sink : Sink (P.Move G r K b) s) (path : ReflTransGen (P.Move G r K b) s t)
-    (old : R = occupantsHere G s b D)
-    (now : P.Ready G r K t b A D B) (size : A.card = R.card) (hx : x ∈ A) :
-    A = releaseGroup G (t b) x := by
-  have h := mem_union_left B hx
-  rw [sel.read_group m now.domain.cur (now.domain.release _ h (now.here hx))
-    ((now.domain.support sel m h).2.2 (now.here hx))]
-  exact a.full_row m sel (fixed_eq m sel sink path) old now size
-
 #print axioms Selected.read_group
-#print axioms Ready.full
+#print axioms Ready.full_row
 end ThreeEdges.Support.Policy

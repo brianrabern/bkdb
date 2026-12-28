@@ -126,8 +126,9 @@ theorem overlap_capacity (m : Reverse.Minimum G) (sel : P.Selected G r K)
     (j : Witness G (s b) J W) (xw : x ∈ W)
     (slack : ∀ v ∈ W, Release G (s b) v → v ∉ L → 5 ≤ degIn G W v)
     (stay : W.erase x ⊆ t b) (ya : y ∈ W.erase x) (ry : Release G (t b) y)
+    (row : R ⊆ t b) (sees : ∀ u ∈ R, u ≠ y → G.Adj u y)
     {F : SimpleGraph V} (f : Witness G (t b) F T) (hv : v ∈ W.erase x ∩ T) :
-    degIn G (W.erase x ∪ T) v ≤ degIn G (insert x (W.erase x)) v +
+    degIn G (W.erase x ∪ R ∪ T) v ≤ degIn G (insert x (W.erase x)) v +
       if v ∈ L then 1 else 0 := by
   classical
   rw [insert_erase xw]
@@ -136,7 +137,7 @@ theorem overlap_capacity (m : Reverse.Minimum G) (sel : P.Selected G r K)
   have p := (cur.1.1.1 b).1
   have lo := j.lower vw
   by_cases rel : Release G (t b) v
-  · have bound := (degIn_mono (G := G) (union_subset stay f.sub) v).trans
+  · have bound := (degIn_mono (G := G) (union_subset (union_subset stay row) f.sub) v).trans
       (p.opposite (m.degree_le _) rel.1 rel.2).1.le
     have before : Release G (s b) v := by
       by_contra no
@@ -152,7 +153,19 @@ theorem overlap_capacity (m : Reverse.Minimum G) (sel : P.Selected G r K)
     exact (mem_filter.mp h).2
   have diff : y ≠ v := fun e => rel (e ▸ ry)
   have conn := low_connected m (home.1.1.1 b).1 j xw vw ne old
-  have bound := fixed_capacity m p f vt rel stay conn j.edges (mem_erase.mpr ⟨diff,ya⟩) ry
+  have base := mem_erase.mpr ⟨diff,ya⟩
+  have sub : (W.erase x).erase v ⊆ (W.erase x ∪ R).erase v := erase_subset_erase _ subset_union_left
+  have linked : ConnOn G ((W.erase x ∪ R).erase v) := by
+    apply BK9.GallaiForest.connOn_of_root (sub base)
+    intro u hu
+    obtain ⟨ne,hin⟩ := mem_erase.mp hu
+    rcases mem_union.mp hin with a | b
+    · exact ReflTransGen.mono (fun _ _ h => ⟨j.edges h.1,sub h.2⟩) _ _
+        (conn y base u (mem_erase.mpr ⟨ne,a⟩))
+    by_cases same : u = y
+    · subst u; exact .refl
+    exact .single ⟨(sees u b same).symm,hu⟩
+  have bound := fixed_capacity m p f vt rel (union_subset stay row) linked le_rfl (sub base) ry
   omega
 
 #print axioms fixed_capacity

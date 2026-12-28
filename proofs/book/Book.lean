@@ -19,31 +19,29 @@ variable {U : Type} {step : U → U → Prop} {home : U} {side : U → Finset V}
 
 abbrev Sink (step : U → U → Prop) := V3.Partition.Terminal step
 
-/-- One sink component for a side X. Places live on the decorated
-positions. Walks back to the starting partition need no decoration. -/
+/-- One sink component for a side X. All positions are ordinary
+partitions. A prescription can restrict the choice of replacements. -/
 structure Side (G : SimpleGraph V) [DecidableRel G.Adj]
     (side : U → Finset V) (step : U → U → Prop) (home : U) where
-  Place : Type
   Group : Type
   Position : Type
   Witness : Type
-  finite : Fintype Place
+  finite : Fintype Group
   eq : DecidableEq Group
   inhabited : Nonempty Position
-  board : Board Place Group Position Witness V
+  board : Board Group Position Witness V
   localRules : board.Inputs G
   forget : Position → U
   reach : ∀ s, ReflTransGen step home (forget s)
   requires : ∀ s u, step (forget s) u → ∃ j, board.occurs s j
   detects : ∀ s, ¬ ColOn G (side (forget s)) 4 → ∃ j, board.occurs s j
 
-omit [Fintype V] in
-theorem Side.colour [Finite V] (p : Side G side step home) (sink : Sink step home) :
+theorem Side.colour (p : Side G side step home) (sink : Sink step home) :
     ColOn G (side home) 4 := by
   cases isEmpty_or_nonempty V with
   | inl empty => exact ⟨fun _ => 0,fun v => isEmptyElim v,fun v => isEmptyElim v⟩
   | inr inhabited =>
-    let : Fintype p.Place := p.finite
+    let : Fintype p.Group := p.finite
     let : DecidableEq p.Group := p.eq
     have : Nonempty p.Position := p.inhabited
     obtain ⟨s,clear⟩ := Board.clear p.localRules
@@ -104,7 +102,7 @@ theorem Family.colour (F : Family G) : G.Colorable 8 := by
     exact Colorable.of_hom f ih
 
 /-- The outstanding partition construction, for a minimum counterexample.
-In particular it must produce the local trial rules, suppression data
+In particular it must produce the local trial rules, witness data
 and returning walks of the same family. -/
 def PartitionInput : Prop :=
   ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],

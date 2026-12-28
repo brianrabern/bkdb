@@ -2,8 +2,7 @@ import Return
 
 /-! # Stop at the first return
 
-The path back can use a larger state space than the decorated positions
-used for separation. Only trials in the departing group must persist.
+Only the reverse trials in the departing group must persist.
 -/
 
 namespace ThreeEdges
@@ -32,37 +31,55 @@ structure Walk (G : SimpleGraph V) [DecidableRel G.Adj] (A L : Finset V) (x : V)
   remains : mate ∈ A
   trial : V → V → Prop
   advance : ∀ s u, kept s → step s u → kept u ∨
-    ∃ T K, CriticalOn K T ∧ K ≤ G ∧ T ⊆ ordinary s ∧
+    ∃ T K W, CriticalOn K T ∧ K ≤ G ∧ T ⊆ ordinary s ∧
       (mate ∈ T ∨ ∃ v ∈ A, v ∈ T) ∧
-      (∀ v ∈ A ∩ T, degIn G (A ∪ T) v ≤
+      A ⊆ W ∧ T ⊆ W ∧ (∀ v, trial v x → v ∈ W) ∧
+      (∀ [DecidableRel K.Adj], ∀ v ∈ T, degIn K T v ≤ 5) ∧
+      (∀ v ∈ A ∩ T, degIn G W v ≤
         degIn G (insert x A) v + if v ∈ L then 1 else 0) ∧
       ∀ v w, trial v w → ∀ z ∈ T, z ≠ v → G.Adj w z → G.Adj v z
 
-/-- A reverse trial excludes its missed vertex even if the returning
-walk has left the family of decorated positions. -/
-def Walk.Misses (p : Walk G A L x) (z : V) :=
-  ∃ v w, p.trial v w ∧ z ≠ v ∧ G.Adj w z ∧ ¬ G.Adj v z
-
-theorem Walk.stop (p : Walk G A L x) (miss : ∀ z ∈ D, p.Misses z) :
-    ∃ W T K, Return G K A T W L x ∧ Disjoint D T := by
+/-- The first return retains the replacement even if the witness omits it. -/
+theorem Walk.first (p : Walk G A L x) :
+    ∃ W T K, Return G K A T W L x ∧ (∀ v, p.trial v x → v ∈ W) ∧
+      (∀ [DecidableRel K.Adj], ∀ v ∈ T, degIn K T v ≤ 5) ∧
+      ∀ v w, p.trial v w → ∀ z ∈ T, z ≠ v → G.Adj w z → G.Adj v z := by
   suffices aux : ∀ s, Relation.ReflTransGen p.step s p.home → p.kept s →
-      ∃ W T K, Return G K A T W L x ∧ Disjoint D T from aux p.start p.path p.initial
+      ∃ W T K, Return G K A T W L x ∧ (∀ v, p.trial v x → v ∈ W) ∧
+        (∀ [DecidableRel K.Adj], ∀ v ∈ T, degIn K T v ≤ 5) ∧
+        ∀ v w, p.trial v w → ∀ z ∈ T, z ≠ v → G.Adj w z → G.Adj v z from aux p.start p.path p.initial
   intro s path
   induction path using Relation.ReflTransGen.head_induction_on with
   | refl => exact fun k => (p.away _ k p.back).elim
   | @head s u step _ ih =>
     intro k
-    rcases p.advance s u k step with next | ⟨T,K,crit,host,_inside,touch,capacity,law⟩
+    rcases p.advance s u k step with next |
+      ⟨T,K,W,crit,host,_,touch,old,sub,here,cap,capacity,law⟩
     · exact ih next
     have meets : (A ∩ T).Nonempty := by
       rcases touch with m | ⟨v,hv,t⟩
       · exact ⟨_,mem_inter.mpr ⟨p.remains,m⟩⟩
-      · exact ⟨_,mem_inter.mpr ⟨hv,t⟩⟩
-    refine ⟨A ∪ T,_,_,⟨crit,host,subset_union_left,subset_union_right,meets,p.left,
-      capacity⟩,Finset.disjoint_left.mpr ?_⟩
-    intro z hz hin
-    obtain ⟨v,w,ok,ne,adj,no⟩ := miss z hz
-    exact no (law _ _ ok _ hin ne adj)
+      · exact ⟨v,mem_inter.mpr ⟨hv,t⟩⟩
+    exact ⟨W,T,K,⟨crit,host,old,sub,meets,p.left,capacity⟩,here,cap,law⟩
+
+def Walk.Misses (p : Walk G A L x) (z : V) :=
+  ∃ v w, p.trial v w ∧ z ≠ v ∧ G.Adj w z ∧ ¬ G.Adj v z
+
+theorem Walk.stop (p : Walk G A L x) (miss : ∀ z ∈ D, p.Misses z) :
+    ∃ W T K, Return G K A T W L x ∧ Disjoint D T := by
+  obtain ⟨W,T,K,r,_,_,law⟩ := p.first
+  refine ⟨W,T,K,r,Finset.disjoint_left.mpr ?_⟩
+  intro z hz hin
+  obtain ⟨v,w,ok,ne,adj,no⟩ := miss z hz
+  exact no (law _ _ ok _ hin ne adj)
+
+theorem Walk.two_lows (p : Walk G A L x) {w : V} (test : p.trial w x)
+    (out : w ∉ A) (few : degIn G A w ≤ 3) (col : ColOn G A 4) : 2 ≤ L.card := by
+  classical
+  obtain ⟨W,T,K,r,here,cap,law⟩ := p.first
+  apply le_trans _ (card_le_card (show (A ∩ T) ∩ L ⊆ L from inter_subset_right))
+  exact r.two_cuts col out (here w test) (fun v h => law w x test v (mem_inter.mp h).2
+    (fun e => out (e ▸ (mem_inter.mp h).1))) few (cap w)
 
 namespace Return
 variable (r : Return G K A T W L x)
