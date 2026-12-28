@@ -1,10 +1,27 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/8b8b0bae9606a8d82d1bc3dad7942f0b0f4d9ed2/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/ca5aa91cdb57abc7b0633f818f9299831f644661/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Eliminating one rainbow
+
+[The first-visit count](https://github.com/brianrabern/bkdb/blob/ca5aa91cdb57abc7b0633f818f9299831f644661/docs/RAINBOW.md)
+gives an all-orders repair test for fully occupied four-cliques.
+Choose a missing color at each nonrainbow row. If at most one clique
+has six identical entries on three ports, we can remove the rainbow
+with at most one rainbow and two exceptional rows per switch.
+[Through nine cliques](https://github.com/brianrabern/bkdb/blob/ca5aa91cdb57abc7b0633f818f9299831f644661/proofs/bk9-core/RainbowCount.lean)
+this is always possible, without any test on the initial colors.
+
+At every order, failure forces two disjoint six-row sets in a reachable
+state with the same rainbow. Each has five individually forced rows.
+Lean checks [the local transfer](https://github.com/brianrabern/bkdb/blob/ca5aa91cdb57abc7b0633f818f9299831f644661/proofs/bk9-core/RainbowDoor.lean),
+[the first visits](https://github.com/brianrabern/bkdb/blob/ca5aa91cdb57abc7b0633f818f9299831f644661/proofs/bk9-core/RainbowSearch.lean)
+and [simultaneous rigidity](https://github.com/brianrabern/bkdb/blob/ca5aa91cdb57abc7b0633f818f9299831f644661/proofs/bk9-core/RainbowWall.lean).
+The general single-rainbow problem remains open.
 
 ### Simultaneous blanks
 
