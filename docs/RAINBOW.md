@@ -7,6 +7,10 @@ occupied case. Each low row reads one port in each of four distinct
 four-cliques. Each port is read twice, and a clique has eight distinct
 rows.
 
+[Counting the supports of vetoes](VETO.md) improves the bound below
+to 28 cliques and gives a repair at every order in incidence girth
+greater than 36.
+
 **Results.** Choose a missing color for each nonrainbow row. Leave
 the rainbow blank. Call a clique a *wall* if three of its ports
 have all six entries the same color.
@@ -226,7 +230,6 @@ leaves-first schedule using two and six switches respectively, from
 either side. The [one-blank theorem for the paired layers](WIDTH.md#why-the-old-layers-need-only-one-blank)
 uses preparatory recolorings.
 
-What remains is to change a forced row after preparing one of its
-three outside cliques. The five forced rows are forced in a single
-state. We have not proved that their constraints persist throughout
-the reachable component, or that such persistence is impossible.
+[Following the vetoes](VETO.md#what-happens-when-a-chain-crosses-itself)
+leads to rows that can change. It remains to carry a change back to
+a panel when an earlier veto loses one of its supports.

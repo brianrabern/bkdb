@@ -121,8 +121,10 @@ noncomputable def pay (f : Board) (a : C) :=
 
 /-- Each mobile port pays one distinct exit unless it has a double.
 Two equal doubles block access to all four of their slots. -/
-theorem toll (ok : Legal f π) (fixed : ¬ Mobile f i) :
-    #(openSlots f) ≤ 4 * #(pay f (π i)) + (if Wall f then 2 else 0) := by
+theorem exitCount (ok : Legal f π) (fixed : ¬ Mobile f i) :
+    (#(openSlots f) ≤ 4 * #(pay f (π i)) + (if Wall f then 2 else 0)) ∧
+    (¬Wall f → 1 ≤ #(pay f (π i))) ∧
+    (∀ j, j ≠ i → ¬Mobile f j → 2 ≤ #(pay f (π i))) := by
   obtain ⟨W,size,cl,move⟩ := Fork.mobile (choices f π) (diag ok) (wide ok)
   have mobile (k) (m : k ∈ W) : Mobile f k := by
     obtain ⟨σ,inj,fit,ne⟩ := move k m
@@ -151,7 +153,7 @@ theorem toll (ok : Legal f π) (fixed : ¬ Mobile f i) :
     unfold D; omega
   have full : #(openSlots f) ≤ 8 := by simpa [Slot,C] using card_le_univ (openSlots f)
   by_cases empty : #D = 0
-  · omega
+  · exact ⟨by omega,fun _ => by omega,fun _ _ _ => by omega⟩
   obtain ⟨k,m⟩ := card_pos.mp (Nat.pos_of_ne_zero empty)
   have all (j) (ne : j ≠ i) : j ∈ W := by
     by_contra n
@@ -159,6 +161,13 @@ theorem toll (ok : Legal f π) (fixed : ¬ Mobile f i) :
     exact ne (ok.1 (Option.some.inj (h.symm.trans ((mem_filter.mp m).2 b))))
   have eq : W = univ.erase i := by ext; simp only [mem_erase,mem_univ,and_true]; grind
   have three : #W = 3 := by rw [eq]; simp [C]
+  refine ⟨?_,?_,fun j n fxd => (fxd (mobile j (all j n))).elim⟩
+  rotate_left
+  ·
+    intro no
+    by_contra! few
+    have same := eq_of_subset_of_card_le (show D ⊆ W from filter_subset _ _) (by omega)
+    exact no ⟨i,π i,fun j ne => (mem_filter.mp (same.symm ▸ all j ne : j ∈ D)).2⟩
   by_cases small : #D < 2
   · omega
   have dis : Disjoint (openSlots f) (D ×ˢ (univ : Finset Bool)) := by
@@ -176,5 +185,9 @@ theorem toll (ok : Legal f π) (fixed : ¬ Mobile f i) :
     rw [ite_eq_left wall]
     omega
   omega
+
+theorem toll (ok : Legal f π) (fixed : ¬ Mobile f i) :
+    #(openSlots f) ≤ 4 * #(pay f (π i)) + (if Wall f then 2 else 0) :=
+  (exitCount ok fixed).1
 
 end Reopen.Door

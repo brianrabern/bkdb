@@ -4,16 +4,17 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
-**One rainbow.** [The first-visit count](RAINBOW.md) proves that
-a single rainbow can always be removed through nine four-cliques,
-with at most one rainbow and two exceptional rows per switch.
-At every order a trap requires two disjoint six-row panels with
-five forced rows apiece in a reachable state. Lean checks
-[the transfer](../proofs/bk9-core/RainbowDoor.lean),
-[the exit count](../proofs/bk9-core/RainbowSearch.lean),
-[simultaneous rigidity](../proofs/bk9-core/RainbowWall.lean)
-and [the fixed contacts](../proofs/bk9-core/RainbowCount.lean).
-The unrestricted single-rainbow problem remains open.
+**One rainbow.** [Counting the rows that support vetoes](VETO.md)
+gives a repair through **28 four-cliques** and at every order if the
+row–clique incidence graph has no cycle of length at most 36. We use
+the fully occupied case and keep at most one rainbow and two exceptional
+rows per switch. [The first-visit argument](RAINBOW.md) forces two
+disjoint wall panels in a trap. Chains from those panels reach at
+least six rows that can each be recolored. Lean checks
+[the bound](../proofs/bk9-core/VetoCount.lean),
+[the short return](../proofs/bk9-core/VetoTrail.lean)
+and [what breaks on a shortest chain](../proofs/bk9-core/VetoChange.lean).
+The general single-rainbow problem remains open.
 
 **Simultaneous blanks.** [How many branches must stay open?](WIDTH.md)
 gives an [exact unrestricted test](../proofs/bk9-core/JointWidth.lean)

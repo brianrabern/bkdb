@@ -48,10 +48,10 @@ theorem overlap (S : Simple B) (q : Q) (i j : C) (x z : W) :
 
 /-- In a panel with at most one exception all six rows can be
 individually changed to any color at this clique. -/
-theorem relax (S : Simple B) (live : Live B f) (m : x ∈ panel B q i)
+theorem relaxAt (S : Simple B) (live : ∃ π, Legal (view B f q) π) (m : x ∈ panel B q i)
     (almost : ∀ w ∈ panel B q i, w ≠ z → f w = some a)
     (chg : Change f g x) : ∃ π, Legal (view B g q) π := by
-  obtain ⟨π,ok⟩ := live q
+  obtain ⟨π,ok⟩ := live
   obtain ⟨s,t,rfl⟩ := mem_image.mp m
   have si := (mem_erase.mp (mem_product.mp t).1).1
   have mate (k : C) : ∃ b, B q (k,b) ≠ z := by
@@ -108,6 +108,11 @@ theorem relax (S : Simple B) (live : Live B f) (m : x ∈ panel B q i)
       ((almost _ (mem_image.mpr ⟨v,by simp [vk,ki],rfl⟩) ne).symm.trans eq))
   rw [Equiv.swap_apply_of_ne_of_ne vs vk]
   exact ok.2 v
+
+theorem relax (S : Simple B) (live : Live B f) (m : x ∈ panel B q i)
+    (almost : ∀ w ∈ panel B q i, w ≠ z → f w = some a)
+    (chg : Change f g x) : ∃ π, Legal (view B g q) π :=
+  relaxAt S (live q) m almost chg
 
 theorem creates (chg : Change f g x) (new : Wall (view B g q)) (old : ¬Wall (view B f q)) :
     ∃ i a, Near B f q i a x ∧ Solid B g q i a ∧ g x = some a := by
