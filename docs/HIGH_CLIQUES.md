@@ -1,10 +1,22 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/35c3f58f49d010248d0d6061c536e5289f55c89d/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/87c19c704dab18de05a51792baaec6ec97fb5a2b/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### One agreement for two
+
+[The trade and its limits](https://github.com/brianrabern/bkdb/blob/87c19c704dab18de05a51792baaec6ec97fb5a2b/docs/REOPEN.md)
+give an exchange when an agreeing row supports unique vetoes at two
+cliques on one side and lies on no 4- or 6-cycle of the remaining
+incidence graph. At girth at least eight the guaranteed number of
+agreements improves to $(n-4)/4$. For prescribed repairs in general,
+settling even one disagreement can require changing arbitrarily many
+previously agreed values. Lean checks [the trade and count](https://github.com/brianrabern/bkdb/blob/87c19c704dab18de05a51792baaec6ec97fb5a2b/proofs/bk9-core/Trade.lean),
+[the induction](https://github.com/brianrabern/bkdb/blob/87c19c704dab18de05a51792baaec6ec97fb5a2b/proofs/bk9-core/Layer.lean)
+and [the fully occupied examples](https://github.com/brianrabern/bkdb/blob/87c19c704dab18de05a51792baaec6ec97fb5a2b/proofs/bk9-core/CloseLayer.lean).
 
 ### Persistent walks
 
