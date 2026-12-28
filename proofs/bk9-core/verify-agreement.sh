@@ -30,7 +30,8 @@ for f in AgreementFrame AgreementPeel AgreementOre AgreementTest AgreementBounda
     AgreementStart AgreementCutEdge AgreementEdgeRows AgreementBalanced AgreementEdgeResult AgreementNeighbour \
     AgreementShared AgreementDiagonal AgreementRecombine AgreementOneColour AgreementCover AgreementBudget \
     AgreementCommonColour AgreementUnique AgreementObstruction \
-    AgreementTileGlue AgreementWholeBlocks AgreementTileTest AgreementIsolated AgreementTileCover; do
+    AgreementTileGlue AgreementWholeBlocks AgreementTileTest AgreementIsolated AgreementTileCover \
+    AgreementFrozen AgreementRequests AgreementPeers AgreementForkSide AgreementUniform AgreementCyclePacking; do
   echo "$f"
   lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
 done
@@ -47,6 +48,7 @@ import AgreementExhaust
 import AgreementCenter
 import AgreementTwoLow
 import AgreementTileCover
+import AgreementCyclePacking
 open BK9.V3.Agreement
 #print Frame
 #print Smaller
@@ -356,5 +358,35 @@ open BK9.V3.Agreement
 #print axioms Least.tileObstruction
 #check of_no_tile_cover
 #print axioms of_no_tile_cover
+#check freeze
+#print axioms freeze
+#check Frozen.occupied
+#print axioms Frozen.occupied
+#check Frozen.clash
+#print axioms Frozen.clash
+#check Duo.pin
+#print axioms Duo.pin
+#check Duo.side
+#print axioms Duo.side
+#check Duo.shared
+#print axioms Duo.shared
+#check Least.noSplitPeer
+#print axioms Least.noSplitPeer
+#check Duo.requirePeer
+#print axioms Duo.requirePeer
+#check Duo.forceEnd
+#print axioms Duo.forceEnd
+#check Least.forkSide
+#print axioms Least.forkSide
+#check Frozen.universal
+#print axioms Frozen.universal
+#check Least.uniformCycle
+#print axioms Least.uniformCycle
+#check Least.withCycles
+#print axioms Least.withCycles
+#check Least.threeOfFour
+#print axioms Least.threeOfFour
+#check Least.endWithCycles
+#print axioms Least.endWithCycles
 LEAN
 lean -DwarningAsError=true "$work/Audit.lean"

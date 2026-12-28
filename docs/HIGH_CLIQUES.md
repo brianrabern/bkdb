@@ -1,5 +1,15 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**[The fourth place and the third component](MIXED_LEAF.md).**
+A least counterexample has at least three low components, and a low
+with at least three high neighbors in at least two high cliques.
+The argument works at every order. Putting a path end into a high
+triangle lets the [triple selection](../proofs/bk9-core/AgreementCyclePacking.lean)
+serve arbitrarily many cycles. With two low components, a mixed leaf
+then forces [contacts at the other members of a high clique](../proofs/bk9-core/AgreementPeers.lean).
+The deductions are written out on paper with the main exchange lemmas
+checked in Lean. The case of three or more components remains open.
+
 **[Conjecture 12.1, a contradiction proof with the open step marked](CONJECTURE_12_1.md).**
 A low component blocks a coloring precisely when each color separately
 passes a test on its contacts and whole blocks. This gives an

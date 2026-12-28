@@ -3,7 +3,10 @@
 **Status.** The argument below reduces the conjecture to a covering
 problem on the high cliques. Step 7 is open. The one-color test, the
 reduction, and the exclusion of two low components when one is a
-singleton are theorems in Lean.
+singleton are theorems in Lean. The [fourth-place argument](MIXED_LEAF.md)
+now rules out **all** two-component cases on paper and forces a mixed
+vertex with at least three high neighbors. Its exchange and coloring
+lemmas are in Lean. The assembly remains on paper.
 
 [Conjecture in the manuscript](../proofs/book/manuscript/paper.tex#L1813) ·
 [Formal reduction](../proofs/bk9-core/AgreementTileCover.lean) ·
@@ -68,12 +71,20 @@ one member of it. Then $G$ is 5-Ore.
    there are at least $r$ low components. If a low is isolated in
    $G[L]$, there are at least three low components. Proofs follow.
 
+   **Further restriction.** [The fourth place and the third component](MIXED_LEAF.md)
+   gives at least three low components. Some vertex as in Step 2
+   has neighbors in different high cliques. The key move is to
+   put a pure leaf into the fourth place of a high triangle,
+   freeing a repetition at the next vertex.
+
 7. **Open.** Rule out this irredundant cover. In concrete terms, assign
    the four colors injectively on each high clique so that **each**
    low component fails the test on **at least one** class. Different
    components may fail on different classes. The precise sufficient
    exclusion statement in Lean is the nonexistence of
    [`TileObstruction`](../proofs/bk9-core/AgreementTileCover.lean).
+   This Lean target still includes two-component configurations
+   and does not assume the stronger paper restrictions.
    That statement uses only the graph, its paths and degrees, the
    specified structural restrictions including the singleton
    exclusion, and the whole-block tests.

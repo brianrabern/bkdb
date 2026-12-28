@@ -3,7 +3,9 @@
 This is a paper deduction from the
 [whole-block test](CONJECTURE_12_1.md) and the
 [single-contact lemma](../proofs/bk9-core/AgreementSignal.lean).
-The deduction on this page has not been separately formalized.
+The [continuation](MIXED_LEAF.md) now rules out two components.
+It uses the same protection argument and formalizes the needed
+exchange lemmas in [Lean](../proofs/bk9-core/AgreementPeers.lean).
 
 Pad each high clique to four places with empty slots, distinguished
 from one another. A transversal chooses a place in each clique. Four
