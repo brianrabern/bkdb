@@ -16,9 +16,8 @@ variable {A B L U : Finset V} {a c : V} {F : SimpleGraph V} [DecidableRel F.Adj]
 theorem nonOre_shape (m : Reverse.Minimum G) (sel : P.Selected G r K)
     (cur : (P.chosen G r).current K s) (j : Witness G (s b) J W)
     (non : ¬ FiveOreOn J W) : Nonempty (P.LocalShape G s b J W) := by
-  obtain ⟨F,dec,f⟩ := original_strip j.critical (capJ m cur j)
-  exact suppression_census m sel cur j non f
-    (SparseLows.fork f.critical (mt f.liftOre non) (fun _ hv => (f.top_iff.mp hv).2))
+  exact direct_census m sel cur j non
+    (SparseLows.fork j.critical non (fun _ hv => (top_high m cur j hv).2))
 
 end ThreeEdges.Support.Policy
 

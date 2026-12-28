@@ -1,7 +1,7 @@
 import Reserved
 import Qualification
 
-/-! # Every row with two surviving highs is reserved or has a persistent domain -/
+/-! # Every row with two highs is reserved or has a persistent domain -/
 
 namespace ThreeEdges.Support.Policy
 open Finset SimpleGraph BK9 BK9.V3.Partition
@@ -51,7 +51,7 @@ theorem Selected.classify (sel : P.Selected G r K) (m : Reverse.Minimum G)
     (cur : (P.chosen G r).current K s) (j : Witness G (s b) J W)
     (xs : x ∈ R) (row : Row G (s b) R x)
     (hu : u ∈ R) (hv : v ∈ R) (ne : u ≠ v)
-    (su : Surviving J W u) (sv : Surviving J W v) :
+    (su : HighAt J W u) (sv : HighAt J W v) :
     P.Reserved G s b J W R ∨ ∃ T, P.Ready G r K s b R (carrier G (anchors G (s (!b)) x)) T := by
   classical
   let Q := anchors G (s (!b)) x
@@ -96,15 +96,15 @@ noncomputable def releaseGroup (G : SimpleGraph V) [DecidableRel G.Adj] (X : Fin
 
 theorem Selected.group_cases (sel : P.Selected G r K) (m : Reverse.Minimum G)
     (cur : (P.chosen G r).current K s) (j : Witness G (s b) J W)
-    (sx : Surviving J W x) (sy : Surviving J W y) (xy : J.Adj x y) :
+    (sx : HighAt J W x) (sy : HighAt J W y) (xy : J.Adj x y) :
     let R := releaseGroup G (s b) x
     R ⊆ W ∧ (P.Reserved G s b J W R ∨
       ∃ T, P.Ready G r K s b R (carrier G (anchors G (s (!b)) x)) T) := by
   classical
   intro R
   have p := (cur.1.1.1 b).1
-  have ax := j.saturated p (m.degree_le _) sx.1 sx.2.1
-  have ay := j.saturated p (m.degree_le _) sy.1 sy.2.1
+  have ax := j.saturated p (m.degree_le _) sx.1 sx.2.ge
+  have ay := j.saturated p (m.degree_le _) sy.1 sy.2.ge
   have hx : x ∈ R := mem_filter.mpr ⟨j.sub sx.1,⟨j.sub sx.1,ax.1⟩,.inl rfl⟩
   have hy : y ∈ R := mem_filter.mpr ⟨j.sub sy.1,⟨j.sub sy.1,ay.1⟩,.inr (j.edges xy)⟩
   have row : Row G (s b) R x := fun _ h => (mem_filter.mp h).2

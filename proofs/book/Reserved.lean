@@ -1,3 +1,4 @@
+import HighSquares
 import PairedRow
 import Interior
 
@@ -88,19 +89,19 @@ def Surviving (J : SimpleGraph V) [DecidableRel J.Adj] (W : Finset V) (x : V) :=
 
 def Reserved (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj] (s : Sides V) (b : Bool)
     (J : SimpleGraph V) [DecidableRel J.Adj] (W R : Finset V) :=
-  ∃ x y, R = {x,y} ∧ x ≠ y ∧ ¬ P.Movable G s b x ∧ Surviving J W x ∧ Surviving J W y ∧
+  ∃ x y, R = {x,y} ∧ x ≠ y ∧ ¬ P.Movable G s b x ∧ HighAt J W x ∧ HighAt J W y ∧
     let Q := anchors G (s (!b)) x
     G.IsNClique 6 (carrier G Q) ∧ (∃ w ∈ Q, Twins G x w) ∧
     ∃ T, J.IsNClique 3 T ∧ Disjoint T (carrier G Q) ∧ T ⊆ fixed G s b ∧
       ∀ v ∈ T, v ∈ W ∧ J.Adj x v ∧ degIn J W v = 4 ∧
-        anchors J W v = anchors G W v ∧ ¬ Interior J W v
+        anchors J W v = anchors G W v
 
 theorem Selected.reserve (sel : P.Selected G r K) (m : Reverse.Minimum G)
     (cur : (P.chosen G r).current K s) (j : Witness G (s b) J W)
     (xs : x ∈ R) (row : Row G (s b) R x)
     (small : ¬ Large G x) (off : ¬ P.clear G s b x)
     (hu : u ∈ R) (hv : v ∈ R) (ne : u ≠ v)
-    (su : Surviving J W u) (sv : Surviving J W v) : P.Reserved G s b J W R := by
+    (su : HighAt J W u) (sv : HighAt J W v) : P.Reserved G s b J W R := by
   have mate : ∃ y ∈ R, y ≠ x := by
     by_cases e : u = x
     · exact ⟨v,hv,e ▸ ne.symm⟩
@@ -114,7 +115,7 @@ theorem Selected.reserve (sel : P.Selected G r K) (m : Reverse.Minimum G)
     simp only [mem_insert,mem_singleton]
     exact ⟨fun h => (row _ h).2.imp_right (only _ (row _ h).1),
       fun h => h.elim (fun e => e.symm ▸ xs) (fun e => e.symm ▸ hy)⟩
-  have both : Surviving J W x ∧ Surviving J W y := by
+  have both : HighAt J W x ∧ HighAt J W y := by
     rw [pair] at hu hv
     simp only [mem_insert,mem_singleton] at hu hv
     rcases hu with rfl | rfl <;> rcases hv with rfl | rfl <;> first | contradiction | exact ⟨su,sv⟩ | exact ⟨sv,su⟩
@@ -122,7 +123,7 @@ theorem Selected.reserve (sel : P.Selected G r K) (m : Reverse.Minimum G)
   refine ⟨x,y,pair,xy.ne,(fun h => h.elim off small),sx,sy,six,⟨w,wq,twins⟩,A.erase x,?_,?_,f,?_⟩
   all_goals
     have p := (cur.1.1.1 b).1
-    have sat := (j.saturated p (m.degree_le _) sx.1 sx.2.1).2.2.1
+    have sat := (j.saturated p (m.degree_le _) sx.1 sx.2.ge).2.2.1
     have contact (z) (h : z ∈ A.erase x) : z ∈ W ∧ J.Adj x z :=
       mem_anchors.mp (sat.ge (mem_anchors.mpr ⟨a.sub (mem_of_mem_erase h),
         a.four.isClique xa (mem_of_mem_erase h) (mem_erase.mp h).1.symm⟩))
@@ -141,8 +142,7 @@ theorem Selected.reserve (sel : P.Selected G r K) (m : Reverse.Minimum G)
   intro z hz
   obtain ⟨zw,e⟩ := contact z hz
   obtain ⟨low,all⟩ := fixed_low m cur.1.1.1 j zw (f hz)
-  have cap (t) (tw : t ∈ W) := (card_le_card (j.anchors_le t)).trans (j.upper p (m.degree_le _) tw)
-  exact ⟨zw,e,low,all,(survives j.critical cap sx.1 sx.2.1 sx.2.2).2 z e⟩
+  exact ⟨zw,e,low,all⟩
 
 #print axioms Selected.twin
 #print axioms Selected.reserve

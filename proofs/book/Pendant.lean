@@ -12,9 +12,6 @@ variable {J : SimpleGraph V} [DecidableRel J.Adj] {W X Y C T : Finset V}
     {K : Holds V} {u v : V}
 
 
-open Relation
-variable {t : Sides V}
-
 /-- The tree is a component after deleting v. Its only contact with v
 is z. We only need attachments at fixed vertices. -/
 def Pendant (G : SimpleGraph V) [DecidableRel G.Adj] (s : Sides V)
@@ -50,71 +47,28 @@ theorem pendant_of_missed (m : Reverse.Minimum G) (c : Complete G s)
   unfold degIn at lo
   exact (mem_filter.mp f).2 ⟨j.sub vw,le_antisymm (p.saving (j.sub vw)) (by omega)⟩
 
-theorem Pendant.absent (h : Pendant G s b v z) (m : Reverse.Minimum G)
-    (c : Complete G s) (j : Witness G (s b) J W) : z ∉ W := by
-  obtain ⟨_,_,C,hc,zc,_⟩ := h
-  intro zw
-  obtain ⟨sub,tree,cl⟩ := mem_counted.mp hc
-  by_cases vw : v ∈ W
-  · exact Finset.disjoint_left.mp (j.remainder (c b).1 (m.degree_le _) vw hc) zc
-      (mem_erase.mpr ⟨(mem_erase.mp (sub zc)).1,zw⟩)
-  have inc := conn_in_closed j.critical.two_connected.1 j.edges
-    (show W ⊆ (s b).erase v from fun _ k => mem_erase.mpr ⟨fun e => vw (e ▸ k),j.sub k⟩)
-    cl (not_disjoint_iff.mpr ⟨z,zc,zw⟩)
-  have sparse := (tree.sparse inc ⟨z,zw⟩).1
-  have lo := sum_le_sum (s := W) (fun _ h => j.lower h)
-  rw [sum_const,smul_eq_mul] at lo
-  unfold incidences at sparse
+/-- A fixed triangle meets a witness in all or none of its vertices.
+A missed vertex and the third vertex would give two contacts. -/
+theorem fixed_triangle (m : Reverse.Minimum G) (c : Complete G s)
+    (j : Witness G (s b) J W) (tri : G.IsNClique 3 T) (f : T ⊆ fixed G s b)
+    (vt : v ∈ T) (zt : z ∈ T) (vw : v ∈ W) : z ∈ W := by
+  classical
+  by_contra out
+  have ne : v ≠ z := fun e => out (e ▸ vw)
+  obtain ⟨_,_,C,hc,zc,only⟩ := pendant_of_missed m c j vw (f vt)
+    (mem_filter.mp (f zt)).1 (tri.1 vt zt ne) out
+  have sub : T ⊆ {v,z} := by
+    intro u ut
+    by_cases uv : u = v
+    · simp [uv]
+    by_cases uz : u = z
+    · simp [uz]
+    have uc := (mem_counted.mp hc).2.2 z zc u
+      (mem_erase.mpr ⟨uv,(mem_filter.mp (f ut)).1⟩) (tri.1 zt ut (Ne.symm uz))
+    exact (uz (only u uc (tri.1 vt ut (Ne.symm uv)))).elim
+  have le := card_le_card sub
+  rw [tri.2,card_pair ne] at le
   omega
 
-/-- A new attachment would trap the departing witness minus x and v.
-That connected remainder contains the mate, which still releases. -/
-theorem Pendant.before (m : Reverse.Minimum G) (sel : P.Selected G r K)
-    (move : P.Move G r K b s t) (h : Pendant G t b v z) : Pendant G s b v z := by
-  classical
-  have old := fixed_sub m sel (.single move) h.1
-  obtain ⟨J,dec,W,x,w,d,rfl,next⟩ := move
-  obtain ⟨fv,edge,C,hc,zc,only⟩ := h
-  obtain ⟨sub,tree,cl⟩ := mem_counted.mp hc
-  have vf := mem_filter.mp fv
-  have no (u) (uc : u ∈ C) (ru : Release G (exchange s b x w b) u) : False := by
-    obtain ⟨a,ac,va,diff⟩ := double_contact m (next.1.1.1 b).1 vf.1 ru hc uc z
-    exact diff (only a ac va)
-  have common : C ⊆ ((s b).erase x).erase v := by
-    intro u uc
-    obtain ⟨uv,k⟩ := mem_erase.mp (sub uc)
-    simp only [exchange,↓reduceIte] at k
-    exact mem_erase.mpr ⟨uv,(mem_insert.mp k).resolve_left
-      (fun e => no w (e ▸ uc) (d.enters m next).1)⟩
-  have shut : Closed G (((s b).erase x).erase v) C := by
-    intro u hu a ha
-    apply cl _ hu
-    simp only [exchange,↓reduceIte]
-    exact mem_erase.mpr ⟨(mem_erase.mp ha).1,mem_insert_of_mem (mem_of_mem_erase ha)⟩
-  have low := (mem_filter.mp old).2
-  have j := d.witness
-  have conn : ConnOn J ((W.erase x).erase v) := by
-    by_cases vw : v ∈ W
-    · exact low_connected m (d.cur.1.1.1 b).1 j d.mem vw (fun e => low (e.symm ▸ d.source m)) low
-    rw [erase_eq_of_notMem (fun k => vw (mem_of_mem_erase k))]
-    exact j.critical.two_connected.2 x d.mem
-  refine ⟨old,edge,C,mem_counted.mpr ⟨common.trans (erase_subset_erase _ (erase_subset ..)),tree,?_⟩,
-    zc,only⟩
-  intro u uc a ha ua
-  by_cases eq : a = x
-  · subst a
-    obtain ⟨uv,k⟩ := mem_erase.mp (common uc)
-    have uw := (d.all_contacts m (mem_of_mem_erase k) ua.symm).1
-    have inc := conn_in_closed conn j.edges (erase_subset_erase _ (erase_subset_erase _ j.sub))
-      shut (not_disjoint_iff.mpr ⟨u,uc,mem_erase.mpr ⟨uv,mem_erase.mpr ⟨(mem_erase.mp k).1,uw⟩⟩⟩)
-    obtain ⟨y,ry,xy⟩ := d.mate
-    have yw := (d.all_contacts m ry.1 xy).1
-    have yc := inc (mem_erase.mpr ⟨fun e => low (e ▸ ry),mem_erase.mpr ⟨xy.ne.symm,yw⟩⟩)
-    exact (no y yc (d.persists m sel next ry xy.ne.symm)).elim
-  exact shut u uc a (mem_erase.mpr ⟨(mem_erase.mp ha).1,
-    mem_erase.mpr ⟨eq,mem_of_mem_erase ha⟩⟩) ua
-
-#print axioms pendant_of_missed
-#print axioms Pendant.absent
-#print axioms Pendant.before
+#print axioms fixed_triangle
 end ThreeEdges.Support.Policy

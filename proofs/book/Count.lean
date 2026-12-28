@@ -35,7 +35,7 @@ def group := C.high ∪ C.independent
 def designated := (C.vertices \ C.low) \ C.group
 def available := C.low \ C.overlap
 
-/-- The incidence hypotheses concern the suppressed graph. In particular
+/-- The incidence hypotheses concern the original witness. In particular
 the two contacts already used at a double low exclude an edge to I. -/
 structure Shape (G : SimpleGraph V) [DecidableRel G.Adj] : Prop where
   critical : CriticalOn G C.vertices
@@ -63,9 +63,12 @@ structure Shape (G : SimpleGraph V) [DecidableRel G.Adj] : Prop where
   triple : C.high.card = 3 → ∀ x ∈ C.high,
     (∀ y ∈ C.independent, ¬ G.Adj x y) ∧ 3 ≤ degIn G C.low x
 
-def Separate (G : SimpleGraph V) :=
+def Thin (G : SimpleGraph V) [DecidableRel G.Adj] (y : V) :=
+  degIn G (C.vertices \ C.low) y ≤ 1
+
+def Separate (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   ∀ x ∈ C.high, ∀ y ∈ C.high, x ≠ y →
-    ∀ v ∈ C.pick x, ∀ w ∈ C.pick y, v ≠ w ∧ ¬ G.Adj v w
+    ∀ v ∈ C.pick x, ∀ w ∈ C.pick y, C.Thin G v ∨ C.Thin G w ∨ (v ≠ w ∧ ∀ T ∈ C.single, v ∈ T → w ∉ T)
 
 variable {C} (h : C.Shape G) (sep : C.Separate G)
 include h
@@ -158,14 +161,36 @@ theorem cover_sub : C.covered ⊆ C.low := by
     obtain ⟨T,ht,m⟩ := mem_biUnion.mp hv
     exact (h.triangles T (mem_union_right _ ht)).1 m
 
+omit h in
+private theorem single_contact {x y z : V} (t : C.Thin G z)
+    (a : x ∈ C.vertices \ C.low) (b : y ∈ C.vertices \ C.low)
+    (e : G.Adj x z) (f : G.Adj y z) : x = y :=
+  card_le_one.mp t x (mem_anchors.mpr ⟨a,e.symm⟩) y (mem_anchors.mpr ⟨b,f.symm⟩)
+
+private theorem mark_misses {y x : V} (t : C.Thin G y) (a : x ∈ C.group)
+    (e : G.Adj x y) : y ∉ C.once ∪ C.twice := by
+  intro inT
+  have pos : 0 < degIn G C.designated y := by
+    rcases mem_union.mp inT with l|r
+    · exact h.first _ l
+    exact lt_of_lt_of_le (by decide : 0 < 2) (h.second _ r)
+  obtain ⟨v,hv⟩ := card_pos.mp pos
+  obtain ⟨m,edge⟩ := mem_anchors.mp hv
+  have eq := single_contact t ((union_subset h.active h.base) a) (mem_sdiff.mp m).1 e edge.symm
+  exact (mem_sdiff.mp m).2 (eq ▸ a)
+
 include sep in
 private theorem owner {T : Finset V} (ht : T ∈ C.single)
     {x y : V} (hx : x ∈ C.high) (hy : y ∈ C.high)
     {v w : V} (hv : v ∈ C.pick x) (hw : w ∈ C.pick y) (vt : v ∈ T) (wt : w ∈ T) :
     x = y := by
   by_contra ne
-  obtain ⟨diff,no⟩ := sep x hx y hy ne v hv w hw
-  exact no ((h.triangles T (mem_union_left _ ht)).2.2 vt wt diff)
+  rcases sep x hx y hy ne v hv w hw with t|t|⟨_,no⟩
+  · exact mark_misses h t (mem_union_left _ hx) (h.sees _ hx _ hv)
+      (mem_union_left _ (mem_biUnion.mpr ⟨T,ht,vt⟩))
+  · exact mark_misses h t (mem_union_left _ hy) (h.sees _ hy _ hw)
+      (mem_union_left _ (mem_biUnion.mpr ⟨T,ht,wt⟩))
+  exact no T ht vt wt
 
 include sep in
 theorem accounting :
@@ -174,7 +199,11 @@ theorem accounting :
     C.overlap.card ≤ 2 * C.pairs := by
   have dis : (C.high : Set V).PairwiseDisjoint C.pick := by
     intro x hx y hy ne
-    exact disjoint_left.mpr fun v hv hw => (sep x hx y hy ne v hv v hw).1 rfl
+    refine disjoint_left.mpr fun v hv hw => ?_
+    rcases sep x hx y hy ne v hv v hw with t|t|diff
+    · exact ne (single_contact t (h.active hx) (h.active hy) (h.sees _ hx _ hv) (h.sees _ hy _ hw))
+    · exact ne (single_contact t (h.active hx) (h.active hy) (h.sees _ hx _ hv) (h.sees _ hy _ hw))
+    exact diff.1 rfl
   have a : C.chosen.card = C.high.card * 2 := by
     rw [chosen,card_biUnion dis,sum_congr rfl h.two]; simp
   have b : C.once.card = C.single.card * 3 := by
@@ -296,6 +325,60 @@ theorem all_covered [Finite V] : C.low ⊆ C.covered := by
   · have less := kernel h _ h.base h.stable pos
     exact no_uncovered _ _ n 0 _ _ _ large bound count (by omega) (by omega) (by omega)
 
+/- A low with at most one high neighbour cannot be marked twice,
+or be both marked and adjacent to the independent set. Four such
+vertices use up the entire slack of the density bound. -/
+include sep in
+theorem no_four [Finite V] {T : Finset V} (sub : T ⊆ C.low) (size : T.card = 4)
+    (thin : ∀ y ∈ T, C.Thin G y) : False := by
+  have one {y} (yt : y ∈ T) : y ∈ C.available ∧ ∀ x ∈ C.independent, ¬ G.Adj x y := by
+    have t := thin _ yt
+    have cov := all_covered h sep (sub yt)
+    have no : y ∉ C.twice := fun m => by
+      have := (h.second _ m).trans ((degIn_mono (show C.designated ⊆ C.vertices \ C.low
+        from sdiff_subset) _).trans t)
+      omega
+    have marked := (mem_union.mp cov).resolve_right no
+    refine ⟨mem_sdiff.mpr ⟨sub yt,fun m => ?_⟩,?_⟩
+    · obtain ⟨hit,once⟩ := mem_inter.mp ((mem_union.mp m).resolve_right no)
+      obtain ⟨x,hx,e⟩ := mem_biUnion.mp hit
+      exact mark_misses h t (mem_union_left _ hx) (h.sees _ hx _ e) (mem_union_left _ once)
+    intro x hx e
+    have hit := (mem_union.mp marked).resolve_right (fun m =>
+      mark_misses h t (mem_union_right _ hx) e (mem_union_left _ m))
+    obtain ⟨u,hu,a⟩ := mem_biUnion.mp hit
+    exact Finset.disjoint_left.mp h.distinct hu
+      (single_contact t (h.base hx) (h.active hu) e (h.sees _ hu _ a) ▸ hx)
+  obtain ⟨count,bound⟩ := accounting h sep
+  have den := density h
+  have large := h.large
+  obtain ⟨ends,pay⟩ := contacts h
+  have pos : 0 < C.independent.card := by omega
+  let A := C.available \ T
+  have inc := h.critical.crossing_strict
+    (show A ⊆ C.vertices from sdiff_subset.trans (sdiff_subset.trans h.lows))
+    (h.base.trans sdiff_subset) (fun _ hv => h.degree _ (mem_sdiff.mp (mem_sdiff.mp hv).1).1)
+    (fun _ hv => h.other _ (h.base hv)) (.inr h.stable) (by omega)
+  have eq : crossing G A C.independent = crossing G C.low C.independent := by
+    apply sum_congr rfl
+    intro x hx
+    have same := unchanged (G := G) (C := C) (x := x) (fun _ hy e =>
+      Finset.disjoint_left.mp h.distinct (forced h (mem_union_right _ hx) hy e).1 hx)
+    rw [← same]
+    refine le_antisymm (degIn_mono sdiff_subset x) (card_le_card ?_)
+    intro v hv
+    obtain ⟨m,e⟩ := mem_anchors.mp hv
+    exact mem_anchors.mpr ⟨mem_sdiff.mpr ⟨m,fun k => (one k).2 _ hx e⟩,e⟩
+  rw [eq] at inc
+  have sub' : T ⊆ C.available := fun _ k => (one k).1
+  have sz : A.card + 4 = C.available.card := size ▸ card_sdiff_add_card_eq_card sub'
+  have ov : C.overlap ⊆ C.covered :=
+    union_subset_union (inter_subset_left.trans subset_union_left) Subset.rfl
+  have total : C.available.card + C.overlap.card = C.low.card :=
+    card_sdiff_add_card_eq_card (ov.trans (cover_sub h))
+  omega
+
+#print axioms no_four
 #print axioms all_covered
 end Census
 end ThreeEdges

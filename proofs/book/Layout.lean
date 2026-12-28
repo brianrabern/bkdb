@@ -1,4 +1,4 @@
-import FixedClosure
+import Pendant
 import FullRows
 
 /-! # Start the board at any position in the sink -/
@@ -104,7 +104,7 @@ theorem complete (sel : P.Selected G r K) (m : Reverse.Minimum G)
 
 theorem active_key (sel : P.Selected G r K) (m : Reverse.Minimum G)
     (sink : Sink (P.Move G r K b) h.val)
-    (j : Witness G (p.state.val b) J W) (sx : Surviving J W x) (sy : Surviving J W y)
+    (j : Witness G (p.state.val b) J W) (sx : Surviving J W x) (sy : HighAt J W y)
     (xy : J.Adj x y) (no : ¬ P.Reserved G p.state.val b J W (releaseGroup G (p.state.val b) x)) :
     ∃ D ∈ l.keys, x ∈ p.row D ∧ y ∈ p.row D := by
   classical
@@ -114,9 +114,10 @@ theorem active_key (sel : P.Selected G r K) (m : Reverse.Minimum G)
   have rx : Release G (s b) x :=
     ⟨j.sub sx.1,(j.saturated (c.1.1.1 b).1 (m.degree_le _) sx.1 sx.2.1).1⟩
   have ry : Release G (s b) y :=
-    ⟨j.sub sy.1,(j.saturated (c.1.1.1 b).1 (m.degree_le _) sy.1 sy.2.1).1⟩
+    ⟨j.sub sy.1,(j.saturated (c.1.1.1 b).1 (m.degree_le _) sy.1 sy.2.ge).1⟩
   have id : releaseGroup G (s b) x = p.row D := sel.read_group m c rx rfl
-  obtain ⟨T,a⟩ := (sel.group_cases m c j sx sy xy).2.resolve_left no
+  obtain ⟨T,a⟩ := (sel.group_cases m c j ⟨sx.1,le_antisymm ((card_le_card (j.anchors_le x)).trans
+    (j.upper (c.1.1.1 b).1 (m.degree_le _) sx.1)) sx.2.1⟩ sy xy).2.resolve_left no
   refine ⟨D,?_,id.le (mem_filter.mpr ⟨rx.1,rx,.inl rfl⟩),
     id.le (mem_filter.mpr ⟨ry.1,ry,.inr (j.edges xy)⟩)⟩
   rw [← p.complete sel m sink]

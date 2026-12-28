@@ -27,6 +27,8 @@ run_cmd do
   let second := [``ThreeEdges.Holds.avoid, ``ThreeEdges.Support.System.separate,
     ``ThreeEdges.Support.Policy.Layout.Position.complete,
     ``ThreeEdges.separation, ``ThreeEdges.Board.separate,
+    ``ThreeEdges.Support.Policy.fixed_triangle,
+    ``ThreeEdges.Support.Policy.four_marks, ``ThreeEdges.Census.no_four,
     ``ThreeEdges.Census.all_covered, ``ThreeEdges.Support.Policy.no_ore_minimum]
   for (root, required, excluded) in [(``BK9.borodin_kostochka, first, second),
       (``ThreeEdges.book, second, first)] do

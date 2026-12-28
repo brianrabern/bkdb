@@ -4,10 +4,8 @@ import CriticalCut
 /-!
 # Separation by exchanging one high
 
-A position records the membership of each group and the vertex in
-each spare place. The indices of the places are permanent. The local
-rules below concern one witness or one move at a time. There is no
-assumption about the history of a recorded edge.
+One prescribed spare permanently disables the other end of a conflict.
+We count disabled vertices directly. No edge records or paths are needed.
 -/
 
 namespace ThreeEdges
@@ -37,7 +35,7 @@ def Pick (G : SimpleGraph V) (i : I) (x z : V) :=
   z ∈ B.fixed ∧ B.qualifies i z ∧ G.Adj x z
 
 /-- Local hypotheses at a position after the domains have been fixed.
-Active means a surviving high in a nonreserved nonsingleton component. -/
+An active high can move and has a high mate. -/
 structure Rules (G : SimpleGraph V) [DecidableRel G.Adj] : Prop where
   outside : ∀ s a, B.spare s a ∉ B.member s (B.group a)
   few : ∀ s a z, B.qualifies (B.group a) z →
@@ -45,16 +43,12 @@ structure Rules (G : SimpleGraph V) [DecidableRel G.Adj] : Prop where
       (B.member s (B.group a)).card
   trial : ∀ {s j a z}, B.occurs s j → z ∈ B.fixed → z ∈ B.vertices j →
     G.Adj (B.spare s a) z → ∀ u ∈ B.member s (B.group a), G.Adj u z
-  closed : ∀ {s j w}, B.occurs s j → w ∈ B.fixed → w ∈ B.vertices j → B.Full G j w
   high : ∀ {s j i x}, B.occurs s j → B.active j i x →
     x ∈ B.member s i ∧ B.Full G j x
   mate : ∀ {s j i x}, B.occurs s j → B.active j i x →
     ∃ y ∈ B.member s i, y ≠ x ∧ B.Full G j y
   size : ∀ {s j i x}, B.occurs s j → B.active j i x →
     (B.member s i).card = (B.places i).card + 1
-  boundary : ∀ {s j i x}, B.occurs s j → B.active j i x → ∀ u ∈ B.member s i,
-    ∀ w ∈ B.fixed, G.Adj u w → w ∉ B.vertices j →
-    ∀ z ∈ B.fixed, G.Adj u z → z ∉ B.vertices j → w = z
   move : ∀ {s j i x}, B.occurs s j → B.active j i x → ∀ a, B.group a = i →
     ∃ t, B.spare t a = x ∧ (∀ c, c ≠ a → B.spare t c = B.spare s c) ∧
       ∀ k u, u ∈ B.member s k → u ≠ x → u ∈ B.member t k
@@ -78,122 +72,111 @@ theorem excluded {s j a z} (h : B.occurs s j) (hz : B.Pick G (B.group a) (B.spar
   obtain ⟨u,hu,no⟩ := missing r hz
   exact fun inside => no (r.trial h hz.1 inside hz.2.2 u hu)
 
-def Record (B : Board A I S J V) (G : SimpleGraph V) (s : S) (a b : A) (e : V × V) :=
-  e.1 ∈ B.member s (B.group b) ∧ e.2 ∈ B.fixed ∧ G.Adj e.1 e.2 ∧
-  ∃ z, B.Pick G (B.group a) (B.spare s a) z ∧ (z = e.2 ∨ G.Adj z e.2)
-
-include r in
-theorem absent {s j a b e} (h : B.occurs s j) (rec : B.Record G s a b e) :
-    e.2 ∉ B.vertices j := by
-  obtain ⟨_,hw,_,z,hz,eq | adj⟩ := rec
-  · exact eq ▸ excluded r h hz
-  · exact fun hin => excluded r h hz (r.closed h hw hin z hz.1 adj.symm)
-
-/-- We only need different targets to have different recorded edges. -/
-structure Records (B : Board A I S J V) (G : SimpleGraph V) (s : S)
-    (R : Rel A) (f : A → A → V × V) : Prop where
-  ok : ∀ {a b}, R a b → B.Record G s a b (f a b)
-  unique : ∀ {a b c d}, R a b → R c d → f a b = f c d → b = d
-
-def Valid (B : Board A I S J V) (G : SimpleGraph V) (R : Rel A) :=
-  ∃ s f, B.Records G s R f
-
-variable {s : S} {j : J} {R : Rel A} {f : A → A → V × V} {i k : I} {x u z w : V}
-include r
-
-/-- An incoming arrow uses up one group member. Two full members
-are unavailable, and there is just one fewer place than members. -/
-theorem free_place (h : B.occurs s j) (hx : B.active j i x) (d : B.Records G s R f) :
-    ∃ a, B.group a = i ∧ ∀ c, ¬ R c a := by
-  classical
-  obtain ⟨y,hy,ne,fy⟩ := r.mate h hx
-  obtain ⟨mx,fx⟩ := r.high h hx
-  have size := r.size h hx
-  by_contra! all
-  have incoming : ∀ a ∈ B.places i, ∃ c, R c a :=
-    fun a ha => all a (mem_filter.mp ha).2
-  choose! src hs using incoming
-  let edge (a : A) := f (src a) a
-  have info (a) (ha : a ∈ B.places i) :
-      (edge a).1 ∈ B.member s i ∧ (edge a).2 ∈ B.fixed ∧
-      G.Adj (edge a).1 (edge a).2 ∧ (edge a).2 ∉ B.vertices j := by
-    have ticket := d.ok (hs a ha)
-    exact ⟨(mem_filter.mp ha).2 ▸ ticket.1, ticket.2.1, ticket.2.2.1, absent r h ticket⟩
-  have bound : (B.places i).card ≤ (((B.member s i).erase x).erase y).card := by
-    apply card_le_card_of_injOn (fun a => (edge a).1)
-    · intro a ha
-      obtain ⟨mem,fix,adj,out⟩ := info a ha
-      exact mem_erase.mpr ⟨fun e => out (fy _ fix (e ▸ adj)),
-        mem_erase.mpr ⟨fun e => out (fx _ fix (e ▸ adj)),mem⟩⟩
-    · intro a ha b hb eq
-      change (edge a).1 = (edge b).1 at eq
-      obtain ⟨ma,fa,ea,oa⟩ := info a ha
-      obtain ⟨_,fb,eb,ob⟩ := info b hb
-      have same := r.boundary h hx _ ma _ fa ea oa _ fb (eq.symm ▸ eb) ob
-      exact d.unique (hs a ha) (hs b hb) (Prod.ext eq same)
-  have my := mem_erase.mpr ⟨ne,hy⟩
-  have pos := card_pos.mpr ⟨y,my⟩
-  rw [card_erase_of_mem my,card_erase_of_mem mx] at bound
-  rw [card_erase_of_mem mx] at pos
-  omega
-
-/-- Overwrite the arrow out of a. All retained records have their fixed
-endpoint outside the witness. This protects their member and makes the
-new recorded edge fresh, even when the two groups coincide. -/
-theorem overwrite (h : B.occurs s j) (d : B.Records G s R f)
-    (hx : B.active j i x) (hu : B.active j k u) (ne : x ≠ u)
-    (hz : B.Pick G i x z) (hw : B.Pick G k u w) (close : z = w ∨ G.Adj z w)
-    {a b : A} (ha : B.group a = i) (hb : B.group b = k) :
-    Can (B.Valid G) R a b := by
-  classical
-  obtain ⟨t,new,still,keep⟩ := r.move h hx a ha
-  obtain ⟨mem,full⟩ := r.high h hu
-  have inside := full w hw.1 hw.2.2
-  have fresh {c e} (old : R c e) : (f c e).2 ≠ w :=
-    fun eq => absent r h (d.ok old) (eq.symm ▸ inside)
-  intro R' sub
-  let f' (c e : A) := if c = a then (u,w) else f c e
-  refine ⟨t,f',?_,?_⟩
-  · intro c e ce
-    rcases sub c e ce with ⟨rfl,rfl⟩ | ⟨ca,old⟩
-    · simp only [f',ite_eq_left rfl,Record,new,ha,hb]
-      exact ⟨keep _ _ mem ne.symm, hw.1,hw.2.2,z,hz,close⟩
-    · have ticket := d.ok old
-      have stays : (f c e).1 ≠ x := by
-        intro eq
-        exact absent r h ticket ((r.high h hx).2 _ ticket.2.1 (eq ▸ ticket.2.2.1))
-      simp only [f',ite_eq_right ca,Record,still c ca]
-      exact ⟨keep _ _ ticket.1 stays,ticket.2⟩
-  · intro c e m n ce mn eq
-    rcases sub c e ce with ⟨ca,eb⟩ | ⟨ca,old⟩ <;>
-      rcases sub m n mn with ⟨ma,nb⟩ | ⟨ma,prev⟩
-    · exact eb.trans nb.symm
-    · exact (fresh prev (by simpa [f',ca,ma] using congrArg Prod.snd eq.symm)).elim
-    · exact (fresh old (by simpa [f',ca,ma] using congrArg Prod.snd eq)).elim
-    · exact d.unique old prev (by simpa [f',ca,ma] using eq)
+/-- Two contacts are interchangeable for exclusion if every witness
+contains both or neither. This includes equality and fixed triangles. -/
+def Together (B : Board A I S J V) (z w : V) :=
+  ∀ ⦃s j⦄, B.occurs s j → (z ∈ B.vertices j ↔ w ∈ B.vertices j)
 
 def Separated (B : Board A I S J V) (G : SimpleGraph V) (s : S) :=
   ∀ ⦃j i k x u z w⦄, B.occurs s j → B.active j i x → B.active j k u → x ≠ u →
-    B.Pick G i x z → B.Pick G k u w → z ≠ w ∧ ¬ G.Adj z w
+    B.Pick G i x z → B.Pick G k u w → ¬ B.Together z w
 
-/-- One position works simultaneously for every witness, every pair
-of active highs and every qualified choice, including within a group. -/
-theorem separate [Nonempty S] [Nonempty V] : ∃ s, B.Separated G s := by
+/-- A position and the set of spare places we promise to leave alone. -/
+def Keeps (B : Board A I S J V) (p : S × Finset A) (s : S) :=
+  ∀ a ∈ p.2, B.spare s a = B.spare p.1 a
+
+open scoped Classical in
+noncomputable def blocked (B : Board A I S J V) (G : SimpleGraph V)
+    (p : S × Finset A) (i : I) :=
+  (B.member p.1 i).filter fun x =>
+    ∀ t, B.Keeps p t → ∀ j, B.occurs t j → ¬ B.Full G j x
+
+def Respects (B : Board A I S J V) (G : SimpleGraph V) (p : S × Finset A) (s : S) :=
+  B.Keeps p s ∧ ∀ i, B.blocked G p i ⊆ B.member s i
+
+def conflict (B : Board A I S J V) (G : SimpleGraph V) (p : S × Finset A) (i k : I) :=
+  ∃ s j x u z w, B.Respects G p s ∧ B.occurs s j ∧ B.active j i x ∧ B.active j k u ∧
+    x ≠ u ∧ B.Pick G i x z ∧ B.Pick G k u w ∧ B.Together z w
+
+noncomputable def debt (B : Board A I S J V) (G : SimpleGraph V) (p : S × Finset A) (i : I) : ℤ :=
+  ((p.2.filter fun a => B.group a = i).card : ℤ) - (B.blocked G p i).card
+
+omit [Fintype A] [DecidableEq I] [DecidableEq V] [DecidableRel G.Adj] in
+private theorem flip {p i k} (e : B.conflict G p i k) : B.conflict G p k i := by
+  obtain ⟨s,j,x,u,z,w,h,f,a,b,d,c,g,t⟩ := e
+  exact ⟨s,j,u,x,w,z,h,f,b,a,d.symm,g,c,fun _ _ v => (t v).symm⟩
+
+include r in
+private theorem settle {p i k} (e : B.conflict G p i k) (paid : B.debt G p i ≤ 0) :
+    ∃ q, (∀ a b, B.conflict G q a b → B.conflict G p a b) ∧
+      Fintype.card A - q.2.card < Fintype.card A - p.2.card ∧ ∀ c,
+      B.debt G q c ≤ B.debt G p c + (if c = i then 1 else 0) - (if c = k then 1 else 0) := by
   classical
-  let slots := (univ : Finset A).toList
-  have init : B.Valid G (fun _ _ => False) := by
-    obtain ⟨s⟩ := ‹Nonempty S›
-    obtain ⟨v⟩ := ‹Nonempty V›
-    exact ⟨s,fun _ _ => (v,v),fun nope => nope.elim,fun nope => nope.elim⟩
-  obtain ⟨R,⟨s,f,d⟩,done⟩ := separation slots (nodup_toList _) _ init
-  refine ⟨s,?_⟩
-  intro j i k x u z w h hx hu ne hz hw
-  obtain ⟨a,ha,fa⟩ := free_place r h hx d
-  obtain ⟨b,hb,fb⟩ := free_place r h hu d
-  have deny (cl : z = w ∨ G.Adj z w) : False :=
-    done a (by simp [slots]) b (by simp [slots]) fa fb (overwrite r h d hx hu ne hz hw cl ha hb)
-      (overwrite r h d hu hx ne.symm hw hz (cl.imp Eq.symm Adj.symm) hb ha)
-  exact ⟨fun e => deny (.inl e),fun e => deny (.inr e)⟩
+  obtain ⟨s,j,x,u,z,w,⟨holds,inside⟩,h,hx,hu,ne,hz,hw,close⟩ := e
+  have free (c v) (full : B.Full G j v) : v ∉ B.blocked G p c :=
+    fun mem => (mem_filter.mp mem).2 s holds j h full
+  obtain ⟨mx,fx⟩ := r.high h hx
+  obtain ⟨mu,fu⟩ := r.high h hu
+  obtain ⟨y,my,d,fy⟩ := r.mate h hx
+  have small := card_le_card (show insert x (insert y (B.blocked G p i)) ⊆ B.member s i
+    from insert_subset mx (insert_subset my (inside i)))
+  rw [card_insert_of_notMem (by simp [d.symm,free i x fx]),
+    card_insert_of_notMem (free i y fy),r.size h hx] at small
+  unfold debt at paid
+  obtain ⟨a,ha,unused⟩ := exists_mem_notMem_of_card_lt_card
+    (show (p.2.filter fun a => B.group a = i).card < (B.places i).card by omega)
+  have ai := (mem_filter.mp ha).2
+  have out : a ∉ p.2 := fun m => unused (mem_filter.mpr ⟨m,ai⟩)
+  obtain ⟨t,new,still,stay⟩ := r.move h hx a ai
+  let q := (t,insert a p.2)
+  have back (v) (hv : B.Keeps q v) : B.Keeps p v := fun b hb =>
+    (hv b (mem_insert_of_mem hb)).trans
+      ((still b (fun eq => out (eq ▸ hb))).trans (holds b hb))
+  have sub (c) : B.blocked G p c ⊆ B.blocked G q c := by
+    intro v m
+    exact mem_filter.mpr ⟨stay _ _ (inside c m) (fun eq => free c x fx (eq ▸ m)),
+      fun l hl => (mem_filter.mp m).2 l (back l hl)⟩
+  have gain : u ∈ B.blocked G q k := by
+    refine mem_filter.mpr ⟨stay _ _ mu ne.symm,?_⟩
+    intro v hv l hl full
+    have eq := (hv a (mem_insert_self ..)).trans new
+    have deny := excluded r hl (show B.Pick G (B.group a) (B.spare v a) z by rwa [ai,eq])
+    have seen := full w hw.1 hw.2.2
+    exact deny ((close hl).mpr seen)
+  refine ⟨q,?_,?_,?_⟩
+  · rintro c b ⟨v,l,m,n,o,f,⟨keep,mem⟩,tail⟩
+    exact ⟨v,l,m,n,o,f,⟨back _ keep,fun g => (sub g).trans (mem g)⟩,tail⟩
+  · have lim := card_le_univ q.2
+    change _ - #(insert a p.2) < _
+    change #(insert a p.2) ≤ _ at lim
+    rw [card_insert_of_notMem out] at lim ⊢
+    omega
+  intro c
+  have inc : #(B.blocked G p c) + (if c = k then 1 else 0) ≤ #(B.blocked G q c) := by
+    split
+    · subst c
+      exact card_lt_card ⟨sub k,fun e => free k u fu (e gain)⟩
+    · simpa using card_le_card (sub c)
+  unfold debt
+  change (({b ∈ insert a p.2 | B.group b = c} : Finset A).card : ℤ) - _ ≤ _
+  rw [filter_insert,ai]
+  have fresh : a ∉ p.2.filter (fun b => B.group b = c) := fun v => out (mem_filter.mp v).1
+  by_cases e : i = c
+  · rw [ite_eq_left e,card_insert_of_notMem fresh,ite_eq_left e.symm]
+    split_ifs at inc ⊢ <;> omega
+  rw [ite_eq_right e,ite_eq_right (Ne.symm e)]
+  split_ifs at inc ⊢ <;> omega
+
+include r in
+theorem separate [Nonempty S] : ∃ s, B.Separated G s := by
+  classical
+  obtain ⟨s⟩ := ‹Nonempty S›
+  obtain ⟨p,no⟩ := separation (B.conflict G) (fun p => Fintype.card A - p.2.card)
+    (B.debt G) flip (settle r) (s,∅) (by simp [debt])
+  refine ⟨p.1,?_⟩
+  intro j i k x u z w h a b d c f
+  have ok : B.Respects G p p.1 := ⟨fun _ _ => rfl,fun _ => filter_subset ..⟩
+  exact fun e => no i k ⟨p.1,j,x,u,z,w,ok,h,a,b,d,c,f,e⟩
 
 #print axioms separate
 end Board

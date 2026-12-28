@@ -10,25 +10,14 @@ a high has degree five. All highs are releasable. A high has no room
 for an omitted edge on its side. The releasable vertices form disjoint
 cliques there, by separation of their supports.
 
-## Suppress only the original fours
+## Count on the original witness
 
-A detachable four is a four-vertex shore of a separating pair with
-two contacts from each endpoint. Criticality makes it a clique.
-Overlapping fours coincide. Suppressing one four inserts an edge
-between original highs. The other four consists of lows, so its
-contacts are unchanged. Its opposite shore is still nonempty by
-minimum degree four. The cut cannot reverse orientation, since that
-would require three contacts into a four that still has only two
-per endpoint. See [DetachFour](DetachFour.lean).
-
-[Suppress](Suppress.lean) inducts on the union of the prescribed
-interiors. It never enlarges that union to include a newly exposed
-four. Each step preserves criticality, and a reduced Ore graph would
-lift to an Ore graph. Each retained vertex either keeps its entire
-neighbourhood or drops from five to four. Every added edge has two
-original high ends. [SurvivingHighs](SurvivingHighs.lean) identifies
-the reduced highs exactly and proves that any nonempty suppression
-leaves a former high among the lows.
+A detachable four is a four-vertex split shore of a separating pair
+with two contacts from each endpoint. Its vertices are low and form
+a clique, so each has at most one high neighbor. An endpoint makes
+its [two marks](LocalShape.lean) on these private neighbors. The
+[direct count](SHUFFLE.md#count-in-the-original-witness) then rules
+out four such lows. All degrees and all high components refer to $J$.
 
 ## Why some high sees two highs
 
@@ -69,7 +58,7 @@ The starting density observation also appears in Wang §6.1.
 ## The census
 
 [MarkRows](MarkRows.lean) chooses a designated end and its fixed low
-triangle once per reserved row. Adjacent surviving highs read the same
+triangle once per reserved row. Adjacent highs read the same
 row, so these choices are consistent. Set aside the designated ends.
 The independent set consists of the other ends and the isolates.
 All remaining highs are live. A high with two high neighbours lies
@@ -81,7 +70,7 @@ At a low shared by triangles of two different designated ends, the
 two ends leave just two contacts for both triangles. Thus the triangles
 coincide. A third end cannot fit. [OwnedTriangles](OwnedTriangles.lean)
 counts distinct triangles by the size of their sets of owners.
-[SuppressionCensus](SuppressionCensus.lean) verifies every field of
+[DirectCensus](DirectCensus.lean) verifies every field of
 the census for **any** permitted choice of two low neighbours per
 live high. [nonOre_shape](LocalGeometry.lean) removes the last degree
 hypothesis using the preceding recolouring argument.

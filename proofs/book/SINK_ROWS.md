@@ -3,7 +3,7 @@
 [Classification](SinkRows.lean) · [Qualification](Qualification.lean) ·
 [Board moves](BoardMoves.lean) · [Full rows](FullRows.lean)
 
-Start with an edge of a witness whose ends are surviving highs.
+Start with an edge of a witness whose ends are high.
 Here a high survives if it is not an endpoint of any original
 detachable four. Take the whole row of releases consisting of one
 end and its release neighbours on the side $X$. Write $p$ for its
@@ -12,8 +12,7 @@ in the witness and gives one of two conclusions.
 
 * A **reserved pair** has a six-clique as opposite carrier. One end
   has an opposite twin and sees a fixed low triangle outside that
-  carrier. The triangle lies in the witness and avoids every
-  original detachable interior.
+  carrier. The triangle lies in the witness.
 * A **ready row** has $p-1$ distinct spares and a persistent domain.
   Every surviving high in the row can use any spare. Each departure
   at a sink gives the return walk with the usual slack condition.
@@ -54,13 +53,10 @@ five $A+w$ and the opposite six would fit in eight places and the
 policy would omit the five. Hence $y$ is outside $A$. The
 [double-completion lemmas](Reserved.lean) give twins $x,w$ and
 identify the entire opposite carrier as $Q+x+y$. Thus $p=2$ and both
-members are surviving highs. No vertex of $A-x$ releases, since
+members are high. No vertex of $A-x$ releases, since
 it would be another row member. Saturation puts the triangle in the
-witness and fixedness forces all its internal edges. A detachable
-interior needs sixteen incidences, at most twelve internal and exactly
-four across its cut. Its vertices are low, and only its two endpoints
-can be adjacent from outside. Hence [a surviving high](Interior.lean)
-keeps its entire neighbourhood when those interiors are removed.
+witness and fixedness forces all its internal edges. Neither high needs
+to move to certify this triangle.
 
 ## Two qualifying neighbours
 
@@ -97,8 +93,6 @@ domains. A ready row cannot be reserved.
 ## From rows to the board
 
 [The fixed set and the simultaneous board](SIMULTANEOUS.md) puts
-the rows and their indexed places together. Removing the first
-vertices of single-contact trees gives a constant closed fixed set.
-Every fixed vertex of a witness survives this trimming.
-[`from_witnesses`](WitnessBoard.lean) states the remaining local
-input for the shorter proof.
+the rows and their indexed places together. At every position a
+witness meeting a fixed triangle contains all three of its vertices.
+This suffices for [separation](SHUFFLE.md).

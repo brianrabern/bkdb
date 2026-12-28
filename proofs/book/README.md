@@ -2,6 +2,8 @@
 
 **Brian Rabern and Chris Vlessis**
 
+**Research branch** · [What survives a vertex shuffle?](SHUFFLE.md) gives the new proof of the non-Ore endgame. The manuscript below still presents the earlier argument.
+
 [Revised paper (PDF)](manuscript/paper.pdf) · [Submission files](manuscript/ARXIV.md) · [Proof skeleton (PDF)](manuscript/paper-skeleton.pdf) · [Annotated proof (PDF)](manuscript/book.pdf) · [LaTeX](manuscript/README.md)
 
 [Lean theorem](BookProof.lean) · [Lean audit](BookAudit.lean) · [Paper audit](manuscript/AUDIT.md) · [Check script](check.sh) · [The moving nine](ROTATION.md)
@@ -24,12 +26,12 @@ from this directory to check the dependencies of both bkdb proofs.
 Start the [simultaneous board](SIMULTANEOUS.md#make-all-choices-at-once)
 at any position in the sink. A newly available carrier would have a
 domain disjoint from all the exchanges, so it was available all along.
-The [choice of arrows](ThreeEdges.lean) is greedy.
-Add loops while possible. Then grow each path backwards from unused places
-until it cannot be extended. If a later path could point to the start of
-an earlier one, forget the later arrows. We could have extended the
-earlier path when we stopped. The [exchange lemma](Exchanges.lean)
-turns this observation into separation for every witness at one position.
+Use the [holds argument](ThreeEdges.lean) again. Move one of two
+conflicting highs across and hold it there. The other one can never
+be high again while the prescription stands. Counting these disabled
+members gives [simultaneous separation](Exchanges.lean). Count the
+marks in the original witness, using private contacts for the endpoints
+of detachable fours. [Four such lows cannot fit](Count.lean).
 
 For the last step, [free the two tips](STATIONARY.md) of a stationary
 nine. Count all the tips that can appear, according to their exchange
@@ -108,7 +110,7 @@ It does not invoke Wang’s final conclusion.
 * [`ThreeEdges.from_boards`](Motion.lean) uses `BoardsInput`.
   [The tree left behind](PERSISTENCE.md) constructs persistent trials
   and return walks. [Rows at a sink](SINK_ROWS.md) classifies the
-  groups of adjacent surviving highs, including nonclear groups,
+  groups of adjacent highs, including nonclear groups,
   and proves qualification and exclusion.
 * [`ThreeEdges.from_witnesses`](WitnessBoard.lean) uses `WitnessInput`.
   [The fixed set and the simultaneous board](SIMULTANEOUS.md)
@@ -135,22 +137,22 @@ It does not invoke Wang’s final conclusion.
    colouring back to the new side. Combine the two palettes.
 2. [`BookEndgame.lean`](BookEndgame.lean) proves `Board.clear`, the assertion
    that some decorated position has no witness. An Ore witness supplies
-   a terminal move. A non-Ore witness supplies a suppressed graph and
-   choices. The next three steps rule them out.
+   a terminal move. A non-Ore witness supplies a partition of its highs
+   and marks on its lows. The next three steps rule them out.
 3. [`Exchanges.lean`](Exchanges.lean) proves the graph argument behind
-   `Board.separate`. An arrow excludes its recorded endpoint from every
-   witness. Incoming arrows at a participating group inject into the
-   members left after deleting two full members. Thus there is a path
-   start. One exchange preserves the other records, and the new edge
-   is fresh. The [greedy lemma](ThreeEdges.lean) excludes a loop at a
-   start and an arrow from any later start to an earlier one.
+   `Board.separate`. Classify fixed vertices by the witnesses that
+   contain them. The three vertices of a fixed triangle always occur
+   together. Hold one spare to disable a second high whenever two
+   distinct active highs have qualifying neighbors in the same class.
+   [One outstanding debt](ThreeEdges.lean) suffices.
 4. [`Count.lean`](Count.lean) proves `Census.all_covered`. Degree four
    limits a triangle vertex to two exterior neighbours. Separation
    bounds the number of choices on a triangle and supplies the extra
    independent high in the triple case. The checked [density
    theorem](../bk9-core/Proof/CriticalDensity.lean) and [strict kernel
    inequality](../bk9-core/Proof/KernelBound.lean) force every low to
-   be covered. All lows are fixed, ruling out suppression.
+   be covered. The same estimates rule out four lows each seeing at
+   most one high. Hence no detachable four occurs and all lows are fixed.
 5. [`Walk.lean`](Walk.lean) stops the walk at first return and uses the
    persistent trials to exclude vertices. [`Return.lean`](Return.lean)
    combines the row count with the [four-shift
@@ -191,24 +193,23 @@ preserves colourability on the opposite side.
   the spares and produces actual first-return walks with the capacity
   bound on the overlap of the old and returning witnesses.
 * [`Selected.group_cases`](SinkRows.lean) starts with an edge of
-  surviving highs and gives the reserved triangle or a persistent
+  highs and gives the reserved triangle or a persistent
   domain with one fewer spare than members. [`Ready.qualifies`](SinkRows.lean)
   supplies two qualifying contacts. [`Ready.excludes`](BoardMoves.lean)
   and [`Ready.full`](FullRows.lean) prove exclusion and preservation
   of the full group.
 
-* [`Pendant.before`](Pendant.lean) proves that a move cannot create
-  a single-contact tree at a fixed vertex. Removing the contact
-  vertices gives one [closed fixed set](FixedClosure.lean) throughout
-  the sink, preserving every fixed vertex of every witness.
+* [`fixed_triangle`](Pendant.lean) proves that every witness meeting
+  a fixed triangle contains all three vertices.
 * [`Layout.Position.advance`](Advance.lean) updates all spare places
   with one transposition. [`Layout.rules`](Simultaneous.lean) proves
-  the nine board rules. [`BoardWitness`](BoardWitness.lean) supplies
+  the seven board rules. [`BoardWitness`](BoardWitness.lean) supplies
   the qualifying choices and first-return walks on this board.
 
 [`nonOre_shape`](LocalGeometry.lean) now supplies [`LocalShape`](LocalShape.lean)
-for every non-Ore witness, including all choices of the two qualifying
-neighbours. [`ore_nine`](NineOnly.lean) reduces all Ore witnesses at
+for every non-Ore witness. A live high marks two private neighbors if it
+is a detachable endpoint and two qualifying neighbors otherwise.
+[`ore_nine`](NineOnly.lean) reduces all Ore witnesses at
 a sink to [one stationary nine-vertex configuration](TWINS.md#what-remains).
 
 [Two replacements per tip](NinePair.lean) and the
@@ -224,11 +225,11 @@ root, fetch Mathlib once, then run the script.
     (cd proofs/bk9-core && lake exe cache get)
     proofs/book/check.sh
 
-The script builds the shared dependencies and checks all 123 files
+The script builds the shared dependencies and checks all 119 files
 in a temporary directory. It prints the intermediate reductions, the
 two unconditional theorem types and the axiom audits. Only `propext`, `Classical.choice`
 and `Quot.sound` occur. The standalone [`ThreeEdges.lean`](ThreeEdges.lean)
-also runs with Lean 4.31.0 and only Std.
+imports only Std.
 
 To check the original proof separately, run
 

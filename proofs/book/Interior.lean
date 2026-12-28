@@ -1,6 +1,6 @@
 import ActiveRow
 
-/-! # A surviving high keeps its entire neighbourhood -/
+/-! # The four vertices inside a detachable shore are low -/
 
 namespace ThreeEdges.Support.Policy
 open Finset SimpleGraph BK9 BK9.V3.Partition
@@ -14,18 +14,6 @@ variable {J : SimpleGraph V} [DecidableRel J.Adj] {W X Y C T : Finset V}
 
 def Interior (J : SimpleGraph V) (W : Finset V) (u : V) :=
   ∃ x y L T, OrderedShores J W L T x y ∧ T.card = 4 ∧ u ∈ T
-
-omit [Fintype V] [DecidableRel J.Adj] in
-theorem flip_shores (p : OrderedShores J W R T x y) :
-    OrderedShores J W R T y x := by
-  refine ⟨⟨by rw [insert_comm]; exact p.support,p.yout,p.xout,p.ne.symm,p.dis,
-    p.left,p.right,p.apart⟩,?_,?_⟩
-  · intro c h
-    rw [insert_comm] at h
-    exact (p.equal c h).symm
-  intro c h
-  rw [insert_comm] at h
-  exact (p.different c h).symm
 
 omit [Fintype V] in
 /-- Four vertices need sixteen incidences. At most twelve are internal
@@ -66,19 +54,5 @@ theorem interior_low (h : CriticalOn J W) (cap : ∀ u ∈ W, degIn J W u ≤ 5)
     exact total
   exact ((sum_eq_sum_iff_of_le lo).mp eq u ut).symm
 
-omit [Fintype V] in
-theorem survives (h : CriticalOn J W) (cap : ∀ u ∈ W, degIn J W u ≤ 5)
-    (xw : x ∈ W) (hi : 5 ≤ degIn J W x) (safe : ¬ Detachable J W x) :
-    ¬ Interior J W x ∧ ∀ v, J.Adj x v → ¬ Interior J W v := by
-  have no : ¬ Interior J W x := fun i => by have := interior_low h cap x i; omega
-  refine ⟨no,?_⟩
-  rintro v e ⟨a,b,L,T,p,four,vt⟩
-  rw [p.support] at xw
-  rcases mem_insert.mp xw with rfl | k
-  · exact safe ⟨_,_,_,p,four⟩
-  rcases mem_insert.mp k with rfl | k
-  · exact safe ⟨_,_,_,flip_shores p,four⟩
-  exact (mem_union.mp k).elim (fun l => p.apart x l v vt e) (fun t => no ⟨_,_,_,_,p,four,t⟩)
-
-#print axioms survives
+#print axioms interior_low
 end ThreeEdges.Support.Policy

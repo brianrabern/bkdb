@@ -1,4 +1,4 @@
-import SurvivingHighs
+import OreResidue
 
 /-! # Counting the remaining highs by removing isolated vertices and reserved pairs -/
 
@@ -14,6 +14,11 @@ variable {J : SimpleGraph V} [DecidableRel J.Adj] {W X Y C T : Finset V}
 variable {A B L U : Finset V} {a c : V} {F : SimpleGraph V} [DecidableRel F.Adj]
 
 variable {H I Z : Finset V}
+
+noncomputable abbrev lowsOf (F : SimpleGraph V) [DecidableRel F.Adj] (X : Finset V) :=
+  lowPart F 4 X
+noncomputable abbrev tops (F : SimpleGraph V) [DecidableRel F.Adj] (X : Finset V) :=
+  X \ lowsOf F X
 
 def Fork (F : SimpleGraph V) [DecidableRel F.Adj] (X : Finset V) :=
   ∃ x ∈ tops F X, ∃ y ∈ tops F X, ∃ z ∈ tops F X, y ≠ z ∧ F.Adj x y ∧ F.Adj x z

@@ -10,9 +10,9 @@ modules=(ThreeEdges Return Walk Exchanges Count BookEndgame Book HoldSets Suppor
          CrossFree CrossFaces CrossSwap CrossIndex CrossSeed CrossCount CrossTriple Crossed RowMoves
          TreeContacts TreeDensity TreeShore ReleaseTree PairedMoves TreeBarrier PersistRelease TrialTree TrialLaw PairedTrial Persistent
          ShoreCapacity DomainWalk ActiveRow PairedRow Interior Reserved Qualification SinkRows BoardMoves FullRows Motion
-         Pendant FixedClosure Layout Advance Simultaneous BoardWitness LocalShape WitnessBoard
-         OreSlack OreWitness TwinTags SingleTip TerminalTip NineReturn OreResidue DetachFour Suppress SurvivingHighs
-         HighPartition OwnedTriangles MarkRows SuppressionCensus FourLowEdges MatchingPalette
+         Pendant Layout Advance Simultaneous BoardWitness LocalShape WitnessBoard
+         OreSlack OreWitness TwinTags SingleTip TerminalTip NineReturn OreResidue
+         HighPartition OwnedTriangles MarkRows DirectCensus FourLowEdges MatchingPalette
          TrianglePalette HighFork LocalGeometry TwinColour TwinWings IsolatedHigh
          SplitBridge BlockedTip NineOnly NineExposure OpenNine NineSeat NineLarge NineSix
          NoBridgeAfter NineEscape NineMinimum NineShift NinePair NineEndgame
@@ -25,7 +25,7 @@ for module in "${modules[@]}"; do
         exit 1
     fi
 done
-lake build CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit NoSecondFive LargeFive \
+lake build CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit NoSecondFive LargeFive HighSquares \
     Partition.FreeOption Partition.WingRows BlockedThirteen SplitHighs PairDegrees ThreeTipsGroups DirectParent
 # Compare only after the standalone audit. Neither proof imports CompareAudit.
 if [[ "${1:-}" == "--compare" ]]; then

@@ -1,4 +1,4 @@
-import SuppressionCensus
+import DirectCensus
 
 /-! # A high matching leaves at most four low edges, including a triangle -/
 

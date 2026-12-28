@@ -17,13 +17,12 @@ variable {t : Sides V} {h : P.State G r K}
 
 def Live (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj] (s : Sides V)
     (b : Bool) (J : SimpleGraph V) [DecidableRel J.Adj] (W : Finset V) (x : V) :=
-  Surviving J W x ∧ (∃ y, Surviving J W y ∧ J.Adj x y) ∧
+  HighAt J W x ∧ (∃ y, HighAt J W y ∧ J.Adj x y) ∧
     ¬ P.Reserved G s b J W (releaseGroup G (s b) x)
 
 def Choices (G : SimpleGraph V) [DecidableRel G.Adj] (s : Sides V)
     (b : Bool) (J : SimpleGraph V) [DecidableRel J.Adj] (W : Finset V) (x : V) (T : Finset V) :=
-  T.card = 2 ∧ ∀ z ∈ T, z ∈ fixed G s b ∧ z ∈ W ∧ J.Adj x z ∧ degIn J W z = 4 ∧
-    ¬ Interior J W z
+  T.card = 2 ∧ ∀ z ∈ T, z ∈ fixed G s b ∧ z ∈ W ∧ J.Adj x z ∧ degIn J W z = 4
 
 theorem sink_at (sink : Sink (P.Move G r K b) s)
     (path : ReflTransGen (P.Move G r K b) s t) : Sink (P.Move G r K b) t :=
@@ -35,20 +34,19 @@ variable {l : P.Layout G r K b h} (j : l.Report)
     (sink : Sink (P.Move G r K b) h.val)
 include m sel sink
 
-theorem choices (live : P.Live G j.pos.state.val b j.graph j.vertices x) :
+theorem choices (live : P.Live G j.pos.state.val b j.graph j.vertices x)
+    (safe : ¬ Detachable j.graph j.vertices x) :
     ∃ D T, l.board.active j D x ∧ Choices G j.pos.state.val b j.graph j.vertices x T ∧
       ∀ z ∈ T, l.board.Pick G D x z := by
   classical
-  obtain ⟨sx,⟨y,sy,xy⟩,no⟩ := live
+  obtain ⟨hx0,⟨y,sy,xy⟩,no⟩ := live
+  have sx : Surviving j.graph j.vertices x := ⟨hx0.1,hx0.2.ge,safe⟩
   obtain ⟨D,hd,hx,hy⟩ := j.pos.active_key sel m sink j.witness sx sy xy no
   have rd := j.pos.ready D hd
   obtain ⟨v,vf,w,wf,ne,xv,xw,vd,wd,lv,lw⟩ :=
     rd.qualifies m sel .refl (mem_union_left _ hx) (rd.here hx)
   have c := j.pos.state.property.1.1.1
   have sat := (j.witness.saturated (c b).1 (m.degree_le _) sx.1 sx.2.1).2.2.1
-  have cap (u) (hu : u ∈ j.vertices) :=
-    (card_le_card (j.witness.anchors_le u)).trans (j.witness.upper (c b).1 (m.degree_le _) hu)
-  have keep := (survives j.witness.critical cap sx.1 sx.2.1 sx.2.2).2
   have data (z) (k : z ∈ ({v,w} : Finset V)) :
       z ∈ fixed G j.pos.state.val b ∧ G.Adj x z ∧ l.board.qualifies D z := by
     change _ ∧ _ ∧ z ∉ D ∧ degIn G (l.domain D) z ≤ (l.pool D).card + 1
@@ -62,10 +60,10 @@ theorem choices (live : P.Live G j.pos.state.val b j.graph j.vertices x) :
   refine ⟨D,{v,w},⟨hd,hx,sx,y,hy,sy,xy⟩,⟨by simp [ne],?_⟩,?_⟩
   · intro z k
     obtain ⟨zw,e⟩ := hit z k
-    exact ⟨(data z k).1,zw,e,(fixed_low m c j.witness zw (data z k).1).1,keep z e⟩
+    exact ⟨(data z k).1,zw,e,(fixed_low m c j.witness zw (data z k).1).1⟩
   intro z k
   obtain ⟨f,e,qual⟩ := data z k
-  exact ⟨(boardFixed_eq m sel sink j.pos.path).le (boardFixed_mem m c j.witness (hit z k).1 f),qual,e⟩
+  exact ⟨(fixed_eq m sel sink j.pos.path).le f,qual,e⟩
 
 theorem exchange_walk {L : Finset V} (active : l.board.active j D x)
     (slack : ∀ v ∈ j.vertices, Release G (j.pos.state.val b) v → v ∉ L →
@@ -93,7 +91,7 @@ theorem exchange_walk {L : Finset V} (active : l.board.active j D x)
     rw [Position.row,Position.spares,j.pos.span D hd,← q.span D hd]
     exact mem_union_left _ hv
   refine ⟨fun f => (mem_sdiff.mp hv).2
-    (boardFixed_sub ((boardFixed_eq m sel sink q.path).ge f)),test _ (mem_inter.mpr ⟨sub,?_⟩)⟩
+    ((fixed_eq m sel sink q.path).ge f),test _ (mem_inter.mpr ⟨sub,?_⟩)⟩
   rw [← id]
   exact vs
 
