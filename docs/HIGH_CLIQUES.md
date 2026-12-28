@@ -4,6 +4,14 @@
 settles cliques of order at most two in Lean. The searches in §13.1 reach
 18 vertices and eight highs (argument and computation).
 
+**When a repair branches.** [The two shapes and a splice test](FORK.md)
+show that a single blank can get stuck at a failed clique only if
+all six rows on the other three ports agree. With a prescribed support
+a minimal local repair changes at most three rows, independently.
+In closest repairs every differing low lies on a directed walk between
+the two requirements. Lean checks [the local geometry](../proofs/bk9-core/Fork.lean)
+and [the global splice](../proofs/bk9-core/Splice.lean).
+
 **One blank and lists.** [Landon's Brooks proofs and earlier sliding
 arguments](BROOKS_ROUTES.md) put [the two blank proofs](BLANK.md)
 in context. [A smallest repair is a path](CHASE.md) proves that every
