@@ -1,10 +1,35 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/eeaa56ea70562d306777c68a200bd6473d1bc636/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/b39ba2f57c7f184a10e756f696e71ef7759433b9/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### High triangles
+
+[Moving a blank through a high triangle](https://github.com/brianrabern/bkdb/blob/b39ba2f57c7f184a10e756f696e71ef7759433b9/docs/TRIANGLE_SLIDES.md)
+gives a partial result at every order. Suppose the degree-five vertices
+induce disjoint triangles in a graph of maximum degree at most five.
+A common neighbor of a triangle sees all three of its vertices.
+Suppose each triangle has at least two common neighbors, or has
+one of degree four that completes it to a four-clique with single
+contact from outside. In the latter case its fourth neighbor must
+be low and cannot be a common neighbor of any high triangle.
+Then the only 5-critical graph in this class is $K_5$.
+
+[Lean checks the theorem and reduction](https://github.com/brianrabern/bkdb/blob/b39ba2f57c7f184a10e756f696e71ef7759433b9/proofs/bk9-core/TriCore.lean).
+For the coloring problem we can remove all triangles with two or
+more common neighbors. If four-coloring is impossible, start with
+a proper four-coloring except for one low blank. Through any
+incident triangle the blank can reach another low in at most
+three slides except at
+[one specific configuration](https://github.com/brianrabern/bkdb/blob/b39ba2f57c7f184a10e756f696e71ef7759433b9/proofs/bk9-core/TriBlank.lean).
+With single contact there are [two distinct exits](https://github.com/brianrabern/bkdb/blob/b39ba2f57c7f184a10e756f696e71ef7759433b9/proofs/bk9-core/TriFork.lean).
+The full triangle case remains open.
+
+[Reproduce the verification](https://github.com/brianrabern/bkdb/blob/b39ba2f57c7f184a10e756f696e71ef7759433b9/proofs/bk9-core/verify-tri.sh)
+with Lean, Lean4Lean and Nanoda.
 
 ### Four-cliques with arbitrary edges among the lows
 
