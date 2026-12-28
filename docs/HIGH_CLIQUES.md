@@ -1,5 +1,14 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**Shared contacts.** [What a blocked low component tells us](SIGNED_CONTACTS.md)
+tracks a single color through the cut vertices. With three colors
+on the highs, every tree piece without a perfect matching extends.
+A [Brooks lemma](../proofs/bk9-core/TriSpacing.lean) permits a
+high to serve several pieces. A [two-leaf lemma](../proofs/bk9-core/TriEnds.lean)
+allows adjacent shared highs. A [forest of agreements](../proofs/bk9-core/TriClusters.lean)
+can satisfy the remaining requests simultaneously. These are
+sufficient conditions. The full triangle case is open.
+
 **The third exit.** [Four departures force ten boundary edges](THIRD_EXIT.md)
 proves that under single contact, the union of the exit components
 pays at least ten even when all four departures (including the return)
