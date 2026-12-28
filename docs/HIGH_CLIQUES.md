@@ -1,10 +1,22 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/615ec9e1c349fbdc19f125cfa5041bfd1a4b3efe/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/28b622d246a19851cffe6f50f0667b6c807f35ad/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### When a repair branches
+
+[The local obstruction and the splice test](https://github.com/brianrabern/bkdb/blob/28b622d246a19851cffe6f50f0667b6c807f35ad/docs/FORK.md)
+extend the one-blank analysis to four-cliques. An unrestricted move
+needs two erasures exactly when the other three ports each see two
+copies of the color just placed. With restricted support, a minimal
+local repair changes at most three rows. Each may take any color
+different from its old one at this clique. In two closest repairs,
+every differing low lies on a directed walk between the two requirements.
+Lean checks [the local results and schedule](https://github.com/brianrabern/bkdb/blob/28b622d246a19851cffe6f50f0667b6c807f35ad/proofs/bk9-core/Fork.lean)
+and [the splice and walk theorems](https://github.com/brianrabern/bkdb/blob/28b622d246a19851cffe6f50f0667b6c807f35ad/proofs/bk9-core/Splice.lean).
 
 ### Brooks with one blank
 
