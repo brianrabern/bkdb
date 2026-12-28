@@ -1,10 +1,30 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/3400c09b2df7d62bf96763ded384700979cb1633/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/8e3c45864cff16388df3f592e9f1f3b2ec189e79/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### The third exit
+
+Suppose the highs induce disjoint triangles and each outside
+vertex meets each triangle at most once. In a hypothetical
+$K_5$-free 5-critical graph of maximum degree five, any low
+blank can reach **two distinct triangles** each admitting at
+least four departures, including the return.
+
+[Four departures force ten boundary edges](https://github.com/brianrabern/bkdb/blob/8e3c45864cff16388df3f592e9f1f3b2ec189e79/docs/THIRD_EXIT.md)
+proves the local count even if all four departures land in one
+low component. Forbidding moves only at triangles where every
+reachable entry is thin keeps their claims separate from the
+first triangle's exit components. The two triangles with four
+departures may still share components. The full triangle case
+remains open.
+
+[Local Lean theorem](https://github.com/brianrabern/bkdb/blob/8e3c45864cff16388df3f592e9f1f3b2ec189e79/proofs/bk9-core/TriTen.lean) ·
+[Second triangle theorem](https://github.com/brianrabern/bkdb/blob/8e3c45864cff16388df3f592e9f1f3b2ec189e79/proofs/bk9-core/TriSecond.lean) ·
+[Replay script](https://github.com/brianrabern/bkdb/blob/8e3c45864cff16388df3f592e9f1f3b2ec189e79/proofs/bk9-core/verify-third.sh)
 
 ### The ninth contact
 
