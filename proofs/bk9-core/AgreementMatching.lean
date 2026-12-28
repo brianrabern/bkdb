@@ -6,13 +6,11 @@ open Finset SimpleGraph GallaiForest
 variable {V : Type} [DecidableEq V] [Fintype V] {G H M : SimpleGraph V}
   [DecidableRel G.Adj] [DecidableRel H.Adj] {S R X T : Finset V}
 
-structure Repairs (G M : SimpleGraph V) [DecidableRel G.Adj] (R : Finset V) : Prop where
+structure MatchingOn (M : SimpleGraph V) (R : Finset V) : Prop where
   unique : ∀ {u v w}, u ∈ R → v ∈ R → w ∈ R → M.Adj u v → M.Adj u w → v = w
-  thin : ∀ {u v}, u ∈ R → v ∈ R → M.Adj u v → degIn G R u ≤ 3
 
-namespace Repairs
-variable (p : Repairs G M R) (h : Least G S) (sub : R ⊂ S)
-  (xr : X ⊆ R) (le : H ≤ G ⊔ M)
+namespace MatchingOn
+variable (p : MatchingOn M R)
 include p
 
 omit [Fintype V] [DecidableRel H.Adj] in
@@ -31,6 +29,46 @@ theorem conn (tr : T ⊆ R) (sz : T.card = 3) (cl : CliqueOn (G ⊔ M) T) : Conn
   have d : G.Adj v w := (show G.Adj v w ∨ M.Adj v w from cl v n w k (Ne.symm o.2)).resolve_right
     (fun g => o.1 (p.unique (tr n) (tr k) (tr m) g a.symm))
   exact (.single ⟨b,k⟩ : Reach G T u w).tail ⟨d.symm,n⟩
+
+omit [DecidableRel H.Adj] in
+theorem noFive (h : Least G S) (sub : R ⊂ S) (xr : X ⊆ R) (le : H ≤ G ⊔ M)
+    (sz : X.card = 5) (cl : CliqueOn H X) : False := by
+  have s := xr.trans sub.1
+  have conn {D} (a : D ⊆ X) (b : D.card = 3) (c : CliqueOn H D) :=
+    p.conn (a.trans xr) b (fun i m j n d => le (c i m j n d))
+  by_cases all : CliqueOn G X
+  · exact h.noFive s sz all
+  unfold CliqueOn at all
+  push Not at all
+  obtain ⟨x,m,y,n,d,no⟩ := all
+  have xy := (show G.Adj x y ∨ M.Adj x y from le (cl _ m _ n d)).resolve_left no
+  let D := (X.erase x).erase y
+  have ds : D ⊆ X := (erase_subset ..).trans (erase_subset ..)
+  have size : D.card = 3 := by
+    unfold D; rw [card_erase_of_mem (mem_erase.mpr ⟨d.symm,n⟩),card_erase_of_mem m,sz]
+  have cn := conn ds size (fun _ i _ j e => cl _ (ds i) _ (ds j) e)
+  refine h.noOverlap ⟨ds.trans s,size,s m,s n,d,no,?_,?_⟩ cn
+  · intro w k
+    exact (show G.Adj x w ∨ M.Adj x w from le
+      (cl _ m _ (ds k) (mem_erase.mp (mem_erase.mp k).2).1.symm)).resolve_right
+        (fun g => (mem_erase.mp k).1 (p.unique (xr m) (xr (ds k)) (xr n) g xy))
+  intro w k
+  exact (show G.Adj y w ∨ M.Adj y w from le
+    (cl _ n _ (ds k) (mem_erase.mp k).1.symm)).resolve_right
+      (fun g => (mem_erase.mp (mem_erase.mp k).2).1 (p.unique (xr n) (xr (ds k)) (xr m) g xy.symm))
+end MatchingOn
+
+structure Repairs (G M : SimpleGraph V) [DecidableRel G.Adj] (R : Finset V) : Prop where
+  unique : ∀ {u v w}, u ∈ R → v ∈ R → w ∈ R → M.Adj u v → M.Adj u w → v = w
+  thin : ∀ {u v}, u ∈ R → v ∈ R → M.Adj u v → degIn G R u ≤ 3
+
+namespace Repairs
+variable (p : Repairs G M R) (h : Least G S) (sub : R ⊂ S)
+  (xr : X ⊆ R) (le : H ≤ G ⊔ M)
+include p
+
+omit [Fintype V] [DecidableEq V] in
+theorem matching : MatchingOn M R := ⟨p.unique⟩
 
 include sub xr le
 
@@ -91,28 +129,9 @@ theorem exclude (ch : CriticalOn H X) : False := by
   have s := xr.trans sub.1
   have ore := h.ih H X ((card_le_card xr).trans_lt (card_lt_card sub)) ch f
   have conn {D} (a : D ⊆ X) (b : D.card = 3) (c : CliqueOn H D) :=
-    p.conn (a.trans xr) b (fun i m j n d => le (c i m j n d))
+    p.matching.conn (a.trans xr) b (fun i m j n d => le (c i m j n d))
   rcases ore.has_terminal f.cap f.covered with ⟨sz,cl⟩|⟨T,a,b,t,u,v⟩
-  · by_cases all : CliqueOn G X
-    · exact h.noFive s sz all
-    unfold CliqueOn at all
-    push Not at all
-    obtain ⟨x,m,y,n,d,no⟩ := all
-    have xy := (show G.Adj x y ∨ M.Adj x y from le (cl _ m _ n d)).resolve_left no
-    let D := (X.erase x).erase y
-    have ds : D ⊆ X := (erase_subset ..).trans (erase_subset ..)
-    have size : D.card = 3 := by
-      unfold D; rw [card_erase_of_mem (mem_erase.mpr ⟨d.symm,n⟩),card_erase_of_mem m,sz]
-    have cn := conn ds size (fun _ i _ j e => cl _ (ds i) _ (ds j) e)
-    refine h.noOverlap ⟨ds.trans s,size,s m,s n,d,no,?_,?_⟩ cn
-    · intro w k
-      exact (show G.Adj x w ∨ M.Adj x w from le
-        (cl _ m _ (ds k) (mem_erase.mp (mem_erase.mp k).2).1.symm)).resolve_right
-          (fun g => (mem_erase.mp k).1 (p.unique (xr m) (xr (ds k)) (xr n) g xy))
-    intro w k
-    exact (show G.Adj y w ∨ M.Adj y w from le
-      (cl _ n _ (ds k) (mem_erase.mp k).1.symm)).resolve_right
-        (fun g => (mem_erase.mp (mem_erase.mp k).2).1 (p.unique (xr n) (xr (ds k)) (xr m) g xy.symm))
+  · exact p.matching.noFive h sub xr le sz cl
   have ts : T ⊆ X := t.low.trans (filter_subset ..)
   have l := (p.lift h sub xr le (show HighAt H X a from ⟨t.hx,u⟩)).2
   have r := (p.lift h sub xr le (show HighAt H X b from ⟨t.hy,v⟩)).2

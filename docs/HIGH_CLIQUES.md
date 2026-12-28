@@ -1,5 +1,24 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**[Two separated components](TWO_BRANCHES.md).** For three exposed
+vertices forced to agree, two of them high, the two-contact theorem
+forces two separated components of original lows after setting aside
+the terminals. Neither has an edge back to the deletion. In every
+coloring their contacts can be chosen to give a tree on three parts.
+[Lean proof for the three mates](../proofs/bk9-core/AgreementBranches.lean).
+Each component need only reach two parts, and a contact can be at a
+different high in the terminal's clique. This leaves a gap to the
+single deletion theorem below. Conjecture 12.1 remains open.
+
+**[Mixed matching theorem](MIXED_REPLACEMENT.md).** A single coloring
+can now separate any matching of exposed high-low pairs avoiding
+double contacts on high four-cliques, mixed with arbitrary pairs of
+remaining degrees at most three. The key is that two repeated contacts
+on a low triangle cannot cross if one is high. Without high four-cliques,
+a high seeing three vertices of a connected low set must have a high
+neighbor. [Lean](../proofs/bk9-core/AgreementReplace.lean) ·
+[Application](../proofs/bk9-core/AgreementCenter.lean).
+
 **[One more deletion](ONE_MORE_DELETION.md).** Suppose three vertices
 of remaining degree at most four always agree in a four-colorable graph.
 If two disjoint connected sets of vertices of degree at most four each

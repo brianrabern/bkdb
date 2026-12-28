@@ -13,7 +13,7 @@ for f in Fork Layer JointWidth RainbowDoor RainbowSearch RainbowWall RainbowCoun
     TriPeel TriForce TriExtend TriDouble TriBlank TriFork TriLift TriCore \
     TriTour TriNinth TriTransport TriSplit TriGuard TriFirst TriClaim TriPrice TriBalance TriEscape \
     TriGate TriBill TriCut TriTen TriReserve TriSecond \
-    TriPalette; do
+    TriPalette TriLoad TriMenu TriStrip TriSix TriSigned TriTiles PairClosure; do
   echo "$f"
   lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
 done
@@ -24,7 +24,8 @@ for f in AgreementFrame AgreementPeel AgreementOre AgreementTest AgreementBounda
     AgreementGate AgreementWeight AgreementReverse AgreementRoot AgreementLift \
     AgreementBarrier AgreementAvoid AgreementMinority AgreementSolo AgreementThree AgreementTripod \
     AgreementTree AgreementSeparate AgreementTight AgreementStep AgreementIntersection AgreementThird AgreementReach AgreementIsolation \
-    AgreementAppend AgreementOutside AgreementExhaust; do
+    AgreementAppend AgreementOutside AgreementExhaust \
+    AgreementCross AgreementReplace AgreementCenter AgreementDistrict AgreementTerritory AgreementZones AgreementBranches; do
   echo "$f"
   lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
 done
@@ -38,6 +39,8 @@ import AgreementTrio
 import AgreementChoice
 import AgreementComponent
 import AgreementExhaust
+import AgreementCenter
+import AgreementBranches
 open BK9.V3.Agreement
 #print Frame
 #print Smaller
@@ -219,5 +222,39 @@ open BK9.V3.Agreement
 #print axioms Bundle.remote
 #check Bundle.exhaust
 #print axioms Bundle.exhaust
+#check Least.crossed
+#print axioms Least.crossed
+#check Replacement.frame
+#print axioms Replacement.frame
+#check Replacement.terminal
+#print axioms Replacement.terminal
+#check Least.replace
+#print axioms Least.replace
+#check Least.twoEdges
+#print axioms Least.twoEdges
+#check Fan.obstruction
+#print axioms Fan.obstruction
+#check Fan.nonisolated
+#print axioms Fan.nonisolated
+#check District.guard
+#print axioms District.guard
+#check District.bridge
+#print axioms District.bridge
+#check twoDistricts
+#print axioms twoDistricts
+#check territories
+#print axioms territories
+#check Least.screen
+#print axioms Least.screen
+#check Least.span
+#print axioms Least.span
+#check Piece.full
+#print axioms Piece.full
+#check District.branch
+#print axioms District.branch
+#check Least.branches
+#print axioms Least.branches
+#check Fan.branches
+#print axioms Fan.branches
 LEAN
 lean -DwarningAsError=true "$work/Audit.lean"
