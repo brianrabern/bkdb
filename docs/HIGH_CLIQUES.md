@@ -1,10 +1,31 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/8e3c45864cff16388df3f592e9f1f3b2ec189e79/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/a06d900575b6aea17b40fda5aeb7429c8c450151/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Shared contacts in the triangle case
+
+[What a blocked low component tells us](https://github.com/brianrabern/bkdb/blob/a06d900575b6aea17b40fda5aeb7429c8c450151/docs/SIGNED_CONTACTS.md)
+tracks one color through the cut vertices of a low component.
+When the highs use only three colors, any low tree without a
+perfect matching extends. A single leaf can often handle the
+remaining tree, even when several leaves need the same high.
+
+The [spacing lemma](https://github.com/brianrabern/bkdb/blob/a06d900575b6aea17b40fda5aeb7429c8c450151/proofs/bk9-core/TriSpacing.lean)
+gives a Brooks argument in the auxiliary graph. If no edge lies
+in two triangles, vertices of degree above three can have
+arbitrary degrees provided they are pairwise at distance at
+least four. The [two-leaf lemma](https://github.com/brianrabern/bkdb/blob/a06d900575b6aea17b40fda5aeb7429c8c450151/proofs/bk9-core/TriEnds.lean)
+allows adjacent shared highs by precoloring whole triangles.
+
+A [forest of agreements](https://github.com/brianrabern/bkdb/blob/a06d900575b6aea17b40fda5aeb7429c8c450151/proofs/bk9-core/TriClusters.lean)
+suffices to coordinate the precoloring. Existence of suitable
+choices in every critical graph remains open. The note includes
+a four-colorable example where the highs must use all four colors.
+[Replay script](https://github.com/brianrabern/bkdb/blob/a06d900575b6aea17b40fda5aeb7429c8c450151/proofs/bk9-core/verify-signed.sh)
 
 ### The third exit
 
