@@ -1,5 +1,13 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**The ninth contact.** [Paying for the ninth contact](NINTH_CONTACT.md)
+shows that every low blank can reach a wall or a triangle with
+at least four departure edges, including the return. Under single
+contact this forces a choice of three different new lows. Two
+forbidden moves keep four contacts out of reach in the remaining
+two-color pattern. [Lean checks both graph theorems](../proofs/bk9-core/TriEscape.lean).
+The full triangle case remains open.
+
 **High triangles.** [Moving a blank through a high triangle](TRIANGLE_SLIDES.md)
 proves an all-orders case with common low neighbors and reduces
 the coloring problem to triangles with at most one common neighbor.

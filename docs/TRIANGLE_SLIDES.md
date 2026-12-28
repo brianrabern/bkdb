@@ -145,6 +145,12 @@ With single contact everywhere, find one exit and then avoid it.
 
 ## What is missing
 
+**Update.** [Paying for the ninth contact](NINTH_CONTACT.md)
+now excludes a search confined to two new exits under single
+contact. Without single contact it forces a wall or a fourth
+departure edge counting the return. The following explains the
+limitation of the original local lemma.
+
 The two exits are distinct vertices. They need not be in distinct
 low components by anything proved here. Even two components of
 boundary four supply only eight units against nine possible
