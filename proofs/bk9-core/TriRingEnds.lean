@@ -152,11 +152,12 @@ theorem Trial.full (Z : Rim G U Q R A v a b) (n : 3 ≤ #(rejects G U Q f)) :
     ∀ x ∈ A.erase v, G.Adj x a ∧ G.Adj x b :=
   (P.dichotomy Z).resolve_left fun t => by have := P.fiber Z.left _ t; omega
 
-theorem Trial.reg (Z : Rim G U Q R A v a b) (n : 3 ≤ #(rejects G U Q f)) :
+theorem Trial.regOfFull (Z : Rim G U Q R A v a b)
+    (all : ∀ x ∈ A.erase v, G.Adj x a ∧ G.Adj x b) :
     ∀ x ∈ A, degIn G A x = 2 := by
   obtain ⟨x,m⟩ := Z.both.1
   have l := Z.block.subset (mem_erase.mp m.1).2
-  obtain ⟨r,s⟩ := P.full Z n x m.1
+  obtain ⟨r,s⟩ := all x m.1
   have ha := mem_anchors.mpr ⟨highSub P.left Z.left,r⟩
   have hb := mem_anchors.mpr ⟨highSub P.right Z.right,s⟩
   have lo : 1 < degIn G (highs G) x := one_lt_card.mpr
@@ -170,6 +171,9 @@ theorem Trial.reg (Z : Rim G U Q R A v a b) (n : 3 ≤ #(rejects G U Q f)) :
     have := c.degIn_add_one k
     omega
   exact o.2.2.2 _ k
+
+theorem Trial.reg (Z : Rim G U Q R A v a b) (n : 3 ≤ #(rejects G U Q f)) :
+    ∀ x ∈ A, degIn G A x = 2 := P.regOfFull Z (P.full Z n)
 
 theorem Trial.avoid (Z : Rim G U Q R A v a b) (n : 3 ≤ #(rejects G U Q f))
     (l : g ∈ rejects G U Q f) : g a ≠ f b := by

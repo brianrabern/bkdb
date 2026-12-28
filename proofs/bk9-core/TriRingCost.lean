@@ -172,31 +172,36 @@ theorem Trial.middle (n : 3 ≤ #(rejects G U Q f))
   omega
 
 
+theorem Trial.distinct (n : 3 ≤ #(rejects G U Q f))
+    (X : EndBlock G U A v) (Y : EndBlock G U B w)
+    (sep : ∀ x ∈ A, x ≠ v → ∀ y ∈ B, y ≠ w → x ≠ y ∧ ¬ G.Adj x y)
+    {a b c d : V} (L : Rim G U Q R A v a b) (M : Rim G U Q R B w c d) : a ≠ c := by
+  rintro rfl
+  have dis : Disjoint (A.erase v) (B.erase w) :=
+    Finset.disjoint_left.mpr fun x m l =>
+      (sep _ (mem_erase.mp m).2 (mem_erase.mp m).1 _ (mem_erase.mp l).2 (mem_erase.mp l).1).1 rfl
+  have s : A.erase v ∪ B.erase w ⊆ G.neighborFinset a \ Q := by
+    intro x l
+    rw [mem_sdiff,mem_neighborFinset]
+    rcases mem_union.mp l with m|m
+    · exact ⟨(P.full L n _ m).1.symm,fun j =>
+        pieceLow P.mem (X.subset (mem_erase.mp m).2) (highSub P.left j)⟩
+    exact ⟨(P.full M n _ m).1.symm,fun j =>
+      pieceLow P.mem (Y.subset (mem_erase.mp m).2) (highSub P.left j)⟩
+  have k := card_le_card s
+  rw [card_union_of_disjoint dis,card_erase_of_mem X.mem,card_erase_of_mem Y.mem,
+    P.left.outside L.left] at k
+  have := (endSize X (P.reg L n)).1
+  have := (endSize Y (P.reg M n)).1
+  omega
+
 theorem Trial.maxThree (n : 3 ≤ #(rejects G U Q f))
     (X : EndBlock G U A v) (Y : EndBlock G U B w)
     (sep : ∀ x ∈ A, x ≠ v → ∀ y ∈ B, y ≠ w → x ≠ y ∧ ¬ G.Adj x y) :
     #(rejects G U Q f) ≤ 3 := by
   obtain ⟨a,b,L⟩ := P.rim X
   obtain ⟨c,d,M⟩ := P.rim Y
-  have ac : a ≠ c := by
-    rintro rfl
-    have dis : Disjoint (A.erase v) (B.erase w) :=
-      Finset.disjoint_left.mpr fun x m l =>
-        (sep _ (mem_erase.mp m).2 (mem_erase.mp m).1 _ (mem_erase.mp l).2 (mem_erase.mp l).1).1 rfl
-    have s : A.erase v ∪ B.erase w ⊆ G.neighborFinset a \ Q := by
-      intro x l
-      rw [mem_sdiff,mem_neighborFinset]
-      rcases mem_union.mp l with m|m
-      · exact ⟨(P.full L n _ m).1.symm,fun j =>
-          pieceLow P.mem (X.subset (mem_erase.mp m).2) (highSub P.left j)⟩
-      exact ⟨(P.full M n _ m).1.symm,fun j =>
-        pieceLow P.mem (Y.subset (mem_erase.mp m).2) (highSub P.left j)⟩
-    have k := card_le_card s
-    rw [card_union_of_disjoint dis,card_erase_of_mem X.mem,card_erase_of_mem Y.mem,
-      P.left.outside L.left] at k
-    have := (endSize X (P.reg L n)).1
-    have := (endSize Y (P.reg M n)).1
-    omega
+  have ac := P.distinct n X Y sep L M
   obtain ⟨p,t,e⟩ := P.fits R P.right
   have inRange (x) (h : x ∈ R) : f x ∈ range 3 :=
     mem_range.mpr (by rw [e _ h]; exact (shape P.right.size t).1 _ h)

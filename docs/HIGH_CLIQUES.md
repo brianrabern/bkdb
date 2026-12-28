@@ -1,5 +1,15 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**Repeated contacts.** [Counting repeated contacts on high triangles](TRIANGLE_PORTS.md)
+gives two results at every order. If the low components are edges
+meeting at most two high triangles each, [four colors suffice](../proofs/bk9-core/TriEdgeColor.lean)
+with arbitrary repeated contacts. The proof allows different missing
+colors on the triangles. A separate [mixed theorem](TRIANGLE_PORTS.md#a-mixed-three-color-theorem)
+combines selected leaves of types $1+1+1$ and $2+1$ with certain
+two-triangle components without leaves. It uses the four-critical
+density theorem as an explicit hypothesis. The full triangle case
+remains open.
+
 **Cycles of agreements.** [Coloring through cycles of high triangles](TRIANGLE_RINGS.md)
 proves four-colorability for 3-connected $K_5$-free graphs of maximum
 degree five with high triangles, when each tiled low component meets

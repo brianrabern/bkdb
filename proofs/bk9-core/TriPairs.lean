@@ -15,21 +15,22 @@ def Backed (G : SimpleGraph V) [DecidableRel G.Adj] (U : Finset V) (x : V) :=
   ∀ Q, Triple G Q → Single G Q x ∧
     (0 < degIn G Q x → 2 ≤ ∑ y ∈ U, degIn G Q y)
 
-theorem backedColor (cap : Cap G) (cov : ∀ x, G.degree x = 5 → ∃ Q, x ∈ Q ∧ Triple G Q)
-    (ky : DensityFour G)
-    (rep : ∀ U ∈ pieces G, Possible G U → ∃ x, Backed G U x) :
-    G.Colorable 4 := by
+theorem backedFamily (cov : ∀ x, G.degree x = 5 → ∃ Q, x ∈ Q ∧ Triple G Q)
+    (ky : DensityFour G) {J : Finset (Finset V)} (sub : J ⊆ pieces G)
+    (Pick : Finset V → V → Prop) (rep : ∀ U ∈ J, ∃ x, Backed G U x ∧ Pick U x) :
+    ∃ g, Fits G six g ∧ ∀ U ∈ J, ∃ x, Pick U x ∧
+      ¬Set.InjOn g ↑(anchors G (highs G) x) := by
   rcases isEmpty_or_nonempty V with empty|nv
-  · exact ⟨⟨fun x => isEmptyElim x,fun {x} => isEmptyElim x⟩⟩
+  · obtain ⟨g,F⟩ := (fullMenu cov).start
+    exact ⟨g,F,fun U m => (rep _ m).elim fun x _ => isEmptyElim x⟩
   obtain ⟨v⟩ := nv
-  let J := (pieces G).filter (Possible G)
-  have sub : J ⊆ pieces G := filter_subset ..
-  have pick (U) : ∃ x, U ∈ J → Backed G U x := by
+  have pick (U) : ∃ x, U ∈ J → Backed G U x ∧ Pick U x := by
     by_cases h : U ∈ J
-    · obtain ⟨x,m⟩ := rep _ (sub h) (mem_filter.mp h).2
+    · obtain ⟨x,m⟩ := rep _ h
       exact ⟨x,fun _ => m⟩
     exact ⟨v,fun m => (h m).elim⟩
-  choose r hr using pick
+  choose r hrp using pick
+  have hr (U) (m : U ∈ J) := (hrp U m).1
   let X := J.image r
   have low : ∀ x ∈ X, x ∉ highs G := by
     intro x m
@@ -89,32 +90,31 @@ theorem backedColor (cap : Cap G) (cov : ∀ x, G.degree x = 5 → ∃ Q, x ∈ 
         (Fintype.equivFin Q).symm)
     refine ⟨permute Q u,mem_image_of_mem _ (mem_univ _),fun x l => ?_⟩
     simp [permute,l,u,q,p]
+  refine ⟨g,F,fun U j => ⟨r U,(hrp U j).2,fun inj => ?_⟩⟩
+  have i := mem_union_right (highs G) (show r U ∈ X from mem_image_of_mem _ j)
+  have t : (anchors G (highs G) (r U)).image g ⊆ (range 3).erase (g (r U)) := by
+    intro c a
+    obtain ⟨y,l,rfl⟩ := mem_image.mp a
+    have d := mem_union_left X (mem_anchors.mp l).1
+    exact mem_erase.mpr ⟨(h _ i _ d (mem_anchors.mp l).2).symm,mem_range.mpr (b _ d)⟩
+  have u := card_le_card t
+  rw [card_image_iff.mpr inj,card_erase_of_mem (mem_range.mpr (b _ i)),card_range] at u
+  change degIn G (highs G) (r U) ≤ 3 - 1 at u
+  rw [(hr _ j).2.1] at u
+  omega
+
+theorem backedColor (cap : Cap G) (cov : ∀ x, G.degree x = 5 → ∃ Q, x ∈ Q ∧ Triple G Q)
+    (ky : DensityFour G)
+    (rep : ∀ U ∈ pieces G, Possible G U → ∃ x, Backed G U x) :
+    G.Colorable 4 := by
+  obtain ⟨g,F,h⟩ := backedFamily cov ky (filter_subset (Possible G) (pieces G))
+    (Backed G) (fun U m => (rep _ (mem_filter.mp m).1 (mem_filter.mp m).2).imp fun _ b => ⟨b,b⟩)
   apply finish ((fullMenu cov).paint F)
   intro U m
   by_contra bad
-  have j : U ∈ J := mem_filter.mpr ⟨m,g,F,bad⟩
-  have x := (hr U j).1
-  have u := (hr U j).2.1
-  have i := mem_union_right (highs G) (show r U ∈ X from mem_image_of_mem _ j)
-  have le : 2 ≤ #(lists G g (r U)) := by
-    have distinct : 3 ≠ g (r U) := (b _ i).ne.symm
-    rw [← card_pair distinct]
-    apply card_le_card
-    refine insert_subset ?_ (singleton_subset_iff.mpr ?_)
-    · refine mem_sdiff.mpr ⟨mem_range.mpr (by decide),?_⟩
-      rintro l
-      obtain ⟨y,k,e⟩ := mem_image.mp l
-      exact (b _ (mem_union_left X (mem_anchors.mp k).1)).ne e
-    refine mem_sdiff.mpr ⟨mem_range.mpr ((b _ i).trans (by decide)),?_⟩
-    rintro l
-    obtain ⟨y,k,e⟩ := mem_image.mp l
-    exact h _ i _ (mem_union_left X (mem_anchors.mp k).1) (mem_anchors.mp k).2 e.symm
-  have d := (splitDegree m x).1
-  have ne : G.degree (r U) ≠ 5 := fun e => pieceLow m x (mem_filter.mpr ⟨mem_univ _,e⟩)
-  have := cap (r U)
-  exact bad (listCol_of_surplus (allBalanced m).conn (fun _ l => (available cap m l).1)
-    x (by omega))
-
+  obtain ⟨x,b,n⟩ := h U (mem_filter.mpr ⟨m,g,F,bad⟩)
+  exact n ((available (f := g) cap m b.1).2 (le_of_not_gt fun t =>
+    bad (listCol_of_surplus (allBalanced m).conn (fun _ l => (available cap m l).1) b.1 t)))
 
 theorem leafHits (H : Frame G) (m : U ∈ pieces G) (p : Possible G U)
     (one : ∀ Q ∈ near G U, ∀ z ∈ U, Single G Q z)

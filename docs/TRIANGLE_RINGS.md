@@ -1,5 +1,9 @@
 # Coloring through cycles of high triangles
 
+[Counting repeated contacts](TRIANGLE_PORTS.md) gives a subsequent
+partial answer for mixed families and a four-color theorem for
+low edges meeting at most two triangles.
+
 Can 3-connectivity let us choose the [agreements](SIGNED_CONTACTS.md)
 without creating a cycle? There is a small reason to change the question.
 Sometimes no choice of agreements works, even though **every** coloring
