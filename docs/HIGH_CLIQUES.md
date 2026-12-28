@@ -1,10 +1,31 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
 **Conjecture 12.1 remains open.** See [the paper](../proofs/book/manuscript/paper.pdf)
-for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/667d0d9c9cf99b6922e68449273234ef462586d3/docs/HIGH_CLIQUES.md)
+for the statement and [the research branch](https://github.com/brianrabern/bkdb/blob/eeaa56ea70562d306777c68a200bd6473d1bc636/docs/HIGH_CLIQUES.md)
 for the later searches and exchange arguments. Sections 5 and 6 below
 give the reduction to 3-connected graphs and the Lean result for high
 components of order at most two.
+
+### Four-cliques with arbitrary edges among the lows
+
+**The four-clique case of Conjecture 12.1 is proved at every order.**
+Suppose $G$ has maximum degree at most five, its degree-five vertices
+induce a disjoint union of four-cliques, and every vertex outside
+each such clique has at most one neighbor in it. Then $G$ is
+four-colorable if and only if it contains no $K_5$. In particular,
+the only 5-critical graph in this class is $K_5$.
+
+[Moving a blank through the low vertices](https://github.com/brianrabern/bkdb/blob/eeaa56ea70562d306777c68a200bd6473d1bc636/docs/LOW_SLIDES.md)
+counts the boundary of a whole low component. Two mobile ports
+prevent different high cliques from claiming the same component.
+When two exits from one high clique could leave a deficit, enter
+a low four-clique from opposite sides. A third vertex would have
+to see two different forbidden colors.
+
+Lean checks the [critical and coloring theorems](https://github.com/brianrabern/bkdb/blob/eeaa56ea70562d306777c68a200bd6473d1bc636/proofs/bk9-core/LowGraph.lean).
+The [verification script](https://github.com/brianrabern/bkdb/blob/eeaa56ea70562d306777c68a200bd6473d1bc636/proofs/bk9-core/verify-low.sh)
+also replays the proofs with Lean, Lean4Lean and Nanoda. The full
+conjecture allows smaller high components and mixtures of orders.
 
 ### One extra blank
 
