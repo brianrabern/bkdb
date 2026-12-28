@@ -1,5 +1,15 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**[Simultaneous repetitions by Brooks](DISTINCT_CLIQUES.md).**
+Choose a mixed triple of high neighbors in each low component and
+assign each triple a different high clique that it meets. Then all
+the repetitions can be realized together, for any number of components.
+[Lean](../proofs/bk9-core/AgreementMarriage.lean) gives a Hall
+obstruction and confines all mixed pairs to two high cliques when
+three components all offer triples. [Counting the remaining contacts](THREE_OFFERS.md)
+rules out that case on paper. A component offering no triple and
+larger deficient families still need to be handled.
+
 **[The fourth place and the third component](MIXED_LEAF.md).**
 A least counterexample has at least three low components, and a low
 with at least three high neighbors in at least two high cliques.

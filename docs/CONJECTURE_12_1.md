@@ -77,6 +77,16 @@ one member of it. Then $G$ is 5-Ore.
    put a pure leaf into the fourth place of a high triangle,
    freeing a repetition at the next vertex.
 
+   **Simultaneous choice.** Let each component offer every high
+   clique participating in a mixed triple of high neighbors at one
+   of its vertices. Some family of components must collectively
+   offer fewer cliques than its size. Otherwise choose distinct
+   representatives, [merge triples and apply Brooks](DISTINCT_CLIQUES.md).
+   This [Hall obstruction](../proofs/bk9-core/AgreementMarriage.lean)
+   holds for arbitrary order and number of components. If there are
+   exactly three, [at least one offers nothing](THREE_OFFERS.md)
+   by a further paper argument.
+
 7. **Open.** Rule out this irredundant cover. In concrete terms, assign
    the four colors injectively on each high clique so that **each**
    low component fails the test on **at least one** class. Different
@@ -216,10 +226,8 @@ contact in the second component into a four-clique.
 
 ## What still has to be done
 
-The choice in Step 6 is made **after** omitting $D$. Its reserved
-colors need not leave a pair we can interchange at $D$. Even the
-bound on the number of components is silent once there are four or
-more. The unresolved point is how to change the choices for several
-components together. The count $|D|-1$ explains exactly when an
-individual component stops us. It does not settle that simultaneous
-choice.
+The simultaneous theorem gives sufficient conditions for arranging
+repetitions. A component may offer no mixed triple at all. Even if
+each offers one, several components may rely on too few high cliques.
+Step 7 still needs a way to deal with these families, possibly by
+using extensions that require no repetition.

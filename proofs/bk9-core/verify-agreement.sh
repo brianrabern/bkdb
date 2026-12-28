@@ -13,7 +13,7 @@ for f in Fork Layer JointWidth RainbowDoor RainbowSearch RainbowWall RainbowCoun
     TriPeel TriForce TriExtend TriDouble TriBlank TriFork TriLift TriCore \
     TriTour TriNinth TriTransport TriSplit TriGuard TriFirst TriClaim TriPrice TriBalance TriEscape \
     TriGate TriBill TriCut TriTen TriReserve TriSecond \
-    TriPalette TriLoad TriMenu TriStrip TriSix TriSigned TriTiles PairClosure; do
+    TriPalette TriLoad TriMenu TriStrip TriSix TriSigned TriTiles TriRoots PairClosure; do
   echo "$f"
   lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
 done
@@ -31,7 +31,8 @@ for f in AgreementFrame AgreementPeel AgreementOre AgreementTest AgreementBounda
     AgreementShared AgreementDiagonal AgreementRecombine AgreementOneColour AgreementCover AgreementBudget \
     AgreementCommonColour AgreementUnique AgreementObstruction \
     AgreementTileGlue AgreementWholeBlocks AgreementTileTest AgreementIsolated AgreementTileCover \
-    AgreementFrozen AgreementRequests AgreementPeers AgreementForkSide AgreementUniform AgreementCyclePacking; do
+    AgreementFrozen AgreementRequests AgreementPeers AgreementForkSide AgreementUniform AgreementCyclePacking \
+    AgreementTrim AgreementCubic AgreementMerge AgreementOwners AgreementMarriage; do
   echo "$f"
   lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
 done
@@ -49,6 +50,7 @@ import AgreementCenter
 import AgreementTwoLow
 import AgreementTileCover
 import AgreementCyclePacking
+import AgreementMarriage
 open BK9.V3.Agreement
 #print Frame
 #print Smaller
@@ -388,5 +390,23 @@ open BK9.V3.Agreement
 #print axioms Least.threeOfFour
 #check Least.endWithCycles
 #print axioms Least.endWithCycles
+#check Triples.trim
+#print axioms Triples.trim
+#check Triples.System.cubic
+#print axioms Triples.System.cubic
+#check Triples.System.merge
+#print axioms Triples.System.merge
+#check Triples.System.solve
+#print axioms Triples.System.solve
+#check Least.safeRow
+#print axioms Least.safeRow
+#check Least.arrange
+#print axioms Least.arrange
+#check Least.shortage
+#print axioms Least.shortage
+#check Least.escape
+#print axioms Least.escape
+#check Least.threeNarrow
+#print axioms Least.threeNarrow
 LEAN
 lean -DwarningAsError=true "$work/Audit.lean"
