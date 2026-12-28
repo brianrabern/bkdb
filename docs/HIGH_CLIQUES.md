@@ -1,6 +1,16 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
-**The independent-low, four-clique case is proved at every order.**
+**The four-clique case is proved at every order, including edges among lows.**
+[Moving a blank through the low vertices](LOW_SLIDES.md) shows that
+when all high components are four-cliques with single contact,
+the only 5-critical graph is $K_5$. In fact every $K_5$-free
+graph in this class is four-colorable.
+[Lean checks both graph theorems](../proofs/bk9-core/LowGraph.lean).
+The proof counts the boundary of each reached low component and
+compares the colors missing on entering a low four-clique from
+opposite sides.
+
+**The independent-low argument also gives a repair bound.**
 [One extra blank](ONE_EXTRA_BLANK.md) gives a direct four-coloring
 under the single-contact hypothesis. [Lean checks the graph theorem](../proofs/bk9-core/ClearGraph.lean).
 Starting with one rainbow, [two blanks suffice](../proofs/bk9-core/ClearRepair.lean).

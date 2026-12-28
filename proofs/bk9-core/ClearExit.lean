@@ -18,18 +18,28 @@ theorem First.old (A : First B f q) (p : Run B f n g x) (le : n ≤ A.age)
     (t) (ne : B q t ≠ x) : g (B q t) = f (B q t) :=
   p.untouched ne (fun k h w => le.trans (A.least k h t w))
 
-theorem First.intact (A : First B f q) {π} (p : Legal (view B f q) π) :
+-- The two local moves use only the board at arrival.
+structure Visit (B : Net W Q) (f : State W) (q : Q) where
+  g : State W
+  s : Slot
+  blank : g (B q s) = none
+  old : ∀ t, B q t ≠ B q s → g (B q t) = f (B q t)
+
+def First.visit (A : First B f q) : Visit B f q :=
+  ⟨A.g,A.s,A.run.blank,A.old A.run le_rfl⟩
+
+theorem Visit.intact (A : Visit B f q) {π} (p : Legal (view B f q) π) :
     Legal (view B A.g q) π := by
   refine ⟨p.1,fun v => ?_⟩
   change A.g _ ≠ _
   by_cases e : B q v = B q A.s
-  · rw [e,A.run.blank]; simp
-  rw [A.old A.run le_rfl v e]
+  · rw [e,A.blank]; simp
+  rw [A.old v e]
   exact p.2 v
 
 /-- An exit has a local certificate at the issuing clique, and
 was originally mobile and free there. -/
-structure Exit (A : First B f q) (t : Slot) : Prop where
+structure Exit (A : Visit B f q) (t : Slot) : Prop where
   mobile : Mobile (view B f q) t.1
   free : Free B f q (B q t)
   untied : ¬Twin (view B f q) t.1
@@ -38,14 +48,14 @@ structure Exit (A : First B f q) (t : Slot) : Prop where
     ∀ h, Change (put A.g (B q A.s) a) h (B q t) → h (B q t) = none →
       (∃ π, Legal (view B h q) π) ∧ ¬Wall (view B h q)
 
-theorem hardExit (S : Simple B) (F : Live B f) (A : First B f q)
+theorem hardExit (S : Simple B) (F : Live B f) (A : Visit B f q)
     {π} (ok : Legal (view B f q) π)
     (ban : ¬Accept B A.g q (B q A.s) (π A.s.1)) (pin : ¬Mobile (view B f q) A.s.1)
     (m : t ∈ pay (view B f q) (π A.s.1)) : Exit A t := by
   obtain ⟨mov,val,single⟩ := (mem_filter.mp m).2
   have ne : t.1 ≠ A.s.1 := by rintro e; exact pin (e ▸ mov)
   have diff : B q t ≠ B q A.s := (S q).ne (fun e => ne (congrArg Prod.fst e))
-  have orig := (A.old A.run le_rfl t diff).trans val
+  have orig := (A.old t diff).trans val
   refine ⟨mov,supportFree S F ok pin mov val,?_,π A.s.1,val,orig,ban,?_⟩
   · rintro ⟨_,c,_,d,_⟩
     have eq := Option.some.inj ((d t.2).symm.trans val)
@@ -54,7 +64,7 @@ theorem hardExit (S : Simple B) (F : Live B f) (A : First B f q)
   intro h step blank
   have same (v) (u : B q v ≠ B q t) (w : B q v ≠ B q A.s) :
       h (B q v) = f (B q v) := by
-    rw [step _ u,putting _ _ _ _ w,A.old A.run le_rfl _ w]
+    rw [step _ u,putting _ _ _ _ w,A.old _ w]
   have hx : h (B q A.s) = some (π A.s.1) := (step _ (Ne.symm diff)).trans (placed ..)
   obtain ⟨ρ,inj,atT,fit⟩ := transfer ok pin mov
   refine ⟨⟨ρ,inj,fun v => ?_⟩,?_⟩
@@ -103,7 +113,7 @@ theorem nearToll (S : Simple B) (n : Near B f q i a (B q s)) :
   exact (card_le_card sub).trans (by simp [Ne.symm si])
 
 /-- A threatened wall gives a slide within the exceptional port. -/
-theorem nearExit (S : Simple B) (F : Live B f) (A : First B f q)
+theorem nearExit (S : Simple B) (F : Live B f) (A : Visit B f q)
     (G : Live B A.g) (nw : ¬Wall (view B f q)) (nwG : ¬Wall (view B A.g q)) (n : Near B A.g q i a (B q A.s)) :
     #(openSlots (view B f q)) ≤ 4 ∧ Exit A (A.s.1,!A.s.2) := by
   let t : Slot := (A.s.1,!A.s.2)
@@ -113,7 +123,7 @@ theorem nearExit (S : Simple B) (F : Live B f) (A : First B f q)
     have d := congrArg Prod.snd e; simp [t] at d)
   have matchOld (v) (mv : v ∈ panel B q i) (d : v ≠ B q A.s) : f v = some a := by
     obtain ⟨u,rfl⟩ := incident mv
-    exact (A.old A.run le_rfl u d).symm.trans (n.2.2 _ mv d)
+    exact (A.old u d).symm.trans (n.2.2 _ mv d)
   have miss : f (B q A.s) ≠ some a := by
     intro same
     apply nw
@@ -151,26 +161,26 @@ theorem nearExit (S : Simple B) (F : Live B f) (A : First B f q)
 
 variable [Fintype Q]
 
-noncomputable def exits (A : First B f q) := univ.filter (Exit A)
+noncomputable def exits (A : First B f q) := univ.filter (Exit A.visit)
 
 theorem price (H : Stuck B f) (A : First B f q) (nw : ¬Wall (view B f q)) :
     #(openSlots (view B f q)) ≤ 4 * #(exits A) := by
   have G := A.run.safe H.good
   by_cases n : ∃ i a, Near B A.g q i a (B q A.s)
   · obtain ⟨_,_,v⟩ := n
-    obtain ⟨le,e⟩ := nearExit H.simple H.good A G.live nw (fun w => nw (G.keep q w)) v
+    obtain ⟨le,e⟩ := nearExit H.simple H.good A.visit G.live nw (fun w => nw (G.keep q w)) v
     have : 0 < #(exits A) := card_pos.mpr ⟨_,mem_filter.mpr ⟨mem_univ _,e⟩⟩
     omega
   obtain ⟨a,no⟩ := not_forall.mp
     (show ¬∀ a, Accept B A.g q (B q A.s) a from (distinct H A.run).2.1 q ⟨_,rfl⟩)
   have pin : ¬Mobile (view B f q) A.s.1 := by
     rintro ⟨_,_,p,k,d⟩
-    exact d ((vetoPin H.simple (A.intact p) no n).trans
-      (vetoPin H.simple (A.intact k) no n).symm)
+    exact d ((vetoPin H.simple (A.visit.intact p) no n).trans
+      (vetoPin H.simple (A.visit.intact k) no n).symm)
   obtain ⟨π,p⟩ := H.good q
-  rw [← vetoPin H.simple (A.intact p) no n] at no
+  rw [← vetoPin H.simple (A.visit.intact p) no n] at no
   have sub : pay (view B f q) (π A.s.1) ⊆ exits A := fun t m =>
-    mem_filter.mpr ⟨mem_univ _,hardExit H.simple H.good A p no pin m⟩
+    mem_filter.mpr ⟨mem_univ _,hardExit H.simple H.good A.visit p no pin m⟩
   have le := toll p pin
   rw [ite_eq_right (nw),Nat.add_zero] at le
   exact le.trans (Nat.mul_le_mul_left _ (card_le_card sub))

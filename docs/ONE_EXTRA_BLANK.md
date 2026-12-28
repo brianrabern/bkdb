@@ -214,8 +214,9 @@ turns the low moves into switches with at most $k+1$ rainbow rows
 and at most $k+2$ rows without a common available color across a
 switch. For one rainbow this gives **two blanks and three exceptional
 rows** at every order. Whether **one blank and two exceptional rows**
-always suffice remains open. The general conjecture also allows
-edges among lows and other high clique sizes.
+always suffice remains open. [The coloring argument now extends to edges among lows](LOW_SLIDES.md)
+when every high component is a four-clique. Other high clique sizes
+are allowed in the general conjecture.
 
 ## Verification
 
