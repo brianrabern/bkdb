@@ -25,7 +25,8 @@ for f in AgreementFrame AgreementPeel AgreementOre AgreementTest AgreementBounda
     AgreementBarrier AgreementAvoid AgreementMinority AgreementSolo AgreementThree AgreementTripod \
     AgreementTree AgreementSeparate AgreementTight AgreementStep AgreementIntersection AgreementThird AgreementReach AgreementIsolation \
     AgreementAppend AgreementOutside AgreementExhaust \
-    AgreementCross AgreementReplace AgreementCenter AgreementDistrict AgreementTerritory AgreementZones AgreementBranches; do
+    AgreementCross AgreementReplace AgreementCenter AgreementDistrict AgreementTerritory AgreementZones AgreementBranches \
+    AgreementShore AgreementNarrow AgreementCascade AgreementDetour AgreementBypass AgreementTwoLow; do
   echo "$f"
   lean -DwarningAsError=true -o "$work/$f.olean" "$f.lean"
 done
@@ -40,7 +41,7 @@ import AgreementChoice
 import AgreementComponent
 import AgreementExhaust
 import AgreementCenter
-import AgreementBranches
+import AgreementTwoLow
 open BK9.V3.Agreement
 #print Frame
 #print Smaller
@@ -256,5 +257,31 @@ open BK9.V3.Agreement
 #print axioms Least.branches
 #check Fan.branches
 #print axioms Fan.branches
+#check Shore.lock
+#print axioms Shore.lock
+#check Narrow.row
+#print axioms Narrow.row
+#check Narrow.three
+#print axioms Narrow.three
+#check Narrow.side
+#print axioms Narrow.side
+#check Narrow.drop
+#print axioms Narrow.drop
+#check Shore.descend
+#print axioms Shore.descend
+#check TriplePin.minimize
+#print axioms TriplePin.minimize
+#check MinimalPins.detour
+#print axioms MinimalPins.detour
+#check MinimalPins.avoidThird
+#print axioms MinimalPins.avoidThird
+#check MinimalPins.bypass
+#print axioms MinimalPins.bypass
+#check MinimalPins.ends
+#print axioms MinimalPins.ends
+#check Fan.detour
+#print axioms Fan.detour
+#check MinimalPins.twoLow
+#print axioms MinimalPins.twoLow
 LEAN
 lean -DwarningAsError=true "$work/Audit.lean"

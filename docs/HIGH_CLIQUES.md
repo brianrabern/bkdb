@@ -1,5 +1,15 @@
 # A candidate for the central lemma: critical graphs whose highs form cliques
 
+**[A connected separator gives a smaller triple](CONNECTED_SEPARATOR.md).**
+Suppose two exposed vertices always agree. If one connected set of
+remaining degree at most four separates them, deleting part of that set
+leaves three exposed vertices that agree. In a smallest region with
+such a triple, we can erase the entire low-degree component of the
+third vertex, keeping the other two terminals, and still join them.
+[Lean descent](../proofs/bk9-core/AgreementDetour.lean) ·
+[From a fan to the surviving path](../proofs/bk9-core/AgreementBypass.lean).
+The path can pass through further high cliques.
+
 **[Two separated components](TWO_BRANCHES.md).** For three exposed
 vertices forced to agree, two of them high, the two-contact theorem
 forces two separated components of original lows after setting aside
