@@ -44,6 +44,10 @@ an antichain. In the immediate case even replacing both ends of the
 artificial edge cannot realise the smaller graph while keeping the
 other vertices in place.
 
+[Watching just the mate](ROOTED_CUT.md) gives a different necessary
+condition for a return. The mate needs two edge-disjoint routes out
+of the old witness even after the forbidden fixed components are deleted.
+
 ## Two cuts at first return
 
 Work on one side of a sink with no Ore witness. Let $J$ on $W$ be a
