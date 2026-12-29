@@ -1,5 +1,5 @@
 import BookAudit
-import ExitReduction
+import DeletionCut
 import AllDegrees
 
 /-! Compare the two bkdb routes after BookAudit has checked the
@@ -26,7 +26,9 @@ run_cmd do
   let shared := density ++ [``BK9.V3.Partition.cost]
   for root in [``ThreeEdges.Support.Policy.Trial.sees, ``ThreeEdges.Support.Policy.Departure.persists,
       ``ThreeEdges.Support.Policy.Departure.high_target,
-      ``ThreeEdges.Support.Policy.Departure.fixed_regions,
+      ``ThreeEdges.TwoExits.Example12.three, ``ThreeEdges.TwoExits.marks,
+      ``ThreeEdges.Switch.separate_low, ``ThreeEdges.TwoExits.PairCore.nonOre,
+      ``ThreeEdges.Support.Policy.matching_return, ``ThreeEdges.Support.Policy.Departure.fixed_regions,
       ``ThreeEdges.Support.Policy.Departure.fixed_targets, ``ThreeEdges.TwoExits.Obstruction.nonOre,
       ``ThreeEdges.Support.Policy.Departure.other_target, ``ThreeEdges.Return.two_cuts] do
     let (_, used) := (visit env root).run {}

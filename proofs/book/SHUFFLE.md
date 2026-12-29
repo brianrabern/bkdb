@@ -32,6 +32,11 @@ incidence bounds are still used later.
 For antecedents of the trials, fork and count see
 [Wang, §§6–8](https://arxiv.org/abs/2612.33470).
 
+There is now a [separate density-free reduction](THREE_ENDS.md)
+for the two exits. In a least counterexample to Conjecture 12.1,
+deleting any vertex leaves a 3-edge-connected graph. The reduction
+also applies to the immediate four-clique below.
+
 ## Two cuts at first return
 
 Work on one side of a sink with no Ore witness. Let $J$ on $W$ be a
@@ -240,9 +245,8 @@ high neighbors may overlap. See [TwinCores](TwinCores.lean).
 
 **What remains open.** The smaller graph uses an artificial vertex.
 It need not be a witness in any partition, so one cannot iterate
-first return on it. Even a proof of Conjecture 12.1 applied to these
-smaller graphs would still leave the immediate four-clique case in
-this argument. The [dependency audit](CompareAudit.lean) checks the
+first return on it. The [monochromatic side](THREE_ENDS.md) now gives a
+smaller counterexample even for the immediate four-clique. The [dependency audit](CompareAudit.lean) checks the
 two reductions and the non-Ore conclusion separately from the book
 theorem, which still uses density.
 
@@ -397,10 +401,10 @@ still be needed to obtain a departure without the fork lemma.
 The Ore argument still uses critical density. The trial and
 persistence arguments are now independent of it.
 
-The first unresolved alternatives with exactly two exits are a
-common high target receiving an adjacent pair with three fixed
-neighbors each, and two distinct targets. For instance the
-argument allows two different fixed targets. A local exclusion of
+With exactly two exits and a non-Ore returning witness, both a
+common target and two distinct targets now yield a counterexample
+to Conjecture 12.1 at least four vertices smaller. Minimality of
+the partition does not rule out that graph. A local exclusion of
 exactly two would still leave returns with three or more exits.
 
 ## Why some high sees two highs

@@ -12,6 +12,7 @@ modules=(ThreeEdges TwoExits Return Walk Exchanges Count BookEndgame Book HoldSe
          ShoreCapacity ExitStar DomainWalk ActiveRow PairedRow Interior Reserved Qualification SinkRows BoardMoves FullRows Motion
          Pendant Simultaneous BoardWitness LocalShape WitnessBoard
          OreSlack OreWitness FixedBoundary ForcedCore OreContact BoundaryReduction TwinCores ExitReduction
+         OreSwitch OreRegions OreThird OreMarks PairCore PairMarks PairReturn MatchingCut DeletionCut
          TwinTags SingleTip TerminalTip NineReturn OreResidue
          HighPartition MarkRows DirectCensus FourLowEdges MatchingPalette
          TrianglePalette HighFork LocalGeometry TwinColour TwinWings IsolatedHigh
@@ -26,7 +27,7 @@ for module in "${modules[@]}"; do
         exit 1
     fi
 done
-lake build FourCut NoBridge CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit NoSecondFive LargeFive HighSquares \
+lake build FourCut NoBridge ForcedEdge CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit NoSecondFive LargeFive HighSquares \
     Partition.FreeOption Partition.WingRows BlockedThirteen SplitHighs PairDegrees ThreeTipsGroups DirectParent
 # Compare only after the standalone audit. Neither proof imports CompareAudit.
 if [[ "${1:-}" == "--compare" ]]; then
