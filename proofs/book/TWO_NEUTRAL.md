@@ -114,11 +114,10 @@ This is the [rival cut](RivalContact.lean).
 So $B$ supplies at least two exits in addition to the two from $S$.
 That proves the theorem.
 
-## What remains
+## What happens with more exits
 
-Two neutral exits can satisfy the numerical cut test at the starting
-witness. Reusing them forces a larger supply elsewhere in the sink.
-This rules out a uniform two-exit bound in a sink with an offer. It
-does not exclude a return to a witness with four or more exits. With
-additional exits a rival may bypass $B$ altogether. We also still
-need an eligible departure. The book proof retains its use of density.
+[Replay in both directions](REPLAY.md) extends this conclusion to
+three initial exits. Even with arbitrarily many initial exits,
+two returns with at most three exits each must share an old edge.
+Under replay, one of the two returning supports must contain a
+witness with at least four exits.

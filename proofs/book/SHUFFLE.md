@@ -48,9 +48,11 @@ other vertices in place.
 condition for a return. The mate needs two edge-disjoint routes out
 of the old witness even after the forbidden fixed components are deleted.
 
-When a row offers two replacements, we can [replay the same moves
-with the other spare](TWO_NEUTRAL.md). If the original witness has
-at most two exits, some witness in the same sink has at least four.
+For a [row with two offers](REPLAY.md), compare the parts of the
+old witness retained on two different returns. If both returns have
+at most three exits these parts are nested. Replaying the same moves
+forces four exits inside at least one returning support, regardless
+of the number of exits in the original witness.
 
 ## Two cuts at first return
 

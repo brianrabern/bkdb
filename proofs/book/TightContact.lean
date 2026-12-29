@@ -132,44 +132,25 @@ end
 
 include m sel sink d next path cur f
 
-/-- The lost shore of the first witness gives two exits from S in the
-returning position. No assumption about how many lows there are. -/
-theorem Departure.back_exits (wt : w ∈ T) (cov : T.erase w = (W.erase x ∩ T) ∪ B)
-    (dis : Disjoint (W.erase x ∩ T) B) (left : (W.erase x ∩ T).Nonempty)
-    (right : B.Nonempty) (cut : crossing F (W.erase x ∩ T) B = 2) : 2 ≤ exits G t b T (W.erase x ∩ T) := by
+omit f in
+theorem Departure.reverse_at : P.Trial G r K t b w x := by
   classical
   have reach := d.return_path next path
-  obtain ⟨out,_,stay⟩ := d.still_out m sel next path
-  have rigid := ThreeEdges.TwoExits.rigid f.critical cov wt dis left right cut (capJ m cur f _ wt)
-  have ws : w ∉ W.erase x ∩ T := fun k => d.outside
-    (d.witness.sub (mem_of_mem_erase (mem_inter.mp k).1))
+  obtain ⟨out,here,_⟩ := d.still_out m sel next path
   have step : P.Move G r K b s (exchange s b x w) := ⟨J,_,W,x,w,d,rfl,next⟩
   obtain ⟨D,dom⟩ := moved_domain sel m sink (.single step) (d.source m).1
     (by simp [exchange,(mem_anchors.mp d.hit).2.ne])
   have tr : P.Trial G r K s b x w := ⟨d.cur,d.source m,d.movable,d.hit,next⟩
   have now := (dom.enlarge m sel tr (mem_singleton_self _)).along m sel reach
-  have back := now.trial m sel (mem_insert_self ..) (f.sub wt)
+  exact now.trial m sel (mem_insert_self ..) here
     (mem_insert_of_mem (mem_singleton_self _)) (((cur.1.1.1 b).2 x).resolve_left out)
-  have lost : (W.erase x \ T).Nonempty := by
-    by_contra! no
-    have sub : W.erase x ⊆ T := sdiff_eq_empty_iff_subset.mp no
-    have inc : anchors J W x ⊆ anchors F (W.erase x ∩ T) w := by
-      intro i k
-      have ia := anchors_subset_erase J W x k
-      have wi := back.sees m sel f (sub ia) (fun eq => ws
-        (mem_inter.mpr ⟨eq ▸ ia,wt⟩)) (d.witness.edges (mem_anchors.mp k).2)
-      exact mem_anchors.mpr ⟨mem_inter.mpr ⟨ia,sub ia⟩,high_edge m cur f ⟨wt,rigid.1⟩ (f.sub (sub ia)) wi⟩
-    have five : 5 ≤ degIn F (W.erase x ∩ T) w := d.high.trans (card_le_card inc)
-    rcases rigid.2 with k|k
-    · have := k.three; omega
-    · have := k.two; omega
-  have split : W.erase x = W.erase x ∩ T ∪ (W.erase x \ T) := by rw [union_comm,sdiff_union_inter]
-  have old := d.witness.critical.erase_cut d.mem
-    (capJ m d.cur d.witness _ d.mem) split (disjoint_sdiff.mono_left inter_subset_right) left lost
-  unfold exits
-  apply old.trans
-  rw [← card_cutEdges,← card_cutEdges]
-  apply card_le_card
+
+omit sink in
+theorem Departure.back_set :
+    cutEdges J (W.erase x ∩ T) (W.erase x \ T) ⊆ exitSet G t b T := by
+  classical
+  have reach := d.return_path next path
+  have stay := (d.still_out m sel next path).2.2
   intro e he
   obtain ⟨es,eo,adj⟩ := mem_cutEdges.mp he
   obtain ⟨j,off⟩ := mem_sdiff.mp eo
@@ -177,7 +158,59 @@ theorem Departure.back_exits (wt : w ∈ T) (cov : T.erase w = (W.erase x ∩ T)
   have ne : e.1 ∉ fixed G t b := fun fix => off
     (fixed_keeps m sel d.cur cur reach d.witness f (mem_of_mem_erase ia) it fix
       (stay j) (.inl (mem_of_mem_erase j)) (d.witness.edges adj))
-  exact mem_cutEdges.mpr ⟨mem_sdiff.mpr ⟨es,ne⟩,mem_sdiff.mpr ⟨stay j,off⟩,d.witness.edges adj⟩
+  exact mem_cutEdges.mpr ⟨mem_sdiff.mpr ⟨it,ne⟩,mem_sdiff.mpr ⟨stay j,off⟩,d.witness.edges adj⟩
+
+/-- It suffices to bound the host contacts of the replacement in the
+old remainder. There is no upper bound on the size of either cut. -/
+theorem Departure.old_cut (wt : w ∈ T) (left : (W.erase x ∩ T).Nonempty)
+    (small : degIn G (W.erase x ∩ T) w ≤ 3) : 2 ≤ crossing J (W.erase x ∩ T) (W.erase x \ T) := by
+  classical
+  have back := d.reverse_at m sel sink next path cur
+  have ws : w ∉ W.erase x ∩ T := fun k => d.outside
+    (d.witness.sub (mem_of_mem_erase (mem_inter.mp k).1))
+  have lost : (W.erase x \ T).Nonempty := by
+    by_contra! no
+    have sub : W.erase x ⊆ T := sdiff_eq_empty_iff_subset.mp no
+    have inc : anchors J W x ⊆ anchors G (W.erase x ∩ T) w := by
+      intro i k
+      have ia := anchors_subset_erase J W x k
+      have wi := back.sees m sel f (sub ia) (fun eq => ws
+        (mem_inter.mpr ⟨eq ▸ ia,wt⟩)) (d.witness.edges (mem_anchors.mp k).2)
+      exact mem_anchors.mpr ⟨mem_inter.mpr ⟨ia,sub ia⟩,wi⟩
+    have five : 5 ≤ degIn G (W.erase x ∩ T) w := d.high.trans (card_le_card inc)
+    omega
+  have split : W.erase x = W.erase x ∩ T ∪ (W.erase x \ T) := by rw [union_comm,sdiff_union_inter]
+  have old := d.witness.critical.erase_cut d.mem
+    (capJ m d.cur d.witness _ d.mem) split (disjoint_sdiff.mono_left inter_subset_right) left lost
+  exact old
+
+theorem Departure.back_of_small (wt : w ∈ T) (left : (W.erase x ∩ T).Nonempty)
+    (small : degIn G (W.erase x ∩ T) w ≤ 3) : 2 ≤ exits G t b T (W.erase x ∩ T) := by
+  have old := d.old_cut m sel sink next path cur f wt left small
+  unfold exits
+  apply old.trans
+  rw [← card_cutEdges,← card_cutEdges]
+  apply card_le_card
+  intro e he
+  obtain ⟨h1,h2,h3⟩ := mem_cutEdges.mp (d.back_set m sel next path cur f he)
+  exact mem_cutEdges.mpr ⟨mem_sdiff.mpr ⟨(mem_cutEdges.mp he).1,(mem_sdiff.mp h1).2⟩,h2,h3⟩
+
+/-- The lost shore of the first witness gives two exits from S in the
+returning position. No assumption about how many lows there are. -/
+theorem Departure.back_exits (wt : w ∈ T) (cov : T.erase w = (W.erase x ∩ T) ∪ B)
+    (dis : Disjoint (W.erase x ∩ T) B) (left : (W.erase x ∩ T).Nonempty)
+    (right : B.Nonempty) (cut : crossing F (W.erase x ∩ T) B = 2) : 2 ≤ exits G t b T (W.erase x ∩ T) := by
+  have rigid := ThreeEdges.TwoExits.rigid f.critical cov wt dis left right cut (capJ m cur f _ wt)
+  apply d.back_of_small m sel sink next path cur f wt left
+  have le : anchors G (W.erase x ∩ T) w ⊆ anchors F (W.erase x ∩ T) w := by
+    intro i hi
+    obtain ⟨it,e⟩ := mem_anchors.mp hi
+    exact mem_anchors.mpr ⟨it,high_edge m cur f ⟨wt,rigid.1⟩ (f.sub (mem_inter.mp it).2) e⟩
+  apply (card_le_card le).trans
+  change degIn F (W.erase x ∩ T) w ≤ 3
+  rcases rigid.2 with k|k
+  · exact k.three.le
+  · have := k.two; omega
 
 #print axioms Departure.back_exits
 end ThreeEdges.Support.Policy
