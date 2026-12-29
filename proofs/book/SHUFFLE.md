@@ -65,6 +65,12 @@ common proof of the return bound and the connectivity step in Brooks'
 theorem. Delete the replacement and try to align the colours left
 for it on the two shores. Every available pair costs a crossing edge.
 
+[Which exits can a replacement use?](BLANK_PALETTE.md) applies
+the same principle before moving. At a largest partial colouring,
+every spare for a blank high with an offer needs two exits whose
+colours agree at just one end. They must still reach that spare
+after deleting the fixed components private to all its rivals.
+
 ## Two cuts at first return
 
 Work on one side of a sink with no Ore witness. Let $J$ on $W$ be a

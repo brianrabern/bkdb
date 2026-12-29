@@ -1,6 +1,6 @@
 # Which colour pairs must the cut carry?
 
-[Brooks](PaletteBrooks.lean) · [The BK return](TwoExits.lean) · [The shuffle](SHUFFLE.md)
+[Brooks](PaletteBrooks.lean) · [The BK return](TwoExits.lean) · [The shuffle](SHUFFLE.md) · [Testing all replacements](BLANK_PALETTE.md)
 
 Delete a vertex $x$ and divide what remains into two nonempty shores
 $A,B$. Colour each shore with $k$ colours. Which colour should we

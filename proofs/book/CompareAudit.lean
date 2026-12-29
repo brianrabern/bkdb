@@ -1,3 +1,6 @@
+import UsableExits
+import PaletteBrooks
+import PalettePairs
 import OneVeto
 import CyclePacking
 import AgreeRows
@@ -39,7 +42,11 @@ run_cmd do
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
   let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
-  for root in [``ThreeEdges.Forest.one_veto, ``ThreeEdges.Forest.cover_veto, ``ThreeEdges.Forest.savings,
+  for root in [``ThreeEdges.Palette.brooks, ``ThreeEdges.Palette.degree_product,
+      ``ThreeEdges.Support.Policy.best_paint, ``ThreeEdges.Support.Policy.BestPaint.locate,
+      ``ThreeEdges.Support.Policy.BestPaint.release, ``ThreeEdges.Support.Policy.Offer.all_pairs,
+      ``ThreeEdges.Support.Policy.Offer.same_list, ``ThreeEdges.Support.Policy.Offer.usable,
+      ``ThreeEdges.Forest.one_veto, ``ThreeEdges.Forest.cover_veto, ``ThreeEdges.Forest.savings,
       ``ThreeEdges.Forest.unique_saving, ``ThreeEdges.Forest.rigid,
       ``ThreeEdges.Forest.solve, ``ThreeEdges.Forest.Budget.fits, ``ThreeEdges.Forest.Budget.colour,
       ``ThreeEdges.Forest.Data.start, ``ThreeEdges.Forest.Best.second, ``ThreeEdges.Forest.Marked.add,
