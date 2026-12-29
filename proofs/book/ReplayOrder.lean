@@ -72,21 +72,13 @@ theorem Offer.not_smaller (colour : ColOn G ((T \ W.erase x).erase w) 4)
   rw [add] at lo
   omega
 
-omit now j touch walk rival hit in
+omit now j touch walk rival hit few in
 /-- The original returning witness can be restored on the other side
 of the replay square, even after the rival has made further moves. -/
-theorem Offer.restore (colour : ColOn G ((T \ W.erase x).erase w) 4) :
+theorem Offer.restore_of_outer (bound : exits G t b T ((T \ W.erase x).erase w) ≤ 3)
+    (colour : ColOn G ((T \ W.erase x).erase w) 4) :
     Witness G (exchange p b q w b) F T := by
   let B := (T \ W.erase x).erase w
-  have sub : B ⊆ T := (erase_subset ..).trans sdiff_subset
-  have bound : exits G t b T B ≤ 3 :=
-    le_trans (show exits G t b T B ≤ exits G t b T T by
-      unfold exits
-      rw [← card_cutEdges,← card_cutEdges]
-      apply card_le_card
-      intro e h
-      obtain ⟨a,k,l⟩ := mem_cutEdges.mp h
-      exact mem_cutEdges.mpr ⟨sdiff_subset_sdiff sub Subset.rfl a,k,l⟩) few
   have stay := o.keep_outer m sel sink d next path cur f other after diff (B := B) rfl
     steps colour bound
   have pre := o.replay m sel sink d next other after diff path
@@ -102,6 +94,21 @@ theorem Offer.restore (colour : ColOn G ((T \ W.erase x).erase w) 4) :
     exact stay (mem_erase.mpr ⟨iw,mem_sdiff.mpr ⟨it,ia⟩⟩)
   have iq : i ≠ q := fun eq => away (eq ▸ f.sub it)
   simp [exchange,iq,keep]
+
+omit now j touch walk rival hit in
+theorem Offer.restore (colour : ColOn G ((T \ W.erase x).erase w) 4) :
+    Witness G (exchange p b q w b) F T := by
+  let B := (T \ W.erase x).erase w
+  have sub : B ⊆ T := (erase_subset ..).trans sdiff_subset
+  have bound : exits G t b T B ≤ 3 :=
+    le_trans (show exits G t b T B ≤ exits G t b T T by
+      unfold exits
+      rw [← card_cutEdges,← card_cutEdges]
+      apply card_le_card
+      intro e h
+      obtain ⟨a,k,l⟩ := mem_cutEdges.mp h
+      exact mem_cutEdges.mpr ⟨sdiff_subset_sdiff sub Subset.rfl a,k,l⟩) few
+  exact o.restore_of_outer m sel sink d next path cur f other after diff steps bound colour
 
 #print axioms Offer.not_smaller
 #print axioms Offer.restore

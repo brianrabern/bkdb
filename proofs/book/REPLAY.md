@@ -155,6 +155,11 @@ has no upper bound on $n$.
 
 ## Where this leaves density
 
+[One witness for all the spares](COMMON_FIVE.md) extends the count to
+non-nested returns. If all witnesses in the sink have at most four
+exits, some witness has a four-edge cut with at least two vertices
+on each side.
+
 The four exits belong to an actual witness of the same sink. Four is
 also the size of a permissible critical cut. Nothing above rules out
 such a witness, or supplies the initial eligible row without a

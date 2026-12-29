@@ -46,19 +46,10 @@ theorem cut_at_deleted (crit : CriticalOn G (insert x A)) (out : x ∉ A)
     crossing,sum_insert (show x ∉ A \ S from fun k => out (mem_sdiff.mp k).1),add_comm] at h
   exact h
 
-/-- Both shores pay for missing row mates. Once these charges are
-included, two crossing shores could supply at most seven of eight edges. -/
-theorem nested_returns (crit : CriticalOn G (insert x A)) (out : x ∉ A)
-    (s : S ⊆ A) (r : R ⊆ A)
-    (size : 2 ≤ M.card)
-    (small : (M ∪ anchors G (S ∪ R) x).card ≤ 3)
-    (one : crossing G S (A \ S) + (M \ S).card ≤ 3)
-    (two : crossing G R (A \ R) + (M \ R).card ≤ 3) :
-    S ⊆ R ∨ R ⊆ S := by
-  by_contra! no
-  have left := cut_at_deleted crit out (sdiff_subset.trans s) (sdiff_nonempty.mpr no.1)
-  have right := cut_at_deleted crit out (sdiff_subset.trans r) (sdiff_nonempty.mpr no.2)
-  have pay := difference_cuts (G := G) s r
+/-- Only the places left by the common row mates can meet the two differences. -/
+theorem row_budget (size : 2 ≤ M.card)
+    (small : (M ∪ anchors G (S ∪ R) x).card ≤ 3) :
+    degIn G (S \ R) x + degIn G (R \ S) x ≤ 1 + (M \ S).card + (M \ R).card := by
   let D := M ∩ (S ∩ R)
   have missing : M ⊆ D ∪ ((M \ S) ∪ (M \ R)) := by
     intro i hi
@@ -78,7 +69,23 @@ theorem nested_returns (crit : CriticalOn G (insert x A)) (out : x ∉ A)
       (filter_subset_filter _ (sdiff_subset.trans subset_union_right)))
   have hi := (card_le_card inc).trans small
   rw [card_union_of_disjoint sep,card_union_of_disjoint dis] at hi
-  unfold degIn at left right
+  unfold degIn
+  omega
+
+/-- Both shores pay for missing row mates. Once these charges are
+included, two crossing shores could supply at most seven of eight edges. -/
+theorem nested_returns (crit : CriticalOn G (insert x A)) (out : x ∉ A)
+    (s : S ⊆ A) (r : R ⊆ A)
+    (size : 2 ≤ M.card)
+    (small : (M ∪ anchors G (S ∪ R) x).card ≤ 3)
+    (one : crossing G S (A \ S) + (M \ S).card ≤ 3)
+    (two : crossing G R (A \ R) + (M \ R).card ≤ 3) :
+    S ⊆ R ∨ R ⊆ S := by
+  by_contra! no
+  have left := cut_at_deleted crit out (sdiff_subset.trans s) (sdiff_nonempty.mpr no.1)
+  have right := cut_at_deleted crit out (sdiff_subset.trans r) (sdiff_nonempty.mpr no.2)
+  have pay := difference_cuts (G := G) s r
+  have hi := row_budget size small
   omega
 
 #print axioms nested_returns

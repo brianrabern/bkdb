@@ -26,12 +26,10 @@ theorem Departure.back_plus (E : Finset (V × V)) (sub : E ⊆ exitSet G t b T)
   rw [← card_cutEdges,← card_union_of_disjoint dis,exits,← card_cutEdges]
   exact card_le_card (union_subset (d.back_set m sel next path cur f) sub)
 
-/-- If the replacement is missing, all four edges of the old cut
-are exits, including the edges which used to end at x. -/
-theorem Departure.small_includes (hit : (W.erase x ∩ T).Nonempty)
-    (few : exits G t b T T ≤ 3) : w ∈ T := by
+theorem Departure.missing_bound (out : w ∉ T) :
+    crossing J (W.erase x ∩ T) (W.erase x \ T) + degIn J (W.erase x ∩ T) x ≤
+      exits G t b T T := by
   classical
-  by_contra out
   let A := W.erase x
   let S := A ∩ T
   let E := (anchors J S x).image fun v => (v,w)
@@ -50,22 +48,32 @@ theorem Departure.small_includes (hit : (W.erase x ∩ T).Nonempty)
     intro e h k
     obtain ⟨v,_,rfl⟩ := mem_image.mp k
     exact far (mem_sdiff.mp (mem_cutEdges.mp h).2.1).1
-  have bound := (d.back_plus m sel next path cur f E sub dis).trans few
+  have bound := d.back_plus m sel next path cur f E sub dis
   have eq : E.card = degIn J S x := card_image_of_injective _ (fun _ _ h => (Prod.mk.inj h).1)
+  rwa [eq] at bound
+
+/-- If the replacement is missing, all four edges of the old cut
+are exits, including the edges which used to end at x. -/
+theorem Departure.small_includes (hit : (W.erase x ∩ T).Nonempty)
+    (few : exits G t b T T ≤ 3) : w ∈ T := by
+  classical
+  by_contra out
+  let A := W.erase x
+  let S := A ∩ T
+  have bound := (d.missing_bound m sel sink next path cur f out).trans few
   have crit : CriticalOn J (insert x A) := by
     unfold A; rw [insert_erase d.mem]; exact d.witness.critical
   have lo := cut_at_deleted crit (notMem_erase _ _) (show S ⊆ A from inter_subset_left) hit
   rw [show A \ S = A \ T by ext; simp [S]] at lo
-  change crossing J S (A \ T) + E.card ≤ 3 at bound
+  change crossing J S (A \ T) + degIn J S x ≤ 3 at bound
   omega
 
-theorem Departure.row_charge {M : Finset V} (row : M ⊆ anchors G (W.erase x) w)
-    (hit : (W.erase x ∩ T).Nonempty) (few : exits G t b T T ≤ 3) :
+theorem Departure.row_bound {M : Finset V} (row : M ⊆ anchors G (W.erase x) w)
+    (wt : w ∈ T) :
     let S := W.erase x ∩ T
-    crossing J S (W.erase x \ S) + (M \ S).card ≤ 3 := by
+    crossing J S (W.erase x \ S) + (M \ S).card ≤ exits G t b T T := by
   classical
   intro S
-  have wt := d.small_includes m sel sink next path cur f hit few
   have tr := d.reverse_at m sel sink next path cur
   have stay := (d.still_out m sel next path).2.2
   let E := (M \ S).image (Prod.mk w)
@@ -83,7 +91,14 @@ theorem Departure.row_charge {M : Finset V} (row : M ⊆ anchors G (W.erase x) w
     exact d.outside (d.witness.sub (mem_of_mem_erase (mem_inter.mp (mem_cutEdges.mp h).1).1))
   have eq : E.card = (M \ S).card := card_image_of_injective _ (fun _ _ h => (Prod.mk.inj h).2)
   rw [show W.erase x \ S = W.erase x \ T by ext; simp [S]; tauto,← eq]
-  exact (d.back_plus m sel next path cur f E sub dis).trans few
+  exact d.back_plus m sel next path cur f E sub dis
+
+theorem Departure.row_charge {M : Finset V} (row : M ⊆ anchors G (W.erase x) w)
+    (hit : (W.erase x ∩ T).Nonempty) (few : exits G t b T T ≤ 3) :
+    let S := W.erase x ∩ T
+    crossing J S (W.erase x \ S) + (M \ S).card ≤ 3 := by
+  exact (d.row_bound m sel sink next path cur f row
+    (d.small_includes m sel sink next path cur f hit few)).trans few
 
 #print axioms Departure.row_charge
 end ThreeEdges.Support.Policy
