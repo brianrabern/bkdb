@@ -1,4 +1,4 @@
-import SwingRows
+import AgreeRows
 import Singletons
 import Columns
 import Patterns
@@ -37,7 +37,11 @@ run_cmd do
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
   let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
-  for root in [``ThreeEdges.Slots.Five.trapped, ``ThreeEdges.Slots.brooks, ``ThreeEdges.Slots.Swing.broken,
+  for root in [``ThreeEdges.Slots.outside, ``ThreeEdges.Slots.Five.openAt, ``ThreeEdges.Slots.Swing.region,
+      ``ThreeEdges.Slots.open_fives, ``ThreeEdges.Slots.Layout.split_paths, ``ThreeEdges.Slots.redirect,
+      ``ThreeEdges.Slots.Booking.aim, ``ThreeEdges.Slots.Booking.colour, ``ThreeEdges.Slots.rigid,
+      ``ThreeEdges.Slots.weighted, ``ThreeEdges.Slots.mix, ``ThreeEdges.Slots.cancel, ``ThreeEdges.Slots.forest,
+      ``ThreeEdges.Slots.three_or_agree, ``ThreeEdges.Slots.four_or_agree, ``ThreeEdges.Slots.Five.trapped, ``ThreeEdges.Slots.brooks, ``ThreeEdges.Slots.Swing.broken,
       ``ThreeEdges.Slots.Swing.avoids, ``ThreeEdges.Slots.Swing.successor, ``ThreeEdges.Slots.advance,
       ``ThreeEdges.Slots.colour, ``ThreeEdges.Slots.Layout.mobile, ``ThreeEdges.Slots.Layout.satisfy,
       ``ThreeEdges.Slots.round_rows, ``ThreeEdges.Slots.reserve, ``ThreeEdges.Slots.compare_rows,

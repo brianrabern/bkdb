@@ -100,9 +100,11 @@ theorem lift_real {a : Bin n V T} {x : V} (h : a.1 = Sum.inl x) :
   · exact ⟨(x,false),rfl,rfl⟩
   exact ⟨(x,true),rfl,rfl⟩
 
-structure Reservation (G : SimpleGraph V) (H : Finset V) (R : T → Fin (n+2) → Finset V) where
-  old : ↥(oldPairs G H) → V × Bool
-  in_old : ∀ e, (old e).1 ∈ e.val
+variable {E : Type}
+
+structure Booking (P : E → Finset V) (R : T → Fin (n+2) → Finset V) where
+  old : E → V × Bool
+  in_old : ∀ e, (old e).1 ∈ P e
   old_inj : Function.Injective old
   row : T → Bool → Fin (n+2)
   diff : ∀ t, Function.Injective (row t)
@@ -111,18 +113,18 @@ structure Reservation (G : SimpleGraph V) (H : Finset V) (R : T → Fin (n+2) �
   inj : Function.Injective tail
   free : ∀ e p, old e ≠ tail p
 
-theorem reserve (sub : ∀ t i, R t i ⊆ H) (size : ∀ t i, (R t i).card = 2)
-    (cap : traffic G H R) : Nonempty (Reservation G H R) := by
+omit [Fintype V] [Fintype T] in
+theorem unpack {P : E → Finset V}
+    (f : (E ⊕ (T × Fin (n+2))) → Bin n V T) (inj : Function.Injective f)
+    (single : ∀ e, ∃ x ∈ P e, (f (.inl e)).1 = Sum.inl x)
+    (pair : ∀ t i, (∃ x ∈ R t i, (f (.inr (t,i))).1 = Sum.inl x) ∨
+      (f (.inr (t,i))).1 = Sum.inr t) : Nonempty (Booking P R) := by
   classical
-  obtain ⟨f,inj,ok⟩ := round_rows sub size cap
-  have left (e : ↥(oldPairs G H)) : ∃ v : V × Bool, v.1 ∈ e.val ∧
+  have left (e : E) : ∃ v : V × Bool, v.1 ∈ P e ∧
       real n T v = f (.inl e) := by
-    have h := ok (.inl e)
-    cases g : (f (.inl e)).1 with
-    | inl x =>
-      obtain ⟨v,rfl,a⟩ := lift_real g
-      exact ⟨v,by by_contra n; simp [g,pay,n] at h,a⟩
-    | inr t => simp [g,pay] at h
+    obtain ⟨x,m,g⟩ := single e
+    obtain ⟨v,rfl,a⟩ := lift_real g
+    exact ⟨v,m,a⟩
   have right (t : T) : ∃ j : Bool → Fin (n+2), Function.Injective j ∧
       ∀ i, ∃ v : V × Bool, v.1 ∈ R t (j i) ∧ real n T v = f (.inr (t,j i)) := by
     let A := univ.filter fun i => (f (.inr (t,i))).1 = Sum.inr t
@@ -154,15 +156,10 @@ theorem reserve (sub : ∀ t i, R t i ⊆ H) (size : ∀ t i, (R t i).card = 2)
       exact (mem_sdiff.mp a).2
     refine ⟨j,fun u v => ?_,fun r => ?_⟩
     · cases u <;> cases v <;> simp [j,ne,ne.symm]
-    have h := ok (.inr (t,j r))
-    cases g : (f (.inr (t,j r))).1 with
-    | inl x =>
-      obtain ⟨v,rfl,l⟩ := lift_real g
-      exact ⟨v,by by_contra n; simp [g,pay,n] at h,l⟩
-    | inr u =>
-      have e : u = t := by by_contra n; simp [g,pay,n] at h
-      subst u
-      exact (out r (mem_filter.mpr ⟨mem_univ _,g⟩)).elim
+    obtain ⟨x,m,g⟩ := (pair t (j r)).resolve_right fun g =>
+      out r (mem_filter.mpr ⟨mem_univ _,g⟩)
+    obtain ⟨v,rfl,l⟩ := lift_real g
+    exact ⟨v,m,l⟩
   choose old inside lo using left
   choose row diff m using right
   choose tail hit hi using (fun p : T × Bool => m p.1 p.2)
@@ -176,5 +173,26 @@ theorem reserve (sub : ∀ t i, R t i ⊆ H) (size : ∀ t i, (R t i).card = 2)
     exact Prod.ext rfl (diff t (congrArg Prod.snd same))
   intro e p m
   cases inj (((lo e).symm.trans (congrArg (real n T) m)).trans (hi p))
+
+abbrev Reservation (G : SimpleGraph V) (H : Finset V) (R : T → Fin (n+2) → Finset V) :=
+  Booking (fun e : ↥(oldPairs G H) => e.val) R
+
+theorem reserve (sub : ∀ t i, R t i ⊆ H) (size : ∀ t i, (R t i).card = 2)
+    (cap : traffic G H R) : Nonempty (Reservation G H R) := by
+  classical
+  obtain ⟨f,inj,ok⟩ := round_rows sub size cap
+  refine unpack f inj ?_ ?_
+  · intro e
+    have h := ok (.inl e)
+    cases g : (f (.inl e)).1 with
+    | inl x => exact ⟨x,by by_contra n; simp [g,pay,n] at h,rfl⟩
+    | inr t => simp [g,pay] at h
+  intro t i
+  have h := ok (.inr (t,i))
+  cases g : (f (.inr (t,i))).1 with
+  | inl x => exact Or.inl ⟨x,by by_contra n; simp [g,pay,n] at h,rfl⟩
+  | inr u =>
+    have e : u = t := by by_contra n; simp [g,pay,n] at h
+    exact Or.inr (congrArg _ e)
 
 end ThreeEdges.Slots

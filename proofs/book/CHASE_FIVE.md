@@ -1,6 +1,6 @@
 # A five-clique cannot come back
 
-[Two places per vertex](TwoSlots.lean) · [The exchange](ChaseFive.lean) · [Application to the lows](SwingRows.lean)
+[Colour the return](OPEN_FIVES.md) · [Two places per vertex](TwoSlots.lean) · [The exchange](ChaseFive.lean) · [Application to the lows](SwingRows.lean)
 
 Suppose a colouring has to distinguish the two rows $xu$ and $yv$,
 where all four entries are different vertices. We could require $x$

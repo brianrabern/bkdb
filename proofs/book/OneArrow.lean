@@ -21,14 +21,14 @@ def extra (G : SimpleGraph V) (f : V → V) : SimpleGraph V where
     exact .inr ⟨n.symm,h.symm⟩
   loopless := by constructor; rintro x (g|⟨n,_⟩); exact g.ne rfl; exact n rfl
 
-private theorem not_five (size : H.card = 5)
-    (two : ∀ x ∈ H, degIn G H x = 2)
+theorem not_five {r : ℕ} (size : H.card = 5) (low : 2 ≤ r) (high : r ≤ 3)
+    (two : ∀ x ∈ H, degIn G H x = r)
     (join : ∀ x ∈ H, ∀ y ∈ H, ∀ z ∈ H, x ≠ y → G.Adj x z → G.Adj y z → G.Adj x y) :
     False := by
   obtain ⟨x,a⟩ := card_pos.mp (show 0 < H.card by omega)
   let T := insert x (anchors G H x)
   have sub : T ⊆ H := insert_subset a (filter_subset ..)
-  have num : T.card = 3 := by
+  have num : T.card = r+1 := by
     rw [show T = insert x (anchors G H x) from rfl,card_insert_of_notMem
       (fun h => (mem_anchors.mp h).2.ne rfl)]
     exact congrArg Nat.succ (two x a)
@@ -50,7 +50,7 @@ private theorem not_five (size : H.card = 5)
     (insert_subset i (show anchors G H y ⊆ H from filter_subset ..)))
   rw [card_union_of_disjoint sep,num,card_insert_of_notMem
     (fun h => (mem_anchors.mp h).2.ne rfl)] at count
-  have : (anchors G H y).card = 2 := two y i
+  have : (anchors G H y).card = r := two y i
   omega
 
 theorem colour [Fintype V] (two : ∀ x ∈ H, degIn G H x ≤ 2)
@@ -89,6 +89,6 @@ theorem colour [Fintype V] (two : ∀ x ∈ H, degIn G H x ≤ 2)
   have reg := (sum_eq_sum_iff_of_le lo).mp (by rw [sum_const,smul_eq_mul]; omega)
   have old := (sum_eq_sum_iff_of_le hi).mp (by rw [sum_const,smul_eq_mul]; omega)
   have cl := h.crit.clique_of_degIn_le (by decide) (fun x a => (reg x a).ge)
-  exact not_five cl.card_eq old (fun x a y b z c => join x (sub a) y (sub b) z (sub c))
+  exact not_five cl.card_eq le_rfl (by decide : 2 ≤ 3) old (fun x a y b z c => join x (sub a) y (sub b) z (sub c))
 
 end ThreeEdges.Arrows
