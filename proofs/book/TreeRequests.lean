@@ -70,6 +70,63 @@ theorem request_free (m : Core G S) (big : 5 < S.card) (ls : L ⊆ lo G S) :
 
 variable [Fintype V]
 
+def satisfied (G : SimpleGraph V) [DecidableRel G.Adj] (S L : Finset V) :
+    Request G (S \ L) L → (V → ℕ) → Prop :=
+  Sum.elim (fun e c => ∃ x ∈ e.val, ∃ y ∈ e.val, c x ≠ c y)
+    (fun t c => ListCol G t.val (residual G S L c))
+
+theorem no_extension {Y : Finset V} (m : Core G S) (ls : L ⊆ lo G S)
+    (sub : Y ⊆ S \ L) (pos : Y.Nonempty)
+    (ext : ∀ c : V → ℕ, (∀ x ∈ (S \ L) \ Y, c x < 4) →
+      ∃ d : V → ℕ, (∀ x ∈ (S \ L) \ Y, d x = c x) ∧ (∀ x ∈ S \ L, d x < 4) ∧
+        ∀ e ∈ touched (request G (S \ L) L) Y, satisfied G S L e d) : False := by
+  let H := S \ L
+  let P := request G H L
+  obtain ⟨v,i⟩ := pos
+  have vh := sub i
+  obtain ⟨c,k,p⟩ := m.crit.crit.2 v (mem_sdiff.mp vh).1
+  have away (x) (a : x ∈ H) (o : x ∉ Y) : x ∈ S.erase v :=
+    mem_erase.mpr ⟨fun e => o (e.symm ▸ i),(mem_sdiff.mp a).1⟩
+  obtain ⟨d,keep,b,good⟩ := ext c (fun x a =>
+    k _ (away x (mem_sdiff.mp a).1 (mem_sdiff.mp a).2))
+  have proper (x) (a : x ∈ H) (y) (j : y ∈ H) (g : G.Adj x y) : d x ≠ d y := by
+    have mem : ({x,y} : Finset V) ∈ oldPairs G H := by
+      refine old_iff.mpr ⟨insert_subset a (singleton_subset_iff.mpr j),card_pair g.ne,?_⟩
+      intro l t r f o
+      simp only [mem_insert,mem_singleton] at t f
+      rcases t with rfl|rfl <;> rcases f with rfl|rfl <;> first | contradiction | exact g | exact g.symm
+    let e : Request G H L := .inl ⟨_,mem⟩
+    by_cases h : e ∈ touched P Y
+    · obtain ⟨r,l,z,n,ne⟩ := show ∃ r ∈ ({x,y} : Finset V), ∃ z ∈ ({x,y} : Finset V), d r ≠ d z from good e h
+      change r ∈ ({x,y} : Finset V) at l
+      change z ∈ ({x,y} : Finset V) at n
+      simp only [mem_insert,mem_singleton] at l n
+      intro eq
+      apply ne
+      rcases l with rfl|rfl <;> rcases n with rfl|rfl <;> first | rfl | exact eq | exact eq.symm
+    have ox : x ∉ Y := fun l => h (touches.mpr ⟨x,l,mem_insert_self ..⟩)
+    have oy : y ∉ Y := fun l => h (touches.mpr ⟨y,l,mem_insert_of_mem (mem_singleton_self _)⟩)
+    rw [keep _ (mem_sdiff.mpr ⟨a,ox⟩),keep _ (mem_sdiff.mpr ⟨j,oy⟩)]
+    exact p _ (away _ a ox) _ (away _ j oy) g
+  have finish : ListCol G L (residual G S L d) := by
+    apply list_components
+    intro D t
+    let e : Request G H L := .inr ⟨D,t⟩
+    by_cases h : e ∈ touched P Y
+    · exact good e h
+    have inside (x) (a : x ∈ D) : x ∈ S.erase v :=
+      mem_erase.mpr ⟨fun l => (mem_sdiff.mp vh).2 (l ▸ t.sub a),low_sub (ls (t.sub a))⟩
+    refine ⟨c,fun x a => mem_sdiff.mpr ⟨mem_range.mpr (k _ (inside x a)),?_⟩,
+      fun x a y r => p _ (inside x a) _ (inside y r)⟩
+    intro hit
+    obtain ⟨y,m,eq⟩ := mem_image.mp hit
+    obtain ⟨j,g⟩ := mem_anchors.mp m
+    have out : y ∉ Y := fun l => h (touches.mpr ⟨y,l,
+      mem_filter.mpr ⟨j,degIn_pos_iff.mpr ⟨x,a,g.symm⟩⟩⟩)
+    exact p _ (away y j out) _ (inside x a) g.symm ((keep y (mem_sdiff.mpr ⟨j,out⟩)).symm.trans eq)
+  obtain ⟨g,r,t⟩ := glue (fun x a => mem_range.mpr (b x a)) proper finish
+  exact m.crit.bad ⟨g,fun _ a => mem_range.mp (r _ a),t⟩
+
 theorem tree_expansion (m : Core G S) (big : 5 < S.card) (ls : L ⊆ lo G S)
     (trees : ∀ D, Component G L D → FourTree G D)
     (sub : X ⊆ S \ L) (pos : X.Nonempty) :
@@ -86,54 +143,20 @@ theorem tree_expansion (m : Core G S) (big : 5 < S.card) (ls : L ⊆ lo G S)
     | inl q => exact (old_iff.mp q.property).2.1.ge
     | inr t => exact ports_two m big ls t.property
   by_contra! few
-  obtain ⟨Y,u,⟨v,i⟩,ext⟩ := extend_requests sub pos few inc size (request_free m big ls)
-  have vh := sub (u i)
-  obtain ⟨c,k,p⟩ := m.crit.crit.2 v (mem_sdiff.mp vh).1
+  obtain ⟨Y,u,i,ext⟩ := extend_requests sub pos few inc size (request_free m big ls)
+  apply no_extension m ls (u.trans sub) i
+  intro c pre
   obtain ⟨d,keep,bnd,good⟩ := ext c
-  have away (x) (a : x ∈ H) (o : x ∉ Y) : x ∈ S.erase v :=
-    mem_erase.mpr ⟨fun e => o (e.symm ▸ i),(mem_sdiff.mp a).1⟩
   have b (x) (a : x ∈ H) : d x < 4 := by
     by_cases o : x ∈ Y
     · exact bnd x o
     rw [keep _ (mem_sdiff.mpr ⟨a,o⟩)]
-    exact k _ (away _ a o)
-  have proper (x) (a : x ∈ H) (y) (j : y ∈ H) (g : G.Adj x y) : d x ≠ d y := by
-    have mem : ({x,y} : Finset V) ∈ oldPairs G H := by
-      refine old_iff.mpr ⟨insert_subset a (singleton_subset_iff.mpr j),card_pair g.ne,?_⟩
-      intro l t r f o
-      simp only [mem_insert,mem_singleton] at t f
-      rcases t with rfl|rfl <;> rcases f with rfl|rfl <;> first | contradiction | exact g | exact g.symm
-    let e : Request G H L := .inl ⟨_,mem⟩
-    by_cases h : e ∈ touched P Y
-    · obtain ⟨r,l,z,n,ne⟩ := good e h
-      change r ∈ ({x,y} : Finset V) at l
-      change z ∈ ({x,y} : Finset V) at n
-      simp only [mem_insert,mem_singleton] at l n
-      intro eq
-      apply ne
-      rcases l with rfl|rfl <;> rcases n with rfl|rfl <;> first | rfl | exact eq | exact eq.symm
-    have ox : x ∉ Y := fun l => h (touches.mpr ⟨x,l,mem_insert_self ..⟩)
-    have oy : y ∉ Y := fun l => h (touches.mpr ⟨y,l,mem_insert_of_mem (mem_singleton_self _)⟩)
-    rw [keep _ (mem_sdiff.mpr ⟨a,ox⟩),keep _ (mem_sdiff.mpr ⟨j,oy⟩)]
-    exact p _ (away _ a ox) _ (away _ j oy) g
-  have finish : ListCol G L (residual G S L d) := by
-    apply list_components
-    intro D t
-    let e : Request G H L := .inr ⟨D,t⟩
-    by_cases h : e ∈ touched P Y
-    · obtain ⟨x,l,y,r,n⟩ := good e h
-      exact of_not_not fun bad => n (tree_block ls t (trees D t) d b bad x l y r)
-    have inside (x) (a : x ∈ D) : x ∈ S.erase v :=
-      mem_erase.mpr ⟨fun l => (mem_sdiff.mp vh).2 (l ▸ t.sub a),low_sub (ls (t.sub a))⟩
-    refine ⟨c,fun x a => mem_sdiff.mpr ⟨mem_range.mpr (k _ (inside x a)),?_⟩,
-      fun x a y r => p _ (inside x a) _ (inside y r)⟩
-    intro hit
-    obtain ⟨y,m,eq⟩ := mem_image.mp hit
-    obtain ⟨j,g⟩ := mem_anchors.mp m
-    have out : y ∉ Y := fun l => h (touches.mpr ⟨y,l,
-      mem_filter.mpr ⟨j,degIn_pos_iff.mpr ⟨x,a,g.symm⟩⟩⟩)
-    exact p _ (away y j out) _ (inside x a) g.symm ((keep y (mem_sdiff.mpr ⟨j,out⟩)).symm.trans eq)
-  obtain ⟨g,r,t⟩ := glue (fun x a => mem_range.mpr (b x a)) proper finish
-  exact m.crit.bad ⟨g,fun _ a => mem_range.mp (r _ a),t⟩
+    exact pre x (mem_sdiff.mpr ⟨a,o⟩)
+  refine ⟨d,keep,b,fun e h => ?_⟩
+  cases e with
+  | inl q => exact good _ h
+  | inr t =>
+    obtain ⟨x,l,y,r,n⟩ := good _ h
+    exact of_not_not fun bad => n (tree_block ls t.property (trees _ t.property) d b bad x l y r)
 
 end ThreeEdges.Slots

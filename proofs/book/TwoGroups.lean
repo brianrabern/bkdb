@@ -72,9 +72,10 @@ theorem groups (pos : 0 < q) (inc : ∀ e, P e ⊆ H) (large : ∀ e, 2 ≤ (P e
   choose mode u hu v hv ne ux uy vx vy win using
     fun t => meet t _ (right t false) _ (right t true)
   obtain ⟨a,p,h⟩ := b.aim large free
-  obtain ⟨L,l,z⟩ := b.build p (fun j => if j.2 then v j.1 else u j.1) H
+  obtain ⟨L,l,z,_⟩ := b.build p (fun j => if j.2 then v j.1 else u j.1) H
   have tails (j i) : (L.tail (j,i)).1 ∈ R j i := by rw [l];exact right _ _
-  obtain ⟨c,k,proper,all⟩ := L.solve mode (fun W s k j => h W s ⟨k,j⟩)
+  obtain ⟨c,_,k,proper,all⟩ := L.solve mode (empty_subset H) (c₀ := fun _ => 0)
+    (by simp) (by simp) (by simp) (fun W s k j => h W s ⟨k,j⟩)
     (fun j m i => by rw [z];cases i;exact (ne j m).symm;exact ne j m)
     (fun j i r => by rw [l,z];cases i <;> cases r;exact ux j;exact uy j;exact vx j;exact vy j)
     (fun j e => Finset.disjoint_left.mp (apart j) (tails j false) (e.symm ▸ tails j true))

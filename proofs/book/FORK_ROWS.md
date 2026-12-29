@@ -31,6 +31,9 @@ second test, a failed extension means that all the rows have the same
 two distinct colours. This follows from the
 [common list argument](ContactMix.lean).
 
+[Counting selected cycles](CYCLE_PACKING.md) extends the argument to
+partial recolourings, allowing arbitrary other low components.
+
 ## Let a failed colouring choose the groups
 
 Suppose the first test fails. Take **any** assignment to the highs

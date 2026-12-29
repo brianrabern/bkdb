@@ -79,6 +79,67 @@ theorem partners (ls : L ⊆ lo G S) (d : Component G L D) (sub : B ⊆ D)
   exact eq.symm.trans (congrArg c ew)
 
 
+theorem row_can (ls : L ⊆ lo G S) (d : Component G L D)
+    (sub : B ⊆ D) (conn : TwoConnOn G B) (pos : B.Nonempty)
+    (h : I ⊆ inside G D B) (pair : ∀ i ∈ I, (anchors G (S \ L) i).card = 2)
+    (x y : V) (mx : x ∈ I.biUnion (anchors G (S \ L)))
+    (my : y ∈ I.biUnion (anchors G (S \ L))) (ne : x ≠ y)
+    (other : ∀ j ∈ I, x ∈ anchors G (S \ L) j → y ∈ anchors G (S \ L) j →
+      ∃ l ∈ I, x ∉ anchors G (S \ L) l ∧ y ∉ anchors G (S \ L) l) :
+    Can (S \ L) x y (fun c => ListCol G D (residual G S L c)) := by
+  let R := anchors G (S \ L)
+  change x ∈ I.biUnion R at mx
+  change y ∈ I.biUnion R at my
+  by_cases together : ∃ j ∈ I, x ∈ R j ∧ y ∈ R j
+  · obtain ⟨j,b,xi,yi⟩ := together
+    have eq := eq_of_subset_of_card_le
+      (show ({x,y} : Finset V) ⊆ R j from insert_subset xi (singleton_subset_iff.mpr yi))
+      ((pair j b).le.trans (card_pair ne).ge)
+    have ex := other j b xi yi
+    obtain ⟨l,e,nx,ny⟩ := ex
+    obtain ⟨u,v,n,r⟩ := card_eq_two.mp (pair l e)
+    have um := r.ge (mem_insert_self ..)
+    have vm := r.ge (mem_insert_of_mem (mem_singleton_self _))
+    refine ⟨true,u,(mem_anchors.mp um).1,v,(mem_anchors.mp vm).1,fun _ => n,
+      fun m => nx (m ▸ um),fun m => ny (m ▸ um),fun m => nx (m ▸ vm),fun m => ny (m ▸ vm),?_⟩
+    intro c k win
+    by_contra bad
+    obtain ⟨Y,q⟩ := common_nat ls d sub conn pos k bad
+    have xy := (q j (h b)).2 xi yi
+    have uv := (q l (h e)).2 um vm
+    have incl (z) (m : z ∈ R l) : c z = c x ∨ c z = c y := by
+      have t := mem_image_of_mem c m
+      have w : (R l).image c = (R j).image c := (q _ (h e)).1.trans (q _ (h b)).1.symm
+      rw [w,← eq] at t
+      simpa using t
+    simp only [Layout.Won,ite_true] at win
+    rcases win with o|o|⟨p,s⟩|⟨p,s⟩
+    · exact ne (xy o)
+    · exact n (uv o)
+    · exact (incl _ um).elim p s
+    exact (incl _ vm).elim p s
+  obtain ⟨j,b,xi⟩ := mem_biUnion.mp mx
+  obtain ⟨l,e,yi⟩ := mem_biUnion.mp my
+  obtain ⟨u,um,uy,r⟩ := mate yi (pair l e)
+  obtain ⟨v,vm,vx,s⟩ := mate xi (pair j b)
+  have ux : u ≠ x := fun m => together ⟨l,e,m ▸ um,yi⟩
+  have vy : v ≠ y := fun m => together ⟨j,b,xi,m ▸ vm⟩
+  refine ⟨false,u,(mem_anchors.mp um).1,v,(mem_anchors.mp vm).1,by simp,ux,uy,vx,vy,?_⟩
+  intro c k win
+  by_contra bad
+  obtain ⟨Y,q⟩ := common_nat ls d sub conn pos k bad
+  have t : (R l).image c = (R j).image c := (q _ (h e)).1.trans (q _ (h b)).1.symm
+  simp only [Layout.Won,Bool.false_eq_true,ite_false] at win
+  rcases win with o|o|⟨p,l'⟩|⟨p,l'⟩
+  · exact uy ((q _ (h e)).2 um yi o.symm)
+  · exact vx ((q _ (h b)).2 vm xi o.symm)
+  · have z := mem_image_of_mem c xi
+    rw [← t,r] at z
+    simp [p,l'] at z
+  have z := mem_image_of_mem c yi
+  rw [t,s] at z
+  simp [p,l'] at z
+
 theorem two_tails (ls : L ⊆ lo G S) (d : Component G L D)
     (p : Pairs n G (S \ L) D) (no : ¬ Agree n G S L D) : Bundles n G S L D := by
   classical
@@ -95,66 +156,19 @@ theorem two_tails (ls : L ⊆ lo G S) (d : Component G L D)
   have pos : B.Nonempty := ⟨_,(mem_filter.mp (h a)).1⟩
   have meet (x y) (mx : x ∈ U) (my : y ∈ U) (ne : x ≠ y) :
       Can H x y (fun c => ListCol G D (residual G S L c)) := by
-    by_cases together : ∃ j ∈ I, x ∈ R j ∧ y ∈ R j
-    · obtain ⟨j,b,xi,yi⟩ := together
-      have eq := eq_of_subset_of_card_le
-        (show ({x,y} : Finset V) ⊆ R j from insert_subset xi (singleton_subset_iff.mpr yi))
-        ((pair j b).le.trans (card_pair ne).ge)
-      have ex : ∃ l ∈ I, x ∉ R l ∧ y ∉ R l := by
-        by_contra! fail
-        have every (k) (e : k ∈ I) : x ∈ R k ∨ y ∈ R k := or_iff_not_imp_left.mpr (fail k e)
-        have cover : U ⊆ ({x,y} : Finset V) := by
-          intro z m
-          obtain ⟨k,e,l⟩ := mem_biUnion.mp m
-          rcases every k e with u|u
-          · exact partners ls d sub conn h size two no b xi yi ne every k e u l
-          rw [pair_comm]
-          exact partners ls d sub conn h size two no b yi xi ne.symm
-            (fun w t => (every w t).symm) k e u l
-        exact (by decide : ¬3 ≤ 2) (three.trans ((card_le_card cover).trans (card_pair ne).le))
-      obtain ⟨l,e,nx,ny⟩ := ex
-      obtain ⟨u,v,n,r⟩ := card_eq_two.mp (pair l e)
-      have um := r.ge (mem_insert_self ..)
-      have vm := r.ge (mem_insert_of_mem (mem_singleton_self _))
-      refine ⟨true,u,(mem_anchors.mp um).1,v,(mem_anchors.mp vm).1,fun _ => n,
-        fun m => nx (m ▸ um),fun m => ny (m ▸ um),fun m => nx (m ▸ vm),fun m => ny (m ▸ vm),?_⟩
-      intro c k win
-      by_contra bad
-      obtain ⟨Y,q⟩ := common_nat ls d sub conn pos k bad
-      have xy := (q j (h b)).2 xi yi
-      have uv := (q l (h e)).2 um vm
-      have incl (z) (m : z ∈ R l) : c z = c x ∨ c z = c y := by
-        have t := mem_image_of_mem c m
-        have w : (R l).image c = (R j).image c := (q _ (h e)).1.trans (q _ (h b)).1.symm
-        rw [w,← eq] at t
-        simpa using t
-      simp only [Layout.Won,ite_true] at win
-      rcases win with o|o|⟨p,s⟩|⟨p,s⟩
-      · exact ne (xy o)
-      · exact n (uv o)
-      · exact (incl _ um).elim p s
-      exact (incl _ vm).elim p s
-    obtain ⟨j,b,xi⟩ := mem_biUnion.mp mx
-    obtain ⟨l,e,yi⟩ := mem_biUnion.mp my
-    obtain ⟨u,um,uy,r⟩ := mate yi (pair l e)
-    obtain ⟨v,vm,vx,s⟩ := mate xi (pair j b)
-    have ux : u ≠ x := fun m => together ⟨l,e,m ▸ um,yi⟩
-    have vy : v ≠ y := fun m => together ⟨j,b,xi,m ▸ vm⟩
-    refine ⟨false,u,(mem_anchors.mp um).1,v,(mem_anchors.mp vm).1,by simp,ux,uy,vx,vy,?_⟩
-    intro c k win
-    by_contra bad
-    obtain ⟨Y,q⟩ := common_nat ls d sub conn pos k bad
-    have t : (R l).image c = (R j).image c := (q _ (h e)).1.trans (q _ (h b)).1.symm
-    simp only [Layout.Won,Bool.false_eq_true,ite_false] at win
-    rcases win with o|o|⟨p,l'⟩|⟨p,l'⟩
-    · exact uy ((q _ (h e)).2 um yi o.symm)
-    · exact vx ((q _ (h b)).2 vm xi o.symm)
-    · have z := mem_image_of_mem c xi
-      rw [← t,r] at z
-      simp [p,l'] at z
-    have z := mem_image_of_mem c yi
-    rw [t,s] at z
-    simp [p,l'] at z
+    apply row_can ls d sub conn pos h pair x y mx my ne
+    intro j b xi yi
+    by_contra! fail
+    have every (k) (e : k ∈ I) : x ∈ R k ∨ y ∈ R k := or_iff_not_imp_left.mpr (fail k e)
+    have cover : U ⊆ ({x,y} : Finset V) := by
+      intro z m
+      obtain ⟨k,e,l⟩ := mem_biUnion.mp m
+      rcases every k e with u|u
+      · exact partners ls d sub conn h size two no b xi yi ne every k e u l
+      rw [pair_comm]
+      exact partners ls d sub conn h size two no b yi xi ne.symm
+        (fun w t => (every w t).symm) k e u l
+    exact (by decide : ¬3 ≤ 2) (three.trans ((card_le_card cover).trans (card_pair ne).le))
   have blocked : ∃ c : V → ℕ, (∀ x ∈ H, c x < 4) ∧ ¬ListCol G D (residual G S L c) := by
     by_contra absent
     have cost : n+2 ≤ ∑ x ∈ U, degIn G D x := by

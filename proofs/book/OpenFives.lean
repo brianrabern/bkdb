@@ -32,14 +32,15 @@ theorem transfer {c d : V → ℕ} {e : V × Bool}
   obtain ⟨u,v,w,j,p,i,k,l,y,z⟩ := r e m a n eq
   exact ⟨u,v,w,j,p,sub i,sub k,sub l,by rw [same _ i,same _ k,y],by rw [same _ i,same _ l,z]⟩
 
-theorem Region.join (a : Region f J A) (b : Region f J B) (sep : Disjoint A B) :
-    Region f J (A ∪ B) := by
-  obtain ⟨u,c,i,p⟩ := a
+theorem join_keep {c : V → ℕ} (u : Shut f A) (i : ∀ x ∈ A, c x < 4)
+    (p : Relax f J A c) (b : Region f J B) (sep : Disjoint A B) :
+    Shut f (A ∪ B) ∧ ∃ l : V → ℕ, (∀ x ∈ A, l x = c x) ∧
+      (∀ x ∈ A ∪ B, l x < 4) ∧ Relax f J (A ∪ B) l := by
   obtain ⟨v,d,k,q⟩ := b
   let l := fun x => if x ∈ A then c x else d x
   have ca (x) (m : x ∈ A) : l x = c x := ite_eq_left m
   have cb (x) (m : x ∈ B) : l x = d x := ite_eq_right (disjoint_left.mp sep.symm m)
-  refine ⟨fun e h => mem_union.mpr ((mem_union.mp h).imp (u e) (v e)),l,?_,?_⟩
+  refine ⟨fun e h => mem_union.mpr ((mem_union.mp h).imp (u e) (v e)),l,ca,?_,?_⟩
   · intro x h
     rcases mem_union.mp h with a|b
     · rw [ca x a]; exact i x a
@@ -93,39 +94,51 @@ theorem Swing.region (h : Five f W) (a : s.1 ∈ W) (d : Swing f g s t)
     (j : J s t t.1) (k : Five g B) (b : t.1 ∈ B) : Region f J (W ∪ B) :=
   split_region h a (by rwa [d.edge]) d.fix j k b (d.avoids h a k)
 
-theorem cover [Fintype V]
+theorem cover_keep [Fintype V] {U : Finset V} {c₀ : V → ℕ}
+    (sub : U ⊆ H) (k₀ : ∀ x ∈ U, c₀ x < 4) (idle : ∀ e, e.1 ∈ U → f e = e.1)
     (repair : ∀ A, Shut f A → ∀ W ∈ fives H f, Disjoint A W →
       ∃ B ⊆ H, Disjoint A B ∧ Region f J (W ∪ B)) :
-    ∃ c : V → ℕ, (∀ x ∈ H, c x < 4) ∧ Relax f J H c := by
+    ∃ c : V → ℕ, (∀ x ∈ U, c x = c₀ x) ∧ (∀ x ∈ H, c x < 4) ∧ Relax f J H c := by
   classical
-  have empty : Region f J ∅ :=
-    ⟨by simp [Shut],fun _ => 0,by simp,by simp [Relax]⟩
-  obtain ⟨A,h,top⟩ := exists_max_image (H.powerset.filter (Region f J)) card
-    ⟨∅,mem_filter.mpr ⟨mem_powerset.mpr (empty_subset _),empty⟩⟩
-  obtain ⟨sub,r⟩ := mem_filter.mp h
-  have inc := mem_powerset.mp sub
+  let ready (C : Finset V) := U ⊆ C ∧ Shut f C ∧ ∃ c : V → ℕ,
+    (∀ x ∈ U, c x = c₀ x) ∧ (∀ x ∈ C, c x < 4) ∧ Relax f J C c
+  have start : ready U := ⟨Subset.rfl,fun e a => by rwa [idle e a],c₀,fun _ _ => rfl,k₀,
+    fun e a _ n => (n (idle e a).symm).elim⟩
+  obtain ⟨A,h,top⟩ := exists_max_image (H.powerset.filter ready) card
+    ⟨U,mem_filter.mpr ⟨mem_powerset.mpr sub,start⟩⟩
+  obtain ⟨s,ua,sh,c,same,kc,p⟩ := mem_filter.mp h
+  have inc := mem_powerset.mp s
   have none : ∀ W ⊆ H \ A, ¬Five f W := by
     intro W u five
     have i := u.trans sdiff_subset
     have dis : Disjoint A W := disjoint_left.mpr fun _ m n => (mem_sdiff.mp (u n)).2 m
     have m := in_fives.mpr (show W ⊆ H ∧ Five f W from ⟨i,five⟩)
-    obtain ⟨B,k,ab,l⟩ := repair A r.1 W m dis
-    have more := r.join l (disjoint_union_right.mpr ⟨dis,ab⟩)
+    obtain ⟨B,k,ab,l⟩ := repair A sh W m dis
+    obtain ⟨cl,d,keep,ok,rel⟩ := join_keep sh kc p l (disjoint_union_right.mpr ⟨dis,ab⟩)
+    have more : ready (A ∪ (W ∪ B)) := ⟨ua.trans subset_union_left,cl,d,
+      fun x a => (keep x (ua a)).trans (same x a),ok,rel⟩
     have large := top _ (mem_filter.mpr ⟨mem_powerset.mpr
       (union_subset inc (union_subset i k)),more⟩)
     obtain ⟨x,a⟩ := card_pos.mp (show 0 < W.card by rw [five.1];decide)
     exact disjoint_left.mp dis.symm a ((eq_of_subset_of_card_le subset_union_left large).ge
       (mem_union_right _ (mem_union_left B a)))
-  obtain ⟨sh,c,k,p⟩ := r
   obtain ⟨l,e,u,q⟩ := outside disjoint_sdiff none c
-  refine ⟨l,fun x m => ?_,?_⟩
+  refine ⟨l,fun x a => (e x (ua a)).trans (same x a),fun x m => ?_,?_⟩
   · by_cases n : x ∈ A
-    · rw [e _ n]; exact k _ n
+    · rw [e _ n]; exact kc _ n
     exact u _ (mem_sdiff.mpr ⟨m,n⟩)
   intro v m a n eq
   by_cases i : v.1 ∈ A
   · exact transfer p inc e i (sh _ i) n eq
   exact (q v (mem_sdiff.mpr ⟨m,i⟩) (by rwa [union_sdiff_of_subset inc]) n eq).elim
+
+theorem cover [Fintype V]
+    (repair : ∀ A, Shut f A → ∀ W ∈ fives H f, Disjoint A W →
+      ∃ B ⊆ H, Disjoint A B ∧ Region f J (W ∪ B)) :
+    ∃ c : V → ℕ, (∀ x ∈ H, c x < 4) ∧ Relax f J H c := by
+  obtain ⟨c,_,k,p⟩ := cover_keep (empty_subset H) (c₀ := fun _ => 0)
+    (by simp) (by simp) repair
+  exact ⟨c,k,p⟩
 
 theorem Swing.repair (m : W ∈ fives H f) (a : s.1 ∈ W) (sh : Shut f A)
     (dis : Disjoint A W) (d : Swing f g s t) (le : (fives H f).card ≤ (fives H g).card)

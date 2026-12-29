@@ -47,16 +47,20 @@ def Allow (k : T → Bool) (s t : V × Bool) (z : V) :=
   ∃ j i, s = L.tail (j,i) ∧ t = L.tail (j,!i) ∧ (fork j = true ∨ i = k j) ∧
     (z = t.1 ∨ (fork j = true ∧ z = L.target (j,!k j)))
 
-theorem choose [Fintype V] [Fintype T]
+theorem choose [Fintype V] [Fintype T] {U : Finset V} {c₀ : V → ℕ}
+    (sub : U ⊆ H) (k₀ : ∀ x ∈ U, c₀ x < 4)
+    (idle : ∀ e, e.1 ∈ U → L.fixed e = e.1) (away : ∀ j, (L.tail j).1 ∉ U)
     (base : ∀ W ⊆ H, W.card = 5 → ¬CliqueOn G W)
     (distinct : ∀ j, fork j = true → ∀ i, L.target (j,!i) ≠ L.target (j,i))
     (cross : ∀ j i r, L.target (j,i) ≠ (L.tail (j,r)).1) :
-    ∃ k, ∃ c : V → ℕ, (∀ x ∈ H, c x < 4) ∧
+    ∃ k, ∃ c : V → ℕ, (∀ x ∈ U, c x = c₀ x) ∧ (∀ x ∈ H, c x < 4) ∧
       Relax (L.play fork k) (L.Allow fork k) H c := by
   classical
   obtain ⟨k,_,best⟩ := exists_min_image univ (fun k => (fives H (L.play fork k)).card)
     ⟨fun _ => false,mem_univ _⟩
-  refine ⟨k,cover ?_⟩
+  have still (e : V × Bool) (h : e.1 ∈ U) : L.play fork k e = e.1 := by
+    rw [L.steady fork k e (by rintro ⟨j,rfl⟩;exact away j h),idle e h]
+  refine ⟨k,cover_keep sub k₀ still ?_⟩
   intro A sh W m dis
   obtain ⟨i,h⟩ := in_fives.mp m
   have hit : ∃ p, (L.tail p).1 ∈ W := by
@@ -100,16 +104,18 @@ def Won (mode : Bool) (x y u v : V) (c : V → ℕ) :=
   else
     c y = c u ∨ c x = c v ∨ (c x ≠ c y ∧ c x ≠ c u) ∨ (c y ≠ c x ∧ c y ≠ c v)
 
-theorem solve [Fintype V] [Fintype T]
+theorem solve [Fintype V] [Fintype T] {U : Finset V} {c₀ : V → ℕ}
+    (sub : U ⊆ H) (k₀ : ∀ x ∈ U, c₀ x < 4)
+    (idle : ∀ e, e.1 ∈ U → L.fixed e = e.1) (away : ∀ j, (L.tail j).1 ∉ U)
     (base : ∀ W ⊆ H, W.card = 5 → ¬CliqueOn G W)
     (distinct : ∀ j, fork j = true → ∀ i, L.target (j,!i) ≠ L.target (j,i))
     (cross : ∀ j i r, L.target (j,i) ≠ (L.tail (j,r)).1)
     (apart : ∀ j, (L.tail (j,false)).1 ≠ (L.tail (j,true)).1)
     (tails : ∀ j i, (L.tail (j,i)).1 ∈ H) (heads : ∀ j i, L.target (j,i) ∈ H) :
-    ∃ c : V → ℕ, (∀ x ∈ H, c x < 4) ∧ (∀ x ∈ H, ∀ y ∈ H, G.Adj x y → c x ≠ c y) ∧
+    ∃ c : V → ℕ, (∀ x ∈ U, c x = c₀ x) ∧ (∀ x ∈ H, c x < 4) ∧ (∀ x ∈ H, ∀ y ∈ H, G.Adj x y → c x ≠ c y) ∧
       ∀ j, Won (fork j) (L.tail (j,false)).1 (L.tail (j,true)).1
         (L.target (j,false)) (L.target (j,true)) c := by
-  obtain ⟨k,c,b,p⟩ := L.choose fork base distinct cross
+  obtain ⟨k,c,keep,b,p⟩ := L.choose fork sub k₀ idle away base distinct cross
   let f := L.play fork k
   have fixed (e : V × Bool) (u : e ∉ Set.range L.tail) (a : e.1 ∈ H)
       (m : L.fixed e ∈ H) (n : e.1 ≠ L.fixed e) : c e.1 ≠ c (L.fixed e) := by
@@ -117,7 +123,7 @@ theorem solve [Fintype V] [Fintype T]
     intro eq
     obtain ⟨s,t,z,⟨j,i,rfl,rfl,_⟩,r,_⟩ := p e a m n eq
     exact u (r.elim (fun v => ⟨_,v.symm⟩) (fun v => ⟨_,v.symm⟩))
-  refine ⟨c,b,?_,fun j => ?_⟩
+  refine ⟨c,keep,b,?_,fun j => ?_⟩
   · intro x a y m g
     obtain ⟨e,u,⟨rfl,rfl⟩|⟨rfl,rfl⟩⟩ := L.covers x a y m g
     · exact fixed _ u a m g.ne

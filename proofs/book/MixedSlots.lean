@@ -104,14 +104,14 @@ theorem aim [Fintype V] (large : ∀ e, 2 ≤ (P e).card) (no : RigidFree H P) :
 
 
 theorem build (p : r.Points f) (z : T × Bool → V) (A : Finset V) :
-    ∃ L : Layout (graph f) A T, L.tail = r.tail ∧ L.target = z := by
+    ∃ L : Layout (graph f) A T, L.tail = r.tail ∧ L.target = z ∧ L.fixed = f := by
   have use (s : V × Bool) (n : s.1 ≠ f s) : s ∉ Set.range r.tail := by
     intro a
     have u : s ∈ Set.range r.old := by by_contra b;exact n (p.2 s b).symm
     obtain ⟨e,rfl⟩ := u
     obtain ⟨i,m⟩ := a
     exact r.free e i m.symm
-  refine ⟨⟨r.tail,r.inj,z,f,?_,?_⟩,rfl,rfl⟩
+  refine ⟨⟨r.tail,r.inj,z,f,?_,?_⟩,rfl,rfl,rfl⟩
   · intro e _
     by_cases n : e.1 = f e
     · exact .inl n.symm
@@ -140,7 +140,7 @@ theorem colour [Fintype V] [Fintype T]
       rw [card_erase_of_mem (hit t i),size])
     exact ⟨y,by rw [← m,insert_erase (hit t i)]⟩
   choose y eq using mate
-  obtain ⟨L,a,b⟩ := r.build p (fun q => y q.1 (!q.2)) H
+  obtain ⟨L,a,b,_⟩ := r.build p (fun q => y q.1 (!q.2)) H
   obtain ⟨c,bound,ok,u⟩ := L.split_paths (fun W s k j => h W s ⟨k,j⟩)
   refine ⟨c,bound,fun e => ?_,fun t inj same => ?_⟩
   · have m := r.in_old e

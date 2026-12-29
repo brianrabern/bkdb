@@ -16,6 +16,9 @@ including that the highs induce disjoint cliques. The argument below
 doesn't need the clique condition or the stronger cut assumption from
 [the reduction](CUTS.md).
 
+The [cycle argument](CYCLE_PACKING.md) uses the same matching when
+a component makes two requests and only one of them can be assigned.
+
 ## Why reverse Hall?
 
 Remove $P$, leaving $R$. Every edge in $R$ asks for different colours
