@@ -135,44 +135,55 @@ Four of them, its triangle and its body can be colored last.
 
 \parthead{I. The case of nine. Non-Ore witnesses}
 \begin{steps}[start=14]
-\item At any position in the sink, choose one domain per available carrier.
-Moves on this board preserve the set of available carriers.
-Add loops while possible, then grow paths backwards one at a time.
-Fix a position realizing the diagram. \why{H, from 13}
-\item Suppose some witness $J$ on $W$ occurs at that position.
-\why{Assumption for reductio}
+\item Choose a position where in each witness the active highs
+can mark two distinct fixed lows apiece without repetition.
+\why{H, from 13}
 \begin{steps}
-\item $J$ is non-Ore. Suppress its original detachable fours to
-get a critical non-Ore $J_0$. The surviving highs keep their
-edges. \why{13 and I}
-\item Reserve the exceptional pairs. For each remaining high
-with a high neighbor in $J_0$, choose two qualifying neighbors.
-Choices at distinct highs are disjoint and anticomplete.
-\why{H, from 14--15.1}
-\item Let $H,b,n,\ell$ count choosing highs, reserved pairs,
-isolated highs and lows in $J_0$. Then $H\ge3$ and
-$\ell\le H+2b+n+2$. \why{I and J}
-\item Count choices and designated triangles. Let $q$ count
-uncovered lows. Then $H+2q+t\le5$, where $t$ records whether a
-high in a triple has both choices off triangles. \why{J--K}
-\item If $q>0$, then $H=3$, $b\le2$ and $t=0$. At most two
-highs choose on triangles, forcing $t=1$. Thus $q=0$.
+\item If two active highs want the same qualifying low, exchange
+one for a free spare. Keep it opposite to exclude the low from
+every witness. Keep the other here, disabled. \why{C, D and H}
+\item Settle conflicts within groups first. Then allow at most
+one group still in conflict to have one more prescribed spare
+than disabled member. Keep its end here at the next step.
+Each step prescribes a fresh spare. \why{H, finiteness}
+\end{steps}
+\item Suppose a witness $J$ on $W$ occurs at that position.
+\why{Assumption for reductio}
+\begin{steps}[leftmargin=3.45em]
+\item Reserve each pair with a blocked end and designate one
+such end. Let $I$ consist of the other ends and all isolated
+highs. Put $i=|I|$ and let $b$ count the pairs. \why{E and H}
+\item Let $H$ count the remaining highs and $\ell$ the lows.
+Then $H\ge3$ and $\ell\le H+b+i+2$. \why{13, I and J}
+\item Each of the $H$ highs marks two lows. Endpoints of
+detachable fours use private neighbors. Thus $2H\le\ell$ and
+$i>0$. \why{14 and 15.2}
+\item The low neighbors $N$ of $I$ satisfy $|N|>3i-b$, since
+$I$ is independent and sends $5i-b$ edges to $N$. \why{J}
+\item Give each low two places. Count marks, membership in $N$
+and, on designated triangles, edges to designated ends. With
+$r$ unused places, $2H+|N|+3b+r\le2\ell$. Hence $i+r\le3$.
 \why{K, from 15.2--15.4}
-\item Every low of $J_0$ is fixed. A suppression would have left
-a releasing low. Hence $J=J_0$, all lows are fixed and $J$
-is induced. \why{B, I and 15.5}
-\item Move a choosing high $x$ into a spare place. There is a
-returning witness $K$ with
-$\varnothing\ne S=V(K)\cap(W-x)\subsetneq V(K)$. \why{D, H, 15.3 and 15.6}
-\item Each chosen neighbor of $x$ misses some current member
-able to try $x$. Thus both are absent from $K$. \why{D and H}
-\item $4\le e_K(S,V(K)\minus S)\le0+(5-2)=3$.
-\why{D, from 15.6--15.8}
+\item A detachable four would leave four places unused.
+Thus all marks are fixed. \why{15.3 and 15.5}
+\item Two releasing lows would give $r\ge2$, $i=1$ and
+$2H+2\le\ell\le H+b+3$. Hence $H=3$, $b=1$, giving five
+odd degrees. Thus at most one low releases. \why{K, parity}
+\item $J$ is induced. Exchange a high $x$ with two high neighbors for a
+spare $w$. Then $G[W-x]$ is $4$-colorable and $d_{W-x}(w)\le3$.
+\why{B, H, I and 15.6--15.7}
+\item At first return, put $S=V(K)\cap(W-x)$ and
+$B=V(K)\minus(S+w)$. Only releasing lows of $J$ in $S$ can
+send edges to $B$, at most one each. Thus $e_K(S,B)\le1$.
+\why{D, from 13 and 15.7--15.8}
+\item If $w\notin V(K)$, then $e_K(S,B)\ge4$. Otherwise
+$8\le 2e_K(S,B)+d_K(w)\le7$. Both are impossible.
+\why{D, from 15.9}
 \end{steps}
 \item There is no witness at the chosen position.
 \why{Reductio, discharging 15}
-\item From any selected position either designated side can reach
-a witness-free state. \why{4, 8, 13--16, universal introduction}
+\item From any selected partition, a sequence of trials on either
+specified side makes that side $4$-colorable. \why{4, 8, 13--16, universal introduction}
 \item $B(9)$. \why{6 and 17, discharging 1}
 \end{steps}
 
@@ -199,14 +210,14 @@ no $(k-1)$-clique. \why{20--21}
 \item Local coloring tests. \hfill Appendix A
 \item Saturation and filling. \hfill Lemmas 2.2 and 3.2
 \item Partners and separation of supports. \hfill Lemmas 3.3--3.4 and 4.1--4.2
-\item Trials, persistence and first return. \hfill Lemmas 5.1--5.3
+\item Bridge coloring, trials and first return. \hfill Lemmas 5.1--5.4
 \item Ore witnesses in a sink. \hfill Lemma 6.1 and Proposition 6.2
 \item Exposure and replacement. \hfill Lemmas 7.1--7.3
 \item Representatives and the eleven vertices. \hfill Proposition 8.1
-\item Simultaneous choices of neighbors. \hfill Section 9 and Lemma 9.1
-\item Suppression and a high with two high neighbors. \hfill Section 10.1 and Lemma 10.1
+\item Simultaneous choices of neighbors. \hfill Lemmas 9.1 and 9.2
+\item A high with two high neighbors. \hfill Lemma 10.1
 \item Density by counting a cut. \hfill Appendix B and Lemma B.1
-\item Coverage of lows and the cut. \hfill Lemma 10.2 and Proposition 10.3
+\item Two places per low and the contradiction. \hfill Lemma 10.2 and Proposition 10.3
 \item An independent set meeting every $(k-1)$-clique. \hfill Lemma 11.1
 \end{enumerate}
 \end{document}

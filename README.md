@@ -2,23 +2,18 @@
 
 **[Brian Rabern](https://github.com/brianrabern) and [Chris Vlessis](https://github.com/cvlessis)**
 
-[**Read the revised paper**](proofs/book/manuscript/paper.pdf) · [arXiv:2612.39535](https://arxiv.org/abs/2612.39535) · [Four-page proof skeleton](proofs/book/manuscript/paper-skeleton.pdf) · [Lean proof](proofs/book/README.md) · [Audit of the paper against Lean](proofs/book/manuscript/AUDIT.md)
+[**Read the v3 review draft**](proofs/book/manuscript/paper.pdf) · [arXiv:2612.39535](https://arxiv.org/abs/2612.39535) · [Four-page proof skeleton](proofs/book/manuscript/paper-skeleton.pdf) · [Lean proof](proofs/book/README.md) · [Audit of the paper against Lean](proofs/book/manuscript/AUDIT.md)
 
 **Theorem.** For every integer $k \ge 9$, every finite simple graph of maximum degree at most $k$
 with no clique on $k$ vertices has a proper $(k-1)$-colouring.
 
-The heart of the proof is the case $k=9$. We exchange vertices between two parts until each
-part can be coloured with four colours. The key observation is that a return to an earlier
-obstruction would force a cut of at most three edges in a 5-critical graph. Such a cut needs
-at least four edges.
+The heart of the proof is the case $k=9$. Exchange vertices between two parts and try to colour each part with four colours. What happens if a new obstruction meets the remainder of an old one? In the main case we [count the cut twice](proofs/book/SHUFFLE.md#two-cuts-at-first-return), putting the replacement vertex first on one side and then on the other. Two distinct vertices of degree four must supply edges to the new vertices. We arrange that at most one can.
 [The exceptional nine-vertex graph](proofs/book/ROTATION.md) leads to a list-colouring problem
 on eleven vertices.
 
-[Revised source archive](proofs/book/manuscript/bk-arxiv.zip) · [LaTeX and build instructions](proofs/book/manuscript/README.md) · [Annotated edition](proofs/book/manuscript/book.pdf)
+[Revised source archive](proofs/book/manuscript/bk-arxiv.zip) · [LaTeX and build instructions](proofs/book/manuscript/README.md) · [Earlier annotated edition](proofs/book/manuscript/book.pdf)
 
-The [revision since v1](docs/WANG_LEAN.md) separates supports with one choice of holds.
-In §9 we [start the board anywhere in the sink](proofs/book/SIMULTANEOUS.md#make-all-choices-at-once) and [grow paths greedily](proofs/book/ThreeEdges.lean).
-Following Wang’s grouping of the vertices outside four-cliques, Appendix B now ends
+In §5 a [colouring across a bridge](proofs/book/PERSISTENCE.md#precolouring-two-vertices-outside-a-tree) proves persistence without the density theorem. In §§9–10 the [choice of neighbours](proofs/book/SIMULTANEOUS.md) and the count take place in the original witness. The proof still uses density. Following Wang’s grouping of the vertices outside four-cliques, Appendix B now ends
 by counting the edges of a single cut from both sides.
 
 Section 12 proposes a [structural conjecture](docs/HIGH_CLIQUES.md) that would let us omit

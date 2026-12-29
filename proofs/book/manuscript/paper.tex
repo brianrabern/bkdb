@@ -1,6 +1,6 @@
 % Self-contained source. Run pdflatex twice, or use latexmk -pdf.
 \documentclass[11pt,reqno]{amsart}
-\usepackage[letterpaper,textwidth=6.20in,textheight=9in,centering,headsep=16pt]{geometry}
+\usepackage[letterpaper,textwidth=6.32in,textheight=9.12in,centering,headsep=16pt]{geometry}
 \usepackage{amssymb,microtype,enumitem}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
@@ -51,17 +51,19 @@ preprint before verification.}
   pdftitle={A partition proof of the Borodin--Kostochka conjecture}}
 \begin{document}
 \begin{abstract}
-We give a proof, formalized in Lean~4, that every finite simple
-graph $G$ with $\Delta(G)\ge 9$ satisfies
-$\chi(G)\le\max\{\omega(G),\Delta(G)-1\}$. The main step is to
-partition a $K_9$-free graph of maximum degree at most nine into two
-$4$-colorable subgraphs. We do this by exchanging vertices between
-the parts. We choose the exchanges so that a return to an earlier
-$5$-critical subgraph would give an edge cut of size at most
-three in another $5$-critical graph. The exceptional case reduces
-to a list coloring problem on eleven vertices. We obtained our
-first Lean proof independently of Wang. The proof given
-here combines ideas from his endgame with ours.
+We prove in Lean~4 that every finite simple graph $G$ with
+$\Delta(G)\ge 9$ satisfies $\chi(G)\le\max\{\omega(G),\Delta(G)-1\}$.
+The main step is to partition a $K_9$-free graph of maximum degree
+at most nine into two $4$-colorable subgraphs. We exchange vertices
+between the parts and ask how a new $5$-critical subgraph can meet
+what remains of an old one. In the main case, counting a cut twice,
+with the replacement vertex first on one side and then on the other,
+shows that two distinct vertices of degree four in the old subgraph
+must supply edges to the new vertices. We arrange that at most one
+can do so. The exceptional case reduces to a list coloring problem
+on eleven vertices. We obtained our
+first Lean proof independently of Wang. The proof given here
+combines ideas from his endgame with ours.
 \end{abstract}
 \maketitle
 \markboth{Brian Rabern and Chris Vlessis}
@@ -87,62 +89,111 @@ Taking $k=\max\{\Delta(G),\omega(G)+1\}$ gives the usual bound.
 If $\Delta(G)\ge9$, then $\chi(G)\le\max\{\omega(G),\Delta(G)-1\}$.
 \end{corollary}
 
-The difficulty is already present when $k=9$. To see why one
-might try a partition, suppose we choose $X,Y$ partitioning $V(G)$
-so as to minimize $|E(G[X])|+|E(G[Y])|$. Moving a vertex shows
-that both parts have maximum degree at most four. Unfortunately,
-one part might contain a $K_5$. Forbidding $K_5$'s in both parts
-changes the situation in an interesting way. A vertex with five
-neighbors in its own part can no longer be moved if its other four
-neighbors induce a $K_4$. But we can try interchanging it with
-one of those four vertices.
+The difficulty is at $k=9$. We give the short reduction to this
+case in Section~\ref{sec:finish}. With eight colors available, a
+natural thing to try is to divide the vertices into two parts and
+use four colors on each. Choose the partition with the fewest
+edges inside the parts. No vertex has five neighbors in its own
+part, since moving it would save an edge. By Brooks' theorem~\cite{Survey}
+the only trouble we can have is a component $K_5$.
 
-Our starting point is the partition method of Lov\'asz, Catlin and
-Mozhan~\cite{Lovasz,Catlin,Mozhan}, in the form developed by Rabern~\cite{RabernRegular,RabernPartitions,RabernDegree}.
-Compare the vertex moves of Cranston and Rabern~\cite[\S2]{CRbig}
-in a Mozhan partition, the swaps in the $(2,2)$-partitions
-of Kostochka, Rabern and Stiebitz~\cite[\S4]{KRS}, and
+What if we forbid a $K_5$ in either part before minimizing?
+Now a vertex $x$ with five neighbors in its own part may be stuck.
+Its other four neighbors form a clique. Moving $x$ would complete
+a five, but we can try exchanging $x$ with one of the four, say
+$w$. This is particularly attractive if $x$ belongs to a minimal
+obstruction to $4$-coloring in its part. We have destroyed the
+obstruction, and on the other side $x$ can simply take the color
+of $w$.
+
+The idea of following vertices as they move between parts goes
+back to the partition method of Lov\'asz, Catlin and
+Mozhan~\cite{Lovasz,Catlin,Mozhan}. We use it in the form developed
+by Rabern~\cite{RabernRegular,RabernPartitions,RabernDegree}.
+Compare the moves of Cranston and Rabern~\cite[\S2]{CRbig}, the
+swaps of Kostochka, Rabern and Stiebitz~\cite[\S4]{KRS}, and
 Rabern's vertex shuffle~\cite[Chapter 3]{Thesis}.
-Here $9=1+4+4$. We relax the condition on each part to
-forbidding a five and charge for each vertex left out.
 
-The following observation motivates our choice of exchanges.
-Let $J$ be a $5$-critical
-subgraph of $G[X]$ and suppose we exchange a vertex $x$ of degree
-five in $J$. Put $A=V(J)-x$. Suppose $A$ stays in $X$ until a $5$-critical
-subgraph $K$ of the new $G[X]$ meets $A$. Put $S=A\cap V(K)$.
-If $d_{A\cup V(K)}(v)\le d_J(v)$ for all $v\in S$, then
+\subsection*{What happens when we come back?}
+Suppose we can keep exchanging vertices. Eventually we return to
+a partition we have seen before. In a shuffle of clique components
+one can recognize a returning clique by the vertices it has to
+pick up. Our obstructions are arbitrary $5$-critical graphs.
+A new one may pick up just a few vertices of an old one.
+Where can it find edges to the new vertices?
+
+Let $J$ be the obstruction from which $x$ departed. Stop at the
+first return to $J-x$. Write $K$ for the returning obstruction,
+$S$ for the vertices it takes from $J-x$, and $B$ for its other
+vertices apart from $w$. Suppose $w$ belongs to $K$ and we have
+chosen it with at most three neighbors in $J-x$. Then $w$ needs
+a neighbor in $B$. At least four edges leave $S$ by criticality,
+but three could go to $w$. Can we force a second edge to $B$?
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line width=.6pt,font=\small]
+\foreach \dxpos/\cutpos in {0/.6,6.0/-.6}{
+\begin{scope}[xshift=\dxpos cm]
+\draw[fill=black!4] (-1.78,0) ellipse (.78 and 1.02);
+\draw[fill=black!4] (1.78,0) ellipse (.78 and 1.02);
+\node at (-1.86,0) {$S$}; \node at (1.86,0) {$B$};
+\draw (-1.53,.97) to[bend left=17] (1.53,.97);
+\draw (-1.53,-.97) to[bend right=17] (1.53,-.97);
+\draw (-1.12,.54)--(0,0)--(1.12,.54)
+      (-1,0)--(0,0) (-1.12,-.54)--(0,0)--(1.12,-.54);
+\fill (0,0) circle(2.3pt);
+\node[above=3pt] at (0,0) {$w$};
+\draw[densely dashed,very thick] (\cutpos,-1.57)--(\cutpos,1.57);
+\end{scope}}
+\node at (0,-1.94) {$\delta_K(B)$};
+\node at (6,-1.94) {$\delta_K(S)$};
+\end{tikzpicture}
+\caption{The same graph $K$ with $w$ on different sides of the cut.
+The two edges drawn directly from $S$ to $B$ count twice. Each
+edge at $w$ counts once.}\label{fig:cuts}
+\end{figure}
+
+Put $w$ on the other side of the cut and count again
+(Figure~\ref{fig:cuts}). The two cuts together need eight edges,
+counted with multiplicity. We will have $d_K(w)\le5$. Thus
 \[
-       e_K(S,V(K)\minus S)\le |S\cap N_J(x)|.
+             8\le 2e_K(S,B)+d_K(w)\le 2e_K(S,B)+5 .
 \]
-Indeed the $d_{J-x}(v)$ old neighbors of $v$ still occupy places in $A$.
-If $K$ is not contained in $A$, it must contain at least
-four neighbors of $x$, since every $5$-critical graph is
-$4$-edge-connected. It suffices to keep two of the five out of $K$.
+In particular there are at least two edges from $S$ to $B$.
+What makes this useful is that we can say who supplies them.
+The old neighbors of a vertex in $S$ still occupy places.
+What about a vertex that lost $x$? Try the exchange in reverse.
+If the vertex belongs to $K$, we will show that it sees $w$.
+So even the place vacated by $x$ is taken. Only certain vertices
+of degree four in $J$ have a place to spare, and each has just one.
 
-The proof of Lemma~\ref{return} allows for the extra edges at
-vertices of degree four. Two different problems arise. A copy
-of the graph $O_5$ in Figure~\ref{fig:nine} can persist under
-every exchange we have allowed. We show that letting either of
-its two vertices of degree five move gives too many ways to complete a fixed set
-of seven vertices.
-For the other critical graphs the problem is to choose the two
-neighbors simultaneously. We grow disjoint paths one at a time. A bad
-pair of choices would extend a path we had finished.
+This suggests working backwards. Can we choose a partition in
+which at most one such vertex is available? The density theorem
+of Kostochka and Yancey gives us a start. With one family of exceptions,
+our obstructions have at most two more vertices of degree four
+than of degree five. Try to give each vertex of degree five two
+neighbors of degree four that its replacement misses. If these
+are all distinct, we soon run out of vertices. If two vertices
+claim the same neighbor, we can exchange one to disable the other.
 
-In comparing the two proofs we found that the cut argument
-above shortens Wang's endgame~\cite[\S\S7--8]{Wang}. In turn,
-his method of counting representatives~\cite[\S6]{Wang} led us
-to a different treatment of $O_5$ in our proof. We combine these
-ideas with a choice of exchange partners that avoids the matching
-argument in~\cite[Theorem 5.5]{Wang}.
+We have passed over two difficulties. We need enough exchanges,
+even after insisting that the next partition admit the same
+argument. Sections~\ref{sec:critical}--\ref{sec:selection} supply
+them and Section~\ref{sec:walk} proves the return lemma. Also,
+the density bound has exceptions, the Ore graphs. One of them,
+the graph on nine vertices in Figure~\ref{fig:nine}, can sit still
+throughout the shuffle. Sections~\ref{sec:ore}--\ref{sec:rotation}
+explain how to move it. We then return to the choice of neighbors
+in Sections~\ref{sec:board} and~\ref{sec:census}.
 
-For an outline of the proof, see Appendix~\ref{sec:skeleton}.
-Its numbered steps give the logical dependencies and refer back
-to the lemmas used. Appendices~\ref{sec:local} and~\ref{sec:density}
-give the local coloring arguments and the density bound.
-Section~\ref{sec:remarks} asks whether a structural result on
-$5$-critical graphs could shorten the proof.
+Our comparison with Wang's proof~\cite[\S\S6--8]{Wang} led us to
+use his count of representatives for the nine and to simplify the
+return argument. We obtain the exchange partners without the matching
+argument of~\cite[Theorem 5.5]{Wang}.
+Appendices~\ref{sec:local} and~\ref{sec:density} give the local
+coloring arguments and the density theorem. Appendix~\ref{sec:skeleton}
+gives a numbered outline of the proof.
 
 \subsection{Notation}
 All graphs are finite and simple. We write $|G|=|V(G)|$ and
@@ -249,9 +300,14 @@ so we can remove it and identify the tips by Lemma~\ref{pair}, obtaining a low. 
 removes four vertices and nine edges, preserving $\rho$.
 
 \subsection{A minimum partial partition}
-We use the potential of our first proof~\cite[Part IV]{A353}.
-The extra unit charged to a tree of fours will allow us to choose
-which vertex to displace when an insertion makes a five.
+There is a difficulty even in getting started. Why should there
+be a partition with no five on either side? Leave some vertices
+out for the moment. A charge of five for a missing vertex makes it
+worth putting back whenever it has at most four neighbors on a side.
+The awkward case is when these four form a clique. We would like
+to put the vertex back and take one of the four out instead.
+The extra term in the following cost gives us some choice of which
+one to take out. We use the potential of our first proof~\cite[Part IV]{A353}.
 Consider disjoint sides $X,Y$ containing no five. Vertices on neither
 side are \emph{vacant}. A \emph{counted tree} is made from disjoint
 fours, each extendible to a five in $G$, by connecting them by single
@@ -344,15 +400,20 @@ of the central triangle are distinct and miss both wings.
 \end{enumerate}
 
 \section{Filling a partition}\label{sec:vacancy}
-The point of paying for trees is that a blocked insertion can be
-turned into another vacancy without increasing the cost. We need
-some control over \emph{which} vertex becomes vacant.
+Suppose a vacant vertex $x$ completes a five $F$ on one side.
+Put $x$ in and take out some other member $u$ of $F$. Two
+questions arise. Can we do this at the same cost? And if the
+vacancy comes back, how will we recognize the four we started
+with? The tree term in \eqref{cost} helps with the first question.
+For the second, watch the vertices that can complete the four.
 
 \subsection{Turning a five}
 In a five $F$ call $u$ \emph{permitted} if every vertex outside
 $F$ seeing $F-u$ also sees $u$. By G1 at most one member fails.
-Permission transfers between fives through $u$ whose union is a
-clique. Indeed a counterexample to permission sees four in the
+Thus if we take out a permitted $u$ in place of $x$, every
+completion of the new four outside $F$ was a completion of the
+old one. Permission transfers between fives through $u$ whose
+union is a clique. Indeed a counterexample to permission sees four in the
 union and must miss just $u$.
 
 Let $x$ be vacant, $S$ a side, and suppose $L=S+x$ contains a five.
@@ -442,7 +503,10 @@ four at equal cost, then insert $w$. Lemma~\ref{saturated} applies
 to the last insertion. The reverse release has support $Q-w+x$.
 
 \subsection{Carriers}
-For every extendible four $Q$ put
+A turn destroys one four and leaves another in its place. To
+follow the vacancy through many turns we want a set that we can
+recognize even when the four has changed. Add to the four all
+vertices that could have completed it. For every extendible four $Q$ put
 \[
  D(Q)=Q\cup\{v:Q\subseteq N(v)\}.
 \]
@@ -522,6 +586,12 @@ This proves the lemma. Record everything and repeat to fill all vacancies.
 \end{proof}
 
 \subsection{The choice of records}
+We can now fill the partition. We still want to exchange a release
+with a member of its opposite four. Recording every four may tie
+down both ends of the proposed exchange. The following exception
+lets us forget one record when the eight available places already
+tell us where its vertices are.
+
 In a filled primary pair maximize the number of represented
 six-vertex carriers that are cliques. Omit a five on one side exactly
 when its union with such a six on the other has size at most eight.
@@ -550,6 +620,11 @@ As an occupant it is universal in the unchanged $D$, or equivalently
 permitted in $Q+x$.
 
 \subsection{Exchange partners}
+Try exchanging a clear release $x$ with $w$ in its support $Q$.
+The danger is that $w$ completes a four on $X-x$. If we had
+recorded every carrier we could detect this at once, since $w$
+would belong to a second record. We check that the omission rule
+still lets us do this.
 Read the records in any one reference partition. A vertex with just
 one record, say $D$ on $Y$, is a \emph{player} of row $(X,D)$ if
 it belongs to $U(D)$ and is permitted in a five inside $D$ containing
@@ -581,6 +656,10 @@ have identical record memberships, since each record keeps four
 occupants. Thus $w$ has the correct name, is universal as an occupant,
 and passes the permission test.
 \end{proof}
+
+One partner would do for a single exchange. But several releases
+may share a support, and we shall have to set some partners aside
+to separate different supports. How many can we afford to lose?
 
 Let $p,q$ count the players of a row on $X,Y$ respectively.
 Set $\epsilon=1$ if $D$ itself is a five with every member
@@ -664,9 +743,12 @@ zero, a contradiction.
 \end{proof}
 
 \section{Separation of supports}\label{sec:selection}
-Our aim here is the separation in Wang~\cite[Theorem 5.5]{Wang}.
-We prescribe sides in pairs, balancing the prescriptions separately
-in each of a family of classes.
+If two adjacent releases have the same support, exchanging one
+of them gives the other a new neighbor in place of the one it lost.
+This is what we want when we follow a sequence of exchanges. It
+is automatic when the edge lies in a five, by rigidity. We shall
+arrange that no other edge joins two releases. Compare
+Wang~\cite[Theorem 5.5]{Wang}.
 Call an edge \emph{bare} if it belongs to no five. Every bare
 neighbor of a release lies on its own side. We shall prescribe sides
 for some vertices, always in pairs on opposite ends of a bare edge.
@@ -710,6 +792,9 @@ both carriers exactly, as it does at every such four. On the other
 side only $Q$ is affected. Maximality preserves the records.
 
 \subsection{Indices}
+Each hold may cost us an exchange partner. The way to avoid
+running out is to balance the holds among vertices that can
+replace one another. We use the following indices.
 Give nonplayers their complete lists of record memberships as index.
 Give players their row name, with one refinement. In a clique six
 $D$ containing no large vertex, look for a triangle $C=D\cap L$
@@ -776,6 +861,9 @@ Thus $|P|=1$, and $w$ alone suffices.
 \end{proof}
 
 \subsection{Choosing the prescribed vertices}
+An edge to be dealt with may have its ends in different classes.
+We can still choose which end to put on which side. This freedom
+will let us move a surplus from one class to the next.
 Sign the two sides $+1,-1$. At each index the \emph{balance} is
 the sum of the prescribed signs. Require every balance to lie in
 $[-1,1]$ and at least one position to respect all holds.
@@ -860,9 +948,15 @@ by Lemma~\ref{saturated}, the departing vertex is unheld, and the
 same records certify the exchange in reverse.
 
 \section{The first return to a critical subgraph}\label{sec:walk}
-Compare the recurrence argument of Rabern~\cite{RabernRegular}
-and the trials of Wang~\cite[\S7]{Wang}. We stop at the first
-move that would disturb a specified set of vertices.
+We now have a choice of exchanges. Before deciding which to
+make, consider the following test. Suppose $x$ can be exchanged
+for $w$, and $w$ sees a vertex $v$ of a witness that $x$ misses.
+If $v$ already has four neighbors in the witness, does the extra
+neighbor let us move $v$? The only difficulty is the tree term in
+\eqref{cost}. We deal with it first. Compare the recurrence
+argument of Rabern~\cite{RabernRegular} and the reverse trials
+of Wang~\cite[\S7]{Wang}.
+
 In a selected partition $(X,Y)$ fix the part $X$.
 We continue to use $X$ for the first part as the partition changes.
 Thus \emph{here} means in $X$ and \emph{opposite} means in $Y$.
@@ -877,18 +971,49 @@ $a$ in its group, and
 \item $x$ is no endpoint of a detachable four in $J$, or $|W|=9$.
 \end{itemize}
 
-\subsection{Counted trees}
-Any $t>0$ vertices of a counted tree have internal degree sum
-at most $4t-4$, at most $4t-6$ for $t\ge5$, and at most $4t-8$
-for $t\ge9$ or when some vertex has five internal neighbors.
-Induct by splitting at a bridge separating the vertices.
-At most two incidences cross. In the last case we may put at least five vertices on one
-side (at a vertex of degree five cut off one incident branch
-leaving four neighbors). Inside a single node count directly.
-Compare throughout with the critical lower bound
-\[
-                2\sum d_J\ge9|W|-5.
-\]
+\subsection{Coloring across a bridge}
+The troublesome case will be a witness all but two of whose
+vertices lie in a counted tree. Try coloring the two vertices
+first, with colors 1 and 2. Each forbids its color at most five
+times. The question is whether the bridges can get in the way.
+
+\begin{lemma}\label{bridgepaint}
+In a tree of fours forbid color 1 on a set $A_1$ and color 2
+on a disjoint set $A_2$. If each set has size at most five and
+neither contains a whole node, the tree can be $4$-colored
+respecting the prohibitions.
+\end{lemma}
+\begin{proof}
+We want to cut a bridge and forbid each of 1 and 2 at one of
+its ends. This may forbid a color twice at a vertex or forbid
+both colors there. To make the induction work, count an
+original prohibition once and an extra one three times, with a
+limit of five for each color. The initial sets of prohibitions stay disjoint.
+
+Split at a bridge. To avoid a conflict in color 1 it suffices to
+forbid 1 at one end. One of the two trees has spent at most two
+on 1, so can afford the extra three. Do the same for 2, possibly
+on the other tree. Color both trees by induction. Any conflict
+on the bridge now has color 3 or 4, so interchange 3 and 4 on
+one tree.
+
+On a single four each color has an available vertex. Indeed, if
+there is an extra prohibition of that color, there are at most
+two original ones. At most two vertices forbid both colors, since
+each needs an extra prohibition. Thus we can put 1 and 2 on
+distinct vertices and finish with 3 and 4.
+\end{proof}
+
+In applying the lemma we forbid a color only at neighbors in the
+critical graph under consideration. A whole node cannot be
+forbidden, since with the precolored vertex it would make a five
+on the original side. We color the tree and then restrict to the
+vertices we need.
+
+We record two elementary facts. Any $t>0$ vertices of a tree of
+fours have internal degree sum at most $4t-4$, and at most $4t-6$
+if $t\ge5$. Count directly within one node. Otherwise split at a
+bridge with vertices on both sides and add at most two incidences.
 
 If a counted component of $X-v$ contains a release $y$ of $X$,
 it has at least two contacts to $v$. Of the five edges at $y$,
@@ -921,8 +1046,9 @@ For any trial $x\to w$ and \emph{any} witness on $W$,
 \begin{proof}
 Suppose $x$ misses $v$. Then $v$ is fixed and low, since a release
 seeing $w$ shares the support of $x$. In $X'=X-x+w$ it has the
-four witness contacts and $w$. We pay for every counted component
-of $X'-v$ touching $v$ by another distinct contact.
+four witness contacts and $w$. To show that deletion of $v$ saves at least five, we must
+find one further contact for every counted component of $X'-v$
+touching $v$, all distinct and outside these five.
 
 If the component misses $w$, use the component itself. Otherwise
 $w$ has four neighbors left, so use its one branch off its own
@@ -932,21 +1058,26 @@ witness vertex seeing $x,v$ lies in $C$. It would release and see $w$, impossibl
 missing $w$. In the branch case it completes the reverse support,
 so the four through $w$ at the root must contain it, again impossible.
 
-Thus $C$ misses $W$. Indeed if $x\notin W$ a meeting puts all
-$W-v$ there by connectivity. For $t=|W|-1\ge5$ this gives
-$2\sum d_J\le 2(4t-6+8)<9t+4$.
-Otherwise $v$ is low, so $x,v$ cannot separate. Putting all
-$t=|W|-2$ remaining vertices there requires $r=d_J(x)+4$
-distinct contacts, so $t\ge r$. The internal sum is at most
-$4t-6$ if $r=8$, at most $4t-8$ if $r=9$. Adding $2r$ violates
-the critical lower bound in both cases.
-Indeed $2\sum d_J\le8t+20<9t+13$ for $t\ge8$.
+We claim that $C$ misses $W$. If $x\notin W$, a meeting puts
+all of $W-v$ there by connectivity. These $t=|W|-1\ge5$ vertices
+need internal degree sum at least $4t-4$, since $v$ is low.
+This contradicts the tree bound. If $x\in W$, then $J-x-v$
+is connected since $v$ is low and both vertices of a separating
+pair are high. Thus a meeting puts $J-x-v$ in $C$. Color $x,v$
+with 1 and 2. Their sets of neighbors in $J-x-v$ are disjoint by
+the preceding paragraph. Lemma~\ref{bridgepaint} colors the rest,
+contrary to criticality.
 
-This pays every loss. Thus $v$ releases after the trial, so shares
+The contact from $v$ to each such $C$ is therefore outside
+the five already counted. Thus $v$ releases after the trial, so shares
 the reverse support of $w$ and sees $x$, a contradiction.
 \end{proof}
 
 \subsection{Persistence}
+To use the trial test on our return we must still be able to
+make the reverse trial. Our reason for requiring a mate in the definition of a
+move is that it keeps other releases from being lost.
+
 \begin{lemma}\label{persist}
 A move preserves every other release. The fixed set can only shrink.
 \end{lemma}
@@ -956,20 +1087,26 @@ Any other release $v$ sees $x$ exactly when it sees $w$
 degree five. We first show that a counted component of $X-x-v$
 touching $x$ contains every release mate of $x$ except $v$.
 
-It meets $W$, since $x$ uses every edge. If $v\notin W$, it
-contains $W-x$, impossible by the $4t-6$ bound. Otherwise it
-contains $W-x-v$ or cuts off a proper shore. In the latter case
-$x,v$ are nonadjacent highs. A common contact on the shore would
-release, impossible by separation. Thus on the edge shore the
-six contacts require $t\ge6$ vertices. Restoring the edge gives
-a critical graph with $2\sum d\le2(4t-6+14)<9(t+2)-5$.
-On the split shore the four contacts and minimum degree four force
-$t=4$ by the same tree bound. Our move therefore has order nine.
-The three vertices on the other shore see both ends and cannot
-release. This proves the assertion.
+Such a component meets $W$, since $x$ uses every side edge.
+If $v\notin W$, it contains $W-x$. These $t=|W|-1\ge5$ vertices
+need internal degree sum at least $4t-5$, again too much.
+Otherwise the assertion is clear if the component contains
+$W-x-v$. If it contains only part of this set, that part is a
+shore at the separating pair $x,v$. The ends are nonadjacent
+highs. A common contact on the shore would release, impossible
+by separation. On the edge shore restore $xv$, color $x,v$ with
+1 and 2 and apply Lemma~\ref{bridgepaint} to the disjoint sets
+of three contacts each. This would color the critical edge child.
+On the split shore $t$ vertices with four edges out need internal
+degree sum at least $4t-4$. Thus $t\le4$, and minimum degree
+forces equality. This is a detachable four, so our move has
+order nine. The three vertices on the other shore see both ends
+and hence cannot release, since the ends are nonadjacent releases.
+This proves the assertion.
 
 If $v$ ceases to release, a counted component of $X'-v$ touches
-it. If it contains $w$, then $v$ misses $w$, else $v$ completes
+it, where $X'=X-x+w$. If it contains $w$, then $v$ misses $w$,
+else $v$ completes
 the reverse support and must lie in the root four. Thus there
 are two separate branches at $w$. Each touches $v$, else it obstructs the reverse
 release at $w$. Each then touches $x$, else it obstructs the old
@@ -980,56 +1117,74 @@ If the component misses $w$, it touches $x$ by the old release of
 $v$. Every mate sees $w$, so $v$ is the only mate. Now $xv$ is
 a witness edge, so the component contains all $t=|W|-2$ remaining
 vertices. No common contact is possible since it would release and
-see $w$. Every remaining high misses both for the same reason.
-Write $r=d_J(x)+d_J(v)-2\in\{7,8\}$. Then $t\ge r$.
-With an interior high the degree sum is at most $4t-8+2r+2$,
-and without one at most $4t+r+2$. In the first case
-$2\sum d_J-(9t+13)\le4r-t-25\le3r-25<0$.
-In the second it is at most $2r-t-9\le r-9<0$.
+see $w$. Once more Lemma~\ref{bridgepaint} extends colors 1 and 2 at $x,v$
+to a coloring of $J$, a contradiction.
 \end{proof}
 
-\subsection{The first return}
+\subsection{Counting the cut twice}
 A \emph{sink} is a mutually reachable class of positions with no
 move leaving it. A finite directed graph always reaches one, since
 contracting these classes gives an acyclic graph. In a sink the
 fixed set is constant by Lemma~\ref{persist}.
 
+Let $x\to w$ be a move in a sink, made from a witness $J$ on
+$W$. Put $A=W-x$ and let $L$ be the set of lows of $J$ that
+release. Follow a path back to the original position. Stop just
+before the first move whose authorizing witness $K$ meets $A$.
+Until then $A$ stays here, $w$ stays here and $x$ stays opposite.
+Indeed the departing high would otherwise belong to $A$, or
+would see the stationary mate $a\in A$ and put it in its witness.
+For a departure of $w$ use $wa\in E(G)$. For a restoration of
+$x$ the departing high and $a$ both see $x$ opposite and so are
+equal or mates, by rigidity. Since we eventually restore $x$,
+there is such a first return. The reverse trial $w\to x$ is
+still available by persistence and the domain rule.
+
 \begin{lemma}[First return]\label{return}
-In a sink make a move $x\to w$ from $J$. Write $A=W-x$ and
-let $L$ comprise the releasing lows of $J$. Choose any releasing members
-of its trial domain now here that see the stationary mate $a$
-(or are $a$). At some later position, possibly immediately,
-there is a witness $K$ meeting $A$ while $A$ is still present,
-$x$ absent and all chosen members still able to try $x$.
-For $S=A\cap V(K)$,
+Write $S=A\cap V(K)$ and $B=V(K)\minus(S+w)$. For $v\in S$,
+\begin{equation}\label{capacity}
+ d_{A\cup V(K)\cup\{w\}}(v)\le d_J(v)+\mathbf{1}_{v\in L}.
+\end{equation}
+In particular,
 \begin{equation}\label{returncut}
  e_K(S,V(K)\minus S)\le |L\cap S|+|N_J(x)\cap S|.
 \end{equation}
-If $J$ is induced the left hand side is at least four.
+If $G[A]$ is $4$-colorable and $d_A(w)\le3$, then
+\[
+                        |L\cap S|\ge2.
+\]
 \end{lemma}
 \begin{proof}
-Follow a path back. Stop just before a move removes a member of
-$A$ or a chosen member, or restores $x$. The authorizing witness
-meets $A$. In the last two cases its departing high sees $a$
-or equals it, by group separation (for restoration both supports
-contain $x$). The chosen members still release, since the fixed set is constant.
-Domain trials persist.
+A release has just five places, proving \eqref{capacity} for
+releases. For fixed $v$, the component containing $K-v$ after
+deletion of $v$ is uncounted by Lemma~\ref{saturated}. Also
+$A-v$ is connected since $v$ is low in $J$. It contains the
+release $a$, adjacent to $w$. Thus $(A-v)+w$ lies in one
+component. If this is a different component, it contributes
+at least one to the saving at $v$, even if counted, by the
+two-contact observation above. Together with the four edges
+of $K$ this makes $v$ a release. So both remainders lie in the
+same uncounted component and every contact counts. This proves
+\eqref{capacity}.
 
-For $v\in S$ that releases there are just five places. For fixed
-$v$ there are only four places in $A\cup V(K)$. Indeed $K-v$
-lies in an uncounted component after deletion, and $A-v$ is
-connected since a low cannot be in a separating pair of $J$.
-It contains the release $a$. If the two
-components differ, $A-v$ contributes at least one additional unit,
-even in a counted component by the two-contact observation.
-This would give a fifth saving. Thus both remainders lie
-in the same uncounted component and every contact counts. Hence
+The old neighbors in $J-x$ still use their places. Subtracting
+these gives \eqref{returncut}. But there is another place we can
+account for. If $v\in S$ lost $x$, then $v$ sees $w$ by applying
+Lemma~\ref{trial} to $w\to x$ and $K$. This uses the vacated place
+even if $w$ is absent from $K$. Consequently
 \[
- d_{A\cup V(K)}(v)\le d_J(v)+\mathbf1_{v\in L}.
-\] Thus all old edges
-except possibly the one to $x$ still use places. Summation proves
-\eqref{returncut}. If $J$ is induced, $A$ is $4$-colorable,
-so \eqref{cut} applies.
+                    e_K(S,B)\le |L\cap S|.
+\]
+Assume now the two extra hypotheses. If $w\notin V(K)$,
+then $B$ is nonempty by colorability of $A$, so at least four
+edges join $S$ to $B$. If $w\in V(K)$, it needs four neighbors
+in $K$ and has at most three in $A$. Again $B$ is nonempty.
+Apply \eqref{cut} first to $S$, then to $B$, as in
+Figure~\ref{fig:cuts}. Only the edges between $S$ and $B$ are
+counted twice. Hence
+\[
+        8\le 2e_K(S,B)+d_K(w)\le 2|L\cap S|+5.\qedhere
+\]
 \end{proof}
 
 \section{Critical Ore subgraphs}\label{sec:ore}
@@ -1037,6 +1192,9 @@ For comparison, the independent high case at degree five leads to
 $O_5$ in Kostochka, Rabern and Stiebitz~\cite[Theorem 1.8]{KRS}.
 See also Rabern~\cite{RabernHigh}. Here the highs can induce
 nontrivial cliques. We will need to control their neighbors as well.
+To use both cuts we would like to have few releasing lows and
+a replacement that misses two of the departing high's neighbors. In an Ore graph a single triangle will often
+do better. Losing one of its vertices costs us all three.
 Fix a position in a sink. We first consider the case in which a
 release with a mate is neither large nor clear.
 
@@ -1152,7 +1310,7 @@ highs and $a$ is high, leaving at most one possible interior
 neighbor instead of two. Now $w$ misses some $t\in T$.
 Otherwise $T+x$ is an extendible four. By the observation
 preceding Lemma~\ref{trial} it contains the same-side completion
-$a$ of the support of $x$, contrary to $a\notin T$. In Lemma~\ref{return} take just $w$, write $A=W-x$
+$a$ of the support of $x$, contrary to $a\notin T$. In Lemma~\ref{return} write $A=W-x$
 and let $K$ return. The reverse trial excludes $t$ from $K$ by
 Lemma~\ref{trial}. All of $T$ is fixed since it sees two nonadjacent
 highs. Neither other member can afford to lose $t$ by the capacity
@@ -1213,6 +1371,11 @@ five of its edges on its own side.
 Proposition~\ref{orequiet} leaves one problem. A quiet nine has
 two high vertices and neither can initiate a move. In this section
 we allow a trial at either of them, without requiring a mate.
+This may destroy the nine only to create another one. Choose a
+position where there are as few Ore witnesses as possible. We
+will show that if any remain, each such trial has to replace
+one nine by exactly one other nine. This gives us a way to
+count the possible tips.
 
 \begin{figure}[ht]
 \centering
@@ -1412,6 +1575,9 @@ before holds, at least \emph{two} after holds.
 The idea of counting representatives is due to
 Wang~\cite[\S6]{Wang}. Here each type will consist of two fixed
 cliques, with no choice of their vertices once a tip is specified.
+We count possible tips in two ways. Their exchange partners give
+many distinct tips. The triangle and the body of a nine group
+these tips into types. Four tips of one type will suffice.
 \begin{proposition}\label{noore}
 From every selected partition one can reach a position with
 no Ore witness on the specified side.
@@ -1492,177 +1658,147 @@ proves $m=0$.
 \end{proof}
 
 \section{A simultaneous choice of neighbors}\label{sec:board}
-For the choice of neighbors compare Wang~\cite[\S8]{Wang}.
-We shall choose one position for all witnesses at once.
-By Proposition~\ref{noore} we may begin at a position with no
-Ore witness. Follow ordinary moves to a sink. Throughout that sink
-there are no Ore witnesses, by the backward argument of
-Section~\ref{sec:minimum}. The remaining task is to find a position
-at which every witness has too few places to allow a return.
+By Proposition~\ref{noore} we may start at a position with no Ore
+witness. Follow moves to a sink. No position in this sink has an
+Ore witness, by the backward argument of Section~\ref{sec:minimum}.
 
-\subsection{A common fixed set}
-At a position omit from the fixed set each vertex $z$ that is the
-unique contact of a fixed $v$ in some counted component of $X-v$.
-Write $F$ for what remains. Every fixed vertex of a witness belongs
-to $F$, and with it every neighbor in $F$ belongs to that witness,
-by the fixed-vertex observation of Section~\ref{sec:ore}.
+Here is a first attempt to finish. A witness with $h$ highs has
+at most $h+2$ lows by \eqref{density}. Suppose each high could
+mark two fixed low neighbors, with no low marked twice. Then
+$2h\le h+2$, impossible as soon as $h\ge3$. Two things can go
+wrong. Some highs have no move, and two highs may want to mark
+the same low. We deal with the second difficulty first. Compare
+Wang~\cite[\S8]{Wang}.
 
-In fact $F$ is constant. An attachment as above after a move
-$x\to w$ contains no release by the two-contact observation of
-Section~\ref{sec:walk}. In particular the component avoids $w$.
-If new, it must have touched $x$, so meets the departing witness
-minus $x,v$. This remainder is connected, since $v$ if present
-is low. The component would therefore contain the stationary
-release mate, impossible. Thus attachments only disappear.
-Return in the sink gives equality.
+\subsection{Which neighbors to mark}
+In a witness $J$ on $W$ the highs induce disjoint cliques.
+Indeed adjacent highs have the same support by separation, and
+highs with the same support are adjacent and use all their side
+edges. Take a component of at least two highs. Their whole release
+group $P$ belongs to $W$, since each member sees each of these
+highs other than itself. If the group contains a blocked member,
+Lemma~\ref{block} gives a pair of highs. Reserve this pair and
+designate one blocked end. It sees a triangle of fixed lows,
+which we also call designated.
 
-\subsection{Rows of spare places}
-In any witness call a high \emph{surviving} if it is no endpoint
-of an original detachable four. Consider a component of $g\ge2$
-surviving highs. Their entire release group $P$ lies in the
-witness. Write $p=|P|$, $D$ for the support carrier and $s=|D|$.
-Then
-\begin{equation}\label{out}
- 2\le g\le p\le s-4\le4,\qquad e_G(P,X\minus W)\le p-g<p-1 .
-\end{equation}
-Indeed each group member uses at least four of its five edges
-and each high uses all five.
+In the remaining nonsingleton components call a high \emph{active}
+if it is no endpoint of a detachable four. Its high neighbor need
+not be active. Write $D$ for the support carrier of an active
+high $x$, $s=|D|$ and $p=|P|$. We have $2\le p\le s-4$. Take
+any $p-1$ common trial partners opposite, as supplied by
+Section~\ref{sec:selection}. Call this set $T$ a set of \emph{spares}.
+Thus $P\cup T$ is a domain. A side neighbor of $x$ outside $D$
+\emph{qualifies} for this choice if at most $p$ vertices of
+$P\cup T$ see it.
 
-If there is a blocked member, reserve the pair and designate one
-blocked end. By Lemma~\ref{block} it has a triangle of fixed
-neighbors. Otherwise the whole group has a domain with $p-1$
-spares opposite by Section~\ref{sec:selection}. Call a carrier
-with such a whole group and pool \emph{available}, whether or not
-a witness uses it. Take $p\ge2$ throughout.
-
-Start anywhere in the sink. Choose one domain for each available
-carrier, giving its $p-1$ spares permanent places. These domains
-and places form our \emph{board}. Allow ordinary moves exchanging
-a high with a spare in its domain. The high takes the spare's place.
-
-Domains of distinct carriers are disjoint. Here they belong to
-different release groups, and opposite they lie in disjoint
-supports by rigidity. Each group has constant size. Indeed its
-carrier has four opposite occupants and a constant set of fixed
-vertices here. The remaining vertices here are precisely the group,
-since each release in the carrier completes the opposite four.
-Thus each chosen domain still contains the whole group after a move.
-
-No new carrier can become available on the board. Its domain
-would be disjoint from every chosen domain, so none of its vertices
-has changed sides. Follow ordinary moves back to the start in the
-sink. This walk need not stay on the board. The domain persists by
-Section~\ref{sec:selection} and Lemma~\ref{persist}. At the start
-its members are on the same sides as now, and the group has the
-same size. Hence it was already available.
-
-A neighbor in $F$ outside $D$ \emph{qualifies} for a row if at
-most $p$ of its $2p-1$ domain members see it. Each surviving high
-in the row has at least two qualifying neighbors. Indeed any two
-outside vertices failing the numerical test see at least
-$2(p+1)-(2p-1)=3$ common domain members. These three vertices form a triangle in $U(D)$, so
-$s+2\le8$ by G2. For $p\ge3$ this is impossible, and even one
-failure requires $s+1\le8$. For $p=2$ every failure sees the
-same triangle. Thus at most $8-s$ fail, while at least $10-s$
-side neighbors are outside $D$, all fixed in the witness by
-separation.
-
-If a spare sees a qualifying $z$, some member here misses $z$,
-since otherwise $p+1$ domain members see it.
-Its trial against that spare excludes $z$ from \emph{every}
-witness by Lemma~\ref{trial}. The same holds for each neighbor
-of $z$ in $F$ by closure. We need only the existence of this
-trial. No change of position is made here.
-
-\subsection{Growing the paths}
-An arrow $a\to b$ records an edge $uw$ from a current member
-$u$ of the row of $b$ to $w\in F$. The spare in $a$ must see a
-qualifying vertex $z$ for its own row with $z=w$ or $zw$ an edge.
-Call a diagram possible if some board position realizes all its
-arrows with distinct recorded edges. Erasing arrows preserves
-possibility. When adding arrows we may change the position and records.
-
-Draw loops at unused places as long as possible. Then take any
-unused place and grow a directed path backwards, prepending one
-unused place at a time until no further extension is possible.
-Repeat until every place is used. A path may have just one place.
-Fix a position realizing the final diagram.
-
-\begin{lemma}\label{paths}
-In any witness at this position, distinct surviving highs in
-nonreserved components of size at least two cannot have qualifying
-neighbors that coincide or are adjacent.
+\begin{lemma}\label{qualify}
+For each choice of spares at least two neighbors qualify.
+They are fixed lows of $J$ and every spare misses them.
+Each spare has at most three neighbors in $W-x$.
 \end{lemma}
 \begin{proof}
-Every recorded edge leaves the witness at its fixed end whenever
-its group participates. Thus by \eqref{out} each participating row
-has a place without an incoming arrow. For two offending highs
-$x,u$ with neighbors $z,w$, choose such starts $a,b$, the same
-one for the same row. If distinct, let the path starting at $b$
-be the earlier one.
+At least $5-(s-5)=10-s$ neighbors of $x$ here lie outside $D$.
+All belong to $J$ and are fixed by separation. If a spare sees
+one of them, every member of $P$ sees it by Lemma~\ref{trial}.
+Thus precisely the neighbors seen by a spare fail to qualify.
 
-Exchange $x$ for the spare at $a$. Erase any arrow out of $a$
-and draw $a\to b$ recording $uw$. The new spare $x$ sees $z$,
-still qualifying. Every retained arrow keeps its spare, and its
-recorded group member could not have left since $x$ used all its
-edges in the witness. The new edge is fresh for the same reason
-at $u$.
-
-If $a=b$, the new loop is possible together with all the original
-loops, contrary to our stopping rule. Otherwise discard the paths
-built after the one starting at $b$, retaining the new arrow
-$a\to b$ as in Figure~\ref{fig:paths}. When we stopped growing that path,
-$a$ was unused. We could have prepended it.
+All the failures see the same triangle of universal vertices of
+$D$. Take three members of $P$ if $p\ge3$, and both members and
+the unique spare if $p=2$. The triangle already has $s-3$ common
+neighbors in $D$, so G2 allows at most $8-s$ failures. This leaves
+at least two qualifying neighbors. By Lemma~\ref{trial} a spare
+can see in $W-x$ only neighbors of $x$, and we have just found
+two of the five that it misses.
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[>=Stealth,scale=.86,every node/.style={font=\small}]
-\foreach \k in {0,7}{
-\foreach \x in {0,1,2,3}{\fill (\k+\x,0) circle(2.8pt);}
-\foreach \x in {0,1,2}{\draw[->,thick,shorten >=3pt,shorten <=3pt] (\k+\x,0)--++(1,0);}
-\node[left] at (\k-.08,1) {$a$}; \node[left] at (\k-.08,0) {$b$};}
-\foreach \x in {0,1,2}{\fill (\x,1) circle(2.8pt);}
-\foreach \x in {0,1}{\draw[->,thick,shorten >=3pt,shorten <=3pt] (\x,1)--++(1,0);}
-\fill (7,1) circle(2.8pt);
-\foreach \x in {8,9}{\draw (\x,1) circle(2.8pt);}
-\draw[->,very thick,dashed,shorten >=3pt,shorten <=3pt] (7,1)--(7,0);
-\node at (5,.5) {\Large $\Longrightarrow$};
-\end{tikzpicture}
-\caption{The path starting at $b$ was built first. The exchange
-at $a$ would give the dashed extension even after we forget the
-later path.}\label{fig:paths}
-\end{figure}
+\subsection{What to keep after an exchange}
+Suppose two active highs $x,u$ want the same qualifying neighbor
+$z$. Exchange $x$ for a spare. Now $x$ is opposite and sees $z$.
+Of the $p$ members here at least one misses $z$, since at most
+$p$ vertices of the domain see it. That member can try $x$.
+By Lemma~\ref{trial}, $z$ belongs to \emph{no} witness. Hence
+$u$, which sees $z$ here, can no longer be high in a witness.
+
+We can now use the idea of Section~\ref{sec:selection} a second
+time. Prescribe sides for the two highs. It is enough to keep $u$ here and $x$ opposite, with some choice of
+spares certifying the same bound at $z$. We need not keep the
+other spares.
+
+\begin{lemma}\label{marks}
+There is a position in the sink at which, in each witness, the
+active highs can mark two qualifying neighbors apiece with no
+repetition.
+\end{lemma}
+\begin{proof}
+Index the groups by their carriers. We allow any group of $p\ge2$
+releases with $p-1$ common spares forming a domain, even when
+no member is currently high. For a fixed $z$ outside $D$ and a
+neighbor $x$ of $z$, prescribe that $x$ be a spare at $D$ and at
+most $p$ members of the domain see $z$. Write $(D,x,z)$ for this prescription. At each prescribed carrier one choice of spares
+must meet all its prescriptions. Call such a choice allowed.
+At other carriers every choice is allowed. We also require some
+group members to stay here, each with a neighbor excluded from
+every witness by a prescription as above. Call them disabled.
+Start with no requirements.
+
+Two groups, possibly equal, are in conflict if at \emph{some}
+position meeting the requirements two distinct active highs
+in one witness, one from each group, have a common qualifying
+neighbor. Each high may use any allowed choice. The two choices
+may differ even within one group. Adding requirements can only
+remove conflicts.
+
+Take a position exhibiting a conflict $x,u,z$ as above. If
+some spare in the choice for $x$ is free of prescriptions,
+exchange $x$ for it. Prescribe $(D,x,z)$ and keep $u$ here as
+a disabled member. This is a move, and we still have a position
+meeting all requirements. Indeed $P\cup T$ is unchanged,
+with $x$ now a spare, so all the old bounds at $D$ still hold.
+Other prescribed groups can keep their spares. Here a release
+determines its support carrier, and opposite a shared spare
+would make the two supports coincide by rigidity. Thus distinct
+domains at different carriers are disjoint. The domain rule of
+Section~\ref{sec:selection} and persistence keep the trials
+available. Each such carrier still has four occupants opposite
+and the same fixed vertices here. Its other occupants here are
+exactly the group, since a release there completes the opposite
+four. In particular the group sizes have not changed.
+
+It remains to find a free spare. For each group take the difference
+\[
+ \#\{\text{prescribed spares}\}-\#\{\text{disabled members here}\}.
+\]
+A group in conflict has at least two highs in a witnessing
+position, so at most $p-2$ members are disabled. If the difference
+is nonpositive, one of the $p-1$ spares is free.
+
+First settle conflicts within groups. Each step increases both
+counts by one in the same group. Now settle conflicts between
+groups. Each step raises one difference by one and lowers the
+other by one. Among groups still in conflict allow at most one
+positive difference, equal to one. If there is one, take a
+conflict involving that group and keep its end here, moving the
+other end. Otherwise move either end of any conflict. This
+preserves the rule, since a group free of conflict stays free.
+Each step prescribes a fresh spare, so we finish. At any remaining
+position Lemma~\ref{qualify} now gives the marks.
+\end{proof}
 
 \section{Counting the vertices of degree four}\label{sec:census}
-Suppose a witness $J$ remains at this position. For every high in
-Lemma~\ref{paths} choose two qualifying neighbors. Call such
-a high \emph{live}. Choices from different highs are distinct
-and nonadjacent.
+We still owe an account of the highs that could not move. A
+detachable four will supply marks of its own. A reserved pair
+comes with a triangle. An isolated high has five low neighbors,
+but they may all have been marked. To count these neighbors we
+will give each low a second place.
 
-\subsection{Suppression of detachable fours}\label{sec:suppress}
-Compare Wang~\cite[Lemmas 6.1 and 6.2]{Wang} for the fork
-and the reduction at a four.
-Suppress each original detachable four by deleting its interior
-and adding the edge between its two ends. By Lemma~\ref{pair}
-this leaves a critical graph, and an Ore result would lift to an Ore original,
-since the split child has order five and is critical, hence complete. Each end becomes low. Distinct interiors are
-disjoint since a low there sees exactly its three low mates and
-one high. Another original four retains all its edges. Its
-complement beyond the pair is nonempty by minimum degree at the
-ends, which have just two contacts to the four. Thus the pair
-still separates, in the same orientation by the two contacts.
-In particular it cannot use an end already lowered. This proves
-inductively that all the suppressions are possible. Ignore any new
-four exposed in the process.
-
-In the resulting $J_0$ the highs are precisely the survivors,
-with unchanged neighborhoods. All chosen vertices and all
-designated triangles survive, since only endpoints see a removed
-interior. They are fixed lows of $J_0$.
+First we need at least three highs outside the isolated vertices
+and reserved pairs. The following argument uses Wang's observation
+that in the contrary case the lows span at most four edges
+\cite[Lemma 6.1]{Wang}.
 
 \begin{lemma}\label{fork}
-Some high of $J_0$ has two high neighbors.
+In a non-Ore critical graph of maximum degree at most five,
+some high has two high neighbors.
 \end{lemma}
 \begin{proof}
 Otherwise the highs induce just a matching with isolates.
@@ -1692,50 +1828,56 @@ low end five neighbors.
 \end{proof}
 
 \begin{lemma}\label{covered}
-Every low vertex of $J_0$ is either a chosen neighbor of a live
-high or a vertex of a designated triangle.
+At the position of Lemma~\ref{marks}, in any witness there is
+no detachable four and at most one low releases.
 \end{lemma}
 \begin{proof}
-Write $H$ for the number of live highs, $b$ for the number of
-reserved pairs and $n$ for the isolated highs of $J_0$. Since
-the highs induce disjoint cliques, Lemma~\ref{fork} gives $H\ge3$.
-By \eqref{density},
+In a witness $J$ let $I$ consist of the isolated highs and the
+undesignated end of each reserved pair. Write $i=|I|$, let $b$
+count the pairs and let $H$ count the highs outside $I$ and the
+designated ends. By Lemma~\ref{fork} some high component has at
+least three vertices. Thus
 \[
-                       \ell\le H+2b+n+2.
+              H\ge3,\qquad \ell\le H+b+i+2
 \]
-Count the two choices per live high and the three triangle vertices
-per designated end. Two designated triangles meeting at a low
-coincide, since that low has only two places left besides their
-owners. Such a triangle occurs twice and admits no choice. A
-single triangle admits choices from at most one high, hence at
-most two. Thus with $d,q$ lows counted twice and zero times,
-respectively,
-\[
-                 \ell=2H+3b-d+q,\qquad d\le2b.
-\]
+where $\ell$ counts the lows and the second bound is \eqref{density}.
 
-Let $I$ consist of the $n$ isolates and the nondesignated ends
-of the $b$ pairs. Add one high in a three-vertex high component
-with both choices off the triangles if possible. Put $t=1$ if
-we did and zero otherwise. This is an independent set and nonempty,
-since otherwise $2H\le\ell\le H+2$. No doubly counted low sees
-$I$. Both contacts outside its triangle go to designated ends
-or a high choosing on that triangle. Lemma~\ref{inc} applied to
-$I$ and its low neighbors gives
+Each of the $H$ highs marks two lows. Active highs use
+Lemma~\ref{marks}. An endpoint of a detachable four marks its two
+neighbors in that four. These are private, since each already
+has three low neighbors. Hence the $2H$ marks are distinct.
+In particular $i>0$, for otherwise $b=0$ and $2H\le\ell\le H+2$.
+
+Let $N$ be the set of low neighbors of $I$. Each isolate sends five
+edges to $N$ and each undesignated end sends four. Since $I$
+is independent, Lemma~\ref{inc} gives
 \[
-              5n+4b+3t<2(n+b+t)+\ell-d.
+                  5i-b=e_J(I,N)<2i+|N|.
 \]
-The exact count and $d\le2b$ give $2H+b+q\le\ell$.
-Adding $3n+2b+t<\ell-d$ to the exact count in the form
-$2H+3b+q=\ell+d$ gives
-$2H+5b+3n+q+t<2\ell$. Use $\ell\le H+2b+n+2$ in both.
-Using integrality gives
+Give each low two places. Use one place for a mark and one for
+membership in $N$. At a low on a designated triangle use also
+one place for each adjacent designated end. Why is there room?
+On a triangle these charges use distinct high neighbors, and
+there are at most two. Off the triangles only the first two
+charges apply.
+
+Let $r$ count the unused places. Each designated end accounts for
+at least three charges. Substituting $|N|>3i-b$ gives
 \[
- H+q\le n+b+2,\qquad n+b+q+t\le3,\qquad H+2q+t\le5.
+ 2H+3b+3i-b+r < 2H+3b+|N|+r \le 2\ell \le 2H+2b+2i+4 .
 \]
-If $q>0$, then $H=3$, $b\le2$ and $t=0$. But the three live
-highs form a triple and at most two of them can choose on a
-designated triangle, giving $t=1$. Therefore $q=0$.
+Thus $i+r\le3$. Every low with at most one high neighbor leaves
+a place unused. A detachable four would leave four, so there is
+none. In particular all marks are now fixed.
+
+A releasing low is unmarked and off the designated triangles,
+so it too leaves a place unused. Two such lows would give
+$r\ge2$, hence $i=1$ and
+\[
+                    2H+2\le\ell\le H+b+3 .
+\]
+Since $H\ge3$ and $b\le1$, we get $H=3$ and $b=1$. Then $J$
+has exactly five vertices of odd degree, impossible.
 \end{proof}
 
 \begin{proposition}\label{onepart}
@@ -1743,23 +1885,15 @@ Given a selected partition $(X,Y)$, there is a sequence of trials
 on $X$ ending in a partition whose first part is $4$-colorable.
 \end{proposition}
 \begin{proof}
-Go to the position of Lemma~\ref{paths}. If there is a witness
-$J$, apply Lemma~\ref{covered} to the graph $J_0$ obtained from it.
-Every low of $J_0$ is therefore fixed. A suppression would leave a former
-high among these lows, so there were none. Hence $J=J_0$, every
-low is fixed, and $J$ is induced.
+Go to the position of Lemma~\ref{marks}. Suppose it has a witness
+$J$ on $W$. By Lemmas~\ref{covered} and~\ref{saturated}, $J$ is
+induced, since an omitted edge would require two releasing lows.
+Thus $G[W-x]$ is $4$-colorable for every $x\in W$.
 
-Exchange any live high $x$ for a spare. There is a stationary mate since $p\ge2$.
-Apply Lemma~\ref{return} to all $p$ domain members now here.
-They form a clique containing this mate. Each chosen neighbor of
-$x$ sees $x$ and at most $p-1$ of those members. At return one
-of them therefore misses that neighbor and can try $x$.
-Lemma~\ref{trial} excludes both chosen neighbors from $K$.
-But now \eqref{cut} and \eqref{returncut} give
-\[
-              4\le e_K(S,V(K)\minus S)\le 5-2=3,
-\]
-a contradiction.
+Take a high $x$ with two high neighbors by Lemma~\ref{fork}. It is active by Lemma~\ref{covered}.
+Exchange it for any of its spares $w$. By Lemma~\ref{qualify}
+we have $d_{W-x}(w)\le3$. Lemma~\ref{return} now gives two
+releasing lows in $J$, contrary to Lemma~\ref{covered}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main} for $k=9$]
@@ -2501,44 +2635,55 @@ Four of them, its triangle and its body can be colored last.
 
 \parthead{I. The case of nine. Non-Ore witnesses}
 \begin{steps}[start=14]
-\item At any position in the sink, choose one domain per available carrier.
-Moves on this board preserve the set of available carriers.
-Add loops while possible, then grow paths backwards one at a time.
-Fix a position realizing the diagram. \why{H, from 13}
-\item Suppose some witness $J$ on $W$ occurs at that position.
-\why{Assumption for reductio}
+\item Choose a position where in each witness the active highs
+can mark two distinct fixed lows apiece without repetition.
+\why{H, from 13}
 \begin{steps}
-\item $J$ is non-Ore. Suppress its original detachable fours to
-get a critical non-Ore $J_0$. The surviving highs keep their
-edges. \why{13 and I}
-\item Reserve the exceptional pairs. For each remaining high
-with a high neighbor in $J_0$, choose two qualifying neighbors.
-Choices at distinct highs are disjoint and anticomplete.
-\why{H, from 14--15.1}
-\item Let $H,b,n,\ell$ count choosing highs, reserved pairs,
-isolated highs and lows in $J_0$. Then $H\ge3$ and
-$\ell\le H+2b+n+2$. \why{I and J}
-\item Count choices and designated triangles. Let $q$ count
-uncovered lows. Then $H+2q+t\le5$, where $t$ records whether a
-high in a triple has both choices off triangles. \why{J--K}
-\item If $q>0$, then $H=3$, $b\le2$ and $t=0$. At most two
-highs choose on triangles, forcing $t=1$. Thus $q=0$.
+\item If two active highs want the same qualifying low, exchange
+one for a free spare. Keep it opposite to exclude the low from
+every witness. Keep the other here, disabled. \why{C, D and H}
+\item Settle conflicts within groups first. Then allow at most
+one group still in conflict to have one more prescribed spare
+than disabled member. Keep its end here at the next step.
+Each step prescribes a fresh spare. \why{H, finiteness}
+\end{steps}
+\item Suppose a witness $J$ on $W$ occurs at that position.
+\why{Assumption for reductio}
+\begin{steps}[leftmargin=3.45em]
+\item Reserve each pair with a blocked end and designate one
+such end. Let $I$ consist of the other ends and all isolated
+highs. Put $i=|I|$ and let $b$ count the pairs. \why{E and H}
+\item Let $H$ count the remaining highs and $\ell$ the lows.
+Then $H\ge3$ and $\ell\le H+b+i+2$. \why{13, I and J}
+\item Each of the $H$ highs marks two lows. Endpoints of
+detachable fours use private neighbors. Thus $2H\le\ell$ and
+$i>0$. \why{14 and 15.2}
+\item The low neighbors $N$ of $I$ satisfy $|N|>3i-b$, since
+$I$ is independent and sends $5i-b$ edges to $N$. \why{J}
+\item Give each low two places. Count marks, membership in $N$
+and, on designated triangles, edges to designated ends. With
+$r$ unused places, $2H+|N|+3b+r\le2\ell$. Hence $i+r\le3$.
 \why{K, from 15.2--15.4}
-\item Every low of $J_0$ is fixed. A suppression would have left
-a releasing low. Hence $J=J_0$, all lows are fixed and $J$
-is induced. \why{B, I and 15.5}
-\item Move a choosing high $x$ into a spare place. There is a
-returning witness $K$ with
-$\varnothing\ne S=V(K)\cap(W-x)\subsetneq V(K)$. \why{D, H, 15.3 and 15.6}
-\item Each chosen neighbor of $x$ misses some current member
-able to try $x$. Thus both are absent from $K$. \why{D and H}
-\item $4\le e_K(S,V(K)\minus S)\le0+(5-2)=3$.
-\why{D, from 15.6--15.8}
+\item A detachable four would leave four places unused.
+Thus all marks are fixed. \why{15.3 and 15.5}
+\item Two releasing lows would give $r\ge2$, $i=1$ and
+$2H+2\le\ell\le H+b+3$. Hence $H=3$, $b=1$, giving five
+odd degrees. Thus at most one low releases. \why{K, parity}
+\item $J$ is induced. Exchange a high $x$ with two high neighbors for a
+spare $w$. Then $G[W-x]$ is $4$-colorable and $d_{W-x}(w)\le3$.
+\why{B, H, I and 15.6--15.7}
+\item At first return, put $S=V(K)\cap(W-x)$ and
+$B=V(K)\minus(S+w)$. Only releasing lows of $J$ in $S$ can
+send edges to $B$, at most one each. Thus $e_K(S,B)\le1$.
+\why{D, from 13 and 15.7--15.8}
+\item If $w\notin V(K)$, then $e_K(S,B)\ge4$. Otherwise
+$8\le 2e_K(S,B)+d_K(w)\le7$. Both are impossible.
+\why{D, from 15.9}
 \end{steps}
 \item There is no witness at the chosen position.
 \why{Reductio, discharging 15}
-\item From any selected position either designated side can reach
-a witness-free state. \why{4, 8, 13--16, universal introduction}
+\item From any selected partition, a sequence of trials on either
+specified side makes that side $4$-colorable. \why{4, 8, 13--16, universal introduction}
 \item $B(9)$. \why{6 and 17, discharging 1}
 \end{steps}
 
@@ -2564,14 +2709,14 @@ no $(k-1)$-clique. \why{20--21}
 \item Local coloring tests. \hfill Appendix~\ref{sec:local}
 \item Saturation and filling. \hfill Lemmas~\ref{saturated} and~\ref{filling}
 \item Partners and separation of supports. \hfill Lemmas~\ref{private}--\ref{supply} and~\ref{room}--\ref{sep}
-\item Trials, persistence and first return. \hfill Lemmas~\ref{trial}--\ref{return}
+\item Bridge coloring, trials and first return. \hfill Lemmas~\ref{bridgepaint}--\ref{return}
 \item Ore witnesses in a sink. \hfill Lemma~\ref{block} and Proposition~\ref{orequiet}
 \item Exposure and replacement. \hfill Lemmas~\ref{expose}--\ref{replacement}
 \item Representatives and the eleven vertices. \hfill Proposition~\ref{noore}
-\item Simultaneous choices of neighbors. \hfill Section~\ref{sec:board} and Lemma~\ref{paths}
-\item Suppression and a high with two high neighbors. \hfill Section~\ref{sec:suppress} and Lemma~\ref{fork}
+\item Simultaneous choices of neighbors. \hfill Lemmas~\ref{qualify} and~\ref{marks}
+\item A high with two high neighbors. \hfill Lemma~\ref{fork}
 \item Density by counting a cut. \hfill Appendix~\ref{sec:density} and Lemma~\ref{inc}
-\item Coverage of lows and the cut. \hfill Lemma~\ref{covered} and Proposition~\ref{onepart}
+\item Two places per low and the contradiction. \hfill Lemma~\ref{covered} and Proposition~\ref{onepart}
 \item An independent set meeting every $(k-1)$-clique. \hfill Lemma~\ref{hit}
 \end{enumerate}
 
@@ -2583,18 +2728,23 @@ preprint~\cite{Wang} and Lean formalization~\cite{WangLean}.
 His reverse trials and color repetitions suggested how to simplify
 our treatment of the terminal triangles. His grouping of the vertices
 outside all fours suggested the cut at the end of Appendix~\ref{sec:density}.
+We thank Daniel Cranston for encouraging us to explain what
+leads to the choices in the proof.
 
 \subsection*{Formalization} This is the second Lean proof in
 the bkdb project~\cite{bkdb}. The theorem is \texttt{ThreeEdges.book}. The
-main steps are in \texttt{Crossed}, \texttt{HoldSets}, \texttt{DomainWalk},
-\texttt{NineOnly}, \texttt{NineEndgame}, \texttt{Exchanges} and \texttt{BookEndgame}.
+exchange arguments are in \texttt{Crossed}, \texttt{HoldSets} and
+\texttt{DomainWalk}. See \texttt{TreePaint} for the bridge coloring,
+\texttt{Return} for the two cuts,
+\texttt{NineOnly} and \texttt{NineEndgame} for the Ore case, and
+\texttt{Exchanges} and \texttt{Count} for the final choice and count.
 In the first test of Appendix~\ref{sec:local} we follow
 \texttt{PairLists} and \texttt{OneMissing}.
 Here we use the vacancy count of Section~\ref{sec:vacancy} also for
 the initial filling, keeping the other vacancies fixed. The Lean
 development obtains this first filling separately in
-\texttt{Partition.FilledState}. A section-by-section guide to the
-formalization appears in the annotated version of~\cite{bkdb}.
+\texttt{Partition.FilledState}. The note on the vertex shuffle
+in~\cite{bkdb} describes the two cuts and the count.
 
 Separately, we checked the three parts of Wang's Lemma~3.4 in
 \href{https://github.com/brianrabern/bkdb/blob/b82ceb56d8e4c406bb08f08a6e5a78b2dc6810a4/proofs/bk9-core/Wang/Lemma34.lean}{Lean}
@@ -2607,8 +2757,8 @@ the other potential.
 \begin{thebibliography}{99}
 \bibitem{bkdb}
 bkdb contributors, \emph{Three edges are not enough},
-\href{https://github.com/brianrabern/bkdb/tree/1264a9301a30fd9bcdb41c44a7c5c96097e99572/proofs/book}{Lean sources, revision \texttt{1264a93}}
-and \href{https://github.com/brianrabern/bkdb/blob/85dd4407f209027292b341a95feb3cba9e2433bf/proofs/book/manuscript/book.pdf}{annotated manuscript}.
+\href{https://github.com/brianrabern/bkdb/tree/5336f9322b2716ae99a8f1ba6a80ed0ca5227ec0/proofs/book}{Lean sources, revision \texttt{5336f93}}
+and \href{https://github.com/brianrabern/bkdb/blob/5336f9322b2716ae99a8f1ba6a80ed0ca5227ec0/proofs/book/SHUFFLE.md}{\emph{What survives a vertex shuffle?}}
 
 \bibitem{first}
 B. Rabern and C. Vlessis,

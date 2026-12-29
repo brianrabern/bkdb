@@ -2,7 +2,7 @@
 
 **Brian Rabern and Chris Vlessis**
 
-**Research branch** · [What survives a vertex shuffle?](SHUFFLE.md) gives the new proof of the non-Ore endgame. The manuscript below still presents the earlier argument.
+**V3 review draft** · [What survives a vertex shuffle?](SHUFFLE.md) explains the new endgame in §§5 and 9–10. The annotated edition preserves the earlier proof.
 
 [Revised paper (PDF)](manuscript/paper.pdf) · [Submission files](manuscript/ARXIV.md) · [Proof skeleton (PDF)](manuscript/paper-skeleton.pdf) · [Annotated proof (PDF)](manuscript/book.pdf) · [LaTeX](manuscript/README.md)
 
@@ -36,7 +36,7 @@ the marks are distinct, [two places per low](Count.lean) leave room
 for at most one releasing low. This step still uses critical density.
 The argument uses local common trials and has no permanent spare places.
 
-For the last step, [free the two tips](STATIONARY.md) of a stationary
+In the Ore case, [free the two tips](STATIONARY.md) of a stationary
 nine. Count all the tips that can appear, according to their exchange
 labels and according to the seven fixed vertices of their nines.
 [The two counts](ROTATION.md) force eleven vertices that can be
