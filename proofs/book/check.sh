@@ -12,14 +12,14 @@ modules=(ThreeEdges TwoExits Return Walk Exchanges Count BookEndgame Book HoldSe
          ShoreCapacity ExitStar DomainWalk ActiveRow PairedRow Interior Reserved Qualification SinkRows BoardMoves FullRows Motion
          Pendant Simultaneous BoardWitness LocalShape WitnessBoard
          OrePeel OreSlack OreWitness FixedBoundary ForcedCore OreContact BoundaryReduction TwinCores ExitReduction
-         OreSwitch OreRegions OreThird OreMarks PairCore PairMarks PairReturn MatchingCut DeletionCut CoreBalance
+         OreSwitch OreRegions OreThird OreMarks PairCore PairMarks PairReturn MatchingCut DeletionCut CoreBalance LowCuts CutChildren
          FollowRow FixedFour FourReturn RowMatch SinkProjection ArtificialEdge FixedSupport EndpointLift
          TwinTags SingleTip TerminalTip NineReturn OreResidue
          HighPartition MarkRows DirectCensus FourLowEdges MatchingPalette
          TrianglePalette HighFork LocalGeometry TwinColour TwinWings IsolatedHigh
          SplitBridge BlockedTip NineOnly NineExposure OpenNine NineSeat NineLarge NineSix
          NoBridgeAfter NineEscape NineMinimum NineShift NinePair NineEndgame
-         NineSpin NineTags NineBody NineCount NineAvoid NinePalette NineFan BookProof BookAudit)
+         NineSpin NineTags NineBody NineCount NineAvoid NinePalette NineFan BookProof BookAudit CutBalance)
 # Book oleans come first on LEAN_PATH. Shadowing a core dependency can
 # cause a cycle even when the book modules themselves are ordered.
 for module in "${modules[@]}"; do
@@ -28,7 +28,7 @@ for module in "${modules[@]}"; do
         exit 1
     fi
 done
-lake build FourCut NoBridge ForcedEdge CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit NoSecondFive LargeFive HighSquares \
+lake build FourCut CutContraction NoBridge ForcedEdge CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit NoSecondFive LargeFive HighSquares \
     Partition.FreeOption Partition.WingRows BlockedThirteen SplitHighs PairDegrees ThreeTipsGroups DirectParent
 # Compare only after the standalone audit. Neither proof imports CompareAudit.
 if [[ "${1:-}" == "--compare" ]]; then

@@ -2,7 +2,7 @@
 
 **Brian Rabern and Chris Vlessis**
 
-**Research branch** · [What survives a vertex shuffle?](SHUFFLE.md) gives the new proof of the non-Ore endgame. [Where do we still need density?](BALANCE.md) isolates one inequality for 3-connected graphs. The manuscript below still presents the earlier argument.
+**Research branch** · [What survives a vertex shuffle?](SHUFFLE.md) gives the new proof of the non-Ore endgame. [Where do we still need density?](BALANCE.md) isolates one inequality for 3-connected graphs. [Splitting four-edge cuts](CUTS.md) gives a further reduction. The manuscript below still presents the earlier argument.
 
 [Revised paper (PDF)](manuscript/paper.pdf) · [Submission files](manuscript/ARXIV.md) · [Proof skeleton (PDF)](manuscript/paper-skeleton.pdf) · [Annotated proof (PDF)](manuscript/book.pdf) · [LaTeX](manuscript/README.md)
 

@@ -15,6 +15,11 @@ This follows from the critical density theorem. We would like a direct
 proof. Conjecture 12.1 would force a separating pair even without the
 hypothesis on the numbers of lows and highs.
 
+[Splitting four-edge cuts](CUTS.md) gives a further reduction. We can
+require that separating two highs cost at least five, counting each
+deleted low and each deleted edge once, if we also prove the weaker
+bound of five without the contact condition on high fours.
+
 ## Why just these graphs?
 
 We need the same inequality twice in a non-Ore witness, first to

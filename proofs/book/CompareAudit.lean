@@ -1,4 +1,5 @@
 import BookAudit
+import CutBalance
 import DeletionCut
 import EndpointLift
 import AllDegrees
@@ -26,7 +27,9 @@ run_cmd do
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
   let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
-  for root in [``ThreeEdges.book_of_core, ``ThreeEdges.CoreBalance.extend,
+  for root in [``ThreeEdges.LowCuts.weighted, ``ThreeEdges.LowCuts.mixed, ``ThreeEdges.LowCuts.tight,
+      ``ThreeEdges.Cut.critical, ``ThreeEdges.Cut.balance, ``ThreeEdges.Cut.five_across,
+      ``ThreeEdges.Cut.book_of_reduced, ``ThreeEdges.book_of_core, ``ThreeEdges.CoreBalance.extend,
       ``BK9.V3.Partition.two_low_cut, ``ThreeEdges.Support.Policy.selection,
       ``BK9.V3.FiveOreOn.peel_splits, ``ThreeEdges.Support.Policy.ore_nine,
       ``ThreeEdges.Support.Policy.no_ore_minimum,
