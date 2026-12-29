@@ -11,26 +11,26 @@ namespace ThreeEdges.Slots
 open Finset SimpleGraph BK9 BK9.V3
 open scoped Classical
 variable {V : Type} [DecidableEq V] {H W B A D : Finset V}
-  {f g : Head V} {s t : V × Bool} {J : V × Bool → V × Bool → Prop}
+  {f g : Head V} {s t : V × Bool} {J : V × Bool → V × Bool → V → Prop}
 
-def Relax (f : Head V) (J : V × Bool → V × Bool → Prop)
+def Relax (f : Head V) (J : V × Bool → V × Bool → V → Prop)
     (A : Finset V) (c : V → ℕ) :=
   ∀ e, e.1 ∈ A → f e ∈ A → e.1 ≠ f e → c e.1 = c (f e) →
-    ∃ s t, J s t ∧ (e = s ∨ e = t) ∧ s.1 ∈ A ∧ t.1 ∈ A ∧ f s ∈ A ∧
-      c s.1 = c t.1 ∧ c s.1 = c (f s)
+    ∃ s t z, J s t z ∧ (e = s ∨ e = t) ∧ s.1 ∈ A ∧ z ∈ A ∧ f s ∈ A ∧
+      c s.1 = c z ∧ c s.1 = c (f s)
 
-def Region (f : Head V) (J : V × Bool → V × Bool → Prop) (A : Finset V) :=
+def Region (f : Head V) (J : V × Bool → V × Bool → V → Prop) (A : Finset V) :=
   Shut f A ∧ ∃ c : V → ℕ, (∀ x ∈ A, c x < 4) ∧ Relax f J A c
 
 omit [DecidableEq V] in
 theorem transfer {c d : V → ℕ} {e : V × Bool}
     (r : Relax f J A c) (sub : A ⊆ D) (same : ∀ x ∈ A, d x = c x)
     (m : e.1 ∈ A) (a : f e ∈ A) (n : e.1 ≠ f e) (eq : d e.1 = d (f e)) :
-    ∃ s t, J s t ∧ (e = s ∨ e = t) ∧ s.1 ∈ D ∧ t.1 ∈ D ∧ f s ∈ D ∧
-      d s.1 = d t.1 ∧ d s.1 = d (f s) := by
+    ∃ s t z, J s t z ∧ (e = s ∨ e = t) ∧ s.1 ∈ D ∧ z ∈ D ∧ f s ∈ D ∧
+      d s.1 = d z ∧ d s.1 = d (f s) := by
   rw [same _ m,same _ a] at eq
-  obtain ⟨u,v,j,p,i,k,l,y,z⟩ := r e m a n eq
-  exact ⟨u,v,j,p,sub i,sub k,sub l,by rw [same _ i,same _ k,y],by rw [same _ i,same _ l,z]⟩
+  obtain ⟨u,v,w,j,p,i,k,l,y,z⟩ := r e m a n eq
+  exact ⟨u,v,w,j,p,sub i,sub k,sub l,by rw [same _ i,same _ k,y],by rw [same _ i,same _ l,z]⟩
 
 theorem Region.join (a : Region f J A) (b : Region f J B) (sep : Disjoint A B) :
     Region f J (A ∪ B) := by
@@ -49,13 +49,14 @@ theorem Region.join (a : Region f J A) (b : Region f J B) (sep : Disjoint A B) :
   · exact transfer p subset_union_left ca a (u e a) n eq
   exact transfer q subset_union_right cb b (v e b) n eq
 
-theorem Swing.region (h : Five f W) (a : s.1 ∈ W) (d : Swing f g s t)
-    (j : J s t) (k : Five g B) (b : t.1 ∈ B) : Region f J (W ∪ B) := by
-  have dis := d.avoids h a k
+theorem split_region (h : Five f W) (a : s.1 ∈ W) (edge : f t ∈ W)
+    (fix : ∀ u, u ≠ s → u ≠ t → g u = f u)
+    (j : J s t t.1) (k : Five g B) (b : t.1 ∈ B) (dis : Disjoint B W) :
+    Region f J (W ∪ B) := by
   have sa : s.1 ∉ B := fun m => disjoint_left.mp dis m a
   have tb : t.1 ∉ W := fun m => disjoint_left.mp dis b m
   have into (e) (m : e.1 ∈ B) (n : e ≠ t) : g e = f e :=
-    d.fix e (by rintro rfl;contradiction) n
+    fix e (by rintro rfl;contradiction) n
   obtain ⟨c,i,x,y,p⟩ := h.openAt a
   obtain ⟨l,r,z,_,q⟩ := k.openAt b
   let w := fun u => if u ∈ W then c u else l u
@@ -66,7 +67,7 @@ theorem Swing.region (h : Five f W) (a : s.1 ∈ W) (d : Swing f g s t)
     rcases mem_union.mp m with u|u
     · exact mem_union_left _ (h.inside u).1
     by_cases n : e = t
-    · rw [n,d.edge]; exact mem_union_left _ a
+    · rw [n]; exact mem_union_left _ edge
     rw [← into e u n]
     exact mem_union_right _ (k.inside u).1
   · intro u m
@@ -75,7 +76,7 @@ theorem Swing.region (h : Five f W) (a : s.1 ∈ W) (d : Swing f g s t)
     rw [cb u b]; exact r u b
   intro e m _ _ eq
   have v := (h.inside a).1
-  refine ⟨s,t,j,?_,mem_union_left _ a,mem_union_right _ b,mem_union_left _ v,
+  refine ⟨s,t,t.1,j,?_,mem_union_left _ a,mem_union_right _ b,mem_union_left _ v,
     by rw [ca _ a,cb _ b,x,z],by rw [ca _ a,ca _ v,x,y]⟩
   rcases mem_union.mp m with u|u
   · left
@@ -88,11 +89,13 @@ theorem Swing.region (h : Five f W) (a : s.1 ∈ W) (d : Swing f g s t)
   exact q _ u n eq
 
 
-/-- One reversible path per five suffices when a monochromatic path
-is also a success. No degree hypothesis on the fixed edges is needed. -/
-theorem open_fives [Fintype V]
-    (move : ∀ W ∈ fives H f, ∃ s t g, s.1 ∈ W ∧ J s t ∧ Swing f g s t ∧
-      (fives H f).card ≤ (fives H g).card) :
+theorem Swing.region (h : Five f W) (a : s.1 ∈ W) (d : Swing f g s t)
+    (j : J s t t.1) (k : Five g B) (b : t.1 ∈ B) : Region f J (W ∪ B) :=
+  split_region h a (by rwa [d.edge]) d.fix j k b (d.avoids h a k)
+
+theorem cover [Fintype V]
+    (repair : ∀ A, Shut f A → ∀ W ∈ fives H f, Disjoint A W →
+      ∃ B ⊆ H, Disjoint A B ∧ Region f J (W ∪ B)) :
     ∃ c : V → ℕ, (∀ x ∈ H, c x < 4) ∧ Relax f J H c := by
   classical
   have empty : Region f J ∅ :=
@@ -106,24 +109,12 @@ theorem open_fives [Fintype V]
     have i := u.trans sdiff_subset
     have dis : Disjoint A W := disjoint_left.mpr fun _ m n => (mem_sdiff.mp (u n)).2 m
     have m := in_fives.mpr (show W ⊆ H ∧ Five f W from ⟨i,five⟩)
-    obtain ⟨s,t,g,a,j,d,le⟩ := move W m
-    obtain ⟨B,v,b,_⟩ := d.successor m a le
-    obtain ⟨k,l⟩ := in_fives.mp v
-    have sa := disjoint_left.mp dis.symm a
-    have ta : t.1 ∉ A := fun z => sa (d.edge ▸ r.1 _ z)
-    have old : Shut g A := by
-      intro e eA
-      rw [d.fix e (by rintro rfl;contradiction) (by rintro rfl;contradiction)]
-      exact r.1 e eA
-    have ab : Disjoint A B := by
-      apply Finset.disjoint_left.mpr
-      intro x ax bx
-      exact ta (l.trapped (e := t) (fun e q _ => old e q)
-        ⟨x,mem_inter.mpr ⟨bx,ax⟩⟩ b)
-    have more := r.join (d.region five a j l b) (disjoint_union_right.mpr ⟨dis,ab⟩)
+    obtain ⟨B,k,ab,l⟩ := repair A r.1 W m dis
+    have more := r.join l (disjoint_union_right.mpr ⟨dis,ab⟩)
     have large := top _ (mem_filter.mpr ⟨mem_powerset.mpr
       (union_subset inc (union_subset i k)),more⟩)
-    exact sa ((eq_of_subset_of_card_le subset_union_left large).ge
+    obtain ⟨x,a⟩ := card_pos.mp (show 0 < W.card by rw [five.1];decide)
+    exact disjoint_left.mp dis.symm a ((eq_of_subset_of_card_le subset_union_left large).ge
       (mem_union_right _ (mem_union_left B a)))
   obtain ⟨sh,c,k,p⟩ := r
   obtain ⟨l,e,u,q⟩ := outside disjoint_sdiff none c
@@ -136,11 +127,41 @@ theorem open_fives [Fintype V]
   · exact transfer p inc e i (sh _ i) n eq
   exact (q v (mem_sdiff.mpr ⟨m,i⟩) (by rwa [union_sdiff_of_subset inc]) n eq).elim
 
+theorem Swing.repair (m : W ∈ fives H f) (a : s.1 ∈ W) (sh : Shut f A)
+    (dis : Disjoint A W) (d : Swing f g s t) (le : (fives H f).card ≤ (fives H g).card)
+    (j : J s t t.1) : ∃ B ⊆ H, Disjoint A B ∧ Region f J (W ∪ B) := by
+  have five := (in_fives.mp m).2
+  obtain ⟨B,v,b,_⟩ := d.successor m a le
+  obtain ⟨k,l⟩ := in_fives.mp v
+  have sa := disjoint_left.mp dis.symm a
+  have ta : t.1 ∉ A := fun z => sa (d.edge ▸ sh _ z)
+  have old : Shut g A := by
+    intro e eA
+    rw [d.fix e (by rintro rfl;contradiction) (by rintro rfl;contradiction)]
+    exact sh e eA
+  have ab : Disjoint A B := by
+    apply Finset.disjoint_left.mpr
+    intro x ax bx
+    exact ta (l.trapped (e := t) (fun e q _ => old e q)
+      ⟨x,mem_inter.mpr ⟨bx,ax⟩⟩ b)
+  exact ⟨B,k,ab,d.region five a j l b⟩
+
+/-- One reversible path per five suffices when a monochromatic path
+is also a success. No degree hypothesis on the fixed edges is needed. -/
+theorem open_fives [Fintype V]
+    (move : ∀ W ∈ fives H f, ∃ s t g, s.1 ∈ W ∧ J s t t.1 ∧ Swing f g s t ∧
+      (fives H f).card ≤ (fives H g).card) :
+    ∃ c : V → ℕ, (∀ x ∈ H, c x < 4) ∧ Relax f J H c := by
+  apply cover
+  intro A sh W m dis
+  obtain ⟨s,t,g,a,j,d,le⟩ := move W m
+  exact d.repair m a sh dis le j
+
 namespace Layout
 variable {T : Type} {G : SimpleGraph V} (L : Layout G H T)
 
-def Joint (k : T → Bool) (s t : V × Bool) :=
-  ∃ j, s = L.tail (j,k j) ∧ t = L.tail (j,!k j)
+def Joint (k : T → Bool) (s t : V × Bool) (z : V) :=
+  z = t.1 ∧ ∃ j, s = L.tail (j,k j) ∧ t = L.tail (j,!k j)
 
 theorem relax [Fintype V] [Fintype T]
     (base : ∀ W ⊆ H, W.card = 5 → ¬ CliqueOn G W) :
@@ -165,7 +186,7 @@ theorem relax [Fintype V] [Fintype T]
     exact l ▸ (old (y,r) b).symm
   obtain ⟨⟨j,r⟩,a⟩ := hit
   obtain ⟨l,d⟩ := L.change k j
-  refine ⟨_,_,_,?_,⟨j,rfl,rfl⟩,d,best l (mem_univ l)⟩
+  refine ⟨_,_,_,?_,⟨rfl,j,rfl,rfl⟩,d,best l (mem_univ l)⟩
   by_cases e : r = k j
   · rwa [← e]
   have eq : (!r) = k j := by cases r <;> cases z : k j <;> simp_all
@@ -189,7 +210,7 @@ theorem split_paths [Fintype V] [Fintype T]
       (eq : c e.1 = c (L.run k e)) :
       ∃ j, (e = L.tail (j,k j) ∨ e = L.tail (j,!k j)) ∧
         c (L.tail (j,!k j)).1 = c (L.target (j,k j)) := by
-    obtain ⟨_,_,⟨j,rfl,rfl⟩,r,_,_,_,h,l⟩ := p e a m n eq
+    obtain ⟨_,_,_,⟨rfl,j,rfl,rfl⟩,r,_,_,_,h,l⟩ := p e a m n eq
     rw [path,ite_eq_left rfl] at l
     exact ⟨j,r,h.symm.trans l⟩
   have fixed (e : V × Bool) (u : e ∉ Set.range L.tail) (a : e.1 ∈ H)

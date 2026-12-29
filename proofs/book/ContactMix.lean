@@ -1,4 +1,4 @@
-import MixedHall
+import TwoGroups
 import SwingRows
 
 /-! # A common test for the low components -/
@@ -59,12 +59,18 @@ theorem within (G : SimpleGraph V) [DecidableRel G.Adj] (H W : Finset V) (x : V)
   rw [← sum_filter,sum_const,smul_eq_mul,mul_comm]
   exact Nat.mul_le_mul_left m count
 
+def Bundles (n : ℕ) (G : SimpleGraph V) [DecidableRel G.Adj] (S L D : Finset V) :=
+  ∃ R : Bool → Finset V, (∀ i, R i ⊆ S \ L) ∧ Disjoint (R false) (R true) ∧
+    (∀ i, n+2 ≤ ∑ x ∈ R i, degIn G D x) ∧
+    ∀ x ∈ R false, ∀ y ∈ R true, Can (S \ L) x y
+      (fun c => ListCol G D (residual G S L c))
+
 variable [Fintype V]
 
-theorem mix (ls : L ⊆ lo G S)
+theorem mix_bundles (_ls : L ⊆ lo G S)
     (budget : ∀ x ∈ S \ L, (n+2)*degIn G (S \ L) x + 2*degIn G L x ≤ 4*(n+2))
     (room : ∀ W ⊆ S \ L, W.card = 5 → ∃ x ∈ W, (n+2)*degIn G W x + 2*degIn G L x < 4*(n+2))
-    (pieces : ∀ D, Component G L D → Agree n G S L D ∨ Rows n G (S \ L) D) :
+    (pieces : ∀ D, Component G L D → Agree n G S L D ∨ Bundles n G S L D) :
     ColOn G S 4 := by
   classical
   let H := S \ L
@@ -72,9 +78,9 @@ theorem mix (ls : L ⊆ lo G S)
   let K := {d : Row G L // pred d}
   let T := {d : Row G L // ¬pred d}
   choose U sub big exits forced using fun e : K => show Agree n G S L e.val.val from e.property
-  choose B inD conn v member size dis using fun t : T =>
+  choose R inside sep cost meet using fun t : T =>
     (pieces _ t.val.property).resolve_left t.property
-  let R := fun t i => anchors G H (v t i)
+  let bill := fun t i x => if x ∈ R t i then 2*degIn G t.val.val x else 0
   let E := ↥(oldPairs G H) ⊕ K
   let P : E → Finset V := Sum.elim Subtype.val U
   let w : E → V → ℕ := Sum.elim (fun e x => if x ∈ e.val then n+2 else 0)
@@ -93,21 +99,15 @@ theorem mix (ls : L ⊆ lo G S)
     | inr k =>
       simpa [P,w,← sum_filter,← mul_sum] using Nat.mul_le_mul_left 2 (exits k)
   have load (W) (x) :
-      Load P w W x + (∑ t : T, ∑ i, if x ∈ R t i then 2 else 0) ≤
+      Load P w W x + (∑ t : T, ∑ i, bill t i x) ≤
       (n+2)*degIn G W x + 2*degIn G L x := by
     have single (e : K) : (if P (.inr e) ⊆ W then w (.inr e) x else 0)
         ≤ 2*degIn G e.val.val x := by simp only [w,Sum.elim_inr];split_ifs <;> omega
-    have pair (t : T) : (∑ i, if x ∈ R t i then 2 else 0) ≤ 2*degIn G t.val.val x := by
-      rw [← sum_filter,sum_const,smul_eq_mul,mul_comm]
-      apply Nat.mul_le_mul_left
-      let A := univ.filter fun i => x ∈ R t i
-      have one : A.card ≤ 1 := card_le_one.mpr fun i m j l => by
-        by_contra ne
-        exact Finset.disjoint_left.mp (dis t _ _ ne) (mem_filter.mp m).2 (mem_filter.mp l).2
-      rcases A.eq_empty_or_nonempty with e|⟨i,m⟩
-      · exact (card_eq_zero.mpr e).le.trans (Nat.zero_le _)
-      exact one.trans (degIn_pos_iff.mpr ⟨_,inD t (mem_filter.mp (member t i)).1,
-        (mem_anchors.mp (mem_filter.mp m).2).2.symm⟩)
+    have pair (t : T) : (∑ i, bill t i x) ≤ 2*degIn G t.val.val x := by
+      rw [Fintype.sum_bool]
+      have dis : x ∈ R t false → x ∉ R t true := fun a => Finset.disjoint_left.mp (sep t) a
+      unfold bill
+      split_ifs <;> first | omega | exact (dis (by assumption) (by assumption)).elim
     unfold Load
     rw [Fintype.sum_sum_type,add_assoc]
     refine Nat.add_le_add (within G H W x (n+2)) ?_
@@ -118,14 +118,17 @@ theorem mix (ls : L ⊆ lo G S)
     have z := Fintype.sum_subtype_add_sum_subtype pred (fun d => degIn G d.val x)
     exact z.le.trans (contact_sum x)
   have cap (x) (a : x ∈ H) : (∑ e, w e x) +
-      (∑ t, ∑ i, if x ∈ R t i then 2 else 0) ≤ 4*(n+2) := by
+      (∑ t, ∑ i, bill t i x) ≤ 4*(n+2) := by
     have h := (load H x).trans (budget x a)
     simpa [Load,inc] using h
   have slack (W) (u : W ⊆ H) (h : W.card = 5) : ∃ x ∈ W, Load P w W x < 4*(n+2) := by
     obtain ⟨x,m,l⟩ := room W u h
     exact ⟨x,m,(Nat.le_add_right _ _).trans_lt ((load W x).trans_lt l)⟩
-  obtain ⟨c,bnd,good,flex⟩ := ThreeEdges.Slots.weighted inc large
-    (show ∀ t i, R t i ⊆ H from fun _ _ => filter_subset ..) size dis pays cap slack
+  have each (t i) : 2*(n+2) ≤ ∑ x ∈ R t i, bill t i x := by
+    simpa [bill,← sum_filter,← mul_sum] using Nat.mul_le_mul_left 2 (cost t i)
+  obtain ⟨c,bnd,good,flex⟩ := groups (by omega : 0 < 2*(n+2)) inc large inside sep pays
+    each (by simpa [← Nat.mul_assoc] using cap) (by simpa [← Nat.mul_assoc] using slack)
+    (good := fun t c => ListCol G t.val.val (residual G S L c)) meet
   have proper (x) (a : x ∈ H) (y) (b : y ∈ H) (g : G.Adj x y) : c x ≠ c y := by
     have mem : ({x,y} : Finset V) ∈ oldPairs G H := by
       refine old_iff.mpr ⟨insert_subset a (singleton_subset_iff.mpr b),card_pair g.ne,?_⟩
@@ -146,10 +149,7 @@ theorem mix (ls : L ⊆ lo G S)
       obtain ⟨x,l,y,m,ne⟩ := good (.inr e)
       exact ne (forced e c bnd no x l y m)
     let t : T := ⟨⟨D,d⟩,a⟩
-    obtain ⟨Y,h⟩ := common_nat ls d (inD t) (conn t)
-      ⟨_,(mem_filter.mp (member t 0)).1⟩ bnd no
-    exact flex t (fun i => (h _ (member t i)).2)
-      (fun i j => (h _ (member t i)).1.trans (h _ (member t j)).1.symm)
+    exact no (flex t)
   obtain ⟨g,m,p⟩ := glue (fun x a => mem_range.mpr (bnd x a)) proper finish
   exact ⟨g,fun _ a => mem_range.mp (m _ a),p⟩
 

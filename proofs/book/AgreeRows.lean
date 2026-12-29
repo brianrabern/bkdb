@@ -1,4 +1,4 @@
-import ContactMix
+import BundleRows
 
 /-! # A forced agreement can replace the whole row calculation -/
 namespace ThreeEdges.Slots
@@ -57,38 +57,106 @@ theorem forest (ls : L ⊆ lo G S) (d : Component G L D) (tree : FourTree G D)
 
 variable [Fintype V]
 
+/-- Repeated contacts are allowed in every block. A high degree cap
+of two needs three rows, a cap of three needs four. -/
+theorem colour_mixed (ls : L ⊆ lo G S) (cost : n = 1 ∨ n = 2)
+    (lim : ∀ x ∈ S, degIn G S x ≤ 5)
+    (cap : ∀ x ∈ S \ L, degIn G (S \ L) x ≤ n+1)
+    (join : ∀ x ∈ S \ L, ∀ y ∈ S \ L, ∀ z ∈ S \ L,
+      x ≠ y → G.Adj x z → G.Adj y z → G.Adj x y)
+    (pieces : ∀ D, Component G L D → Agree n G S L D ∨ Pairs n G (S \ L) D) :
+    ColOn G S 4 := by
+  refine mix_pairs ls ?_ ?_ pieces
+  · intro x a
+    have k := degrees ls x
+    have t := lim x (mem_sdiff.mp a).1
+    have := cap x a
+    rcases cost with rfl|rfl <;> omega
+  intro W sub size
+  by_contra! full
+  apply Arrows.not_five size (r := n+1) (by omega) (by omega) _ (fun x a y b z c =>
+    join _ (sub a) _ (sub b) _ (sub c))
+  intro x a
+  have k := degrees ls x
+  have t := lim x (mem_sdiff.mp (sub a)).1
+  have l := full x a
+  have u := degIn_mono (G := G) sub x
+  have := cap x (sub a)
+  rcases cost with rfl|rfl <;> omega
+
 theorem mixed_core (m : Core G S) (cost : n = 1 ∨ n = 2)
     (cap : ∀ x ∈ hi G S, degIn G (hi G S) x ≤ n+1) :
-    ∃ D, Component G (lo G S) D ∧ ¬Agree n G S (lo G S) D ∧ ¬Rows n G (hi G S) D := by
+    ∃ D, Component G (lo G S) D ∧ ¬Agree n G S (lo G S) D ∧ ¬Pairs n G (hi G S) D := by
   by_contra! no
   apply m.crit.bad
-  apply mix (n := n) (L := lo G S) Subset.rfl
-  · intro x a
-    have k := part (G := G) (S := S) x
-    rw [(high m a).2] at k
-    have := cap x a
-    change (n+2)*degIn G (hi G S) x + 2*degIn G (lo G S) x ≤ 4*(n+2)
-    rcases cost with rfl|rfl <;> omega
-  · intro W sub size
-    by_contra! full
-    apply Arrows.not_five size (r := n+1) (by omega) (by omega) _ (fun x a y b z c =>
-      m.cluster _ _ _ (high m (sub a)) (high m (sub b)) (high m (sub c)))
-    intro x a
-    have k := part (G := G) (S := S) x
-    rw [(high m (sub a)).2] at k
-    have l := full x a
-    have u := degIn_mono (G := G) (show W ⊆ hi G S from sub) x
-    have := cap x (sub a)
-    rcases cost with rfl|rfl <;> omega
+  apply colour_mixed (L := lo G S) Subset.rfl cost m.degree cap
+    (fun x a y b z c => m.cluster _ _ _ (high m a) (high m b) (high m c))
   intro D d
   exact or_iff_not_imp_left.mpr (no D d)
 
 theorem three_or_agree (m : Core G S) (cap : ∀ x ∈ hi G S, degIn G (hi G S) x ≤ 2) :
-    ∃ D, Component G (lo G S) D ∧ ¬Agree 1 G S (lo G S) D ∧ ¬Rows 1 G (hi G S) D :=
+    ∃ D, Component G (lo G S) D ∧ ¬Agree 1 G S (lo G S) D ∧ ¬Pairs 1 G (hi G S) D :=
   mixed_core m (.inl rfl) cap
 
 theorem four_or_agree (m : Core G S) :
-    ∃ D, Component G (lo G S) D ∧ ¬Agree 2 G S (lo G S) D ∧ ¬Rows 2 G (hi G S) D :=
+    ∃ D, Component G (lo G S) D ∧ ¬Agree 2 G S (lo G S) D ∧ ¬Pairs 2 G (hi G S) D :=
   mixed_core m (.inr rfl) (fun _ => high_ceiling m)
+
+omit [Fintype V] in
+/-- No separating pair means that a whole low component has
+at least three contacts as soon as there are three highs. -/
+theorem many_ports (m : Core G S) (large : 3 ≤ (hi G S).card) (d : Component G (lo G S) D) :
+    3 ≤ (ports G (hi G S) D).card := by
+  let H := hi G S
+  let P := ports G H D
+  have sub : P ⊆ H := filter_subset ..
+  by_contra! small
+  change P.card < 3 at small
+  obtain ⟨Q,u,v,size⟩ := exists_subsuperset_card_eq sub (by omega : P.card ≤ 2)
+    (le_trans (by decide : 2 ≤ 3) large)
+  obtain ⟨x,y,n,rfl⟩ := card_eq_two.mp size
+  obtain ⟨z,l,k,a,b⟩ := Fours.third m d Subset.rfl (v (mem_insert_self ..))
+    (v (mem_insert_of_mem (mem_singleton_self y))) n large
+  have h := u (show z ∈ P from mem_filter.mpr ⟨l,k⟩)
+  simp [a,b] at h
+
+theorem obstruction (m : Core G S) (large : 3 ≤ (hi G S).card) (cost : n = 1 ∨ n = 2)
+    (cap : ∀ x ∈ hi G S, degIn G (hi G S) x ≤ n+1) :
+    ∃ D, Component G (lo G S) D ∧ ¬FourTree G D ∧
+      ((∀ i ∈ D, degIn G D i = 2) → n = 2 ∧ D.card = 3) := by
+  obtain ⟨D,d,no,miss⟩ := mixed_core m cost cap
+  have cnt := many_ports m large d
+  refine ⟨D,d,fun t => no (forest Subset.rfl d t (by omega) ((by decide : 2 ≤ 3).trans cnt)),fun cycle => ?_⟩
+  obtain ⟨i,a⟩ := d.nonempty
+  have big := degIn_card (G := G) a
+  rw [cycle _ a] at big
+  by_contra bad
+  apply miss
+  refine ⟨D,Subset.rfl,two_regular d.conn cycle,D,?_,by omega,?_,?_⟩
+  · intro j b
+    exact mem_filter.mpr ⟨b,by simp [anchors]⟩
+  · intro j b
+    have h := part (G := G) (S := S) j
+    rw [← d.degree b,cycle j b,(mem_filter.mp (d.sub b)).2] at h
+    omega
+  refine cnt.trans (card_le_card ?_)
+  intro x h
+  obtain ⟨v,u⟩ := mem_filter.mp h
+  obtain ⟨j,b,e⟩ := degIn_pos_iff.mp u
+  exact mem_biUnion.mpr ⟨j,b,mem_anchors.mpr ⟨v,e.symm⟩⟩
+
+theorem cycles (m : Core G S) (large : 3 ≤ (hi G S).card)
+    (cap : ∀ x ∈ hi G S, degIn G (hi G S) x ≤ 2)
+    (pieces : ∀ D, Component G (lo G S) D → FourTree G D ∨ ∀ i ∈ D, degIn G D i = 2) :
+    False := by
+  obtain ⟨D,d,no,small⟩ := obstruction (n := 1) m large (.inl rfl) cap
+  exact (by decide : (1 : ℕ) ≠ 2) (small ((pieces D d).resolve_left no)).1
+
+theorem with_fours (m : Core G S) (large : 3 ≤ (hi G S).card)
+    (pieces : ∀ D, Component G (lo G S) D → FourTree G D ∨ ∀ i ∈ D, degIn G D i = 2) :
+    ∃ D, Component G (lo G S) D ∧ D.card = 3 ∧ ∀ i ∈ D, degIn G D i = 2 := by
+  obtain ⟨D,d,no,small⟩ := obstruction (n := 2) m large (.inr rfl) (fun _ => high_ceiling m)
+  have h := (pieces D d).resolve_left no
+  exact ⟨D,d,(small h).2,h⟩
 
 end ThreeEdges.Slots

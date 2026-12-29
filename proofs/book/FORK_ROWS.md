@@ -1,19 +1,76 @@
 # Two arrows with a common head
 
-**Hand proof.** This extends the [checked path argument](OPEN_FIVES.md).
-The fork exchange and the resulting cycle theorem below have not yet
-been checked in Lean.
+[The overlapping fives](CommonHead.lean) · [Paths and forks](PathFork.lean) · [Choosing the groups](BundleRows.lean) · [Critical consequences](AgreeRows.lean)
 
-Write $xy$ for a row with two entries. Our new choice of arrows is
-$$
-x\to z\gets y\qquad\text{or}\qquad x\to w\gets y,
-$$
-where $xy,zw$ are disjoint rows. Either choice rules out a common
-palette of size two. A repeated colour at either row also works.
+The [path argument](OPEN_FIVES.md) needed the rows we selected to be
+disjoint. We can drop that assumption. The key is to ask what
+a **failed** colouring tells us about choosing the arrows for a
+successful one.
 
-**Claim.** We may mix these choices with the paths in the lemma of
-[Colour the return](OPEN_FIVES.md). We still only need the fixed
-inequalities to be free of five-cliques.
+In [Lean](AgreeRows.lean) the theorem is `colour_mixed`.
+Let $G$ have maximum degree five. Call the vertices of degree four
+lows and the rest highs. Suppose the highs induce disjoint cliques.
+
+**Theorem.** Choose $m=3$ if the high cliques have order at most
+three, or $m=4$ if they have order at most four. We can four-colour
+$G$ if every low component $D$ passes one of the following tests.
+
+* Some set of at least two highs sends at least $m$ edges into $D$
+  and would have to be monochromatic in any failed extension.
+* In a two-connected set $B\subseteq D$ there are at least $m$ lows
+  with no low neighbours outside $B$, each seeing two highs. Between
+  them they see at least three distinct highs.
+
+Here a failed extension over $D$ means an assignment of four colours
+to the highs that leaves no proper colouring of $D$ avoiding the
+colours at its high neighbours. For this test we allow even an
+assignment that conflicts on high edges.
+
+Write the two high neighbours of each selected low in a row. For the
+second test, a failed extension means that all the rows have the same
+two distinct colours. This follows from the
+[common list argument](ContactMix.lean).
+
+## Let a failed colouring choose the groups
+
+Suppose the first test fails. Take **any** assignment to the highs
+that fails to extend over $D$. One exists, since otherwise the first
+test holds vacuously with all the contacts. Split the contacts of the
+selected rows according to their two colours. Each group meets every
+row, so each has at least $m$ contacts counted with multiplicity.
+We use this assignment just to choose the groups. We can forget it
+as soon as they are chosen.
+
+Buy one outgoing place for each group. Use the
+[previous Hall calculation](OPEN_FIVES.md), with no discard bin.
+In detail, each high has two places. Charge half at each end of an
+old high edge, and up to $1/m$ per contact towards the agreement
+sets and groups. A high with $d$ high neighbours pays at most
+$d/2+(5-d)/m\le 2$. Round by [Hall](TwoGroups.lean). As before, the
+old edges and the single comparisons for agreement sets can be
+chosen to contain no five-clique.
+
+Take the two reserved tails $x,y$ of a component of the second type.
+They are distinct since the groups are disjoint.
+
+* If $x,y$ never occur together, take rows $xv,yu$. Use either
+  $y\to x\to u$ or $x\to y\to v$. As in the path proof, the other
+  entries $u,v$ may coincide.
+* If $xy$ is a row, **some row misses both**. For suppose every row
+  meets $xy$. Take the set of all partners of $x$. It contains $y$
+  and thus meets every row, including the rows missing $x$. In any
+  failed extension all these partners agree, since their colour must
+  be the other colour of the pair. If $x$ has two different partners
+  the first test holds. The same goes for $y$. Otherwise every row
+  equals $xy$, contrary to the three distinct contacts.
+
+For the second case take such a row $zw$. Use a fork
+$$
+x\to z\gets y\qquad\text{or}\qquad x\to w\gets y.
+$$
+Either choice rules out a common palette of size two. A repeated colour at either row also works.
+
+It remains to show that the forks and paths can be used together.
 
 ## What can replace a five?
 
@@ -53,51 +110,28 @@ The switch leaves $A$ closed. The new five misses $A$ since it
 contains at least one of the changed tails. So we can adjoin the
 whole repair. Colour the rest by the [extension lemma](ClosedArrows.lean).
 
-## Three rows
+## Consequences for critical graphs
 
-Consider a graph of maximum degree five whose highs induce disjoint
-cliques of order at most three. Allow each low component to be any
-one of the following.
+Take a 5-critical graph of maximum degree five, with no separating
+pair and at least three highs. Each whole low component has at least
+three distinct high contacts, since deleting two cannot separate it
+from a third high. A tree of low fours passes the first test for
+either value of $m$. At least four edges leave it and all their high
+ends agree in a blockage. A low cycle of length at least $m$ passes
+the second test with the whole cycle as its block.
 
-* A component passing the [agreement test](OPEN_FIVES.md) with $m=3$.
-* A component with three two-entry rows in the interior of one
-  two-connected set. The three lows are distinct and their rows
-  are not all identical.
+Thus, when the highs induce disjoint cliques, we get the following
+[Lean consequences](AgreeRows.lean).
 
-**Theorem.** The graph is four-colourable.
+* With high cliques of order at most three, **some low component is
+  neither a cycle nor a tree of fours**. This allows any mixture of
+  high isolates, edges and triangles.
+* With high fours allowed, if every low component is a cycle or a
+  tree of fours, some component is a low triangle.
 
-We explain how to spend the six contacts of three rows. In a blockage
-the rows show the same two distinct colours. If two different rows
-meet, call them $ab,ac$. Thus $b,c$ agree.
-
-* If the third row meets $b$ or $c$, there are three contacts at $b,c$
-  together. This pays for an agreement request.
-* If it is $ad$ with $d$ new, use the agreement of $b,c,d$.
-* Otherwise we have $ab,ac,de$. Divide the six occurrences into
-  $aad$ and $bce$.
-
-If no two different rows meet, either all three are disjoint or we
-have $ab,ab,cd$. In the latter case use $aac$ and $bbd$.
-In the former use any division into threes.
-
-Each group asks for one outgoing place. Pay a third at each occurrence.
-The two groups have disjoint sets of vertices, so we get different
-tails. The rest is precisely the old [Hall calculation](MixedHall.lean)
-with one request per group and no discard bin. Only the old edges
-and agreement requests can be fixed inequalities. Their fractional
-loads on a five rule out a fixed five just as before.
-
-If the two tails occur together in a row, there is another row
-disjoint from that row in each of the three displayed cases. Use the
-fork. Otherwise take a row containing each tail and use the path.
-The two other entries may coincide. A proper path excludes the
-middle colour from the opposite row. The closed repair gives a
-repeat in that row. This finishes the proof.
-
-In particular the argument works for cycles with at least three high
-contacts, mixed with trees of fours having at least two contacts.
-It allows isolated highs, high edges and high triangles at the same
-time. In a critical core with at least three highs, deleting two
-contacts cannot separate a low component, so the contact assumptions
-are automatic. Low edges with three entries per row and general low
-block trees still stand between this argument and the [cut problem](CUTS.md).
+No assumption on five-edge cuts was needed. In particular, the rows
+$ab,ac,de$ and $ab,ab,cd$ that escaped the earlier test are covered
+when $m=3$. Low edges with three entries per row, general low block
+trees, and triangles when $m=4$ are still obstacles to the
+[excess bounds](CUTS.md). The unconditional BK theorem still uses
+critical density.

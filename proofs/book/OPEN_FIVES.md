@@ -122,9 +122,9 @@ head. This destroys the five and can create none, by the same cut count.
 
 The lemma now applies. Extend over each low component. $\square$
 
-The [critical consequences](AgreeRows.lean) are
+The [critical consequences](AgreeRows.lean), now allowing shared entries, are
 `three_or_agree` and `four_or_agree`. In particular the *same* component
-must defeat both tests. The [general theorem](ContactMix.lean) uses
+must defeat both tests. The [general theorem](BundleRows.lean) uses
 local inequalities in place of the high clique hypothesis.
 
 ## The gap
@@ -133,6 +133,6 @@ In the first line of the table, $ab,ac,de$ only forces $b,c$ to agree,
 with two contacts between them. The rows $ab,ab,cd$ do not even force
 that agreement. Neither configuration has three disjoint rows.
 The [common-head argument](FORK_ROWS.md) handles these last two
-patterns on paper. A low edge with rows of three is another obstacle. The
+patterns in Lean. A low edge with rows of three is another obstacle. The
 [excess bounds](CUTS.md) remain open by this route. The unconditional
 BK proof still uses critical density.
