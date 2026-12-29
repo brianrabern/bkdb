@@ -2,7 +2,7 @@
 # Use the same Lean toolchain and compiled dependencies as the full theorem.
 set -euo pipefail
 cd "$(dirname "$0")/../bk9-core"
-modules=(ThreeEdges TwoExits Return Walk Exchanges Count BookEndgame Book HoldSets Support
+modules=(ThreeEdges PaletteCut PalettePairs PaletteDeletion PaletteBrooks TwoExits Return Walk Exchanges Count BookEndgame Book HoldSets Support
          Separation Labels Direct Flow Supply Closed Routes FreeEight Initial Construction
          Carriers RegisterFour ReadFour EightPlaces CarrierLabels SameLabel SevenOrMore
          CanonicalRows NamedFrame Vacancy VacancyTurns VacancyClass VacancyBounds

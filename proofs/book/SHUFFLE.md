@@ -60,6 +60,11 @@ short by one neighbour is conserved. At a position minimizing the
 number of minimal supports, every offer on such a support has an
 immediate return through the incoming vertex.
 
+[Which colour pairs must the cut carry?](PALETTE_CUT.md) gives a
+common proof of the return bound and the connectivity step in Brooks'
+theorem. Delete the replacement and try to align the colours left
+for it on the two shores. Every available pair costs a crossing edge.
+
 ## Two cuts at first return
 
 Work on one side of a sink with no Ore witness. Let $J$ on $W$ be a
