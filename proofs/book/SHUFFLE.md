@@ -54,6 +54,12 @@ at most three exits these parts are nested. Replaying the same moves
 forces four exits inside at least one returning support, regardless
 of the number of exits in the original witness.
 
+[What moves in a vertex shuffle?](SINK_INVARIANT.md) gives a static
+criterion for the minimal obstructions. The number of fixed vertices
+short by one neighbour is conserved. At a position minimizing the
+number of minimal supports, every offer on such a support has an
+immediate return through the incoming vertex.
+
 ## Two cuts at first return
 
 Work on one side of a sink with no Ore witness. Let $J$ on $W$ be a

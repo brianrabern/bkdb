@@ -92,10 +92,14 @@ theorem Domain.merge (a : P.Domain G r K b D {x} s) (c : P.Domain G r K b E {w} 
   intro v hv vs
   exact a.release _ ((mem_insert.mp hv).resolve_left (fun e => ws (e ▸ vs))) vs
 
-/-- Match entrants to absentees in the same class. Common vertices
-stay put, even if they left and reentered in between. -/
-theorem match_positions (sink : Sink (P.Move G r K b) s)
-    (path : ReflTransGen (P.Move G r K b) s t) :
+omit m in
+/-- Pair changed names by their two records. Only the multiplicities
+and the availability of singleton domains matter. -/
+theorem match_by_records
+    (counts : ∀ i, ((s b).filter fun v => P.records G r v = i).card =
+      ((t b).filter fun v => P.records G r v = i).card)
+    (left : ∀ v ∈ s b, v ∉ t b → ∃ D, P.Domain G r K b D {v} s)
+    (right : ∀ v ∈ t b, v ∉ s b → ∃ D, P.Domain G r K b D {v} t) :
     ∃ p : V → V, Set.InjOn p (↑(t b) : Set V) ∧ ∀ v ∈ t b,
       (p v = v ∧ v ∈ s b) ∨
       (v ∉ s b ∧ p v ∈ s b ∧ p v ∉ t b ∧
@@ -106,7 +110,7 @@ theorem match_positions (sink : Sink (P.Move G r K b) s)
   let fresh (i) := block t i \ block s i
   let gone (i) := block s i \ block t i
   have size (i) : (fresh i).card = (gone i).card := by
-    have h : (block s i).card = (block t i).card := record_count sel path i
+    have h : (block s i).card = (block t i).card := counts i
     have u := card_sdiff_add_card_inter (block t i) (block s i)
     have v := card_sdiff_add_card_inter (block s i) (block t i)
     rw [inter_comm] at v
@@ -152,10 +156,21 @@ theorem match_positions (sink : Sink (P.Move G r K b) s)
   by_cases vs : v ∈ s b
   · exact .inl ⟨old vs,vs⟩
   obtain ⟨ps,pt,same⟩ := new ((mem v vt).mpr vs)
-  obtain ⟨D,d⟩ := moved_domain sel m sink path ps pt
-  have back : Sink (P.Move G r K b) t := fun _ k => (sink _ (path.trans k)).trans path
-  obtain ⟨E,c⟩ := moved_domain sel m back (sink _ path) vt vs
+  obtain ⟨D,d⟩ := left _ ps pt
+  obtain ⟨E,c⟩ := right _ vt vs
   exact .inr ⟨vs,ps,pt,D,d.merge sel c same.symm vs⟩
+
+/-- Match entrants to absentees in the same class. Common vertices
+stay put, even if they left and reentered in between. -/
+theorem match_positions (sink : Sink (P.Move G r K b) s)
+    (path : ReflTransGen (P.Move G r K b) s t) :
+    ∃ p : V → V, Set.InjOn p (↑(t b) : Set V) ∧ ∀ v ∈ t b,
+      (p v = v ∧ v ∈ s b) ∨
+      (v ∉ s b ∧ p v ∈ s b ∧ p v ∉ t b ∧
+        ∃ D, P.Domain G r K b D {v,p v} s) := by
+  have back : Sink (P.Move G r K b) t := fun _ k => (sink _ (path.trans k)).trans path
+  exact match_by_records sel (record_count sel path)
+    (fun _ => moved_domain sel m sink path) (fun _ => moved_domain sel m back (sink _ path))
 
 #print axioms match_positions
 end ThreeEdges.Support.Policy
