@@ -11,14 +11,21 @@ row when there are high four-cliques.
 **Theorem.** Let $G$ have maximum degree at most five. Designate some
 vertices of degree four as lows. Suppose the remaining vertices, called
 highs, induce disjoint cliques of order at most four. If the lows induce
-disjoint triangles and each triangle has six distinct high neighbours,
-then $G$ is four-colourable.
+disjoint cycles and no high sees an entire cycle, then $G$ is
+four-colourable.
 
-Different triangles may use the same six highs. In fact, in each low
-component it suffices to find a two-connected set of lows with three
-vertices having no low neighbours outside the set and having two
-high neighbours each, all six distinct. This is
-[`six_contacts`](SixContacts.lean).
+Write the two high neighbours of each low in a row. On each cycle
+choose any row $xy$, a row missing $x$ and a row missing $y$. If we
+chose the same row twice, fill out to three distinct rows arbitrarily.
+These rows have no common entry. Conversely this is impossible if
+some high sees the whole cycle.
+
+In fact, in each low component it suffices to find a two-connected set
+of lows with three vertices having no low neighbours outside the set,
+two high neighbours each and no high neighbour common to all three.
+See [`double_contacts` and `rows_or_centre`](SixContacts.lean).
+**A name can occur twice in the three rows.** The count that allows
+this is the rounding step for the second bit below.
 
 ## Why count modulo three?
 
@@ -32,13 +39,13 @@ the three chosen vertices in the general statement.
 Forget which contacts were paired. It will suffice to prove this.
 
 > Given disjoint cliques of orders at most four and an indexed family
-> of six-element sets, suppose that a vertex of a clique of order $r$
-> belongs to at most $6-r$ sets. There is a proper four-colouring in
-> which every set has a colour whose multiplicity is not divisible
-> by three.
+> of lists of six vertices, suppose that a vertex of a clique of order
+> $r$ occurs at most twice in each list and at most $6-r$ times in all.
+> There is a proper four-colouring in which every list has a colour
+> whose multiplicity is not divisible by three.
 
 Indeed each high in the graph has at most $5-(r-1)$ low neighbours.
-Call a six-set satisfying the conclusion *safe*. Write each colour as
+Call a list satisfying the conclusion *safe*. Write each colour as
 two bits. If both first bits occur, the only dangerous split is three
 against three. Even then it suffices to split either triple on the
 second bit. We use the following lemma for both bits.
@@ -75,88 +82,99 @@ of the graphic case of the independent transversal theorem.
 
 ## The first bit
 
-Ask each six-set and each high triangle to take both bit values. In
+Ask each list and each high triangle to take both bit values. In
 each high four, pair the vertices arbitrarily and ask each pair to
-split. Each request offers all pairs in its set, with inequality
+split. Each request offers all pairs of its vertices, with inequality
 prescribed. We make no request for a high edge.
 
-To check the lemma give each vertex six units. In each part reserve
-six units, then pay six per trapped request. A part with no trapped
-six-set pays easily since the high requests are disjoint and have at
-least two vertices each.
+To check the lemma give each vertex six units. In a part $C$ pay
+six per trapped request, leaving at least six unspent. Charge one
+per occurrence in each trapped list. This leaves at least one unit
+per vertex. A vertex of a high triangle has at least three left, so
+it can pay two towards its triangle. A vertex of a high four has at
+least four left, so it can pay three towards its pair. Thus we can
+pay for every trapped high request and still have at least one unit
+left in $C$. We have spent a multiple of six, so at least six remain.
 
-Otherwise charge one at each member of each trapped six-set and
-reserve one more at each member of any one such set in the part.
-Nobody pays more than six. Each vertex of a high triangle still has
-at least $6-3-1=2$ units and each vertex of a high four at least
-$6-2-1=3$. This pays every trapped high request.
 [The count](BitAccount.lean) · [The first split](FirstSplit.lean)
 
-Among all assignments splitting the six-sets and leaving at most two
+Among all assignments splitting the lists and leaving at most two
 of each bit in each high clique, minimize the number of three-three
-splits. Call those sets *balanced*. If a vertex can switch its bit
-within its clique and belongs to any sets, they cannot all be
-balanced. Switching would improve every one of them. Consequently
+splits. Call those lists *balanced*. If a vertex can switch its bit
+within its clique and occurs at all, its lists cannot all be balanced.
+Switching would improve every one of them, since it moves one or two
+entries. Consequently
 
-* every vertex belongs to at most four balanced sets (only an
-  isolated high could belong to five), and
-* a member of a same-bit pair in a high triangle or four belongs to
-  at most two (in a triangle it can switch, in a four its total
-  is at most two).
+* every vertex occurs at most four times in balanced lists (only an
+  isolated high could occur five times), and
+* a member of a same-bit pair in a high triangle or four occurs at
+  most twice in balanced lists (in a triangle it can switch, in a
+  four its total is at most two).
 
 [Switching one bit](MiddleSplit.lean)
 
 ## The high edges
 
 A high edge with both ends alike is the exception. An end might
-belong to three balanced sets. **Save the switch for later.**
+still occur three times in balanced lists. **Save the switch for later.**
 
-As long as an unmarked such edge has an end meeting at least three
-balanced sets untouched by previous marks, mark that end and set
-the edge aside. Ignore all sets containing marks for the second bit.
+As long as an unmarked such edge has an end occurring at least three
+times in balanced lists untouched by previous marks, mark that end
+and set the edge aside. Ignore all lists containing marks for the
+second bit.
 
 ## The second bit
 
 Split each remaining same-bit pair in a high clique. For each
-remaining balanced set ask to split at least one of its two triples,
+remaining balanced list ask to split at least one of its two triples,
 offering all pairs within either triple. Omit the request if it
 already contains a pair we must split.
 
-Again charge one per vertex of each trapped six-set. This time the
+Again charge one per occurrence in each trapped list. This time the
 two triples may be in different parts. In each part meeting a trapped
-six-set we have a whole triple, so reserve **two** on each of its
-three vertices. Unpaired vertices pay at most $4+2$. Each required
-pair belongs to at most two remaining balanced sets per end, and
-at most one end lies in the reserved triple. This leaves at least
-$12-4-2=6$ units for the pair. Parts meeting no trapped six-set are
-as easy as before. The lemma supplies the second bit.
-[Lean proof](SecondSplit.lean)
+list take a whole triple. Reserve **two units per distinct name** in
+it. Unpaired vertices pay at most $4+2$. Each required pair has at
+most two remaining balanced occurrences per end, and at most one end
+lies in the reserved triple. This leaves at least $12-4-2=6$ units
+for the pair.
+
+Here is the point of counting in triples. The reserved triple has at
+least two distinct names, so we have saved at least four units. But
+every charge in the part comes in threes or sixes. **Saving four
+saves six.** A part with no trapped list pays only for disjoint
+pairs and has at least six left too. Summing over the parts gives
+the lemma's inequality. [Lean proof](SecondSplit.lean)
 
 Now switch the first bits of the marks **in the order they were
 made**. At each switch the other end of its edge keeps the old bit,
-so either second bit is available. The three balanced sets that
-justified the mark still have their original first bits. All three
-become safe, splitting two against four. At most one other set
-contains the mark. Choose the second bit to make that set safe too.
-This is possible since changing the last colour changes one of the
-multiplicities by one. Each switch therefore leaves every set it
-touches safe, even if some were touched before. $\square$
+so either second bit is available. The balanced lists that justified
+the mark still have their original first bits. They become safe,
+splitting two against four or one against five. At most one other
+list contains the mark. Choose the second bit to make that list safe
+too. This is possible since changing the last name's colour changes
+one of the multiplicities by one or two. Each switch therefore leaves
+every list it touches safe, even if some were touched before. $\square$
 
 [Divisibility](Thirds.lean) · [Ordered repair](MarkedEdges.lean)
 
 ## What remains
 
-In a [critical core](CUTS.md) with at least three highs and only
-triangles as low components, we now need **both** a high four and a
-high meeting a low triangle at least twice. The first follows from
-[the fork argument](FORK_ROWS.md), the second from this theorem.
-They need not be witnessed by the same vertices in the argument.
-See [`repeated_triangle`](SixContacts.lean).
+In a [critical core](CUTS.md) whose low components are cycles, some
+high must therefore see a whole cycle. **That cycle is a triangle.**
+Indeed the lows induce a Gallai forest, so the cycle has odd length.
+If its length is five, the high has no other neighbours. Colour the
+graph off the cycle and give that high the colour of the other entry
+in any one row. The resulting repeat allows extension, a contradiction.
+A longer cycle exceeds the degree bound.
+See [`full_triangle`](SixContacts.lean).
 
-[Colour one high last](ONE_VETO.md) shows that a high can have exactly
-two contacts in at most one low triangle and describes the forced
-colours there. Repeating a contact changes the count. A trapped triple might only
-have two distinct vertices on which to reserve six units. Also, the
-argument chooses one six-set per component. It gives no bound on the
-number of other lows if some components supply no such set. The
-general [excess bound](BALANCE.md) remains open by this route.
+With at least three highs, [the fork argument](FORK_ROWS.md) also
+forces a high four. The common high of the low triangle has at most
+two high neighbours, so it lies outside that four.
+
+For rows $xa,xb,xc$ the remaining task is to make $a,b,c$ differ
+somewhere or give $x$ their common colour. A trapped triple $xxx$
+can reserve only two units. The rounding argument would guarantee
+three and we need six. The [one-veto lemma](ONE_VETO.md) also needs
+a row missing $x$. The general [excess bound](BALANCE.md) remains
+open by this route.

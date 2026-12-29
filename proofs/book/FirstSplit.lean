@@ -5,13 +5,13 @@ namespace ThreeEdges.Forest
 open Finset
 open scoped Classical
 variable {V T : Type} [DecidableEq V] {A : Finset T} {P : Finset (Finset V)}
-  {U : T → Finset V} {b : V → Bool} {Q : Finset V}
+  {U : T → Bag V} {b : V → Bool} {Q : Finset V}
 
 def Split (Q : Finset V) (b : V → Bool) := ∃ x ∈ Q, ∃ y ∈ Q, b x ≠ b y
 def group (Q : Finset V) (b : V → Bool) (i : Bool) := Q.filter fun x => b x = i
 
-structure Data (U : T → Finset V) (A : Finset T) (P : Finset (Finset V)) : Prop where
-  six : ∀ t ∈ A, (U t).card = 6
+structure Data (U : T → Bag V) (A : Finset T) (P : Finset (Finset V)) : Prop where
+  six : ∀ t ∈ A, (U t).mass (U t).s = 6
   dis : (↑P : Set (Finset V)).PairwiseDisjoint id
   cap : ∀ x, load U A x ≤ 5
   four : ∀ Q ∈ P, Q.card ≤ 4
@@ -19,9 +19,9 @@ structure Data (U : T → Finset V) (A : Finset T) (P : Finset (Finset V)) : Pro
   three : ∀ Q ∈ P, 3 ≤ Q.card → ∀ x ∈ Q, load U A x ≤ 3
   two : ∀ Q ∈ P, Q.card = 4 → ∀ x ∈ Q, load U A x ≤ 2
 
-structure Start (U : T → Finset V) (A : Finset T) (P : Finset (Finset V)) (b : V → Bool) : Prop where
+structure Start (U : T → Bag V) (A : Finset T) (P : Finset (Finset V)) (b : V → Bool) : Prop where
   small : ∀ Q ∈ P, ∀ i, (group Q b i).card ≤ 2
-  split : ∀ t ∈ A, Split (U t) b
+  split : ∀ t ∈ A, Split (U t).s b
 
 theorem refine_disjoint {f : Finset V → Finset (Finset V)}
     (dis : (↑P : Set (Finset V)).PairwiseDisjoint id)
@@ -87,8 +87,12 @@ theorem Data.start (h : Data U A P) : ∃ b, Start U A P b := by
     · intro R a
       obtain ⟨Q,q,i⟩ := mem_biUnion.mp a
       rcases (sub Q q R i).2 with k|⟨k,_⟩ <;> omega
-    intro t l x _
-    refine ⟨fun _ => 1,by simp [slice,h.six t l],fun y => Nat.succ_le_succ (h.cap y),?_⟩
+    refine ⟨6,.inl rfl,?_,?_⟩
+    · intro t l x _
+      simp [slice,h.six t l]
+    intro t l x hx
+    have pos := card_pos.mpr (show (U t).s.Nonempty from ⟨x,hx⟩)
+    refine ⟨fun _ => 1,by simp [slice];omega,fun y => Nat.succ_le_succ (h.cap y),?_⟩
     intro R a
     dsimp only
     obtain ⟨Q,q,i⟩ := mem_biUnion.mp a

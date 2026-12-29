@@ -2,15 +2,14 @@ import MiddleSplit
 
 /-! # Two bits for six contacts
 
-For the second bit, a trapped six-set has three names on each
-side. Reserve two units at each name on one side. No paired
-clique vertices are both on it, unless the test is automatic.
+Each trapped triple has at least two names. Reserve two units on
+each of them. Four units suffice since whole triples are charged.
 -/
 namespace ThreeEdges.Forest
 open Finset
 open scoped Classical
 variable {V T : Type} [DecidableEq V] {A : Finset T} {P : Finset (Finset V)}
-  {U : T → Finset V} {b : V → Bool} {Q : Finset V}
+  {U : T → Bag V} {b : V → Bool} {Q : Finset V}
 
 def pairs (Q : Finset V) (b : V → Bool) :=
   (univ.image (group Q b)).filter fun W => W.card = 2
@@ -36,10 +35,10 @@ theorem Best.second (h : Best U A P b) (g : Data U A P)
     {E : Finset T} {F : Finset (Finset V)} (ea : E ⊆ even U A b) (fp : F ⊆ P)
     (small : ∀ Q ∈ F, Q.card = 2 → ∀ x ∈ Q, load U E x ≤ 2) :
     ∃ f : V → Bool, (∀ Q ∈ F, ∀ x ∈ Q, ∀ y ∈ Q, x ≠ y → b x = b y → f x ≠ f y) ∧
-      ∀ t ∈ E, ∃ x ∈ U t, ∃ y ∈ U t, b x = b y ∧ f x ≠ f y := by
+      ∀ t ∈ E, ∃ x ∈ (U t).s, ∃ y ∈ (U t).s, b x = b y ∧ f x ≠ f y := by
   classical
   let B := F.biUnion (fun Q => pairs Q b)
-  let J := E.filter fun t => ∀ W ∈ B, ¬W ⊆ U t
+  let J := E.filter fun t => ∀ W ∈ B, ¬W ⊆ (U t).s
   have je : J ⊆ E := filter_subset ..
   have sub := je.trans ea
   have big (W) (w : W ∈ B) : W.card = 2 := by
@@ -51,13 +50,23 @@ theorem Best.second (h : Best U A P b) (g : Data U A P)
         obtain ⟨Q,q,w⟩ := mem_biUnion.mp r
         exact mem_biUnion.mpr ⟨Q,fp q,w⟩),
       fun W w => (big W w).ge,?_⟩
+    refine ⟨3,.inr rfl,?_,?_⟩
+    · intro t a x _
+      change 3 ∣ (U t).mass (group (U t).s b (b x))
+      rw [(mem_filter.mp (sub a)).2]
     intro t a x _
-    let X := group (U t) b (b x)
+    let X := group (U t).s b (b x)
     let w (y : V) := if y ∈ X then 2 else 0
-    have count : X.card = 3 := (mem_filter.mp (sub a)).2 _
+    have count : 2 ≤ X.card := by
+      have k : (U t).mass X = 3 := (mem_filter.mp (sub a)).2 _
+      have bound := sum_le_sum (s := X) fun y _ => (U t).small y
+      rw [sum_const,smul_eq_mul] at bound
+      unfold Bag.mass at k
+      omega
     refine ⟨w,?_,?_,?_⟩
-    · change 6 ≤ ∑ y ∈ X, w y
-      simp [w,count]
+    · change 7 ≤ 3 + ∑ y ∈ X, w y
+      simp only [w,← sum_filter,filter_mem_eq_inter,inter_self,sum_const,smul_eq_mul]
+      omega
     · intro y
       have k := (load_sub sub U y).trans (h.cap g y)
       unfold w;split <;> omega
@@ -96,7 +105,7 @@ theorem Best.second (h : Best U A P b) (g : Data U A P)
     apply d
     rcases a with rfl|rfl <;> rcases r with rfl|rfl <;> first | rfl | exact same | exact same.symm
   intro t a
-  by_cases keep : ∀ W ∈ B, ¬W ⊆ U t
+  by_cases keep : ∀ W ∈ B, ¬W ⊆ (U t).s
   · exact good _ (mem_filter.mpr ⟨a,keep⟩)
   push Not at keep
   obtain ⟨W,r,k⟩ := keep

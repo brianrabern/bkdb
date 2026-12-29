@@ -5,11 +5,11 @@ namespace ThreeEdges.Forest
 open Finset
 open scoped Classical
 variable {V T : Type} [DecidableEq V] {A : Finset T} {P : Finset (Finset V)}
-  {U : T → Finset V} {b : V → Bool} {Q : Finset V} {x : V}
+  {U : T → Bag V} {b : V → Bool} {Q : Finset V} {x : V}
 
-def EvenSplit (Q : Finset V) (b : V → Bool) := ∀ i, (group Q b i).card = 3
+def EvenSplit (u : Bag V) (b : V → Bool) := ∀ i, u.mass (group u.s b i) = 3
 
-noncomputable def even (U : T → Finset V) (A : Finset T) (b : V → Bool) :=
+noncomputable def even (U : T → Bag V) (A : Finset T) (b : V → Bool) :=
   A.filter fun t => EvenSplit (U t) b
 
 def turn (b : V → Bool) (x : V) := Function.update b x (!b x)
@@ -46,16 +46,36 @@ theorem counts (Q : Finset V) (b : V → Bool) (i : Bool) :
   rw [eq]
   exact card_filter_add_card_filter_not ..
 
-theorem turn_success (h : x ∈ Q) (k : EvenSplit Q b) :
-    Split Q (turn b x) ∧ ¬EvenSplit Q (turn b x) := by
-  have a : (group Q (turn b x) (b x)).card = 2 := by
-    rw [move,card_erase_of_mem (show x ∈ group Q b (b x) from mem_filter.mpr ⟨h,rfl⟩),k (b x)]
-  obtain ⟨y,m⟩ := card_pos.mp (show 0 < (group Q (turn b x) (b x)).card by omega)
-  refine ⟨⟨x,h,y,(mem_filter.mp m).1,?_⟩,fun e => by have := e (b x);omega⟩
+omit [DecidableEq V] in
+theorem Bag.counts (u : Bag V) (C : Finset V) (b : V → Bool) (i : Bool) :
+    u.mass (group C b i) + u.mass (group C b (!i)) = u.mass C := by
+  have eq : group C b (!i) = C.filter (fun y => ¬b y = i) := by
+    ext y
+    cases i <;> simp [group]
+  rw [eq]
+  exact sum_filter_add_sum_filter_not ..
+
+omit [DecidableEq V] in
+theorem Bag.positive (u : Bag V) {C : Finset V} (h : x ∈ C) (a : x ∈ u.s) :
+    0 < u.mass C := ((u.pos x).mp a).trans_le (single_le_sum (f := u.w) (fun _ _ => Nat.zero_le _) h)
+
+theorem turn_success {u : Bag V} (h : x ∈ u.s) (k : EvenSplit u b) :
+    Split u.s (turn b x) ∧ ¬EvenSplit u (turn b x) := by
+  have l := u.small x
+  have r := (u.pos x).mp h
+  have e : u.mass (group u.s (turn b x) (b x)) + u.w x = 3 := by
+    rw [move,← k (b x)]
+    exact sum_erase_add _ _ (mem_filter.mpr ⟨h,rfl⟩)
+  obtain ⟨y,m⟩ : (group u.s (turn b x) (b x)).Nonempty := by
+    by_contra! empty
+    rw [empty] at e
+    simp [Bag.mass] at e
+    omega
+  refine ⟨⟨x,h,y,(mem_filter.mp m).1,?_⟩,fun z => by have := z (b x);omega⟩
   rw [(mem_filter.mp m).2]
   simp [turn]
 
-def Best (U : T → Finset V) (A : Finset T) (P : Finset (Finset V)) (b : V → Bool) :=
+def Best (U : T → Bag V) (A : Finset T) (P : Finset (Finset V)) (b : V → Bool) :=
   Start U A P b ∧ ∀ d, Start U A P d → (even U A b).card ≤ (even U A d).card
 
 theorem Best.less (h : Best U A P b)
@@ -64,11 +84,15 @@ theorem Best.less (h : Best U A P b)
     load U (even U A b) x < load U A x := by
   classical
   by_contra! high
-  have inc : (even U A b).filter (fun t => x ∈ U t) ⊆ A.filter (fun t => x ∈ U t) :=
-    filter_subset_filter _ (filter_subset ..)
-  have all (t) (a : t ∈ A) (v : x ∈ U t) : EvenSplit (U t) b :=
-    (mem_filter.mp (mem_filter.mp ((eq_of_subset_of_card_le inc high).ge
-      (mem_filter.mpr ⟨a,v⟩))).1).2
+  have sub : even U A b ⊆ A := filter_subset ..
+  have zero := sum_sdiff sub (f := fun t => (U t).w x)
+  change _ + load U (even U A b) x = load U A x at zero
+  have all (t) (a : t ∈ A) (v : x ∈ (U t).s) : EvenSplit (U t) b := by
+    by_contra n
+    have i : t ∈ A \ even U A b := mem_sdiff.mpr ⟨a,fun m => n (mem_filter.mp m).2⟩
+    have l := single_le_sum (f := fun t => (U t).w x) (fun _ _ => Nat.zero_le _) i
+    have := ((U t).pos x).mp v
+    omega
   have good : Start U A P (turn b x) := by
     constructor
     · intro Q q i
@@ -83,7 +107,7 @@ theorem Best.less (h : Best U A P b)
       rw [untouched m]
       exact h.1.small Q q i
     intro t a
-    by_cases u : x ∈ U t
+    by_cases u : x ∈ (U t).s
     · exact (turn_success u (all _ a u)).1
     obtain ⟨y,l,z,r,n⟩ := h.1.split _ a
     exact ⟨y,l,z,r,by rw [turn,Function.update_of_ne (show y ≠ x by rintro rfl;contradiction),
@@ -91,17 +115,13 @@ theorem Best.less (h : Best U A P b)
   have sub : even U A (turn b x) ⊆ even U A b := by
     intro t a
     obtain ⟨v,e⟩ := mem_filter.mp a
-    by_cases m : x ∈ U t
+    by_cases m : x ∈ (U t).s
     · exact ((turn_success m (all _ v m)).2 e).elim
     exact mem_filter.mpr ⟨v,fun i => by rw [← untouched (b := b) m i];exact e i⟩
-  obtain ⟨t,m⟩ := card_pos.mp pos
-  obtain ⟨a,u⟩ := mem_filter.mp m
+  obtain ⟨t,a,u⟩ := load_pos pos
   have k := all _ a u
   have eq := eq_of_subset_of_card_le sub (h.2 _ good)
   exact (turn_success u k).2 (mem_filter.mp (eq.ge (mem_filter.mpr ⟨a,k⟩))).2
-
-theorem load_sub {B : Finset T} (s : B ⊆ A) (U : T → Finset V) (x) :
-    load U B x ≤ load U A x := card_le_card (filter_subset_filter _ s)
 
 theorem Best.cap (h : Best U A P b) (g : Data U A P) (x : V) :
     load U (even U A b) x ≤ 4 := by

@@ -44,6 +44,8 @@ run_cmd do
       ``ThreeEdges.Forest.solve, ``ThreeEdges.Forest.Budget.fits, ``ThreeEdges.Forest.Budget.colour,
       ``ThreeEdges.Forest.Data.start, ``ThreeEdges.Forest.Best.second, ``ThreeEdges.Forest.Marked.add,
       ``ThreeEdges.Forest.Data.colour, ``ThreeEdges.Forest.six_contacts, ``ThreeEdges.Forest.obstruction,
+      ``ThreeEdges.Forest.double_contacts, ``ThreeEdges.Forest.rows_or_centre,
+      ``ThreeEdges.Forest.centre_triangle, ``ThreeEdges.Forest.full_triangle,
       ``ThreeEdges.Forest.repeated_triangle, ``ThreeEdges.Slots.wide_of_length, ``ThreeEdges.Slots.cycle_packing,
       ``ThreeEdges.Slots.cycle_balance, ``ThreeEdges.Slots.long_cycles,
       ``ThreeEdges.Slots.cover_keep, ``ThreeEdges.Slots.Tests.recolour, ``ThreeEdges.Slots.one_side,

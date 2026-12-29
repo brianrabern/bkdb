@@ -2,26 +2,26 @@ import Thirds
 
 /-! # Mark one end of each overloaded high edge
 
-Add x only when it sees three even splits untouched by the old marks.
-Recolour in the order of marking. At the instant x changes, these
-three sets become safe and at most one other set needs attention.
+Mark x for three incidences on even splits untouched by the old marks.
+Recolour in the order of marking. At the instant x changes, all these
+requests become safe and at most one other request needs attention.
 A later change may affect them, but it obeys the very same rule.
 -/
 namespace ThreeEdges.Forest
 open Finset ThreeEdges.Bits
 open scoped Classical
 variable {V T : Type} [DecidableEq V] {A : Finset T} {P : Finset (Finset V)}
-  {U : T → Finset V} {b : V → Bool} {Q M : Finset V} {x : V}
+  {U : T → Bag V} {b : V → Bool} {Q M : Finset V} {x : V}
 
-noncomputable def pending (U : T → Finset V) (A : Finset T) (b : V → Bool) (M : Finset V) :=
-  (even U A b).filter fun t => Disjoint (U t) M
+noncomputable def pending (U : T → Bag V) (A : Finset T) (b : V → Bool) (M : Finset V) :=
+  (even U A b).filter fun t => Disjoint (U t).s M
 
-structure Marked (U : T → Finset V) (A : Finset T) (P : Finset (Finset V))
+structure Marked (U : T → Bag V) (A : Finset T) (P : Finset (Finset V))
     (b : V → Bool) (M : Finset V) : Prop where
   alone : ∀ Q ∈ P, ∀ x ∈ Q, x ∈ M → ∀ y ∈ Q, x ≠ y → y ∉ M ∧ b x = b y
   restore : ∀ f : V → Bool, ∃ c : V → Colour,
     (∀ x ∉ M, c x = (b x,f x)) ∧ (∀ x ∈ M, (c x).1 = !b x) ∧
-    ∀ t ∈ A, ¬Disjoint (U t) M → Safe (U t) c
+    ∀ t ∈ A, ¬Disjoint (U t).s M → Safe (U t) c
 
 theorem Marked.add (m : Marked U A P b M) (g : Data U A P) (q : Q ∈ P)
     (two : Q.card = 2) (free : Disjoint Q M) (same : ¬Split Q b)
@@ -44,13 +44,21 @@ theorem Marked.add (m : Marked U A P b M) (g : Data U A P) (q : Q ∈ P)
     exact Finset.disjoint_left.mp free ((where_x W w (v ▸ h)) ▸ i) r
   intro f
   obtain ⟨c,old,k,done⟩ := m.restore f
-  let B := A.filter fun t => x ∈ U t
-  let C := (pending U A b M).filter fun t => x ∈ U t
+  let B := A.filter fun t => x ∈ (U t).s
+  let C := (pending U A b M).filter fun t => x ∈ (U t).s
   have sub : C ⊆ B := filter_subset_filter _ ((filter_subset ..).trans (filter_subset ..))
   have small : (B \ C).card ≤ 1 := by
-    rw [card_sdiff_of_subset sub]
-    have l : B.card ≤ 4 := g.edge Q q two x a
-    change 3 ≤ C.card at heavy
+    have l := g.edge Q q two x a
+    have bound : (B \ C).card ≤ ∑ t ∈ B \ C, (U t).w x := by
+      simpa using sum_le_sum (s := B \ C) (fun t h =>
+        show 1 ≤ (U t).w x from ((U t).pos x).mp (mem_filter.mp (mem_sdiff.mp h).1).2)
+    have sum := sum_sdiff sub (f := fun t => (U t).w x)
+    have eq (D : Finset T) :
+        ∑ t ∈ D.filter (fun t => x ∈ (U t).s), (U t).w x = load U D x := by
+      exact sum_subset (filter_subset ..) fun t a n => Nat.eq_zero_of_le_zero
+        (not_lt.mp fun m => n (mem_filter.mpr ⟨a,((U t).pos x).mpr m⟩))
+    have pc : (∑ t ∈ C, (U t).w x) = load U (pending U A b M) x := eq _
+    have pb : (∑ t ∈ B, (U t).w x) = load U A x := eq _
     omega
   have pick : ∃ j, ∀ t ∈ B \ C, Safe (U t) (Function.update c x (!b x,j)) := by
     rcases (B \ C).eq_empty_or_nonempty with e|⟨t,v⟩
@@ -64,13 +72,13 @@ theorem Marked.add (m : Marked U A P b M) (g : Data U A P) (q : Q ∈ P)
   · by_cases e : y = x
     · subst y;simp
     rw [Function.update_of_ne e,k y ((mem_insert.mp h).resolve_left e)]
-  by_cases h : x ∈ U t
+  by_cases h : x ∈ (U t).s
   · by_cases e : t ∈ C
     · obtain ⟨v,s⟩ := mem_filter.mp (mem_filter.mp e).1
       exact safe_turn h (mem_filter.mp v).2 c (fun y l => by
         rw [old y (Finset.disjoint_left.mp s l)]) j
     exact win t (mem_sdiff.mpr ⟨mem_filter.mpr ⟨r,h⟩,e⟩)
-  have v : ¬Disjoint (U t) M := by
+  have v : ¬Disjoint (U t).s M := by
     intro e
     exact live (Finset.disjoint_left.mpr fun y i l =>
       Finset.disjoint_left.mp e i ((mem_insert.mp l).resolve_left (by rintro rfl;contradiction)))
@@ -139,7 +147,7 @@ theorem Data.colour (g : Data U A P) :
       apply k
       rcases l with rfl|rfl <;> rcases u with rfl|rfl <;> first | rfl | exact e | exact e.symm
     exact p _ (mem_filter.mpr ⟨q,free,same⟩) x i y j n e r
-  by_cases live : Disjoint (U t) M
+  by_cases live : Disjoint (U t).s M
   · have win := safe (g.six t r) (h.1.split t r) (f := f)
       (fun e => k _ (mem_filter.mpr ⟨mem_filter.mpr ⟨r,e⟩,live⟩))
     exact win.congr fun x s => old _ (Finset.disjoint_left.mp live s)
