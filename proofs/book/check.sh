@@ -31,7 +31,8 @@ modules=(ThreeEdges TwoExits Return Walk Exchanges Count BookEndgame Book HoldSe
          FrontierCut SpareContacts ReplayFront Bypass FourInSink
          NestedCuts RowCharge SpareNesting NoBypass ReplayOrder ReplaySquare ReturningSpares
          ProperFour ThreeBeyond ReplayCharge FourContact FiveReplay FiveBoundary CommonFive
-         SinkDegrees SinkSlices SinkMass SinkCores ShuffleProfile StaticCores ImmediateReturn LocalSix)
+         SinkDegrees SinkSlices SinkMass SinkCores ShuffleProfile StaticCores ImmediateReturn LocalSix
+         TwoRepairs HoleReset HoleFork HoleOverlap PrivateTriple HoleArrangement SinkRepairs)
 # Book oleans come first on LEAN_PATH. Shadowing a core dependency can
 # cause a cycle even when the book modules themselves are ordered.
 for module in "${modules[@]}"; do

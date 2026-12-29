@@ -19,6 +19,11 @@ These statements have different sources. The first uses the
 projection and trial properties of the BK shuffle. The second works
 for any finite family of forbidden sets.
 
+[Arranging the holes](HOLE_GEOMETRY.md) gives a sufficient condition for
+meeting a whole family at once. With the specified local offers, a
+forest of overlapping cores can always be hit. The more general
+criterion also covers some families with cycles.
+
 ## 1. The conserved quantity
 
 Work under the minimum counterexample hypothesis in a sink of the
