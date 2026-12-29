@@ -20,7 +20,8 @@ modules=(ThreeEdges TwoExits Return Walk Exchanges Count BookEndgame Book HoldSe
          SplitBridge BlockedTip NineOnly NineExposure OpenNine NineSeat NineLarge NineSix
          NoBridgeAfter NineEscape NineMinimum NineShift NinePair NineEndgame
          NineSpin NineTags NineBody NineCount NineAvoid NinePalette NineFan BookProof BookAudit CutBalance
-         FourForest FourOffers RepairFive FourBrooks LowFours Excess)
+         FourForest FourOffers RepairFive FourBrooks LowFours Excess
+         BitRequests BitTriangle BitLoad BitRows BitColour BitCycles BitDefect BitMixed)
 # Book oleans come first on LEAN_PATH. Shadowing a core dependency can
 # cause a cycle even when the book modules themselves are ordered.
 for module in "${modules[@]}"; do

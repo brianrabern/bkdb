@@ -1,3 +1,5 @@
+import BitMixed
+import BitDefect
 import Excess
 import BookAudit
 import CutBalance
@@ -28,7 +30,11 @@ run_cmd do
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
   let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
-  for root in [``ThreeEdges.Fours.FourTree.constant, ``ThreeEdges.Fours.choose,
+  for root in [``ThreeEdges.Bits.mixed_triangles, ``ThreeEdges.Bits.freeze, ``ThreeEdges.Bits.switches, ``ThreeEdges.Bits.simultaneous,
+      ``ThreeEdges.Bits.request, ``ThreeEdges.Bits.with_slack, ``ThreeEdges.Bits.colour,
+      ``ThreeEdges.Bits.edges_and_cycles, ``ThreeEdges.Bits.triangle_contacts,
+      ``ThreeEdges.Bits.six_missing, ``ThreeEdges.Bits.book_of_balance,
+      ``ThreeEdges.Fours.FourTree.constant, ``ThreeEdges.Fours.choose,
       ``ThreeEdges.Repair.colour, ``ThreeEdges.Fours.exposed, ``ThreeEdges.Fours.missing,
       ``ThreeEdges.Fours.covered_tree, ``ThreeEdges.Fours.sparse_at_high,
       ``ThreeEdges.Fours.excess, ``ThreeEdges.Fours.cover_excess, ``ThreeEdges.Fours.book_of_remainder,

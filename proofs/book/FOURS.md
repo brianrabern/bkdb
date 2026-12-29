@@ -173,9 +173,9 @@ split. They must agree column by column, forcing the subdivision
 rows to split too, with no budget left for their crossing edges.
 
 Thus one cannot finish by combining these numerical inequalities
-with the stronger cuts alone. A possible next step is to use how
-different colourings of the high rows constrain a low triangle.
-A blocked triangle needs three identical two-element lists.
+with the stronger cuts alone. [Two bits on the high triangles](BIT_TRIANGLES.md)
+uses the common lists of a blocked low triangle to handle arbitrary
+rewirings with few mixed triangles.
 
 ## Exact status
 
