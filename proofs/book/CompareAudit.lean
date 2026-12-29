@@ -1,3 +1,4 @@
+import SixContacts
 import CyclePacking
 import AgreeRows
 import Singletons
@@ -38,7 +39,10 @@ run_cmd do
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
   let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
-  for root in [``ThreeEdges.Slots.wide_of_length, ``ThreeEdges.Slots.cycle_packing,
+  for root in [``ThreeEdges.Forest.solve, ``ThreeEdges.Forest.Budget.fits, ``ThreeEdges.Forest.Budget.colour,
+      ``ThreeEdges.Forest.Data.start, ``ThreeEdges.Forest.Best.second, ``ThreeEdges.Forest.Marked.add,
+      ``ThreeEdges.Forest.Data.colour, ``ThreeEdges.Forest.six_contacts, ``ThreeEdges.Forest.obstruction,
+      ``ThreeEdges.Forest.repeated_triangle, ``ThreeEdges.Slots.wide_of_length, ``ThreeEdges.Slots.cycle_packing,
       ``ThreeEdges.Slots.cycle_balance, ``ThreeEdges.Slots.long_cycles,
       ``ThreeEdges.Slots.cover_keep, ``ThreeEdges.Slots.Tests.recolour, ``ThreeEdges.Slots.one_side,
       ``ThreeEdges.Slots.cycle_plan, ``ThreeEdges.Slots.mixed_toll, ``ThreeEdges.Slots.mixed_count,
