@@ -178,7 +178,7 @@ theorem exposed (m : Core G S) (big : 5 < S.card) (five : FiveAcross G S)
 
 local notation "H" => hi G S
 omit [Fintype V] in
-private theorem ceiling (m : Core G S) {x} (xh : x ∈ H) : degIn G H x ≤ 3 := by
+theorem high_ceiling (m : Core G S) {x} (xh : x ∈ H) : degIn G H x ≤ 3 := by
   by_contra! no
   obtain ⟨Q,sub,size⟩ := exists_subset_card_eq (show 4 ≤ (anchors G H x).card from no)
   have first (u) (h : u ∈ Q) := mem_anchors.mp (sub h)
@@ -199,7 +199,7 @@ theorem missing (m : Core G S) (big : 5 < S.card) (five : FiveAcross G S) :
     ∃ D, Component G (lo G S) D ∧ ¬ FourTree G D := by
   by_contra! no
   obtain ⟨v,hv,k⟩ := exposed m big five (L := lo G S) Subset.rfl no
-  have := ceiling m hv
+  have := high_ceiling m hv
   have p := part (G := G) (S := S) v
   rw [(high m hv).2] at p
   omega

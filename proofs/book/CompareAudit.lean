@@ -1,3 +1,4 @@
+import SwingRows
 import Singletons
 import Columns
 import Patterns
@@ -36,7 +37,13 @@ run_cmd do
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
   let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
-  for root in [``ThreeEdges.Rotate.efficient, ``ThreeEdges.Rotate.contact_budget, ``ThreeEdges.Rotate.extend_picks,
+  for root in [``ThreeEdges.Slots.Five.trapped, ``ThreeEdges.Slots.brooks, ``ThreeEdges.Slots.Swing.broken,
+      ``ThreeEdges.Slots.Swing.avoids, ``ThreeEdges.Slots.Swing.successor, ``ThreeEdges.Slots.advance,
+      ``ThreeEdges.Slots.colour, ``ThreeEdges.Slots.Layout.mobile, ``ThreeEdges.Slots.Layout.satisfy,
+      ``ThreeEdges.Slots.round_rows, ``ThreeEdges.Slots.reserve, ``ThreeEdges.Slots.compare_rows,
+      ``ThreeEdges.Slots.colour_rows_with, ``ThreeEdges.Slots.three_rows, ``ThreeEdges.Slots.four_rows,
+      ``ThreeEdges.Slots.missing, ``ThreeEdges.Slots.missing_four, ``ThreeEdges.Fours.high_ceiling,
+      ``ThreeEdges.Rotate.efficient, ``ThreeEdges.Rotate.contact_budget, ``ThreeEdges.Rotate.extend_picks,
       ``ThreeEdges.Rotate.room, ``ThreeEdges.Rotate.pressure, ``ThreeEdges.Rotate.rigid,
       ``ThreeEdges.Rotate.local_bound, ``ThreeEdges.Rotate.Hard.witness, ``ThreeEdges.Rotate.concentration,
       ``ThreeEdges.Rotate.many_singles, ``ThreeEdges.Rotate.book_of_concentration, ``ThreeEdges.Rotate.reset_four,

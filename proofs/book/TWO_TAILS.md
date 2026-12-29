@@ -1,6 +1,6 @@
 # Two arrows for a cycle
 
-[The reduction](CUTS.md) · [Lean proof](TwoTails.lean) · [Brooks step](OneArrow.lean) · [Dependency audit](CompareAudit.lean)
+[Two places and a first return](CHASE_FIVE.md) · [The reduction](CUTS.md) · [Lean proof](TwoTails.lean) · [Brooks step](OneArrow.lean) · [Dependency audit](CompareAudit.lean)
 
 Consider a 5-critical graph with degrees four and five. Call its vertices
 *lows* and *highs*, respectively. Suppose the highs induce disjoint
