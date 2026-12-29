@@ -27,8 +27,9 @@ This argument replaces the endgame of §§9–10 on this branch.
 It uses the common trials of §4, the trial test and persistence of
 §5, the blocked pair of §6 and the elimination of Ore witnesses in
 §§6–8. The [bridge coloring](PERSISTENCE.md#precolouring-two-vertices-outside-a-tree)
-removes critical density from §5. The fork, density and strict
-incidence bounds are still used later.
+removes critical density from §5. [Choosing the triangle](PEEL.md)
+removes it from the Ore argument in §§6–8. The non-Ore argument
+still uses the fork, density and strict incidence bounds.
 For antecedents of the trials, fork and count see
 [Wang, §§6–8](https://arxiv.org/abs/2612.33470).
 
@@ -404,8 +405,8 @@ old remainder for which at most one old releasing low can send an
 edge into $B$ at first return. Lows outside the overlap and contacts
 with the replacement are irrelevant. A separate argument would
 still be needed to obtain a departure without the fork lemma.
-The Ore argument still uses critical density. The trial and
-persistence arguments are now independent of it.
+The trial test, persistence and the [entire Ore argument](PEEL.md)
+are independent of critical density.
 
 With exactly two exits and a non-Ore returning witness, both a
 common target and two distinct targets now yield a counterexample

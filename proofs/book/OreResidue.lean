@@ -58,7 +58,7 @@ def OreResidue (P : Policy V) (G : SimpleGraph V) [DecidableRel G.Adj]
     (slack G (s b) J W = ∅ ∨ ∃ a, J.Adj x a ∧ slack G (s b) J W = {a} ∧
       P.TwinEnd G s b x a)) ∨
   (9 < W.card ∧ (slack G (s b) J W).card ≤ 1 ∧
-    (∃ T x y a, LowTriangle J W T x y ∧ HighAt J W a ∧ J.Adj x a) ∧
+    (∃ T x y a, LowTriangle J W T x y ∧ Peel J W T x y ∧ HighAt J W a ∧ J.Adj x a) ∧
     ∀ T x y a, LowTriangle J W T x y → HighAt J W a → J.Adj x a →
       P.TwinEnd G s b x a)
 
@@ -69,9 +69,9 @@ theorem ore_residue (m : Reverse.Minimum G) (sel : P.Selected G r K)
   have cl := clusters m cur j sel
   have cap := capJ m cur j
   have six := j.large (cur.1.1.1 b).1.left
-  have tip := (ore.has_terminal cap cl.covered).resolve_left (fun f => by have := f.1; omega)
+  have tip := (ore.choose_peel cap cl).resolve_left (fun f => by have := f.1; omega)
   by_cases nine : W.card = 9
-  · obtain ⟨T,x,y,d,_,_⟩ := tip
+  · obtain ⟨T,x,y,d,_,_,_⟩ := tip
     refine .inl ⟨nine,?_⟩
     rcases (slack G (s b) J W).eq_empty_or_nonempty with eq | ⟨a,ha⟩
     · exact ⟨_,_,_,d,.inl eq⟩
@@ -81,17 +81,17 @@ theorem ore_residue (m : Reverse.Minimum G) (sel : P.Selected G r K)
     exact ⟨_,_,_,d.swap,.inr ⟨a,ya,nine_blocked m sel cur sink j nine d.swap ha ya⟩⟩
   have big : 9 < W.card := by have := ore.order; omega
   refine .inr ⟨big,ore_slack m cur j sel ore big,?_,?_⟩
-  · obtain ⟨T,x,y,d,_,_⟩ := tip
+  · obtain ⟨T,x,y,d,_,_,peel⟩ := tip
     have h := j.critical
-    have l := (d.ore_reduce h ore).low_split (d.critical h) (d.cap h cap)
-      (d.cluster_reduce h cap cl).covered
+    have l := (peel.reduce d h).peel_splits (d.critical h) (d.cap h cap)
+      (d.cluster_reduce h cap cl)
     have sz := d.size_reduction h
     have low := (d.degrees h (cap _ d.hx) (cap _ d.hy)).2.2.2.2.1
     obtain ⟨a,ha,e⟩ := l.low_sees_high (by omega) x (mem_filter.mpr ⟨mem_insert_self ..,low⟩)
     obtain ⟨ar,ah⟩ := (d.reduced_high h cap).mp ha
     rcases ((d.reverse_join h).split _ ar).mp e with edge | edge
-    · exact ⟨_,_,_,_,d,ah,edge⟩
-    exact ⟨_,_,_,_,d.swap,ah,edge⟩
+    · exact ⟨_,_,_,_,d,peel,ah,edge⟩
+    exact ⟨_,_,_,_,d.swap,peel.swap,ah,edge⟩
   intro T x y a d ha xa
   have hx := (d.tip_high j.critical cap).1
   apply twin_of_blocked m sel cur (release_high m cur j hx) (release_high m cur j ha) (j.edges xa)

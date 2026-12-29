@@ -34,8 +34,9 @@ structure Restrictions (J : SimpleGraph V) [DecidableRel J.Adj] (W T : Finset V)
   bridge : ∀ p ∈ rest W T x y, p ≠ a → J.Adj x p →
     ∀ z ∈ rest W T x y, J.Adj y z → J.Adj z a → J.Adj z p → False
 
+omit [Fintype V] in
 theorem split_bridge (h : CriticalOn J W) (cap : ∀ v ∈ W, degIn J W v ≤ 5)
-    (ore : FiveOreOn J W) (cl : HighClusters J W) (d : LowTriangle J W T x y)
+    (peel : Peel J W T x y) (cl : HighClusters J W) (d : LowTriangle J W T x y)
     (ha : HighAt J W a) (xa : J.Adj x a) (res : Restrictions J W T x y a) : False := by
   classical
   let H := reduced J W T x y
@@ -46,7 +47,7 @@ theorem split_bridge (h : CriticalOn J W) (cap : ∀ v ∈ W, degIn J W v ≤ 5)
     (fun e => d.missing (e ▸ xa))
   have ch := d.critical h
   have cap' := d.cap h cap
-  have l := (d.ore_reduce h ore).low_split ch cap' (d.cluster_reduce h cap cl).covered
+  have l := (peel.reduce d h).peel_splits ch cap' (d.cluster_reduce h cap cl)
   have old : H.Adj x a := (k.split _ ar).mpr (.inl xa)
   have iso : IsolatedHigh H S a := by
     refine ⟨(d.reduced_high h cap).mpr ⟨ar,ha⟩,?_⟩

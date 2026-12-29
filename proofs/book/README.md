@@ -29,6 +29,8 @@ lows. With [exactly two exits](SHUFFLE.md#when-only-two-edges-remain)
 both must miss the departing high and its replacement. The
 [bridge colouring](PERSISTENCE.md#precolouring-two-vertices-outside-a-tree)
 removes critical density from the trial test and persistence.
+[Choosing which triangle to peel](PEEL.md) removes it from the
+entire Ore argument.
 
 [Hold one high across](SIMULTANEOUS.md) whenever two active
 highs mark the same vertex. This disables the other high. Once

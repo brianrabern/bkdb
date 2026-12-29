@@ -11,7 +11,7 @@ modules=(ThreeEdges TwoExits Return Walk Exchanges Count BookEndgame Book HoldSe
          TreeContacts TreePaint TreeShore ReleaseTree PairedMoves TreeBarrier PersistRelease TrialTree TrialLaw PairedTrial Persistent
          ShoreCapacity ExitStar DomainWalk ActiveRow PairedRow Interior Reserved Qualification SinkRows BoardMoves FullRows Motion
          Pendant Simultaneous BoardWitness LocalShape WitnessBoard
-         OreSlack OreWitness FixedBoundary ForcedCore OreContact BoundaryReduction TwinCores ExitReduction
+         OrePeel OreSlack OreWitness FixedBoundary ForcedCore OreContact BoundaryReduction TwinCores ExitReduction
          OreSwitch OreRegions OreThird OreMarks PairCore PairMarks PairReturn MatchingCut DeletionCut
          FollowRow FixedFour FourReturn RowMatch SinkProjection ArtificialEdge FixedSupport EndpointLift
          TwinTags SingleTip TerminalTip NineReturn OreResidue

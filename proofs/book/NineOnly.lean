@@ -24,7 +24,7 @@ theorem ore_nine (m : Reverse.Minimum G) (sel : P.Selected G r K)
   have cap := capJ m cur j
   have h := j.critical
   rcases ore_residue m sel cur sink j ore with
-    ⟨nine,T,x,y,d,alt⟩ | ⟨_,_,⟨T,x,y,a,d,ha,xa⟩,all⟩
+    ⟨nine,T,x,y,d,alt⟩ | ⟨_,_,⟨T,x,y,a,d,peel,ha,xa⟩,all⟩
   · have deg := d.degrees h (cap _ d.hx) (cap _ d.hy)
     refine ⟨nine,⟨_,_,_,d,deg.1,deg.2.1⟩,?_⟩
     rcases alt with done | ⟨a,xa,eq,bad⟩
@@ -43,7 +43,7 @@ theorem ore_nine (m : Reverse.Minimum G) (sel : P.Selected G r K)
   have bad := all _ _ _ _ d ha xa
   have block := blocked_tip m sel cur sink j ore d ar (release_high m cur j ha) xa bad
   exfalso
-  apply split_bridge h cap ore (clusters m cur j sel) d ha xa
+  apply split_bridge h cap peel (clusters m cur j sel) d ha xa
   exact ⟨fun z hz xz => bad.2.1 z (release_high m cur j hz) (j.edges xz),
     fun _ _ t p pr pa xp ap => (block p pr pa xp).2 ap
       (all _ _ _ _ t (d.tip_high h cap).1 xa.symm),

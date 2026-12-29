@@ -1,5 +1,6 @@
 import WitnessBoard
-import BlockedThirteen
+import ClosedTriangle
+import OrePeel
 import SplitHighs
 
 /-! # At most one low can release above order nine, without a list of forms -/
@@ -74,6 +75,7 @@ theorem nine_single (nine : W.card = 9) (vr : v ∈ rest W T x y)
     | exact (sep va.symm vc.symm).elim
     | exact (sep vc.symm va.symm).elim
 
+omit [Fintype V] in
 /-- At the first split above nine, a possible low must see the new
 tip which receives the old high. That adjacent pair has at most one
 common neighbour. -/
@@ -92,8 +94,29 @@ theorem first_split (cl : HighClusters J W)
     (fun f => by have := f.1; omega)
   have xl : x ∈ lowPart H 4 S :=
     mem_filter.mpr ⟨mem_insert_self ..,(d.degrees h (cap _ d.hx) (cap _ d.hy)).2.2.2.2.1⟩
-  have xr := (t.low_cases ch bound xl).resolve_left (fun k =>
-    (d.split_triangle h cap cl child t k).2 v ev.low ev.closed)
+  -- A body vertex misses the old triangle. If x lay in that triangle,
+  -- its two tips would each gain a high neighbour invisible from the body.
+  have xr := (t.low_cases ch bound xl).resolve_left (by
+    intro xt
+    have old := ev.descend d h cap
+    have vr := ev.outside d h cap
+    have body := old.outside t ch bound
+    obtain ⟨q,hq,vq⟩ := child.low_sees_high (by omega) _ old.low
+    obtain ⟨qr,qh⟩ := (d.reduced_high h cap).mp hq
+    have e := (j.interior _ vr _ qr).mp vq
+    have xq : H.Adj x q := by
+      rcases t.nine_high ch nine hq with rfl|rfl
+      · exact (t.first _ xt).symm
+      · exact (t.second _ xt).symm
+    obtain ⟨hx,hy⟩ := d.tip_high h cap
+    have xv : H.Adj x v := by
+      apply (j.split _ vr).mpr
+      rcases (j.split _ qr).mp xq with a|a
+      · exact .inl (ev.closed q x qh hx e a.symm).symm
+      · exact .inr (ev.closed q y qh hy e a.symm).symm
+    have mem : v ∈ anchors H S x := mem_anchors.mpr ⟨(mem_sdiff.mp body).1,xv⟩
+    rw [t.neighbors xt] at mem
+    exact (mem_sdiff.mp body).2 (mem_erase.mp mem).2)
   obtain ⟨z,hz,xz⟩ := child.low_sees_high (by omega) x xl
   obtain ⟨zr,zh⟩ := (d.reduced_high h cap).mp hz
   obtain ⟨hx,hy⟩ := d.tip_high h cap
@@ -126,6 +149,7 @@ theorem first_split (cl : HighClusters J W)
     (both hy p eu).1 (both hy p eu).2
 end
 
+omit [Fintype V] in
 theorem unique_low (l : LowSplitOn J W) (cl : HighClusters J W) (big : 9 < W.card)
     (ev : Eligible J W v) (eu : Eligible J W u) : v = u := by
   classical

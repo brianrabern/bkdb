@@ -66,7 +66,7 @@ theorem eligible_low (h : v ∈ slack G (s b) J W) : Eligible J W v := by
 theorem ore_slack (ore : FiveOreOn J W) (big : 9 < W.card) :
     (slack G (s b) J W).card ≤ 1 := by
   have cl := clusters m cur j sel
-  have l := ore.low_split j.critical (capJ m cur j) cl.covered
+  have l := ore.peel_splits j.critical (capJ m cur j) cl
   exact card_le_one.mpr fun _ hv _ hu => unique_low l cl big
     (eligible_low m cur j sel hv) (eligible_low m cur j sel hu)
 
