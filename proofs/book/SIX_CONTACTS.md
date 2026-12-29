@@ -148,12 +148,14 @@ touches safe, even if some were touched before. $\square$
 
 In a [critical core](CUTS.md) with at least three highs and only
 triangles as low components, we now need **both** a high four and a
-high meeting a low triangle twice. The first follows from
+high meeting a low triangle at least twice. The first follows from
 [the fork argument](FORK_ROWS.md), the second from this theorem.
 They need not be witnessed by the same vertices in the argument.
 See [`repeated_triangle`](SixContacts.lean).
 
-Repeating a contact changes the count. A trapped triple might only
+[Colour one high last](ONE_VETO.md) shows that a high can have exactly
+two contacts in at most one low triangle and describes the forced
+colours there. Repeating a contact changes the count. A trapped triple might only
 have two distinct vertices on which to reserve six units. Also, the
 argument chooses one six-set per component. It gives no bound on the
 number of other lows if some components supply no such set. The

@@ -146,7 +146,7 @@ theorem obstruction (m : Core G S) :
     (fun _ a _ b _ c => m.cluster _ _ _ (high m a) (high m b) (high m c)) all)
 
 /-- When all low components are triangles, a critical core needs
-both a high four and a high meeting some low triangle twice. -/
+both a high four and a high meeting some low triangle at least twice. -/
 theorem repeated_triangle (m : Core G S) (large : 3 ≤ (hi G S).card)
     (tri : ∀ D, Component G (lo G S) D → D.card = 3 ∧ ∀ i ∈ D, degIn G D i = 2) :
     (∃ x ∈ hi G S, degIn G (hi G S) x = 3) ∧
