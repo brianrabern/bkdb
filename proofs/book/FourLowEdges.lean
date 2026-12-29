@@ -91,7 +91,7 @@ theorem triangle [Finite V] (bound : degreeSum F L ≤ 8) (bad : ¬ ColOn F L 2)
     simp [xu,xv,uv.ne] at many
     omega
 
-theorem sparse [Finite V] (crit : CriticalOn F X) (non : ¬ FiveOreOn F X)
+theorem sparse (bound : potential F X ≤ 2)
     (hi : ∀ v ∈ tops F X, degIn F X v = 5)
     (matchH : ∀ v ∈ tops F X, degIn F (tops F X) v ≤ 1) :
     degreeSum F (lowsOf F X) ≤ 8 := by
@@ -99,7 +99,6 @@ theorem sparse [Finite V] (crit : CriticalOn F X) (non : ¬ FiveOreOn F X)
   let H := tops F X
   have ls : L ⊆ X := filter_subset _ _
   have lo (v) (hv : v ∈ L) : degIn F X v = 4 := (mem_filter.mp hv).2
-  have bound := crit.non_ore_bound non
   have split : potential F X = (L.card : ℤ) - H.card := by
     unfold potential
     rw [← sum_sdiff ls]

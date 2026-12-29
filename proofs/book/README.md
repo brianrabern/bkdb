@@ -2,7 +2,7 @@
 
 **Brian Rabern and Chris Vlessis**
 
-**Research branch** · [What survives a vertex shuffle?](SHUFFLE.md) gives the new proof of the non-Ore endgame. The manuscript below still presents the earlier argument.
+**Research branch** · [What survives a vertex shuffle?](SHUFFLE.md) gives the new proof of the non-Ore endgame. [Where do we still need density?](BALANCE.md) isolates one inequality for 3-connected graphs. The manuscript below still presents the earlier argument.
 
 [Revised paper (PDF)](manuscript/paper.pdf) · [Submission files](manuscript/ARXIV.md) · [Proof skeleton (PDF)](manuscript/paper-skeleton.pdf) · [Annotated proof (PDF)](manuscript/book.pdf) · [LaTeX](manuscript/README.md)
 
@@ -148,7 +148,7 @@ It does not invoke Wang’s final conclusion.
    one high across excludes its marked contact from every respecting
    witness. This disables another high marking that same contact.
    [One outstanding debt](ThreeEdges.lean) suffices.
-4. [Count](Count.lean) uses [critical density](../bk9-core/Proof/CriticalDensity.lean)
+4. [Count](Count.lean) uses the [bound on lows](BALANCE.md)
    and the [strict incidence inequality](../bk9-core/Proof/KernelBound.lean).
    A low has two places. A mark uses one, seeing the independent set
    uses one and on a designated triangle each designated neighbor
@@ -204,7 +204,7 @@ preserves colourability on the opposite side.
   that a return requires two releasing lows if the old remainder is
   four-colorable.
 
-[`nonOre_shape`](LocalGeometry.lean) now supplies [`LocalShape`](LocalShape.lean)
+[`balanced_shape`](LocalGeometry.lean) supplies [`LocalShape`](LocalShape.lean)
 for every non-Ore witness. A live high marks two private neighbors if it
 is a detachable endpoint and two qualifying neighbors otherwise.
 [`ore_nine`](NineOnly.lean) reduces all Ore witnesses at

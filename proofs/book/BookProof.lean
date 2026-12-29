@@ -142,11 +142,22 @@ end ThreeEdges.Support.Policy
 namespace ThreeEdges
 open SimpleGraph BK9
 
+/-- Independent of the general critical density theorem. -/
+theorem book_of_core (bound : CoreBalance) (k : ℕ) (hk : 9 ≤ k) : Bridge.BKat k :=
+  Support.Policy.from_rotation bound Support.Policy.no_rotation k hk
+
+/-- The single remaining invocation of critical density on the book route. -/
+theorem core_balance : CoreBalance := by
+  intro V ft eq G adj S crit big cap _ _ p
+  have bound := crit.non_ore_bound (p.nonOre big)
+  rw [crit.potential_low_high cap] at bound
+  omega
+
 /-- Borodin–Kostochka via the three-edge count and the moving nine. -/
 theorem book (k : ℕ) (hk : 9 ≤ k)
     (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (degree : ∀ v, G.degree v ≤ k) (free : G.CliqueFree k) : G.Colorable (k - 1) :=
-  Support.Policy.from_rotation Support.Policy.no_rotation k hk V G degree free
+  book_of_core core_balance k hk V G degree free
 
 #print axioms Support.Policy.Fan.impossible
 #print axioms Support.Policy.no_ore_minimum

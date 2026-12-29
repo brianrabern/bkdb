@@ -13,11 +13,11 @@ variable {J : SimpleGraph V} [DecidableRel J.Adj] {W X Y C T : Finset V}
 
 variable {A B L U : Finset V} {a c : V} {F : SimpleGraph V} [DecidableRel F.Adj]
 
-theorem nonOre_shape (m : Reverse.Minimum G) (sel : P.Selected G r K)
+theorem balanced_shape (m : Reverse.Minimum G) (sel : P.Selected G r K)
     (cur : (P.chosen G r).current K s) (j : Witness G (s b) J W)
-    (non : ¬ FiveOreOn J W) : Nonempty (P.LocalShape G s b J W) := by
-  exact direct_census m sel cur j non
-    (SparseLows.fork j.critical non (fun _ hv => (top_high m cur j hv).2))
+    (balance : potential J W ≤ 2) : Nonempty (P.LocalShape G s b J W) := by
+  exact direct_census m sel cur j balance
+    (SparseLows.fork j.critical balance (fun _ hv => (top_high m cur j hv).2))
 
 end ThreeEdges.Support.Policy
 
@@ -38,9 +38,9 @@ theorem from_ore (cases : OreInput) (k : ℕ) (hk : 9 ≤ k) : Bridge.BKat k := 
   intro V _ _ G _ m P r K sel b s cur sink J _ W j
   by_cases ore : FiveOreOn J W
   · exact (cases V G m P r K sel b s cur sink J W j ore (ore_residue m sel cur sink j ore)).elim
-  exact .inr (nonOre_shape m sel cur j ore)
+  exact .inr (balanced_shape m sel cur j (j.critical.non_ore_bound ore))
 
-#print axioms Support.Policy.nonOre_shape
+#print axioms Support.Policy.balanced_shape
 #print axioms from_ore
 #check @from_ore
 end ThreeEdges

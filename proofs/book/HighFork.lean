@@ -97,7 +97,7 @@ theorem impossible [Finite V] : False := by
 
 end Frame
 
-theorem fork [Finite V] (crit : CriticalOn F X) (non : ¬ FiveOreOn F X)
+theorem fork [Finite V] (crit : CriticalOn F X) (balance : potential F X ≤ 2)
     (hi : ∀ v ∈ tops F X, degIn F X v = 5) : Fork F X := by
   classical
   by_contra no
@@ -108,7 +108,7 @@ theorem fork [Finite V] (crit : CriticalOn F X) (non : ¬ FiveOreOn F X)
     obtain ⟨yh,xy⟩ := mem_anchors.mp hy
     obtain ⟨zh,xz⟩ := mem_anchors.mp hz
     exact Classical.byContradiction fun ne => no ⟨x,hx,y,yh,z,zh,ne,xy,xz⟩
-  have small := sparse crit non hi one
+  have small := sparse balance hi one
   have bad : ¬ ColOn F (lowsOf F X) 2 := by
     rintro ⟨d,k⟩
     obtain ⟨c,hc⟩ : ∃ c, Paint F (tops F X) c := two_of_matching one

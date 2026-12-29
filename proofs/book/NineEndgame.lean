@@ -1,4 +1,5 @@
 import NinePair
+import CoreBalance
 
 /-! # A counterexample forces a closed family of rotating nines -/
 
@@ -51,7 +52,7 @@ theorem rotation (few : P.Fewest G r K b s) (pos : (ores G (s b)).Nonempty) :
   obtain ⟨next,U,hu,h⟩ := nine_shift m sel min q d e mem
   exact ⟨⟨next,U,hu⟩,U,hu,h⟩
 
-theorem colour_or_rotate (b : Bool) (cur : (P.chosen G r).current K s) :
+theorem colour_or_rotate (bound : CoreBalance) (b : Bool) (cur : (P.chosen G r).current K s) :
     (∃ t, ReflTransGen (P.Allowed G r K b) s t ∧ ColOn G (t b) 4) ∨
     ∃ A, P.Rotates G r K b A := by
   classical
@@ -76,7 +77,10 @@ theorem colour_or_rotate (b : Bool) (cur : (P.chosen G r).current K s) :
     · obtain ⟨F,dec,q,o⟩ := sink_pool m sel few.1 walk (sink_at sink a.path)
         (mem_ores.mpr ⟨_,j.dec,j.witness,ore⟩)
       exact pos ⟨_,mem_ores.mpr ⟨F,dec,q.1,o⟩⟩
-    obtain ⟨data⟩ := nonOre_shape m sel a.state.property j.witness ore
+    have example12 : TwoExits.Example12 j.graph j.vertices :=
+      ⟨j.witness.critical,capJ m a.state.property j.witness,
+        clusters m a.state.property j.witness sel,sparse_fours m sel a.state.property j.witness,ore⟩
+    obtain ⟨data⟩ := balanced_shape m sel a.state.property j.witness (bound.extend example12)
     obtain ⟨red⟩ := j.reduce m sel sink (p := pres) ok data
     exact red.impossible (show (board h b).occurs a j from rfl) sep
 
@@ -90,11 +94,11 @@ theorem preserve_other {t} (cur : (P.chosen G r).current K s)
     obtain ⟨f⟩ := step.1.preserve ((reach_current cur path).1.1.1 b).1 m.degree_le
     exact (colOn_iff G _ 4).mpr (Colorable.of_hom f ((colOn_iff G _ 4).mp ih))
 
-theorem colour_or_rotation : G.Colorable 8 ∨ ∃ b A, P.Rotates G r K b A := by
+theorem colour_or_rotation (bound : CoreBalance) : G.Colorable 8 ∨ ∃ b A, P.Rotates G r K b A := by
   obtain ⟨s,cur⟩ := sel.separated.realized.2
-  rcases colour_or_rotate m sel false cur with ⟨t,p,c⟩ | h
+  rcases colour_or_rotate m sel bound false cur with ⟨t,p,c⟩ | h
   · have ct := reach_current cur p
-    rcases colour_or_rotate m sel true ct with ⟨u,q,d⟩ | h
+    rcases colour_or_rotate m sel bound true ct with ⟨u,q,d⟩ | h
     · left
       have cs := (reach_current ct q).1.1.1 true
       have e : univ \ u true = u false := by
@@ -113,13 +117,13 @@ def RotationInput : Prop :=
       P.Selected G r K → ∀ b A, ¬ P.Rotates G r K b A
 
 omit m sel in
-theorem from_rotation (no : RotationInput) (k : ℕ) (hk : 9 ≤ k) : Bridge.BKat k := by
+theorem from_rotation (bound : CoreBalance) (no : RotationInput) (k : ℕ) (hk : 9 ≤ k) : Bridge.BKat k := by
   apply Bridge.all_of_nine _ k hk
   by_contra fail
   obtain ⟨V,ft,eq,G,adj,mule⟩ := exists_mule fail
   have min := Reverse.minimum_of_mule mule
   obtain ⟨P,r,K,h⟩ := selection min
-  obtain ⟨b,A,rot⟩ := (colour_or_rotation min h).resolve_left mule.not_colorable
+  obtain ⟨b,A,rot⟩ := (colour_or_rotation min h bound).resolve_left mule.not_colorable
   exact no V G min P r K h b A rot
 
 #print axioms colour_or_rotation

@@ -15,7 +15,7 @@ variable {A B L U : Finset V} {a c : V} {F : SimpleGraph V} [DecidableRel F.Adj]
 
 theorem direct_census (m : Reverse.Minimum G) (sel : P.Selected G r K)
     (cur : (P.chosen G r).current K s) (j : Witness G (s b) J W)
-    (non : ¬ FiveOreOn J W)
+    (balance : potential J W ≤ 2)
     (fork : Fork J W) : Nonempty (P.LocalShape G s b J W) := by
   classical
   let X := W
@@ -37,7 +37,7 @@ theorem direct_census (m : Reverse.Minimum G) (sel : P.Selected G r K)
   have mark : D.designated = Z := d.designated
   have count : D.pairs = Z.card := congrArg Finset.card mark
   obtain ⟨R,sub,sz,partners⟩ := d.partners split
-  refine ⟨j.critical,non,ls,fun _ h => (mem_filter.mp h).2,
+  refine ⟨j.critical,balance,ls,fun _ h => (mem_filter.mp h).2,
     fun _ h => (top_high m cur j h).2,?_,d.large fork,⟨R,sub,sz.trans count.symm,partners⟩,
     d.distinct,?_,d.active,fun x hx => (choices x hx).1,?_,?_,?_,?_,
     d.base,fun _ hx _ hy => d.stable hx hy⟩

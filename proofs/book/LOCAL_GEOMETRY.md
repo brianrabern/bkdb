@@ -71,7 +71,8 @@ neighbors. Charge every contact with a designated end at such a
 vertex. Each designated end contributes at least three. This handles
 all overlaps at once. [DirectCensus](DirectCensus.lean) verifies the
 hypotheses of [the count](Count.lean) for any permitted marks.
-[nonOre_shape](LocalGeometry.lean) supplies the fork.
+[balanced_shape](LocalGeometry.lean) supplies the fork using the same
+[bound on lows](BALANCE.md) as the count.
 
 ## The Ore return
 
@@ -79,7 +80,7 @@ hypotheses of [the count](Count.lean) for any permitted marks.
 releasable low sees a clique of highs closed under high adjacency.
 It cannot belong to the peeled triangle and remains eligible
 under reduction. At the first split above nine, splitting in the
-old triangle is blocked by high clustering. Otherwise an eligible
+old triangle leaves no eligible low, by the [two old tips](PEEL.md). Otherwise an eligible
 low must be a common neighbour of the new tip and the old high it
 receives. Adjacent highs have at most one common neighbour. Thus
 above nine there is at most one releasable low, and an omitted host

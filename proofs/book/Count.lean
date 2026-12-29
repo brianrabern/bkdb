@@ -29,7 +29,7 @@ def pairs := C.designated.card
 
 structure Shape (G : SimpleGraph V) [DecidableRel G.Adj] : Prop where
   critical : CriticalOn G C.vertices
-  nonOre : ¬ FiveOreOn G C.vertices
+  balance : potential G C.vertices ≤ 2
   lows : C.low ⊆ C.vertices
   degree : ∀ v ∈ C.low, degIn G C.vertices v = 4
   other : ∀ v ∈ C.vertices \ C.low, degIn G C.vertices v = 5
@@ -67,10 +67,10 @@ private theorem contacts :
     filter_mem_eq_inter,inter_eq_right.mpr sub] at bound
   exact bound
 
-theorem density [Finite V] :
+theorem density :
     C.low.card ≤ C.high.card + C.pairs + C.independent.card + 2 ∧
       (C.high.card + C.pairs + C.independent.card) % 2 = 0 := by
-  have bound := h.critical.non_ore_bound h.nonOre
+  have bound := h.balance
   have split : potential G C.vertices =
       (C.low.card : ℤ) - (C.vertices \ C.low).card := by
     unfold potential

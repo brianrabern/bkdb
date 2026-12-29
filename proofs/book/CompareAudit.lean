@@ -25,8 +25,10 @@ run_cmd do
   let bounds := [``BK9.V3.CriticalOn.density_cut, ``BK9.V3.CriticalOn.density_bound,
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
-  let shared := bounds ++ [``BK9.V3.Partition.cost]
-  for root in [``BK9.V3.FiveOreOn.peel_splits, ``ThreeEdges.Support.Policy.ore_nine,
+  let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
+  for root in [``ThreeEdges.book_of_core, ``ThreeEdges.CoreBalance.extend,
+      ``BK9.V3.Partition.two_low_cut, ``ThreeEdges.Support.Policy.selection,
+      ``BK9.V3.FiveOreOn.peel_splits, ``ThreeEdges.Support.Policy.ore_nine,
       ``ThreeEdges.Support.Policy.no_ore_minimum,
       ``ThreeEdges.Support.Policy.Trial.sees, ``ThreeEdges.Support.Policy.Departure.persists,
       ``ThreeEdges.Support.Policy.Departure.high_target,
@@ -49,7 +51,8 @@ run_cmd do
     logInfo m!"{root} avoids critical density"
   let first := [``BK9.V3.CriticalOn.ore_iff, ``BK9.V3.Partition.joint_exists, ``BK9.V3.Partition.Joint.start_separation,
     ``BK9.V3.Partition.Joint.witness_ore]
-  let second := [``BK9.V3.FiveOreOn.peel_splits, ``ThreeEdges.Holds.avoid, ``ThreeEdges.Support.System.separate,
+  let second := [``ThreeEdges.book_of_core, ``ThreeEdges.core_balance,
+    ``BK9.V3.FiveOreOn.peel_splits, ``ThreeEdges.Holds.avoid, ``ThreeEdges.Support.System.separate,
     ``ThreeEdges.Support.Policy.rules, ``ThreeEdges.Support.Policy.Report.choices,
     ``ThreeEdges.separation, ``ThreeEdges.Board.separate,
     ``ThreeEdges.Support.Policy.four_marks, ``ThreeEdges.Return.two_cuts,

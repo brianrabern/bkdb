@@ -391,6 +391,12 @@ degree-nine step. The higher-degree reduction is unchanged.
 
 ## Where density still enters
 
+[Two lows and a bridge](BALANCE.md#two-lows-and-a-bridge) removes
+the earlier use in the choice of the initial partition. By
+[decomposing at separating pairs](BALANCE.md), the fork and count
+need the bound on lows only for 3-connected graphs satisfying the
+two high-vertex conditions of Conjecture 12.1.
+
 The two-cut lemma only uses the local capacity, the reverse trial,
 the degree cap and criticality. Removing density from the next step
 requires new information. For example the numbers

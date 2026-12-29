@@ -15,26 +15,28 @@ variable {V : Type} [DecidableEq V] {G F K : SimpleGraph V} [DecidableRel G.Adj]
 variable (m : Example12 G S)
 include m
 
-theorem smaller_join [DecidableRel F.Adj] [DecidableRel K.Adj]
+/-- Both critical children inherit the restrictions on high vertices.
+The high vertices in each child survive with their adjacencies unchanged. -/
+theorem join_children [DecidableRel F.Adj] [DecidableRel K.Adj]
     (j : OreJoin G S F A K B x y) (l : CriticalOn F A) (r : CriticalOn K (insert x B)) :
-    Smaller V S.card := by
+    (¬ FiveOreOn F A → Example12 F A) ∧
+    (¬ FiveOreOn K (insert x B) → Example12 K (insert x B)) := by
   have bs : B ⊆ S := j.support.symm ▸ subset_union_right
   obtain ⟨dx,dy,_,_,_,_,fx,fy,kx⟩ := j.critical_degrees l r
     (m.cap _ (j.edge_sub j.hx)) (m.cap _ (j.edge_sub j.hy))
   have hx : HighAt G S x := ⟨j.edge_sub j.hx,dx⟩
   have hy : HighAt G S y := ⟨j.edge_sub j.hy,dy⟩
   obtain ⟨ca,cb⟩ := j.critical_caps l r m.cap
-  have size := j.size
-  have sa := degIn_card (G := F) j.hx
-  have sb := degIn_card (G := K) (mem_insert_self x B)
-  by_cases o : FiveOreOn F A
-  · have high {a} (h : HighAt K (insert x B) a) : a ∈ B ∧ HighAt G S a := by
+  constructor
+  case right =>
+    intro non
+    have high {a} (h : HighAt K (insert x B) a) : a ∈ B ∧ HighAt G S a := by
       obtain ⟨i,d⟩ := h
       have ab := (mem_insert.mp i).resolve_left (by rintro rfl; omega)
       exact ⟨ab,bs ab,(j.deg_split_interior ab).trans d⟩
     have lift {a b} (ha : HighAt K (insert x B) a) (hb : HighAt K (insert x B) b)
         (e : K.Adj a b) := (j.interior _ (high ha).1 _ (high hb).1).mp e
-    refine ⟨K,_,insert x B,by omega,r,cb,?_,?_,fun k => m.non (.join j o k)⟩
+    refine ⟨r,cb,?_,?_,non⟩
     · intro a b i ha hb hi ne ai bi
       exact (j.interior _ (high ha).1 _ (high hb).1).mpr (m.cl _ _ _ (high ha).2
         (high hb).2 (high hi).2 ne (lift ha hi ai) (lift hb hi bi))
@@ -64,6 +66,7 @@ theorem smaller_join [DecidableRel F.Adj] [DecidableRel K.Adj]
     intro a k
     obtain ⟨aq,ia⟩ := mem_anchors.mp k
     exact mem_anchors.mpr ⟨aq,(j.interior _ ib _ (loc aq)).mp ia⟩
+  intro non
   have high {a} (h : HighAt F A a) : a ≠ x ∧ a ≠ y ∧ HighAt G S a := by
     obtain ⟨i,d⟩ := h
     have ax : a ≠ x := by rintro rfl; omega
@@ -71,7 +74,7 @@ theorem smaller_join [DecidableRel F.Adj] [DecidableRel K.Adj]
     exact ⟨ax,ay,j.edge_sub i,(j.deg_edge_interior i ax ay).trans d⟩
   have lift {a b} (ha : HighAt F A a) (bb : b ∈ A) :=
     j.edge_adj ha.1 bb (high ha).1 (high ha).2.1
-  refine ⟨F,_,A,by omega,l,ca,?_,?_,o⟩
+  refine ⟨l,ca,?_,?_,non⟩
   · intro a b i ha hb hi ne ai bi
     exact (lift ha hb.1).mp (m.cl _ _ _ (high ha).2.2 (high hb).2.2 (high hi).2.2 ne
       ((lift ha hi.1).mpr ai) ((lift hb hi.1).mpr bi))
@@ -83,6 +86,19 @@ theorem smaller_join [DecidableRel F.Adj] [DecidableRel K.Adj]
   intro a k
   obtain ⟨aq,e⟩ := mem_anchors.mp k
   exact mem_anchors.mpr ⟨aq,((lift (all _ aq) ia).mpr e.symm).symm⟩
+
+theorem smaller_join [DecidableRel F.Adj] [DecidableRel K.Adj]
+    (j : OreJoin G S F A K B x y) (l : CriticalOn F A) (r : CriticalOn K (insert x B)) :
+    Smaller V S.card := by
+  obtain ⟨left,right⟩ := m.join_children j l r
+  obtain ⟨_,_,_,_,_,_,fx,fy,kx⟩ := j.critical_degrees l r
+    (m.cap _ (j.edge_sub j.hx)) (m.cap _ (j.edge_sub j.hy))
+  have size := j.size
+  have sa := degIn_card (G := F) j.hx
+  have sb := degIn_card (G := K) (mem_insert_self x B)
+  by_cases o : FiveOreOn F A
+  · exact ⟨K,_,insert x B,by omega,right (fun k => m.non (.join j o k))⟩
+  exact ⟨F,_,A,by omega,left o⟩
 
 theorem common (ws : w ∈ S) (cov : S.erase w = A ∪ B) (dis : Disjoint A B)
     (ha : x ∈ A) (pos : B.Nonempty) (only : ∀ a ∈ A, ∀ b ∈ B, G.Adj a b → a = x)
