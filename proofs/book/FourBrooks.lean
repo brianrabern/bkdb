@@ -28,9 +28,9 @@ variable {f : Row G L × Bool → V}
 local notation "J" => addPairs G L f
 
 omit [Fintype V] in
-private theorem third (m : Core G S) {D : Finset V} (comp : Component G L D)
+theorem third (m : Core G S) {D : Finset V} (comp : Component G L D)
     (ls : L ⊆ lo G S) {x y : V} (a : x ∈ U) (b : y ∈ U) (n : x ≠ y)
-    (big : 5 ≤ (U).card) : ∃ z ∈ U, 0 < degIn G D z ∧ z ≠ x ∧ z ≠ y := by
+    (big : 3 ≤ (U).card) : ∃ z ∈ U, 0 < degIn G D z ∧ z ≠ x ∧ z ≠ y := by
   by_contra! no
   have sub := comp.sub.trans (ls.trans low_sub)
   have out {v} (i : v ∈ D) : v ∈ (S.erase x).erase y := by
@@ -103,7 +103,7 @@ private theorem compress (m : Core G S) (big : 5 < S.card) (ls : L ⊆ lo G S)
     obtain ⟨x,a,y,b,n,miss⟩ := notFull
     obtain ⟨_,d,t,r,s⟩ := (h.2.2 x a y b n).resolve_left miss
     obtain ⟨z,zs,hit,zx,zy⟩ := third m d.property ls (h.1 a) (h.1 b) n
-      (h.2.1.ge.trans (card_le_card h.1))
+      (le_trans (by decide : 3 ≤ 5) (h.2.1.ge.trans (card_le_card h.1)))
     refine ⟨x,y,z,a,b,n,miss,zs,zy,zx,?_⟩
     intro e j u v
     have k : 4 ≤ degIn J U x := by

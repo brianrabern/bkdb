@@ -1,3 +1,5 @@
+import TwoTails
+import BitStars
 import BitMixed
 import BitDefect
 import Excess
@@ -30,7 +32,12 @@ run_cmd do
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
   let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
-  for root in [``ThreeEdges.Bits.mixed_triangles, ``ThreeEdges.Bits.freeze, ``ThreeEdges.Bits.switches, ``ThreeEdges.Bits.simultaneous,
+  for root in [``ThreeEdges.Arrows.colour, ``ThreeEdges.Arrows.aim, ``ThreeEdges.Arrows.reserve,
+      ``ThreeEdges.Arrows.suppress, ``ThreeEdges.Arrows.no_cycles, ``ThreeEdges.Arrows.no_mixture,
+      ``ThreeEdges.Arrows.book_of_remaining,
+      ``ThreeEdges.Flow.split, ``ThreeEdges.Bits.allocate, ``ThreeEdges.Bits.ordered,
+      ``ThreeEdges.Bits.colour_contacts, ``ThreeEdges.Bits.two_exceptions,
+      ``ThreeEdges.Bits.mixed_triangles, ``ThreeEdges.Bits.freeze, ``ThreeEdges.Bits.switches, ``ThreeEdges.Bits.simultaneous,
       ``ThreeEdges.Bits.request, ``ThreeEdges.Bits.with_slack, ``ThreeEdges.Bits.colour,
       ``ThreeEdges.Bits.edges_and_cycles, ``ThreeEdges.Bits.triangle_contacts,
       ``ThreeEdges.Bits.six_missing, ``ThreeEdges.Bits.book_of_balance,

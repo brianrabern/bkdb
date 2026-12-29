@@ -54,11 +54,11 @@ theorem freeze (P : T → (V → Bool) → Prop) (own : T × Bool → V)
         ((keep _ (.inr (.inr rfl))).trans (Function.update_of_ne ne _ _))
     exact done t (mem_erase.mpr ⟨k,ht⟩)
 
-/-- The initial exception lets us buy up to five missing incidences with
+/-- The initial exception lets us buy up to eleven missing half-units with
 one dummy switch. A request assigned the dummy is processed first. -/
 theorem switches [Fintype T] [Fintype V] (P : T → (V → Bool) → Prop) (w : T → V → ℕ)
-    (loss : T → ℕ) (small : ∑ t, loss t ≤ 5)
-    (pay : ∀ t, 6 ≤ (∑ v, w t v) + loss t) (cap : ∀ v, ∑ t, w t v ≤ 3)
+    (loss : T → ℕ) (small : ∑ t, loss t ≤ 11)
+    (pay : ∀ t, 12 ≤ (∑ v, w t v) + loss t) (cap : ∀ v, ∑ t, w t v ≤ 6)
     (ok : ∀ t v, 0 < w t v → Can (P t) v) : ∃ f, ∀ t, P t f := by
   classical
   let W := fun (e : T × Bool) v => w e.1 v
@@ -75,7 +75,7 @@ theorem switches [Fintype T] [Fintype V] (P : T → (V → Bool) → Prop) (w : 
       exact mem_biUnion.mpr ⟨d,t,mem_insert_of_mem (mem_image_of_mem _ k)⟩
     apply le_trans _ (card_le_card includeAll)
     rw [card_insert_of_notMem (by simp),card_image_of_injective _ (Option.some_injective V)]
-    have each (d) (i : d ∈ A) : 6 ≤ (∑ v ∈ B, W d v) + loss d.1 := by
+    have each (d) (i : d ∈ A) : 12 ≤ (∑ v ∈ B, W d v) + loss d.1 := by
       have eq : ∑ v ∈ B, W d v = ∑ v, W d v := by
         apply sum_subset (subset_univ _)
         intro v _ n
@@ -85,7 +85,7 @@ theorem switches [Fintype T] [Fintype V] (P : T → (V → Bool) → Prop) (w : 
       exact pay d.1
     have total := sum_le_sum each
     rw [sum_const,smul_eq_mul,sum_add_distrib,sum_comm] at total
-    have col (v) (_ : v ∈ B) : ∑ d ∈ A, W d v ≤ 6 := by
+    have col (v) (_ : v ∈ B) : ∑ d ∈ A, W d v ≤ 12 := by
       apply le_trans (sum_le_sum_of_subset (subset_univ A))
       rw [Fintype.sum_prod_type]
       simp [W,← mul_sum]

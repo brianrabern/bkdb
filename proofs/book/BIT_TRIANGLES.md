@@ -2,6 +2,8 @@
 
 [What the cut count misses](FOURS.md) · [The colouring theorem](BitColour.lean) · [Mixed triangles](BitMixed.lean)
 
+**Update.** [Two arrows for a cycle](TWO_TAILS.md) settles the full triangle case under the no-separating-pair hypothesis. The bit argument also applies when single edges occur among the low components.
+
 Suppose the degree-five vertices induce disjoint triangles and the
 degree-four vertices also induce disjoint triangles. Call them highs
 and lows. The [examples from subdivided cubic graphs](FOURS.md#why-counting-can-still-fail)
@@ -108,13 +110,40 @@ $$
 $$
 in a critical graph. [Lean](BitMixed.lean)
 
-For a second consequence, suppose there are no triangles with just
-one low, no high meets a whole low triangle, and at most one vertex
-per high triangle meets any one low triangle twice. Here the last
-condition means that **all** double contacts from a given high
-triangle must be at the same vertex, even if we look at different
-low triangles. Give that vertex cap two and its mates cap one.
-Every deficit vanishes. [Lean](BitCycles.lean)
+## What if adjacent highs both have double contacts?
+
+The [first argument](BitCycles.lean) allowed only one high in each high
+triangle to have double contacts. We can lift that restriction entirely.
+
+Start with one unit per edge. A high $x$ meeting $D$ twice has at most
+one further contact. If that is with another component $E$, draw an
+arrow from $D$ to $E$ labelled $x$.
+
+* Remove directed cycles one at a time. On each cycle change the two
+  weights at every label from $(2,1)$ to $(3/2,3/2)$. Each component on
+  the cycle loses half a unit and receives half a unit. Its total stays
+  the same. [Lean](BitFlow.lean)
+* Give the remaining components priorities decreasing along every
+  remaining arrow. Among colourings minimising the number of open
+  components minimise their total priority. A paired high with weight
+  greater than $3/2$ at an open component where it is usable could
+  change its first bit. It would close that component and open at most
+  one other, of lower priority. This is impossible. Thus the two ends
+  of a paired switch still carry at most three units.
+  [Lean](BitLoad.lean)
+
+For low edges and cycles, drop the weights at unusable contacts. An
+unusable contact of multiplicity one, two or three costs at most
+$3/2$, $2$ or $3$ units respectively. If the total cost is strictly
+less than six, Hall's argument above works unchanged. In Lean we count
+half-units, so the maximum permitted loss is eleven.
+[Lean](BitDrain.lean)
+
+For triangles let $s$ count highs seeing a whole low triangle. Apart
+from these highs, every unusable contact occurs only in rows with
+adjacent highs. Such a row costs at most three units. Consequently
+$a+s$ must be at least two in a critical graph, however large $b$ is.
+[Lean](BitStars.lean)
 
 ## Scope and remaining question
 

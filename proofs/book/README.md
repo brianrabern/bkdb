@@ -2,7 +2,7 @@
 
 **Brian Rabern and Chris Vlessis**
 
-**Research branch** · [What survives a vertex shuffle?](SHUFFLE.md) gives the new proof of the non-Ore endgame. [Where do we still need density?](BALANCE.md) isolates one inequality for 3-connected graphs. [Splitting four-edge cuts](CUTS.md) gives a further reduction. [Counting the lows](FOURS.md) explains what those cuts buy us and where the argument stops. [Two bits on the high triangles](BIT_TRIANGLES.md) gives a simultaneous colouring argument beyond the cut count. The manuscript below still presents the earlier argument.
+**Research branch** · [What survives a vertex shuffle?](SHUFFLE.md) gives the new proof of the non-Ore endgame. [Where do we still need density?](BALANCE.md) isolates one inequality for 3-connected graphs. [Splitting four-edge cuts](CUTS.md) gives a further reduction. [Counting the lows](FOURS.md) explains what those cuts buy us and where the argument stops. [Two bits on the high triangles](BIT_TRIANGLES.md) gives a simultaneous colouring argument beyond the cut count. [Two arrows for a cycle](TWO_TAILS.md) rules out all mixtures of low cycles and trees of four-cliques when the highs form triangles. The manuscript below still presents the earlier argument.
 
 [Revised paper (PDF)](manuscript/paper.pdf) · [Submission files](manuscript/ARXIV.md) · [Proof skeleton (PDF)](manuscript/paper-skeleton.pdf) · [Annotated proof (PDF)](manuscript/book.pdf) · [LaTeX](manuscript/README.md)
 

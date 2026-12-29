@@ -59,40 +59,45 @@ noncomputable def offers (G : SimpleGraph V) [DecidableRel G.Adj] (H D : Finset 
 
 variable [Fintype V]
 
-theorem with_slack (ls : L ⊆ lo G S)
+theorem contact_sum (x : V) : ∑ t : Row G L, degIn G t.val x ≤ degIn G L x := by
+  classical
+  let R := Row G L
+  let N := fun t : R => anchors G t.val x
+  have dis : (↑(univ : Finset R) : Set R).PairwiseDisjoint N := by
+    intro d _ e _ ne
+    exact disjoint_left.mpr fun i h k => ne (Subtype.ext
+      (d.property.unique e.property (mem_anchors.mp h).1 (mem_anchors.mp k).1))
+  have sub : univ.biUnion N ⊆ anchors G L x := by
+    intro v h
+    obtain ⟨d,_,k⟩ := mem_biUnion.mp h
+    exact mem_anchors.mpr ⟨d.property.sub (mem_anchors.mp k).1,(mem_anchors.mp k).2⟩
+  have card := card_le_card sub
+  rw [card_biUnion dis] at card
+  exact card
+
+theorem ordered (ls : L ⊆ lo G S)
     (two : ∀ x ∈ S \ L, degIn G (S \ L) x ≤ 2)
     (join : ∀ x ∈ S \ L, ∀ y ∈ S \ L, ∀ z ∈ S \ L, x ≠ y → G.Adj x z → G.Adj y z → G.Adj x y)
     (three : ∀ x ∈ S \ L, degIn G L x ≤ 3)
     (w : Finset V → V → ℕ)
     (support : ∀ D, Component G L D → ∀ x, 0 < w D x → x ∈ offers G (S \ L) D)
-    (le : ∀ D, Component G L D → ∀ x, w D x ≤ degIn G D x)
-    (pair : ∀ x ∈ S \ L, ∀ y ∈ S \ L, G.Adj x y → ∀ D, Component G L D →
-      ∀ E, Component G L E → w D x + w E y ≤ 3)
+    (load : ∀ x ∈ S \ L, ∑ d : Row G L, w d.val x ≤ 6)
+    (p : Row G L → ℕ)
+    (pair : ∀ x ∈ S \ L, ∀ y ∈ S \ L, G.Adj x y → ∀ d e : Row G L,
+      0 < w d.val x → 0 < w e.val y → w d.val x + w e.val y ≤ 6 ∨
+        Down (fun r => ports G (S \ L) r.val) p x d ∨ Down (fun r => ports G (S \ L) r.val) p y e)
     (loss : Finset V → ℕ)
-    (small : (∑ t : Row G L, loss t.val) ≤ 5)
-    (pieces : ∀ D, Component G L D → TwoConnOn G D ∧ 6 ≤ (∑ x ∈ S \ L, w D x) + loss D) :
+    (small : (∑ t : Row G L, loss t.val) ≤ 11)
+    (pieces : ∀ D, Component G L D → TwoConnOn G D ∧ 12 ≤ (∑ x ∈ S \ L, w D x) + loss D) :
     ColOn G S 4 := by
   classical
   let U := S \ L
   let R := Row G L
   have fr : Frame G U := ⟨initial two,two,join⟩
-  have total (x) (a : x ∈ U) : ∑ t : R, degIn G t.val x ≤ 3 := by
-    let N := fun t : R => anchors G t.val x
-    have dis : (↑(univ : Finset R) : Set R).PairwiseDisjoint N := by
-      intro d _ e _ ne
-      exact disjoint_left.mpr fun i h k => ne (Subtype.ext
-        (d.property.unique e.property (mem_anchors.mp h).1 (mem_anchors.mp k).1))
-    have sub : univ.biUnion N ⊆ anchors G L x := by
-      intro v h
-      obtain ⟨d,_,k⟩ := mem_biUnion.mp h
-      exact mem_anchors.mpr ⟨d.property.sub (mem_anchors.mp k).1,(mem_anchors.mp k).2⟩
-    have card := (card_le_card sub).trans (three x a)
-    rw [card_biUnion dis] at card
-    exact card
   have count (x) (a : x ∈ U) : (univ.filter fun t : R => x ∈ ports G U t.val).card ≤ 3 := by
     let J := univ.filter fun t : R => x ∈ ports G U t.val
     have card := (sum_le_sum_of_subset (f := fun t : R => degIn G t.val x)
-      (subset_univ J)).trans (total x a)
+      (subset_univ J)).trans (contact_sum (L := L) (G := G) x |>.trans (three x a))
     have pos (d : R) (i : d ∈ J) : 1 ≤ degIn G d.val x :=
       (mem_filter.mp (mem_filter.mp i).2).2
     have m := (sum_le_sum pos).trans card
@@ -104,8 +109,9 @@ theorem with_slack (ls : L ⊆ lo G S)
     sub := fun _ => (filter_subset ..).trans (filter_subset ..)
     weight := fun t => w t.val
     supported := fun t => support _ t.property
-    total := fun x a => (sum_le_sum (fun t _ => le _ t.property x)).trans (total x a)
-    adjacent := fun x a y b e t u => pair _ a _ b e _ t.property _ u.property
+    total := load
+    priority := p
+    adjacent := pair
     loss := fun t => loss t.val
     small := small
     six := fun t => (pieces _ t.property).2
@@ -126,6 +132,33 @@ theorem with_slack (ls : L ⊆ lo G S)
   obtain ⟨f,b,p⟩ := glue (fun x _ => mem_range.mpr (bound (c x)))
     (fun _ a _ k e t => proper _ a _ k e (inj t)) col
   exact ⟨f,fun x i => mem_range.mp (b x i),p⟩
+
+theorem with_slack (ls : L ⊆ lo G S)
+    (two : ∀ x ∈ S \ L, degIn G (S \ L) x ≤ 2)
+    (join : ∀ x ∈ S \ L, ∀ y ∈ S \ L, ∀ z ∈ S \ L, x ≠ y → G.Adj x z → G.Adj y z → G.Adj x y)
+    (three : ∀ x ∈ S \ L, degIn G L x ≤ 3)
+    (w : Finset V → V → ℕ)
+    (support : ∀ D, Component G L D → ∀ x, 0 < w D x → x ∈ offers G (S \ L) D)
+    (le : ∀ D, Component G L D → ∀ x, w D x ≤ degIn G D x)
+    (pair : ∀ x ∈ S \ L, ∀ y ∈ S \ L, G.Adj x y → ∀ D, Component G L D →
+      ∀ E, Component G L E → w D x + w E y ≤ 3)
+    (loss : Finset V → ℕ)
+    (small : (∑ t : Row G L, loss t.val) ≤ 5)
+    (pieces : ∀ D, Component G L D → TwoConnOn G D ∧ 6 ≤ (∑ x ∈ S \ L, w D x) + loss D) :
+    ColOn G S 4 := by
+  apply ordered ls two join three (fun D x => 2 * w D x) _ _ (fun _ => 0) _
+    (fun D => 2 * loss D)
+  · rw [← mul_sum]; omega
+  · intro D h
+    rw [← mul_sum]
+    exact ⟨(pieces D h).1,by have := (pieces D h).2; omega⟩
+  · exact fun D h x k => support D h x (by omega)
+  · intro x a
+    have k := (sum_le_sum (s := (univ : Finset (Row G L)))
+      (fun d _ => le _ d.property x)).trans ((contact_sum x).trans (three x a))
+    rw [← mul_sum]; omega
+  · intro x a y b e t u _ _
+    exact .inl (by have := pair x a y b e _ t.property _ u.property; omega)
 
 theorem weighted (ls : L ⊆ lo G S)
     (two : ∀ x ∈ S \ L, degIn G (S \ L) x ≤ 2)
