@@ -1,3 +1,4 @@
+import PaletteBalance
 import Columns
 import Patterns
 import TwoArrowsLimit
@@ -35,7 +36,14 @@ run_cmd do
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
   let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
-  for root in [``ThreeEdges.Arrows.stars, ``ThreeEdges.Arrows.patterns, ``ThreeEdges.Borrow.columns,
+  for root in [``ThreeEdges.Rotate.thin, ``ThreeEdges.Rotate.odd_colouring,
+      ``ThreeEdges.Rotate.four_requests, ``ThreeEdges.Rotate.colour, ``ThreeEdges.Rotate.common,
+      ``ThreeEdges.Rotate.cancel_pair, ``ThreeEdges.Rotate.two_pairs, ``ThreeEdges.Rotate.plan_demand,
+      ``ThreeEdges.Rotate.colour_plans, ``ThreeEdges.Rotate.missing_plan, ``ThreeEdges.Rotate.Full.pin_one,
+      ``ThreeEdges.Rotate.avoid, ``ThreeEdges.Rotate.onto, ``ThreeEdges.Rotate.solve,
+      ``ThreeEdges.Rotate.mixed, ``ThreeEdges.Rotate.circuit, ``ThreeEdges.Rotate.mixed_plans,
+      ``ThreeEdges.Rotate.dependence, ``ThreeEdges.Rotate.book_of_dependence,
+      ``ThreeEdges.Arrows.stars, ``ThreeEdges.Arrows.patterns, ``ThreeEdges.Borrow.columns,
       ``ThreeEdges.Arrows.free_class, ``ThreeEdges.Borrow.repair, ``ThreeEdges.Borrow.almost,
       ``ThreeEdges.Borrow.collapse, ``ThreeEdges.Borrow.colour_shared, ``ThreeEdges.Borrow.colour_cover,
       ``ThreeEdges.Borrow.one_short, ``ThreeEdges.Borrow.two_short, ``ThreeEdges.Borrow.peak_exists,

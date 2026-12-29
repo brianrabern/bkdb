@@ -1,6 +1,6 @@
 # What a failed reservation tells us
 
-[Two tails for a low edge](LOW_EDGE_ARROWS.md) · [The cut problem](CUTS.md) · [Dependency audit](CompareAudit.lean)
+[Rotate the differences](ROTATE_PAIRS.md) · [Two tails for a low edge](LOW_EDGE_ARROWS.md) · [The cut problem](CUTS.md) · [Dependency audit](CompareAudit.lean)
 
 Take the graph of the cut problem. The lows have degree four and the
 highs degree five. Here we assume the highs induce disjoint cliques of
