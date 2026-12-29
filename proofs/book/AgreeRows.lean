@@ -33,16 +33,9 @@ theorem cancel (ls : L ⊆ lo G S) (d : Component G L D) (sub : B ⊆ D)
   obtain ⟨w,z,e⟩ := mem_image.mp u
   exact ((rows x a).1 ((uniq (mem_insert_of_mem z) (mem_insert_self ..) e) ▸ z)).elim
 
-/-- A tree of fours uses all its contacts in one request. -/
-theorem forest (ls : L ⊆ lo G S) (d : Component G L D) (tree : FourTree G D)
-    (small : n ≤ 2) (two : 2 ≤ (ports G (S \ L) D).card) : Agree n G S L D := by
-  refine ⟨_,filter_subset _ _,two,?_,?_⟩
-  · have h := Fours.exits ls d tree
-    rw [sum_filter]
-    simp only [show ∀ x, (if 0 < degIn G D x then degIn G D x else 0) = degIn G D x from
-      fun x => by split <;> omega]
-    exact le_trans (by omega : n+2 ≤ 4) h
-  intro c b no
+theorem tree_block (ls : L ⊆ lo G S) (d : Component G L D) (tree : FourTree G D)
+    (c : V → ℕ) (b : ∀ x ∈ S \ L, c x < 4) (no : ¬ListCol G D (residual G S L c)) :
+    ∀ x ∈ ports G (S \ L) D, ∀ y ∈ ports G (S \ L) D, c x = c y := by
   have enough (i) (a : i ∈ D) : degIn G D i ≤ (residual G S L c i).card := by
     rw [d.degree a]
     exact residual_degree ls c _ (d.sub a)
@@ -54,6 +47,29 @@ theorem forest (ls : L ⊆ lo G S) (d : Component G L D) (tree : FourTree G D)
     intro avail
     exact (mem_sdiff.mp avail).2 (mem_image_of_mem c (mem_anchors.mpr ⟨i,e.symm⟩))
   exact fun x a y b => (forced x a).trans (forced y b).symm
+
+/-- A tree of fours uses all its contacts in one request. -/
+theorem forest (ls : L ⊆ lo G S) (d : Component G L D) (tree : FourTree G D)
+    (small : n ≤ 2) (two : 2 ≤ (ports G (S \ L) D).card) : Agree n G S L D := by
+  refine ⟨_,filter_subset _ _,two,?_,?_⟩
+  · have h := Fours.exits ls d tree
+    rw [sum_filter]
+    simp only [show ∀ x, (if 0 < degIn G D x then degIn G D x else 0) = degIn G D x from
+      fun x => by split <;> omega]
+    exact le_trans (by omega : n+2 ≤ 4) h
+  exact tree_block ls d tree
+
+theorem ports_three (m : Core G S) (ls : L ⊆ lo G S) (d : Component G L D)
+    (large : 3 ≤ (S \ L).card) : 3 ≤ (ports G (S \ L) D).card := by
+  have sub : ports G (S \ L) D ⊆ S \ L := filter_subset ..
+  by_contra! small
+  obtain ⟨Q,u,v,size⟩ := exists_subsuperset_card_eq sub (by omega : _ ≤ 2)
+    (le_trans (by decide : 2 ≤ 3) large)
+  obtain ⟨x,y,n,rfl⟩ := card_eq_two.mp size
+  obtain ⟨z,l,k,a,b⟩ := Fours.third m d ls (v (mem_insert_self ..))
+    (v (mem_insert_of_mem (mem_singleton_self y))) n large
+  have h := u (mem_filter.mpr ⟨l,k⟩)
+  simp [a,b] at h
 
 variable [Fintype V]
 
@@ -107,18 +123,7 @@ omit [Fintype V] in
 at least three contacts as soon as there are three highs. -/
 theorem many_ports (m : Core G S) (large : 3 ≤ (hi G S).card) (d : Component G (lo G S) D) :
     3 ≤ (ports G (hi G S) D).card := by
-  let H := hi G S
-  let P := ports G H D
-  have sub : P ⊆ H := filter_subset ..
-  by_contra! small
-  change P.card < 3 at small
-  obtain ⟨Q,u,v,size⟩ := exists_subsuperset_card_eq sub (by omega : P.card ≤ 2)
-    (le_trans (by decide : 2 ≤ 3) large)
-  obtain ⟨x,y,n,rfl⟩ := card_eq_two.mp size
-  obtain ⟨z,l,k,a,b⟩ := Fours.third m d Subset.rfl (v (mem_insert_self ..))
-    (v (mem_insert_of_mem (mem_singleton_self y))) n large
-  have h := u (show z ∈ P from mem_filter.mpr ⟨l,k⟩)
-  simp [a,b] at h
+  exact ports_three m Subset.rfl d large
 
 theorem obstruction (m : Core G S) (large : 3 ≤ (hi G S).card) (cost : n = 1 ∨ n = 2)
     (cap : ∀ x ∈ hi G S, degIn G (hi G S) x ≤ n+1) :

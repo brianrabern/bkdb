@@ -1,3 +1,4 @@
+import TreeCount
 import AgreeRows
 import Singletons
 import Columns
@@ -37,7 +38,9 @@ run_cmd do
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
   let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
-  for root in [``ThreeEdges.Slots.Five.two_out, ``ThreeEdges.Slots.Fork.missing, ``ThreeEdges.Slots.Fork.overlap,
+  for root in [``ThreeEdges.Slots.peel, ``ThreeEdges.Slots.extend_requests, ``ThreeEdges.Slots.tree_expansion,
+      ``ThreeEdges.Slots.tree_toll, ``ThreeEdges.Slots.tree_count, ``ThreeEdges.Slots.packed_count,
+      ``ThreeEdges.Slots.Five.two_out, ``ThreeEdges.Slots.Fork.missing, ``ThreeEdges.Slots.Fork.overlap,
       ``ThreeEdges.Slots.Fork.together, ``ThreeEdges.Slots.Fork.repair, ``ThreeEdges.Slots.cover,
       ``ThreeEdges.Slots.Layout.choose, ``ThreeEdges.Slots.Layout.solve, ``ThreeEdges.Slots.groups,
       ``ThreeEdges.Slots.mix_bundles, ``ThreeEdges.Slots.partners, ``ThreeEdges.Slots.two_tails,

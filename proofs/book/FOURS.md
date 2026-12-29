@@ -57,6 +57,9 @@ take $I$ to be the isolated lows. Then $d<0$.
 
 ## Removing the low fours
 
+[Colouring the crowded part first](REVERSE_HALL.md) now gives a separate
+count on all the lows in fours, without the stronger cut hypothesis.
+
 Let $P$ be the union of **all** four-cliques consisting of lows.
 
 **Lemma.** Some high has at most one neighbour in $P$.
