@@ -17,6 +17,10 @@ outside ends must lie in one connected piece touching the spare,
 even after we delete all the fixed components private to its rivals.
 The same colouring works for testing every spare.
 
+[The whole sink](SINK_PALETTE.md) admits a stronger simultaneous
+description. We can separate every pair of blanks and track one
+deficient set of colours across all reachable positions.
+
 ## Leave a blank
 
 Work in a sink of the selected shuffle on one side $X$ of a minimum

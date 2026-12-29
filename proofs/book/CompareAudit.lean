@@ -1,3 +1,5 @@
+import BlankDistance
+import SinkPalette
 import UsableExits
 import PaletteBrooks
 import PalettePairs
@@ -46,6 +48,12 @@ run_cmd do
       ``ThreeEdges.Support.Policy.best_paint, ``ThreeEdges.Support.Policy.BestPaint.locate,
       ``ThreeEdges.Support.Policy.BestPaint.release, ``ThreeEdges.Support.Policy.Offer.all_pairs,
       ``ThreeEdges.Support.Policy.Offer.same_list, ``ThreeEdges.Support.Policy.Offer.usable,
+      ``ThreeEdges.Palette.common_block, ``ThreeEdges.Palette.Alternatives.gain,
+      ``ThreeEdges.Palette.Alternatives.rank, ``ThreeEdges.Support.Policy.BestPaint.pack,
+      ``ThreeEdges.Support.Policy.BestPaint.separate, ``ThreeEdges.Support.Policy.Packed.unique,
+      ``ThreeEdges.Support.Policy.Packed.clear, ``ThreeEdges.Support.Policy.Packed.independent,
+      ``ThreeEdges.Support.Policy.Packed.distance, ``ThreeEdges.Support.Policy.Packed.disjoint_rows,
+      ``ThreeEdges.Support.Policy.Offer.throughout, ``ThreeEdges.Support.Policy.ShortClique.change,
       ``ThreeEdges.Forest.one_veto, ``ThreeEdges.Forest.cover_veto, ``ThreeEdges.Forest.savings,
       ``ThreeEdges.Forest.unique_saving, ``ThreeEdges.Forest.rigid,
       ``ThreeEdges.Forest.solve, ``ThreeEdges.Forest.Budget.fits, ``ThreeEdges.Forest.Budget.colour,

@@ -24,6 +24,10 @@ meeting a whole family at once. With the specified local offers, a
 forest of overlapping cores can always be hit. The more general
 criterion also covers some families with cycles.
 
+[A colour shortage throughout the sink](SINK_PALETTE.md) follows a
+maximum partial colouring. Each blank with an offer forces a Hall
+shortage at every position against the same fixed colours.
+
 ## 1. The conserved quantity
 
 Work under the minimum counterexample hypothesis in a sink of the

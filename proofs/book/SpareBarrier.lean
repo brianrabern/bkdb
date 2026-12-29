@@ -31,9 +31,8 @@ include m
 
 private theorem Near.step (cur : (P.chosen G r).current K t)
     (j : Witness G (t b) F T) (h : Near G t b T v) (vf : v ∈ fixed G t b)
-    (zf : z ∈ fixed G t b) (vz : G.Adj v z) : Near G t b T z := by
+    (zt : z ∈ t b) (vz : G.Adj v z) : Near G t b T z := by
   classical
-  have zt := (mem_filter.mp zf).1
   by_cases yes : z ∈ T
   · exact .inl yes
   right
@@ -46,6 +45,24 @@ private theorem Near.step (cur : (P.chosen G r).current K t)
     obtain ⟨l,lc,vl,ne⟩ := double_contact m (cur.1.1.1 b).1 (j.sub vt) ru k uc z
     exact ne (only l lc vl)
   exact ⟨u,ut,uf,C,cf,off,cl,cl v vc z (mem_erase.mpr ⟨fun e => yes (e.symm ▸ ut),zt⟩) vz⟩
+
+/-- A witness meeting a fixed component contains every release
+touching that component, even through arbitrarily many fixed vertices. -/
+theorem fixed_contact (cur : (P.chosen G r).current K t)
+    (j : Witness G (t b) F T) (fc : M ⊆ fixed G t b) (conn : ConnOn G M)
+    (vm : v ∈ M) (vt : v ∈ T) (zm : z ∈ M) (e : G.Adj z x)
+    (rx : Release G (t b) x) : x ∈ T := by
+  classical
+  have chain (u) (h : ReflTransGen (fun a b => G.Adj a b ∧ b ∈ M) v u) :
+      u ∈ M ∧ Near G t b T u := by
+    induction h with
+    | refl => exact ⟨vm,.inl vt⟩
+    | tail _ k ih => exact ⟨k.2,Near.step m cur j ih.2 (fc ih.1)
+        (mem_filter.mp (fc k.2)).1 k.1⟩
+  rcases Near.step m cur j (chain _ (conn v vm z zm)).2 (fc zm) rx.1 e with
+    h | ⟨_,_,_,_,sub,_,_,h⟩
+  · exact h
+  exact ((mem_filter.mp (sub h)).2 rx).elim
 
 include sel a sink path f
 /-- A fixed component guarded by parked names misses both the witness
@@ -78,9 +95,9 @@ theorem Domain.barrier (row : R ⊆ U) (pool : Q ⊆ U)
       have qc := closed z zc q (mem_erase.mpr ⟨neq,qp⟩) qz.symm
       exact (mem_filter.mp (fixed_sub m sel back (cf qc))).2 rq
     obtain ⟨lm,notin⟩ := mem_sdiff.mp lh
-    exact notin (mem_filter.mpr ⟨lm,Near.step m d.cur f zn (fix z zm) (fix l lm) zl⟩)
+    exact notin (mem_filter.mpr ⟨lm,Near.step m d.cur f zn (fix z zm) (mem_filter.mp (fix l lm)).1 zl⟩)
   exact ⟨Finset.disjoint_left.mpr fun _ h hz => no _ h (.inl hz),
-    fun _ vt vf _ zm vz => no _ zm (Near.step m d.cur f (.inl vt) vf (fix _ zm) vz)⟩
+    fun _ vt vf _ zm vz => no _ zm (Near.step m d.cur f (.inl vt) vf (mem_filter.mp (fix _ zm)).1 vz)⟩
 
 #print axioms Domain.barrier
 end ThreeEdges.Support.Policy

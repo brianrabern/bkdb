@@ -71,6 +71,11 @@ every spare for a blank high with an offer needs two exits whose
 colours agree at just one end. They must still reach that spare
 after deleting the fixed components private to all its rivals.
 
+[What can the shuffle change?](SINK_PALETTE.md) separates the blanks
+and gives a single Hall obstruction throughout the sink. At a blank
+with an offer the same shortage of colours survives every walk as
+long as the fixed vertices keep their colours.
+
 ## Two cuts at first return
 
 Work on one side of a sink with no Ore witness. Let $J$ on $W$ be a
