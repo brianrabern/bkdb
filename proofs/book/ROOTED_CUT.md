@@ -1,6 +1,6 @@
 # Watch the mate
 
-[The two cuts](SHUFFLE.md) · [Fixed neighbours](FixedTrace.lean) · [The cut at the mate](RootedCut.lean)
+[The two cuts](SHUFFLE.md) · [Fixed neighbours](FixedTrace.lean) · [The cut at the mate](RootedCut.lean) · [Comparing departures](RIVAL_CUTS.md)
 
 In [Landon Rabern's proof of Proposition 2.2](https://arxiv.org/pdf/1202.5855#page=5)
 a vertex leaves a regular component. When another vertex completes
@@ -81,7 +81,7 @@ fixed persistence and closure at releases, and a fifth contact
 would make $v$ release. If $v$ saw $x$, it sees $w$ by the reverse
 trial. Thus each edge from $v$ to $B$ costs a place formerly used
 by an edge from $v$ to $H-A$ or to $*$. This is
-`Domain.local_bound`. No assumption is made about which vertices
+`Domain.guard_bound`. No assumption is made about which vertices
 of $H-A$ are still here.
 
 If $w$ is absent, $K$ needs four edges between $S$ and $B$.
