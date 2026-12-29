@@ -22,19 +22,19 @@ def Pick (G : SimpleGraph V) [DecidableRel G.Adj] (H D R : Finset V) :=
   ∃ B ⊆ D, TwoConnOn G B ∧ ∃ i ∈ inside G D B, ∃ j ∈ inside G D B,
     R = diff (anchors G H i) (anchors G H j)
 
-theorem mixed_plans (ls : L ⊆ lo G S) (cap : ∀ x ∈ S, degIn G S x ≤ 5)
-    (cl : Cluster G (S \ L)) (col : ColOn G (S \ L) 4)
+abbrev Planned (G : SimpleGraph V) [DecidableRel G.Adj] (S L : Finset V) :=
+  {d : Row G L // Plan G (S \ L) d.val}
+
+omit [Fintype V] in
+theorem extend_picks (ls : L ⊆ lo G S)
+    (cl : Cluster G (S \ L))
     (R : Rest G S L → Finset V)
     (pick : ∀ d, Pick G (S \ L) d.val.val (R d))
-    (isol : Isolate (box G (S \ L)) R) : ColOn G S 4 := by
+    (U : Planned G S L → Finset V) (h : ∀ t, Demand G S L t.val.val (U t))
+    (c : V → Ink) (proper : Proper (S \ L) (box G (S \ L)) c)
+    (odd : ∀ t, OddAt (U t) c) (more : ∀ j, OddAt (R j) c) : ColOn G S 4 := by
   classical
-  let T := {d : Row G L // Plan G (S \ L) d.val}
-  choose U h using (fun t : T => plan_demand ls t.val.property t.property)
-  have load := four_requests (ls.trans low_sub) cap (r := fun t : T => t.val)
-    Subtype.val_injective U (fun t => (h t).1) (fun t => (h t).2.2.1)
-  obtain ⟨c,proper,odd,more⟩ := mixed (ready col)
-    (U := U) (fun t => (h t).1.trans (filter_subset ..)) (fun t => (h t).2.1)
-    (fun t => (h t).2.2.1) (fun i => (load i).trans (by decide)) isol
+  let T := Planned G S L
   have valid (x) (a : x ∈ S \ L) (y) (p : y ∈ S \ L) (e : G.Adj x y) :
       num c x ≠ num c y := fun eq =>
     proper _ a _ p (box_of_adj cl a p e) e.ne (code.injective (Fin.ext eq))
@@ -53,6 +53,21 @@ theorem mixed_plans (ls : L ⊆ lo G S) (cap : ∀ x ∈ S, degIn G S x ≤ 5)
     exact cancel_pair ((k i a).1.trans (k j b).1.symm) (k i a).2 (k j b).2 u
   obtain ⟨f,hf,v⟩ := glue (fun x _ => mem_range.mpr (code (c x)).isLt) valid finish
   exact ⟨f,fun x a => mem_range.mp (hf _ a),v⟩
+
+theorem mixed_plans (ls : L ⊆ lo G S) (cap : ∀ x ∈ S, degIn G S x ≤ 5)
+    (cl : Cluster G (S \ L)) (col : ColOn G (S \ L) 4)
+    (R : Rest G S L → Finset V)
+    (pick : ∀ d, Pick G (S \ L) d.val.val (R d))
+    (isol : Isolate (box G (S \ L)) R) : ColOn G S 4 := by
+  classical
+  let T := {d : Row G L // Plan G (S \ L) d.val}
+  choose U h using (fun t : T => plan_demand ls t.val.property t.property)
+  have load := four_requests (ls.trans low_sub) cap (r := fun t : T => t.val)
+    Subtype.val_injective U (fun t => (h t).1) (fun t => (h t).2.2.1)
+  obtain ⟨c,proper,odd,more⟩ := mixed (ready col)
+    (U := U) (fun t => (h t).1.trans (filter_subset ..)) (fun t => (h t).2.1)
+    (fun t => (h t).2.2.1) (fun i => (load i).trans (by decide)) isol
+  exact extend_picks ls cl R pick U h c proper odd more
 
 def Resists (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) :=
   ∀ R : Rest G S (lo G S) → Finset V,

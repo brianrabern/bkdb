@@ -1,4 +1,4 @@
-import PaletteBalance
+import Singletons
 import Columns
 import Patterns
 import TwoArrowsLimit
@@ -36,7 +36,14 @@ run_cmd do
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
   let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
-  for root in [``ThreeEdges.Rotate.thin, ``ThreeEdges.Rotate.odd_colouring,
+  for root in [``ThreeEdges.Rotate.efficient, ``ThreeEdges.Rotate.contact_budget, ``ThreeEdges.Rotate.extend_picks,
+      ``ThreeEdges.Rotate.room, ``ThreeEdges.Rotate.pressure, ``ThreeEdges.Rotate.rigid,
+      ``ThreeEdges.Rotate.local_bound, ``ThreeEdges.Rotate.Hard.witness, ``ThreeEdges.Rotate.concentration,
+      ``ThreeEdges.Rotate.many_singles, ``ThreeEdges.Rotate.book_of_concentration, ``ThreeEdges.Rotate.reset_four,
+      ``ThreeEdges.Rotate.balanced, ``ThreeEdges.Rotate.automatic, ``ThreeEdges.Rotate.two_uses,
+      ``ThreeEdges.Rotate.balanced_rows, ``ThreeEdges.Rotate.six_entries, ``ThreeEdges.Rotate.size_pick,
+      ``ThreeEdges.Rotate.no_majority, ``ThreeEdges.Rotate.majority, ``ThreeEdges.Rotate.book_of_majority,
+      ``ThreeEdges.Rotate.thin, ``ThreeEdges.Rotate.odd_colouring,
       ``ThreeEdges.Rotate.four_requests, ``ThreeEdges.Rotate.colour, ``ThreeEdges.Rotate.common,
       ``ThreeEdges.Rotate.cancel_pair, ``ThreeEdges.Rotate.two_pairs, ``ThreeEdges.Rotate.plan_demand,
       ``ThreeEdges.Rotate.colour_plans, ``ThreeEdges.Rotate.missing_plan, ``ThreeEdges.Rotate.Full.pin_one,

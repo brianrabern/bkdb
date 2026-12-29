@@ -1,6 +1,6 @@
 # Rotate the differences, then translate the colours
 
-[The colouring theorem](PaletteBalance.lean) · [The previous Hall test](HALL_CORE.md) · [Where BK still uses density](BALANCE.md)
+[More singles than triples](SINGLETONS.md) · [The colouring theorem](PaletteBalance.lean) · [The previous Hall test](HALL_CORE.md) · [Where BK still uses density](BALANCE.md)
 
 In the cut problem, the lows have degree four and the highs degree
 five. High components are cliques. Write down the high neighbours of

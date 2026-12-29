@@ -36,16 +36,14 @@ theorem box_of_adj (cl : Cluster G H) {x y} (a : x ∈ H) (k : y ∈ H) (e : G.A
 
 variable [Fintype V]
 
-theorem four_requests (ls : L ⊆ S) (cap : ∀ x ∈ S, degIn G S x ≤ 5)
+theorem contact_budget (ls : L ⊆ S) (cap : ∀ x ∈ S, degIn G S x ≤ 5)
     {J : Type} [Fintype J] {r : J → Row G L} (inj : Function.Injective r)
     (U : J → Finset V) (sub : ∀ t, U t ⊆ ports G (S \ L) (r t).val)
-    (pairs : ∀ t i, touches (box G (S \ L)) U i t →
-      (slice (box G (S \ L)) (U t) i).card = 2)
-    (i : Finset V) : (univ.filter (touches (box G (S \ L)) U i)).card ≤ 4 := by
+    (i : Finset V) : ∑ t, (slice (box G (S \ L)) (U t) i).card ≤ 9 := by
   classical
   let H := S \ L
   let b := box G H
-  let A := univ.filter (touches b U i)
+  let A : Finset J := univ
   let K := slice b H i
   have cl : CliqueOn G K := fun x a y k =>
     adj_of_box ((mem_filter.mp a).2.trans (mem_filter.mp k).2.symm)
@@ -57,15 +55,14 @@ theorem four_requests (ls : L ⊆ S) (cap : ∀ x ∈ S, degIn G S x ≤ 5)
     rw [union_sdiff_of_subset ls] at e
     have d := degIn_mono (G := G) (show K ⊆ S \ L from filter_subset ..) x
     omega
-  have count (t) (h : t ∈ A) : 2 ≤ ∑ x ∈ K, degIn G (r t).val x := by
+  have count (t) (_h : t ∈ A) : (slice b (U t) i).card ≤ ∑ x ∈ K, degIn G (r t).val x := by
     let B := slice b (U t) i
     have inc : B ⊆ K := fun _ a => mem_filter.mpr
       ⟨(mem_filter.mp (sub _ (mem_filter.mp a).1)).1,(mem_filter.mp a).2⟩
     have pos (x) (a : x ∈ B) : 1 ≤ degIn G (r t).val x :=
       (mem_filter.mp (sub _ (mem_filter.mp a).1)).2
     have q := (sum_le_sum pos).trans (sum_le_sum_of_subset inc)
-    have size : B.card = 2 := pairs _ _ (mem_filter.mp h).2
-    simpa [size] using q
+    simpa using q
   have total (x) (a : x ∈ K) : ∑ t ∈ A, degIn G (r t).val x ≤ 6 - K.card :=
     calc
       _ = ∑ t ∈ A.image r, degIn G t.val x := (sum_image inj.injOn).symm
@@ -73,12 +70,37 @@ theorem four_requests (ls : L ⊆ S) (cap : ∀ x ∈ S, degIn G S x ≤ 5)
   have m := sum_le_sum count
   rw [sum_comm] at m
   have k := m.trans (sum_le_sum total)
-  rw [sum_const,sum_const,smul_eq_mul,smul_eq_mul] at k
+  rw [sum_const,smul_eq_mul] at k
   have bound : K.card * (6 - K.card) ≤ 9 := by
     by_cases h : K.card ≤ 6
     · interval_cases K.card <;> decide
     rw [Nat.sub_eq_zero_of_le (by omega),mul_zero];decide
-  change A.card ≤ 4
+  exact k.trans bound
+
+omit [Fintype V] in
+theorem pair_cost {J : Type} [Fintype J] {b : V → Finset V}
+    {U : J → Finset V} (pairs : ∀ t i, touches b U i t → (slice b (U t) i).card = 2)
+    (i : Finset V) :
+    ∑ t, (slice b (U t) i).card = 2 * (univ.filter (touches b U i)).card := by
+  classical
+  rw [card_filter,mul_sum]
+  apply sum_congr rfl
+  intro t _
+  split
+  next h => simpa using pairs t i h
+  next h =>
+    have e : slice b (U t) i = ∅ := eq_empty_of_forall_notMem fun x hx =>
+      h (mem_image.mpr ⟨x,(mem_filter.mp hx).1,(mem_filter.mp hx).2⟩)
+    simp [e]
+
+theorem four_requests (ls : L ⊆ S) (cap : ∀ x ∈ S, degIn G S x ≤ 5)
+    {J : Type} [Fintype J] {r : J → Row G L} (inj : Function.Injective r)
+    (U : J → Finset V) (sub : ∀ t, U t ⊆ ports G (S \ L) (r t).val)
+    (pairs : ∀ t i, touches (box G (S \ L)) U i t →
+      (slice (box G (S \ L)) (U t) i).card = 2)
+    (i : Finset V) : (univ.filter (touches (box G (S \ L)) U i)).card ≤ 4 := by
+  have cost := contact_budget ls cap inj U sub i
+  rw [pair_cost pairs] at cost
   omega
 
 noncomputable def code : Ink ≃ Fin 4 := Fintype.equivOfCardEq (by decide)

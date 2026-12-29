@@ -66,11 +66,10 @@ theorem unique_turn {A : Finset V} (sub : A ⊆ H) {i : I} (pair : (slice b A i)
 
 variable [Fintype V] [Fintype T]
 
-theorem thin (start : ∃ c, Proper H b c) (sub : ∀ t, U t ⊆ H)
+theorem thin_cost (start : ∃ c, Proper H b c) (sub : ∀ t, U t ⊆ H)
     (pairs : ∀ t i, touches b U i t → (slice b (U t) i).card = 2)
-    (load : ∀ i, (univ.filter (touches b U i)).card ≤ 5) :
-    ∃ c, Proper H b c ∧ ∀ i, ((univ.filter (touches b U i)).filter
-      fun t => ∑ x ∈ U t, c x = 0).card ≤ 1 := by
+    : ∃ c, Proper H b c ∧ ∀ i, 3 * ((univ.filter (touches b U i)).filter
+      fun t => ∑ x ∈ U t, c x = 0).card ≤ (univ.filter (touches b U i)).card := by
   classical
   let score := fun (c : V → Ink) (t : T) => if ∑ x ∈ U t, c x = 0 then 1 else 0
   obtain ⟨g,good⟩ := start
@@ -105,9 +104,7 @@ theorem thin (start : ∃ c, Proper H b c) (sub : ∀ t, U t ⊆ H)
   have l := r.trans (sum_le_sum count)
   rw [sum_const,smul_eq_mul,mul_one] at l
   rw [card_filter]
-  change ∑ t ∈ A, score c t ≤ 1
-  have : A.card ≤ 5 := load i
-  omega
+  exact l
 
 
 omit [Fintype V] [DecidableEq V] in
@@ -144,16 +141,19 @@ theorem shift_sum {A : Finset V}
 
 /-- At most five requests may use any one part. All requests get an odd
 multiplicity, irrespective of how many parts a single request uses. -/
-theorem odd_colouring (start : ∃ c, Proper H b c) (sub : ∀ t, U t ⊆ H)
+theorem efficient (start : ∃ c, Proper H b c) (sub : ∀ t, U t ⊆ H)
     (pos : ∀ t, (U t).Nonempty)
     (pairs : ∀ t i, touches b U i t → (slice b (U t) i).card = 2)
     (load : ∀ i, (univ.filter (touches b U i)).card ≤ 5) :
-    ∃ c, Proper H b c ∧ (∀ i, ((univ.filter (touches b U i)).filter
-      fun t => ∑ x ∈ U t, c x = 0).card ≤ 1) ∧ ∀ t, OddAt (U t) c := by
+    ∃ c, Proper H b c ∧ (∀ i, 3 * ((univ.filter (touches b U i)).filter
+      fun t => ∑ x ∈ U t, c x = 0).card ≤ (univ.filter (touches b U i)).card) ∧ ∀ t, OddAt (U t) c := by
   classical
-  obtain ⟨c,ok,thin⟩ := thin start sub pairs load
+  obtain ⟨c,ok,cost⟩ := thin_cost start sub pairs
   choose v hv using pos
   let active (i : I) := (univ.filter (touches b U i)).filter fun t => ∑ x ∈ U t, c x = 0
+  have thin (i) : (active i).card ≤ 1 := by
+    have h : 3 * (active i).card ≤ 5 := (cost i).trans (load i)
+    omega
   have localChoice (i) : ∃ a : Ink, ∀ t ∈ active i, ∀ x ∈ U t, b x = i →
       (c x + a = 0 ↔ x = v t) := by
     rcases (active i).eq_empty_or_nonempty with e|⟨t,m⟩
@@ -182,7 +182,7 @@ theorem odd_colouring (start : ∃ c, Proper H b c) (sub : ∀ t, U t ⊆ H)
     exact ok _ a _ k e n (add_right_cancel eq)
   · intro i
     simp only [f,shift_sum (pairs _) c s]
-    exact thin i
+    exact cost i
   intro t
   by_cases z : ∑ x ∈ U t, c x = 0
   · have hit (x) (a : x ∈ U t) : f x = 0 ↔ x = v t :=
@@ -193,5 +193,22 @@ theorem odd_colouring (start : ∃ c, Proper H b c) (sub : ∀ t, U t ⊆ H)
         (hit _ (mem_filter.mp a).1).mp (mem_filter.mp a).2⟩
     exact ⟨0,by rw [e,card_singleton];simp⟩
   exact odd_of_sum (fun e => z ((shift_sum (pairs t) c s).symm.trans e))
+
+theorem thin (start : ∃ c, Proper H b c) (sub : ∀ t, U t ⊆ H)
+    (pairs : ∀ t i, touches b U i t → (slice b (U t) i).card = 2)
+    (load : ∀ i, (univ.filter (touches b U i)).card ≤ 5) :
+    ∃ c, Proper H b c ∧ ∀ i, ((univ.filter (touches b U i)).filter
+      fun t => ∑ x ∈ U t, c x = 0).card ≤ 1 := by
+  obtain ⟨c,h,k⟩ := thin_cost start sub pairs
+  exact ⟨c,h,fun i => by have := (k i).trans (load i); omega⟩
+
+theorem odd_colouring (start : ∃ c, Proper H b c) (sub : ∀ t, U t ⊆ H)
+    (pos : ∀ t, (U t).Nonempty)
+    (pairs : ∀ t i, touches b U i t → (slice b (U t) i).card = 2)
+    (load : ∀ i, (univ.filter (touches b U i)).card ≤ 5) :
+    ∃ c, Proper H b c ∧ (∀ i, ((univ.filter (touches b U i)).filter
+      fun t => ∑ x ∈ U t, c x = 0).card ≤ 1) ∧ ∀ t, OddAt (U t) c := by
+  obtain ⟨c,h,k,o⟩ := efficient start sub pos pairs load
+  exact ⟨c,h,fun i => by have := (k i).trans (load i); omega,o⟩
 
 end ThreeEdges.Rotate
