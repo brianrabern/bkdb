@@ -19,7 +19,8 @@ modules=(ThreeEdges TwoExits Return Walk Exchanges Count BookEndgame Book HoldSe
          TrianglePalette HighFork LocalGeometry TwinColour TwinWings IsolatedHigh
          SplitBridge BlockedTip NineOnly NineExposure OpenNine NineSeat NineLarge NineSix
          NoBridgeAfter NineEscape NineMinimum NineShift NinePair NineEndgame
-         NineSpin NineTags NineBody NineCount NineAvoid NinePalette NineFan BookProof BookAudit CutBalance)
+         NineSpin NineTags NineBody NineCount NineAvoid NinePalette NineFan BookProof BookAudit CutBalance
+         FourForest FourOffers RepairFive FourBrooks LowFours Excess)
 # Book oleans come first on LEAN_PATH. Shadowing a core dependency can
 # cause a cycle even when the book modules themselves are ordered.
 for module in "${modules[@]}"; do
@@ -29,7 +30,8 @@ for module in "${modules[@]}"; do
     fi
 done
 lake build FourCut CutContraction NoBridge ForcedEdge CriticalDensity Reverse.Minimum Hitting Partition.FilledState Partition.Exit NoSecondFive LargeFive HighSquares \
-    Partition.FreeOption Partition.WingRows BlockedThirteen SplitHighs PairDegrees ThreeTipsGroups DirectParent
+    Partition.FreeOption Partition.WingRows BlockedThirteen SplitHighs PairDegrees ThreeTipsGroups DirectParent \
+    LowComponents Partition.Sparse Slots.Assignment TriangleCut DensityTriangle DensityFour
 # Compare only after the standalone audit. Neither proof imports CompareAudit.
 if [[ "${1:-}" == "--compare" ]]; then
     lake build AllDegrees

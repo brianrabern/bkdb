@@ -1,3 +1,4 @@
+import Excess
 import BookAudit
 import CutBalance
 import DeletionCut
@@ -27,7 +28,11 @@ run_cmd do
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
   let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
-  for root in [``ThreeEdges.LowCuts.weighted, ``ThreeEdges.LowCuts.mixed, ``ThreeEdges.LowCuts.tight,
+  for root in [``ThreeEdges.Fours.FourTree.constant, ``ThreeEdges.Fours.choose,
+      ``ThreeEdges.Repair.colour, ``ThreeEdges.Fours.exposed, ``ThreeEdges.Fours.missing,
+      ``ThreeEdges.Fours.covered_tree, ``ThreeEdges.Fours.sparse_at_high,
+      ``ThreeEdges.Fours.excess, ``ThreeEdges.Fours.cover_excess, ``ThreeEdges.Fours.book_of_remainder,
+      ``ThreeEdges.LowCuts.weighted, ``ThreeEdges.LowCuts.mixed, ``ThreeEdges.LowCuts.tight,
       ``ThreeEdges.Cut.critical, ``ThreeEdges.Cut.balance, ``ThreeEdges.Cut.five_across,
       ``ThreeEdges.Cut.book_of_reduced, ``ThreeEdges.book_of_core, ``ThreeEdges.CoreBalance.extend,
       ``BK9.V3.Partition.two_low_cut, ``ThreeEdges.Support.Policy.selection,

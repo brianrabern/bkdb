@@ -32,7 +32,8 @@ can delete low vertices as well as edges. Prove
 Both bounds follow from known critical density results. **The open
 step here is to prove them directly.** What follows proves that these
 two statements suffice for BK. The proof of the reduction uses no
-critical density bound.
+critical density bound. [Counting the lows and removing the low fours](FOURS.md)
+gives two partial bounds and a limitation of the cut method.
 
 ## One low in place of one edge
 
