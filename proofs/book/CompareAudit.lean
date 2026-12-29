@@ -1,5 +1,5 @@
 import BookAudit
-import ExitStar
+import ExitReduction
 import AllDegrees
 
 /-! Compare the two bkdb routes after BookAudit has checked the
@@ -21,14 +21,20 @@ private partial def visit (env : Environment) (n : Name) : StateM NameSet Unit :
 
 run_cmd do
   let env ← getEnv
-  let shared := [``BK9.V3.CriticalOn.density_cut, ``BK9.V3.CriticalOn.density_bound,
-    ``BK9.V3.CriticalOn.non_ore_bound, ``BK9.V3.CriticalOn.ore_iff, ``BK9.V3.Partition.cost]
+  let density := [``BK9.V3.CriticalOn.density_cut, ``BK9.V3.CriticalOn.density_bound,
+    ``BK9.V3.CriticalOn.non_ore_bound, ``BK9.V3.CriticalOn.ore_iff]
+  let shared := density ++ [``BK9.V3.Partition.cost]
   for root in [``ThreeEdges.Support.Policy.Trial.sees, ``ThreeEdges.Support.Policy.Departure.persists,
       ``ThreeEdges.Support.Policy.Departure.high_target,
+      ``ThreeEdges.Support.Policy.Departure.fixed_regions,
+      ``ThreeEdges.Support.Policy.Departure.fixed_targets, ``ThreeEdges.TwoExits.Obstruction.nonOre,
       ``ThreeEdges.Support.Policy.Departure.other_target, ``ThreeEdges.Return.two_cuts] do
     let (_, used) := (visit env root).run {}
-    if used.contains ``BK9.V3.CriticalOn.density_bound then
-      throwError "Unexpected density dependency of {root}"
+    for n in density do
+      if used.contains n then throwError "Unexpected dependency of {root} on {n}"
+    for ax in ← collectAxioms root do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "Unexpected axiom of {root}: {ax}"
     logInfo m!"{root} avoids critical density"
   let first := [``BK9.V3.Partition.joint_exists, ``BK9.V3.Partition.Joint.start_separation,
     ``BK9.V3.Partition.Joint.witness_ore]

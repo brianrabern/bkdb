@@ -45,7 +45,7 @@ variable (d : P.Departure G r K s b x w J W)
     (va : v ∈ W.erase x) (rv : Release G (s b) v)
     (zt : z ∈ t b) (vz : G.Adj v z) (out : z ∉ insert w (W.erase x))
 omit m sel in
-private theorem return_path (d : P.Departure G r K s b x w J W)
+theorem return_path (d : P.Departure G r K s b x w J W)
     (next : (P.chosen G r).current K (exchange s b x w))
     (path : ReflTransGen (P.MoveAvoiding G r K b (W.erase x)) (exchange s b x w) t) :
     ReflTransGen (P.Move G r K b) s t := by

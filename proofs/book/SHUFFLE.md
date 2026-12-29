@@ -160,6 +160,92 @@ four neighbors in $W$.
 These are separate lemmas about an actual walk. The unconditional
 proof still uses only the lower bound on the number of sources.
 
+### Two distinct fixed targets
+
+Suppose the only exits are $uz$ and $vt$, with distinct fixed
+targets $z,t\in B$. Here is what [the first-return argument](ExitReduction.lean)
+gives without critical density.
+
+* Either $B$ is a four-clique of fixed vertices, $w$ sees two of
+  them, and **the same witness already existed immediately after
+  the departure**,
+* or there is a **strictly smaller counterexample to Conjecture 12.1**
+  with a low vertex whose four neighbors are all low.
+
+To see this, first take a stationary release $y$ next to $x$.
+It stays next to $w$. If a neighbor of $w$ in $B$ released, it
+would see $y$ by transitivity on releases. The unchanged star of
+$y$ puts that neighbor in the original part. Fixed sets are constant
+in the sink, so it released there too. It would then see $x$ and
+belong to $W-x$, a contradiction. Thus every vertex of $B$ that
+meets the other side of the cut is fixed, hence low in $K$ and of
+degree at most three in $K[B]$.
+
+**Four colors.** In every 4-coloring of $B$, four particular vertices
+use all four colors. If $w$ has two neighbors in $B$, take those two
+and both targets by the four-cut lemma. Otherwise take the three
+neighbors and **either** target. Indeed any missing color on the
+three neighbors can be given to $w$, and the four-cut on the other
+side forces $w,z,t$ to agree. See [FixedBoundary](FixedBoundary.lean).
+
+**Add one vertex.** Join a new vertex to these four and take a
+5-critical subgraph. It contains the new vertex since $B$ alone is
+4-colorable. The vertex and its four neighbors have degree four.
+Any high keeps all five original edges, so the highs still form
+disjoint cliques. The single-contact condition at a high four-clique
+also survives. In the original witness the four highs and their
+common opposite face form an eight-clique, and the new vertex sees
+only lows. See [ForcedCore](ForcedCore.lean).
+
+In an Ore graph of maximum degree five larger than $K_5$ every low
+sees a high. Here is a direct proof. Each tip of the last join
+retains at least three edges from the edge child, so each can take
+at most two edges from the split vertex. They must take two each,
+and both tips become high. Every previous high survives. Now use
+induction in each child, observing that in a five-clique every other
+vertex saw the affected vertex or vertices. This [argument](OreContact.lean)
+needs no restriction on high adjacency.
+
+Thus the new critical graph is non-Ore unless it is $K_5$. In that
+case the four vertices form a clique and have no further neighbors
+in $B$. Anything left over would have at most two edges out in $K$.
+So $B$ is exactly that clique, and the case with three neighbors
+is impossible since the unused target would lie outside the clique.
+All four vertices are fixed throughout. The whole witness therefore
+fits in the part just after $x$ was replaced by $w$.
+See [BoundaryReduction](BoundaryReduction.lean).
+
+**Using both targets.** When $w$ sees three vertices in $B$,
+there are disjoint regions around $z$ and $t$, with no edge between
+them. Neither region meets the three neighbors. Each has at least
+three distinct high neighbors in the common remainder, each sending
+just one edge into that region.
+
+Indeed, keep both critical subgraphs, one for each target. The one
+for $z$ omits $t$, which has at most three available edges. Every
+edge inside $B$ must have both ends together in at least one of the
+two supports. Otherwise color $K$ after deleting this edge. Both
+subgraphs still force $w=z=t$ in color, impossible since the four
+ends in $S$ have four different colors. This proves separation of
+the two omitted sets. A vertex omitted by both would have no edge
+in $B$ and no external contact either.
+
+Cut off the set omitted by the subgraph for $z$. Only $vt$ goes
+out to $S+w$, so three more edges must go to the common part.
+Their ends there already use four places in the subgraph. A terminal
+cannot spare an edge, since it needs all three of its neighbors in
+$B$. Any other end must therefore be high and can pay for just one
+edge. Interchange the targets for the other region. The two sets of
+high neighbors may overlap. See [TwinCores](TwinCores.lean).
+
+**What remains open.** The smaller graph uses an artificial vertex.
+It need not be a witness in any partition, so one cannot iterate
+first return on it. Even a proof of Conjecture 12.1 applied to these
+smaller graphs would still leave the immediate four-clique case in
+this argument. The [dependency audit](CompareAudit.lean) checks the
+two reductions and the non-Ore conclusion separately from the book
+theorem, which still uses density.
+
 ### Why the two cuts alone cannot finish the proof
 
 Here is an example with two non-Ore critical witnesses. It obeys
