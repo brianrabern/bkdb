@@ -174,7 +174,10 @@ vertices fewer than $K$. This completes [the proof](DeletionCut.lean).
 At first return the [witness specialization](MatchingCut.lean)
 requires no information on which ends release. In particular it
 handles the immediate four-clique with two distinct fixed targets.
-The added edge $wu$ need not be an edge of the host. A smaller
+The added edge $wu$ is absent from the host at a return, since $w$
+is high and retains all side edges. The [projection argument](FIXED_SUPPORT.md)
+also rules out repairing both ends simultaneously in the immediate
+case with releasing ends and a colourable old remainder. A smaller
 counterexample to Conjecture 12.1 need not occur as a witness of
 the chosen partition. Thus this descent alone does not exclude
 the return in an arbitrary shuffle. The [audit](CompareAudit.lean)

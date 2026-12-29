@@ -37,6 +37,12 @@ for the two exits. In a least counterexample to Conjecture 12.1,
 deleting any vertex leaves a 3-edge-connected graph. The reduction
 also applies to the immediate four-clique below.
 
+The [projection theorem](FIXED_SUPPORT.md) compares arbitrary positions
+in a sink. The fixed parts of inclusion-minimal witness supports form
+an antichain. In the immediate case even replacing both ends of the
+artificial edge cannot realise the smaller graph while keeping the
+other vertices in place.
+
 ## Two cuts at first return
 
 Work on one side of a sink with no Ore witness. Let $J$ on $W$ be a

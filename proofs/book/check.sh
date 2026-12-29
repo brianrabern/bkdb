@@ -13,6 +13,7 @@ modules=(ThreeEdges TwoExits Return Walk Exchanges Count BookEndgame Book HoldSe
          Pendant Simultaneous BoardWitness LocalShape WitnessBoard
          OreSlack OreWitness FixedBoundary ForcedCore OreContact BoundaryReduction TwinCores ExitReduction
          OreSwitch OreRegions OreThird OreMarks PairCore PairMarks PairReturn MatchingCut DeletionCut
+         FollowRow FixedFour FourReturn RowMatch SinkProjection ArtificialEdge FixedSupport EndpointLift
          TwinTags SingleTip TerminalTip NineReturn OreResidue
          HighPartition MarkRows DirectCensus FourLowEdges MatchingPalette
          TrianglePalette HighFork LocalGeometry TwinColour TwinWings IsolatedHigh
