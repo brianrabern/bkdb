@@ -21,6 +21,11 @@ The condition on the fixed colours matters. This gives a reason
 to study how to recolour the fixed vertices. Counting more edges
 out of the old witness cannot by itself change these lists.
 
+[Recolouring the fixed components](FIXED_REPAIR.md) gives a common
+graph we can recolour arbitrarily before choosing an occupant. With
+the seat empty every such colouring extends over the private parts
+of all the chosen witnesses at once.
+
 ## Put the blanks apart
 
 Work in a sink of the selected one-side shuffle under the minimum

@@ -34,7 +34,8 @@ modules=(ThreeEdges PaletteCut PalettePairs PaletteDeletion PaletteBrooks TwoExi
          SinkDegrees SinkSlices SinkMass SinkCores ShuffleProfile StaticCores ImmediateReturn LocalSix
          TwoRepairs HoleReset HoleFork HoleOverlap PrivateTriple HoleArrangement SinkRepairs
          PaletteMatch PalettePieces PaletteExits BlankCore BlankTrial BlankExits UsableExits
-         RowClosure RowAlternatives BlankSupport BlankPacking BlankDistance BlankRow SinkPalette)
+         RowClosure RowAlternatives BlankSupport BlankPacking BlankDistance BlankRow SinkPalette
+         EdgeRepair PairRepair CommonOutside PrivateRepair PrivateContact JointRepair SharedRepair SharedPairs SharedRow)
 # Book oleans come first on LEAN_PATH. Shadowing a core dependency can
 # cause a cycle even when the book modules themselves are ordered.
 for module in "${modules[@]}"; do

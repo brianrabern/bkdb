@@ -1,3 +1,4 @@
+import SharedRow
 import BlankDistance
 import SinkPalette
 import UsableExits
@@ -54,6 +55,14 @@ run_cmd do
       ``ThreeEdges.Support.Policy.Packed.clear, ``ThreeEdges.Support.Policy.Packed.independent,
       ``ThreeEdges.Support.Policy.Packed.distance, ``ThreeEdges.Support.Policy.Packed.disjoint_rows,
       ``ThreeEdges.Support.Policy.Offer.throughout, ``ThreeEdges.Support.Policy.ShortClique.change,
+      ``ThreeEdges.Palette.stalled, ``ThreeEdges.Palette.Pairing.repair,
+      ``ThreeEdges.Support.Policy.Offer.three, ``ThreeEdges.Support.Policy.Offer.test,
+      ``ThreeEdges.Support.Policy.Offer.Test.degree, ``ThreeEdges.Support.Policy.Offer.Test.separate,
+      ``ThreeEdges.Support.Policy.Offer.Test.contact, ``ThreeEdges.Support.Policy.Offer.Test.one_other,
+      ``ThreeEdges.Support.Policy.Offer.restore, ``ThreeEdges.Support.Policy.Offer.Test.obstruction,
+      ``ThreeEdges.Support.Policy.Offer.restore_shared, ``ThreeEdges.Support.Policy.Offer.Test.with_shared,
+      ``ThreeEdges.Support.Policy.Offer.Between.only, ``ThreeEdges.Support.Policy.Offer.Between.same_pair,
+      ``ThreeEdges.Support.Policy.Offer.Shared.unique, ``ThreeEdges.Support.Policy.Offer.shared_row,
       ``ThreeEdges.Forest.one_veto, ``ThreeEdges.Forest.cover_veto, ``ThreeEdges.Forest.savings,
       ``ThreeEdges.Forest.unique_saving, ``ThreeEdges.Forest.rigid,
       ``ThreeEdges.Forest.solve, ``ThreeEdges.Forest.Budget.fits, ``ThreeEdges.Forest.Budget.colour,

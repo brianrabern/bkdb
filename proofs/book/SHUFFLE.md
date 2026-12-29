@@ -76,6 +76,12 @@ and gives a single Hall obstruction throughout the sink. At a blank
 with an offer the same shortage of colours survives every walk as
 long as the fixed vertices keep their colours.
 
+[Recolouring the fixed components](FIXED_REPAIR.md) separates the
+private parts of the competing witnesses. At most one stationary
+member of the offered row touches private parts for two candidates.
+A single-edge test for Kempe switches applies even after erasing
+all shared releases.
+
 ## Two cuts at first return
 
 Work on one side of a sink with no Ore witness. Let $J$ on $W$ be a
