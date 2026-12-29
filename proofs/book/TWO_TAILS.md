@@ -95,8 +95,9 @@ per component. The arrow proof can make those reservations before
 choosing any colours. It also explains a limitation. A low component
 consisting of a single edge has six exits, enough to buy two tails, but
 each of its rows has **three** entries. The same construction to exclude
-a colour from a row would cost three arrows. The two-bit argument still
-gives information for mixtures of edges and cycles.
+a colour from a row would cost three arrows. [Two tails for a low edge](LOW_EDGE_ARROWS.md)
+shows how to use an identification or a comparison already forced by
+the graph. The two-bit argument also applies to mixtures of edges and cycles.
 
 In [Lean](TwoTails.lean), `Arrows.suppress` is the colouring theorem,
 `no_mixture` and `no_cycles` are the critical consequences, and

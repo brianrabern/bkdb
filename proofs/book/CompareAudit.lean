@@ -1,3 +1,5 @@
+import LowEdgeArrows
+import TwoArrowsLimit
 import TwoTails
 import BitStars
 import BitMixed
@@ -32,7 +34,12 @@ run_cmd do
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
   let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
-  for root in [``ThreeEdges.Arrows.colour, ``ThreeEdges.Arrows.aim, ``ThreeEdges.Arrows.reserve,
+  for root in [``ThreeEdges.Arrows.obstruction, ``ThreeEdges.Arrows.agreements,
+      ``ThreeEdges.Arrows.Trap.permutes, ``ThreeEdges.Arrows.companions, ``ThreeEdges.Arrows.two_survive,
+      ``ThreeEdges.Arrows.square, ``ThreeEdges.Arrows.repeat_all, ``ThreeEdges.Arrows.two_arrows,
+      ``ThreeEdges.Arrows.paired, ``ThreeEdges.Arrows.row_hall, ``ThreeEdges.Arrows.row_load,
+      ``ThreeEdges.Arrows.shortage, ``ThreeEdges.Arrows.book_of_shortage,
+      ``ThreeEdges.Arrows.colour, ``ThreeEdges.Arrows.aim, ``ThreeEdges.Arrows.reserve,
       ``ThreeEdges.Arrows.suppress, ``ThreeEdges.Arrows.no_cycles, ``ThreeEdges.Arrows.no_mixture,
       ``ThreeEdges.Arrows.book_of_remaining,
       ``ThreeEdges.Flow.split, ``ThreeEdges.Bits.allocate, ``ThreeEdges.Bits.ordered,
