@@ -1,6 +1,6 @@
 # Which spare leaves last?
 
-[The two cuts](SHUFFLE.md) · [Watch the mate](ROOTED_CUT.md) · [The exchange rules](PERSISTENCE.md)
+[The two cuts](SHUFFLE.md) · [Watch the mate](ROOTED_CUT.md) · [The exchange rules](PERSISTENCE.md) · [Two exits force four](TWO_NEUTRAL.md)
 
 Suppose we could replace $x$ by either $w$ or $q$. If a return needs
 two edges out of the old witness, can the two returns use the same
@@ -148,12 +148,11 @@ vertices than the returning witness. It is non-Ore by
 [Obstruction.nonOre](BoundaryReduction.lean). See
 [Offer.smaller_of_rival](SharedTarget.lean).
 
-## What remains
+## Can the same two edges serve every replacement?
 
 Two exits outside all the $B_q$ can pay every numerical cut when
-$d=0$. In the tight case with distinct fixed targets, sharing even
-one of them rules out the immediate four, but the smaller critical
-graph from the reduction need not be an actual witness in the sink.
-The argument still needs a way to exclude such a return or to choose
-a departure avoiding it. It also assumes the eligible highs. The
-density-free existence of a suitable departure remains open.
+$d=0$. But if these are the only exits of $W$, we can replay the
+intervening moves with a different spare. At first contact the
+returning support must then contain an actual witness with at least
+four exits, provided $G[W-x]$ is 4-colourable. Otherwise there is
+already such a witness inside $W-x$. See [Two exits force four](TWO_NEUTRAL.md).

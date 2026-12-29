@@ -48,6 +48,10 @@ other vertices in place.
 condition for a return. The mate needs two edge-disjoint routes out
 of the old witness even after the forbidden fixed components are deleted.
 
+When a row offers two replacements, we can [replay the same moves
+with the other spare](TWO_NEUTRAL.md). If the original witness has
+at most two exits, some witness in the same sink has at least four.
+
 ## Two cuts at first return
 
 Work on one side of a sink with no Ore witness. Let $J$ on $W$ be a
