@@ -12,7 +12,7 @@ open scoped Classical
 variable {V : Type} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
     {H : Finset V}
 
-private theorem triples (two : ∀ x ∈ H, degIn G H x = 2)
+theorem triples (two : ∀ x ∈ H, degIn G H x = 2)
     (join : ∀ x ∈ H, ∀ y ∈ H, ∀ z ∈ H, x ≠ y → G.Adj x z → G.Adj y z → G.Adj x y) :
     3 ∣ H.card := by
   classical
@@ -60,7 +60,7 @@ def base (G : SimpleGraph V) (H : Finset V) (p : V → V) : SimpleGraph V where
 
 variable {p f : V → V} {W : Finset V}
 
-private theorem fibres (w : V → ℕ) :
+theorem fibres (w : V → ℕ) :
     ∑ x ∈ W, ∑ i ∈ bucket H p x, w i = ∑ i ∈ liftSet H p W, w i := by
   have eq (x) (h : x ∈ W) :
       bucket H p x = (liftSet H p W).filter fun i => p i = x := by
@@ -81,7 +81,7 @@ def Trap (G : SimpleGraph V) (H : Finset V) (p f : V → V) (W : Finset V) :=
     CliqueOn (extra (base G H p) f) W
 
 
-private theorem base_cost (x : V) :
+theorem base_cost (x : V) :
     degIn (base G H p) W x ≤ ∑ i ∈ bucket H p x, degIn G (liftSet H p W) i := by
   classical
   let N := fun i => (anchors G (liftSet H p W) i).image p

@@ -1,6 +1,6 @@
 # Two tails for a low edge
 
-[The cycle argument](TWO_TAILS.md) · [The colouring lemma](ArrowPairs.lean) · [Low components](LowEdgeArrows.lean) · [The limit of two inequalities](TwoArrowsLimit.lean)
+[When Hall fails](HALL_CORE.md) · [The cycle argument](TWO_TAILS.md) · [The colouring lemma](ArrowPairs.lean) · [Low components](LowEdgeArrows.lean) · [The limit of two inequalities](TwoArrowsLimit.lean)
 
 Let the highs induce disjoint cliques of size at most three. The lows have
 degree four. Write down the high neighbours of each low vertex in a row.

@@ -1,4 +1,5 @@
-import LowEdgeArrows
+import Columns
+import Patterns
 import TwoArrowsLimit
 import TwoTails
 import BitStars
@@ -34,7 +35,14 @@ run_cmd do
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
   let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
-  for root in [``ThreeEdges.Arrows.obstruction, ``ThreeEdges.Arrows.agreements,
+  for root in [``ThreeEdges.Arrows.stars, ``ThreeEdges.Arrows.patterns, ``ThreeEdges.Borrow.columns,
+      ``ThreeEdges.Arrows.free_class, ``ThreeEdges.Borrow.repair, ``ThreeEdges.Borrow.almost,
+      ``ThreeEdges.Borrow.collapse, ``ThreeEdges.Borrow.colour_shared, ``ThreeEdges.Borrow.colour_cover,
+      ``ThreeEdges.Borrow.one_short, ``ThreeEdges.Borrow.two_short, ``ThreeEdges.Borrow.peak_exists,
+      ``ThreeEdges.Borrow.Peak.private_le, ``ThreeEdges.Borrow.Peak.outside, ``ThreeEdges.Borrow.Peak.reserve,
+      ``ThreeEdges.Borrow.Peak.localize, ``ThreeEdges.Borrow.no_group, ``ThreeEdges.Borrow.reselect,
+      ``ThreeEdges.Borrow.exact_cover, ``ThreeEdges.Borrow.patch, ``ThreeEdges.Borrow.shared_shortage,
+      ``ThreeEdges.Arrows.obstruction, ``ThreeEdges.Arrows.agreements,
       ``ThreeEdges.Arrows.Trap.permutes, ``ThreeEdges.Arrows.companions, ``ThreeEdges.Arrows.two_survive,
       ``ThreeEdges.Arrows.square, ``ThreeEdges.Arrows.repeat_all, ``ThreeEdges.Arrows.two_arrows,
       ``ThreeEdges.Arrows.paired, ``ThreeEdges.Arrows.row_hall, ``ThreeEdges.Arrows.row_load,
