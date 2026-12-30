@@ -2,6 +2,8 @@
 
 [Eight-page note](boundary/boundary.pdf) · [Lean theorem](BoundaryCritical.lean) · [Freezing triangles](BoundaryFreeze.lean) · [The density problem](BALANCE.md)
 
+[Repeated contacts](REPEATED_CONTACTS.md) extends this argument using the weights of individual ports. It gives an Ore separation under a local hypothesis.
+
 A linear dependence can survive even in a 4-connected graph in which
 every component can be the sole reason a colouring fails. See page 5 of
 the note. There is a way round this. Choose half of each colour first.

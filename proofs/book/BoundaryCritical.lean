@@ -25,8 +25,8 @@ theorem simple_ports {H : Finset V} (a : SimpleAt G H D) :
   obtain ⟨j,b,f⟩ := degIn_pos_iff.mp v
   exact g.ne (a x h y u (.inr g) i l j b e f).1
 
-theorem cut_ports (crit : CriticalOn G S) (ls : L ⊆ S) (ne : (S \ L).Nonempty)
-    (d : Component G L D) (a : SimpleAt G (S \ L) D) :
+theorem cut_once (crit : CriticalOn G S) (ls : L ⊆ S) (ne : (S \ L).Nonempty)
+    (d : Component G L D) (a : ∀ v ∈ ports G (S \ L) D, Once G (S \ L) D v) :
     4 ≤ (ports G (S \ L) D).card := by
   obtain ⟨x,h⟩ := ne
   have sub : D ⊂ S := ⟨d.sub.trans ls,
@@ -44,7 +44,19 @@ theorem cut_ports (crit : CriticalOn G S) (ls : L ⊆ S) (ne : (S \ L).Nonempty)
   intro p m q n eq
   obtain ⟨i,_,e⟩ := mem_cutEdges.mp m
   obtain ⟨j,_,g⟩ := mem_cutEdges.mp n
-  exact Prod.ext (a _ (out m) _ (out n) (.inl eq) _ i _ j e.symm g.symm).2 eq
+  obtain ⟨v,_,_,u⟩ := a p.2 (mem_filter.mpr ⟨out m,degIn_pos_iff.mpr ⟨_,i,e.symm⟩⟩)
+  have k : p.1 = v := by
+    by_contra d
+    exact u _ i d (mem_anchors.mpr ⟨out m,e⟩)
+  have l : q.1 = v := by
+    by_contra d
+    exact u _ j d (by rw [eq]; exact mem_anchors.mpr ⟨out n,g⟩)
+  exact Prod.ext (k.trans l.symm) eq
+
+theorem cut_ports (crit : CriticalOn G S) (ls : L ⊆ S) (ne : (S \ L).Nonempty)
+    (d : Component G L D) (a : SimpleAt G (S \ L) D) :
+    4 ≤ (ports G (S \ L) D).card := by
+  exact cut_once crit ls ne d fun _ h => once_of_single (simple_ports a h)
 
 variable [Fintype V]
 

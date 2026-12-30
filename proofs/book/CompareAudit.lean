@@ -1,4 +1,4 @@
-import BoundaryCritical
+import BoundaryBlock
 import SharedRow
 import BlankDistance
 import SinkPalette
@@ -46,7 +46,10 @@ run_cmd do
     ``BK9.V3.CriticalOn.non_ore_bound]
   let density := ``BK9.V3.CriticalOn.ore_iff :: bounds
   let shared := bounds ++ [``BK9.V3.Partition.cost, ``BK9.V3.Partition.two_low_cut]
-  for root in [``ThreeEdges.Boundary.four_singles, ``ThreeEdges.Boundary.repeat_clique, ``ThreeEdges.Boundary.six,
+  for root in [``ThreeEdges.Boundary.signal_colour, ``ThreeEdges.Boundary.collision,
+      ``ThreeEdges.Boundary.ore_separation, ``ThreeEdges.Boundary.odd_or_split,
+      ``ThreeEdges.Boundary.odd_contact, ``ThreeEdges.Boundary.block_collision,
+      ``ThreeEdges.Boundary.four_singles, ``ThreeEdges.Boundary.repeat_clique, ``ThreeEdges.Boundary.six,
       ``ThreeEdges.Palette.brooks, ``ThreeEdges.Palette.degree_product,
       ``ThreeEdges.Support.Policy.best_paint, ``ThreeEdges.Support.Policy.BestPaint.locate,
       ``ThreeEdges.Support.Policy.BestPaint.release, ``ThreeEdges.Support.Policy.Offer.all_pairs,

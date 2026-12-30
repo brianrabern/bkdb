@@ -37,7 +37,9 @@ modules=(ThreeEdges PaletteCut PalettePairs PaletteDeletion PaletteBrooks TwoExi
          RowClosure RowAlternatives BlankSupport BlankPacking BlankDistance BlankRow SinkPalette
          EdgeRepair PairRepair CommonOutside PrivateRepair PrivateContact JointRepair SharedRepair SharedPairs SharedRow
          BoundaryLists BoundaryBinary BoundaryContact BoundarySwitch BoundaryPack BoundaryForest
-         BoundaryCells BoundaryTurn BoundaryFreeze BoundaryFour BoundaryCritical)
+         BoundaryCells BoundaryTurn BoundaryFreeze BoundaryFour BoundaryCritical
+         BoundaryWeight BoundarySignal BoundaryTriples BoundaryPrivate BoundaryMinimal
+         BoundaryExtend BoundarySeparation BoundaryPath BoundaryOdd BoundaryBlock)
 # Book oleans come first on LEAN_PATH. Shadowing a core dependency can
 # cause a cycle even when the book modules themselves are ordered.
 for module in "${modules[@]}"; do
