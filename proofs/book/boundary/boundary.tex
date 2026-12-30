@@ -1,0 +1,460 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{183E53}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{navy}{\textsc{Graph colouring}}}
+\fancyhead[R]{\small\textcolor{navy}{\textsc{Research note}}}
+\fancyfoot[C]{\thepage}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\heading}[1]{\par\medskip\noindent{\color{navy}\large\bfseries #1}\par\smallskip}
+\newcommand{\titleline}[1]{\noindent{\color{navy}\LARGE\bfseries #1}\par\medskip}
+\setlength\parindent{1.2em}
+\setlength\parskip{2.4pt}
+\raggedbottom
+\begin{document}
+\titleline{What does a boundary force?}
+\noindent
+Suppose several parts of a graph have been coloured separately. We can still
+rename the colours in each part. How many demands can we meet at once?
+
+Take a low edge $xy$ in a graph of maximum degree five. Here low means
+degree four. Colour the rest with four colours. If the colouring cannot be
+extended, the three other neighbours of $x$ and the three of $y$ must
+show the same three distinct colours. In particular, for \emph{each} colour
+the two triples contain it equally often. We would like to break one such
+equality for every edge that needs our attention, all at once.
+
+\heading{A simultaneous permutation theorem}
+Let $q$ be a power of a prime $p$. In each of $b$ boxes put $q$ places.
+We will put the $q$ colours in each box in some order. Write $X_{jst}$
+for the indicator that place $s$ in box $j$ has colour $t$.
+All coefficients below are in $\F_p$.
+A demand $i$ asks that for \emph{some} colour $t$,
+\[
+                 \sum_{j,s} a_{ijs} X_{jst}\ne c_{it}.
+\]
+Different demands may use different colours. Replace each coefficient row
+by its differences from the last place in each box,
+\[
+            A_{i,(j,s)}=a_{ijs}-a_{ijq}\qquad (s<q).
+\]
+Subtracting a constant throughout a box just shifts the right side, since
+each colour occurs once.
+\begin{theorem}
+If the rows of $A$ are independent, the demands can all be met,
+whatever the right sides.
+\end{theorem}
+The proof on the next page uses one determinant. It permits the same
+place to occur in arbitrarily many demands. The boxes can be cliques,
+or whole properly coloured pieces with a place for each colour class,
+including empty classes.
+
+\heading{Why this might help with the shuffle}
+In Conjecture 12.1 of Rabern and Vlessis, \emph{A partition proof of the
+Borodin--Kostochka conjecture}, the vertices of degree five induce disjoint cliques.
+Use a box for each clique, leaving spare places empty. A component of the
+remaining graph needs only \emph{one} equation that every failure satisfies.
+Page 3 gives the equations. Independence would colour the graph at once,
+with no count of its edges. Page 4 tests forced pairs. Page 5 shows why a dependence cannot
+by itself give the desired separation. Page 6 gives an application
+with arbitrarily many high triangles and both low edges and low triangles.
+
+In the partition proof, adjacent highs in a critical witness have the same
+opposite four. That is where the cliques come from. A four of highs
+and its opposite four make an eight, so no outsider meets the high four
+twice. The remaining question is whether every such witness must be
+built from five-cliques by Ore compositions.
+
+Pages 7 and 8 give a different answer when the equations are dependent.
+That result is formalised in Lean. The determinant argument is on paper.
+The density-free step for Borodin--Kostochka remains open.
+\newpage
+\titleline{Why a determinant suffices}
+\noindent
+Put $r=q-1$. Extend the independent rows to a square invertible matrix
+$A$ of order $br$ by adding arbitrary demands with those difference rows.
+Discard the last place of each box after adjusting the constants.
+Use only colours $1,\ldots,r$ as tests. For each row introduce an
+independent vector $z_i$ of $r$ indeterminates. Form the polynomial
+\[
+ P=\sum_{\pi_1,\ldots,\pi_b}\left(\prod_j\mathrm{sgn}(\pi_j)\right)
+ \prod_i\left[\sum_{t=1}^r z_{it}
+ \left(\sum_{1\le j\le b}\sum_{s=1}^r A_{i,(j,s)}[\pi_j(s)=t]-c'_{it}\right)\right],
+\]
+Here $c'_{it}=c_{it}-\sum_j a_{ijq}$ on the original rows.
+If every choice of permutations fails, each summand is zero.
+
+A box used by fewer than $r$ factors cancels. Swap the colours in two
+unused places. Hence each box is used exactly $r$ times, with distinct
+places, and no constant is used. In that box the last place must carry
+colour $q$. Summing over the others takes a determinant. For an ordered
+partition $I_1,\ldots,I_b$ of the rows into $r$-sets, use increasing
+order within each set. Write $A_j$ for the columns of box $j$ and $Z$
+for the matrix with rows $z_i$. The expansion is
+\[
+          P=\sum_{(I_j)}\prod_j\det A_j[I_j]\,\det Z[I_j].
+\]
+Indeed assigning rows to places contributes the signs from reordering
+the rows of $Z[I_j]$, giving the first determinant.
+
+\heading{Where the prime power enters}
+On products $\prod_j\det Z[I_j]$ there is a linear functional taking
+the value $\mathrm{sgn}(I_1\cdots I_b)$, the sign of the concatenation.
+Here is a proof so that the possible cancellations are explicit.
+
+Write the row numbers down columns of height $r$, sorting each column
+with its sign. If two successive columns $a,b$ have $a_t>b_t$, shuffle
+the bottom $r-t+1$ entries of $a$ with the top $t$ of $b$, preserving
+the original order in each of the two new sublists. The signed sum over all choices
+is zero. It is alternating in $r+1$ vectors in dimension $r$ (with equal
+vectors the terms cancel in pairs or a determinant vanishes).
+The proposed signs also satisfy this relation since each term gives
+the same signed value and $\binom{q}{t}=0$ in $\F_p$ by
+$(1+x)^q=1+x^q$.
+
+Solve for the original product. Every other term becomes lexicographically
+smaller after sorting its columns, since all the selected entries of $b$
+are smaller than all the selected entries of $a$. This stops at arrays
+increasing along rows as well. Their products are independent. In row-major
+lexicographic variable order the leading terms are diagonal products,
+which recover the entries of each sorted horizontal row. This proves
+the functional is well defined. Applying it gives $\det A\ne0$ by Laplace
+expansion. Thus $P\ne0$, proving the theorem. \hfill$\square$
+\newpage
+\titleline{Reading the equations from the graph}
+\noindent
+Fix a proper $q$-colouring on part of a graph. Let $D$ be a connected
+component left to colour, all of whose vertices have degree at most $q$
+in the whole graph. Remove from each list the colours seen outside $D$.
+Every list has size at least the internal degree. If any list has a spare
+colour, colour towards that vertex along a spanning tree, children first.
+So failure requires full degree and distinct outside colours at every vertex.
+
+\heading{One equation per component suffices}
+Assume failure. For each colour, the vertices still listing it are a
+disjoint union of blocks of $D$, counting a bridge as a block.
+Indeed, at a cut vertex split the graph into two sides meeting there.
+On each side, keep at the cut vertex just the colours which cannot
+extend over that side. Their number is at most its degree on that side
+by the same greedy argument with this list. These two lists cover
+the original list, so equality holds and they partition it. Recurse.
+In a block the lists must coincide. Otherwise give one endpoint of an
+edge a colour missing at the other and colour the connected remainder
+towards the other endpoint. A lone vertex has empty list in failure.
+
+Consequently, for any weights $w_v$ summing to zero on every block,
+failure implies, for every colour $t$,
+\[
+       \sum_{v\in D}w_v\sum_{u\in N(v)\setminus D}
+                [\mathrm{colour}(u)=t]=\sum_{v\in D}w_v .
+\]
+For a tree take alternating signs. On a triangle take the difference
+of two vertices. These are exact integer equations for integer weights
+with zero block sums. We may also work directly in the field.
+
+If the coloured part is a disjoint union of precoloured pieces,
+use their independent colour permutations. Each equation has exactly
+the form on page 1. If one can choose one independent row per component
+after taking box differences, the theorem gives a colouring. The
+greedy and block arguments apply for every $q$.
+
+\heading{Two familiar boundary arguments}
+In a minimal obstruction at maximum degree $q\ge3$, no cut vertex is
+possible by renaming colours. At a separating pair the two sides
+would have to demand opposite answers to the question whether the
+pair agrees. On the equality side each terminal needs $q-1$ neighbours
+there, since otherwise it can change colour. On the inequality side
+the two terminals together need at least $q$ incidences, or a common
+colour is free. This exceeds the budget $2q$. Now take an induced path
+of length two if the graph is not complete. Colour its ends alike.
+The connected remainder extends by the spare colour at the middle.
+This gives Brooks' theorem.
+
+With two extra incidences, equality is possible at $q=4$. Adding the
+edge on the equality side and identifying the pair on the inequality
+side give two uncolourable graphs. Reversing these operations is the
+Ore construction. This argument uses the exact two-terminal alternatives,
+independently of the rank criterion.
+\newpage
+\titleline{When can every colouring force a pair?}
+\noindent
+Here is a sharper test in four colours. It lets us ask a question about
+\emph{all} the colourings that meet independent demands. In an application
+we might have found independent rows for all but one low component.
+
+Let $W$ be the span of the difference rows over $\F_2$. Each box contributes
+a three-dimensional space, conveniently written
+$V=\F_2^4/\langle(1,1,1,1)\rangle$. Its seven nonzero elements are the
+four single places and the three partitions into pairs. For places $u,v$
+in different boxes $B,C$, put
+\[
+              U=W\cap(V_B\oplus V_C).
+\]
+Thus we count only combinations which vanish outside these two boxes.
+Write $e_u,e_v$ for their single-place vectors in the respective summands.
+
+\begin{theorem}
+Suppose $\dim U\le2$. Some successful colouring separates $u,v$.
+If $e_u+e_v\notin W$, some successful colouring also makes them agree.
+The dimension bound for separation is sharp.
+\end{theorem}
+\begin{proof}
+Match the places in $B$ bijectively to those in $C$ and give matched
+places the same colour. This merges the boxes. The new rows are
+independent unless some nonzero $(a,b)\in U$ has $a$ matched to $b$,
+since merging adds the two coefficient vectors after alignment.
+Whenever independence survives, page 1 gives a successful colouring.
+
+Of the 18 separating matchings a singleton match forbids at most six.
+A match of pair partitions forbids six too (eight in all, two taking
+$u$ to $v$). Nothing else forbids any. To cover all 18 we need three
+disjoint exclusions of six. The three vectors sum to zero, so in each
+box either two labels are singletons or none are. In the former case
+the two singleton matches have distinct sources and distinct targets,
+so some separating matching realises both. In the latter case two
+partition matches are likewise compatible. Indeed the 24 matchings act
+on the three partitions in all six ways, four times each, and just
+one of each four takes $u$ to $v$.
+
+For agreement keep only the six matchings taking $u$ to $v$. In each
+box the remaining nonzero labels other than the distinguished singleton
+are indexed by the other three places $a$. They are $e_a$ and $e_u+e_a$
+on the first side, and likewise on the second. Without $(e_u,e_v)$,
+each vector that forbids anything specifies one of the other three
+matches and forbids two choices. Three such restrictions cover all six
+only if they specify a common source or a common destination. Indeed
+two compatible specifications would overlap, and three pairwise
+incompatible cells in a square array share a row or a column.
+On that common side the three vectors sum to $e_a$ or $e_a+e_u$
+in suitable notation, never zero. But the three nonzero vectors of
+a plane sum to zero.
+\end{proof}
+For sharpness require $u$ to differ from each place of $C$ other than
+$v$. The three rows are independent and force agreement. This is
+precisely the equality side of a five-clique with one edge removed.
+Conversely if two contacts in one low vertex's row can agree, the spare
+colour restores its entire component.
+\newpage
+\titleline{A dependence without a separation}
+\noindent
+The following graph tests the missing implication. It has 36 highs of
+degree five in disjoint triangles and 42 lows of degree four. It is
+4-connected. There are no high fours, and no high meets any one low
+component twice. Nevertheless the boundary rows are dependent, even
+before taking differences in the boxes.
+
+\heading{Three layers}
+In each layer take four sets $S_0,\ldots,S_3$ of three highs each.
+Join corresponding highs across the three layers in triangles. Work
+modulo four on the subscripts. Within each layer do the following.
+\begin{itemize}
+\item For each $j$ put in a low edge $x_jy_j$. Join $x_j$ to $S_j$
+and $y_j$ to $S_{j+1}$, completely in each case.
+\item For each opposite pair of sets put in a low triangle. Its
+$k$th vertex sees the $k$th high of both sets, for $1\le k\le3$.
+\end{itemize}
+Every high sees two highs, two low edge ends and one low triangle vertex.
+In a layer each of the four edge equations compares the colour counts
+on $S_j$ and $S_{j+1}$. Their sum is identically zero. All block weights
+on an edge are multiples of the difference, so no choice avoids this
+dependence. The four supports are distinct. The same identity survives
+if some high triangles have their colours fixed in advance.
+
+Yet colour every high in layer $i$ with colour $i$ for $i=1,2,3$.
+Use the other three colours in its low triangles and any two of them on
+its low edges. The rows of counts are now equal everywhere. What rescues
+the colouring is the repetition \emph{within} each triple. An equation
+retains the equality and forgets the distinctness.
+
+\heading{Checking the separation claim}
+The accompanying script verifies connectivity by checking all triples of
+deleted vertices. It also checks that separating any two highs costs at
+least five, allowing each deleted low or deleted edge to cost one. For
+this test split each low into an input and an output joined by a unit
+arc. Replace each original edge by opposite unit arcs from outputs to
+inputs. A cut pays once for every deleted low and for every remaining
+edge crossing the shores. The minimum over all high pairs is five.
+
+\heading{Even private failures are possible}
+Every low component can be the only failure. For a triangle put 1 and 2
+on its two triples, 1 elsewhere in that layer, and use constant layers
+3 and 4. For edge $j$ put $123$ on $S_j,S_{j+1}$ and $111$ on the
+other two triples. In the next two layers use $212,331$ respectively
+on the selected triples and $222,333$ elsewhere. Each vertical triangle
+is proper. All other edges see a repeated colour in some triple. In each
+low triangle some vertex sees a repeat. Thus even these private failures
+together with the cut bounds do not force a separating pair.
+\newpage
+\titleline{A family the theorem colours}
+\noindent
+Here is a use of the determinant in which it is important that the
+demands need not have separate places to themselves.
+
+Take the construction of a layer on page 5 with any even number $m\ge4$
+of triples, cyclically ordered. Opposite triples are $m/2$ apart.
+Allow any positive number of such layers. For now there are no edges
+between highs. In each layer exchange two contacts.
+\begin{itemize}
+\item Take the edge from $x_0$ to the third member of $S_0$.
+\item Take the edge from the third vertex of the low triangle for
+$S_{m-1}$ and its opposite to the third member of $S_{m-1}$.
+\end{itemize}
+Interchange the high endpoints. Finally partition \emph{all} the highs
+arbitrarily into triples and put a triangle on each. In particular
+the original layer colouring need no longer be proper.
+
+\begin{theorem}
+Every graph so obtained is four-colourable.
+\end{theorem}
+\begin{proof}
+Use four places on each high triangle and put the empty place last.
+The difference rows are therefore the original coefficients on the
+highs, whatever the partition. Work over $\F_2$.
+
+For every low edge use the sum of its two endpoint rows. For every
+low triangle use the sum of the rows of its first two vertices. Each
+is a legal choice of weights on page 3. It suffices to check independence
+within a layer since the layers have disjoint coordinates.
+
+Let $u_j$ indicate $S_j$ and let $v_j$ indicate the first two members
+of $S_j$. Write $e_j$ for the third member's unit vector. The rows are
+\[
+ u_j+u_{j+1}+[j=0](e_0+e_{m-1}),\qquad
+ v_j+v_{j+m/2}\quad(0\le j<m/2\text{ for the second family}).
+\]
+Suppose a sum vanishes. Within each triple add its first and third
+coordinates. This kills every $u_j$. The second family gives a vector
+constant on opposite pairs, whereas the correction on $0,m-1$ is not.
+Hence the corrected row is absent. The rows of the second family have
+disjoint nonempty supports after this operation, so all are absent.
+The remaining rows are the edges of a path on the independent $u_j$.
+They are independent as well. Apply the theorem on page 1.
+\end{proof}
+
+There are $3m$ highs and $7m/2$ lows per layer. The proof uses no
+density theorem. The open step for BK is to deal with the dependent
+families in an actual critical witness. Page 5 shows that it matters
+whether \emph{every} colouring of the highs fails somewhere.
+\newpage
+\titleline{What survives a dependence?}
+\noindent
+On page 5, a low edge can see the same three colours at both ends in
+several orders. What does failure tell us if we know just the first
+bit of each colour? Write the four colours as $00,01,10,11$.
+
+\begin{theorem}
+Partition the vertices into $H,L$. Suppose $H$ induces disjoint cliques
+of order at most three. Each vertex of $L$ has degree four. Suppose
+each vertex of $H$ has at most three neighbours in $L$. If for each
+component of $L$ there are at least four cliques of $H$ each sending
+exactly one edge to that component, the graph is four-colourable.
+\end{theorem}
+
+\noindent
+Call a neighbour in $H$ of a component $D$ a \emph{port} of $D$.
+A port is \emph{single} if its clique sends just one edge to $D$.
+Other cliques may send several. Fix the first bits of the ports,
+ignoring edges in $H$ for the moment.
+Call $D$ \emph{live} if some choice of second bits prevents extension
+over $D$. We need two observations.
+\begin{enumerate}
+\item If a port sends just one edge to a live component, changing
+only its first bit makes extension possible for all second bits.
+\item For every such port there is another port such
+that all failures prescribe the same parity of their second bits.
+\end{enumerate}
+
+\heading{Read the block lists one pair of colours at a time}
+In a failure, at each vertex of $D$ the outside colours and incident
+block lists partition the four colours, by page 3. Count the colours
+beginning with zero. The counts for the block lists are forced by
+those at the ports. Indeed the incidence graph of vertices and blocks
+is a tree. Root it at any vertex. A leaf vertex determines the count
+on its parent block, and we continue upwards. If a port with just one
+edge into $D$ changes its first bit, root at its neighbour. All incident
+block counts there stay the same, which proves (1). The same argument
+counting a single colour shows that flipping just one second bit
+at such a port turns failure into success.
+
+Take three failures with the same first bits. Take the majority second
+bit at each port. Do the same in each block list within each first-bit
+pair, keeping an empty or full pair unchanged. The counts are fixed.
+Where the pair is split between two contributions at a vertex their
+second bits are opposite, and majority preserves this. So we still
+have a partition at every vertex. Each block still fails with its list
+since only the names of its colours changed. The whole component fails
+too. Indeed, in an extension each vertex would take a colour from
+one incident block. Some block would have to supply every one of its
+vertices, since the incidence tree has one fewer edge than nodes.
+A lone vertex has empty list.
+
+\heading{What this tells us about critical graphs}
+If the highs are a nonempty union of disjoint triangles in a
+5-critical graph of maximum degree five, some low component has
+at most three single ports. Its edge boundary has size at least four,
+since otherwise we could colour the two shores separately and try
+the four cyclic shifts. Thus one triangle sends it at least two edges.
+The two edges need not by themselves exhibit a separating pair.
+
+\newpage
+\titleline{How to keep the choices apart}
+\noindent
+A majority-closed family is determined by its projections on pairs.
+Indeed a smallest unrealised prescription on at least three coordinates
+is realised by taking the majority of three members, each missing
+a different coordinate of the prescription. Flip the second bit of a
+port sending one edge. Some pair now has an unrealised prescription
+and must contain
+the flipped port. Complementing all second bits preserves failure, so
+the opposite prescription is also missing. This proves (2).
+
+\heading{Fix the first bits}
+Colour $H$ properly with as few live components as possible. Group
+vertices in each clique by first bit. Call each group a switch.
+A paired vertex can change its first bit. If it meets two live
+components, this improves the minimum. With three distinct visits
+both die by (1) and at most one is gained. With only two visits at
+least one dies and none is gained. A vertex with three live visits
+must be the singleton in a triangle, since both opposite colours must
+be used by its neighbours.
+
+We can ensure no two vertices meet the same three live components.
+Call vertices with identical sets of three visits twins. If twins have
+all three visits live, exchange one twin with a neighbour in its triangle.
+Change the twin first, temporarily ignoring propriety. Its three visits
+die. Changing the neighbour can restore at most three visits, so by
+minimality it now has three live visits. Freeze this triangle. The old
+triple cannot be live again while
+the triangle stays fixed, since its old representative is paired.
+
+If the new singleton has a twin, continue at that twin. Otherwise
+restart at any offending twins. Each step is in a fresh triangle.
+Indeed every earlier frozen singleton either has no twin or has a
+paired twin in a frozen triangle, since we continued there. Neither
+can participate. The newest singleton is the only possible exception
+and we continue at its twin. This proves the assertion by finiteness.
+
+\heading{Choose the second bits}
+Flip second bits independently on switches. In a live component each
+single port offers
+a comparison by (2) whose reversal suffices to colour its component.
+Its partner lies in another switch. Count both ends of all such
+offers. Each live component uses at least four switches. A paired
+switch meets at most two live components, a singleton at most three,
+and two switches share at most two.
+
+Partition the switches. A component whose offers are all internal
+to parts meets each part in zero or at least two switches. Charge
+$\lfloor r/2\rfloor$ to a part it meets in $r$ switches, hence at least
+two in all. A part of size $n\ge3$ pays at most $\lfloor3n/2\rfloor
+\le2(n-1)$, a pair at most two and a singleton nothing. Thus the
+number of trapped components is at most the number of identifications.
+By the graphic independent transversal theorem we can choose one
+comparison per component forming a forest (apply the bound to the
+partition into connected components of any subfamily's offers).
+Prescribe the flips along its trees. \hfill$\square$
+\end{document}
