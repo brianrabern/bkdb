@@ -2,6 +2,8 @@
 
 [Separation theorem](BoundarySeparation.lean) · [Odd cycles](BoundaryOdd.lean) · [Previous four-contact argument](BOUNDARY.md) · [What BK needs](BALANCE.md)
 
+[Why a third return is impossible](LINK_CIRCUITS.md) proves an Ore separation when each high meets exactly two low components and no double contact closes an odd path of low bridges.
+
 Consider a 5-critical graph of maximum degree five. Suppose its vertices
 of degree five, the highs, induce a nonempty union of disjoint triangles.
 Call the other vertices lows. A port of a low component $D$ is a high

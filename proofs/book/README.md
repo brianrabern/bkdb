@@ -4,6 +4,8 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[Why a third return is impossible](LINK_CIRCUITS.md) proves an Ore separation when each high meets exactly two low components and no double contact closes an odd path of low bridges.
+
 [Which repeated contacts can cancel?](REPEATED_CONTACTS.md) gives a sufficient condition for an Ore separation when the highs induce triangles. It allows dependent boundary equations.
 
 [What does a boundary force?](BOUNDARY.md) gives a four-colouring theorem for arbitrary connected low components with four single contacts each. [Read the note](boundary/boundary.pdf), especially pages 7–8.
