@@ -187,6 +187,10 @@ and proves [two_highs](ExteriorTwo.lean).
 
 ## What remains
 
+[Put any return last](UNSEEN.md) dispenses with the connected erasure
+for a different bound, counting old exits and disagreements among
+the returns. It also combines offers from different rows.
+
 The argument excludes an undersized exterior, with no bound on the
 order of the graph. It does not produce a connected erasure hitting
 all old exits, or bound the supply of releases in a large exterior

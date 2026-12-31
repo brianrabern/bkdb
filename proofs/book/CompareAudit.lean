@@ -1,4 +1,5 @@
 import ExteriorCapacity
+import UnseenExits
 import AlignmentBrooks
 import SharedRow
 import BlankDistance
@@ -140,6 +141,24 @@ run_cmd do
       ``ThreeEdges.Support.Policy.Offer.StrongExterior.family,
       ``ThreeEdges.Support.Policy.Offer.StrongExterior.capacity,
       ``ThreeEdges.Support.Policy.Offer.Erasure.capacity,
+      ``ThreeEdges.Support.Policy.only_missing,
+      ``ThreeEdges.Support.Policy.last_neighbour,
+      ``ThreeEdges.Support.Policy.Entry.crossing_bound,
+      ``ThreeEdges.Support.Policy.Entry.growth,
+      ``ThreeEdges.Support.Policy.family_growth,
+      ``ThreeEdges.Support.Policy.last_free,
+      ``ThreeEdges.Support.Policy.family_budget,
+      ``ThreeEdges.Support.Policy.banks_disjoint,
+      ``ThreeEdges.Support.Policy.bank_low,
+      ``ThreeEdges.Support.Policy.component_budget,
+      ``ThreeEdges.Support.Policy.Offer.entry_at,
+      ``ThreeEdges.Support.Policy.Offer.single_entry,
+      ``ThreeEdges.Support.Policy.Offer.entry,
+      ``ThreeEdges.Support.Policy.Offered.demand,
+      ``ThreeEdges.Support.Policy.offers_bound,
+      ``ThreeEdges.Support.Policy.split_bound,
+      ``ThreeEdges.Support.Policy.Offer.split_exits,
+      ``ThreeEdges.Support.Policy.minimum_splits,
       ``ThreeEdges.Alignment.solve, ``ThreeEdges.Alignment.complete_cut,
       ``ThreeEdges.Alignment.brooks, ``ThreeEdges.Alignment.exits,
       ``ThreeEdges.Boundary.Links.sink_paths, ``ThreeEdges.Boundary.Links.complementary,

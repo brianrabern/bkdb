@@ -4,6 +4,8 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[Put any return last](UNSEEN.md) counts all offered spares across all rows without a connected erasure. For a single old witness, each shortage of old exits forces disagreements between the chosen returns, even after we set aside any one return as a source.
+
 [A release can pay only once](EXTERIOR.md) strengthens the common exterior bound to two releases **per spare in every attached exterior**. It works at a local minimum of the number of minimal obstructions. The proof starts with a colouring lemma for every palette size. Deleting a connected set of low vertices cannot disconnect a critical graph.
 
 [Four neighbours together or one common pair](COMMON_PAIR.md) shows how all blocked replacements share a pair of components after one connected erasure. In the shuffle, if no old exit survives, a single exterior component must contain at least half as many releases as there are spares.
