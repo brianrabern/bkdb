@@ -2,6 +2,8 @@
 
 [Recombining lists](BoundarySpare.lean) · [Moving the hole](BoundaryMove.lean) · [The triangle theorem and Ore separation](BoundaryTriangle.lean) · [Earlier circuit argument](LINK_CIRCUITS.md)
 
+[One colour certifies extension](ONE_COLOUR.md) proves an Ore separation when the simple graph of low components has a leaf or there are at most three low components, assuming each high meets exactly two.
+
 Let $G$ be a 5-critical graph of maximum degree five whose degree-five
 vertices (highs) induce a nonempty union of disjoint triangles. The
 remaining vertices (lows) have degree four. A component below means

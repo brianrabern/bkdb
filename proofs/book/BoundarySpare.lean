@@ -17,7 +17,7 @@ variable {T : Finset V} {c f : V → ℕ} {L : V → V → Finset ℕ} {pick : �
 abbrev palette (G : SimpleGraph V) [DecidableRel G.Adj] (R : Finset V)
     (c : V → ℕ) (v : V) := range 4 \ (anchors G R v).image c
 
-theorem tight_at (p : Piece G R P) (_col : FourOn G R c)
+theorem tight_lists (p : Piece G R P)
     (bad : ¬ListCol G P (palette G R c)) (i : v ∈ P) :
     (palette G R c v).card = degIn G P v ∧ Set.InjOn c ↑(anchors G R v) := by
   have sz (x) (j : x ∈ P) : degIn G P x ≤ (palette G R c x).card := by
@@ -33,6 +33,11 @@ theorem tight_at (p : Piece G R P) (_col : FourOn G R c)
   have h := p.cap _ i
   unfold palette at k
   omega
+
+theorem tight_at (p : Piece G R P) (_col : FourOn G R c)
+    (bad : ¬ListCol G P (palette G R c)) (i : v ∈ P) :
+    (palette G R c v).card = degIn G P v ∧ Set.InjOn c ↑(anchors G R v) :=
+  tight_lists p bad i
 
 omit [DecidableEq V] [DecidableRel G.Adj] in
 theorem avoid_one (three : 3 ≤ T.card) (inj : Set.InjOn c ↑T) (b : ℕ) :
@@ -57,10 +62,9 @@ theorem quiet (n : b ≠ a) (v : V) (h : c x ≠ b ∨ v ∉ anchors G P x) (m :
   simp only [palette,mem_sdiff,mem_image]
   exact and_congr_right fun _ => not_congr (exists_congr fun u => and_congr_right (e u))
 
-theorem spare_preserves (p : Piece G R P) (col : FourOn G R c)
+theorem spare_lists_preserve (p : Piece G R P) (col : FourOn G R c)
     (sol : ListCol G P (palette G R c)) (three : 3 ≤ T.card) (inj : Set.InjOn c ↑T)
-    (two : ∀ i ∈ T, degIn G P i ≤ 2)
-    (moves : ∀ i ∈ T, FourOn G R (update c i a)) :
+    (two : ∀ i ∈ T, degIn G P i ≤ 2) :
     ∃ i ∈ T, ListCol G P (palette G R (update c i a)) := by
   by_contra! no
   choose pick sel skip using avoid_one three inj
@@ -76,7 +80,7 @@ theorem spare_preserves (p : Piece G R P) (col : FourOn G R c)
     exact quiet n v (or_iff_not_imp_left.mpr fun l => r (not_not.mp l)) m
   have t : Trials G P T c a pick L := by
     refine ⟨three,inj,sel,fun i h =>
-      ⟨fun _ m => (tight_at p (moves i h) (no i h) m).1.ge,no _ h⟩,?_,?_⟩
+      ⟨fun _ m => (tight_lists p (no i h) m).1.ge,no _ h⟩,?_,?_⟩
     · exact fun i h b n => (card_le_card (fun _ j => (d i h b n _ j).2)).trans (two i h)
     intro i h b n e
     exact card_eq_zero.mpr (eq_empty_iff_forall_notMem.mpr fun _ j => e (d i h b n _ j).1)
@@ -97,13 +101,13 @@ theorem spare_preserves (p : Piece G R P) (col : FourOn G R c)
       let u := pick (c y)
       have l : y ≠ u := fun h => skip (c y) (congrArg c h.symm)
       have r : z ≠ u := fun h => skip (c y) ((congrArg c h.symm).trans g.symm)
-      apply (tight_at p (moves u (sel _)) (no u (sel _)) m).2 i j
+      apply (tight_lists p (no u (sel _)) m).2 i j
       rwa [update_of_ne l,update_of_ne r]
     have cap := p.cap _ m
     have u := pick a
     have z := le_card_sdiff ((anchors G R v).image (update c (pick a) a)) (range 4)
     have y := card_image_le (s := anchors G R v) (f := update c (pick a) a)
-    have r := (tight_at p (moves _ (sel a)) (no _ (sel a)) m).1
+    have r := (tight_lists p (no _ (sel a)) m).1
     unfold palette at r
     have sub : (anchors G R v).image c ⊆ range 4 :=
       image_subset_iff.mpr fun _ h => mem_range.mpr (col.bound _ (mem_anchors.mp h).1)
@@ -115,6 +119,13 @@ theorem spare_preserves (p : Piece G R P) (col : FourOn G R c)
     unfold palette at l ⊢
     omega
   next n => exact mem_erase.mpr ⟨n,ok v m⟩
+
+theorem spare_preserves (p : Piece G R P) (col : FourOn G R c)
+    (sol : ListCol G P (palette G R c)) (three : 3 ≤ T.card) (inj : Set.InjOn c ↑T)
+    (two : ∀ i ∈ T, degIn G P i ≤ 2)
+    (_moves : ∀ i ∈ T, FourOn G R (update c i a)) :
+    ∃ i ∈ T, ListCol G P (palette G R (update c i a)) := by
+  exact spare_lists_preserve p col sol three inj two
 
 #print axioms spare_preserves
 end ThreeEdges.Boundary

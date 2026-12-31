@@ -1,4 +1,4 @@
-import BoundaryTriangle
+import BoundaryFourPieces
 import SharedRow
 import BlankDistance
 import SinkPalette
@@ -61,6 +61,15 @@ run_cmd do
       ``ThreeEdges.Boundary.Passage.move, ``ThreeEdges.Boundary.transport,
       ``ThreeEdges.Boundary.no_convergence, ``ThreeEdges.Boundary.no_parallel_triangle,
       ``ThreeEdges.Boundary.no_two_components, ``ThreeEdges.Boundary.sparse_cut_ore,
+      ``ThreeEdges.Boundary.Score.single_colour, ``ThreeEdges.Boundary.Score.preserve_class,
+      ``ThreeEdges.Boundary.Score.three_moves, ``ThreeEdges.Boundary.private_colour,
+      ``ThreeEdges.Boundary.no_independent_three, ``ThreeEdges.Boundary.no_parallel_independent,
+      ``ThreeEdges.Boundary.parallel_bound, ``ThreeEdges.Boundary.no_full_bundle,
+      ``ThreeEdges.Boundary.Terminal.two_sources, ``ThreeEdges.Boundary.silent_leaf,
+      ``ThreeEdges.Boundary.leaf_diverges, ``ThreeEdges.Boundary.Source.diverges,
+      ``ThreeEdges.Boundary.no_leaf, ``ThreeEdges.Boundary.leaf_ore,
+      ``ThreeEdges.Boundary.no_source_pair, ``ThreeEdges.Boundary.four_pieces,
+      ``ThreeEdges.Boundary.three_piece_ore,
       ``ThreeEdges.Boundary.two_piece_ore,
       ``ThreeEdges.Boundary.ore_separation, ``ThreeEdges.Boundary.odd_or_split,
       ``ThreeEdges.Boundary.odd_contact, ``ThreeEdges.Boundary.block_collision,

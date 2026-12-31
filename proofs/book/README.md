@@ -4,6 +4,8 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[One colour certifies extension](ONE_COLOUR.md) proves an Ore separation when the simple graph of low components has a leaf or there are at most three low components, assuming each high meets exactly two.
+
 [Three moves to the same spare colour](THREE_TRIALS.md) rules out a high triangle joining the same two low components, even along odd bridge paths. More generally, the three branches cannot meet again away from their source.
 
 [Why a third return is impossible](LINK_CIRCUITS.md) proves an Ore separation when each high meets exactly two low components and no double contact closes an odd path of low bridges.
