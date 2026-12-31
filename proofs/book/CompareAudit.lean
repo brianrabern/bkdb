@@ -1,4 +1,4 @@
-import BoundaryFourPieces
+import BoundaryTerminalCut
 import SharedRow
 import BlankDistance
 import SinkPalette
@@ -70,6 +70,10 @@ run_cmd do
       ``ThreeEdges.Boundary.no_leaf, ``ThreeEdges.Boundary.leaf_ore,
       ``ThreeEdges.Boundary.no_source_pair, ``ThreeEdges.Boundary.four_pieces,
       ``ThreeEdges.Boundary.three_piece_ore,
+      ``ThreeEdges.Boundary.Sensitive.choices, ``ThreeEdges.Boundary.Projection.eliminate,
+      ``ThreeEdges.Boundary.Projection.propagate, ``ThreeEdges.Boundary.Projection.forced_cut,
+      ``ThreeEdges.Boundary.Projection.adjacent, ``ThreeEdges.Boundary.Projection.same_response,
+      ``ThreeEdges.Boundary.Projection.terminal_joint,
       ``ThreeEdges.Boundary.two_piece_ore,
       ``ThreeEdges.Boundary.ore_separation, ``ThreeEdges.Boundary.odd_or_split,
       ``ThreeEdges.Boundary.odd_contact, ``ThreeEdges.Boundary.block_collision,

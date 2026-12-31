@@ -1,5 +1,7 @@
 # One colour certifies extension
 
+[Removing a join](JOINTS.md) extends the three-change argument to arrivals in different components.
+
 [The certificate](BoundaryCertificate.lean) · [Three simultaneous changes](BoundaryTripleMove.lean) · [The leaf theorem](BoundaryDivergence.lean) · [Three low components](BoundaryFourPieces.lean)
 
 Let $G$ be a 5-critical graph of maximum degree five. Suppose the
