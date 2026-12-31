@@ -4,6 +4,8 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[Four neighbours together or one common pair](COMMON_PAIR.md) shows how all blocked replacements share a pair of components after one connected erasure. In the shuffle, if no old exit survives, a single exterior component must contain at least half as many releases as there are spares.
+
 [What one piece can force](AGREEMENT_CUT.md) compares replacements in a single colouring. Separated triples must miss the same colour. The note also gives a short proof of Brooks by transpositions and a mixed cut theorem for every palette size.
 
 [Leave one arrival free](FREE_ARRIVAL.md) gives two Ore separation theorems for multiple feeders. A triangle can protect a component with its own certificate colour. Disjoint agreements give a second way to protect all the outer components at once.

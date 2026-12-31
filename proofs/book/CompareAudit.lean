@@ -1,4 +1,4 @@
-import OutsideColours
+import ExteriorAlternative
 import AlignmentBrooks
 import SharedRow
 import BlankDistance
@@ -115,6 +115,11 @@ run_cmd do
       ``ThreeEdges.Boundary.ReturnTree.majority_ore,
       ``ThreeEdges.Boundary.Links.cover, ``ThreeEdges.Boundary.Links.one_centre,
       ``ThreeEdges.Boundary.Links.together_outside, ``ThreeEdges.Boundary.Links.triple,
+      ``ThreeEdges.Boundary.Links.common_pair, ``ThreeEdges.Boundary.Links.across,
+      ``ThreeEdges.Boundary.Links.four_neighbours,
+      ``ThreeEdges.Support.Policy.Offer.private_excludes, ``ThreeEdges.Support.Policy.Offer.other_four,
+      ``ThreeEdges.Support.Policy.Offer.rival_exit, ``ThreeEdges.Support.Policy.Offer.common_exterior,
+      ``ThreeEdges.Support.Policy.Offer.charge, ``ThreeEdges.Support.Policy.Offer.exterior_alternative,
       ``ThreeEdges.Alignment.solve, ``ThreeEdges.Alignment.complete_cut,
       ``ThreeEdges.Alignment.brooks, ``ThreeEdges.Alignment.exits,
       ``ThreeEdges.Boundary.Links.sink_paths, ``ThreeEdges.Boundary.Links.complementary,

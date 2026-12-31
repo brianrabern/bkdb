@@ -37,24 +37,20 @@ theorem align_missing (pc : FourOn G R c) {U : Finset ℕ} (ok : U ⊆ range 4)
     (mem_image.mpr ⟨z,mem_anchors.mpr ⟨mem _ h,g⟩,t⟩)
   exact fun n => k ((Equiv.swap a (b (C z))).injective (n.trans (Equiv.swap_apply_right _ _).symm))
 
-variable [Fintype V] {P : Policy V} {r s : Sides V} {B : Bool} {K : Holds V}
+/-- This definition lets us retain only the edges of selected witnesses. -/
+def Blocked (G : SimpleGraph V) (S D : Finset V) (x : V) :=
+  x ∉ S ∧ ¬ ColOn G (insert x S) 4 ∧ ∀ z ∈ D, ¬ G.Adj x z
 
 /-- One exception per erased component, chosen before the candidate.
 For each candidate a single remaining component supplies every other colour. -/
-theorem together_outside (p : P.BestPaint G r K s B S) (col : FourOn G S c)
+theorem together_blocked (col : FourOn G S c)
     (sub : D ⊆ S) (cap : ∀ z ∈ D, degIn G S z ≤ 4) :
     ∃ t : Finset V → ℕ, (∀ C, Component G D C → t C < 4) ∧
-      ∀ x, candidate P G r K s B S D x → ∃ W, Component G (S \ D) W ∧
+      ∀ x, Blocked G S D x → ∃ W, Component G (S \ D) W ∧
         ∀ a < 4, (∀ C, Component G D C → t C ≠ a) → a ∈ (anchors G W x).image c := by
   obtain ⟨_,_,hc,t,small,keep⟩ := certificates col sub cap
   refine ⟨t,small,?_⟩
-  rintro x ⟨T,r',m,n,o⟩
-  obtain ⟨l,out⟩ := mem_sdiff.mp n
-  have bad : ¬ColOn G (insert x S) 4 := by
-    intro g
-    have bound := p.best T r' _ (insert_subset l m) g
-    rw [card_insert_of_notMem out] at bound
-    omega
+  rintro x ⟨out,bad,o⟩
   have block (f) (h : FourOn G S f) (a) (i : a < 4)
       (free : ∀ z ∈ S \ D, G.Adj x z → f z ≠ a) : False := by
     obtain ⟨e,g,_⟩ := clash i bad (show insert x S = insert x (S ∪ ∅) by simp)
@@ -85,15 +81,35 @@ theorem together_outside (p : P.BestPaint G r K s B S) (col : FourOn G S c)
   exact block f h a (mem_range.mp (mem_filter.mp i).1) fun z j e => by
     rw [g _ j]; exact free z j e
 
+variable [Fintype V] {P : Policy V} {r s : Sides V} {B : Bool} {K : Holds V}
+
+theorem candidate.blocked (p : P.BestPaint G r K s B S)
+    (i : candidate P G r K s B S D x) : Blocked G S D x := by
+  obtain ⟨T,path,t,l,o⟩ := i
+  obtain ⟨k,n⟩ := mem_sdiff.mp l
+  refine ⟨n,fun g => ?_,o⟩
+  have bound := p.best T path _ (insert_subset k t) g
+  rw [card_insert_of_notMem n] at bound
+  omega
+
+theorem together_outside (p : P.BestPaint G r K s B S) (col : FourOn G S c)
+    (sub : D ⊆ S) (cap : ∀ z ∈ D, degIn G S z ≤ 4) :
+    ∃ t : Finset V → ℕ, (∀ C, Component G D C → t C < 4) ∧
+      ∀ x, candidate P G r K s B S D x → ∃ W, Component G (S \ D) W ∧
+        ∀ a < 4, (∀ C, Component G D C → t C ≠ a) → a ∈ (anchors G W x).image c := by
+  obtain ⟨t,k,h⟩ := together_blocked col sub cap
+  exact ⟨t,k,fun x i => h x (i.blocked p)⟩
+
+omit [Fintype V] in
 /-- For every 3+2 separation, even at different reachable positions,
 the three contacts have the same three distinct colours. -/
-theorem triple (p : P.BestPaint G r K s B S) (col : FourOn G S c)
+theorem blocked_triple (col : FourOn G S c)
     (sub : D ⊆ S) (cap : ∀ z ∈ D, degIn G S z ≤ 4) (conn : ConnOn G D) (ne : D.Nonempty) :
-    ∃ m < 4, ∀ x, candidate P G r K s B S D x → ∀ A ⊆ S \ D,
+    ∃ m < 4, ∀ x, Blocked G S D x → ∀ A ⊆ S \ D,
       (∀ y ∈ A, ∀ z ∈ (S \ D) \ A, ¬ G.Adj y z) →
       degIn G A x ≤ 3 → degIn G ((S \ D) \ A) x ≤ 2 →
       (anchors G A x).image c = (range 4).erase m := by
-  obtain ⟨t,k,h⟩ := together_outside p col sub cap
+  obtain ⟨t,k,h⟩ := together_blocked col sub cap
   have full : Component G D D := ⟨Subset.rfl,ne,conn,fun _ _ _ i _ => i⟩
   have size : ((range 4).erase (t D)).card = 3 := by
     rw [card_erase_of_mem (mem_range.mpr (k D full)),card_range]
@@ -123,6 +139,15 @@ theorem triple (p : P.BestPaint G r K s B S) (col : FourOn G S c)
   apply eq_of_subset_of_card_le _ (card_image_le.trans (left.trans size.ge))
   exact inc.trans (image_mono c fun z m => mem_anchors.mpr
     ⟨inside z (w.conn _ i _ (mem_anchors.mp m).1),(mem_anchors.mp m).2⟩)
+
+theorem triple (p : P.BestPaint G r K s B S) (col : FourOn G S c)
+    (sub : D ⊆ S) (cap : ∀ z ∈ D, degIn G S z ≤ 4) (conn : ConnOn G D) (ne : D.Nonempty) :
+    ∃ m < 4, ∀ x, candidate P G r K s B S D x → ∀ A ⊆ S \ D,
+      (∀ y ∈ A, ∀ z ∈ (S \ D) \ A, ¬ G.Adj y z) →
+      degIn G A x ≤ 3 → degIn G ((S \ D) \ A) x ≤ 2 →
+      (anchors G A x).image c = (range 4).erase m := by
+  obtain ⟨m,k,h⟩ := blocked_triple col sub cap conn ne
+  exact ⟨m,k,fun x i => h x (i.blocked p)⟩
 
 #print axioms triple
 #print axioms together_outside

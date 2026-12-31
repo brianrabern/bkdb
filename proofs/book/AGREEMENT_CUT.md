@@ -2,6 +2,8 @@
 
 [The shuffle](SHUFFLE_TALK.md) · [The common triple](OutsideColours.lean) · [The paths](SinkLinks.lean) · [The count](LinkBudget.lean) · [Brooks and cuts](#brooks-and-cuts)
 
+[Four neighbours together or one common pair](COMMON_PAIR.md) strengthens the common triple below. All the splits for a fixed connected erasure separate the same pair of components.
+
 Colour as many vertices as possible on one side, allowing the position
 to vary within a sink. Keep the coloured set $Y$ and its four-colouring.
 Call $x$ a **candidate** if some reachable position has $Y$ and $x$
