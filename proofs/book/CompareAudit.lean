@@ -1,4 +1,5 @@
-import BoundaryMajority
+import OutsideColours
+import AlignmentBrooks
 import SharedRow
 import BlankDistance
 import SinkPalette
@@ -112,6 +113,11 @@ run_cmd do
       ``ThreeEdges.Boundary.ReturnTree.same_ports,
       ``ThreeEdges.Boundary.ReturnTree.install,
       ``ThreeEdges.Boundary.ReturnTree.majority_ore,
+      ``ThreeEdges.Boundary.Links.cover, ``ThreeEdges.Boundary.Links.one_centre,
+      ``ThreeEdges.Boundary.Links.together_outside, ``ThreeEdges.Boundary.Links.triple,
+      ``ThreeEdges.Alignment.solve, ``ThreeEdges.Alignment.complete_cut,
+      ``ThreeEdges.Alignment.brooks, ``ThreeEdges.Alignment.exits,
+      ``ThreeEdges.Boundary.Links.sink_paths, ``ThreeEdges.Boundary.Links.complementary,
       ``ThreeEdges.Boundary.two_piece_ore,
       ``ThreeEdges.Boundary.ore_separation, ``ThreeEdges.Boundary.odd_or_split,
       ``ThreeEdges.Boundary.odd_contact, ``ThreeEdges.Boundary.block_collision,

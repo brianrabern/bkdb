@@ -1,5 +1,7 @@
 # What a low vertex costs in a cut
 
+[The transposition proof](AGREEMENT_CUT.md#brooks-and-cuts) now gives the mixed cut inequality and completion at equality for any number of colours.
+
 [The permutation count](LowCuts.lean) · [The two children](CutChildren.lean) · [The reduction](CutBalance.lean)
 
 We still need a direct proof of the [separating-pair statement](BALANCE.md).
