@@ -2,6 +2,8 @@
 
 [The shuffle](SHUFFLE_TALK.md) · [The colouring theorem](FourNeighbours.lean) · [The application](ExteriorAlternative.lean)
 
+For the stronger bound using critical witnesses, see [A release can pay only once](EXTERIOR.md).
+
 Several replacements may need a path across the same cut. Counting
 paths then tells us very little. Instead, erase one connected piece
 and ask which components the paths join. Even if we let each
@@ -143,8 +145,8 @@ the bound. See [only_one_other and charge](PassageCost.lean).
 
 ## Where this stops
 
-Three spares require at least two exterior releases if the erasure
-hits every old exit. We have no general way to produce such an erasure
-or exclude an exterior with enough releases. We also need the offer
-at a blank for the witness-union argument. The result leaves the
-density step in the manuscript open to simplification.
+For three spares this argument requires at least two exterior releases.
+[Counting across the union of the returns](EXTERIOR.md) raises that to
+six and allows us to start at a minimum of the number of minimal
+obstructions without a blank. We still need to produce a suitable
+erasure and rule out exteriors with enough releases.

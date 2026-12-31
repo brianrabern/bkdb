@@ -100,7 +100,7 @@ The following facts explain this choice.
 With the seat empty every component of every $D_i$ therefore has
 a vertex of degree at most three. Colour greedily towards it. This
 works simultaneously over any colouring of $E$.
-[Offer.restore](JointRepair.lean)
+[Offer.restore_tests](JointRepair.lean)
 
 ## Where can two tests interfere?
 

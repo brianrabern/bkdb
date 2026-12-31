@@ -1,4 +1,4 @@
-import ExteriorAlternative
+import ExteriorCapacity
 import AlignmentBrooks
 import SharedRow
 import BlankDistance
@@ -120,6 +120,26 @@ run_cmd do
       ``ThreeEdges.Support.Policy.Offer.private_excludes, ``ThreeEdges.Support.Policy.Offer.other_four,
       ``ThreeEdges.Support.Policy.Offer.rival_exit, ``ThreeEdges.Support.Policy.Offer.common_exterior,
       ``ThreeEdges.Support.Policy.Offer.charge, ``ThreeEdges.Support.Policy.Offer.exterior_alternative,
+      ``ThreeEdges.LowShore.complement_connected,
+      ``ThreeEdges.LowShore.clique,
+      ``ThreeEdges.LowShore.low_child,
+      ``ThreeEdges.LowShore.thin,
+      ``ThreeEdges.LowShore.no_pair,
+      ``ThreeEdges.Support.Policy.Offer.ReturnOn.rim,
+      ``ThreeEdges.Support.Policy.Offer.ReturnOn.high_from,
+      ``ThreeEdges.Support.Policy.Offer.ReturnOn.two_outlets,
+      ``ThreeEdges.Support.Policy.Offer.ReturnOn.reaches,
+      ``ThreeEdges.Support.Policy.Offer.ReturnOn.lone_pair,
+      ``ThreeEdges.Support.Policy.Offer.ReturnOn.lone_private,
+      ``ThreeEdges.Support.Policy.Offer.ReturnOn.two_highs,
+      ``ThreeEdges.Support.Policy.Offer.ReturnOn.four,
+      ``ThreeEdges.Support.Policy.Offer.Erasure.every,
+      ``ThreeEdges.Support.Policy.Offer.minimum_exterior,
+      ``ThreeEdges.Support.Policy.Offer.blank_exterior,
+      ``ThreeEdges.Support.Policy.Offer.ReturnOn.growth,
+      ``ThreeEdges.Support.Policy.Offer.StrongExterior.family,
+      ``ThreeEdges.Support.Policy.Offer.StrongExterior.capacity,
+      ``ThreeEdges.Support.Policy.Offer.Erasure.capacity,
       ``ThreeEdges.Alignment.solve, ``ThreeEdges.Alignment.complete_cut,
       ``ThreeEdges.Alignment.brooks, ``ThreeEdges.Alignment.exits,
       ``ThreeEdges.Boundary.Links.sink_paths, ``ThreeEdges.Boundary.Links.complementary,
@@ -141,7 +161,7 @@ run_cmd do
       ``ThreeEdges.Support.Policy.Offer.three, ``ThreeEdges.Support.Policy.Offer.test,
       ``ThreeEdges.Support.Policy.Offer.Test.degree, ``ThreeEdges.Support.Policy.Offer.Test.separate,
       ``ThreeEdges.Support.Policy.Offer.Test.contact, ``ThreeEdges.Support.Policy.Offer.Test.one_other,
-      ``ThreeEdges.Support.Policy.Offer.restore, ``ThreeEdges.Support.Policy.Offer.Test.obstruction,
+      ``ThreeEdges.Support.Policy.Offer.restore_tests, ``ThreeEdges.Support.Policy.Offer.Test.obstruction,
       ``ThreeEdges.Support.Policy.Offer.restore_shared, ``ThreeEdges.Support.Policy.Offer.Test.with_shared,
       ``ThreeEdges.Support.Policy.Offer.Between.only, ``ThreeEdges.Support.Policy.Offer.Between.same_pair,
       ``ThreeEdges.Support.Policy.Offer.Shared.unique, ``ThreeEdges.Support.Policy.Offer.shared_row,

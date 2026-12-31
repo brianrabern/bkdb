@@ -4,6 +4,8 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[A release can pay only once](EXTERIOR.md) strengthens the common exterior bound to two releases **per spare in every attached exterior**. It works at a local minimum of the number of minimal obstructions. The proof starts with a colouring lemma for every palette size. Deleting a connected set of low vertices cannot disconnect a critical graph.
+
 [Four neighbours together or one common pair](COMMON_PAIR.md) shows how all blocked replacements share a pair of components after one connected erasure. In the shuffle, if no old exit survives, a single exterior component must contain at least half as many releases as there are spares.
 
 [What one piece can force](AGREEMENT_CUT.md) compares replacements in a single colouring. Separated triples must miss the same colour. The note also gives a short proof of Brooks by transpositions and a mixed cut theorem for every palette size.

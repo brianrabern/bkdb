@@ -82,7 +82,7 @@ end Test
 include m sel p blank
 /-- Pick one test per option. Before inserting any option, *every*
 colouring of the common graph extends over all the tests simultaneously. -/
-theorem restore (d : V → Finset V) (hd : ∀ i ∈ o.options, o.Test Y i (d i))
+theorem restore_tests (d : V → Finset V) (hd : ∀ i ∈ o.options, o.Test Y i (d i))
     (pc : Paint G (o.outside Y) 4 c) :
     Extends G 4 (o.outside Y) (o.options.biUnion d) (fun v a => a = c v) := by
   let E := o.outside Y
@@ -127,7 +127,7 @@ theorem restore (d : V → Finset V) (hd : ∀ i ∈ o.options, o.Test Y i (d i)
   rw [ite_eq_left e.symm,tight _ (mem_inter.mp hv).1] at le
   omega
 
-#print axioms restore
+#print axioms restore_tests
 #print axioms Test.obstruction
 #print axioms Test.one_other
 end ThreeEdges.Support.Policy.Offer

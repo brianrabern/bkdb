@@ -86,7 +86,7 @@ theorem restore_shared (d : V → Finset V) (hd : ∀ i ∈ o.options, o.Test Y 
     exact (cap v (s h)).not_gt (by rw [k v h]; decide)
   obtain ⟨g,paint,agree⟩ := step
   rw [eq] at paint
-  obtain ⟨f,k,same⟩ := restore m sel p blank d hd paint
+  obtain ⟨f,k,same⟩ := restore_tests m sel p blank d hd paint
   exact ⟨f,by rwa [← union_assoc,eq],fun _ h => (same _ (mem_sdiff.mp h).1).trans (agree _ h)⟩
 
 /-- No assumptions about how colours on S can be coordinated are needed.
