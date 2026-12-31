@@ -1,4 +1,4 @@
-import BoundaryOre
+import BoundaryTriangle
 import SharedRow
 import BlankDistance
 import SinkPalette
@@ -54,6 +54,13 @@ run_cmd do
       ``ThreeEdges.Boundary.peel_step, ``ThreeEdges.Boundary.Base.transfer,
       ``ThreeEdges.Boundary.Base.no_fork, ``ThreeEdges.Boundary.Back.via,
       ``ThreeEdges.Boundary.sparse_network, ``ThreeEdges.Boundary.end_ports,
+      ``ThreeEdges.Boundary.Passage.reverse_response, ``ThreeEdges.Boundary.Terminal.two_entries,
+      ``ThreeEdges.Boundary.Terminal.four, ``ThreeEdges.Boundary.terminal_cut,
+      ``ThreeEdges.Boundary.incoming_ore, ``ThreeEdges.Boundary.few_odd_ore,
+      ``ThreeEdges.Boundary.Trials.impossible, ``ThreeEdges.Boundary.spare_preserves,
+      ``ThreeEdges.Boundary.Passage.move, ``ThreeEdges.Boundary.transport,
+      ``ThreeEdges.Boundary.no_convergence, ``ThreeEdges.Boundary.no_parallel_triangle,
+      ``ThreeEdges.Boundary.no_two_components, ``ThreeEdges.Boundary.sparse_cut_ore,
       ``ThreeEdges.Boundary.two_piece_ore,
       ``ThreeEdges.Boundary.ore_separation, ``ThreeEdges.Boundary.odd_or_split,
       ``ThreeEdges.Boundary.odd_contact, ``ThreeEdges.Boundary.block_collision,

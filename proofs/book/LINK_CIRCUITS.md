@@ -2,6 +2,8 @@
 
 [Ore separation](BoundaryOre.lean) · [Network lemma](BoundaryNetwork.lean) · [Three returns](BoundaryCircuit.lean) · [Earlier odd-cycle test](REPEATED_CONTACTS.md)
 
+[Three moves to the same spare colour](THREE_TRIALS.md) rules out a high triangle joining the same two low components, even along odd bridge paths. More generally, the three branches cannot meet again away from their source.
+
 Let $G$ be a finite 5-critical graph of maximum degree five whose
 degree-five vertices (highs) form a nonempty disjoint union of triangles.
 The other vertices (lows) have degree four. Components below are

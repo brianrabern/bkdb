@@ -68,30 +68,30 @@ noncomputable def endsIn (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V)
 
 /-- Grow a connected set with an edge leaving it until it cannot grow.
 Every neighbour of the outside endpoint is now inside. -/
-theorem end_component (two : ∀ x ∈ Hh, degIn G Hh x ≤ 2)
+theorem far_end (two : ∀ x ∈ Hh, degIn G Hh x ≤ 2)
     (inside : L ∈ A) (out : P ∈ A) (e : Link G S L P x) :
-    ∃ U ∈ A, Component G Ll U ∧
+    ∃ U ∈ A, U ≠ L ∧ Component G Ll U ∧
       ∀ v ∈ endsIn G S A U, ∀ w ∈ endsIn G S A U, Back G S U v w := by
-  let openSet (B : Finset (Finset V)) := Joined G S B ∧
+  let openSet (B : Finset (Finset V)) := L ∈ B ∧ Joined G S B ∧
     ∃ Q ∈ B, ∃ U ∈ A, U ∉ B ∧ ∃ z, Link G S Q U z
   have seed : openSet {L} := by
-    refine ⟨fun _ _ _ _ Q a t W h => ?_,L,mem_singleton_self _,P,out,
+    refine ⟨mem_singleton_self _,fun _ _ _ _ Q a t W h => ?_,L,mem_singleton_self _,P,out,
       fun i => e.ne (mem_singleton.mp i).symm,x,e⟩
     rw [mem_singleton.mp a] at t
     rwa [mem_singleton.mp h]
   obtain ⟨B,k,m⟩ := exists_max_image (A.powerset.filter openSet) card
     ⟨{L},mem_filter.mpr ⟨mem_powerset.mpr (singleton_subset_iff.mpr inside),seed⟩⟩
-  obtain ⟨sub,j,Q,a,U,u,n,z,f⟩ := mem_filter.mp k
+  obtain ⟨sub,li,j,Q,a,U,u,n,z,f⟩ := mem_filter.mp k
   have back (W) (w : W ∈ A) (v) (g : Link G S U W v) : W ∈ B := by
     by_contra no
     have t : openSet (insert U B) :=
-      ⟨j.insert_link two a f,U,mem_insert_self ..,W,w,fun l =>
+      ⟨mem_insert_of_mem li,j.insert_link two a f,U,mem_insert_self ..,W,w,fun l =>
         no ((mem_insert.mp l).elim (fun i => (g.ne i.symm).elim) id),v,g⟩
     have le := m (insert U B) (mem_filter.mpr
       ⟨mem_powerset.mpr (insert_subset u (mem_powerset.mp sub)),t⟩)
     rw [card_insert_of_notMem n] at le
     omega
-  refine ⟨U,u,f.right,fun v i w l r h hit => ?_⟩
+  refine ⟨U,u,fun eq => n (eq.symm ▸ li),f.right,fun v i w l r h hit => ?_⟩
   obtain ⟨V',q,vy⟩ := (mem_filter.mp i).2
   obtain ⟨W,p,wy⟩ := (mem_filter.mp l).2
   rcases vy.cover _ h hit with y|y
@@ -99,11 +99,18 @@ theorem end_component (two : ∀ x ∈ Hh, degIn G Hh x ≤ 2)
   exact ⟨V',j U f.right n w W (back _ p _ wy) (wy.step two .start (.inl rfl))
     V' (back _ q _ vy),y⟩
 
-theorem sparse_network (crit : CriticalOn G S) (two : ∀ x ∈ Hh, degIn G Hh x ≤ 2)
+theorem end_component (two : ∀ x ∈ Hh, degIn G Hh x ≤ 2)
     (inside : L ∈ A) (out : P ∈ A) (e : Link G S L P x) :
-    ∃ U ∈ A, Component G Ll U ∧ (endsIn G S A U).card ≤ 2 ∧
+    ∃ U ∈ A, Component G Ll U ∧
+      ∀ v ∈ endsIn G S A U, ∀ w ∈ endsIn G S A U, Back G S U v w := by
+  obtain ⟨U,u,_,d,t⟩ := far_end two inside out e
+  exact ⟨U,u,d,t⟩
+
+theorem few_internal (crit : CriticalOn G S) (two : ∀ x ∈ Hh, degIn G Hh x ≤ 2)
+    {U : Finset V} (d : Component G Ll U)
+    (h : ∀ v ∈ endsIn G S A U, ∀ w ∈ endsIn G S A U, Back G S U v w) :
+    (endsIn G S A U).card ≤ 2 ∧
       ∀ v ∈ endsIn G S A U, ∀ w ∈ endsIn G S A U, ¬G.Adj v w := by
-  obtain ⟨U,m,d,h⟩ := end_component two inside out e
   have b : Base G S U := ⟨crit,d.sub,d.nonempty,two⟩
   let X := endsIn G S A U
   have info (v) (i : v ∈ X) : v ∈ Hh ∧ v ∈ ports G Hh U ∧ Responsive G U v := by
@@ -111,7 +118,7 @@ theorem sparse_network (crit : CriticalOn G S) (two : ∀ x ∈ Hh, degIn G Hh x
     exact ⟨l,a.port,a.first⟩
   have via (v) (i : v ∈ X) (w) (j : w ∈ X) (n : v ≠ w) :=
     (h _ i _ j).via d (info _ i).2.1 n
-  refine ⟨U,m,d,?_,fun v i w j a =>
+  refine ⟨?_,fun v i w j a =>
     (b.transfer (info _ i).1 (info _ j).1 (via _ i _ j a.ne) (info _ i).2.2).2 a⟩
   rcases X.eq_empty_or_nonempty with t|⟨v,i⟩
   · change X.card ≤ 2; simp [t]
@@ -126,5 +133,12 @@ theorem sparse_network (crit : CriticalOn G S) (two : ∀ x ∈ Hh, degIn G Hh x
   rw [card_erase_of_mem i] at q
   change X.card ≤ 2
   omega
+
+theorem sparse_network (crit : CriticalOn G S) (two : ∀ x ∈ Hh, degIn G Hh x ≤ 2)
+    (inside : L ∈ A) (out : P ∈ A) (e : Link G S L P x) :
+    ∃ U ∈ A, Component G Ll U ∧ (endsIn G S A U).card ≤ 2 ∧
+      ∀ v ∈ endsIn G S A U, ∀ w ∈ endsIn G S A U, ¬G.Adj v w := by
+  obtain ⟨U,m,d,h⟩ := end_component two inside out e
+  exact ⟨U,m,d,few_internal crit two d h⟩
 
 end ThreeEdges.Boundary

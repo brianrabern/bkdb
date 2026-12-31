@@ -4,6 +4,8 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[Three moves to the same spare colour](THREE_TRIALS.md) rules out a high triangle joining the same two low components, even along odd bridge paths. More generally, the three branches cannot meet again away from their source.
+
 [Why a third return is impossible](LINK_CIRCUITS.md) proves an Ore separation when each high meets exactly two low components and no double contact closes an odd path of low bridges.
 
 [Which repeated contacts can cancel?](REPEATED_CONTACTS.md) gives a sufficient condition for an Ore separation when the highs induce triangles. It allows dependent boundary equations.
