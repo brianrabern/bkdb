@@ -4,7 +4,7 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
-[What survives when we remove a join?](JOINTS.md) shows how to compare three repairs in one colouring. Three independent arrivals from one low component force a cut inside a terminal class.
+[A terminal class needs two neighbours](TWO_FEEDERS.md) proves an Ore separation if a single outside low component supplies all arrivals at a terminal class of any size, assuming each high meets exactly two low components and the highs induce triangles. [The earlier cut calculation](JOINTS.md) explains the weight equality behind the proof.
 
 [One colour certifies extension](ONE_COLOUR.md) proves an Ore separation when the simple graph of low components has a leaf or there are at most three low components, assuming each high meets exactly two.
 

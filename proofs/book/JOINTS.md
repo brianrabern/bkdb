@@ -2,6 +2,8 @@
 
 [Elimination](BoundaryEliminate.lean) · [Propagation](BoundaryPropagation.lean) · [The cut](BoundaryBasinLaw.lean) · [Terminal classes](BoundaryTerminalCut.lean)
 
+**Update.** [A terminal class needs two neighbours](TWO_FEEDERS.md) rules out the three independent arrivals below. The calculation for one link is the first step of that proof.
+
 Here is the problem with following one repair at a time. Three highs
 leave the same low component and enter three different ones. We can
 carry the missing component to each of the three destinations in turn.
@@ -130,12 +132,12 @@ Only one high neighbour remains. [Lean](BoundaryJoint.lean)
 Thus a one-way departure and a two-way departure from the same
 component to different destinations cannot be adjacent.
 
-## Where this stops
+## From the cut to the original graph
 
-The cut is in the multigraph on low components. Paths in $G$ may
-still go through other high triangles or through components outside
-$C$. An Ore separation would require a separating pair in $G$ itself.
-Also, two sources sending links to two separate terminal classes need
-not supply three independent arrivals from one source to one class.
-These issues leave the [structural replacement for density](BALANCE.md)
-open.
+The cut is in the multigraph on low components. The new argument
+keeps track of where a nonzero coefficient can come from. A change
+of colour that bypasses the cut forces an edge of the original
+graph joining two internal links on opposite sides. Removing the
+near high makes a third colour available at the far one. We can
+then eliminate two components at once. See
+[the proof and the Ore separation](TWO_FEEDERS.md).

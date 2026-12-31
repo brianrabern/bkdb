@@ -1,4 +1,4 @@
-import BoundaryTerminalCut
+import BoundaryFeeders
 import SharedRow
 import BlankDistance
 import SinkPalette
@@ -74,6 +74,25 @@ run_cmd do
       ``ThreeEdges.Boundary.Projection.propagate, ``ThreeEdges.Boundary.Projection.forced_cut,
       ``ThreeEdges.Boundary.Projection.adjacent, ``ThreeEdges.Boundary.Projection.same_response,
       ``ThreeEdges.Boundary.Projection.terminal_joint,
+      ``ThreeEdges.Boundary.ReturnTree.no_orbit,
+      ``ThreeEdges.Boundary.ReturnTree.Tree.gained,
+      ``ThreeEdges.Boundary.ReturnTree.bypass,
+      ``ThreeEdges.Boundary.ReturnTree.triple_count,
+      ``ThreeEdges.Boundary.ReturnTree.double,
+      ``ThreeEdges.Boundary.ReturnTree.jump,
+      ``ThreeEdges.Boundary.ReturnTree.Tree.no_gain,
+      ``ThreeEdges.Boundary.ReturnTree.Tree.excludes,
+      ``ThreeEdges.Boundary.ReturnTree.no_three_arrivals,
+      ``ThreeEdges.Boundary.ReturnTree.arrival_bound,
+      ``ThreeEdges.Boundary.ReturnTree.same_swap,
+      ``ThreeEdges.Boundary.ReturnTree.TrialsAt.common,
+      ``ThreeEdges.Boundary.ReturnTree.across,
+      ``ThreeEdges.Boundary.ReturnTree.end_tree,
+      ``ThreeEdges.Boundary.ReturnTree.end_lock,
+      ``ThreeEdges.Boundary.ReturnTree.end_trials,
+      ``ThreeEdges.Boundary.ReturnTree.end_reply,
+      ``ThreeEdges.Boundary.ReturnTree.two_feeders,
+      ``ThreeEdges.Boundary.ReturnTree.single_feeder_ore,
       ``ThreeEdges.Boundary.two_piece_ore,
       ``ThreeEdges.Boundary.ore_separation, ``ThreeEdges.Boundary.odd_or_split,
       ``ThreeEdges.Boundary.odd_contact, ``ThreeEdges.Boundary.block_collision,

@@ -68,16 +68,16 @@ theorem no_parallel_independent (crit : CriticalOn G S) (deg : ∀ v ∈ S, degI
 
 open ThreeEdges.Cut
 
-theorem parallel_bound (m : Core G S) (tri : ∀ v ∈ Hh, degIn G Hh v = 2)
-    (all : ∀ i ∈ T, Passage G S D P i) :
+theorem cluster_bound (m : Core G S) (sub : T ⊆ Hh)
+    (clique : ∀ U ⊆ T, U.card = 3 → (∀ i ∈ U, ∀ j ∈ U, i ≠ j → G.Adj i j) → False)
+    (independent : ∀ U ⊆ T, U.card = 3 → (∀ i ∈ U, ∀ j ∈ U, ¬G.Adj i j) → False) :
     T.card ≤ 4 ∧ (T.card = 4 → ∀ i ∈ T, ∃ j ∈ T, G.Adj i j) := by
-  have sub : T ⊆ Hh := fun v i => (mem_filter.mp (all v i).port).1
   let N (x) := insert x (anchors G T x)
   have small (x) (i : x ∈ T) : (N x).card ≤ 2 := by
     by_contra! k
     obtain ⟨U,l,s⟩ := exists_subset_card_eq (show 3 ≤ (N x).card by omega)
     have a : N x ⊆ T := insert_subset i (filter_subset ..)
-    apply no_parallel_triangle m.crit m.degree tri s _ (fun v j => all v (a (l j)))
+    apply clique U (l.trans a) s
     intro v j w h n
     have u := high m (sub (a (l j)))
     have b := high m (sub (a (l h)))
@@ -98,7 +98,7 @@ theorem parallel_bound (m : Core G S) (tri : ∀ v ∈ Hh, degIn G Hh v = 2)
       simp only [N,mem_insert,mem_anchors,h,j,true_and,not_or] at r f g
       have size : (insert x ({y,z} : Finset V)).card = 3 :=
         card_eq_three.mpr ⟨x,y,z,Ne.symm r.1,Ne.symm f.1,Ne.symm g.1,rfl⟩
-      apply no_parallel_independent m.crit m.degree tri size _ (fun v a => all v (by simp at a; grind))
+      apply independent _ (insert_subset i (insert_subset j (singleton_subset_iff.mpr h))) size
       simp only [mem_insert,mem_singleton]
       intro u q v t
       rcases q with rfl|rfl|rfl <;> rcases t with rfl|rfl|rfl <;>
@@ -120,5 +120,13 @@ theorem parallel_bound (m : Core G S) (tri : ∀ v ∈ Hh, degIn G Hh v = 2)
   have h := bound i j
   rw [e,card_singleton] at h
   omega
+
+theorem parallel_bound (m : Core G S) (tri : ∀ v ∈ Hh, degIn G Hh v = 2)
+    (all : ∀ i ∈ T, Passage G S D P i) :
+    T.card ≤ 4 ∧ (T.card = 4 → ∀ i ∈ T, ∃ j ∈ T, G.Adj i j) := by
+  have sub : T ⊆ Hh := fun v i => (mem_filter.mp (all v i).port).1
+  exact cluster_bound m sub
+    (fun _ l s q => no_parallel_triangle m.crit m.degree tri s q (fun v j => all v (l j)))
+    (fun _ l s q => no_parallel_independent m.crit m.degree tri s q (fun v j => all v (l j)))
 
 end ThreeEdges.Boundary

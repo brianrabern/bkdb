@@ -53,12 +53,14 @@ theorem still (p : Component G Ll P) (all : ∀ D ∈ B, Component G Ll D)
   intro v i
   exact out_iff.mpr ⟨low_sub (p.sub i),fun D j k => n ((p.unique (all _ j) i k).symm ▸ j)⟩
 
-theorem grow (h : Conserved G (outside S B) w)
+theorem grow_support (h : Conserved G (outside S B) w)
     (z : ∀ v ∈ Ll, v ∈ outside S B → w v = 0) (all : ∀ D ∈ B, Component G Ll D)
     (two : ∀ v ∈ Hh, degIn G Hh v ≤ 2) (i : D ∈ B) (j : P ∉ B)
     (e : Passage G S D P x) (r : Responsive G P x)
     (skip : x ≠ y) (change : w y ≠ if G.Adj x y then w x else 0) (off : ∀ v ∈ P, ¬G.Adj v y) :
-    Signal G S (insert P B) y := by
+    ∃ f, Conserved G (outside S (insert P B)) f ∧
+      (∀ v ∈ Ll, v ∈ outside S (insert P B) → f v = 0) ∧ f y ≠ 0 ∧
+      ∀ v, w v = 0 → ¬G.Adj x v → (∀ t ∈ P, ¬G.Adj t v) → f v = 0 := by
   obtain ⟨u,b,l⟩ := r
   have a := (mem_filter.mp e.port).1
   have small : outside S B \ P ⊆ (S \ D) \ P := sdiff_subset_sdiff
@@ -75,7 +77,11 @@ theorem grow (h : Conserved G (outside S B) w)
     simp only [out_iff,mem_insert,mem_sdiff]
     grind
   rw [← eq] at g
-  refine ⟨_,g,?_,?_⟩
+  refine ⟨_,g,?_,?_,?_⟩
+  case refine_3 =>
+    intro v zv nv pv
+    have zero : weight G P u v = 0 := sum_eq_zero fun t k => ite_eq_right (pv _ k)
+    simp [combine,zv,nv,zero]
   · intro v m rest
     split
     · rfl
@@ -96,6 +102,15 @@ theorem grow (h : Conserved G (outside S B) w)
     exact mul_ne_zero l (sub_ne_zero.mpr change)
   rw [sub_zero]
   exact mul_ne_zero l change
+
+theorem grow (h : Conserved G (outside S B) w)
+    (z : ∀ v ∈ Ll, v ∈ outside S B → w v = 0) (all : ∀ D ∈ B, Component G Ll D)
+    (two : ∀ v ∈ Hh, degIn G Hh v ≤ 2) (i : D ∈ B) (j : P ∉ B)
+    (e : Passage G S D P x) (r : Responsive G P x)
+    (skip : x ≠ y) (change : w y ≠ if G.Adj x y then w x else 0) (off : ∀ v ∈ P, ¬G.Adj v y) :
+    Signal G S (insert P B) y := by
+  obtain ⟨f,c,m,n,_⟩ := grow_support h z all two i j e r skip change off
+  exact ⟨f,c,m,n⟩
 
 end Projection
 end ThreeEdges.Boundary
