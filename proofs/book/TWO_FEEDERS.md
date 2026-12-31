@@ -272,6 +272,7 @@ cannot occur at all.
 With no separating pair, every terminal class must now receive
 links from at least two distinct outside components. The argument
 above needs one certificate for all four arrivals. Different
-outside components may give different certificates. In particular
-the arrangement with two sources each feeding two terminal classes
-is still open. This leaves the [density question](BALANCE.md) open.
+outside components may give different certificates. [Leave one arrival free](FREE_ARRIVAL.md)
+handles two families with arbitrarily many feeders, including some
+arrangements with two sources each feeding two terminal classes.
+The general case and the [density question](BALANCE.md) remain open.

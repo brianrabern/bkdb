@@ -1,4 +1,4 @@
-import BoundaryFeeders
+import BoundaryMajority
 import SharedRow
 import BlankDistance
 import SinkPalette
@@ -93,6 +93,25 @@ run_cmd do
       ``ThreeEdges.Boundary.ReturnTree.end_reply,
       ``ThreeEdges.Boundary.ReturnTree.two_feeders,
       ``ThreeEdges.Boundary.ReturnTree.single_feeder_ore,
+      ``ThreeEdges.Boundary.ReturnTree.pinned,
+      ``ThreeEdges.Boundary.ReturnTree.paint,
+      ``ThreeEdges.Boundary.ReturnTree.four_support,
+      ``ThreeEdges.Boundary.ReturnTree.reserve,
+      ``ThreeEdges.Boundary.ReturnTree.origin,
+      ``ThreeEdges.Boundary.ReturnTree.unique_destination,
+      ``ThreeEdges.Boundary.ReturnTree.flood,
+      ``ThreeEdges.Boundary.ReturnTree.offer_owner,
+      ``ThreeEdges.Boundary.ReturnTree.many_feeders,
+      ``ThreeEdges.Boundary.ReturnTree.many_feeders_ore,
+      ``ThreeEdges.Boundary.ReturnTree.source_double,
+      ``ThreeEdges.Boundary.ReturnTree.split_choices,
+      ``ThreeEdges.Boundary.ReturnTree.independent_choices,
+      ``ThreeEdges.Boundary.ReturnTree.split_leaves_ore,
+      ``ThreeEdges.Boundary.ReturnTree.Face.exchange,
+      ``ThreeEdges.Boundary.ReturnTree.face_switch,
+      ``ThreeEdges.Boundary.ReturnTree.same_ports,
+      ``ThreeEdges.Boundary.ReturnTree.install,
+      ``ThreeEdges.Boundary.ReturnTree.majority_ore,
       ``ThreeEdges.Boundary.two_piece_ore,
       ``ThreeEdges.Boundary.ore_separation, ``ThreeEdges.Boundary.odd_or_split,
       ``ThreeEdges.Boundary.odd_contact, ``ThreeEdges.Boundary.block_collision,

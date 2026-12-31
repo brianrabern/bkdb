@@ -4,6 +4,8 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[Leave one arrival free](FREE_ARRIVAL.md) gives two Ore separation theorems for multiple feeders. A triangle can protect a component with its own certificate colour. Disjoint agreements give a second way to protect all the outer components at once.
+
 [A terminal class needs two neighbours](TWO_FEEDERS.md) proves an Ore separation if a single outside low component supplies all arrivals at a terminal class of any size, assuming each high meets exactly two low components and the highs induce triangles. [The earlier cut calculation](JOINTS.md) explains the weight equality behind the proof.
 
 [One colour certifies extension](ONE_COLOUR.md) proves an Ore separation when the simple graph of low components has a leaf or there are at most three low components, assuming each high meets exactly two.
