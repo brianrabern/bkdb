@@ -64,7 +64,9 @@ modules=(ThreeEdges PaletteCut PalettePairs PaletteDeletion PaletteBrooks TwoExi
          ExteriorGrowth ExteriorCapacity
          UnseenBoundary UnseenCut UnseenFamily UnseenOffers UnseenExits
          ShoreColours ShoreTouch OneThinCut DisagreementCut DisagreementFamily
-         DisagreementExits AvoidSmall WitnessUnion SmallPosition)
+         DisagreementExits AvoidSmall WitnessUnion SmallPosition
+         TransportMap TransportMass TransportCut TransportUnion TransportCore
+         TransportFamily TransportTriple TransportFive TransportTrap TransportReserve)
 # Book oleans come first on LEAN_PATH. Shadowing a core dependency can
 # cause a cycle even when the book modules themselves are ordered.
 for module in "${modules[@]}"; do

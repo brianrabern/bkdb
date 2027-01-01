@@ -14,6 +14,9 @@ argument in both directions. This gives a rule for the entire
 family at one position. We then ask what survives when we change
 positions.
 
+See [What survives a change of position?](TRANSPORT.md) for the
+answer in terms of the holes of a single reference position.
+
 ## Eight exits disappear on taking a union
 
 Work on side $X$ in a sink of the selected shuffle in a minimum BK
@@ -215,10 +218,10 @@ from the exterior sources.
 
 ## The remaining issue
 
-The union rule controls witnesses present together. The two
-returns after different swaps need not be present together. The
-colouring lemma controls the edges needed to reach fresh vertices,
-but gives no upper bound on how many exterior releases can supply
-them. We also need a reason to find eligible departures without
+The two returns after different swaps need not be present together.
+[Transporting the union rule](TRANSPORT.md) allows us to compare
+them at a cost determined by the holes. The colouring lemma controls
+the edges needed to reach fresh vertices, but gives no upper bound
+on how many exterior releases can supply them. We also need a reason to find eligible departures without
 the density bound. Neither argument removes density from the
 [full proof](SHUFFLE.md#where-density-still-enters).

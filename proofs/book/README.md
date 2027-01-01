@@ -4,6 +4,8 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[What survives a change of position?](TRANSPORT.md) compares witnesses that never occur together. Each hole adds one exit to a transported witness. At a minimum, a union with fewer than two exits must contain a different hole for every offered spare. This gives a conditional colouring criterion tested at one position.
+
 [Which witnesses can coexist?](WITNESS_UNION.md) proves that two overlapping, incomparable supports with at most eleven exits between them trap every witness they meet inside their union. It also gives a single position where every witness with an offer misses every minimal support with at most three exits.
 
 [Put any return last](UNSEEN.md) counts all offered spares across all rows without a connected erasure. For a single old witness, each shortage of old exits forces disagreements between the chosen returns, even after we set aside any one return as a source.
