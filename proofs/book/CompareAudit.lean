@@ -1,6 +1,8 @@
 import ExteriorCapacity
 import SmallPosition
 import TransportReserve
+import RowTest
+import CommonPorts
 import AlignmentBrooks
 import SharedRow
 import BlankDistance
@@ -218,6 +220,36 @@ run_cmd do
       ``ThreeEdges.Support.Policy.live_guard,
       ``ThreeEdges.Support.Policy.reserve,
       ``ThreeEdges.Support.Policy.Offer.ten,
+      ``ThreeEdges.Support.Policy.CoreAt.realise,
+      ``ThreeEdges.Support.Policy.Offer.excluded,
+      ``ThreeEdges.Support.Policy.Offer.away_when_live,
+      ``ThreeEdges.Support.Policy.Offer.revival,
+      ``ThreeEdges.Support.Policy.Offer.clean_swap,
+      ``ThreeEdges.Support.Policy.Offer.always_short,
+      ``ThreeEdges.Support.Policy.Offer.later_departure,
+      ``ThreeEdges.Support.Policy.clean_path,
+      ``ThreeEdges.Support.Policy.Recorded.before,
+      ``ThreeEdges.Support.Policy.clean_gain,
+      ``ThreeEdges.Support.Policy.clean_loss,
+      ``ThreeEdges.Support.Policy.Offer.choose_clean,
+      ``ThreeEdges.Support.Policy.Offer.recurrent,
+      ``ThreeEdges.Support.Policy.ArcCore.requires,
+      ``ThreeEdges.Support.Policy.ArcCore.opposed,
+      ``ThreeEdges.Support.Policy.Incoming.next,
+      ``ThreeEdges.Support.Policy.spare_cycle,
+      ``ThreeEdges.Support.Policy.Offer.substitute,
+      ``ThreeEdges.Support.Policy.Offer.exact_row,
+      ``ThreeEdges.Support.Policy.ArcCore.same,
+      ``ThreeEdges.Support.Policy.ArcCore.adjacent,
+      ``ThreeEdges.Support.Policy.ArcCore.fixes,
+      ``ThreeEdges.Support.Policy.one_row_cycle,
+      ``ThreeEdges.Support.Policy.cycle_cost,
+      ``ThreeEdges.Support.Policy.clean_pair,
+      ``ThreeEdges.Support.Policy.colour_by_pairs,
+      ``ThreeEdges.Support.Policy.colour_by_blocked,
+      ``ThreeEdges.Support.Policy.LowFan.forced,
+      ``ThreeEdges.Support.Policy.port_colours,
+      ``ThreeEdges.Support.Policy.port_clique,
       ``ThreeEdges.Alignment.solve, ``ThreeEdges.Alignment.complete_cut,
       ``ThreeEdges.Alignment.brooks, ``ThreeEdges.Alignment.exits,
       ``ThreeEdges.Boundary.Links.sink_paths, ``ThreeEdges.Boundary.Links.complementary,

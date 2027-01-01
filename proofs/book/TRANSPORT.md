@@ -173,6 +173,8 @@ This contradiction proves the criterion. No acyclicity assumption
 is needed. See [Recorded.triple](TransportTriple.lean) and
 [colour_by_five](TransportFive.lean).
 
+[Exact return of a row](ROW_CYCLE.md) improves this criterion. It suffices to bound the intrinsic exits of the initially blocked cores by three, with no bound on the live cores or the number of holes.
+
 ## What is missing
 
 The exit count transports exactly. The eight-exit saving still has

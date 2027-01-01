@@ -4,6 +4,8 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[What a returning obstruction remembers](ROW_CYCLE.md) proves that the complete row returns with an offered core. Recurrent exchanges force a directed cycle inside one clique. A three-position graph shows why the degree and cut tests are insufficient, and a common colouring rules out that model.
+
 [What survives a change of position?](TRANSPORT.md) compares witnesses that never occur together. Each hole adds one exit to a transported witness. At a minimum, a union with fewer than two exits must contain a different hole for every offered spare. This gives a conditional colouring criterion tested at one position.
 
 [Which witnesses can coexist?](WITNESS_UNION.md) proves that two overlapping, incomparable supports with at most eleven exits between them trap every witness they meet inside their union. It also gives a single position where every witness with an offer misses every minimal support with at most three exits.
