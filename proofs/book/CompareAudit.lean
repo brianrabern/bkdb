@@ -3,7 +3,8 @@ import SmallPosition
 import TransportReserve
 import RowTest
 import CommonPorts
-import SinkKeepRow
+import SinkCommonTests
+import SinkFixedCut
 import AlignmentBrooks
 import SharedRow
 import BlankDistance
@@ -281,6 +282,19 @@ run_cmd do
       ``ThreeEdges.Support.Policy.PairRow.old,
       ``ThreeEdges.Support.Policy.PairRow.restore_row,
       ``ThreeEdges.Support.Policy.PairRow.common,
+      ``ThreeEdges.Support.Policy.RowFrame.one_pair,
+      ``ThreeEdges.Support.Policy.RowFrame.tests,
+      ``ThreeEdges.Support.Policy.FourTests.loss,
+      ``ThreeEdges.Support.Policy.FourTests.halves,
+      ``ThreeEdges.Support.Policy.FourTests.thin,
+      ``ThreeEdges.Support.Policy.FourTests.four_stops,
+      ``ThreeEdges.Support.Policy.RowFrame.shore,
+      ``ThreeEdges.Support.Policy.FourTests.linked,
+      ``ThreeEdges.Support.Policy.PairRow.obstructions,
+      ``ThreeEdges.Support.Policy.PairRow.corridor,
+      ``ThreeEdges.Support.Policy.PairRow.crossing,
+      ``ThreeEdges.SmallCuts.recurrent, ``ThreeEdges.Support.Policy.Departure.together,
+      ``ThreeEdges.Support.Policy.Departure.together_off_fixed,
       ``ThreeEdges.Support.Policy.PairRow.rainbow,
       ``ThreeEdges.Support.Policy.Drops.step, ``ThreeEdges.Support.Policy.Drops.info,
       ``ThreeEdges.Support.Policy.Drops.restore, ``ThreeEdges.Support.Policy.Drops.pay,

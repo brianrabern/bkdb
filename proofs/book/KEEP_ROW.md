@@ -156,3 +156,6 @@ be uncolourable. When it is colourable we have no general way to
 force a colouring below the clash bound. The argument also starts
 in the two-blank equality case. It does not remove critical density
 from the [full proof](SHUFFLE.md#where-density-still-enters).
+
+[Keep just one pair](FOUR_TESTS.md) allows blanks in the exterior
+and uses four simultaneous tests to constrain connecting paths.

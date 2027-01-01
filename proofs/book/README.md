@@ -4,6 +4,10 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[What does a closed shuffle preserve?](SMALL_CUTS.md) gives a cut-counting proof inspired by Wang's cycle-rank paper. No bridge or fixed vertex separates surviving neighbours of the incoming vertex. The counting lemma works at any cut threshold.
+
+[Keep just one pair](FOUR_TESTS.md) tests one wing at a time. In the two-blank case a witness missing a seat must connect the two exterior blanks, and every connecting path faces a restriction from each of the four seats.
+
 [When must every witness keep the four?](KEEP_ROW.md) follows a row across changes elsewhere in the sink. A single exterior vertex causing clashes cannot dislodge the row. For each alternative colour, at most two exterior Kempe components control all eight contacts.
 
 [What can one spare do?](TWO_BLANKS.md) counts at most two lost blanks across all departures for one spare. When a single departure loses both, four interchangeable pairs have identical palettes in every colouring of the exterior. Their eight contacts lie in eight different fixed components.
