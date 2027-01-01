@@ -15,7 +15,7 @@ variable {J : SimpleGraph V} [DecidableRel J.Adj]
     (next : (P.chosen G r).current K (exchange s b x w)) (sel : P.Selected G r K)
 
 omit [Fintype V] [DecidableRel J.Adj] in
-private theorem linked_zero {S : Finset V} (cn : ConnOn J W) (le : J ≤ G) (sub : W ⊆ S)
+theorem linked_zero {S : Finset V} (cn : ConnOn J W) (le : J ≤ G) (sub : W ⊆ S)
     (sat : anchors G S x ⊆ W) : Together G S x 0 := by
   intro A asub zero
   by_contra n
@@ -42,21 +42,25 @@ private theorem positive {S : Finset V} (a : degIn G S x = 5) (z : V) :
   decide
 
 include d m in
+theorem Departure.connected_off_fixed (fix : z ∈ fixed G s b) :
+    ConnOn J ((W.erase x).erase z) := by
+  have nz : x ≠ z := fun e => (mem_filter.mp fix).2 (e ▸ d.source m)
+  by_cases l : z ∈ W
+  · by_contra bad
+    obtain ⟨_,_,_,_,q,h,f,_⟩ := d.witness.critical.ore_split d.mem l nz bad
+    have p := (d.cur.1.1.1 b).1
+    have cap (u) (k : u ∈ W) : degIn J W u ≤ 5 :=
+      (card_le_card (d.witness.anchors_le u)).trans (d.witness.upper p (m.degree_le _) k)
+    have hi := (q.critical_degrees h f (cap _ d.mem) (cap _ l)).2.1
+    exact (mem_filter.mp fix).2 ⟨d.witness.sub l,
+      (d.witness.saturated p (m.degree_le _) l hi.ge).1⟩
+  rw [erase_eq_of_notMem (fun h => l (mem_of_mem_erase h))]
+  exact d.witness.critical.two_connected.2 _ d.mem
+
+include d m in
 theorem Departure.avoid_fixed (fix : z ∈ fixed G s b) :
     Together G (((s b).erase x).erase z) x 0 := by
-  have nz : x ≠ z := fun e => (mem_filter.mp fix).2 (e ▸ d.source m)
-  have cn : ConnOn J ((W.erase x).erase z) := by
-    by_cases l : z ∈ W
-    · by_contra bad
-      obtain ⟨_,_,_,_,q,h,f,_⟩ := d.witness.critical.ore_split d.mem l nz bad
-      have p := (d.cur.1.1.1 b).1
-      have cap (u) (k : u ∈ W) : degIn J W u ≤ 5 :=
-        (card_le_card (d.witness.anchors_le u)).trans (d.witness.upper p (m.degree_le _) k)
-      have hi := (q.critical_degrees h f (cap _ d.mem) (cap _ l)).2.1
-      exact (mem_filter.mp fix).2 ⟨d.witness.sub l,
-        (d.witness.saturated p (m.degree_le _) l hi.ge).1⟩
-    rw [erase_eq_of_notMem (fun h => l (mem_of_mem_erase h))]
-    exact d.witness.critical.two_connected.2 _ d.mem
+  have cn := d.connected_off_fixed m fix
   apply linked_zero cn d.witness.edges (erase_subset_erase z (erase_subset_erase x d.witness.sub))
   intro v h
   obtain ⟨i,e⟩ := mem_anchors.mp h

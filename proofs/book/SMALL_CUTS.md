@@ -94,3 +94,7 @@ exchanges. His [proof guide](https://github.com/HongyangWangust/Borodin-Kostochk
 explains the use of Kostochka–Yancey in Lemmas 3.2 and 3.3. Our cut
 argument leaves the same central question open. What guarantees
 a useful departure when all prospective contacts lie in one piece?
+
+[Deleting a whole fixed four-clique](BLOCK_CUTS.md) extends the
+second application and shows exactly what cut is necessary for
+a fixed edge to separate incoming contacts.

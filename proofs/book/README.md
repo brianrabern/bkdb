@@ -6,6 +6,8 @@
 
 [What does a closed shuffle preserve?](SMALL_CUTS.md) gives a cut-counting proof inspired by Wang's cycle-rank paper. No bridge or fixed vertex separates surviving neighbours of the incoming vertex. The counting lemma works at any cut threshold.
 
+[What can we delete throughout the shuffle?](BLOCK_CUTS.md) gives a short colouring proof for a whole fixed four-clique. If a fixed edge separates incoming contacts, the same two vertices supply a two-edge cut at some reachable departure.
+
 [Keep just one pair](FOUR_TESTS.md) tests one wing at a time. In the two-blank case a witness missing a seat must connect the two exterior blanks, and every connecting path faces a restriction from each of the four seats.
 
 [When must every witness keep the four?](KEEP_ROW.md) follows a row across changes elsewhere in the sink. A single exterior vertex causing clashes cannot dislodge the row. For each alternative colour, at most two exterior Kempe components control all eight contacts.

@@ -4,7 +4,7 @@ import TransportReserve
 import RowTest
 import CommonPorts
 import SinkCommonTests
-import SinkFixedCut
+import SinkEdgeCut
 import AlignmentBrooks
 import SharedRow
 import BlankDistance
@@ -295,6 +295,16 @@ run_cmd do
       ``ThreeEdges.Support.Policy.PairRow.crossing,
       ``ThreeEdges.SmallCuts.recurrent, ``ThreeEdges.Support.Policy.Departure.together,
       ``ThreeEdges.Support.Policy.Departure.together_off_fixed,
+      ``ThreeEdges.LowShore.BlockSide.locked,
+      ``ThreeEdges.LowShore.BlockSide.pattern,
+      ``ThreeEdges.LowShore.BlockSide.covered,
+      ``ThreeEdges.LowShore.BlockSide.heavy,
+      ``ThreeEdges.LowShore.split_cost,
+      ``ThreeEdges.LowShore.four_complement,
+      ``ThreeEdges.LowShore.split_edge,
+      ``ThreeEdges.LowShore.edge_complement,
+      ``ThreeEdges.Support.Policy.Departure.together_off_four,
+      ``ThreeEdges.Support.Policy.Departure.reachable_cut,
       ``ThreeEdges.Support.Policy.PairRow.rainbow,
       ``ThreeEdges.Support.Policy.Drops.step, ``ThreeEdges.Support.Policy.Drops.info,
       ``ThreeEdges.Support.Policy.Drops.restore, ``ThreeEdges.Support.Policy.Drops.pay,
