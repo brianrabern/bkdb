@@ -16,6 +16,8 @@ The reason is that the incoming vertex must see all four colours
 even after we delete all these departures at once. It has at most
 six neighbours on the old side.
 
+[What can one spare do?](TWO_BLANKS.md) strengthens this bound by counting the blanks lost in each departure. It also shows that the eight contacts below must lie in eight different fixed components.
+
 ## The two departures
 
 Work on one side of a [selected shuffle sink](SINK_INVARIANT.md)

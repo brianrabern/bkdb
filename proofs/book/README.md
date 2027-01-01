@@ -4,6 +4,8 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[What can one spare do?](TWO_BLANKS.md) counts at most two lost blanks across all departures for one spare. When a single departure loses both, four interchangeable pairs have identical palettes in every colouring of the exterior. Their eight contacts lie in eight different fixed components.
+
 [One colouring for all the witnesses](SINK_COLOURING.md) transports one release colouring throughout the sink. At a minimum of the number of fixed blanks, each spare can open blank components for at most two departures in total, even across different witnesses.
 
 [What a returning obstruction remembers](ROW_CYCLE.md) proves that the complete row returns with an offered core. Recurrent exchanges force a directed cycle inside one clique. A three-position graph shows why the degree and cut tests are insufficient, and a common colouring rules out that model.

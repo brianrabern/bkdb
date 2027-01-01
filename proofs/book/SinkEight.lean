@@ -17,9 +17,12 @@ variable (m : Reverse.Minimum G) (sel : P.Selected G r K)
 include m sel cur df stop ri col
 /-- Moving the blank round its release clique leaves the missing
 colour unchanged. All four pairs of contacts must use that colour. -/
-theorem Stuck.four :
+theorem Stuck.turn :
     ∃ Q, i ∈ Q ∧ Row G (s b) Q i ∧ Q.card = 4 ∧
-      ∃ a < 4, ∀ x ∈ Q, (anchors G D x).card = 2 ∧ ∀ v ∈ anchors G D x, c v = a := by
+      ∃ a < 4, ∀ x ∈ Q, (anchors G D x).card = 2 ∧ (∀ v ∈ anchors G D x, c v = a) ∧
+        ∃ d, FourOn G ((slice G s b D).erase x) d ∧
+          (∀ v ∈ D, d v = c v) ∧
+          ∀ y ∈ anchors G (releaseSetAt G s b) x, d y ≠ a := by
   let R := releaseSetAt G s b
   let T := anchors G R i
   let U := slice G s b D
@@ -44,7 +47,7 @@ theorem Stuck.four :
   · rw [card_insert_of_notMem off,show T.card = 3 from size]
   intro x h
   rcases mem_insert.mp h with rfl|k
-  · exact ⟨pair,f⟩
+  · exact ⟨pair,f,c,col,fun _ _ => rfl,miss⟩
   obtain ⟨xr,ix⟩ := mem_anchors.mp k
   have xu : x ∈ U.erase i := mem_erase.mpr ⟨ix.ne.symm,mem_union_left _ xr⟩
   have ok (u) (l : u ∈ (U.erase i).erase x) (e : G.Adj i u) : c u ≠ c x := by
@@ -68,9 +71,17 @@ theorem Stuck.four :
     simpa [d,e] using miss y (mem_anchors.mpr
       ⟨yr,link m cur sel ri (rel _ yr) (rt _ k) (Ne.symm e) ix.symm xy⟩)
   obtain ⟨size,_,same⟩ := stop.pair m cur df (rt _ k) fresh live absent
-  refine ⟨size,fun v l => ?_⟩
+  refine ⟨size,fun v l => ?_,d,fresh,fun v h => ?_,absent⟩
+  swap
+  · exact ite_eq_right (fun e : v = i => (mem_filter.mp (df h)).2 (e.symm ▸ ri))
   have ne : v ≠ i := fun eq => (mem_filter.mp (df (mem_anchors.mp l).1)).2 (eq.symm ▸ ri)
   simpa [d,ne] using same _ l
+
+theorem Stuck.four :
+    ∃ Q, i ∈ Q ∧ Row G (s b) Q i ∧ Q.card = 4 ∧
+      ∃ a < 4, ∀ x ∈ Q, (anchors G D x).card = 2 ∧ ∀ v ∈ anchors G D x, c v = a := by
+  obtain ⟨Q,k,r,f,a,l,g⟩ := stop.turn m sel cur df ri col
+  exact ⟨Q,k,r,f,a,l,fun x h => ⟨(g x h).1,(g x h).2.1⟩⟩
 
 omit stop ri col in
 theorem Row.separate_four (row : Row G (s b) Q i) (iq : i ∈ Q) (size : Q.card = 4)

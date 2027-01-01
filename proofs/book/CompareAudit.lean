@@ -3,7 +3,7 @@ import SmallPosition
 import TransportReserve
 import RowTest
 import CommonPorts
-import SinkSimultaneous
+import SinkCharge
 import AlignmentBrooks
 import SharedRow
 import BlankDistance
@@ -251,6 +251,18 @@ run_cmd do
       ``ThreeEdges.Support.Policy.LowFan.forced,
       ``ThreeEdges.Support.Policy.port_colours,
       ``ThreeEdges.Support.Policy.port_clique,
+      ``ThreeEdges.Support.Policy.Drops.step, ``ThreeEdges.Support.Policy.Drops.info,
+      ``ThreeEdges.Support.Policy.Drops.restore, ``ThreeEdges.Support.Policy.Drops.pay,
+      ``ThreeEdges.Support.Policy.FewBlanks.charge,
+      ``ThreeEdges.Support.Policy.contact_segment, ``ThreeEdges.Support.Policy.contact_change,
+      ``ThreeEdges.Support.Policy.colour_three, ``ThreeEdges.Support.Policy.Row.in_releases,
+      ``ThreeEdges.Support.Policy.Row.full_anchors, ``ThreeEdges.Support.Policy.Row.exterior,
+      ``ThreeEdges.Support.Policy.Stuck.palette, ``ThreeEdges.Support.Policy.unchanged_pair,
+      ``ThreeEdges.Support.Policy.Stuck.separate, ``ThreeEdges.Support.Policy.Stuck.turn,
+      ``ThreeEdges.Support.Policy.Stuck.pair_row, ``ThreeEdges.Support.Policy.PairRow.separated,
+      ``ThreeEdges.Support.Policy.PairRow.replace, ``ThreeEdges.Support.Policy.AllFixed.restore,
+      ``ThreeEdges.Support.Policy.FewBlanks.price, ``ThreeEdges.Support.Policy.FewBlanks.stuck,
+      ``ThreeEdges.Support.Policy.FewBlanks.arrival, ``ThreeEdges.Support.Policy.FewBlanks.loss,
       ``ThreeEdges.Support.Policy.FewBlanks.blocked, ``ThreeEdges.Support.Policy.FewBlanks.simultaneous,
       ``ThreeEdges.Support.Policy.Trim.along, ``ThreeEdges.Support.Policy.Trim.closed,
       ``ThreeEdges.Support.Policy.Trim.degree, ``ThreeEdges.Support.Policy.pivot_set,
