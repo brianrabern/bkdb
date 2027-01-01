@@ -3,7 +3,7 @@ import SmallPosition
 import TransportReserve
 import RowTest
 import CommonPorts
-import SinkCharge
+import SinkKeepRow
 import AlignmentBrooks
 import SharedRow
 import BlankDistance
@@ -251,6 +251,37 @@ run_cmd do
       ``ThreeEdges.Support.Policy.LowFan.forced,
       ``ThreeEdges.Support.Policy.port_colours,
       ``ThreeEdges.Support.Policy.port_clique,
+      ``ThreeEdges.Support.Policy.in_attached,
+      ``ThreeEdges.Support.Policy.Component.attached_sub,
+      ``ThreeEdges.Support.Policy.RowFrame.extend,
+      ``ThreeEdges.Support.Policy.RowFrame.rigid,
+      ``ThreeEdges.Support.Policy.RowFrame.single,
+      ``ThreeEdges.Support.Policy.RowFrame.outside,
+      ``ThreeEdges.Support.Policy.RowFrame.small,
+      ``ThreeEdges.Support.Policy.RowFrame.fails,
+      ``ThreeEdges.Support.Policy.RowFrame.certificate,
+      ``ThreeEdges.Support.Policy.RowFrame.full_piece,
+      ``ThreeEdges.Support.Policy.RowFrame.equation,
+      ``ThreeEdges.Support.Policy.RowFrame.full,
+      ``ThreeEdges.Support.Policy.contact_formula,
+      ``ThreeEdges.Support.Policy.PairRow.frame,
+      ``ThreeEdges.Support.Policy.PairRow.test,
+      ``ThreeEdges.Support.Policy.one_component,
+      ``ThreeEdges.Support.Policy.exchangeOn.valid,
+      ``ThreeEdges.Support.Policy.RowFrame.follows,
+      ``ThreeEdges.Support.Policy.RowFrame.two_controls,
+      ``ThreeEdges.Support.Policy.RowFrame.clash,
+      ``ThreeEdges.Support.Policy.RowFrame.four_conflicts,
+      ``ThreeEdges.Support.Policy.RowFrame.unchanged,
+      ``ThreeEdges.Support.Policy.RowFrame.frozen,
+      ``ThreeEdges.Support.Policy.RowFrame.single_edge,
+      ``ThreeEdges.Support.Policy.RowFrame.load_bound,
+      ``ThreeEdges.Support.Policy.RowFrame.charge,
+      ``ThreeEdges.Support.Policy.RowFrame.transport,
+      ``ThreeEdges.Support.Policy.PairRow.old,
+      ``ThreeEdges.Support.Policy.PairRow.restore_row,
+      ``ThreeEdges.Support.Policy.PairRow.common,
+      ``ThreeEdges.Support.Policy.PairRow.rainbow,
       ``ThreeEdges.Support.Policy.Drops.step, ``ThreeEdges.Support.Policy.Drops.info,
       ``ThreeEdges.Support.Policy.Drops.restore, ``ThreeEdges.Support.Policy.Drops.pay,
       ``ThreeEdges.Support.Policy.FewBlanks.charge,

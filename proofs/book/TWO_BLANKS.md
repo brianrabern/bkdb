@@ -153,9 +153,12 @@ the incoming pair and the outgoing pair show the same palette,
 by comparison with a stationary pair. This can be iterated along
 a sequence of changes to that row.
 
-The proof does not establish that the palette persists through
-changes to other rows. Nor does it guarantee a spare with three
-lost blanks counted across its departures. Forcing such a spare would give an immediate
-contradiction. The equality cases and the possibility of no lost
-blank at all remain open. The [book proof](SHUFFLE.md#where-density-still-enters)
+[When must every witness keep the four?](KEEP_ROW.md) treats
+changes to other rows. The four palettes remain equal whenever
+the original occupants are present and the exterior is colourable.
+The new argument gives a sufficient condition for the common
+colour itself to persist.
+
+The equality cases and the possibility of no lost blank at all
+remain open. The [book proof](SHUFFLE.md#where-density-still-enters)
 still uses density.

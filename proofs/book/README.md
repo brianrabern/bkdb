@@ -4,6 +4,8 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[When must every witness keep the four?](KEEP_ROW.md) follows a row across changes elsewhere in the sink. A single exterior vertex causing clashes cannot dislodge the row. For each alternative colour, at most two exterior Kempe components control all eight contacts.
+
 [What can one spare do?](TWO_BLANKS.md) counts at most two lost blanks across all departures for one spare. When a single departure loses both, four interchangeable pairs have identical palettes in every colouring of the exterior. Their eight contacts lie in eight different fixed components.
 
 [One colouring for all the witnesses](SINK_COLOURING.md) transports one release colouring throughout the sink. At a minimum of the number of fixed blanks, each spare can open blank components for at most two departures in total, even across different witnesses.
