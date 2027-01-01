@@ -4,6 +4,8 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[Which witnesses can coexist?](WITNESS_UNION.md) proves that two overlapping, incomparable supports with at most eleven exits between them trap every witness they meet inside their union. It also gives a single position where every witness with an offer misses every minimal support with at most three exits.
+
 [Put any return last](UNSEEN.md) counts all offered spares across all rows without a connected erasure. For a single old witness, each shortage of old exits forces disagreements between the chosen returns, even after we set aside any one return as a source.
 
 [A release can pay only once](EXTERIOR.md) strengthens the common exterior bound to two releases **per spare in every attached exterior**. It works at a local minimum of the number of minimal obstructions. The proof starts with a colouring lemma for every palette size. Deleting a connected set of low vertices cannot disconnect a critical graph.

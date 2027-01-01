@@ -2,6 +2,8 @@
 
 [Why the shuffle works](SHUFFLE_TALK.md) · [The earlier erasure argument](EXTERIOR.md) · [Lean](UnseenExits.lean)
 
+[Which witnesses can coexist?](WITNESS_UNION.md) strengthens the bound below when there are only two old exits. For three spares in a row of four, any two returns must supply eight distinct exterior sources between them.
+
 Suppose three replacements can all use the same two edges out of
 the old obstruction. How much work can those edges really do?
 

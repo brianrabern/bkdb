@@ -1,5 +1,5 @@
 import ExteriorCapacity
-import UnseenExits
+import SmallPosition
 import AlignmentBrooks
 import SharedRow
 import BlankDistance
@@ -159,6 +159,32 @@ run_cmd do
       ``ThreeEdges.Support.Policy.split_bound,
       ``ThreeEdges.Support.Policy.Offer.split_exits,
       ``ThreeEdges.Support.Policy.minimum_splits,
+      ``ThreeEdges.Palette.locked_product,
+      ``ThreeEdges.Palette.two_locks,
+      ``ThreeEdges.Palette.touch,
+      ``ThreeEdges.Palette.two_ends,
+      ``ThreeEdges.Palette.unique_two_cut,
+      ``ThreeEdges.Support.Policy.Entry.growth_cut,
+      ``ThreeEdges.Support.Policy.Entry.all_exits,
+      ``ThreeEdges.Support.Policy.Returns.contains_target,
+      ``ThreeEdges.Support.Policy.Offer.private_price,
+      ``ThreeEdges.Support.Policy.Returns.progress,
+      ``ThreeEdges.Support.Policy.disagreement_growth,
+      ``ThreeEdges.Support.Policy.row_splits,
+      ``ThreeEdges.Support.Policy.minimum_splits_of_size,
+      ``ThreeEdges.Support.Policy.Offer.pool_splits,
+      ``ThreeEdges.Support.Policy.Offer.return_exits,
+      ``ThreeEdges.Support.Policy.Offer.minimum_exits,
+      ``ThreeEdges.Support.Policy.Offer.meets_old,
+      ``ThreeEdges.Support.Policy.Offer.unique_introduction,
+      ``ThreeEdges.Support.Policy.Offer.avoids_small,
+      ``ThreeEdges.Support.Policy.Offer.small_after,
+      ``ThreeEdges.Support.Policy.Base.pays,
+      ``ThreeEdges.Support.Policy.LinkedByWitnesses.merge,
+      ``ThreeEdges.Support.Policy.LinkedByWitnesses.closed_pair,
+      ``ThreeEdges.Support.Policy.LinkedByWitnesses.same_union,
+      ``ThreeEdges.Support.Policy.overlap_inside,
+      ``ThreeEdges.Support.Policy.simultaneous_avoidance,
       ``ThreeEdges.Alignment.solve, ``ThreeEdges.Alignment.complete_cut,
       ``ThreeEdges.Alignment.brooks, ``ThreeEdges.Alignment.exits,
       ``ThreeEdges.Boundary.Links.sink_paths, ``ThreeEdges.Boundary.Links.complementary,

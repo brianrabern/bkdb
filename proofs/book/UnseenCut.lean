@@ -80,10 +80,13 @@ theorem supported (base : Base G (s b) H) (cur : (P.chosen G r).current K s)
 
 include sel sink
 
-theorem Entry.growth {E : Finset V} (early : Q ⊆ E) (eq : T = L i)
+theorem Entry.growth_cut {E : Finset V} (early : Q ⊆ E) (eq : T = L i)
     (prev : ∀ j ∈ Q, P.Chosen G r K s b H C L j)
-    (area : Region G (s b) H C) (fresh : i ∉ Q) (cost : Price J T n) :
-    (settled G s b H C L E Q).card + n ≤ (settled G s b H C L E (insert i Q)).card := by
+    (area : Region G (s b) H C) (fresh : i ∉ Q) :
+    let B := (T.erase i ∩ C).filter fun y => ¬ Ink H L Q y
+    B ⊆ T.erase i ∧ B.Nonempty ∧ (T.erase i \ B).Nonempty ∧
+      (settled G s b H C L E Q).card + (cutEdges J (T.erase i \ B) B).card ≤
+        (settled G s b H C L E (insert i Q)).card := by
   classical
   subst T
   let T := L i
@@ -106,7 +109,7 @@ theorem Entry.growth {E : Finset V} (early : Q ⊆ E) (eq : T = L i)
   have left : A.Nonempty := ⟨v,mem_sdiff.mpr ⟨mem_erase.mpr
     ⟨fun e => a.away (e ▸ f.sub y),l⟩,
     fun d => (mem_filter.mp d).2 (.inl old)⟩⟩
-  have cut := a.crossing_bound m cost bs non left
+  refine ⟨bs,non,left,?_⟩
   have edge (e : V × V) (h : e ∈ cutEdges J A B) :
       e.1 ∈ settled G s b H C L E (insert i Q) \ settled G s b H C L E Q ∧
       ∀ y ∈ s b, ¬ Ink H L Q y → G.Adj e.1 y → e.2 = y := by
@@ -134,8 +137,7 @@ theorem Entry.growth {E : Finset V} (early : Q ⊆ E) (eq : T = L i)
     by_cases j : Ink H L Q w
     · exact j.mono (subset_insert ..)
     exact .inr ⟨i,mem_insert_self ..,(only _ t j e') ▸ mem_of_mem_erase x⟩
-  have le : n ≤ (settled G s b H C L E (insert i Q) \ settled G s b H C L E Q).card := by
-    apply cut.trans
+  have le : (cutEdges J A B).card ≤ (settled G s b H C L E (insert i Q) \ settled G s b H C L E Q).card := by
     apply card_le_card_of_injOn Prod.fst (fun e h => (edge e h).1)
     intro e h p l eq
     obtain ⟨_,b,adj⟩ := mem_cutEdges.mp l
@@ -145,7 +147,15 @@ theorem Entry.growth {E : Finset V} (early : Q ⊆ E) (eq : T = L i)
   rw [card_sdiff_of_subset (settled_mono (subset_insert ..))] at le
   have := card_le_card (settled_mono (E := E) (H := H) (L := L) (G := G) (s := s) (b := b)
     (C := C) (subset_insert i Q))
+  change (settled G s b H C L E Q).card + (cutEdges J A B).card ≤ _
   omega
+
+theorem Entry.growth {E : Finset V} (early : Q ⊆ E) (eq : T = L i)
+    (prev : ∀ j ∈ Q, P.Chosen G r K s b H C L j)
+    (area : Region G (s b) H C) (fresh : i ∉ Q) (cost : Price J T n) :
+    (settled G s b H C L E Q).card + n ≤ (settled G s b H C L E (insert i Q)).card := by
+  obtain ⟨bs,non,left,step⟩ := a.growth_cut m sel sink early eq prev area fresh
+  exact (Nat.add_le_add_left (a.crossing_bound m cost bs non left) _).trans step
 
 #print axioms Entry.growth
 end ThreeEdges.Support.Policy
