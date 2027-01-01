@@ -4,6 +4,8 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[One colouring for all the witnesses](SINK_COLOURING.md) transports one release colouring throughout the sink. At a minimum of the number of fixed blanks, each spare can open blank components for at most two departures in total, even across different witnesses.
+
 [What a returning obstruction remembers](ROW_CYCLE.md) proves that the complete row returns with an offered core. Recurrent exchanges force a directed cycle inside one clique. A three-position graph shows why the degree and cut tests are insufficient, and a common colouring rules out that model.
 
 [What survives a change of position?](TRANSPORT.md) compares witnesses that never occur together. Each hole adds one exit to a transported witness. At a minimum, a union with fewer than two exits must contain a different hole for every offered spare. This gives a conditional colouring criterion tested at one position.

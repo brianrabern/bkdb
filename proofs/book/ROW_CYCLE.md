@@ -181,8 +181,9 @@ obstructions, is $|M|$-colourable. For two stationary neighbours it
 must be bipartite. [CommonPorts](CommonPorts.lean) formalizes this
 using the existing [list extension lemma](../bk9-core/Proof/CriticalLists.lean).
 
-The gap is to obtain a common colouring and enough such contacts
-for actual witnesses. An arbitrary exterior may contain highs or
-several separate pieces. We also still need a source of eligible
-offers without critical density. Nothing here removes density from
-the [full proof](SHUFFLE.md#where-density-still-enters).
+[One colouring for all the witnesses](SINK_COLOURING.md) now gives
+a common release colouring and bounds the departures that can
+open a component containing a blank. Extending the colouring over
+the fixed vertices and finding enough eligible offers remain the
+obstacles to removing density from the
+[full proof](SHUFFLE.md#where-density-still-enters).
