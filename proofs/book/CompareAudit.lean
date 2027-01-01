@@ -5,6 +5,7 @@ import RowTest
 import CommonPorts
 import SinkCommonTests
 import SinkEdgeCut
+import BlankTerminal
 import AlignmentBrooks
 import SharedRow
 import BlankDistance
@@ -305,6 +306,20 @@ run_cmd do
       ``ThreeEdges.LowShore.edge_complement,
       ``ThreeEdges.Support.Policy.Departure.together_off_four,
       ``ThreeEdges.Support.Policy.Departure.reachable_cut,
+      ``ThreeEdges.OneBlank.Best.four_side,
+      ``ThreeEdges.OneBlank.Best.pivot,
+      ``ThreeEdges.OneBlank.Pivot.bridges,
+      ``ThreeEdges.OneBlank.Pivot.off_four,
+      ``ThreeEdges.OneBlank.ranked,
+      ``ThreeEdges.OneBlank.Ranked.advance,
+      ``ThreeEdges.OneBlank.Ranked.board,
+      ``ThreeEdges.OneBlank.start,
+      ``ThreeEdges.OneBlank.Ranked.two_exits,
+      ``ThreeEdges.OneBlank.Best.exit_opposite,
+      ``ThreeEdges.OneBlank.Blocked.fall,
+      ``ThreeEdges.OneBlank.Blocked.finish,
+      ``ThreeEdges.OneBlank.Best.exit_descent,
+      ``ThreeEdges.OneBlank.Best.distinct_five,
       ``ThreeEdges.Support.Policy.PairRow.rainbow,
       ``ThreeEdges.Support.Policy.Drops.step, ``ThreeEdges.Support.Policy.Drops.info,
       ``ThreeEdges.Support.Policy.Drops.restore, ``ThreeEdges.Support.Policy.Drops.pay,

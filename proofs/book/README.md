@@ -4,6 +4,8 @@
 
 [Why does the vertex shuffle work?](SHUFFLE_TALK.md) is a ten-minute introduction to the v3 draft.
 
+[Where does an exit lead?](COMMON_BLANK.md) keeps both sides four-colourable with one blank. The same coloured side admits four alternatives. Following an exit that misses the blank leads to a second five-clique disjoint from the first.
+
 [What does a closed shuffle preserve?](SMALL_CUTS.md) gives a cut-counting proof inspired by Wang's cycle-rank paper. No bridge or fixed vertex separates surviving neighbours of the incoming vertex. The counting lemma works at any cut threshold.
 
 [What can we delete throughout the shuffle?](BLOCK_CUTS.md) gives a short colouring proof for a whole fixed four-clique. If a fixed edge separates incoming contacts, the same two vertices supply a two-edge cut at some reachable departure.
